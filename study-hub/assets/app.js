@@ -267,7 +267,7 @@ function setupSteps() {
   function show(k) {
     k = Math.max(0, Math.min(steps.length - 1, k));
     steps.forEach((s, j) => (s.style.display = j === k ? "block" : "none"));
-    rec.at = k; rec.max = Math.max(rec.max, k); rec.total = steps.length;
+    rec.at = k; rec.max = Math.max(rec.max, k); rec.total = steps.length; rec.seen = Date.now(); // seen: home page resumes the latest lesson
     HUB.S.lessons[id] = rec; HUB.save();
     links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", !!(j < rec.max || rec.finished)); });
     if (bar) bar.style.width = `${((k + 1) / steps.length) * 100}%`;

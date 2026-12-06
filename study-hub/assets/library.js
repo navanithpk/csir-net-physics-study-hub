@@ -231,5 +231,17 @@ window.LIBRARY = {
       8:  [{ book: "goldstein", where: "§9.1 Generating functions (Table 9.1: the four types)", pages: [371, 375] }],
       9:  [{ book: "goldstein", where: "§9.2–9.3 Examples; the harmonic oscillator solved by a canonical transformation", pages: [375, 381] }],
     },
+    "cmp-01": {
+      3:  [{ book: "kittel", where: "Ch 1: Lattice translation vectors; basis and crystal structure", pages: [3, 6] },
+           { book: "kittel", where: "Ch 1: Simple crystal structures (NaCl, CsCl, hcp, diamond)", pages: [13, 17] }],
+      4:  [{ book: "kittel", where: "Ch 1: Primitive cells; fundamental types of lattices", pages: [6, 11] }],
+      5:  [{ book: "kittel", where: "Ch 1: The 14 lattice types (Table 1)", pages: [6, 11] }],
+      6:  [{ book: "kittel", where: "Ch 1: Cubic lattices (Table 2: neighbours, packing)", pages: [9, 11] }],
+      7:  [{ book: "kittel", where: "Ch 1: Cubic lattices (Table 2: packing fraction)", pages: [9, 11] }],
+      8:  [{ book: "kittel", where: "Ch 1: Direct imaging; data on crystal structures", pages: [19, 22] }],
+      9:  [{ book: "kittel", where: "Ch 1: Index system for crystal planes", pages: [11, 13] }],
+      10: [{ book: "kittel", where: "Ch 1: Index system for crystal planes and directions", pages: [11, 13] }],
+      11: [{ book: "kittel", where: "Ch 1: Why five-fold rotations are impossible (Fig. 7)", pages: [6, 8] }],
+    },
   },
 };

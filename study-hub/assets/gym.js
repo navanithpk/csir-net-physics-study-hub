@@ -1058,6 +1058,64 @@
     } },
   });
 
+  // ---- Module 8 · lesson 01: crystal structure ----
+  const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
+  const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);
+  const mi = (v) => v.map((x) => (x < 0 ? `\\bar{${-x}}` : `${x}`)).join(v.some((x) => Math.abs(x) > 9) ? "," : ""); // commas once an index has 2 digits
+  const LAT = { SC: { n: 1, z: 6 }, BCC: { n: 2, z: 8 }, FCC: { n: 4, z: 12 } };
+  Object.assign(GEN, {
+    cubicgeo: { lesson: "cmp-01", name: "Cubic lattices: neighbours & atoms", make() {
+      const L = pick(["SC", "BCC", "FCC"]), k = R(1, 4);
+      if (L === "SC") {
+        const a = 2 * k;
+        return { prompt: `A simple cubic crystal has $a = ${a}$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
+          `Atoms: $8\\cdot\\tfrac18 = 1$`, `Neighbours along the edges: 6, at distance $a = ${a}$ Å`, `Radius: $r = \\tfrac a2 = ${k}$ Å`, `Answer: 1 atom, 6 neighbours at ${a} Å, $r = ${k}$ Å`] };
+      }
+      if (L === "BCC") {
+        const m = 2 * k, d = 3 * k, r2 = 3 * k;
+        return { prompt: `A BCC crystal has $a = ${m}\\sqrt3$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
+          `Atoms: $8\\cdot\\tfrac18 + 1 = 2$`, `Neighbours along the body diagonal: 8, at $\\tfrac{\\sqrt3}{2}a = \\tfrac{\\sqrt3}{2}\\cdot${m}\\sqrt3 = \\tfrac{${3 * m}}{2} = ${d}$ Å`,
+          `Radius: $r = \\tfrac{${d}}{2} = ${r2 / 2}$ Å`, `Answer: 2 atoms, 8 neighbours at ${d} Å, $r = ${r2 / 2}$ Å`] };
+      }
+      const d = 2 * k;
+      return { prompt: `An FCC crystal has $a = ${d}\\sqrt2$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
+        `Atoms: $8\\cdot\\tfrac18 + 6\\cdot\\tfrac12 = 4$`, `Neighbours along the face diagonals: 12, at $\\tfrac{a}{\\sqrt2} = \\tfrac{${d}\\sqrt2}{\\sqrt2} = ${d}$ Å`,
+        `Radius: $r = \\tfrac{${d}}{2} = ${k}$ Å`, `Answer: 4 atoms, 12 neighbours at ${d} Å, $r = ${k}$ Å`] };
+    } },
+    density: { lesson: "cmp-01", name: "Density from the lattice constant", make() {
+      const L = pick(["SC", "BCC", "FCC"]), n = LAT[L].n, a = R(30, 60) / 10, M = R(20, 200);
+      const a3 = a ** 3, NA = 0.6022 * a3, rho = ((n * M) / NA).toPrecision(3);
+      return { prompt: `${{ SC: "A simple cubic (SC)", BCC: "A BCC", FCC: "An FCC" }[L]} element has $a = ${a.toFixed(1)}$ Å and molar mass $M = ${M}$ g/mol. Find its density.`, steps: [
+        `${L}: $n = ${n}$, so $nM = ${n}\\cdot${M} = ${n * M}$ g/mol`,
+        `$a^3 = ${a.toFixed(1)}^3\\times10^{-24} = ${a3.toFixed(2)}\\times10^{-24}$ cm³`,
+        `$N_Aa^3 = 6.022\\times10^{23}\\cdot${a3.toFixed(2)}\\times10^{-24} = 0.6022\\cdot${a3.toFixed(2)} = ${NA.toFixed(2)}$ cm³/mol`,
+        `$\\rho = \\dfrac{${n * M}}{${NA.toFixed(2)}} = ${rho}$ g/cm³`, `Answer: $\\rho \\approx ${rho}$ g/cm³`] };
+    } },
+    miller: { lesson: "cmp-01", name: "Miller indices from intercepts", make() {
+      const opts = [[1, 1], [2, 1], [3, 1], [-1, 1], [-2, 1], [1, 2], [0, 0]]; // [p, q] = p/q; [0,0] = ∞
+      let I; do I = [pick(opts), pick(opts), pick(opts)]; while (I.filter((x) => x[0] === 0).length > 1);
+      const iS = (x) => (x[0] === 0 ? "\\infty" : x[1] === 1 ? `${x[0]}` : `\\tfrac{${x[0]}}{${x[1]}}`);
+      const rec = I.map((x) => (x[0] === 0 ? [0, 1] : [x[1] * Math.sign(x[0]), Math.abs(x[0])])); // reciprocal q/p
+      const rS = (x) => (x[0] === 0 ? "0" : x[1] === 1 ? `${x[0]}` : `${x[0] < 0 ? "-" : ""}\\tfrac{${Math.abs(x[0])}}{${x[1]}}`);
+      const L = rec.reduce((l, x) => (l * x[1]) / gcd(l, x[1]), 1), hkl = rec.map((x) => (x[0] * L) / x[1]);
+      const ax = ["a", "b", "c"], cut = I.map((x, i) => (x[0] === 0 ? `\\infty` : `${x[1] === 1 ? (x[0] === 1 ? "" : x[0] === -1 ? "-" : x[0]) : `\\tfrac{${x[0]}}{${x[1]}}`}${ax[i]}`)).join(",\\ ");
+      return { prompt: `A plane cuts the axes at $${cut}$. Find its Miller indices.`, steps: [
+        `① Intercepts in units of $a, b, c$: $${I.map(iS).join(",\\ ")}$`, `② Reciprocals: $${rec.map(rS).join(",\\ ")}$`,
+        L === 1 ? `③ Already whole numbers: $(${mi(hkl)})$` : `③ Multiply by ${L}: $${hkl.join(",\\ ")}$ → $(${mi(hkl)})$`, `Answer: $(${mi(hkl)})$`] };
+    } },
+    dspace: { lesson: "cmp-01", name: "Plane spacing d(hkl), cubic", make() {
+      const set = [[1, 1, 0], [1, 1, 1], [2, 0, 0], [2, 1, 0], [2, 1, 1], [2, 2, 0], [2, 2, 1], [3, 1, 1], [2, 2, 2], [3, 2, 1]];
+      const hkl = pick(set), a = pick([2, 3, 4, 5, 6, 8, 9, 12]), N = hkl.reduce((s, x) => s + x * x, 0), [s, t] = sqS(N), g = gcd(a, s);
+      const num = a / g, den = s / g, d = a / Math.sqrt(N);
+      const exact = den === 1 && t === 1 ? `${num}` : `\\dfrac{${num}}{${den === 1 ? "" : den}${rt(t)}}`;
+      return { prompt: `A cubic crystal has $a = ${a}$ Å. Find the spacing of the $(${hkl.join("")})$ planes.`, steps: [
+        `$h^2 + k^2 + l^2 = ${hkl.map((x) => `${x}^2`).join(" + ")} = ${N}$`,
+        s > 1 ? `$\\sqrt{${N}} = ${s}${rt(t)}$` : `$\\sqrt{${N}}$ doesn't simplify`,
+        `$d = \\dfrac{a}{\\sqrt{${N}}} = \\dfrac{${a}}{${s > 1 ? s : ""}${t === 1 && s === 1 ? "1" : rt(t)}} = ${exact}${t === 1 ? "" : ` \\approx ${d.toFixed(2)}`}$ Å`,
+        `Answer: $d_{${hkl.join("")}} = ${exact}${t === 1 ? "" : ` \\approx ${d.toFixed(2)}`}$ Å`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

@@ -11,7 +11,7 @@ What's inside:
 Lessons so far:
 - Module 1, Mathematical Methods: lessons 01–09.
 - Module 2, Classical Mechanics: lessons 2.01–2.03.
-- Module 8, Condensed Matter: started.
+- Module 8, Condensed Matter: lesson 8.01 (crystal structure).
 
 ## Run it
 

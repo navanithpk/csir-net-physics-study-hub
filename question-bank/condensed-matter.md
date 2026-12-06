@@ -1,0 +1,22 @@
+# Question bank: Module 8, Condensed Matter
+
+Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answer | notes`
+
+| Year | Part | Q# | Sub-topic | Diff | Book | Checked | Notes |
+|---|---|---|---|---|---|---|---|
+| 2011 | C | 55A | Crystal structure: graphene Wigner–Seitz cell | 🟡 | D | **D** | Area $\frac{3\sqrt3}{2}a^2$. ✅ Used in lesson 8.01 step 12 |
+| 2011 | C | 55B | Crystal structure: graphene Bravais lattice | 🟡 | B | **D** ⚠️ | Book says rectangular ($\vec c_1, \vec c_2$). Correct: hexagonal with $\vec b_1, \vec b_2$ (next-nearest, length $\sqrt3a$). ✅ Used in 8.01 |
+| 2011 | C | 57A | Crystal structure: density → lattice constant (NaCl type) | 🟢 | A | **A** | $a = 6.00$ Å. ✅ Used in 8.01 |
+| 2011 | C | 57B | Diffraction: Bragg angle of (111) | 🟢 | B | **B** | $\sin\theta = \sqrt3/8$. ✅ Used in 8.01 (and for 8.02) |
+| Dec 2014 | C | 67 | Crystal structure: NaCl packing fraction | 🟡 | B | **B** | $\frac{2\pi}{3}\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$. ✅ Used in 8.01 |
+| 2011 | C | 56A/B | Superconductivity: type II, penetration depth & coherence length | 🟡 | A / B | not yet checked | For lesson 8.08 |
+| 2012 | C | 61 | Magnetism: ferromagnet M(T) | 🟡 | ? | not yet checked | For 8.07 |
+| 2012 | C | 70 | Defects: vacancy ratio (Boltzmann) | 🟢 | ? | not yet checked | Defects |
+| 2012 | C | 71 | Phonons: dispersion / sound velocity | 🟡 | ? | not yet checked | For 8.03 |
+| 2012 | B | — | Bands: spectra of metal / insulator / semiconductor | 🟢 | ? | not yet checked | For 8.05 |
+| Dec 2012 | C | — | Superconductivity: Ginzburg–Landau free energy | 🔴 | ? | not yet checked | For 8.08 |
+| Dec 2012 | C | — | Hall sensor | 🟡 | ? | not yet checked | For 8.04 |
+| June 2013 | C | — | Phonons: diatomic chain | 🟡 | ? | not yet checked | For 8.03 |
+| June 2014 | C | — | Bands: fcc tight binding | 🔴 | ? | not yet checked | For 8.05 |
+| June 2014 | C | — | Free electrons: Fermi-gas pressure | 🟡 | ? | not yet checked | For 8.04 |
+| Dec 2014 | C | 68 | Phonons: heat capacity of a layered/tetragonal solid | 🟡 | ? | not yet checked | For 8.03 |
