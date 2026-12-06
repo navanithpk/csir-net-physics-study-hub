@@ -1,0 +1,18 @@
+# Copyrighted textbooks and the page images rendered from them: never publish
+study-hub/library/*.pdf
+study-hub/library/pages/
+
+# Personal study records and the private tutor brief
+progress-data.json
+progress.md
+mistakes-log.md
+review-queue.md
+CLAUDE.md
+
+# Local machine files
+*.lnk
+.claude/
+__pycache__/
+desktop.ini
+Thumbs.db
+.DS_Store

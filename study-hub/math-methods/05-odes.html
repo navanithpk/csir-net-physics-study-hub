@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Ordinary differential equations · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Ordinary differential equations</h1>
+  <p class="meta">Module 1 · Lesson 05 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Physics laws are differential equations</h2>
+    <p>Newton's second law, $m\ddot x = F$, says nothing about where a ball <i>is</i>. It says how its velocity <i>changes</i>.</p>
+    <p>The same is true of radioactive decay ($\dot N = -\lambda N$), a capacitor charging, a pendulum, and the Schrödinger equation.</p>
+    <div class="idea">An <b>ODE</b> links a function to its own derivatives. Solving it means finding the function. <br>Order $n$ (highest derivative $n$) ⇒ the general solution has $n$ free constants. <br>Initial or boundary conditions fix those constants.</div>
+    <p>Good news: almost every ODE in CSIR is one of about six types. Recognise the type and the method is automatic.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Separable equations">
+    <h2>Step 2 · Separable equations</h2>
+    <div class="idea">If $\dfrac{dy}{dx} = f(x)\,g(y)$, put all the $y$'s on one side and all the $x$'s on the other: $$\int\frac{dy}{g(y)} = \int f(x)\,dx$$</div>
+    <div class="example"><span class="tagline">Worked example: decay, $\dfrac{dy}{dx} = -ky$, $\ y(0) = y_0$</span>
+      <div class="walk">
+        <div class="ln">Separate: $\dfrac{dy}{y} = -k\,dx$</div>
+        <div class="ln">Integrate: $\ln y = -kx + C$</div>
+        <div class="ln">Exponentiate: $y = e^C e^{-kx}$. Call $e^C = A$.</div>
+        <div class="ln">$y(0) = A = y_0$. So $y = y_0e^{-kx}$</div>
+        <div class="ln">Half-life: $e^{-kx} = \tfrac12$ when $x = \dfrac{\ln 2}{k}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\dfrac{dy}{dx} = xy$, $\ y(0) = 2$. &nbsp; (b) $\dfrac{dy}{dx} = 1 + y^2$, $\ y(0) = 0$. Where does (b) blow up?
+      <div class="walk">
+        <div class="ln">(a) $\dfrac{dy}{y} = x\,dx$, so $\ln y = \dfrac{x^2}{2} + C$, so $y = Ae^{x^2/2}$. $y(0) = A = 2$: $\ y = 2e^{x^2/2}$</div>
+        <div class="ln">(b) $\dfrac{dy}{1 + y^2} = dx$, so $\arctan y = x + C$. $y(0) = 0$ gives $C = 0$.</div>
+        <div class="ln">(b) $y = \tan x$, which blows up at $x = \pi/2$. A smooth equation can still have a solution that runs off to infinity in finite time.</div>
+      </div>
+    </div>
+    <div class="remember">$y' = f(x)g(y)$: separate, $\int dy/g = \int f\,dx$, then use the initial condition.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Linear first-order">
+    <h2>Step 3 · Linear first-order: the integrating factor</h2>
+    <div class="idea">For $y' + P(x)\,y = Q(x)$: multiply by $\ \mu = e^{\int P\,dx}$. <br>The left side becomes one derivative: $(\mu y)' = \mu Q$. Integrate.</div>
+    <div class="example"><span class="tagline">Worked example: $y' + 2y = 4$, $\ y(0) = 0$ (a capacitor charging)</span>
+      <div class="walk">
+        <div class="ln">$P = 2$, so $\mu = e^{\int2\,dx} = e^{2x}$</div>
+        <div class="ln">Check: $(e^{2x}y)' = e^{2x}y' + 2e^{2x}y = e^{2x}(y' + 2y)$ ✓ <span class="why">product rule</span></div>
+        <div class="ln">So $(e^{2x}y)' = 4e^{2x}$. Integrate: $e^{2x}y = 2e^{2x} + C$</div>
+        <div class="ln">$y = 2 + Ce^{-2x}$. At $x = 0$: $0 = 2 + C$, so $C = -2$</div>
+        <div class="ln">$y = 2(1 - e^{-2x})$: rises from 0 and levels off at 2 ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $y' + \dfrac{y}{x} = 3x$ for $x &gt; 0$, with $y(1) = 2$.
+      <div class="walk">
+        <div class="ln">$\mu = e^{\int dx/x} = e^{\ln x} = x$</div>
+        <div class="ln">$(xy)' = x\cdot3x = 3x^2$, so $xy = x^3 + C$, so $y = x^2 + \dfrac{C}{x}$</div>
+        <div class="ln">$y(1) = 1 + C = 2$, so $C = 1$: $\ y = x^2 + \dfrac1x$</div>
+        <div class="ln">Check: $y' = 2x - \dfrac{1}{x^2}$ and $\dfrac yx = x + \dfrac{1}{x^2}$. Sum: $3x$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$y' + Py = Q$: multiply by $\mu = e^{\int P}$, then $(\mu y)' = \mu Q$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Spot the derivative">
+    <h2>Step 4 · Spot a hidden derivative</h2>
+    <div class="idea">Sometimes the left side is <b>already</b> the derivative of something, like $\big(p(x)\,y'\big)' = p\,y'' + p'\,y'$. Spot it and integrate once.</div>
+    <div class="example"><span class="tagline">Worked example: $xy'' + y' = 0$</span>
+      <div class="walk">
+        <div class="ln">$(xy')' = x\,y'' + 1\cdot y'$: that's exactly the left side.</div>
+        <div class="ln">So $(xy')' = 0$, which means $xy' = C$ (a constant)</div>
+        <div class="ln">$y' = \dfrac Cx$, so $y = C\ln x + D$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\sin x\,y'' + \cos x\,y' = 0$. Which derivative is hiding? Find $y'$.
+      <div class="walk">
+        <div class="ln">$(\sin x\,y')' = \sin x\,y'' + \cos x\,y'$ ✓</div>
+        <div class="ln">So $\sin x\,y' = C$, giving $y' = \dfrac{C}{\sin x}$</div>
+        <div class="ln">Keep this one in mind: it comes back in a real exam question in step 14.</div>
+      </div>
+    </div>
+    <div class="remember">$p\,y'' + p'\,y' = (p\,y')'$. Spot it, integrate once.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Constant coefficients">
+    <h2>Step 5 · Second order, constant coefficients</h2>
+    <div class="idea">For $ay'' + by' + cy = 0$, try $y = e^{mx}$. <br>Each derivative brings down an $m$, so you need $$am^2 + bm + c = 0$$ (the <b>characteristic equation</b>). Two roots $m_1 \ne m_2$ give $y = Ae^{m_1x} + Be^{m_2x}$.</div>
+    <div class="example"><span class="tagline">Worked example: $y'' - 5y' + 6y = 0$</span>
+      <div class="walk">
+        <div class="ln">$y = e^{mx}$: $\ y' = me^{mx}$, $\ y'' = m^2e^{mx}$</div>
+        <div class="ln">$(m^2 - 5m + 6)e^{mx} = 0$. Since $e^{mx} \ne 0$: $\ m^2 - 5m + 6 = 0$</div>
+        <div class="ln">$(m - 2)(m - 3) = 0$, so $m = 2$ or $3$</div>
+        <div class="ln">$y = Ae^{2x} + Be^{3x}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $y'' + y' - 2y = 0$ &nbsp; (b) $y'' - 9y = 0$
+      <div class="walk">
+        <div class="ln">(a) $m^2 + m - 2 = (m + 2)(m - 1) = 0$: $\ y = Ae^{x} + Be^{-2x}$</div>
+        <div class="ln">(b) $m^2 = 9$, $m = \pm3$: $\ y = Ae^{3x} + Be^{-3x}$ <span class="why">(or $C\cosh 3x + D\sinh 3x$: same family)</span></div>
+      </div>
+    </div>
+    <div class="remember">$ay'' + by' + cy = 0$: try $e^{mx}$, solve $am^2 + bm + c = 0$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Repeated & complex roots">
+    <h2>Step 6 · When the roots repeat, or go complex</h2>
+    <div class="idea">• <b>Repeated root</b> $m$: $\ y = (A + Bx)\,e^{mx}$ <br>• <b>Complex roots</b> $\alpha \pm i\beta$: $\ y = e^{\alpha x}(A\cos\beta x + B\sin\beta x)$</div>
+    <p class="meta">Why: with one root you only get one solution, $e^{mx}$; the second turns out to be $xe^{mx}$. With complex roots, $e^{(\alpha \pm i\beta)x} = e^{\alpha x}(\cos\beta x \pm i\sin\beta x)$, and the real combinations are cos and sin.</p>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$y'' + 4y' + 4y = 0$: $\ m^2 + 4m + 4 = (m + 2)^2$, so $m = -2$ twice</div>
+        <div class="ln">$y = (A + Bx)e^{-2x}$</div>
+        <div class="ln">$y'' + 2y' + 5y = 0$: $\ m = \dfrac{-2 \pm \sqrt{4 - 20}}{2} = \dfrac{-2 \pm 4i}{2} = -1 \pm 2i$</div>
+        <div class="ln">$y = e^{-x}(A\cos2x + B\sin2x)$: an oscillation that dies away</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $y'' + 9y = 0$ &nbsp; (b) $y'' - 6y' + 9y = 0$ &nbsp; (c) $y'' + 4y' + 13y = 0$
+      <div class="walk">
+        <div class="ln">(a) $m^2 = -9$, $m = \pm3i$ ($\alpha = 0$): $\ y = A\cos3x + B\sin3x$</div>
+        <div class="ln">(b) $(m - 3)^2 = 0$: $\ y = (A + Bx)e^{3x}$</div>
+        <div class="ln">(c) $m = \dfrac{-4 \pm \sqrt{16 - 52}}{2} = \dfrac{-4 \pm 6i}{2} = -2 \pm 3i$: $\ y = e^{-2x}(A\cos3x + B\sin3x)$</div>
+      </div>
+    </div>
+    <div class="remember">Repeated root: $(A + Bx)e^{mx}$. Complex $\alpha \pm i\beta$: $e^{\alpha x}(A\cos\beta x + B\sin\beta x)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Initial conditions">
+    <h2>Step 7 · Fixing the constants with initial conditions</h2>
+    <div class="idea">Write the general solution, differentiate it once, then put in $x = 0$. Two equations, two constants.</div>
+    <div class="example"><span class="tagline">Worked example: $y'' + y = 0$, $\ y(0) = 2$, $\ y'(0) = 3$</span>
+      <div class="walk">
+        <div class="ln">$m = \pm i$: $\ y = A\cos x + B\sin x$</div>
+        <div class="ln">$y(0) = A\cdot1 + B\cdot0 = A$, so $A = 2$</div>
+        <div class="ln">$y' = -A\sin x + B\cos x$, so $y'(0) = B = 3$</div>
+        <div class="ln">$y = 2\cos x + 3\sin x$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $y'' - y = 0$, $\ y(0) = 0$, $\ y'(0) = 2$. &nbsp; (b) $y'' + 2y' + y = 0$, $\ y(0) = 1$, $\ y'(0) = 0$.
+      <div class="walk">
+        <div class="ln">(a) $y = Ae^x + Be^{-x}$. $\ y(0)$: $A + B = 0$. $\ y'(0)$: $A - B = 2$</div>
+        <div class="ln">(a) Add: $2A = 2$, $A = 1$, $B = -1$. $\ y = e^x - e^{-x} = 2\sinh x$</div>
+        <div class="ln">(b) $(m + 1)^2 = 0$: $\ y = (A + Bx)e^{-x}$. $\ y(0) = A = 1$</div>
+        <div class="ln">(b) $y' = Be^{-x} - (A + Bx)e^{-x}$, so $y'(0) = B - A = 0$, $B = 1$. $\ y = (1 + x)e^{-x}$</div>
+      </div>
+    </div>
+    <div class="remember">General solution → differentiate → set $x = 0$ → two equations for $A$ and $B$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Damped oscillator">
+    <h2>Step 8 · The damped oscillator: three behaviours</h2>
+    <div class="idea">Write it as $\ \ddot x + 2\gamma\dot x + \omega_0^2x = 0$. Roots: $m = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$. <br>• $\gamma &lt; \omega_0$: <b>underdamped</b>, oscillates at $\omega = \sqrt{\omega_0^2 - \gamma^2}$ while decaying; <br>• $\gamma = \omega_0$: <b>critically damped</b>, $(A + Bt)e^{-\gamma t}$, fastest return with no overshoot; <br>• $\gamma &gt; \omega_0$: <b>overdamped</b>, two decaying exponentials, slow creep back.</div>
+    <div class="example"><span class="tagline">Worked example: $\ddot x + 2\dot x + 5x = 0$</span>
+      <div class="walk">
+        <div class="ln">Match: $2\gamma = 2$, so $\gamma = 1$; $\ \omega_0^2 = 5$</div>
+        <div class="ln">$\gamma^2 = 1 &lt; 5$: <b>underdamped</b></div>
+        <div class="ln">$\omega = \sqrt{5 - 1} = 2$: $\ x = e^{-t}(A\cos2t + B\sin2t)$ <span class="why">same as step 6 ✓</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: classify</span>
+      (a) $\ddot x + 6\dot x + 9x = 0$ &nbsp; (b) $\ddot x + 5\dot x + 4x = 0$
+      <div class="walk">
+        <div class="ln">(a) $\gamma = 3$, $\omega_0 = 3$: equal, so <b>critical</b>. $\ x = (A + Bt)e^{-3t}$</div>
+        <div class="ln">(b) $\gamma = 2.5$, $\omega_0 = 2$: $\gamma &gt; \omega_0$, so <b>overdamped</b>. Roots: $m^2 + 5m + 4 = (m + 1)(m + 4)$, so $x = Ae^{-t} + Be^{-4t}$</div>
+      </div>
+    </div>
+    <div class="remember">$\ddot x + 2\gamma\dot x + \omega_0^2x = 0$: $\gamma &lt; \omega_0$ under, $=$ critical, $&gt;$ over.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Right-hand side ≠ 0">
+    <h2>Step 9 · A right-hand side: guess the particular solution</h2>
+    <div class="idea">For $ay'' + by' + cy = f(x)$: $$y = y_h + y_p$$ $y_h$ solves the equation with 0 on the right (steps 5–6). $y_p$ is <b>any one</b> solution of the full equation. Guess it in the same shape as $f$.</div>
+    <div class="box key"><span class="label">What to guess</span>
+      $f$ = constant → $y_p = A$ &nbsp;·&nbsp; $f$ = polynomial → polynomial of the same degree &nbsp;·&nbsp; $f = e^{kx}$ → $Ae^{kx}$ &nbsp;·&nbsp; $f = \cos\omega x$ or $\sin\omega x$ → $A\cos\omega x + B\sin\omega x$
+    </div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$y'' - 3y' + 2y = 4$: guess $y_p = A$. Then $0 - 0 + 2A = 4$, $A = 2$</div>
+        <div class="ln">Full solution: $y = C_1e^{x} + C_2e^{2x} + 2$ <span class="why">roots of $m^2 - 3m + 2$ are 1 and 2</span></div>
+        <div class="ln">$y'' + y = e^x$: guess $Ae^x$. Then $Ae^x + Ae^x = e^x$, so $2A = 1$, $A = \tfrac12$. $\ y_p = \tfrac12e^x$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: find $y_p$</span>
+      (a) $y'' + 4y = 8x$ &nbsp; (b) $y'' - y = e^{2x}$ &nbsp; (c) $y'' + y = 3\cos2x$
+      <div class="walk">
+        <div class="ln">(a) $y_p = ax + b$, so $y_p'' = 0$: $\ 4ax + 4b = 8x$, so $a = 2$, $b = 0$. $\ y_p = 2x$</div>
+        <div class="ln">(b) $Ae^{2x}$: $\ 4A - A = 1$, so $A = \tfrac13$. $\ y_p = \tfrac13e^{2x}$</div>
+        <div class="ln">(c) $A\cos2x$ (no damping, so no sine needed): $\ -4A + A = 3$, so $A = -1$. $\ y_p = -\cos2x$</div>
+      </div>
+    </div>
+    <div class="remember">$y = y_h + y_p$. Guess $y_p$ shaped like the right-hand side.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Resonance: multiply by x">
+    <h2>Step 10 · When the guess fails: multiply by $x$</h2>
+    <div class="idea">If your guess already solves the equation with 0 on the right, it can't produce $f$. Multiply the guess by $x$ (by $x^2$ if the root is repeated).</div>
+    <p class="meta">Physically this is <b>resonance</b>: driving a system at its own natural frequency makes the response grow.</p>
+    <div class="example"><span class="tagline">Worked example: $y'' + y = \cos x$</span>
+      <div class="walk">
+        <div class="ln">$\cos x$ already solves $y'' + y = 0$, so guess $y_p = x\,(A\cos x + B\sin x)$</div>
+        <div class="ln">Write $y_p = xC$ with $C = A\cos x + B\sin x$. Note $C'' = -C$.</div>
+        <div class="ln">$y_p'' = 2C' + xC''$ <span class="why">product rule twice</span>, so $y_p'' + y_p = 2C' + x(C'' + C) = 2C'$</div>
+        <div class="ln">$2C' = -2A\sin x + 2B\cos x = \cos x$: so $A = 0$, $B = \tfrac12$</div>
+        <div class="ln">$y_p = \tfrac12x\sin x$: an oscillation whose amplitude grows with $x$ (resonance)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $y'' - y' - 2y = e^{2x}$.
+      <div class="hint">The roots of $m^2 - m - 2$ are 2 and −1. Is $e^{2x}$ already a homogeneous solution?</div>
+      <div class="walk">
+        <div class="ln">Yes ($m = 2$), so guess $y_p = Axe^{2x}$</div>
+        <div class="ln">$y_p' = Ae^{2x}(1 + 2x)$, $\ y_p'' = Ae^{2x}(4 + 4x)$</div>
+        <div class="ln">$y_p'' - y_p' - 2y_p = Ae^{2x}\big[(4 + 4x) - (1 + 2x) - 2x\big] = 3Ae^{2x}$</div>
+        <div class="ln">$3A = 1$, $A = \tfrac13$. $\ y_p = \tfrac13xe^{2x}$</div>
+        <div class="ln">Shortcut: for $e^{kx}$ when $k$ is a single root of $P(m)$, $\ y_p = \dfrac{xe^{kx}}{P'(k)}$. Here $P'(m) = 2m - 1$, $P'(2) = 3$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Guess already solves the homogeneous equation → multiply it by $x$ (resonance).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Driven damped oscillator">
+    <h2>Step 11 · The driven, damped oscillator</h2>
+    <div class="idea">For $\ \ddot x + 2\gamma\dot x + \omega_0^2x = F\cos\omega t$, after the transient dies away the motion is $x = A\cos(\omega t - \delta)$ with $$A = \frac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2}}$$</div>
+    <div class="example"><span class="tagline">Worked example: where the formula comes from</span>
+      <div class="walk">
+        <div class="ln">Replace $\cos\omega t$ by $e^{i\omega t}$ (take the real part at the end). Guess $x = Xe^{i\omega t}$.</div>
+        <div class="ln">Each $d/dt$ gives $i\omega$: $\ (-\omega^2 + 2i\gamma\omega + \omega_0^2)X = F$</div>
+        <div class="ln">$X = \dfrac{F}{(\omega_0^2 - \omega^2) + 2i\gamma\omega}$</div>
+        <div class="ln">Size of a complex number $a + ib$ is $\sqrt{a^2 + b^2}$, so $|X| = \dfrac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2}}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\ddot x + 2\dot x + 25x = 10\cos\omega t$. Find the amplitude for (a) $\omega = 5$, (b) $\omega = 3$, (c) $\omega = 0$.
+      <div class="walk">
+        <div class="ln">$\gamma = 1$, $\omega_0^2 = 25$, $F = 10$</div>
+        <div class="ln">(a) $\omega = \omega_0$: $\ \sqrt{0 + 4\cdot1\cdot25} = \sqrt{100} = 10$, so $A = 10/10 = 1$ (resonance: largest)</div>
+        <div class="ln">(b) $\sqrt{(25 - 9)^2 + 4\cdot1\cdot9} = \sqrt{256 + 36} = \sqrt{292} \approx 17.1$, so $A \approx 0.58$</div>
+        <div class="ln">(c) $\sqrt{25^2} = 25$, so $A = 0.4$. Check: a steady push of 10 against a spring of 25 stretches it by $10/25$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Driven amplitude $= F/\sqrt{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2}$; peaks near $\omega = \omega_0$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Euler–Cauchy equations">
+    <h2>Step 12 · Euler–Cauchy equations: try a power</h2>
+    <div class="idea">For $x^2y'' + axy' + by = 0$, try $y = x^m$: $$m(m - 1) + am + b = 0$$ Each $x$ in front cancels one power lost by differentiating, so every term is $\propto x^m$.</div>
+    <div class="example"><span class="tagline">Worked example: $x^2y'' - 2y = 0$</span>
+      <div class="walk">
+        <div class="ln">$y = x^m$: $\ y'' = m(m - 1)x^{m-2}$, so $x^2y'' = m(m - 1)x^m$</div>
+        <div class="ln">$m(m - 1) - 2 = 0$, so $m^2 - m - 2 = (m - 2)(m + 1) = 0$</div>
+        <div class="ln">$y = Ax^2 + \dfrac{B}{x}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $x^2y'' + xy' - 4y = 0$ &nbsp; (b) $x^2y'' + 2xy' - 6y = 0$
+      <div class="walk">
+        <div class="ln">(a) $m(m - 1) + m - 4 = m^2 - 4 = 0$, $m = \pm2$: $\ y = Ax^2 + Bx^{-2}$</div>
+        <div class="ln">(b) $m(m - 1) + 2m - 6 = m^2 + m - 6 = (m + 3)(m - 2)$: $\ y = Ax^2 + Bx^{-3}$</div>
+        <div class="ln">🔗 (b) is the radial part of Laplace's equation with $\ell = 2$. In general you get $r^\ell$ and $r^{-(\ell+1)}$: that's where multipole potentials come from.</div>
+      </div>
+    </div>
+    <div class="remember">$x^2y'' + axy' + by = 0$: try $x^m$, solve $m(m-1) + am + b = 0$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="A delta-function kick">
+    <h2>Step 13 · A delta-function kick: integrate across it</h2>
+    <div class="idea">$\delta(x - a)$ is an infinitely sharp spike with total area 1. <br>For $y'' + (\dots) = \delta(x - a)$: integrate both sides from just before $a$ to just after. $y$ stays continuous, but <b>$y'$ jumps by 1</b>.</div>
+    <div class="example"><span class="tagline">Worked example: $y'' + y = \delta(t)$, with $y = 0$ for $t &lt; 0$</span>
+      <div class="walk">
+        <div class="ln">Integrate from $-\epsilon$ to $+\epsilon$: $\ y'(\epsilon) - y'(-\epsilon) + \displaystyle\int_{-\epsilon}^{\epsilon}y\,dt = 1$</div>
+        <div class="ln">$y$ is finite, so $\int y\,dt \to 0$ as $\epsilon \to 0$. So $y'$ jumps from 0 to 1.</div>
+        <div class="ln">For $t &gt; 0$: $y'' + y = 0$ with $y(0) = 0$ and $y'(0) = 1$</div>
+        <div class="ln">$y = \sin t$ for $t &gt; 0$: the "ring" after a sudden kick. (This is a Green's function, lesson 09.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A mass at rest gets a sudden blow: $m\ddot x = J\,\delta(t)$. What is the velocity just after?
+      <div class="walk">
+        <div class="ln">Integrate across $t = 0$: $m\big(\dot x(0^+) - \dot x(0^-)\big) = J$</div>
+        <div class="ln">$\dot x(0^+) = J/m$: the impulse–momentum theorem, straight from the delta function.</div>
+      </div>
+    </div>
+    <div class="remember">Across $\delta(x - a)$: integrate the ODE over a tiny interval. $y$ is continuous; $y'$ jumps.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Real exam questions">
+    <h2>Step 14 · Three real CSIR questions</h2>
+    <p class="meta">From the Upkar solved papers. The book's answers agree with the ones below.</p>
+
+    <div class="try"><span class="tagline">✍️ June 2013, Part C, Q59</span>
+      The solution of $\dfrac{dx}{dt} = x^2$ with $x(0) = 1$ blows up as $t$ tends to: (A) 1 (B) 2 (C) 1/2 (D) $\infty$
+      <div class="walk">
+        <div class="ln">Separable: $\dfrac{dx}{x^2} = dt$, so $-\dfrac1x = t + C$</div>
+        <div class="ln">$x(0) = 1$: $-1 = C$. So $-\dfrac1x = t - 1$, i.e. $x = \dfrac{1}{1 - t}$</div>
+        <div class="ln">Blows up when $1 - t = 0$: $t = 1$. <b>(A).</b></div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q38</span>
+      $\dfrac{d^2x}{dt^2} + 2\dfrac{dx}{dt} + x = 0$ with $x(0) = 0$ and $\dot x(0) = 1$. The solution reaches its maximum when $t$ is: (A) 1/2 (B) 1 (C) 2 (D) $\infty$
+      <div class="hint">Step 8: $\gamma = 1$, $\omega_0 = 1$. Which case is that?</div>
+      <div class="walk">
+        <div class="ln">$(m + 1)^2 = 0$: critical damping, $x = (A + Bt)e^{-t}$</div>
+        <div class="ln">$x(0) = A = 0$. Then $\dot x = Be^{-t}(1 - t)$, so $\dot x(0) = B = 1$. $\ x = te^{-t}$</div>
+        <div class="ln">Maximum where $\dot x = e^{-t}(1 - t) = 0$: $t = 1$. <b>(B).</b></div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q26</span>
+      $y(x)$ is continuous on $[0, 2\pi]$ and satisfies $\ \sin x\dfrac{d^2y}{dx^2} + \cos x\dfrac{dy}{dx} = \delta\!\left(x - \dfrac\pi2\right)$. Then $dy/dx$ at $x = \pi/2$: (A) is continuous (B) has a discontinuity of 3 (C) has a discontinuity of 1/3 (D) has a discontinuity of 1
+      <div class="hint">You met the left side in step 4. Then use step 13.</div>
+      <div class="walk">
+        <div class="ln">Left side $= (\sin x\,y')'$ (step 4). So $(\sin x\,y')' = \delta(x - \pi/2)$</div>
+        <div class="ln">Integrate across $\pi/2$: $\sin x\,y'$ jumps by 1</div>
+        <div class="ln">$\sin(\pi/2) = 1$, so $y'$ itself jumps by $1/1 = 1$. <b>(D).</b></div>
+      </div>
+    </div>
+    <div class="remember">Exam reflex: delta function on the right → integrate across it; the jump in $p\,y'$ is 1.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) $y' = 3y$, $y(0) = 2$. &nbsp; (2) General solution of $y'' + 16y = 0$.
+      <div class="walk">
+        <div class="ln">(1) $y = 2e^{3x}$</div>
+        <div class="ln">(2) $m = \pm4i$: $\ y = A\cos4x + B\sin4x$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) $y'' - 4y' + 4y = 0$, $y(0) = 1$, $y'(0) = 0$. &nbsp; (4) $y_p$ for $y'' + 3y' + 2y = 6e^x$. &nbsp; (5) $\ddot x + b\dot x + 16x = 0$: which $b$ gives critical damping?
+      <div class="walk">
+        <div class="ln">(3) $(m - 2)^2 = 0$: $y = (A + Bx)e^{2x}$. $\ y(0) = A = 1$</div>
+        <div class="ln">(3) $y' = Be^{2x} + 2(A + Bx)e^{2x}$, so $y'(0) = B + 2 = 0$, $B = -2$. $\ y = (1 - 2x)e^{2x}$</div>
+        <div class="ln">(4) $Ae^x$: $A(1 + 3 + 2) = 6$, so $A = 1$. $\ y_p = e^x$</div>
+        <div class="ln">(5) $\omega_0 = 4$; critical needs $\gamma = 4$, and $b = 2\gamma = 8$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (6) Find $y_p$ for $y'' + y = \sin x$. &nbsp; (7) Check directly that $x = te^{-t}$ solves $\ddot x + 2\dot x + x = 0$.
+      <div class="walk">
+        <div class="ln">(6) Resonance: $y_p = xC$, $C = A\cos x + B\sin x$; from step 10, $y_p'' + y_p = 2C' = -2A\sin x + 2B\cos x$</div>
+        <div class="ln">(6) $= \sin x$: $A = -\tfrac12$, $B = 0$. $\ y_p = -\tfrac12x\cos x$</div>
+        <div class="ln">(7) $\dot x = e^{-t}(1 - t)$, $\ \ddot x = e^{-t}(t - 2)$</div>
+        <div class="ln">(7) $\ddot x + 2\dot x + x = e^{-t}\big[(t - 2) + 2(1 - t) + t\big] = e^{-t}\cdot0 = 0$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>For $ay'' + by' + cy = 0$: what are the three cases for the roots, and what solution goes with each?</li>
+      <li>Why do you sometimes have to multiply the guess for $y_p$ by $x$?</li>
+      <li>What do you do when there's a $\delta$ function on the right-hand side?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Distinct real: $Ae^{m_1x} + Be^{m_2x}$. Repeated: $(A + Bx)e^{mx}$. Complex $\alpha \pm i\beta$: $e^{\alpha x}(A\cos\beta x + B\sin\beta x)$.</div>
+        <div class="ln">2. If the guess already solves the equation with 0 on the right, plugging it in gives 0, never $f$. Multiplying by $x$ fixes that. Physically: resonance.</div>
+        <div class="ln">3. Integrate the equation across the spike: the function stays continuous and the first derivative (times its coefficient) jumps by the delta's strength.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: characteristic roots, initial-value problems, particular solutions, damping type, Euler–Cauchy, separable equations).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 05 complete</h2>
+    <p>You can now solve the equations that every physical law is written in. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 14 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['math-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

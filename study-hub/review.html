@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review cards · Physics Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/review.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a href="index.html">Home</a>
+  <a class="on" href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+</nav>
+<main>
+  <h1>🧠 Review cards</h1>
+  <p class="meta">Spaced repetition: a card you know comes back after 1, 3, 7, 14, then 30 days. A card you forgot comes back tomorrow. Up to 10 new cards a day.</p>
+  <div class="stats" id="stats"></div>
+  <div id="session"></div>
+  <h2>How to review well</h2>
+  <ol>
+    <li>Read the front. <b>Write your answer on paper</b>, or say it out loud.</li>
+    <li>Only then flip the card.</li>
+    <li>Rate yourself honestly. "Forgot" is not failure: it tells the system to show the card sooner.</li>
+  </ol>
+</main>
+</div>
+</body>
+</html>

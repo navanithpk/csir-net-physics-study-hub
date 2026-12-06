@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSIR-NET Physics Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a class="on" href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Coming up</h4>
+  <span class="soon">3 · Electromagnetic Theory</span>
+  <span class="soon">4 · Quantum Mechanics</span>
+  <span class="soon">5 · Thermo &amp; Stat Physics</span>
+  <span class="soon">6 · Electronics</span>
+  <span class="soon">7 · Atomic &amp; Molecular</span>
+  <span class="soon">8 · Condensed Matter</span>
+  <span class="soon">9 · Nuclear &amp; Particle</span>
+</nav>
+<main>
+  <h1>Welcome back 👋</h1>
+  <p class="meta">CSIR-UGC NET / JRF · Physical Sciences · Your rebuild, one lesson at a time</p>
+
+  <h2 style="border-top:0;margin-top:1rem">Today's plan</h2>
+  <p class="meta">Always in this order: <b>remember first, then learn something new, then practise.</b> Old knowledge gets refreshed before new knowledge is added on top.</p>
+  <div class="grid" id="today">
+    <a class="card" href="review.html"><b>① 🧠 Review cards</b><span id="t-review">…</span><div class="st">~5–10 min · pen and paper</div></a>
+    <a class="card" id="c-lesson" href="math-methods/01-matrices-eigenvalues.html"><b>② 📖 Continue the lesson</b><span id="t-lesson">Lesson 01 · Matrices &amp; eigenvalues</span><div class="st">One 25-min block · stop whenever you're tired</div></a>
+    <a class="card" href="gym.html"><b>③ 🏋 Gym</b><span id="t-gym">5 mixed problems</span><div class="st">~10 min · locks in today's learning</div></a>
+  </div>
+  <div class="stats" id="homestats"></div>
+
+  <h2>The nine modules</h2>
+  <div class="grid">
+    <a class="card" id="c-mod1" href="math-methods/01-matrices-eigenvalues.html"><b>1 · Mathematical Methods</b>Matrices, vector calculus, ODEs, special functions, Fourier, complex analysis, numerical methods<div class="st" id="s-mod1">🟡 in progress</div></a>
+    <a class="card" id="c-mod2" href="classical-mechanics/01-lagrangian.html"><b>2 · Classical Mechanics</b>Lagrangian &amp; Hamiltonian, central forces, oscillations, relativity<div class="st" id="s-mod2">🟡 in progress</div></a>
+    <div class="card"><b>3 · Electromagnetic Theory</b>Maxwell's equations, waves, radiation, boundary problems<div class="st">🟡 partly there</div></div>
+    <div class="card"><b>4 · Quantum Mechanics</b>Wave &amp; matrix mechanics, Dirac notation, angular momentum, perturbation theory<div class="st">🟡 partly there</div></div>
+    <div class="card"><b>5 · Thermo &amp; Stat Physics</b>Ensembles, partition functions, quantum statistics<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>6 · Electronics &amp; Experimental</b>Devices, op-amps, digital logic, error analysis<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>7 · Atomic &amp; Molecular</b>Spectra, Zeeman effect, rotational &amp; vibrational spectroscopy, lasers<div class="st">🔴 rebuild</div></div>
+    <div class="card"><b>8 · Condensed Matter</b>Crystals, band theory, phonons, magnetism, superconductivity<div class="st">🟡 partly there</div></div>
+    <div class="card"><b>9 · Nuclear &amp; Particle</b>Nuclear models, decays, quark model, conservation laws<div class="st">🟡 partly there</div></div>
+  </div>
+
+  <h2>How to use a lesson</h2>
+  <p>Each lesson is a path of short steps. <b>One idea per step.</b></p>
+  <ol>
+    <li><b>Read the idea.</b> It's one or two sentences, nothing more.</li>
+    <li><b>Open the worked example one line at a time.</b> Before each click, try to predict the next line. Guessing first, even wrongly, makes it stick far better.</li>
+    <li><b>✍️ Your turn: solve it on paper.</b> Stuck? Ask for the hint. Then check your answer line by line.</li>
+    <li><b>Read the ⚓ Remember line.</b> It becomes a flashcard in your Review deck.</li>
+    <li><b>Move to the next step</b> only when this one feels clear. The hub remembers where you stopped.</li>
+  </ol>
+  <h2>Why this order works</h2>
+  <ul>
+    <li><b>Retrieval:</b> pulling an answer out of memory (cards, "Your turn") strengthens it more than re-reading.</li>
+    <li><b>Spacing:</b> cards come back after 1, 3, 7, 14, then 30 days, just before you'd forget them.</li>
+    <li><b>Interleaving:</b> "Mixed" in the gym makes you choose the method, which is exactly what the exam tests.</li>
+    <li><b>Worked example, then your turn:</b> see one solved, then do one yourself, so you're never thrown in cold.</li>
+  </ul>
+  <p class="meta">Everything works offline. Your progress is saved in this app on this computer.</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const due = HUB.dueCards(CARDS).length, fresh = HUB.newCards(CARDS).length;
+  document.getElementById("t-review").textContent = due + fresh ? `${due} due · ${fresh} new` : "All caught up ✓";
+  // Next lesson = first ready lesson not yet finished
+  const LS = HUB.S.lessons || {};
+  const ready = LESSONS.filter((l) => l.ready);
+  const next = ready.find((l) => !(LS[l.id] && LS[l.id].finished));
+  const tl = document.getElementById("t-lesson"), cl = document.getElementById("c-lesson");
+  if (next) {
+    const L = LS[next.id];
+    cl.href = next.file;
+    const num = next.module > 1 ? `${next.module}.${next.n}` : next.n;
+    tl.textContent = L ? `Lesson ${num} · ${next.title} · resume at step ${L.at + 1} of ${L.total}` : `Lesson ${num} · ${next.title} · start`;
+  } else tl.textContent = "All written lessons done ✓ · the next one is on its way";
+  for (const m of [1, 2]) {
+    const ml = LESSONS.filter((l) => l.module === m), fin = ml.filter((l) => LS[l.id] && LS[l.id].finished).length;
+    document.getElementById("s-mod" + m).textContent = `🟡 ${fin} of ${ml.length} lessons done · ${ml.filter((l) => l.ready).length} written`;
+    const nm = ml.find((l) => l.ready && !(LS[l.id] && LS[l.id].finished));
+    if (nm) document.getElementById("c-mod" + m).href = nm.file;
+  }
+  const g = Object.values(HUB.S.gym || {}).reduce((a, b) => a + b.r + b.w, 0);
+  const learned = Object.keys(HUB.S.cards || {}).length;
+  document.getElementById("homestats").innerHTML = `<div><b>${HUB.streak()} 🔥</b>day streak</div><div><b>${learned}</b>cards learned</div><div><b>${g}</b>gym problems solved</div>`;
+});
+</script>
+</div>
+</body>
+</html>

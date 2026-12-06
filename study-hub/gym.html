@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym · Physics Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/gym.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a class="on" href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>On this page</h4>
+  <a href="#practice">Practice</a>
+  <a href="#progress">Your progress</a>
+  <a href="#lab">Eigenvector visualiser</a>
+</nav>
+<main>
+  <h1>🏋 Gym</h1>
+  <p class="meta">A fresh problem every time, never the same twice. Solve it on paper, then open the solution one line at a time and compare.</p>
+
+  <h2 id="practice">Practice</h2>
+  <div class="walkctl">
+    <select class="btn" id="type"></select>
+    <button class="btn primary" id="newp">New problem ↻</button>
+  </div>
+  <div id="problem"></div>
+  <p class="meta">Tip: "Mixed" shuffles problem types. That's harder, but it trains you to recognise <i>which</i> method to use, which is exactly what the exam tests.</p>
+
+  <h2 id="progress">Your progress</h2>
+  <div id="gymstats"></div>
+
+  <h2 id="lab">🧪 Eigenvector visualiser</h2>
+  <p>Type in any 2×2 matrix. Grey arrows are unit vectors; faint blue lines show where the matrix sends each one. <b style="color:#d9822b">Orange</b> arrows are the eigen-directions: they come out along the same line they went in.</p>
+  <div class="lab box">
+    <div class="row">
+      $M = $
+      <input id="ma" type="number" step="0.5" value="4"> <input id="mb" type="number" step="0.5" value="1">
+      <span style="width:8px"></span>
+      <input id="mc" type="number" step="0.5" value="2"> <input id="md" type="number" step="0.5" value="3">
+    </div>
+    <div class="row" style="font-size:13px;color:var(--muted)">Row 1: a, b · Row 2: c, d · Try [[0,1],[1,0]], [[0,−1],[1,0]] (a rotation: no real eigenvectors), [[1,1],[0,1]]</div>
+    <canvas id="cv" width="840" height="840"></canvas>
+    <div class="out" id="out"></div>
+  </div>
+</main>
+</div>
+<script>
+(function () {
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), out = document.getElementById("out");
+  const ids = ["ma", "mb", "mc", "md"].map((i) => document.getElementById(i));
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt = (x) => (Math.abs(x) < 1e-9 ? 0 : Math.round(x * 100) / 100);
+  function arrow(x0, y0, x1, y1, color, w) {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    const a = Math.atan2(y1 - y0, x1 - x0), h = 6 + w * 2;
+    ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - h * Math.cos(a - 0.4), y1 - h * Math.sin(a - 0.4));
+    ctx.lineTo(x1 - h * Math.cos(a + 0.4), y1 - h * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+  }
+  function draw() {
+    const [a, b, c, d] = ids.map((e) => parseFloat(e.value) || 0);
+    const W = cv.width, C = W / 2;
+    ctx.clearRect(0, 0, W, W);
+    const tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det;
+    const maxNorm = Math.max(1, ...Array.from({ length: 36 }, (_, k) => {
+      const t = (k / 36) * 2 * Math.PI, x = Math.cos(t), y = Math.sin(t);
+      return Math.hypot(a * x + b * y, c * x + d * y);
+    }));
+    const S = (W * 0.42) / maxNorm;
+    ctx.strokeStyle = css("--line"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, C); ctx.lineTo(W, C); ctx.moveTo(C, 0); ctx.lineTo(C, W); ctx.stroke();
+    ctx.beginPath(); ctx.arc(C, C, S, 0, 2 * Math.PI); ctx.stroke();
+    for (let k = 0; k < 24; k++) {
+      const t = (k / 24) * 2 * Math.PI, x = Math.cos(t), y = Math.sin(t);
+      const X = a * x + b * y, Y = c * x + d * y;
+      ctx.globalAlpha = 0.35; arrow(C + S * x, C - S * y, C + S * X, C - S * Y, css("--accent"), 1.5);
+      ctx.globalAlpha = 0.6; arrow(C, C, C + S * x, C - S * y, css("--muted"), 1.5);
+    }
+    ctx.globalAlpha = 1;
+    let msg = `trace = ${fmt(tr)}, det = ${fmt(det)} → λ² − (${fmt(tr)})λ + (${fmt(det)}) = 0 → `;
+    if (disc < -1e-9) {
+      msg += `λ = ${fmt(tr / 2)} ± ${fmt(Math.sqrt(-disc) / 2)}i. Complex eigenvalues: no real direction survives unturned.`;
+    } else {
+      const r = Math.sqrt(Math.max(disc, 0));
+      const ls = disc < 1e-9 ? [tr / 2] : [(tr + r) / 2, (tr - r) / 2];
+      const vecs = [];
+      ls.forEach((l) => {
+        const v = Math.abs(b) > 1e-9 ? [b, l - a] : Math.abs(c) > 1e-9 ? [l - d, c] : null;
+        const cands = v ? [v] : (Math.abs(a - d) < 1e-9 ? [[1, 0], [0, 1]] : [Math.abs(l - a) < 1e-9 ? [1, 0] : [0, 1]]);
+        cands.forEach((u) => {
+          const n = Math.hypot(u[0], u[1]); const x = u[0] / n, y = u[1] / n;
+          [1, -1].forEach((s) => arrow(C, C, C + s * S * l * x, C - s * S * l * y, "#d9822b", 4));
+          vecs.push(`(${fmt(x)}, ${fmt(y)}) with λ = ${fmt(l)}`);
+        });
+      });
+      msg += `λ = ${ls.map(fmt).join(" and ")}. Eigenvectors: ${vecs.join("; ")}.`;
+      if (disc < 1e-9 && vecs.length === 1) msg += " Only one eigen-direction: this matrix can't be diagonalised.";
+    }
+    out.textContent = msg;
+  }
+  ids.forEach((e) => e.addEventListener("input", draw));
+  draw();
+})();
+</script>
+</body>
+</html>

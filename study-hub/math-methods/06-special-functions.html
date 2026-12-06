@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Special functions · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-06" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Special functions</h1>
+  <p class="meta">Module 1 · Lesson 06 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Four families that run quantum mechanics</h2>
+    <p>Solve Laplace's or Schrödinger's equation in round shapes and the same few ODEs keep appearing. Their solutions got names:</p>
+    <div class="idea">• <b>Legendre</b> $P_\ell(x)$: the angle part of anything spherical (multipoles, atomic orbitals). <br>• <b>Bessel</b> $J_\nu(x)$: anything cylindrical (a drum, a waveguide, a fibre). <br>• <b>Hermite</b> $H_n(x)$: the quantum harmonic oscillator. <br>• <b>Laguerre</b> $L_n(x)$: the radial part of the hydrogen atom.</div>
+    <p>CSIR doesn't ask you to derive them from scratch. It asks you to <b>recognise</b> them and use a handful of facts: special values, parity, orthogonality, recurrences, generating functions.</p>
+    <p>One method builds all four: the power-series solution. That comes first.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Power-series solutions">
+    <h2>Step 2 · Solving an ODE with a power series</h2>
+    <div class="idea">Put $y = \sum_n a_nx^n$ into the equation. Collect the coefficient of each power $x^n$ and set it to zero. You get a <b>recursion</b>: a rule that gives each $a$ from earlier ones.</div>
+    <div class="example"><span class="tagline">Worked example: $y'' + y = 0$</span>
+      <div class="walk">
+        <div class="ln">$y'' = \sum_n n(n-1)a_nx^{n-2}$. Shift the label so the power is $x^n$: $\ y'' = \sum_n (n+2)(n+1)a_{n+2}x^n$</div>
+        <div class="ln">Coefficient of $x^n$: $(n+2)(n+1)a_{n+2} + a_n = 0$</div>
+        <div class="ln">Recursion: $a_{n+2} = -\dfrac{a_n}{(n+2)(n+1)}$</div>
+        <div class="ln">Start $a_0 = 1$, $a_1 = 0$: $\ a_2 = -\dfrac{1}{2}$, $\ a_4 = -\dfrac{a_2}{4\cdot3} = \dfrac{1}{24}$. That's $1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$: $\cos x$ ✓</div>
+        <div class="ln">Start $a_0 = 0$, $a_1 = 1$: $\ a_3 = -\dfrac16$, $\ a_5 = \dfrac{1}{120}$: $\sin x$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $y' = 2xy$ with $y(0) = 1$. Find the recursion and the first four non-zero terms. Do you recognise the function?
+      <div class="hint">$y' = \sum(n+1)a_{n+1}x^n$ and $2xy = \sum 2a_{n-1}x^n$.</div>
+      <div class="walk">
+        <div class="ln">Match $x^n$: $(n+1)a_{n+1} = 2a_{n-1}$, so $a_{n+1} = \dfrac{2a_{n-1}}{n+1}$</div>
+        <div class="ln">$a_0 = 1$, and $a_1 = 0$ (the $x^0$ equation gives $a_1 = 0$)</div>
+        <div class="ln">$a_2 = \dfrac{2\cdot1}{2} = 1$, $\ a_4 = \dfrac{2\cdot1}{4} = \dfrac12$, $\ a_6 = \dfrac{2\cdot\frac12}{6} = \dfrac16$</div>
+        <div class="ln">$1 + x^2 + \dfrac{x^4}{2} + \dfrac{x^6}{6}$: that's $e^{x^2}$ (put $x^2$ into the $e^u$ series) ✓</div>
+      </div>
+    </div>
+    <div class="remember">Power-series method: put $y = \sum a_nx^n$ in, match each power of $x$, get a recursion for $a_n$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Legendre polynomials">
+    <h2>Step 3 · Legendre's equation and its polynomials</h2>
+    <div class="idea">$$(1 - x^2)y'' - 2xy' + \ell(\ell + 1)y = 0$$ The series gives $\ a_{n+2} = \dfrac{n(n+1) - \ell(\ell+1)}{(n+2)(n+1)}\,a_n$. <br>When $\ell$ is a whole number, the top becomes 0 at $n = \ell$: the series <b>stops</b>, leaving a polynomial $P_\ell(x)$.</div>
+    <div class="box key"><span class="label">The first four (scaled so that $P_\ell(1) = 1$)</span>
+      $P_0 = 1$ &nbsp;·&nbsp; $P_1 = x$ &nbsp;·&nbsp; $P_2 = \tfrac12(3x^2 - 1)$ &nbsp;·&nbsp; $P_3 = \tfrac12(5x^3 - 3x)$ <br>
+      Two facts used constantly: $\ P_\ell(1) = 1$ and $P_\ell(-x) = (-1)^\ell P_\ell(x)$.
+    </div>
+    <div class="example"><span class="tagline">Worked example: build $P_2$ from the recursion</span>
+      <div class="walk">
+        <div class="ln">$\ell = 2$, so $\ell(\ell+1) = 6$. Even series: start with $a_0 = 1$.</div>
+        <div class="ln">$n = 0$: $\ a_2 = \dfrac{0 - 6}{2\cdot1}\cdot1 = -3$</div>
+        <div class="ln">$n = 2$: $\ a_4 = \dfrac{2\cdot3 - 6}{4\cdot3}\cdot a_2 = 0$. The series stops: $y = 1 - 3x^2$</div>
+        <div class="ln">At $x = 1$: $y = -2$. Divide by $-2$ to make it 1: $\ P_2 = \dfrac{3x^2 - 1}{2}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Build $P_3$ the same way (odd series, $a_1 = 1$).
+      <div class="walk">
+        <div class="ln">$\ell(\ell+1) = 12$. $\ n = 1$: $a_3 = \dfrac{1\cdot2 - 12}{3\cdot2}\cdot1 = \dfrac{-10}{6} = -\dfrac53$</div>
+        <div class="ln">$n = 3$: top is $3\cdot4 - 12 = 0$, so it stops. $\ y = x - \dfrac53x^3$</div>
+        <div class="ln">At $x = 1$: $1 - \tfrac53 = -\tfrac23$. Divide by $-\tfrac23$: $\ y = -\tfrac32x + \tfrac52x^3 = \tfrac12(5x^3 - 3x)$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$P_0 = 1$, $P_1 = x$, $P_2 = \frac12(3x^2-1)$, $P_3 = \frac12(5x^3-3x)$. $P_\ell(1) = 1$, $P_\ell(-x) = (-1)^\ell P_\ell(x)$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Rodrigues & generating fn">
+    <h2>Step 4 · Two compact formulas: Rodrigues and the generating function</h2>
+    <div class="idea"><b>Rodrigues:</b> $\ P_\ell(x) = \dfrac{1}{2^\ell\,\ell!}\dfrac{d^\ell}{dx^\ell}(x^2 - 1)^\ell$</div>
+    <div class="idea"><b>Generating function:</b> $\ \dfrac{1}{\sqrt{1 - 2xt + t^2}} = \sum_{\ell=0}^\infty P_\ell(x)\,t^\ell$. <br>Expand the left side in powers of $t$; the coefficient of $t^\ell$ is $P_\ell(x)$.</div>
+    <p class="meta">🔗 Physics: $\dfrac{1}{|\mathbf r - \mathbf r'|} = \dfrac1r\sum_\ell\left(\dfrac{r'}{r}\right)^\ell P_\ell(\cos\theta)$. That is the multipole expansion (EM module).</p>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">Rodrigues, $\ell = 2$: $(x^2 - 1)^2 = x^4 - 2x^2 + 1$</div>
+        <div class="ln">Differentiate twice: $4x^3 - 4x$, then $12x^2 - 4$</div>
+        <div class="ln">Divide by $2^2\cdot2! = 8$: $\ \dfrac{12x^2 - 4}{8} = \dfrac{3x^2 - 1}{2}$ ✓</div>
+        <div class="ln">Generating function at $x = 1$: $\dfrac{1}{\sqrt{(1 - t)^2}} = \dfrac{1}{1 - t} = 1 + t + t^2 + \dots$. Every coefficient is 1, so $P_\ell(1) = 1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use the generating function at $x = 0$ to find $P_0(0)$, $P_1(0)$, $P_2(0)$, $P_4(0)$.
+      <div class="hint">At $x = 0$ the left side is $(1 + t^2)^{-1/2}$. Use the binomial series with $n = -\tfrac12$ and $u = t^2$.</div>
+      <div class="walk">
+        <div class="ln">$(1 + u)^{-1/2} = 1 - \tfrac12u + \dfrac{(-\frac12)(-\frac32)}{2}u^2 = 1 - \tfrac12u + \tfrac38u^2$</div>
+        <div class="ln">With $u = t^2$: $\ 1 - \tfrac12t^2 + \tfrac38t^4$</div>
+        <div class="ln">So $P_0(0) = 1$, $P_1(0) = 0$, $P_2(0) = -\tfrac12$, $P_4(0) = \tfrac38$</div>
+        <div class="ln">Check $P_2(0)$ with step 3: $\tfrac12(0 - 1) = -\tfrac12$ ✓. (All odd $P_\ell(0) = 0$: odd functions.)</div>
+      </div>
+    </div>
+    <div class="remember">$(1 - 2xt + t^2)^{-1/2} = \sum P_\ell(x)t^\ell$. Put in a special $x$ and read off coefficients.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Orthogonality">
+    <h2>Step 5 · Orthogonality, and expanding in Legendre polynomials</h2>
+    <div class="idea">$$\int_{-1}^{1}P_\ell(x)P_m(x)\,dx = \frac{2}{2\ell+1}\,\delta_{\ell m}$$ Different $P$'s are "perpendicular", like the unit vectors $\hat i, \hat j, \hat k$. So any polynomial can be written as a sum of $P$'s.</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$\int_{-1}^1 P_1P_1\,dx = \int_{-1}^1x^2dx = \dfrac{2}{3}$, and $\dfrac{2}{2\cdot1+1} = \dfrac23$ ✓</div>
+        <div class="ln">$\int_{-1}^1 P_0P_2\,dx = \dfrac12\int_{-1}^1(3x^2 - 1)dx = \dfrac12(2 - 2) = 0$ ✓</div>
+        <div class="ln">Expand $x^2$: from $P_2 = \tfrac12(3x^2 - 1)$, solve for $x^2$: $\ 3x^2 = 2P_2 + 1$</div>
+        <div class="ln">$x^2 = \tfrac23P_2 + \tfrac13P_0$. Check at $x = 1$: $\tfrac23 + \tfrac13 = 1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Expand $x^3$ in Legendre polynomials. &nbsp; (b) Find $\int_{-1}^1x^2P_2(x)\,dx$ without multiplying out.
+      <div class="walk">
+        <div class="ln">(a) $P_3 = \tfrac12(5x^3 - 3x)$, so $5x^3 = 2P_3 + 3x$, giving $x^3 = \tfrac25P_3 + \tfrac35P_1$</div>
+        <div class="ln">(b) $x^2 = \tfrac23P_2 + \tfrac13P_0$. The $P_0$ part integrates against $P_2$ to 0.</div>
+        <div class="ln">(b) $\tfrac23\int P_2^2\,dx = \tfrac23\cdot\dfrac{2}{5} = \dfrac{4}{15}$</div>
+        <div class="ln">(b) Direct check: $\tfrac12\int(3x^4 - x^2)dx = \tfrac12\left(\tfrac65 - \tfrac23\right) = \tfrac12\cdot\tfrac{8}{15} = \tfrac{4}{15}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$\int_{-1}^1P_\ell P_m\,dx = \frac{2}{2\ell+1}\delta_{\ell m}$. $\ x^2 = \frac23P_2 + \frac13P_0$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Gram–Schmidt">
+    <h2>Step 6 · Building orthonormal polynomials on any interval</h2>
+    <div class="idea">To get orthonormal polynomials $p_0, p_1, \dots$ on $[a, b]$ (Gram–Schmidt): <br>• $p_0$ = a constant $c$, with $\int_a^b c^2dx = 1$; <br>• $p_1 = k(x - \text{midpoint})$: centring it makes it orthogonal to the constant; then fix $k$ with $\int_a^b p_1^2\,dx = 1$.</div>
+    <div class="example"><span class="tagline">Worked example: on $[0, 2]$</span>
+      <div class="walk">
+        <div class="ln">$p_0$: $\int_0^2c^2dx = 2c^2 = 1$, so $c = \dfrac{1}{\sqrt2}$</div>
+        <div class="ln">$p_1 = k(x - 1)$: $\ \int_0^2(x - 1)\,dx = 0$ ✓ (orthogonal to $p_0$)</div>
+        <div class="ln">$\int_0^2k^2(x - 1)^2dx = k^2\left[\dfrac{(x-1)^3}{3}\right]_0^2 = k^2\left(\dfrac13 + \dfrac13\right) = \dfrac{2k^2}{3}$</div>
+        <div class="ln">$\dfrac{2k^2}{3} = 1$, so $k = \sqrt{\tfrac32}$. $\ p_1 = \sqrt{\tfrac32}(x - 1)$ (or minus that; both work)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Do the same on $[0, 1]$.
+      <div class="walk">
+        <div class="ln">$p_0$: $\int_0^1c^2dx = c^2 = 1$, so $p_0 = 1$</div>
+        <div class="ln">$p_1 = k(x - \tfrac12)$: $\ \int_0^1(x - \tfrac12)^2dx = \left[\dfrac{(x - \frac12)^3}{3}\right]_0^1 = \dfrac{1}{24} + \dfrac{1}{24} = \dfrac{1}{12}$</div>
+        <div class="ln">$\dfrac{k^2}{12} = 1$, $k = \sqrt{12} = 2\sqrt3$. $\ p_1 = 2\sqrt3(x - \tfrac12) = \sqrt3(2x - 1)$</div>
+      </div>
+    </div>
+    <div class="remember">Orthonormal on $[a,b]$: $p_0 = 1/\sqrt{b - a}$; $p_1 \propto (x - \text{midpoint})$, scaled so $\int p_1^2 = 1$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Bessel functions">
+    <h2>Step 7 · Bessel's equation and $J_\nu$</h2>
+    <div class="idea">$$x^2y'' + xy' + (x^2 - \nu^2)y = 0$$ A plain power series fails here, so try $y = \sum a_nx^{n+s}$ (the <b>Frobenius</b> method). The lowest power forces $s = \pm\nu$. The solution that stays finite at $x = 0$ is $$J_\nu(x) = \sum_{n=0}^\infty\frac{(-1)^n}{n!\,\Gamma(n + \nu + 1)}\left(\frac x2\right)^{2n+\nu}$$</div>
+    <div class="example"><span class="tagline">Worked example: where $s = \pm\nu$ comes from, and the first terms of $J_0$</span>
+      <div class="walk">
+        <div class="ln">Lowest term $x^s$: $\ x^2y'' \to s(s-1)x^s$, $\ xy' \to sx^s$, $\ -\nu^2y \to -\nu^2x^s$ (the $x^2y$ term is two powers higher)</div>
+        <div class="ln">$s(s - 1) + s - \nu^2 = s^2 - \nu^2 = 0$, so $s = \pm\nu$</div>
+        <div class="ln">$J_0$, $n = 0$: $\dfrac{1}{0!\,\Gamma(1)} = 1$</div>
+        <div class="ln">$n = 1$: $\dfrac{-1}{1!\,\Gamma(2)}\left(\dfrac x2\right)^2 = -\dfrac{x^2}{4}$. $\ n = 2$: $\dfrac{1}{2!\,\Gamma(3)}\left(\dfrac x2\right)^4 = \dfrac{x^4}{4\cdot16} = \dfrac{x^4}{64}$</div>
+        <div class="ln">$J_0(x) = 1 - \dfrac{x^2}{4} + \dfrac{x^4}{64} - \dots$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) First two terms of $J_1$. &nbsp; (b) Check that $J_0' = -J_1$ for those terms.
+      <div class="walk">
+        <div class="ln">(a) $n = 0$: $\dfrac{1}{0!\,\Gamma(2)}\cdot\dfrac x2 = \dfrac x2$. $\ n = 1$: $\dfrac{-1}{1!\,\Gamma(3)}\left(\dfrac x2\right)^3 = -\dfrac{x^3}{2\cdot8} = -\dfrac{x^3}{16}$</div>
+        <div class="ln">(a) $J_1 = \dfrac x2 - \dfrac{x^3}{16} + \dots$</div>
+        <div class="ln">(b) $J_0' = -\dfrac{2x}{4} + \dfrac{4x^3}{64} = -\dfrac x2 + \dfrac{x^3}{16} = -J_1$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Bessel: $x^2y'' + xy' + (x^2 - \nu^2)y = 0$. Frobenius gives $s = \pm\nu$. $J_0 = 1 - x^2/4 + \dots$, $J_0' = -J_1$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Bessel: shape & recursions">
+    <h2>Step 8 · What Bessel functions look like, and their recursions</h2>
+    <div class="idea">Shape: like a cosine whose wiggles shrink slowly, as $1/\sqrt x$: $$J_\nu(x) \approx \sqrt{\frac{2}{\pi x}}\cos\!\left(x - \frac{\nu\pi}{2} - \frac\pi4\right)\quad\text{(large } x)$$ $J_0(0) = 1$; $J_\nu(0) = 0$ for $\nu &gt; 0$. Zeros of $J_0$: $2.405,\ 5.520,\ 8.654$. They are <b>not</b> evenly spaced at first.</div>
+    <div class="idea">Recursion: $\ J_{\nu-1}(x) + J_{\nu+1}(x) = \dfrac{2\nu}{x}J_\nu(x)$</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$J_2$ from $J_0$ and $J_1$: put $\nu = 1$. $\ J_0 + J_2 = \dfrac2xJ_1$, so $J_2 = \dfrac2xJ_1 - J_0$</div>
+        <div class="ln">Drum: the modes of a circular drum of radius $a$ vibrate as $J_0(kr)$ with $J_0(ka) = 0$ (rim fixed). So $ka = 2.405, 5.520, \dots$</div>
+        <div class="ln">Lowest frequency $\propto 2.405/a$. Halve the radius and the pitch doubles.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $J_{1/2}(x) = \sqrt{\dfrac{2}{\pi x}}\sin x$. Check it against the series for small $x$. (Use $\Gamma(\tfrac32) = \tfrac{\sqrt\pi}{2}$.)
+      <div class="walk">
+        <div class="ln">Formula, small $x$: $\sin x \approx x$, so $\sqrt{\dfrac{2}{\pi x}}\cdot x = \sqrt{\dfrac{2x}{\pi}}$</div>
+        <div class="ln">Series, $n = 0$, $\nu = \tfrac12$: $\ \dfrac{1}{\Gamma(\frac32)}\left(\dfrac x2\right)^{1/2} = \dfrac{2}{\sqrt\pi}\cdot\dfrac{\sqrt x}{\sqrt2} = \dfrac{\sqrt2\sqrt x}{\sqrt\pi} = \sqrt{\dfrac{2x}{\pi}}$ ✓</div>
+        <div class="ln">Half-integer Bessel functions are plain sines and cosines over $\sqrt x$. In QM they are the "spherical Bessel" functions.</div>
+      </div>
+    </div>
+    <div class="remember">$J_\nu$: decaying wiggle $\sim\sqrt{2/\pi x}\cos(\dots)$. $J_0(0) = 1$, first zero 2.405. $J_{\nu-1} + J_{\nu+1} = (2\nu/x)J_\nu$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Hermite polynomials">
+    <h2>Step 9 · Hermite polynomials (the quantum oscillator)</h2>
+    <div class="idea">Equation: $y'' - 2xy' + 2ny = 0$. Recursion: $$H_{n+1} = 2xH_n - 2nH_{n-1},\qquad H_0 = 1,\ H_1 = 2x$$ Orthogonal with weight $e^{-x^2}$: $\ \int_{-\infty}^\infty H_mH_ne^{-x^2}dx = 2^nn!\sqrt\pi\,\delta_{mn}$. Parity: $H_n(-x) = (-1)^nH_n(x)$.</div>
+    <p class="meta">🔗 QM: the oscillator's $n$-th state is $\psi_n \propto H_n(\xi)\,e^{-\xi^2/2}$, with $n$ nodes and parity $(-1)^n$.</p>
+    <div class="example"><span class="tagline">Worked example: build $H_2$ and $H_3$</span>
+      <div class="walk">
+        <div class="ln">$n = 1$: $\ H_2 = 2x\cdot H_1 - 2\cdot1\cdot H_0 = 2x\cdot2x - 2 = 4x^2 - 2$</div>
+        <div class="ln">$n = 2$: $\ H_3 = 2x(4x^2 - 2) - 2\cdot2\cdot2x = 8x^3 - 4x - 8x = 8x^3 - 12x$</div>
+        <div class="ln">Check with the generating function $e^{2xt - t^2} = \sum H_n\dfrac{t^n}{n!}$: the $t^2$ terms are $\dfrac{(2xt)^2}{2} - t^2 = (2x^2 - 1)t^2$, so $\dfrac{H_2}{2!} = 2x^2 - 1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Find $H_4$. &nbsp; (b) Check the norm formula for $n = 1$: $\int_{-\infty}^\infty H_1^2e^{-x^2}dx$.
+      <div class="walk">
+        <div class="ln">(a) $H_4 = 2x(8x^3 - 12x) - 2\cdot3(4x^2 - 2) = 16x^4 - 24x^2 - 24x^2 + 12 = 16x^4 - 48x^2 + 12$</div>
+        <div class="ln">(b) $\int 4x^2e^{-x^2}dx = 4\cdot\dfrac{\sqrt\pi}{2} = 2\sqrt\pi$ <span class="why">lesson 04, step 10, with a = 1</span></div>
+        <div class="ln">(b) Formula: $2^1\cdot1!\cdot\sqrt\pi = 2\sqrt\pi$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$H_{n+1} = 2xH_n - 2nH_{n-1}$; $H_0 = 1$, $H_1 = 2x$, $H_2 = 4x^2 - 2$. Weight $e^{-x^2}$, norm $2^nn!\sqrt\pi$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Laguerre polynomials">
+    <h2>Step 10 · Laguerre polynomials (the hydrogen atom)</h2>
+    <div class="idea">Equation: $xy'' + (1 - x)y' + ny = 0$. <br>$L_0 = 1$, $\ L_1 = 1 - x$, $\ L_2 = \tfrac12(x^2 - 4x + 2)$. <br>Orthonormal on $[0, \infty)$ with weight $e^{-x}$: $\ \int_0^\infty L_mL_ne^{-x}dx = \delta_{mn}$.</div>
+    <p class="meta">These integrals are all Gamma integrals from lesson 04: $\int_0^\infty x^ke^{-x}dx = k!$.</p>
+    <div class="example"><span class="tagline">Worked example: check $L_0 \perp L_1$, and that $L_2$ solves the equation</span>
+      <div class="walk">
+        <div class="ln">$\int_0^\infty(1 - x)e^{-x}dx = 0! - 1! = 1 - 1 = 0$ ✓</div>
+        <div class="ln">$L_2$: $y' = x - 2$, $y'' = 1$, $n = 2$</div>
+        <div class="ln">$x\cdot1 + (1 - x)(x - 2) + 2\cdot\tfrac12(x^2 - 4x + 2)$</div>
+        <div class="ln">$= x + (3x - x^2 - 2) + (x^2 - 4x + 2) = 0$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\int_0^\infty L_1^2e^{-x}dx$ &nbsp; (b) $\int_0^\infty L_0L_2e^{-x}dx$
+      <div class="walk">
+        <div class="ln">(a) $(1 - x)^2 = 1 - 2x + x^2$: $\ 0! - 2\cdot1! + 2! = 1 - 2 + 2 = 1$ ✓ (normalised)</div>
+        <div class="ln">(b) $\tfrac12(2! - 4\cdot1! + 2\cdot0!) = \tfrac12(2 - 4 + 2) = 0$ ✓ (orthogonal)</div>
+      </div>
+    </div>
+    <div class="remember">$L_0 = 1$, $L_1 = 1 - x$. Orthonormal on $[0,\infty)$ with weight $e^{-x}$; use $\int_0^\infty x^ke^{-x} = k!$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="The big picture">
+    <h2>Step 11 · The big picture: one table to remember</h2>
+    <div class="idea">All four families are <b>eigenfunctions of Hermitian operators</b> (lesson 02, but for functions). That's why they're orthogonal, with real eigenvalues. Each comes with its own interval and weight.</div>
+    <div class="box key"><span class="label">The table</span>
+      <b>Legendre</b> $P_\ell$: $[-1, 1]$, weight 1 · angles in spherical problems <br>
+      <b>Bessel</b> $J_\nu(kx)$: $[0, a]$, weight $x$ · cylinders, drums, waveguides <br>
+      <b>Hermite</b> $H_n$: $(-\infty, \infty)$, weight $e^{-x^2}$ · harmonic oscillator <br>
+      <b>Laguerre</b> $L_n$: $[0, \infty)$, weight $e^{-x}$ · hydrogen radial functions
+    </div>
+    <div class="example"><span class="tagline">Worked example: which family?</span>
+      <div class="walk">
+        <div class="ln">Potential of a charged sphere whose surface charge varies like $\cos^2\theta$ → Legendre ($\cos^2\theta = \tfrac23P_2 + \tfrac13P_0$, step 5)</div>
+        <div class="ln">Electron in a cylindrical box → Bessel</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: which family?</span>
+      (a) An atom held in a laser trap, $V \propto x^2$. &nbsp; (b) The radial wave function of hydrogen. &nbsp; (c) The sound modes of a tabla's skin.
+      <div class="walk">
+        <div class="ln">(a) Hermite (harmonic potential)</div>
+        <div class="ln">(b) Laguerre</div>
+        <div class="ln">(c) Bessel (circular membrane)</div>
+      </div>
+    </div>
+    <div class="remember">Legendre: angles, $[-1,1]$. Bessel: cylinders, weight $x$. Hermite: oscillator, $e^{-x^2}$. Laguerre: hydrogen, $e^{-x}$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Beta function">
+    <h2>Step 12 · The Beta function</h2>
+    <div class="idea">$$B(p, q) = \int_0^1t^{p-1}(1 - t)^{q-1}dt = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p + q)}$$ Trig form: $\ \displaystyle\int_0^{\pi/2}\sin^m\theta\cos^n\theta\,d\theta = \tfrac12B\!\left(\tfrac{m+1}{2}, \tfrac{n+1}{2}\right)$</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$\int_0^1x^2(1 - x)^3dx = B(3, 4) = \dfrac{2!\,3!}{6!} = \dfrac{12}{720} = \dfrac{1}{60}$ <span class="why">powers 2 and 3 mean p = 3, q = 4</span></div>
+        <div class="ln">$\int_0^{\pi/2}\sin^2\theta\,d\theta$: $m = 2$, $n = 0$: $\ \tfrac12B(\tfrac32, \tfrac12) = \tfrac12\cdot\dfrac{\Gamma(\frac32)\Gamma(\frac12)}{\Gamma(2)}$</div>
+        <div class="ln">$= \tfrac12\cdot\dfrac{\frac{\sqrt\pi}{2}\cdot\sqrt\pi}{1} = \dfrac\pi4$ ✓ (the average of $\sin^2$ is ½, times length $\pi/2$)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\int_0^1x(1 - x)^4dx$ &nbsp; (b) $\int_0^{\pi/2}\sin^3\theta\cos\theta\,d\theta$
+      <div class="walk">
+        <div class="ln">(a) $B(2, 5) = \dfrac{1!\,4!}{6!} = \dfrac{24}{720} = \dfrac{1}{30}$</div>
+        <div class="ln">(a) Check with $u = 1 - x$: $\int_0^1(1 - u)u^4du = \tfrac15 - \tfrac16 = \tfrac{1}{30}$ ✓</div>
+        <div class="ln">(b) $\tfrac12B(2, 1) = \tfrac12\cdot\dfrac{1!\cdot0!}{2!} = \tfrac14$. Check: $\left[\tfrac{\sin^4\theta}{4}\right]_0^{\pi/2} = \tfrac14$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$\int_0^1x^a(1-x)^bdx = \dfrac{a!\,b!}{(a+b+1)!}$. $\ B(p,q) = \Gamma(p)\Gamma(q)/\Gamma(p+q)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Real exam questions">
+    <h2>Step 13 · Four real CSIR questions</h2>
+    <p class="meta">From the Upkar solved papers. The book's answers agree with the ones below (with one misprint, explained).</p>
+
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q35</span>
+      Given $\sum_{n=0}^\infty P_n(x)t^n = (1 - 2xt + t^2)^{-1/2}$ for $|t| &lt; 1$, the value of $P_5(-1)$ is: (A) 0.26 (B) 1 (C) 0.5 (D) −1
+      <div class="walk">
+        <div class="ln">$x = -1$: $(1 + 2t + t^2)^{-1/2} = \dfrac{1}{1 + t} = 1 - t + t^2 - t^3 + t^4 - t^5 + \dots$</div>
+        <div class="ln">Coefficient of $t^5$: $-1$. <b>(D).</b> (Or: $P_5(-1) = (-1)^5P_5(1) = -1$.)</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q22</span>
+      A graph of $f(x)$ for $0 \le x \le 10$: it starts at 1, crosses zero near 2.4, dips to about −0.4 near 3.8, rises to about +0.3 near 7, then falls again. It's best described by: (A) $J_0(x)$ (B) $\cos x$ (C) $e^{-x}\cos x$ (D) $\frac1x\cos x$
+      <div class="walk">
+        <div class="ln">(D) is infinite at $x = 0$, but the graph starts at 1. ✗</div>
+        <div class="ln">(B) and (C) first cross zero at $\pi/2 \approx 1.57$, not 2.4. ✗ (And (B) never shrinks.)</div>
+        <div class="ln">(C) also dies too fast: at $x = 7$, $e^{-7} \approx 0.001$, not 0.3.</div>
+        <div class="ln">Starts at 1, first zero 2.405, wiggles shrinking slowly: <b>(A)</b> $J_0$.</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q54</span>
+      $f(x) = \displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{n!\,(n+1)!}\left(\frac x2\right)^{2n+1}$ satisfies: (A) $x^2f'' + xf' + (x^2 + 1)f = 0$ (B) $x^2f'' + 2xf' + (x^2 - 1)f = 0$ (C) $x^2f'' + xf' + (x^2 - 1)f = 0$ (D) $x^2f'' - xf' + (x^2 - 1)f = 0$
+      <div class="hint">Compare with the $J_\nu$ series in step 7. Which $\nu$ gives $(n+1)!$ and the power $2n+1$?</div>
+      <div class="walk">
+        <div class="ln">$\Gamma(n + \nu + 1) = (n + 1)!$ and power $2n + \nu = 2n + 1$: both say $\nu = 1$. So $f = J_1$.</div>
+        <div class="ln">Bessel's equation with $\nu = 1$: $\ x^2f'' + xf' + (x^2 - 1)f = 0$. <b>(C).</b></div>
+        <div class="ln">Exam shortcut without recognising it: $f \approx x/2$ for small $x$. Put $f = x/2$ in (C): $0 + \tfrac x2 + (x^2 - 1)\tfrac x2 = \tfrac{x^3}{2}$. The lowest power cancels. In (A), (B), (D) the $x^1$ terms don't cancel. Only (C) survives.</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ 2011, Part B, Q21</span>
+      $p_n(x)$ is a real polynomial of degree $n$ on $2 \le x \le 4$, with $\int_2^4p_np_m\,dx = \delta_{nm}$. Then: (A) $p_0 = \frac{1}{\sqrt2}$, $p_1 = \sqrt{\frac32}(-3 - x)$ (B) $p_0 = \frac{1}{\sqrt2}$, $p_1 = \sqrt3(3 + x)$ (C) $p_0 = \frac12$, $p_1 = \sqrt{\frac32}(3 - x)$ (D) $p_0 = \frac12$, $p_1 = \sqrt{\frac32}(3 - x)$
+      <div class="hint">It's step 6's worked example, moved from [0, 2] to [2, 4].</div>
+      <div class="walk">
+        <div class="ln">$p_0$: $\int_2^4c^2dx = 2c^2 = 1$, so $p_0 = \dfrac{1}{\sqrt2}$</div>
+        <div class="ln">$p_1 = k(x - 3)$ (centred on the midpoint 3); $\ \int_2^4(x - 3)^2dx = \tfrac13 + \tfrac13 = \tfrac23$, so $k = \sqrt{\tfrac32}$</div>
+        <div class="ln">Correct pair: $p_0 = \dfrac{1}{\sqrt2}$, $\ p_1 = \sqrt{\tfrac32}(3 - x)$ (the sign of $p_1$ is free)</div>
+        <div class="ln">⚠️ Honest note: no printed option matches exactly. (A) has the right $p_0$ but $(-3 - x)$, which isn't orthogonal to a constant on [2, 4]. (C) and (D) are printed identically, with $p_0 = \tfrac12$, which isn't normalised ($\int_2^4\tfrac14dx = \tfrac12$).</div>
+        <div class="ln">The book's answer is <b>(D)</b>, and its own working uses $p_0 = 1/\sqrt2$, $p_1 = \sqrt{3/2}(3 - x)$. So (D) was misprinted. Lesson: trust your derivation and pick the option closest to it.</div>
+      </div>
+    </div>
+    <div class="remember">Exam reflex: Legendre value at ±1 → $P_\ell(\pm1) = (\pm1)^\ell$. Series with $n!\,(n+\nu)!$ and $(x/2)^{2n+\nu}$ → $J_\nu$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) $P_2(x)$, and $P_2(-1)$. &nbsp; (2) $H_2(x)$ from the recursion.
+      <div class="walk">
+        <div class="ln">(1) $P_2 = \tfrac12(3x^2 - 1)$; $\ P_2(-1) = \tfrac12(3 - 1) = 1$ (even, so same as at $+1$)</div>
+        <div class="ln">(2) $H_2 = 2x\cdot2x - 2\cdot1\cdot1 = 4x^2 - 2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Write $3x^2 + x$ in Legendre polynomials. &nbsp; (4) $\int_0^1x^3(1 - x)^2dx$ &nbsp; (5) $\int_{-\infty}^\infty H_2(x)^2e^{-x^2}dx$
+      <div class="walk">
+        <div class="ln">(3) $3x^2 = 2P_2 + P_0$ (step 5, times 3) and $x = P_1$: $\ 3x^2 + x = 2P_2 + P_1 + P_0$</div>
+        <div class="ln">(3) Check at $x = 1$: left $= 4$; right $= 2 + 1 + 1 = 4$ ✓</div>
+        <div class="ln">(4) $B(4, 3) = \dfrac{3!\,2!}{6!} = \dfrac{12}{720} = \dfrac{1}{60}$</div>
+        <div class="ln">(5) $2^2\cdot2!\cdot\sqrt\pi = 8\sqrt\pi$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (6) Use the generating function to prove $P_\ell(-x) = (-1)^\ell P_\ell(x)$. &nbsp; (7) For whole-number $\nu = n$, why isn't $J_{-n}$ a second, independent solution?
+      <div class="walk">
+        <div class="ln">(6) Change $x \to -x$ and $t \to -t$ together: $1 - 2xt + t^2$ is unchanged.</div>
+        <div class="ln">(6) So $\sum P_\ell(-x)(-t)^\ell = \sum P_\ell(x)t^\ell$. Match powers of $t$: $(-1)^\ell P_\ell(-x) = P_\ell(x)$ ✓</div>
+        <div class="ln">(7) For $\nu = -n$, the first terms have $\Gamma(\text{0 or a negative integer})$ in the bottom, which is infinite, so those terms vanish. What's left is $(-1)^nJ_n$: the same function.</div>
+        <div class="ln">(7) The true second solution is $Y_n$ (the Neumann function), which blows up at $x = 0$. Physics usually throws it away for that reason.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why does the Legendre series stop and become a polynomial?</li>
+      <li>How do you get special values like $P_\ell(1)$ or $P_\ell(0)$ quickly?</li>
+      <li>For each of Legendre, Bessel, Hermite and Laguerre: one place in physics where it appears.</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. The recursion has $n(n+1) - \ell(\ell+1)$ on top. For whole $\ell$ it hits 0 at $n = \ell$, so every later coefficient is 0.</div>
+        <div class="ln">2. Put that $x$ into the generating function, expand in $t$, read the coefficient of $t^\ell$.</div>
+        <div class="ln">3. Legendre: multipoles and orbitals. Bessel: drums and waveguides. Hermite: the quantum oscillator. Laguerre: hydrogen's radial functions.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Legendre values, Legendre expansions, Hermite polynomials, Beta integrals).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 06 complete</h2>
+    <p>You can now recognise the four families that quantum mechanics is built from. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 13 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['math-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+// Matrix Gym: endless generated problems with step-by-step solutions.
+(() => {
+  const R = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const p = (x) => (x < 0 ? `(${x})` : `${x}`); // bracket negatives
+  const pm = (M) => `\\begin{pmatrix} ${M.map((r) => r.join(" & ")).join(" \\\\ ")} \\end{pmatrix}`;
+  const vec = (v) => `(${v.join(",\\ ")})`;
+  const frac = (n, d) => {
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d); n /= g; d /= g;
+    if (d === 1) return `${n}`;
+    return `${n < 0 ? "-" : ""}\\tfrac{${Math.abs(n)}}{${d}}`;
+  };
+  const det2 = (M) => M[0][0] * M[1][1] - M[0][1] * M[1][0];
+  const mul = (M, v) => M.map((r) => r.reduce((s, x, j) => s + x * v[j], 0));
+  const norm = (v) => {
+    const g = gcd(v[0], v[1]); let w = v.map((x) => x / g);
+    if (w[0] < 0 || (w[0] === 0 && w[1] < 0)) w = w.map((x) => -x);
+    return w;
+  };
+  const term = (c, x, first) => { // coefficient c on variable x, written nicely
+    if (c === 0) return "";
+    const s = c < 0 ? "-" : first ? "" : "+";
+    const a = Math.abs(c) === 1 ? "" : Math.abs(c);
+    return ` ${s} ${a}${x}`;
+  };
+  const eqn = (a, b) => `${term(a, "x", true)}${term(b, "y", !a)} = 0`;
+  const poly = (t, d) => { // λ² − tλ + d
+    let s = "\\lambda^2";
+    if (t !== 0) s += ` ${t > 0 ? "-" : "+"} ${Math.abs(t) === 1 ? "" : Math.abs(t)}\\lambda`;
+    if (d !== 0) s += ` ${d > 0 ? "+" : "-"} ${Math.abs(d)}`;
+    return s;
+  };
+  const fac = (l) => (l === 0 ? "\\lambda" : `(\\lambda ${l > 0 ? "-" : "+"} ${Math.abs(l)})`);
+
+  // A 2×2 integer matrix with chosen integer eigenvalues: M = P·D·P⁻¹ with det P = 1.
+  const PS = [[[1,1],[0,1]],[[1,0],[1,1]],[[1,1],[1,2]],[[2,1],[1,1]],[[1,2],[1,3]],[[1,-1],[1,0]],[[2,3],[1,2]],[[1,0],[2,1]],[[1,2],[0,1]],[[3,1],[2,1]],[[1,1],[-1,0]],[[1,-1],[0,1]]];
+  function eigenMatrix() {
+    for (;;) {
+      const l1 = R(-3, 6); let l2 = R(-3, 6); if (l2 === l1) continue;
+      const P = pick(PS); const [[a, b], [c, d]] = P; const Pi = [[d, -b], [-c, a]];
+      const PD = [[a * l1, b * l2], [c * l1, d * l2]];
+      const M = [[PD[0][0] * Pi[0][0] + PD[0][1] * Pi[1][0], PD[0][0] * Pi[0][1] + PD[0][1] * Pi[1][1]],
+                 [PD[1][0] * Pi[0][0] + PD[1][1] * Pi[1][0], PD[1][0] * Pi[0][1] + PD[1][1] * Pi[1][1]]];
+      if (Math.max(...M.flat().map(Math.abs)) <= 9) return { M, ls: [Math.max(l1, l2), Math.min(l1, l2)], P };
+    }
+  }
+  function eigvecSteps(M, l) {
+    const A = [[M[0][0] - l, M[0][1]], [M[1][0], M[1][1] - l]];
+    const steps = [`For $\\lambda = ${l}$: $M - ${p(l)}I = ${pm(A)}$`];
+    let v, row;
+    if (A[0][0] !== 0 || A[0][1] !== 0) { v = [A[0][1], -A[0][0]]; row = 1; }
+    else { v = [A[1][1], -A[1][0]]; row = 2; }
+    const r = A[row - 1];
+    v = norm(v);
+    steps.push(`Row ${row} says $${eqn(r[0], r[1])}$`);
+    steps.push(`A solution: $\\mathbf v = ${vec(v)}$ <span class="why">Check: ${p(r[0])}·${p(v[0])} + ${p(r[1])}·${p(v[1])} = 0 ✓</span>`);
+    const Mv = mul(M, v);
+    steps.push(`Check: $M${vec(v)} = ${vec(Mv)} = ${l}\\cdot${vec(v)}$ ✓`);
+    return { steps, v };
+  }
+
+  const GEN = {
+    matvec: { name: "Matrix × vector", make() {
+      const M = [[R(-4, 5), R(-4, 5)], [R(-4, 5), R(-4, 5)]], v = [R(-3, 3), R(-3, 3)];
+      const out = mul(M, v);
+      return { prompt: `$$${pm(M)}\\begin{pmatrix} ${v[0]} \\\\ ${v[1]} \\end{pmatrix} = \\;?$$`, steps: [
+        `Top (row 1): $${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])} = ${out[0]}$`,
+        `Bottom (row 2): $${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])} = ${out[1]}$`,
+        `Answer: $\\begin{pmatrix} ${out[0]} \\\\ ${out[1]} \\end{pmatrix}$`] };
+    } },
+    trace: { name: "Trace", make() {
+      const n = pick([2, 3, 3]); const M = Array.from({ length: n }, () => Array.from({ length: n }, () => R(-6, 9)));
+      const d = M.map((r, i) => r[i]); const t = d.reduce((a, b) => a + b, 0);
+      return { prompt: `Find the trace of $$${pm(M)}$$`, steps: [
+        `Diagonal entries: $${d.join(",\\ ")}$`, `Sum: $${d.map(p).join(" + ")} = ${t}$`, `$\\operatorname{tr} = ${t}$`] };
+    } },
+    det2: { name: "Determinant 2×2", make() {
+      const M = [[R(-5, 7), R(-5, 7)], [R(-5, 7), R(-5, 7)]]; const ad = M[0][0] * M[1][1], bc = M[0][1] * M[1][0];
+      return { prompt: `$$\\det${pm(M)} = \\;?$$`, steps: [
+        `$ad = ${M[0][0]}\\cdot${p(M[1][1])} = ${ad}$`, `$bc = ${M[0][1]}\\cdot${p(M[1][0])} = ${bc}$`,
+        `$\\det = ad - bc = ${ad} - ${p(bc)} = ${ad - bc}$`] };
+    } },
+    det3: { name: "Determinant 3×3", make() {
+      const M = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => (Math.random() < 0.25 ? 0 : R(-3, 4))));
+      const [[a, b, c], [d, e, f], [g, h, i]] = M;
+      const m1 = e * i - f * h, m2 = d * i - f * g, m3 = d * h - e * g;
+      const tot = a * m1 - b * m2 + c * m3;
+      return { prompt: `$$\\det${pm(M)} = \\;?$$`, steps: [
+        `Signs along the top row: $+${p(a)},\\ -${p(b)},\\ +${p(c)}$`,
+        `Entry $${a}$: minor $\\det${pm([[e, f], [h, i]])} = ${e * i} - ${p(f * h)} = ${m1}$. Contribution: $+${p(a)}\\cdot${p(m1)} = ${a * m1}$`,
+        `Entry $${b}$: minor $\\det${pm([[d, f], [g, i]])} = ${d * i} - ${p(f * g)} = ${m2}$. Contribution: $-${p(b)}\\cdot${p(m2)} = ${-b * m2}$`,
+        `Entry $${c}$: minor $\\det${pm([[d, e], [g, h]])} = ${d * h} - ${p(e * g)} = ${m3}$. Contribution: $+${p(c)}\\cdot${p(m3)} = ${c * m3}$`,
+        `Total: $${a * m1} + ${p(-b * m2)} + ${p(c * m3)} = ${tot}$`] };
+    } },
+    check: { name: "Is it an eigenvector?", make() {
+      const { M, ls } = eigenMatrix();
+      let v, isEig = Math.random() < 0.5, l;
+      if (isEig) { l = pick(ls); v = eigvecSteps(M, l).v; if (Math.random() < 0.4) v = v.map((x) => -x); }
+      else { do { v = [R(-2, 3), R(-2, 3)]; const w = mul(M, v); if ((v[0] || v[1]) && w[0] * v[1] - w[1] * v[0] !== 0) break; } while (true); }
+      const w = mul(M, v);
+      const steps = [`Multiply: $M${vec(v)} = (${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])},\\ ${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])}) = ${vec(w)}$`];
+      if (isEig) steps.push(`$${vec(w)} = ${l}\\cdot${vec(v)}$, so <b>yes</b>, it's an eigenvector, with $\\lambda = ${l}$`);
+      else {
+        let why;
+        if (v[0] === 0) why = `The top of $\\mathbf v$ is 0 but the top of $M\\mathbf v$ is ${w[0]}, so no multiple works.`;
+        else if (v[1] === 0) why = `The bottom of $\\mathbf v$ is 0 but the bottom of $M\\mathbf v$ is ${w[1]}, so no multiple works.`;
+        else why = `The top needs factor $${frac(w[0], v[0])}$ but the bottom needs $${frac(w[1], v[1])}$. They differ.`;
+        steps.push(why, `So <b>no</b>, it's not an eigenvector.`);
+      }
+      return { prompt: `Is $\\mathbf v = ${vec(v)}$ an eigenvector of $M = ${pm(M)}$? If yes, what is $\\lambda$?`, steps };
+    } },
+    eig2: { name: "Eigenvalues 2×2", make() {
+      const { M, ls } = eigenMatrix(); const t = M[0][0] + M[1][1], d = det2(M);
+      return { prompt: `Find the eigenvalues of $$M = ${pm(M)}$$`, steps: [
+        `Trace: $${M[0][0]} + ${p(M[1][1])} = ${t}$`,
+        `Det: $${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$`,
+        `Equation: $${poly(t, d)} = 0$`,
+        `Factor: $${fac(ls[0])}${fac(ls[1])} = 0$ <span class="why">Two numbers that add to ${t} and multiply to ${d}</span>`,
+        `$\\lambda = ${ls[0]},\\ ${ls[1]}$`,
+        `Check: sum $${ls[0]} + ${p(ls[1])} = ${t}$ = trace ✓, product $${ls[0]}\\cdot${p(ls[1])} = ${d}$ = det ✓`] };
+    } },
+    evec2: { name: "Eigenvectors 2×2", make() {
+      const { M, ls } = eigenMatrix();
+      const a = eigvecSteps(M, ls[0]), b = eigvecSteps(M, ls[1]);
+      return { prompt: `$M = ${pm(M)}$ has eigenvalues $${ls[0]}$ and $${ls[1]}$. Find an eigenvector for each.`, steps: [...a.steps, ...b.steps] };
+    } },
+    tri: { name: "Triangular 3×3", make() {
+      const dg = [R(-4, 7), R(-4, 7), R(-4, 7)]; const up = Math.random() < 0.5;
+      const M = [0, 1, 2].map((i) => [0, 1, 2].map((j) => (i === j ? dg[i] : (up ? j > i : j < i) ? R(-5, 9) : 0)));
+      const det = dg[0] * dg[1] * dg[2], tr = dg[0] + dg[1] + dg[2];
+      return { prompt: `Find the eigenvalues, trace and determinant of $$${pm(M)}$$`, steps: [
+        `Everything ${up ? "below" : "above"} the diagonal is 0, so it's triangular.`,
+        `Eigenvalues = diagonal: $${dg.join(",\\ ")}$`,
+        `Trace = sum: $${dg.map(p).join(" + ")} = ${tr}$`,
+        `Det = product: $${dg.map(p).join("\\cdot")} = ${det}$`] };
+    } },
+    missing: { name: "Missing eigenvalue", make() {
+      const l = [R(-3, 5), R(-3, 5), R(-3, 5)]; const tr = l[0] + l[1] + l[2];
+      return { prompt: `A 3×3 matrix has trace $${tr}$. Two of its eigenvalues are $${l[0]}$ and $${l[1]}$. Find the third eigenvalue and the determinant.`, steps: [
+        `Sum rule: $${l[0]} + ${p(l[1])} + x = ${tr}$`, `$x = ${tr} - ${p(l[0] + l[1])} = ${l[2]}$`,
+        `Det = product: $${l.map(p).join("\\cdot")} = ${l[0] * l[1] * l[2]}$`] };
+    } },
+    func: { name: "Eigenvalues of f(A)", make() {
+      const n = pick([2, 3]); let l = []; while (l.length < n) { const x = R(-3, 4); if (x !== 0 && !l.includes(x)) l.push(x); }
+      const k = pick([1, 2, 3, -1, -2]);
+      const fs = [
+        { tex: "A^2", f: (x) => x * x, ftex: (x) => `${p(x)}^2` },
+        { tex: `A^2 ${k > 0 ? "+" : "-"} ${Math.abs(k) === 1 ? "" : Math.abs(k)}A`, f: (x) => x * x + k * x, ftex: (x) => `${p(x)}^2 ${k > 0 ? "+" : "-"} ${Math.abs(k)}\\cdot${p(x)}` },
+        { tex: `A ${k > 0 ? "-" : "+"} ${Math.abs(k)}I`, f: (x) => x - k, ftex: (x) => `${x} ${k > 0 ? "-" : "+"} ${Math.abs(k)}` },
+        { tex: "2A + I", f: (x) => 2 * x + 1, ftex: (x) => `2\\cdot${p(x)} + 1` },
+        { tex: "A^{-1}", inv: true },
+      ];
+      const F = pick(fs);
+      if (F.inv) {
+        const prod = l.reduce((a, b) => a * b, 1);
+        return { prompt: `$A$ has eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues and the determinant of $A^{-1}$.`, steps: [
+          `$f(\\lambda) = 1/\\lambda$`, `Eigenvalues: $${l.map((x) => frac(1, x)).join(",\\ ")}$`,
+          `$\\det A^{-1}$ = product = $${frac(1, prod)}$ <span class="why">= 1/det A, where det A = ${prod}</span>`] };
+      }
+      const vals = l.map(F.f);
+      return { prompt: `$A$ has eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues, trace and determinant of $${F.tex}$.`, steps: [
+        `Apply $f(\\lambda)$ to each eigenvalue:`,
+        ...l.map((x, i) => `$f(${x}) = ${F.ftex(x)} = ${vals[i]}$`),
+        `Trace = sum: $${vals.map(p).join(" + ")} = ${vals.reduce((a, b) => a + b, 0)}$`,
+        `Det = product: $${vals.map(p).join("\\cdot")} = ${vals.reduce((a, b) => a * b, 1)}$`] };
+    } },
+  };
+
+  // ---------- Lesson 02 · Special matrices & diagonalisation ----------
+  const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));
+  const C = { // complex numbers as [re, im]
+    f([a, b]) {
+      if (!b) return `${a}`;
+      const im = b === 1 ? "i" : b === -1 ? "-i" : `${b}i`;
+      if (!a) return im;
+      return `${a} ${b > 0 ? "+" : "-"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}i`;
+    },
+    conj: ([a, b]) => [a, -b], neg: ([a, b]) => [-a, -b],
+    eq: (x, y) => x[0] === y[0] && x[1] === y[1],
+  };
+  const cpm = (M) => `\\begin{pmatrix} ${M.map((r) => r.map(C.f).join(" & ")).join(" \\\\ ")} \\end{pmatrix}`;
+  const fracM = (M, d) => { // (1/d)·M, written nicely
+    if (d === 1) return pm(M);
+    if (d === -1) return pm(M.map((r) => r.map((x) => -x)));
+    return `${d < 0 ? "-" : ""}\\tfrac{1}{${Math.abs(d)}}${pm(M)}`;
+  };
+  const PAULI = { x: [[[0, 0], [1, 0]], [[1, 0], [0, 0]]], y: [[[0, 0], [0, -1]], [[0, 1], [0, 0]]], z: [[[1, 0], [0, 0]], [[0, 0], [-1, 0]]] };
+  Object.assign(GEN, {
+    inv2: { lesson: "math-02", name: "Inverse of a 2×2", make() {
+      let M, d; do { M = [[R(-4, 6), R(-4, 6)], [R(-4, 6), R(-4, 6)]]; d = det2(M); } while (d === 0 || Math.abs(d) > 12);
+      const adj = [[M[1][1], -M[0][1]], [-M[1][0], M[0][0]]];
+      const chk = mm(M, adj);
+      return { prompt: `Find the inverse of $$M = ${pm(M)}$$`, steps: [
+        `$\\det = ${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$`,
+        `Swap $a$ and $d$, negate $b$ and $c$: $${pm(adj)}$`,
+        `$M^{-1} = ${fracM(adj, d)}$`,
+        `Check: $M\\cdot${pm(adj)} = ${pm(chk)} = ${d}\\,I$ ✓ <span class="why">so dividing by ${d} gives I</span>`] };
+    } },
+    diag2: { lesson: "math-02", name: "Diagonalise a 2×2", make() {
+      const { M, ls } = eigenMatrix();
+      const a = eigvecSteps(M, ls[0]), b = eigvecSteps(M, ls[1]);
+      const P = [[a.v[0], b.v[0]], [a.v[1], b.v[1]]], D = [[ls[0], 0], [0, ls[1]]];
+      const MP = mm(M, P), PD = mm(P, D);
+      return { prompt: `$M = ${pm(M)}$ has eigenvalues $${ls[0]}$ and $${ls[1]}$. Find $P$ and $D$ with $M = PDP^{-1}$, and check $MP = PD$.`, steps: [
+        `For $\\lambda = ${ls[0]}$: $\\mathbf v_1 = ${vec(a.v)}$ <span class="why">one row of $M - ${p(ls[0])}I$</span>`,
+        `For $\\lambda = ${ls[1]}$: $\\mathbf v_2 = ${vec(b.v)}$`,
+        `$P = ${pm(P)}$ (eigenvectors as columns), $D = ${pm(D)}$ (same order)`,
+        `$MP = ${pm(MP)}$`,
+        `$PD = ${pm(PD)}$ ✓ <span class="why">column 1 is ${ls[0]}·v₁, column 2 is ${ls[1]}·v₂</span>`] };
+    } },
+    power2: { lesson: "math-02", name: "Powers via M = PDP⁻¹", make() {
+      for (;;) {
+        const l1 = R(-2, 3), l2 = R(-2, 3); if (l1 === l2) continue;
+        const P = pick(PS); const [[a, b], [c, d]] = P; const Pi = [[d, -b], [-c, a]];
+        const M = mm(mm(P, [[l1, 0], [0, l2]]), Pi);
+        if (Math.max(...M.flat().map(Math.abs)) > 9) continue;
+        const n = pick([2, 3]);
+        const Dn = [[l1 ** n, 0], [0, l2 ** n]], PDn = mm(P, Dn), Mn = mm(PDn, Pi);
+        const direct = n === 2 ? mm(M, M) : mm(mm(M, M), M);
+        if (JSON.stringify(direct) !== JSON.stringify(Mn)) continue; // safety check
+        return { prompt: `$M = ${pm(M)}$ has eigenvector $${vec([a, c])}$ with $\\lambda = ${l1}$ and $${vec([b, d])}$ with $\\lambda = ${l2}$. Use $M^n = PD^nP^{-1}$ to find $M^${n}$.`, steps: [
+          `$P = ${pm(P)}$, $\\det P = 1$, so $P^{-1} = ${pm(Pi)}$`,
+          `$D^${n} = ${pm(Dn)}$ <span class="why">${p(l1)}^${n} = ${l1 ** n}, ${p(l2)}^${n} = ${l2 ** n}</span>`,
+          `$PD^${n} = ${pm(PDn)}$`,
+          `$M^${n} = (PD^${n})P^{-1} = ${pm(Mn)}$`,
+          `Check: trace $= ${Mn[0][0] + Mn[1][1]}$ and $${p(l1)}^${n} + ${p(l2)}^${n} = ${l1 ** n + l2 ** n}$ ✓`] };
+      }
+    } },
+    comm2: { lesson: "math-02", name: "Commutator [A, B]", make() {
+      const A = [[R(-3, 4), R(-3, 4)], [R(-3, 4), R(-3, 4)]], B = [[R(-3, 4), R(-3, 4)], [R(-3, 4), R(-3, 4)]];
+      const AB = mm(A, B), BA = mm(B, A), K = AB.map((r, i) => r.map((x, j) => x - BA[i][j]));
+      const zero = K.flat().every((x) => x === 0);
+      return { prompt: `Find $[A, B]$ for $A = ${pm(A)}$ and $B = ${pm(B)}$. Do they commute?`, steps: [
+        `$AB = ${pm(AB)}$`, `$BA = ${pm(BA)}$`,
+        `$[A, B] = AB - BA = ${pm(K)}$`,
+        zero ? `It's zero, so <b>they commute</b> (and share eigenvectors).` : `Not zero, so they <b>don't commute</b>.`,
+        `Check: trace $= ${K[0][0]} + ${p(K[1][1])} = 0$ ✓ <span class="why">every commutator has trace 0</span>`] };
+    } },
+    herm2: { lesson: "math-02", name: "Hermitian? Find A†", make() {
+      const kind = pick(["herm", "herm", "anti", "none"]);
+      const z = () => [R(-3, 3), R(-3, 3)];
+      let A;
+      if (kind === "herm") { const o = z(); A = [[[R(-4, 5), 0], o], [C.conj(o), [R(-4, 5), 0]]]; }
+      else if (kind === "anti") { const o = z(); A = [[[0, R(-3, 3)], o], [C.neg(C.conj(o)), [0, R(-3, 3)]]]; }
+      else { for (;;) { A = [[z(), z()], [z(), z()]]; const H = A[0][1], L = A[1][0]; if (!C.eq(L, C.conj(H)) && !C.eq(L, C.neg(C.conj(H)))) break; } }
+      const Ad = [[C.conj(A[0][0]), C.conj(A[1][0])], [C.conj(A[0][1]), C.conj(A[1][1])]];
+      const isH = A.every((r, i) => r.every((x, j) => C.eq(x, Ad[i][j])));
+      const isA = A.every((r, i) => r.every((x, j) => C.eq(x, C.neg(Ad[i][j]))));
+      const verdict = isH ? `$A^\\dagger = A$: <b>Hermitian</b> ✓` : isA ? `$A^\\dagger = -A$: <b>anti-Hermitian</b> (so $iA$ is Hermitian)` : `$A^\\dagger$ is neither $A$ nor $-A$: <b>neither</b>`;
+      return { prompt: `$A = ${cpm(A)}$. Find $A^\\dagger$. Is $A$ Hermitian, anti-Hermitian, or neither?`, steps: [
+        `Conjugate every entry: $${cpm(A.map((r) => r.map(C.conj)))}$`,
+        `Transpose: $A^\\dagger = ${cpm(Ad)}$`,
+        `Quick test: diagonal ${[A[0][0], A[1][1]].every((x) => !x[1]) ? "is real" : "is not all real"}; lower entry $${C.f(A[1][0])}$ vs conjugate of upper, $${C.f(C.conj(A[0][1]))}$`,
+        verdict] };
+    } },
+    pauli: { lesson: "math-02", name: "Pauli algebra", make() {
+      const ks = ["x", "y", "z"], cyc = { x: "y", y: "z", z: "x" };
+      const a = pick(ks), b = pick(ks), comm = Math.random() < 0.4;
+      const third = ks.find((k) => k !== a && k !== b);
+      let ans, why;
+      if (a === b) { ans = comm ? "0" : "I"; why = comm ? "Any matrix commutes with itself" : `$\\sigma_${a}^2 = I$`; }
+      else {
+        const s = cyc[a] === b ? 1 : -1; // σaσb = s·i·σ_third
+        if (comm) { ans = `${s > 0 ? "" : "-"}2i\\sigma_${third}`; why = `$\\sigma_${a}\\sigma_${b} = ${s > 0 ? "" : "-"}i\\sigma_${third}$ and $\\sigma_${b}\\sigma_${a} = ${s > 0 ? "-" : ""}i\\sigma_${third}$; subtract`; }
+        else { ans = `${s > 0 ? "" : "-"}i\\sigma_${third}`; why = s > 0 ? `${a}→${b} is in cyclic order (x→y→z→x), so $+i$` : `${a}→${b} is against the cyclic order, so the sign flips to $-i$`; }
+      }
+      const prod = (X, Y) => X.map((r) => Y[0].map((_, j) => r.reduce((acc, x, k) => { const y = Y[k][j]; return [acc[0] + x[0] * y[0] - x[1] * y[1], acc[1] + x[0] * y[1] + x[1] * y[0]]; }, [0, 0])));
+      const P1 = prod(PAULI[a], PAULI[b]);
+      const steps = [why, `Answer: $${comm ? `[\\sigma_${a}, \\sigma_${b}]` : `\\sigma_${a}\\sigma_${b}`} = ${ans}$`];
+      if (!comm) steps.push(`Check by multiplying: $\\sigma_${a}\\sigma_${b} = ${cpm(P1)}$`);
+      return { prompt: `Using the Pauli rules (no multiplying first), find $${comm ? `[\\sigma_${a}, \\sigma_${b}]` : `\\sigma_${a}\\sigma_${b}`}$.`, steps };
+    } },
+  });
+
+  // ---------- Lesson 03: vector calculus. Polynomials are lists of terms [c, ex, ey, ez]. ----------
+  const VARS = ["x", "y", "z"];
+  const pclean = (P) => { // combine like terms, drop zeros, fixed order
+    const m = new Map();
+    for (const [c, a, b, d] of P) { const k = `${a},${b},${d}`; m.set(k, (m.get(k) || 0) + c); }
+    return [...m].filter(([, c]) => c !== 0).map(([k, c]) => [c, ...k.split(",").map(Number)])
+      .sort((u, v) => (v[1] + v[2] + v[3]) - (u[1] + u[2] + u[3]) || v[1] - u[1] || v[2] - u[2]);
+  };
+  const pd = (P, i) => pclean(P.filter((t) => t[i + 1] > 0).map((t) => { const u = t.slice(); u[0] *= t[i + 1]; u[i + 1] -= 1; return u; }));
+  const pev = (P, pt) => P.reduce((s, [c, a, b, d]) => s + c * pt[0] ** a * pt[1] ** b * pt[2] ** d, 0);
+  const pneg = (P) => P.map((t) => [-t[0], ...t.slice(1)]);
+  const pf = (P) => { // LaTeX
+    P = pclean(P); if (!P.length) return "0";
+    return P.map(([c, ...e], i) => {
+      const mono = e.map((n, j) => (n === 0 ? "" : n === 1 ? VARS[j] : `${VARS[j]}^${n}`)).join("");
+      const a = Math.abs(c), co = mono && a === 1 ? "" : `${a}`;
+      return `${c < 0 ? (i ? " - " : "-") : i ? " + " : ""}${co}${mono}`;
+    }).join("");
+  };
+  const rmono = (deg) => { const e = [0, 0, 0]; for (let k = 0; k < deg; k++) e[R(0, 2)]++; return [pick([-3, -2, -1, 1, 1, 2, 2, 3]), ...e]; };
+  const rpoly = (n, lo, hi) => { let P; do { P = pclean(Array.from({ length: n }, () => rmono(R(lo, hi)))); } while (P.length < Math.min(n, 2)); return P; };
+  const rpt = () => [R(-2, 2), R(-2, 2), R(-2, 2)];
+  const sub = (P, pt) => { // show the substitution: 2x²y at (1,−1,2) → 2·(1)²·(−1)
+    if (!P.length) return "0";
+    return P.map(([c, ...e], i) => {
+      const parts = e.map((n, j) => (n === 0 ? "" : `${p(pt[j])}${n > 1 ? `^${n}` : ""}`)).filter(Boolean);
+      const body = [Math.abs(c) === 1 && parts.length ? "" : `${Math.abs(c)}`, ...parts].filter(Boolean).join("\\cdot ");
+      return `${c < 0 ? (i ? " - " : "-") : i ? " + " : ""}${body}`;
+    }).join("");
+  };
+  const sqrtS = (n) => { // √n simplified: [outside, inside]
+    let o = 1, k = 2, m = n; while (k * k <= m) { if (m % (k * k) === 0) { m /= k * k; o *= k; } else k++; }
+    return [o, m];
+  };
+  const sqrtF = (n) => { const [o, m] = sqrtS(n); return m === 1 ? `${o}` : `${o === 1 ? "" : o}\\sqrt{${m}}`; };
+  const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+  Object.assign(GEN, {
+    cross3: { lesson: "math-03", name: "Cross product", make() {
+      let a, b, c; do { a = [R(-3, 3), R(-3, 3), R(-3, 3)]; b = [R(-3, 3), R(-3, 3), R(-3, 3)]; c = cross(a, b); } while (c.every((x) => !x));
+      return { prompt: `Find $\\mathbf a\\times\\mathbf b$ for $\\mathbf a = ${vec(a)}$ and $\\mathbf b = ${vec(b)}$.`, steps: [
+        `x: $a_yb_z - a_zb_y = ${p(a[1])}\\cdot${p(b[2])} - ${p(a[2])}\\cdot${p(b[1])} = ${a[1] * b[2]} - ${p(a[2] * b[1])} = ${c[0]}$`,
+        `y: $a_zb_x - a_xb_z = ${p(a[2])}\\cdot${p(b[0])} - ${p(a[0])}\\cdot${p(b[2])} = ${a[2] * b[0]} - ${p(a[0] * b[2])} = ${c[1]}$`,
+        `z: $a_xb_y - a_yb_x = ${p(a[0])}\\cdot${p(b[1])} - ${p(a[1])}\\cdot${p(b[0])} = ${a[0] * b[1]} - ${p(a[1] * b[0])} = ${c[2]}$`,
+        `$\\mathbf a\\times\\mathbf b = ${vec(c)}$`,
+        `Check: $(\\mathbf a\\times\\mathbf b)\\cdot\\mathbf a = ${c.map((x, i) => `${p(x)}\\cdot${p(a[i])}`).join(" + ")} = ${dot(c, a)}$ ✓ <span class="why">the cross product is perpendicular to both</span>`] };
+    } },
+    grad3: { lesson: "math-03", name: "Gradient at a point", make() {
+      let f, pt, g; do { f = rpoly(3, 1, 3); pt = rpt(); g = [0, 1, 2].map((i) => pev(pd(f, i), pt)); } while (g.every((x) => !x) || g.some((x) => Math.abs(x) > 60));
+      return { prompt: `$f = ${pf(f)}$. Find $\\nabla f$ at $${vec(pt)}$.`, steps: [0, 1, 2].map((i) =>
+        `$\\partial f/\\partial ${VARS[i]} = ${pf(pd(f, i))}$ → $${sub(pd(f, i), pt)} = ${g[i]}$`).concat([
+        `$\\nabla f = ${vec(g)}$`,
+        `<span class="why">Holding the other two letters fixed is the whole trick.</span>`]) };
+    } },
+    div3: { lesson: "math-03", name: "Divergence", make() {
+      let F, pt, parts; do { F = [rpoly(2, 1, 3), rpoly(2, 1, 3), rpoly(2, 1, 3)]; pt = rpt(); parts = [0, 1, 2].map((i) => pd(F[i], i)); } while (parts.every((P) => !P.length) || Math.abs(parts.reduce((s, P) => s + pev(P, pt), 0)) > 60);
+      const vals = parts.map((P) => pev(P, pt)), tot = vals.reduce((a, b) => a + b, 0);
+      return { prompt: `$\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$. Find $\\nabla\\cdot\\mathbf F$, then its value at $${vec(pt)}$.`, steps: [
+        ...[0, 1, 2].map((i) => `$\\partial F_${VARS[i]}/\\partial ${VARS[i]} = ${pf(parts[i])}$ <span class="why">${VARS[i]}-component, ${VARS[i]}-derivative only</span>`),
+        `$\\nabla\\cdot\\mathbf F = ${pf([].concat(...parts))}$`,
+        `At $${vec(pt)}$: $${vals.map(p).join(" + ")} = ${tot}$`] };
+    } },
+    curl3: { lesson: "math-03", name: "Curl", make() {
+      let F, c, pt; do {
+        F = [rpoly(2, 1, 2), rpoly(2, 1, 2), rpoly(2, 1, 2)]; pt = rpt();
+        c = [pclean([...pd(F[2], 1), ...pneg(pd(F[1], 2))]), pclean([...pd(F[0], 2), ...pneg(pd(F[2], 0))]), pclean([...pd(F[1], 0), ...pneg(pd(F[0], 1))])];
+      } while (c.every((P) => !P.length) || c.some((P) => Math.abs(pev(P, pt)) > 40));
+      const L = [["y", "z", 2, 1], ["z", "x", 0, 2], ["x", "y", 1, 0]]; // component i: ∂_a F_b − ∂_b F_a
+      return { prompt: `$\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$. Find $\\nabla\\times\\mathbf F$, then its value at $${vec(pt)}$.`, steps: [
+        ...L.map(([a, b, i, j], k) => `${VARS[k]}: $\\partial_${a}F_${b === "z" ? "z" : b} - \\partial_${b}F_${a} = (${pf(pd(F[i], VARS.indexOf(a)))}) - (${pf(pd(F[j], VARS.indexOf(b)))}) = ${pf(c[k])}$`),
+        `$\\nabla\\times\\mathbf F = \\big(${c.map(pf).join(",\\ ")}\\big)$`,
+        `At $${vec(pt)}$: $${vec(c.map((P) => pev(P, pt)))}$`] };
+    } },
+    dirder: { lesson: "math-03", name: "Directional derivative", make() {
+      const DIRS = [[1, 2, 2, 3], [2, 1, 2, 3], [2, 2, 1, 3], [3, 4, 0, 5], [0, 3, 4, 5], [4, 0, 3, 5], [2, 3, 6, 7], [6, 2, 3, 7], [1, 0, 0, 1], [0, 0, 1, 1]];
+      let f, pt, g; do { f = rpoly(3, 1, 3); pt = rpt(); g = [0, 1, 2].map((i) => pev(pd(f, i), pt)); } while (g.every((x) => !x) || g.some((x) => Math.abs(x) > 40));
+      const d = pick(DIRS), s = [pick([1, -1]), pick([1, -1]), pick([1, -1])], u = d.slice(0, 3).map((x, i) => x * s[i]), L = d[3];
+      const num = dot(g, u);
+      return { prompt: `$f = ${pf(f)}$. Find the rate of change of $f$ at $${vec(pt)}$ in the direction of $${vec(u)}$.`, steps: [
+        `$\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$`,
+        `At the point: $\\nabla f = ${vec(g)}$`,
+        `Length of the direction: $\\sqrt{${u.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${L * L}} = ${L}$, so $\\hat{\\mathbf u} = \\tfrac{1}{${L}}${vec(u)}$`,
+        `$\\nabla f\\cdot\\hat{\\mathbf u} = \\tfrac{1}{${L}}\\big(${g.map((x, i) => `${p(x)}\\cdot${p(u[i])}`).join(" + ")}\\big) = \\tfrac{${num}}{${L}}$`,
+        `Answer: $${frac(num, L)}$ <span class="why">forgetting to divide by the length is the classic trap</span>`] };
+    } },
+    normal3: { lesson: "math-03", name: "Normal to a surface", make() {
+      let f, pt, g, c; do {
+        const A = [R(1, 3), R(1, 3), R(1, 3)], kind = pick(["quad", "quad", "mixed"]);
+        f = kind === "quad" ? A.map((a, i) => { const e = [0, 0, 0]; e[i] = 2; return [a, ...e]; }) : pclean([[A[0], 2, 0, 0], [pick([-2, -1, 1, 2]), 0, 1, 1], [A[2], 0, 0, 1]]);
+        pt = rpt(); g = [0, 1, 2].map((i) => pev(pd(f, i), pt)); c = pev(f, pt);
+      } while (g.every((x) => !x) || c <= 0);
+      const n2 = dot(g, g), k = g.reduce((a, b) => gcd(a, b), 0) || 1, gs = g.map((x) => x / k), m2 = dot(gs, gs);
+      return { prompt: `Find the unit normal to the surface $${pf(f)} = ${c}$ at the point $${vec(pt)}$.`, steps: [
+        `Check the point is on it: $${sub(f, pt)} = ${c}$ ✓`,
+        `$\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$`,
+        `At the point: $\\nabla f = ${vec(g)}$${k > 1 ? ` $= ${k}${vec(gs)}$` : ""}`,
+        `Length: $|${vec(gs)}| = \\sqrt{${gs.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${m2}}${sqrtF(m2) !== `\\sqrt{${m2}}` ? ` = ${sqrtF(m2)}` : ""}$`,
+        `$\\hat{\\mathbf n} = \\pm\\dfrac{${vec(gs)}}{${sqrtF(m2)}}$ <span class="why">(either sign is a normal; $|\\nabla f| = ${sqrtF(n2)}$)</span>`] };
+    } },
+    radial: { lesson: "math-03", name: "Divergence of rⁿ r̂", make() {
+      const n = pick([-3, -2, -1, 0, 1, 2, 3]), r = R(1, 3), val = (n + 2) * r ** (n - 1);
+      const pw = n + 2, rp = n - 1;
+      const cr = (c, e) => (e === 0 ? `${c}` : `${c === 1 ? "" : c === -1 ? "-" : c}r^{${e}}`);
+      const valS = rp >= 0 ? `${val}` : frac(n + 2, r ** (1 - n));
+      return { prompt: `Find $\\nabla\\cdot(r^{${n}}\\,\\hat{\\mathbf r})$ (for $r \\neq 0$) and its value at $r = ${r}$.`, steps: [
+        `Spherical formula: $\\nabla\\cdot(F_r\\hat{\\mathbf r}) = \\dfrac{1}{r^2}\\dfrac{d}{dr}(r^2F_r)$`,
+        `$r^2\\cdot r^{${n}} = r^{${pw}}$`,
+        `$\\dfrac{d}{dr}r^{${pw}} = ${pw === 0 ? "0" : cr(pw, pw - 1)}$`,
+        pw === 0 ? `So the divergence is <b>0</b> everywhere except $r = 0$ <span class="why">this is the Coulomb field: all its "source" sits at the origin</span>`
+          : `Divide by $r^2$: $${cr(pw, rp)}$ <span class="why">matches $(n+2)r^{n-1}$ with $n = ${n}$</span>`,
+        pw === 0 ? `Value at $r = ${r}$: $0$` : `At $r = ${r}$: $${pw}\\cdot${r}^{${rp}} = ${valS}$`] };
+    } },
+  });
+
+  // ---------- Lesson 04: calculus refresh ----------
+  const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
+  const dfact = (n) => (n <= 0 ? 1 : n * dfact(n - 2)); // double factorial, (−1)!! = 1
+  const sqrtPiOver = (a) => (a === 1 ? "\\sqrt{\\pi}" : `\\sqrt{\\pi/${a}}`);
+  Object.assign(GEN, {
+    gammaint: { lesson: "math-04", name: "Gamma-function integrals", make() {
+      if (Math.random() < 0.65) {
+        const n = R(1, 5), a = n >= 4 ? R(1, 3) : R(1, 4);
+        return { prompt: `Find $\\displaystyle\\int_0^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x}\\,dx$.`, steps: [
+          `Use $\\int_0^\\infty x^ne^{-ax}dx = \\dfrac{n!}{a^{n+1}}$ with $n = ${n}$, $a = ${a}$`,
+          `$${n}! = ${fact(n)}$ and $${a}^{${n + 1}} = ${a ** (n + 1)}$`,
+          `Answer: $\\dfrac{${fact(n)}}{${a ** (n + 1)}}${gcd(fact(n), a ** (n + 1)) > 1 ? ` = ${frac(fact(n), a ** (n + 1))}` : ""}$`] };
+      }
+      const m = R(1, 4), num = dfact(2 * m - 1), den = 2 ** m;
+      const chain = Array.from({ length: m }, (_, i) => `\\tfrac{${2 * (m - i) - 1}}{2}`).join("\\cdot ");
+      return { prompt: `Find $\\Gamma\\left(\\tfrac{${2 * m + 1}}{2}\\right)$.`, steps: [
+        `Peel off with $\\Gamma(n+1) = n\\,\\Gamma(n)$ until you reach $\\Gamma(\\tfrac12) = \\sqrt\\pi$`,
+        `$\\Gamma(\\tfrac{${2 * m + 1}}{2}) = ${chain}\\cdot\\Gamma(\\tfrac12)$`,
+        `Top: $${Array.from({ length: m }, (_, i) => 2 * (m - i) - 1).join("\\cdot ")} = ${num}$; bottom: $2^{${m}} = ${den}$`,
+        `Answer: $${frac(num, den)}\\sqrt\\pi$`] };
+    } },
+    gaussmom: { lesson: "math-04", name: "Gaussian integrals", make() {
+      const a = R(1, 4), kind = pick(["even", "even", "even", "odd", "half"]);
+      if (kind === "odd") {
+        const n = pick([1, 3, 5]);
+        return { prompt: `Find $\\displaystyle\\int_{-\\infty}^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps: [
+          `Replace $x$ by $-x$: $(-x)^{${n}} = -x^{${n}}$, and $e^{-${a === 1 ? "" : a}x^2}$ doesn't change. The integrand is <b>odd</b>.`,
+          `An odd function over a symmetric range: the left half cancels the right half.`,
+          `Answer: $0$`] };
+      }
+      const k = kind === "half" ? 0 : R(0, 2);
+      const steps = [`Start: $I_0 = \\displaystyle\\int_{-\\infty}^\\infty e^{-ax^2}dx = \\sqrt{\\pi/a} = ${sqrtPiOver(a)}$ with $a = ${a}$`];
+      if (k >= 1) steps.push(`$-\\dfrac{d}{da}$ brings down $x^2$: $I_1 = \\dfrac{1}{2a}I_0 = \\dfrac{1}{${2 * a}}${sqrtPiOver(a)}$`);
+      if (k >= 2) steps.push(`Once more: $I_2 = \\dfrac{3}{2a}I_1 = \\dfrac{3}{${2 * a}}\\cdot\\dfrac{1}{${2 * a}}${sqrtPiOver(a)} = \\dfrac{3}{${4 * a * a}}${sqrtPiOver(a)}$`);
+      let num = dfact(2 * k - 1), den = (2 * a) ** k;
+      if (kind === "half") { den *= 2; steps.push(`Only from $0$ to $\\infty$: half of it, $\\tfrac12${sqrtPiOver(a)}$`); }
+      // tidy √(π/4) = √π/2
+      let root = sqrtPiOver(a);
+      if (a === 4) { den *= 2; root = "\\sqrt{\\pi}"; steps.push(`Tidy: $\\sqrt{\\pi/4} = \\tfrac{\\sqrt\\pi}{2}$`); }
+      const coef = frac(num, den);
+      steps.push(`Answer: $${coef === "1" ? "" : coef}${root}$`);
+      return { prompt: `Find $\\displaystyle\\int_{${kind === "half" ? "0" : "-\\infty"}}^\\infty ${k ? `x^{${2 * k}}` : ""}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps };
+    } },
+    limser: { lesson: "math-04", name: "Limits by series", make() {
+      const a = R(1, 4), b = R(1, 4), A = a === 1 ? "" : a, B = b === 1 ? "" : b;
+      const T = [
+        () => ({ q: `\\dfrac{e^{${A}x} - 1 - ${A}x}{x^2}`, s: [`$e^{${A}x} = 1 + ${A}x + \\dfrac{${a * a}x^2}{2} + \\dots$`, `Top $= \\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: a * a, d: 2 }),
+        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{x^2}`, s: [`$\\cos ${A}x = 1 - \\dfrac{(${A}x)^2}{2} + \\dots = 1 - \\dfrac{${a * a}x^2}{2} + \\dots$`, `Top $= \\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: a * a, d: 2 }),
+        () => ({ q: `\\dfrac{\\sin ${A}x - ${A}x}{x^3}`, s: [`$\\sin ${A}x = ${A}x - \\dfrac{(${A}x)^3}{6} + \\dots = ${A}x - \\dfrac{${a ** 3}x^3}{6} + \\dots$`, `Top $= -\\dfrac{${a ** 3}}{6}x^3 + \\dots$; divide by $x^3$`], n: -(a ** 3), d: 6 }),
+        () => ({ q: `\\dfrac{\\ln(1 + ${A}x) - ${A}x}{x^2}`, s: [`$\\ln(1 + ${A}x) = ${A}x - \\dfrac{(${A}x)^2}{2} + \\dots$`, `Top $= -\\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: -a * a, d: 2 }),
+        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{1 - \\cos ${B}x}`, s: [`Top $= \\dfrac{${a * a}x^2}{2} + \\dots$, bottom $= \\dfrac{${b * b}x^2}{2} + \\dots$`, `Ratio of the leading terms: $\\dfrac{${a * a}}{${b * b}}$`], n: a * a, d: b * b }),
+        () => ({ q: `\\dfrac{\\sin ${A}x}{e^{${B}x} - 1}`, s: [`Top $= ${A}x + \\dots$, bottom $= ${B}x + \\dots$`, `Ratio of the leading terms: $\\dfrac{${a}}{${b}}$`], n: a, d: b }),
+      ];
+      const t = pick(T)();
+      return { prompt: `Find $\\displaystyle\\lim_{x\\to0}${t.q}$.`, steps: [...t.s, `Answer: $${frac(t.n, t.d)}$ <span class="why">let x → 0; the higher powers vanish</span>`] };
+    } },
+    stat2: { lesson: "math-04", name: "Stationary points (2 variables)", make() {
+      let a, b, c, D; do { a = pick([-2, -1, 1, 2, 3]); b = R(-3, 3); c = pick([-2, -1, 1, 2, 3]); D = 4 * a * c - b * b; } while (D === 0);
+      const x0 = R(-3, 3), y0 = R(-3, 3), d = -(2 * a * x0 + b * y0), e = -(b * x0 + 2 * c * y0);
+      const f = [[a, 2, 0, 0], [b, 1, 1, 0], [c, 0, 2, 0], [d, 1, 0, 0], [e, 0, 1, 0]];
+      const val = a * x0 * x0 + b * x0 * y0 + c * y0 * y0 + d * x0 + e * y0;
+      const kind = D < 0 ? "a <b>saddle</b>" : a > 0 ? "a <b>minimum</b>" : "a <b>maximum</b>";
+      return { prompt: `Find and classify the stationary point of $f = ${pf(f)}$.`, steps: [
+        `$f_x = ${pf(pd(f, 0))} = 0$`, `$f_y = ${pf(pd(f, 1))} = 0$`,
+        `Solve the pair: $x = ${x0}$, $y = ${y0}$ <span class="why">check in f_x: ${2 * a}·${p(x0)} + ${p(b)}·${p(y0)} + ${p(d)} = 0 ✓</span>`,
+        `$f_{xx} = ${2 * a}$, $f_{yy} = ${2 * c}$, $f_{xy} = ${b}$: $D = ${2 * a}\\cdot${p(2 * c)} - ${p(b)}^2 = ${D}$`,
+        `${D < 0 ? "D < 0" : `D > 0 and f<sub>xx</sub> ${a > 0 ? "> 0" : "< 0"}`}: ${kind} at $(${x0}, ${y0})$, where $f = ${val}$`] };
+    } },
+    lagr: { lesson: "math-04", name: "Lagrange multipliers", make() {
+      const P = R(1, 3), Q = pick([-3, -2, -1, 1, 2, 3]), k = pick([-2, -1, 1, 2]), s2 = P * P + Q * Q, r = k * s2;
+      const line = pf([[P, 1, 0, 0], [Q, 0, 1, 0]]);
+      return { prompt: `Find the minimum of $x^2 + y^2$ on the line $${line} = ${r}$.`, steps: [
+        `$\\nabla f = (2x, 2y)$, $\\ \\nabla g = (${P}, ${Q})$`,
+        `$2x = ${P}\\lambda$ and $2y = ${p(Q)}\\lambda$, so $x = ${P === 1 ? "" : P}\\lambda/2$, $\\ y = ${Q === 1 ? "" : Q === -1 ? "-" : Q}\\lambda/2$`,
+        `Into the line: $\\dfrac{\\lambda}{2}(${P}^2 + ${p(Q)}^2) = ${r}$, so $\\dfrac{\\lambda}{2}\\cdot${s2} = ${r}$, $\\ \\lambda/2 = ${k}$`,
+        `Point: $x = ${P}\\cdot${p(k)} = ${P * k}$, $\\ y = ${p(Q)}\\cdot${p(k)} = ${Q * k}$`,
+        `Minimum: $${p(P * k)}^2 + ${p(Q * k)}^2 = ${k * k * s2}$ <span class="why">the squared distance from the origin to the line</span>`] };
+    } },
+    jac2: { lesson: "math-04", name: "Jacobian of a change of variables", make() {
+      let a, b, c, d, J; do { a = R(-3, 3); b = R(-3, 3); c = R(-3, 3); d = R(-3, 3); J = a * d - b * c; } while (J === 0);
+      const ex = (m, n) => pf([[m, 0, 0, 0], [n, 0, 0, 0]].filter(() => false).concat(m ? [[m, 1, 0, 0]] : [], n ? [[n, 0, 1, 0]] : [])).replace(/x/g, "u").replace(/y/g, "v");
+      return { prompt: `$x = ${ex(a, b)}$, $y = ${ex(c, d)}$. Find $|J|$, so that $dx\\,dy = |J|\\,du\\,dv$.`, steps: [
+        `$x_u = ${a}$, $x_v = ${b}$, $y_u = ${c}$, $y_v = ${d}$`,
+        `$J = \\det${pm([[a, b], [c, d]])} = ${a}\\cdot${p(d)} - ${p(b)}\\cdot${p(c)} = ${J}$`,
+        `$|J| = ${Math.abs(J)}$ <span class="why">a unit square in (u, v) becomes a parallelogram of area ${Math.abs(J)}</span>`] };
+    } },
+  });
+
+  // ---------- Lesson 05: ODEs. Fractions are [num, den]. ----------
+  const fr = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return [n / g, d / g]; };
+  const frS = ([n, d]) => (d === 1 ? `${n}` : `${n < 0 ? "-" : ""}\\tfrac{${Math.abs(n)}}{${d}}`);
+  const ex = (r) => (r === 0 ? "" : `e^{${r === 1 ? "" : r === -1 ? "-" : r}x}`);
+  const trig = (f, b) => `\\${f} ${b === 1 ? "" : b}x`;
+  const sumT = (terms) => { // [[fraction, body], ...] → "3e^{2x} - \tfrac{1}{2}xe^{x}"
+    const out = terms.filter(([c]) => c[0] !== 0).map(([c, b], i) => {
+      const neg = c[0] < 0, a = [Math.abs(c[0]), c[1]];
+      const cs = a[0] === 1 && a[1] === 1 && b ? "" : frS(a);
+      return `${neg ? (i ? " - " : "-") : i ? " + " : ""}${cs}${b}`;
+    });
+    return out.length ? out.join("") : "0";
+  };
+  const odeL = (b, c) => `y'' ${b ? `${b > 0 ? "+" : "-"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}y'` : ""} ${c ? `${c > 0 ? "+" : "-"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}y` : ""}`.replace(/\s+/g, " ").trim();
+  const charP = (b, c) => `m^2 ${b ? `${b > 0 ? "+" : "-"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}m` : ""} ${c ? `${c > 0 ? "+" : "-"} ${Math.abs(c)}` : ""}`.replace(/\s+/g, " ").trim();
+  const rootCase = () => { // y'' + by' + cy = 0 with nice roots
+    const kind = pick(["dist", "dist", "rep", "cx"]);
+    if (kind === "dist") { let r1, r2; do { r1 = R(-4, 4); r2 = R(-4, 4); } while (r1 <= r2); return { kind, r1, r2, b: -(r1 + r2), c: r1 * r2 }; }
+    if (kind === "rep") { const r = pick([-3, -2, -1, 1, 2, 3]); return { kind, r, b: -2 * r, c: r * r }; }
+    const al = R(-3, 2), be = R(1, 4); return { kind, al, be, b: -2 * al, c: al * al + be * be };
+  };
+  const rootSteps = (k) => {
+    const st = [`Try $y = e^{mx}$: $\\ ${charP(k.b, k.c)} = 0$`];
+    if (k.kind === "dist") st.push(`$m = ${k.r1}$ or $m = ${k.r2}$ <span class="why">check: sum ${k.r1 + k.r2} = ${-k.b}, product ${k.r1 * k.r2} = ${k.c}</span>`);
+    else if (k.kind === "rep") st.push(`$(m ${k.r > 0 ? "-" : "+"} ${Math.abs(k.r)})^2 = 0$: repeated root $m = ${k.r}$`);
+    else st.push(`$m = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b} - ${4 * k.c}}}{2} = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b - 4 * k.c}}}{2} = ${k.al === 0 ? "" : k.al} \\pm ${k.be === 1 ? "" : k.be}i$`);
+    return st;
+  };
+  Object.assign(GEN, {
+    charroots: { lesson: "math-05", name: "General solution (constant coefficients)", make() {
+      const k = rootCase();
+      const ans = k.kind === "dist" ? `Ae^{${k.r1 === 1 ? "" : k.r1 === -1 ? "-" : k.r1}x} + Be^{${k.r2 === 1 ? "" : k.r2 === -1 ? "-" : k.r2}x}`.replace("Ae^{0x}", "A").replace("Be^{0x}", "B")
+        : k.kind === "rep" ? `(A + Bx)${ex(k.r)}` : `${ex(k.al)}\\big(A${trig("cos", k.be)} + B${trig("sin", k.be)}\\big)`;
+      const why = { dist: "two different real roots", rep: "a repeated root: the second solution is x times the first", cx: "complex roots α ± iβ: e^{αx} times cos and sin of βx" }[k.kind];
+      return { prompt: `Find the general solution of $${odeL(k.b, k.c)} = 0$.`, steps: [...rootSteps(k), `Answer: $y = ${ans}$ <span class="why">${why}</span>`] };
+    } },
+    ivp2: { lesson: "math-05", name: "Initial-value problem", make() {
+      const k = rootCase(), y0 = R(-3, 3), v0 = R(-4, 4);
+      if (!y0 && !v0) return this.make();
+      const st = rootSteps(k);
+      let ans;
+      if (k.kind === "dist") {
+        const A = fr(v0 - k.r2 * y0, k.r1 - k.r2), B = fr(k.r1 * y0 - v0, k.r1 - k.r2);
+        st.push(`$y = A${ex(k.r1)} + B${ex(k.r2)}$`, `$y(0)$: $A + B = ${y0}$; $\\ y'(0)$: $${k.r1}A + ${p(k.r2)}B = ${v0}$`,
+          `Solve: $A = ${frS(A)}$, $B = ${frS(B)}$ <span class="why">A = (${v0} − (${k.r2})(${y0}))/(${k.r1} − (${k.r2}))</span>`);
+        ans = sumT([[A, ex(k.r1)], [B, ex(k.r2)]]);
+      } else if (k.kind === "rep") {
+        const A = fr(y0), B = fr(v0 - k.r * y0);
+        st.push(`$y = (A + Bx)${ex(k.r)}$`, `$y(0) = A = ${y0}$`, `$y' = B${ex(k.r)} ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}(A + Bx)${ex(k.r)}$, so $y'(0) = B ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}A = ${v0}$, $B = ${frS(B)}$`);
+        ans = sumT([[A, ex(k.r)], [B, `x${ex(k.r)}`]]);
+      } else {
+        const A = fr(y0), B = fr(v0 - k.al * y0, k.be);
+        st.push(`$y = ${ex(k.al)}(A${trig("cos", k.be)} + B${trig("sin", k.be)})$`, `$y(0) = A = ${y0}$`,
+          `$y'(0) = ${k.al === 0 ? "" : `${k.al === 1 ? "" : k.al === -1 ? "-" : k.al}A + `}${k.be === 1 ? "" : k.be}B = ${v0}$, so $B = ${frS(B)}$`);
+        const inner = sumT([[A, trig("cos", k.be)], [B, trig("sin", k.be)]]);
+        ans = k.al === 0 ? inner : `${ex(k.al)}\\big(${inner}\\big)`;
+      }
+      st.push(`Answer: $y = ${ans}$`);
+      return { prompt: `Solve $${odeL(k.b, k.c)} = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`, steps: st };
+    } },
+    partsol: { lesson: "math-05", name: "Particular solution", make() {
+      const b = R(-4, 4); let c; do { c = R(-6, 6); } while (!c);
+      const P = (m) => m * m + b * m + c, kind = pick(["const", "exp", "exp", "poly"]);
+      if (kind === "const") {
+        const K = c * R(-3, 3) || c;
+        return { prompt: `Find a particular solution of $${odeL(b, c)} = ${K}$.`, steps: [
+          `Right side is a constant, so guess $y_p = A$ (then $y_p' = y_p'' = 0$)`, `$${c}A = ${K}$`, `Answer: $y_p = ${frS(fr(K, c))}$`] };
+      }
+      if (kind === "poly") {
+        const pp = pick([-3, -2, -1, 1, 2, 3]), q = R(-3, 3), a1 = c * pp, a0 = c * q + b * pp;
+        return { prompt: `Find a particular solution of $${odeL(b, c)} = ${sumT([[fr(a1), "x"], [fr(a0), ""]])}$.`, steps: [
+          `Guess $y_p = px + q$: $\\ y_p' = p$, $y_p'' = 0$`,
+          `Left side: $${b ? `${b}p + ` : ""}${c}(px + q) = ${c}p\\,x + (${c}q${b ? ` + ${p(b)}p` : ""})$`,
+          `Match $x$: $${c}p = ${a1}$, so $p = ${pp}$`, `Match constants: $${c}q${b ? ` + ${p(b)}\\cdot${p(pp)}` : ""} = ${a0}$, so $q = ${q}$`,
+          `Answer: $y_p = ${sumT([[fr(pp), "x"], [fr(q), ""]])}$`] };
+      }
+      let k; do { k = pick([-3, -2, -1, 1, 2, 3]); } while (P(k) === 0);
+      const K = pick([P(k) * pick([1, 2, -1]), R(1, 6)]);
+      return { prompt: `Find a particular solution of $${odeL(b, c)} = ${K === 1 ? "" : K}${ex(k)}$.`, steps: [
+        `Guess $y_p = Ae^{${k}x}$. Each derivative brings down ${k}.`,
+        `$A\\big(${p(k)}^2 ${b ? `+ ${p(b)}\\cdot${p(k)}` : ""} + ${p(c)}\\big) = ${K}$, i.e. $${P(k)}A = ${K}$ <span class="why">${k} is not a root, so no resonance</span>`,
+        `Answer: $y_p = ${sumT([[fr(K, P(k)), ex(k)]])}$`] };
+    } },
+    damptype: { lesson: "math-05", name: "Damping type", make() {
+      const g = R(1, 4), w2 = pick([g * g, R(1, 30), R(1, 30)]), b = 2 * g;
+      const st = [`Match $\\ddot x + 2\\gamma\\dot x + \\omega_0^2x$: $\\ 2\\gamma = ${b}$, so $\\gamma = ${g}$; $\\ \\omega_0^2 = ${w2}$`, `Compare $\\gamma^2 = ${g * g}$ with $\\omega_0^2 = ${w2}$`];
+      if (g * g < w2) st.push(`$\\gamma^2 &lt; \\omega_0^2$: <b>underdamped</b>. It oscillates at $\\omega = \\sqrt{${w2} - ${g * g}} = ${sqrtF(w2 - g * g)}$ while decaying like $e^{-${g === 1 ? "" : g}t}$`);
+      else if (g * g === w2) st.push(`Equal: <b>critically damped</b>. $x = (A + Bt)e^{-${g === 1 ? "" : g}t}$`);
+      else st.push(`$\\gamma^2 &gt; \\omega_0^2$: <b>overdamped</b>. Roots $m = -${g} \\pm \\sqrt{${g * g} - ${w2}} = -${g} \\pm ${sqrtF(g * g - w2)}$, both negative`);
+      return { prompt: `Is $\\ddot x + ${b}\\dot x + ${w2 === 1 ? "" : w2}x = 0$ under-, critically or overdamped?`, steps: st };
+    } },
+    euler2: { lesson: "math-05", name: "Euler–Cauchy equation", make() {
+      let m1, m2; do { m1 = R(-3, 3); m2 = R(-3, 3); } while (m1 <= m2);
+      const a = 1 - (m1 + m2), bb = m1 * m2;
+      const lhs = `x^2y''${a ? ` ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}xy'` : ""}${bb ? ` ${bb > 0 ? "+" : "-"} ${Math.abs(bb) === 1 ? "" : Math.abs(bb)}y` : ""}`;
+      const xp = (m, L) => (m === 0 ? L : `${L}x${m === 1 ? "" : `^{${m}}`}`);
+      return { prompt: `Solve $${lhs} = 0$ (for $x &gt; 0$).`, steps: [
+        `Try $y = x^m$: $\\ x^2y'' = m(m-1)x^m$, $\\ xy' = mx^m$`,
+        `$m(m - 1)${a ? ` ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}m` : ""}${bb ? ` ${bb > 0 ? "+" : "-"} ${Math.abs(bb)}` : ""} = 0$, i.e. $${charP(a - 1, bb)} = 0$`,
+        `$m = ${m1}$ or $m = ${m2}$ <span class="why">check: sum ${m1 + m2}, product ${m1 * m2}</span>`,
+        `Answer: $y = ${xp(m1, "A")} + ${xp(m2, "B")}$`] };
+    } },
+    sepode: { lesson: "math-05", name: "Separable equations", make() {
+      if (Math.random() < 0.5) {
+        const k = pick([-3, -2, -1, 1, 2, 3]), y0 = R(1, 5);
+        return { prompt: `Solve $\\dfrac{dy}{dx} = ${k === 1 ? "" : k === -1 ? "-" : k}y$ with $y(0) = ${y0}$.`, steps: [
+          `Separate: $\\dfrac{dy}{y} = ${k === 1 ? "" : k === -1 ? "-" : k}\\,dx$`, `Integrate: $\\ln y = ${k === 1 ? "" : k === -1 ? "-" : k}x + C$, so $y = A${ex(k)}$`, `$y(0) = A = ${y0}$`,
+          `Answer: $y = ${sumT([[fr(y0), ex(k)]])}$`] };
+      }
+      const a = R(1, 3), x0 = R(1, 4), inv = x0 === 1 ? "1" : `\\dfrac{1}{${x0}}`;
+      return { prompt: `$\\dfrac{dx}{dt} = ${a === 1 ? "" : a}x^2$ with $x(0) = ${x0}$. At what time $t$ does $x$ blow up?`, steps: [
+        `Separate: $\\dfrac{dx}{x^2} = ${a}\\,dt$, so $-\\dfrac1x = ${a === 1 ? "" : a}t + C$`,
+        `$t = 0$: $-${inv} = C$`,
+        `$\\dfrac1x = ${inv} - ${a === 1 ? "" : a}t$, which reaches 0 (so $x \\to \\infty$) when $${a === 1 ? "" : a}t = ${inv}$`,
+        `Answer: $t = ${frS(fr(1, a * x0))}$`] };
+    } },
+  });
+
+  // ---------- Lesson 06: special functions ----------
+  const Fadd = (a, b) => fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+  const Fmul = (a, b) => fr(a[0] * b[0], a[1] * b[1]);
+  const pBr = (f) => (f[0] < 0 || f[1] !== 1 ? `\\left(${frS(f)}\\right)` : frS(f));
+  // Γ(k/2) as [rational, power of √π]
+  const gHalf = (k) => (k % 2 === 0 ? [fr(fact(k / 2 - 1)), 0] : [fr(fact(k - 1), 4 ** ((k - 1) / 2) * fact((k - 1) / 2)), 1]);
+  const gS = (k) => (k % 2 === 0 ? `\\Gamma(${k / 2})` : `\\Gamma(\\tfrac{${k}}{2})`);
+  const gV = (k) => { const [r, e] = gHalf(k); return `${frS(r) === "1" && e ? "" : frS(r)}${e ? "\\sqrt\\pi" : ""}`; };
+  Object.assign(GEN, {
+    legval: { lesson: "math-06", name: "Legendre values by recursion", make() {
+      const n = R(2, 5), x = pick([fr(-1), fr(0), fr(1, 2), fr(-1, 2), fr(1), fr(2)]);
+      const P = [fr(1), x], st = [`Recursion: $(k+1)P_{k+1} = (2k+1)\\,x\\,P_k - k\\,P_{k-1}$, with $P_0 = 1$ and $P_1 = x = ${frS(x)}$`];
+      for (let k = 1; k < n; k++) {
+        const top = Fadd(Fmul(fr(2 * k + 1), Fmul(x, P[k])), Fmul(fr(-k), P[k - 1]));
+        P.push(Fmul(top, fr(1, k + 1)));
+        st.push(`$k = ${k}$: $\\ P_${k + 1} = \\dfrac{${2 * k + 1}\\cdot${pBr(x)}\\cdot${pBr(P[k])} - ${k}\\cdot${pBr(P[k - 1])}}{${k + 1}} = ${frS(P[k + 1])}$`);
+      }
+      if (x[1] === 1 && Math.abs(x[0]) === 1) st.push(`Shortcut check: $P_\\ell(${x[0]}) = (${x[0]})^\\ell$, so $P_${n}(${x[0]}) = ${x[0] < 0 && n % 2 ? -1 : 1}$ ✓`);
+      st.push(`Answer: $P_${n}(${frS(x)}) = ${frS(P[n])}$`);
+      return { prompt: `Find $P_${n}(${frS(x)})$ using the recursion.`, steps: st };
+    } },
+    legexp: { lesson: "math-06", name: "Expand in Legendre polynomials", make() {
+      let a, b, c, d; do { a = pick([0, 0, R(-3, 3)]); b = R(-3, 3); c = R(-3, 3); d = R(-3, 3); } while (!a && !b);
+      const poly = [[a, 3, 0, 0], [b, 2, 0, 0], [c, 1, 0, 0], [d, 0, 0, 0]];
+      const c3 = fr(2 * a, 5), c2 = fr(2 * b, 3), c1 = Fadd(fr(c), fr(3 * a, 5)), c0 = Fadd(fr(d), fr(b, 3));
+      const st = [];
+      if (a) st.push(`$x^3 = \\tfrac25P_3 + \\tfrac35P_1$, so $${a === 1 ? "" : a === -1 ? "-" : a}x^3 = ${sumT([[c3, "P_3"], [fr(3 * a, 5), "P_1"]])}$`);
+      if (b) st.push(`$x^2 = \\tfrac23P_2 + \\tfrac13P_0$, so $${b === 1 ? "" : b === -1 ? "-" : b}x^2 = ${sumT([[c2, "P_2"], [fr(b, 3), "P_0"]])}$`);
+      if (c || d) st.push(`${c ? `$x = P_1$` : ""}${c && d ? " and " : ""}${d ? `$1 = P_0$` : ""}`);
+      st.push(`Collect: $${sumT([[c3, "P_3"], [c2, "P_2"], [c1, "P_1"], [c0, "P_0"]])}$`);
+      st.push(`Check at $x = 1$ (every $P = 1$): $${frS(Fadd(Fadd(c3, c2), Fadd(c1, c0)))}$ and $${a} + ${p(b)} + ${p(c)} + ${p(d)} = ${a + b + c + d}$ ✓`);
+      return { prompt: `Write $${pf(poly)}$ as a combination of Legendre polynomials.`, steps: st };
+    } },
+    hermite: { lesson: "math-06", name: "Hermite polynomials", make() {
+      const n = R(2, 5), H = [[[1, 0, 0, 0]], [[2, 1, 0, 0]]];
+      const shift = (P) => P.map(([c, e]) => [2 * c, e + 1, 0, 0]);
+      for (let k = 1; k < n; k++) H.push(pclean([...shift(H[k]), ...H[k - 1].map(([c, e]) => [-2 * k * c, e, 0, 0])]));
+      const k = n - 1;
+      return { prompt: `Given $H_${k} = ${pf(H[k])}$ and $H_${k - 1} = ${pf(H[k - 1])}$, find $H_${n}$.`, steps: [
+        `Recursion with $n = ${k}$: $\\ H_${n} = 2x\\,H_${k} - 2\\cdot${k}\\,H_${k - 1}$`,
+        `$2x\\,H_${k} = ${pf(shift(H[k]))}$`,
+        `$-${2 * k}\\,H_${k - 1} = ${pf(H[k - 1].map(([c, e]) => [-2 * k * c, e, 0, 0]))}$`,
+        `Answer: $H_${n} = ${pf(H[n])}$ <span class="why">leading term is always $2^n x^n$ = ${2 ** n}x^${n} ✓</span>`] };
+    } },
+    betaint: { lesson: "math-06", name: "Beta-function integrals", make() {
+      if (Math.random() < 0.5) {
+        let a, b; do { a = R(0, 4); b = R(0, 4); } while (!a && !b);
+        const val = fr(fact(a) * fact(b), fact(a + b + 1));
+        return { prompt: `Find $\\displaystyle\\int_0^1 x^{${a}}(1 - x)^{${b}}\\,dx$.`, steps: [
+          `This is $B(${a + 1}, ${b + 1}) = \\dfrac{${a}!\\,${b}!}{${a + b + 1}!}$`,
+          `$= \\dfrac{${fact(a)}\\cdot${fact(b)}}{${fact(a + b + 1)}}$`,
+          `Answer: $${frS(val)}$`] };
+      }
+      let m, n; do { m = R(0, 4); n = R(0, 4); } while (!m && !n);
+      const [g1, e1] = gHalf(m + 1), [g2, e2] = gHalf(n + 1), [g3, e3] = gHalf(m + n + 2);
+      const val = Fmul(fr(1, 2), Fmul(Fmul(g1, g2), fr(g3[1], g3[0]))), piPow = (e1 + e2 - e3) / 2;
+      const valS = `${frS(val) === "1" && piPow ? "" : frS(val)}${piPow ? "\\pi" : ""}`;
+      return { prompt: `Find $\\displaystyle\\int_0^{\\pi/2}${m ? `\\sin^{${m}}\\theta` : ""}${n ? `\\cos^{${n}}\\theta` : ""}\\,d\\theta$.`, steps: [
+        `$m = ${m}$, $n = ${n}$: $\\ \\tfrac12B\\left(\\tfrac{${m + 1}}{2}, \\tfrac{${n + 1}}{2}\\right) = \\tfrac12\\cdot\\dfrac{${gS(m + 1)}\\,${gS(n + 1)}}{${gS(m + n + 2)}}$`,
+        `$${gS(m + 1)} = ${gV(m + 1)}$, $\\ ${gS(n + 1)} = ${gV(n + 1)}$, $\\ ${gS(m + n + 2)} = ${gV(m + n + 2)}$ <span class="why">Γ(½) = √π, Γ(k+1) = kΓ(k)</span>`,
+        `Answer: $${valS}$`] };
+    } },
+  });
+
+  // ---------- Lesson 07: Fourier & Laplace transforms ----------
+  const expT = (r) => (r === 0 ? "" : `e^{${r === 1 ? "" : r === -1 ? "-" : r}t}`);
+  const fsb = (r) => (r === 0 ? "s" : `s ${r > 0 ? "-" : "+"} ${Math.abs(r)}`); // s - r
+  const fsp = (r) => (r === 0 ? "s" : `(${fsb(r)})`);
+  const linS = (P, Q) => sumT([[fr(P), "s"], [fr(Q), ""]]);
+  const cvr = (P, Q, r, o, L) => { // cover-up for (P s + Q)/((s - r)(s - o)) at s = r
+    const top = P * r + Q, bot = r - o, val = top / bot;
+    const Ps = !P ? "" : P === 1 || P === -1 ? (r === 0 || (P === 1 && Q === 0) ? `${P * r}` : `${P === 1 ? "" : "-"}${p(r)}`) : `${P}\\cdot${p(r)}`;
+    const topS = [Ps, Q ? (Ps ? `${Q > 0 ? "+" : "-"} ${Math.abs(Q)}` : `${Q}`) : ""].filter(Boolean).join(" ");
+    return { val, line: `$${L}$: cover up $${fsp(r)}$, put $s = ${r}$ in the rest. Top: $${topS === `${top}` ? topS : `${topS} = ${top}`}$. Bottom: $${r} - ${p(o)} = ${bot}$. So $${L} = \\dfrac{${top}}{${bot}} = ${val}$` };
+  };
+  const pfrac = (A, r1, B, r2) => `${A < 0 ? "-" : ""}\\dfrac{${Math.abs(A)}}{${fsb(r1)}} ${B < 0 ? "-" : "+"} \\dfrac{${Math.abs(B)}}{${fsb(r2)}}`;
+  const shK = (x0) => (x0 === 0 ? "" : x0 > 0 ? `e^{-${x0 === 1 ? "" : x0}ik}` : `e^{${x0 === -1 ? "" : -x0}ik}`);
+  const xSh = (x0) => (x0 === 0 ? "x" : `x ${x0 > 0 ? "-" : "+"} ${Math.abs(x0)}`);
+  const ptlPair = () => { let r1, r2, A, B; do { r1 = R(-3, 3); r2 = R(-3, 3); A = pick([-3, -2, -1, 1, 2, 3]); B = pick([-3, -2, -1, 1, 2, 3]); } while (r1 <= r2); return { r1, r2, A, B }; };
+  Object.assign(GEN, {
+    laplace: { lesson: "math-07", name: "Laplace transforms", make() {
+      const c = pick([1, 1, 2, 3]), a = R(-3, 3);
+      if (Math.random() < 0.5) {
+        let n; do { n = R(0, 3); } while (n === 0 && a === 0);
+        const fT = `${c === 1 ? "" : c}${n === 0 ? "" : n === 1 ? "t" : `t^${n}`}${expT(a)}`;
+        const den = a === 0 ? (n === 0 ? "s" : `s^{${n + 1}}`) : n === 0 ? fsb(a) : `(${fsb(a)})^{${n + 1}}`;
+        const st = [`Table: $\\mathcal L\\{${n === 0 ? "1" : n === 1 ? "t" : `t^${n}`}\\} = \\dfrac{${n}!}{s^{${n + 1}}} = \\dfrac{${fact(n)}}{s^{${n + 1}}}$`];
+        if (a !== 0) st.push(`The factor $${expT(a)}$ shifts $s \\to ${fsb(a)}$ <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
+        if (c !== 1) st.push(`Multiply by ${c}: $\\ ${c}\\cdot${fact(n)} = ${c * fact(n)}$`);
+        st.push(`Answer: $\\dfrac{${c * fact(n)}}{${den}}$`);
+        return { prompt: `Find $\\mathcal L\\{${fT}\\}$.`, steps: st };
+      }
+      const b = R(1, 4), fn = pick(["sin", "cos"]);
+      const fT = `${c === 1 ? "" : c}${expT(a)}\\${fn} ${b === 1 ? "" : b}t`;
+      const base = fn === "sin" ? `\\dfrac{${b}}{s^2 + ${b * b}}` : `\\dfrac{s}{s^2 + ${b * b}}`;
+      const num = fn === "sin" ? `${c * b}` : c === 1 ? fsb(a) : a === 0 ? `${c}s` : `${c}(${fsb(a)})`;
+      const den = a === 0 ? `s^2 + ${b * b}` : `(${fsb(a)})^2 + ${b * b}`;
+      const st = [`Table: $\\mathcal L\\{\\${fn} ${b === 1 ? "" : b}t\\} = ${base}$`];
+      if (a !== 0) st.push(`The factor $${expT(a)}$ shifts $s \\to ${fsb(a)}$ (every $s$, top and bottom) <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
+      if (c !== 1) st.push(`Multiply by ${c}`);
+      st.push(`Answer: $\\dfrac{${num}}{${den}}$`);
+      return { prompt: `Find $\\mathcal L\\{${fT}\\}$.`, steps: st };
+    } },
+    invlap: { lesson: "math-07", name: "Inverse Laplace (partial fractions)", make() {
+      const { r1, r2, A, B } = ptlPair(), P = A + B, Q = -(A * r2 + B * r1);
+      const den = r2 === 0 ? `s${fsp(r1)}` : `${fsp(r1)}${fsp(r2)}`;
+      const c1 = cvr(P, Q, r1, r2, "A"), c2 = cvr(P, Q, r2, r1, "B");
+      return { prompt: `Find the inverse Laplace transform of $\\dfrac{${linS(P, Q)}}{${den}}$.`, steps: [
+        `Split: $\\dfrac{${linS(P, Q)}}{${den}} = \\dfrac{A}{${fsb(r1)}} + \\dfrac{B}{${fsb(r2)}}$`,
+        c1.line, c2.line,
+        `So $F = ${pfrac(A, r1, B, r2)}$, and $\\dfrac{1}{s - r} \\to e^{rt}$`,
+        `Check: $f(0) = ${A} + ${p(B)} = ${P}$, the coefficient of $s$ on top ✓`,
+        `Answer: $f(t) = ${sumT([[fr(A), expT(r1)], [fr(B), expT(r2)]])}$`] };
+    } },
+    lapode: { lesson: "math-07", name: "Solve an ODE by Laplace", make() {
+      const { r1, r2, A, B } = ptlPair(), b = -(r1 + r2), c = r1 * r2, y0 = A + B, v0 = A * r1 + B * r2, Q = v0 + b * y0;
+      const den = r2 === 0 ? `s${fsp(r1)}` : `${fsp(r1)}${fsp(r2)}`;
+      const c1 = cvr(y0, Q, r1, r2, "A"), c2 = cvr(y0, Q, r2, r1, "B");
+      return { prompt: `Solve $${odeL(b, c)} = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$ using the Laplace transform.`, steps: [
+        `Transform: $y'' \\to s^2Y - s\\,y(0) - y'(0)$, $\\ y' \\to sY - y(0)$, $\\ y \\to Y$`,
+        `Collect $Y$: $\\ Y\\,(${charP(b, c).replace(/m/g, "s")}) = ${linS(y0, Q)}$ <span class="why">the initial values move right: $${[y0 ? sumT([[fr(y0), "s"]]) : "", v0 ? `${p(v0)}` : "", b && y0 ? `${p(b)}\\cdot${p(y0)}` : ""].filter(Boolean).join(" + ")}$</span>`,
+        `Factor: $\\ Y = \\dfrac{${linS(y0, Q)}}{${den}}$ <span class="why">roots ${r1} and ${r2}: sum ${r1 + r2}, product ${c}</span>`,
+        c1.line, c2.line,
+        `Check: $y(0) = ${A} + ${p(B)} = ${y0}$ ✓`,
+        `Answer: $y = ${sumT([[fr(A), expT(r1)], [fr(B), expT(r2)]])}$`] };
+    } },
+    fourier: { lesson: "math-07", name: "Fourier transforms", make() {
+      const kind = pick(["gauss", "lor", "delta"]), x0 = pick([0, 0, R(-3, 3)]), c = pick([1, 1, 2, 3]), sh = shK(x0);
+      const shiftLn = x0 ? [`Shift rule: $f(x - x_0) \\to e^{-ikx_0}F$ with $x_0 = ${x0}$: multiply by $${sh}$`] : [];
+      const ask = (fx) => `Find the Fourier transform $F(k) = \\displaystyle\\int f(x)\\,e^{-ikx}dx$ of $f(x) = ${fx}$.`;
+      const X = x0 ? `(${xSh(x0)})` : "x";
+      if (kind === "delta") {
+        const n = R(0, 3), ikn = ["1", "ik", "-k^2", "-ik^3"][n];
+        return { prompt: ask(`\\delta${"'".repeat(n)}(${xSh(x0)})`), steps: [
+          `$\\delta(x) \\to 1$, and each derivative multiplies by $ik$: $\\ (ik)^${n} = ${ikn}$`, ...shiftLn,
+          `Answer: $F(k) = ${n === 0 && x0 ? "" : ikn}${sh}$`] };
+      }
+      if (kind === "lor") {
+        const a = R(1, 4);
+        return { prompt: ask(`${c === 1 ? "" : c}e^{-${a === 1 ? "" : a}|${xSh(x0)}|}`), steps: [
+          `Rule: $e^{-a|x|} \\to \\dfrac{2a}{a^2 + k^2}$ with $a = ${a}$: $\\ \\dfrac{${2 * a}}{${a * a} + k^2}$`,
+          ...(c !== 1 ? [`Times ${c}: top $${c}\\cdot${2 * a} = ${2 * a * c}$`] : []), ...shiftLn,
+          `Answer: $F(k) = \\dfrac{${2 * a * c}}{${a * a} + k^2}${sh}$`] };
+      }
+      const a = R(1, 4);
+      const sq = a === 1 ? "\\sqrt\\pi" : a === 4 ? "\\tfrac{\\sqrt\\pi}{2}" : `\\sqrt{\\pi/${a}}`;
+      const coef = a === 4 ? (c === 2 ? "\\sqrt\\pi" : `\\tfrac{${c === 1 ? "" : c}\\sqrt\\pi}{2}`) : `${c === 1 ? "" : c}${sq}`;
+      return { prompt: ask(`${c === 1 ? "" : c}e^{-${a === 1 ? "" : a}${X}^2}`), steps: [
+        `Rule: $e^{-ax^2} \\to \\sqrt{\\pi/a}\\;e^{-k^2/4a}$ with $a = ${a}$: $\\ ${sq}\\,e^{-k^2/${4 * a}}$ <span class="why">4a = 4·${a} = ${4 * a}</span>`,
+        ...(c !== 1 ? [`Times ${c}`] : []), ...shiftLn,
+        `Answer: $F(k) = ${coef}\\,e^{-k^2/${4 * a}}${sh}$`] };
+    } },
+  });
+
+  // ---------- Lesson 08: complex analysis ----------
+  const pint = (P, i) => pclean(P.map((t) => { const u = t.slice(); u[i + 1] += 1; u[0] = t[0] / u[i + 1]; return u; }));
+  const fzb = (r) => (r === 0 ? "z" : `z ${r > 0 ? "-" : "+"} ${Math.abs(r)}`);
+  const fzp = (r) => (r === 0 ? "z" : `(${fzb(r)})`);
+  const arith = (P, Q, r) => { // the value P·r + Q, written out
+    const Ps = !P ? "" : P === 1 || P === -1 ? (r === 0 || (P === 1 && Q === 0) ? `${P * r}` : `${P === 1 ? "" : "-"}${p(r)}`) : `${P}\\cdot${p(r)}`;
+    return [Ps, Q ? (Ps ? `${Q > 0 ? "+" : "-"} ${Math.abs(Q)}` : `${Q}`) : ""].filter(Boolean).join(" ");
+  };
+  const piFr = (f) => (f[0] === 0 ? "0" : `${f[0] < 0 ? "-" : ""}${f[1] === 1 ? `${Math.abs(f[0]) === 1 ? "" : Math.abs(f[0])}\\pi` : `\\dfrac{${Math.abs(f[0]) === 1 ? "" : Math.abs(f[0])}\\pi}{${f[1]}}`}`);
+  Object.assign(GEN, {
+    crv: { lesson: "math-08", name: "Cauchy–Riemann: find v from u", make() {
+      let a, b, c; do { a = pick([0, R(-2, 2)]); b = R(-3, 3); c = R(-3, 3); } while (!a && !b);
+      const u = pclean([[a, 3, 0, 0], [-3 * a, 1, 2, 0], [b, 2, 0, 0], [-b, 0, 2, 0], [c, 1, 0, 0]]);
+      const v = pclean([[3 * a, 2, 1, 0], [-a, 0, 3, 0], [2 * b, 1, 1, 0], [c, 0, 1, 0]]);
+      const ux = pd(u, 0), uy = pd(u, 1), vy0 = pint(ux, 1);
+      return { prompt: `$u(x, y) = ${pf(u)}$ is the real part of an analytic $f(z)$. Find the imaginary part $v$ (with $v(0, 0) = 0$).`, steps: [
+        `Harmonic check: $u_{xx} = ${pf(pd(ux, 0))}$, $\\ u_{yy} = ${pf(pd(uy, 1))}$, sum 0 ✓`,
+        `$v_y = u_x = ${pf(ux)}$`,
+        `Integrate in $y$: $\\ v = ${pf(vy0)} + g(x)$`,
+        `$v_x = ${pf(pd(vy0, 0))} + g'(x)$ must equal $-u_y = ${pf(pneg(uy))}$, so $g'(x) = 0$`,
+        `Answer: $v = ${pf(v)}$ <span class="why">so $f = ${sumT([[fr(a), "z^3"], [fr(b), "z^2"], [fr(c), "z"]])}$</span>`] };
+    } },
+    contour: { lesson: "math-08", name: "Contour integrals by residues", make() {
+      const { r1, r2, A, B } = ptlPair(), P = A + B, Q = -(A * r2 + B * r1);
+      const Rr = pick([1, 3, 3, 5, 5, 7]), RS = `\\tfrac{${Rr}}{2}`, inside = (r) => 2 * Math.abs(r) < Rr;
+      const den = r2 === 0 ? `z${fzp(r1)}` : `${fzp(r1)}${fzp(r2)}`, num = sumT([[fr(P), "z"], [fr(Q), ""]]);
+      const st = [`Poles: $z = ${r1}$ ${inside(r1) ? "(inside" : "(outside"} $|z| = ${RS}$) and $z = ${r2}$ ${inside(r2) ? "(inside)" : "(outside)"}`];
+      let S = 0;
+      for (const [r, o, val] of [[r1, r2, A], [r2, r1, B]]) {
+        if (!inside(r)) continue;
+        const top = P * r + Q, at = arith(P, Q, r);
+        st.push(`Residue at $z = ${r}$: cover up $${fzp(r)}$, put $z = ${r}$ in the rest: $\\dfrac{${at === `${top}` ? at : `${at}`}}{${r} - ${p(o)}} = \\dfrac{${top}}{${r - o}} = ${val}$`);
+        S += val;
+      }
+      if (!inside(r1) && !inside(r2)) st.push(`No poles inside: the integrand is analytic there, so the integral is 0 (Cauchy's theorem)`);
+      else st.push(`$2\\pi i \\times ${p(S)} = ${S ? `${2 * S}\\pi i` : "0"}$`);
+      st.push(`Answer: $${S ? `${2 * S}\\pi i` : "0"}$`);
+      return { prompt: `Evaluate $\\displaystyle\\oint_{|z| = ${RS}}\\frac{${num}}{${den}}\\,dz$ (anticlockwise).`, steps: st };
+    } },
+    realres: { lesson: "math-08", name: "Real integrals by residues", make() {
+      const kind = pick(["one", "two", "cos"]);
+      if (kind === "one") {
+        const a = R(1, 4), c = pick([1, 1, 2, 3]);
+        return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{${c === 1 ? "" : `${c}\\,`}dx}{x^2 + ${a * a}}$.`, steps: [
+          `Upper-half-plane pole: $z = ${a === 1 ? "" : a}i$`,
+          `Residue: $\\dfrac{g}{h'} = \\dfrac{${c}}{2z} = \\dfrac{${c}}{${2 * a}i}$`,
+          `$2\\pi i\\cdot\\dfrac{${c}}{${2 * a}i} = \\dfrac{${2 * c}\\pi}{${2 * a}}$`,
+          `Answer: $${piFr(fr(c, a))}$`] };
+      }
+      if (kind === "two") {
+        let a, b; do { a = R(1, 3); b = R(1, 3); } while (a >= b);
+        const d = b * b - a * a;
+        return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2 + ${a * a})(x^2 + ${b * b})}$.`, steps: [
+          `Upper poles: $z = ${a === 1 ? "" : a}i$ and $z = ${b}i$`,
+          `Residue at $${a === 1 ? "" : a}i$: $\\dfrac{1}{2(${a === 1 ? "" : a}i)\\big((${a === 1 ? "" : a}i)^2 + ${b * b}\\big)} = \\dfrac{1}{${2 * a}i\\cdot${d}} = \\dfrac{1}{${2 * a * d}i}$`,
+          `Residue at $${b}i$: $\\dfrac{1}{2(${b}i)\\big((${b}i)^2 + ${a * a}\\big)} = \\dfrac{1}{${2 * b}i\\cdot(${-d})} = -\\dfrac{1}{${2 * b * d}i}$`,
+          `$2\\pi i\\left(\\dfrac{1}{${2 * a * d}i} - \\dfrac{1}{${2 * b * d}i}\\right) = \\dfrac{\\pi}{${a * d}} - \\dfrac{\\pi}{${b * d}}$`,
+          `Answer: $${piFr(fr(1, a * b * (a + b)))}$ <span class="why">shortcut: $\\frac{\\pi}{ab(a+b)}$ with $a = ${a}$, $b = ${b}$</span>`] };
+      }
+      const a = R(1, 3), k = R(1, 3), ka = k * a, aiS = a === 1 ? "i" : `${a}i`;
+      const ans = `${a === 1 ? "\\pi " : `\\dfrac{\\pi}{${a}}`}e^{-${ka}}`;
+      return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{\\cos ${k === 1 ? "" : k}x}{x^2 + ${a * a}}\\,dx$.`, steps: [
+        `Use $\\dfrac{e^{${k === 1 ? "" : k}iz}}{z^2 + ${a * a}}$ and take the real part. Upper pole: $z = ${aiS}$`,
+        `Residue: $\\dfrac{e^{${k === 1 ? "" : k}i\\cdot ${aiS}}}{2\\cdot ${aiS}} = \\dfrac{e^{-${ka}}}{${2 * a}i}$ <span class="why">$i\\cdot i = -1$</span>`,
+        `$2\\pi i\\cdot\\dfrac{e^{-${ka}}}{${2 * a}i} = ${ans}$, already real`,
+        `Answer: $${ans}$ <span class="why">formula: $\\frac{\\pi e^{-ka}}{a}$</span>`] };
+    } },
+    trigres: { lesson: "math-08", name: "Integrals over 0 to 2π", make() {
+      const [a, bb] = pick([[2, 1], [3, 1], [3, 2], [5, 3], [5, 4], [5, 1], [4, 2], [10, 6], [10, 8], [13, 5], [13, 12], [7, 5]]);
+      const b = pick([1, -1]) * bb, fn = pick(["cos", "sin"]), n = a * a - bb * bb, [o, m] = sqrtS(n);
+      const f2 = fr(2, o), ans = m === 1 ? piFr(f2) : `\\dfrac{${f2[0] === 1 ? "" : f2[0]}\\pi}{${f2[1] === 1 ? "" : f2[1]}\\sqrt{${m}}}`;
+      return { prompt: `Evaluate $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{${a} ${b > 0 ? "+" : "-"} ${bb === 1 ? "" : bb}\\${fn}\\theta}$.`, steps: [
+        `Formula: $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{a + b\\${fn}\\theta} = \\frac{2\\pi}{\\sqrt{a^2 - b^2}}$ (needs $a &gt; |b|$; the sign of $b$ doesn't matter)`,
+        `$a = ${a}$, $b = ${b}$: $\\ a^2 - b^2 = ${a * a} - ${bb * bb} = ${n}$`,
+        ...(o === 1 ? [] : [`$\\sqrt{${n}} = ${sqrtF(n)}$`]),
+        `Answer: $${ans}$`] };
+    } },
+  });
+
+  // ---------- Lesson 09: PDEs ----------
+  const kk = (n) => (n === 1 ? "" : `${n}`);
+  Object.assign(GEN, {
+    wavestr: { lesson: "math-09", name: "Vibrating string (wave equation)", make() {
+      const c = R(1, 3), n = R(1, 4), m = R(1, 4);
+      let a, b; do { a = pick([0, R(-3, 3)]); b = pick([0, R(-3, 3)]); } while (!a && !b);
+      const b1 = `\\sin ${kk(n)}x\\cos ${kk(n * c)}t`, b2 = `\\sin ${kk(m)}x\\sin ${kk(m * c)}t`;
+      const shape = a ? sumT([[fr(a), `\\sin ${kk(n)}x`]]) : "0", vel = b ? sumT([[fr(b), `\\sin ${kk(m)}x`]]) : "0";
+      const st = [`$c^2 = ${c * c}$, so $c = ${c}$. Modes: $\\sin nx$ with $\\omega_n = nc = ${c === 1 ? "n" : `${c}n`}$`];
+      st.push(a ? `Shape: only $A_${n} = ${a}$. $\\ \\omega_${n} = ${n}\\cdot${c} = ${n * c}$, giving $${sumT([[fr(a), b1]])}$` : `Shape is 0: every $A_n = 0$`);
+      st.push(b ? `Velocity: $\\omega_${m}B_${m} = ${b}$ with $\\omega_${m} = ${m}\\cdot${c} = ${m * c}$, so $B_${m} = ${frS(fr(b, m * c))}$, giving $${sumT([[fr(b, m * c), b2]])}$` : `Velocity is 0: every $B_n = 0$`);
+      st.push(`Answer: $u = ${sumT([[fr(a), b1], [fr(b, m * c), b2]])}$`);
+      return { prompt: `Solve $u_{tt} = ${c === 1 ? "" : c * c}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends, $u(x, 0) = ${shape}$ and $u_t(x, 0) = ${vel}$.`, steps: st };
+    } },
+    heatmode: { lesson: "math-09", name: "Heat equation modes", make() {
+      const D = R(1, 3); let n, m; do { n = R(1, 4); m = R(1, 4); } while (n >= m);
+      const a = pick([-3, -2, -1, 1, 2, 3, 4, 5]), b = pick([-3, -2, -1, 1, 2, 3]);
+      const body = (k) => `\\sin ${kk(k)}x\\,e^{-${kk(D * k * k)}t}`;
+      return { prompt: `Solve $u_t = ${D === 1 ? "" : D}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends and $u(x, 0) = ${sumT([[fr(a), `\\sin ${kk(n)}x`], [fr(b), `\\sin ${kk(m)}x`]])}$.`, steps: [
+        `Each mode decays on its own: $\\sin kx \\to \\sin kx\\,e^{-Dk^2t}$`,
+        `$k = ${n}$: $\\ Dk^2 = ${D}\\cdot${n * n} = ${D * n * n}$`,
+        `$k = ${m}$: $\\ Dk^2 = ${D}\\cdot${m * m} = ${D * m * m}$`,
+        `Answer: $u = ${sumT([[fr(a), body(n)], [fr(b), body(m)]])}$ <span class="why">the $\\sin ${kk(m)}x$ part dies $${m * m}/${n * n}$ times as fast</span>`] };
+    } },
+    laplsph: { lesson: "math-09", name: "Laplace's equation in a sphere", make() {
+      let a, b, c; do { a = R(-3, 3); b = R(-3, 3); c = pick([0, -3, -2, -1, 1, 2, 3]); } while (!b && !c);
+      const inside = Math.random() < 0.5, l0 = Fadd(fr(a), fr(c, 3)), l1 = fr(b), l2 = fr(2 * c, 3);
+      const B = inside ? ["", "\\dfrac{r}{R}\\cos\\theta", "\\dfrac{r^2}{R^2}P_2(\\cos\\theta)"] : ["\\dfrac{R}{r}", "\\dfrac{R^2}{r^2}\\cos\\theta", "\\dfrac{R^3}{r^3}P_2(\\cos\\theta)"];
+      const st = [];
+      if (c) st.push(`Lesson 06: $\\cos^2\\theta = \\tfrac13 + \\tfrac23P_2(\\cos\\theta)$, and $\\cos\\theta = P_1(\\cos\\theta)$`);
+      st.push(`Surface potential in Legendre form: $${sumT([[l0, ""], [l1, "\\cos\\theta"], [l2, "P_2(\\cos\\theta)"]])}$${c ? ` <span class="why">constant: $${a} + ${frS(fr(c, 3)).replace(/^-/, "(-") + (c < 0 ? ")" : "")} = ${frS(l0)}$</span>` : ""}`);
+      st.push(inside ? `Inside: each $P_\\ell$ gets the factor $(r/R)^\\ell$ (finite at the centre)` : `Outside: each $P_\\ell$ gets the factor $(R/r)^{\\ell+1}$ (dies at infinity)`);
+      st.push(`Answer: $V = ${sumT([[l0, B[0]], [l1, B[1]], [l2, B[2]]])}$`);
+      return { prompt: `A sphere of radius $R$ has surface potential $V(R, \\theta) = ${sumT([[fr(a), ""], [fr(b), "\\cos\\theta"], [fr(c), "\\cos^2\\theta"]])}$. Find $V(r, \\theta)$ ${inside ? "inside" : "outside"} the sphere (no charge there).`, steps: st };
+    } },
+  });
+
+  // ---------- Module 2 · Lesson 01: Lagrangian mechanics ----------
+  const xp = (k) => (k === 0 ? "" : k === 1 ? "x" : `x^${k}`);
+  const rp = (e) => (e === 0 ? "" : e === 1 ? "r" : `r^${e}`);
+  const rsum = (ts) => ts.filter(([c]) => c).map(([c, e], i) => { // [[coef, power of r], ...]; negative powers as fractions
+    const a = Math.abs(c), s = c < 0 ? (i ? " - " : "-") : i ? " + " : "";
+    return s + (e >= 0 ? `${a === 1 && e ? "" : a}${rp(e)}` : `\\dfrac{${a}}{${rp(-e)}}`);
+  }).join("") || "0";
+  const tail = (s) => (s === "0" ? "" : s[0] === "-" ? ` - ${s.slice(1)}` : ` + ${s}`);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  Object.assign(GEN, {
+    eleq: { lesson: "mech-01", name: "Equation of motion from a Lagrangian", make() {
+      const m = R(1, 4), kind = pick(["plain", "plain", "damp", "total"]), g = R(1, 3), c = pick([-3, -2, 2, 3, 4]);
+      let k1, k2; do { k1 = R(1, 4); k2 = R(1, 4); } while (k1 >= k2);
+      const a1 = pick([-3, -2, -1, 1, 2, 3, 4, 5]), a2 = pick([-3, -2, -1, 1, 2, 3]); // V = a1 x^k1 + a2 x^k2
+      const T = [fr(m, 2), "\\dot x^2"], mV = [[fr(-a1), xp(k1)], [fr(-a2), xp(k2)]];
+      const Vp = [[fr(k1 * a1), xp(k1 - 1)], [fr(k2 * a2), xp(k2 - 1)]], mVp = Vp.map(([f, b]) => [fr(-f[0]), b]);
+      const mx = (b) => sumT([[fr(m), b]]), E = `e^{${kk(g)}t}`;
+      const Ltex = kind === "damp" ? `${E}\\left(${sumT([T, ...mV])}\\right)` : sumT(kind === "total" ? [T, ...mV, [fr(c), "x\\dot x"]] : [T, ...mV]);
+      const ans = `Answer: $${sumT([[fr(m), "\\ddot x"], ...(kind === "damp" ? [[fr(g * m), "\\dot x"]] : []), ...Vp])} = 0$`;
+      const why = `<span class="why">$-V'(x)$ with $V = ${sumT([[fr(a1), xp(k1)], [fr(a2), xp(k2)]])}$</span>`;
+      let steps;
+      if (kind === "plain") steps = [
+        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\dot x")}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\ddot x")}$`,
+        `$\\dfrac{\\partial L}{\\partial x} = ${sumT(mVp)}$ ${why}`, ans];
+      else if (kind === "damp") steps = [
+        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${E}\\,${mx("\\dot x")}$`,
+        `$\\dfrac{d}{dt}\\left(${E}\\,${mx("\\dot x")}\\right) = ${E}\\left(${sumT([[fr(g * m), "\\dot x"], [fr(m), "\\ddot x"]])}\\right)$ <span class="why">product rule: $\\frac{d}{dt}${E} = ${g === 1 ? "" : g}${E}$</span>`,
+        `$\\dfrac{\\partial L}{\\partial x} = ${E}\\left(${sumT(mVp)}\\right)$`,
+        `Put together and divide by $${E}$ (never zero)`, ans];
+      else steps = [
+        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\dot x"], [fr(c), "x"]])}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\ddot x"], [fr(c), "\\dot x"]])}$`,
+        `$\\dfrac{\\partial L}{\\partial x} = ${sumT([...mVp, [fr(c), "\\dot x"]])}$`,
+        `The $${sumT([[fr(c), "\\dot x"]])}$ terms cancel <span class="why">$${sumT([[fr(c), "x\\dot x"]])} = \\frac{d}{dt}\\left(${sumT([[fr(c, 2), "x^2"]])}\\right)$ is a total derivative</span>`, ans];
+      return { prompt: `Find the equation of motion for $L = ${Ltex}$.`, steps };
+    } },
+    elpolar: { lesson: "mech-01", name: "Polar Lagrangian: radial equation", make() {
+      const m = R(1, 4), n = pick([-2, -1, 1, 2, 3, 4]); let k; do { k = R(-5, 5); } while (!k);
+      const half = m === 2 ? "" : frS(fr(m, 2)), mS = m === 1 ? "" : `${m}`;
+      return { prompt: `A particle moves in a plane: $L = ${half ? `${half}\\left(\\dot r^2 + r^2\\dot\\theta^2\\right)` : "\\dot r^2 + r^2\\dot\\theta^2"}${tail(rsum([[-k, n]]))}$. Find the radial equation of motion and a conserved quantity.`, steps: [
+        `$\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\dot r$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\ddot r$`,
+        `$\\dfrac{\\partial L}{\\partial r} = ${mS}r\\dot\\theta^2${tail(rsum([[-n * k, n - 1]]))}$ <span class="why">$\\frac{d}{dr}\\left(${rsum([[k, n]])}\\right) = ${rsum([[n * k, n - 1]])}$</span>`,
+        `$\\theta$ never appears in $L$: it is cyclic`,
+        `Answer: $${mS}\\ddot r - ${mS}r\\dot\\theta^2${tail(rsum([[n * k, n - 1]]))} = 0$, and $p_\\theta = ${mS}r^2\\dot\\theta$ is conserved`] };
+    } },
+    dof: { lesson: "mech-01", name: "Counting degrees of freedom", make() {
+      if (Math.random() < 0.2) {
+        const d = R(2, 6), rot = (d * (d - 1)) / 2;
+        return { prompt: `How many degrees of freedom does a rigid body have in ${d} space dimensions?`, steps: [
+          `Translations: $${d}$`, `Rotations: one per plane of two axes: $\\dfrac{${d}\\cdot${d - 1}}{2} = ${rot}$`, `Answer: $${d} + ${rot} = ${d + rot}$`] };
+      }
+      let a, b, c; do { a = R(0, 4); b = R(0, 3); c = R(0, 3); } while (a + b + c < 2);
+      const r = a >= 2 ? R(0, a - 1) : 0, parts = [], steps = [];
+      if (a) { parts.push(`${plural(a, "particle", "particles")} free in 3-D space`); steps.push(`Free particles: $${a}\\cdot3 = ${3 * a}$`); }
+      if (b) { parts.push(b === 1 ? "1 particle confined to a fixed surface" : `${b} particles each confined to a fixed surface`); steps.push(`On surfaces: $${b}\\cdot(3 - 1) = ${2 * b}$ <span class="why">a surface is one equation</span>`); }
+      if (c) { parts.push(c === 1 ? "1 bead on a fixed wire" : `${c} beads each on a fixed wire`); steps.push(`On wires: $${c}\\cdot(3 - 2) = ${c}$ <span class="why">a wire is two equations</span>`); }
+      if (r) steps.push(`Rods: $-${r}$ <span class="why">each fixes one distance</span>`);
+      const tot = 3 * a + 2 * b + c - r, nums = [a && 3 * a, b && 2 * b, c].filter(Boolean);
+      steps.push(`Answer: $${nums.join(" + ")}${r ? ` - ${r}` : ""} = ${tot}$`);
+      return { prompt: `A system has ${parts.join(", ")}.${r === 1 ? " 1 rigid rod joins two of the free particles." : r ? ` ${r} rigid rods join the free particles in a chain (each rod links two of them).` : ""} How many degrees of freedom?`, steps };
+    } },
+  });
+
+  // ---------- Module 2 · Lesson 02: Hamiltonian mechanics ----------
+  const qp = (k) => (k === 0 ? "" : k === 1 ? "q" : `q^${k}`);
+  const rV = () => { // V = a1 q^k1 + a2 q^k2 → [[coef, k], [coef, k]]
+    let k1, k2; do { k1 = R(1, 4); k2 = R(1, 4); } while (k1 >= k2);
+    return [[pick([-3, -2, -1, 1, 2, 3, 4]), k1], [pick([-2, -1, 1, 2, 3]), k2]];
+  };
+  const Vs = (V, s = 1) => V.map(([c, k]) => [fr(s * c), qp(k)]);
+  Object.assign(GEN, {
+    ltoh: { lesson: "mech-02", name: "Lagrangian → Hamiltonian", make() {
+      const c = R(1, 4), kind = pick(["const", "const", "q2", "1q2", "lin"]), b = pick([-3, -2, -1, 1, 2, 3]), V = rV();
+      const half = c === 2 ? "" : frS(fr(c, 2)), cS = c === 1 ? "" : `${c}`;
+      const aS = { const: cS, lin: cS, q2: `${cS}q^2`, "1q2": `${cS}(1 + q^2)` }[kind];
+      const aD = kind === "1q2" && c === 1 ? "1 + q^2" : aS; // a without needless brackets
+      const kin = { const: `${half}\\dot q^2`, lin: `${half}\\dot q^2`, q2: `${half}q^2\\dot q^2`, "1q2": `${half}(1 + q^2)\\dot q^2` }[kind];
+      const Lt = [[fr(1), kin], ...(kind === "lin" ? [[fr(b), "q\\dot q"]] : []), ...Vs(V, -1)];
+      const pS = kind === "lin" ? `p ${b > 0 ? "-" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}q` : "p";
+      const top = kind === "lin" ? `(${pS})^2` : "p^2", den = { const: `${2 * c}`, lin: `${2 * c}`, q2: `${2 * c}q^2`, "1q2": `${2 * c}(1 + q^2)` }[kind];
+      const Hs = `\\dfrac{${top}}{${den}}${tail(sumT(Vs(V)))}`;
+      const steps = [
+        `$p = \\dfrac{\\partial L}{\\partial\\dot q} = ${sumT([[fr(1), `${aS}\\dot q`], ...(kind === "lin" ? [[fr(b), "q"]] : [])])}$`,
+        aS === "" ? `$\\dot q = ${pS}$` : `$\\dot q = \\dfrac{${pS}}{${aD}}$`];
+      if (kind === "lin") steps.push(`$p\\dot q - L$: the $${sumT([[fr(b), "q\\dot q"]])}$ term is absorbed, kinetic part $= \\dfrac{(${pS})^2}{${den}}$, and $V$ flips sign <span class="why">same algebra as step 14, problem 3</span>`);
+      else steps.push(`Shortcut: $L = \\tfrac12a\\dot q^2 - V$ with $a = ${aD || "1"}$ gives $H = \\dfrac{p^2}{2a} + V$`);
+      steps.push(`Answer: $H = ${Hs}$`);
+      return { prompt: `Find the Hamiltonian for $L = ${sumT(Lt)}$.`, steps };
+    } },
+    hameq: { lesson: "mech-02", name: "Hamilton's equations", make() {
+      const m = R(1, 4), c = pick([0, 0, -2, -1, 1, 2, 3]), V = rV();
+      const H = [[fr(1, 2 * m), "p^2"], ...(c ? [[fr(c), "qp"]] : []), ...Vs(V)];
+      const dV = V.map(([a, k]) => [fr(-a * k), qp(k - 1)]);
+      return { prompt: `$H = ${sumT(H)}$. Write Hamilton's equations.`, steps: [
+        `$\\dot q = \\dfrac{\\partial H}{\\partial p} = ${sumT([[fr(1, m), "p"], [fr(c), "q"]])}$`,
+        `$\\dot p = -\\dfrac{\\partial H}{\\partial q} = -\\left(${sumT([[fr(c), "p"], ...V.map(([a, k]) => [fr(a * k), qp(k - 1)])])}\\right)$ <span class="why">minus sign on $\\dot p$</span>`,
+        `Answer: $\\dot q = ${sumT([[fr(1, m), "p"], [fr(c), "q"]])}$, $\\ \\dot p = ${sumT([[fr(-c), "p"], ...dV])}$`] };
+    } },
+    phaseell: { lesson: "mech-02", name: "Oscillator's phase-space ellipse", make() {
+      const m = R(1, 4), w = R(1, 3), A = R(1, 4), k = m * w * w, E2 = m * w * w * A * A, P = m * w * A, area = m * w * A * A;
+      return { prompt: `An oscillator has $H = \\dfrac{p^2}{2m} + \\tfrac12kx^2$ with $m = ${m}$, $k = ${k}$ and energy $E = ${frS(fr(E2, 2))}$. Find $\\omega$, $x_{\\max}$, $p_{\\max}$ and the area of its phase-space ellipse.`, steps: [
+        `$\\omega = \\sqrt{k/m} = \\sqrt{${k}/${m}} = \\sqrt{${w * w}} = ${w}$`,
+        `$x_{\\max} = \\sqrt{2E/k} = \\sqrt{${E2}/${k}} = \\sqrt{${A * A}} = ${A}$ <span class="why">set $p = 0$</span>`,
+        `$p_{\\max} = \\sqrt{2mE} = \\sqrt{${m}\\cdot${E2}} = \\sqrt{${m * E2}} = ${P}$ <span class="why">set $x = 0$</span>`,
+        `Area $= \\pi\\,x_{\\max}\\,p_{\\max} = \\pi\\cdot${A}\\cdot${P} = ${area}\\pi$. Check: $2\\pi E/\\omega = ${E2}\\pi/${w} = ${area}\\pi$ ✓`,
+        `Answer: $\\omega = ${w}$, $x_{\\max} = ${A}$, $p_{\\max} = ${P}$, area $= ${area}\\pi$`] };
+    } },
+  });
+
+  // ---------- Module 2 · Lesson 03: Poisson brackets & canonical transformations ----------
+  // Polynomials in q, p as [[coef, power of q, power of p], ...]
+  const bClean = (P) => { const m = new Map(); for (const [c, i, j] of P) m.set(`${i},${j}`, (m.get(`${i},${j}`) || 0) + c);
+    return [...m].filter(([, c]) => c).map(([k, c]) => [c, ...k.split(",").map(Number)]).sort((a, b) => b[1] + b[2] - a[1] - a[2] || b[1] - a[1]); };
+  const bMul = (A, B) => bClean(A.flatMap(([a, i, j]) => B.map(([b, k, l]) => [a * b, i + k, j + l])));
+  const bDq = (P) => bClean(P.filter((t) => t[1]).map(([c, i, j]) => [c * i, i - 1, j]));
+  const bDp = (P) => bClean(P.filter((t) => t[2]).map(([c, i, j]) => [c * j, i, j - 1]));
+  const pPow = (j) => (j === 0 ? "" : j === 1 ? "p" : `p^${j}`);
+  const bS = (P) => sumT(P.map(([c, i, j]) => [fr(c), `${qp(i)}${pPow(j)}`]));
+  const bPar = (P) => (P.length > 1 || (P[0] && P[0][0] < 0) ? `\\left(${bS(P)}\\right)` : bS(P));
+  const bRand = (n) => { let P; do { P = bClean(Array.from({ length: n }, () => [pick([-3, -2, -1, 1, 1, 2, 3]), R(0, 3), R(0, 2)]).filter((t) => t[1] + t[2] > 0)); } while (P.length < 1); return P; };
+  const fracS = (num, den) => (den === "" || den === "1" ? num : `\\dfrac{${num}}{${den}}`);
+  Object.assign(GEN, {
+    pbpoly: { lesson: "mech-03", name: "Poisson brackets", make() {
+      const asH = Math.random() < 0.3;
+      let f, g, br;
+      do {
+        f = bRand(R(1, 2));
+        g = asH ? bClean([[R(1, 2), 0, 2], [pick([-2, -1, 1, 2, 3]), R(1, 4), 0]]) : bRand(R(1, 2));
+        br = bClean([...bMul(bDq(f), bDp(g)), ...bMul(bDp(f), bDq(g)).map(([c, i, j]) => [-c, i, j])]);
+      } while (!br.length || bS(br).length > 60);
+      const z = (P) => (P.length ? P : []), A = bDq(f), B = bDp(g), C = bDp(f), D = bDq(g);
+      const sh = (P) => (z(P).length ? bPar(P) : "0");
+      return { prompt: asH ? `$H = ${bS(g)}$. Use a Poisson bracket to find $\\dfrac{d}{dt}\\left(${bS(f)}\\right)$.` : `Find $\\left\\{${bS(f)},\\ ${bS(g)}\\right\\}$.`, steps: [
+        ...(asH ? [`$\\dfrac{df}{dt} = \\{f, H\\}$ with $f = ${bS(f)}$ <span class="why">no explicit $t$</span>`] : []),
+        `$\\partial_qf = ${A.length ? bS(A) : "0"}$, $\\ \\partial_p${asH ? "H" : "g"} = ${B.length ? bS(B) : "0"}$`,
+        `$\\partial_pf = ${C.length ? bS(C) : "0"}$, $\\ \\partial_q${asH ? "H" : "g"} = ${D.length ? bS(D) : "0"}$`,
+        `$${sh(A)}\\cdot ${sh(B)} - ${sh(C)}\\cdot ${sh(D)}$ <span class="why">$\\partial_qf\\,\\partial_pg - \\partial_pf\\,\\partial_qg$</span>`,
+        `Answer: $${bS(br)}$`] };
+    } },
+    canon: { lesson: "mech-03", name: "Is it canonical?", make() {
+      const kind = pick(["pow", "pow", "find", "swap", "shear"]);
+      let Qs, Ps, d, v;
+      if (kind === "pow" || kind === "find") {
+        const a = R(1, 3), n = R(1, 3), good = fr(1, a * n);
+        const beta = kind === "find" ? good : pick([good, good, fr(1), fr(2), fr(1, 2), fr(1, 3), fr(1, 6)]);
+        const bq = (b) => (n === 1 ? sumT([[b, "p"]]) : fracS(`${b[0] === 1 ? "" : b[0]}p`, `${b[1] === 1 ? "" : b[1]}${qp(n - 1)}`));
+        Qs = sumT([[fr(a), qp(n)]]); Ps = kind === "find" ? (n === 1 ? "\\beta p" : `\\dfrac{\\beta p}{${qp(n - 1)}}`) : bq(beta);
+        const dQ = sumT([[fr(a * n), qp(n - 1)]]), dP = kind === "find" ? (n === 1 ? "\\beta" : `\\dfrac{\\beta}{${qp(n - 1)}}`) : (n === 1 ? frS(beta) : fracS(`${beta[0]}`, `${beta[1] === 1 ? "" : beta[1]}${qp(n - 1)}`));
+        d = [`$\\dfrac{\\partial Q}{\\partial q} = ${dQ}$, $\\ \\dfrac{\\partial P}{\\partial p} = ${dP}$`, `$\\dfrac{\\partial Q}{\\partial p} = 0$, so the second term vanishes`];
+        if (kind === "find") return { prompt: `For which $\\beta$ is $Q = ${Qs}$, $P = ${Ps}$ canonical?`, steps: [...d,
+          `$\\{Q, P\\} = ${a * n === 1 ? "" : a * n}\\beta$ <span class="why">the powers of $q$ cancel</span>`, `Answer: $\\beta = ${frS(good)}$`] };
+        v = Fmul(fr(a * n), beta);
+        d.push(`$\\{Q, P\\} = ${a * n}\\cdot${frS(beta)} = ${frS(v)}$ <span class="why">the powers of $q$ cancel</span>`);
+      } else if (kind === "swap") {
+        const a = pick([-3, -2, -1, 1, 2, 3]), b = pick([fr(-1, a), fr(-1, a), fr(1, a), fr(a), fr(-a)]);
+        Qs = sumT([[fr(a), "p"]]); Ps = sumT([[b, "q"]]); v = Fmul(fr(-a), b);
+        d = [`$\\dfrac{\\partial Q}{\\partial q} = 0$, $\\ \\dfrac{\\partial P}{\\partial p} = 0$`, `$\\dfrac{\\partial Q}{\\partial p} = ${a}$, $\\ \\dfrac{\\partial P}{\\partial q} = ${frS(b)}$`,
+          `$\\{Q, P\\} = 0 - ${p(a)}\\cdot${b[0] < 0 || b[1] !== 1 ? `\\left(${frS(b)}\\right)` : frS(b)} = ${frS(v)}$`];
+      } else {
+        const c = pick([0, -2, -1, 1, 2]), e = c ? pick([0, 0, -1, 1, 2]) : pick([-1, 1, 2]);
+        Qs = sumT([[fr(1), "q"], [fr(c), "p"]]); Ps = sumT([[fr(1), "p"], [fr(e), "q"]]); v = fr(1 - c * e);
+        d = [`$\\dfrac{\\partial Q}{\\partial q} = 1$, $\\ \\dfrac{\\partial P}{\\partial p} = 1$`, `$\\dfrac{\\partial Q}{\\partial p} = ${c}$, $\\ \\dfrac{\\partial P}{\\partial q} = ${e}$`,
+          `$\\{Q, P\\} = 1\\cdot1 - ${p(c)}\\cdot${p(e)} = ${frS(v)}$`];
+      }
+      const ok = v[0] === 1 && v[1] === 1;
+      return { prompt: `Is the transformation $Q = ${Qs}$, $P = ${Ps}$ canonical?`, steps: [...d, `Answer: $\\{Q, P\\} = ${frS(v)}$, so it is ${ok ? "<b>canonical</b>" : "<b>not canonical</b> (it needs exactly 1)"}`] };
+    } },
+    genfun: { lesson: "mech-03", name: "Generating functions", make() {
+      const kind = pick(["F2pow", "F2shift", "F1lin", "F1inv"]);
+      if (kind === "F2pow") {
+        const c = R(1, 3), a = R(1, 3), ca = c * a, Fs = sumT([[fr(c), `${qp(a)}P`]]);
+        const pS = sumT([[fr(ca), `${qp(a - 1)}P`]]), Pans = fracS("p", `${ca === 1 ? "" : ca}${qp(a - 1)}`), Qans = sumT([[fr(c), qp(a)]]);
+        return { prompt: `The generating function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `$p = \\dfrac{\\partial F_2}{\\partial q} = ${pS}$, so $P = ${Pans}$`, `$Q = \\dfrac{\\partial F_2}{\\partial P} = ${Qans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+      }
+      if (kind === "F2shift") {
+        const c = pick([-3, -2, -1, 1, 2, 3]), Fs = sumT([[fr(1), "qP"], [fr(c), "q^2"]]), Pans = sumT([[fr(1), "p"], [fr(-2 * c), "q"]]);
+        return { prompt: `The generating function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `$p = \\dfrac{\\partial F_2}{\\partial q} = ${sumT([[fr(1), "P"], [fr(2 * c), "q"]])}$, so $P = ${Pans}$`, `$Q = \\dfrac{\\partial F_2}{\\partial P} = q$`, `Answer: $Q = q$, $P = ${Pans}$`] };
+      }
+      if (kind === "F1lin") {
+        const c = pick([-3, -2, -1, 2, 3]), Fs = sumT([[fr(c), "qQ"]]);
+        const Qans = Math.abs(c) === 1 ? sumT([[fr(c), "p"]]) : `${c < 0 ? "-" : ""}\\dfrac{p}{${Math.abs(c)}}`, Pans = sumT([[fr(-c), "q"]]);
+        return { prompt: `The generating function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `$p = \\dfrac{\\partial F_1}{\\partial q} = ${sumT([[fr(c), "Q"]])}$, so $Q = ${Qans}$`, `$P = -\\dfrac{\\partial F_1}{\\partial Q} = ${Pans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+      }
+      const c = R(1, 3), Fs = `\\dfrac{${c === 1 ? "" : c}q^2}{Q}`, Qans = `\\dfrac{${2 * c}q}{p}`, Pans = `\\dfrac{p^2}{${4 * c}}`;
+      return { prompt: `The generating function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+        `$p = \\dfrac{\\partial F_1}{\\partial q} = \\dfrac{${2 * c}q}{Q}$, so $Q = ${Qans}$`,
+        `$P = -\\dfrac{\\partial F_1}{\\partial Q} = \\dfrac{${c === 1 ? "" : c}q^2}{Q^2}$`,
+        `Put in $Q$: $\\ P = \\dfrac{${c === 1 ? "" : c}q^2\\,p^2}{${4 * c * c}q^2} = ${Pans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+    } },
+  });
+
+  // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
+  for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
+  const started = () => {
+    const LS = HUB.S.lessons || {};
+    const ids = new Set(Object.keys(GEN).map((k) => GEN[k].lesson).filter((id) => LS[id] && (LS[id].finished || LS[id].max > 0)));
+    if (!ids.size) ids.add("math-01");
+    return Object.keys(GEN).filter((k) => ids.has(GEN[k].lesson));
+  };
+
+  window.GYM_GEN = GEN; // exposed for testing
+
+  // ---------- UI ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    const sel = document.getElementById("type"), area = document.getElementById("problem"), statEl = document.getElementById("gymstats");
+    const groups = (window.LESSONS || []).filter((l) => Object.values(GEN).some((g) => g.lesson === l.id));
+    sel.innerHTML = `<option value="mixed">🔀 Mixed: every lesson you've started (best for memory)</option>` +
+      groups.map((l) => `<optgroup label="Lesson ${l.module > 1 ? l.module + "." : ""}${l.n} · ${l.title}">` +
+        Object.entries(GEN).filter(([, g]) => g.lesson === l.id).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join("") + `</optgroup>`).join("");
+    const G = () => (HUB.S.gym = HUB.S.gym || {});
+    let cur;
+
+    function showStats() {
+      const g = G(); const rows = Object.entries(GEN).map(([k, x]) => { const s = g[k] || { r: 0, w: 0 }; return { k, name: x.name, ...s, n: s.r + s.w }; });
+      const tot = rows.reduce((a, b) => a + b.n, 0), right = rows.reduce((a, b) => a + b.r, 0);
+      const weak = rows.filter((r) => r.n >= 2).sort((a, b) => a.r / a.n - b.r / b.n)[0];
+      statEl.innerHTML = `<div class="stats"><div><b>${tot}</b>problems solved</div><div><b>${tot ? Math.round((100 * right) / tot) : 0}%</b>right first time</div><div><b>${HUB.streak()} 🔥</b>day streak</div></div>` +
+        (weak && weak.r / weak.n < 0.8 ? `<p>Weakest spot: <b>${weak.name}</b> (${weak.r}/${weak.n}). <a href="#" id="drill">Drill it →</a></p>` : "") +
+        `<table><tr><th>Type</th><th>Right</th><th>Slipped</th></tr>${rows.map((r) => `<tr><td>${r.name}</td><td>${r.r}</td><td>${r.w}</td></tr>`).join("")}</table>`;
+      const dr = document.getElementById("drill"); if (dr) dr.onclick = (e) => { e.preventDefault(); sel.value = weak.k; newProblem(); };
+    }
+
+    function newProblem() {
+      const k = sel.value === "mixed" ? pick(started()) : sel.value;
+      const pr = GEN[k].make(); cur = k;
+      area.innerHTML = `<div class="try"><span class="tagline">✍️ ${GEN[k].name}: solve on paper first</span><div>${pr.prompt}</div>
+        <div class="walk">${pr.steps.map((s) => `<div class="ln">${s}</div>`).join("")}</div>
+        <div class="walkctl" id="rategym" style="display:none"><span class="stepcount">How did you do?</span>
+          <button class="btn good" data-r="r">✓ Got it right</button><button class="btn bad" data-r="w">✗ Slipped somewhere</button></div></div>`;
+      HUB.math(area);
+      const walk = area.querySelector(".walk");
+      setupWalk(walk);
+      const lines = walk.querySelectorAll(".ln");
+      const obs = new MutationObserver(() => { if (![...lines].some((l) => l.classList.contains("hid"))) area.querySelector("#rategym").style.display = "flex"; });
+      lines.forEach((l) => obs.observe(l, { attributes: true }));
+      area.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => {
+        const g = G(); g[cur] = g[cur] || { r: 0, w: 0 }; g[cur][b.dataset.r]++; HUB.markActive(); HUB.save(); showStats(); newProblem();
+      }));
+    }
+    document.getElementById("newp").onclick = newProblem;
+    sel.onchange = newProblem;
+    newProblem(); showStats();
+  });
+})();

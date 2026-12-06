@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Lagrangian mechanics · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="mech-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Lagrangian mechanics</h1>
+  <p class="meta">Module 2 · Lesson 01 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Mechanics without a single arrow</h2>
+    <p>In 1788 Joseph-Louis Lagrange published <i>Mécanique analytique</i>. He boasted in the preface that the book has <b>no diagrams at all</b>. No force arrows, no free-body sketches. Just one recipe.</p>
+    <p>Why would anyone want that? Think of a bead sliding on a spinning hoop. With Newton you must find the force the hoop pushes with, and you don't know it. It's whatever it needs to be to keep the bead on the hoop.</p>
+    <div class="idea">Lagrange's trick: <b>describe the motion with coordinates that already obey the constraints</b>. Then the unknown constraint forces never appear. You only need two scalars: kinetic energy $T$ and potential energy $V$.</div>
+    <p>🔗 Everything later in this module (Hamiltonians, orbits, normal modes, rigid bodies) starts from the Lagrangian. Quantum mechanics starts from the Hamiltonian, which comes from it too.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Before we start, let's see what you remember. Write your answers on paper, <b>then</b> open the solutions. Count how many you got right.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) A pendulum bob sits at $x = l\sin\theta$, $y = -l\cos\theta$. Find $\dot x$, $\dot y$ and $\dot x^2 + \dot y^2$. <br>
+      (2) For $f = \tfrac12 m\dot x^2 - \tfrac12 kx^2$, find $\dfrac{\partial f}{\partial \dot x}$ and $\dfrac{\partial f}{\partial x}$ (treat $x$ and $\dot x$ as separate variables). <br>
+      (3) Find $\dfrac{d}{dt}\left(mr^2\dot\theta\right)$ when both $r$ and $\theta$ change with time. <br>
+      (4) $V(x) = \tfrac12kx^2 + bx$. What is the force $F(x)$? <br>
+      (5) No force acts along $x$. Which quantity stays constant?
+      <div class="walk">
+        <div class="ln">(1) $\dot x = l\cos\theta\,\dot\theta$ and $\dot y = l\sin\theta\,\dot\theta$ <span class="why">chain rule: $\frac{d}{dt}\sin\theta = \cos\theta\cdot\dot\theta$</span></div>
+        <div class="ln">$\dot x^2 + \dot y^2 = l^2\dot\theta^2(\cos^2\theta + \sin^2\theta) = l^2\dot\theta^2$</div>
+        <div class="ln">(2) $\dfrac{\partial f}{\partial\dot x} = m\dot x$ and $\dfrac{\partial f}{\partial x} = -kx$</div>
+        <div class="ln">(3) Product rule: $\dfrac{d}{dt}(mr^2\dot\theta) = 2mr\dot r\dot\theta + mr^2\ddot\theta$</div>
+        <div class="ln">(4) $F = -\dfrac{dV}{dx} = -kx - b$</div>
+        <div class="ln">(5) The momentum $p_x = m\dot x$</div>
+        <div class="ln">Score 4–5: skim steps 3–5 and slow down from step 6. Score 0–3: go step by step, nothing is skipped.</div>
+      </div>
+    </div>
+    <div class="remember">Treat $q$ and $\dot q$ as independent when taking partial derivatives of $L$; only $\frac{d}{dt}$ links them.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Degrees of freedom">
+    <h2>Step 3 · Degrees of freedom</h2>
+    <div class="idea">The number of <b>degrees of freedom</b> (DoF) is how many numbers you need to say where everything is. <br>$N$ particles in 3-D, with $k$ independent constraint equations: $$\text{DoF} = 3N - k$$</div>
+    <div class="example"><span class="tagline">Worked example: count the DoF</span>
+      <div class="walk">
+        <div class="ln">Bead on a fixed wire: $3 - 2 = 1$ <span class="why">the wire is two equations, e.g. $y = f(x)$ and $z = g(x)$</span></div>
+        <div class="ln">Simple pendulum swinging in a plane: $3 - 2 = 1$ <span class="why">$z = 0$ and $x^2 + y^2 = l^2$</span></div>
+        <div class="ln">Double pendulum in a plane: $2\cdot3 - 4 = 2$ <span class="why">two planes, two rod lengths</span></div>
+        <div class="ln">Two particles joined by a rigid rod, free in space: $2\cdot3 - 1 = 5$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: a rigid body</span>
+      A rigid body is fixed once you pin 3 points that aren't on one line. How many DoF does a rigid body have in 3-D?
+      <div class="hint">3 points give $3\cdot3 = 9$ coordinates. What stays fixed between the points?</div>
+      <div class="walk">
+        <div class="ln">3 points: $3\cdot3 = 9$ coordinates</div>
+        <div class="ln">The 3 distances between them are fixed: 3 constraints</div>
+        <div class="ln">DoF $= 9 - 3 = 6$ <span class="why">3 to move the centre, 3 to turn it</span></div>
+      </div>
+    </div>
+    <div class="remember">DoF $= 3N - k$ ($k$ = number of constraint equations). A rigid body in 3-D has 6: 3 translations + 3 rotations.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Generalised coordinates">
+    <h2>Step 4 · Generalised coordinates: write $T$ in them</h2>
+    <div class="idea">Pick one coordinate per DoF: $q_1, q_2, \dots$ (an angle, a distance, anything). These are the <b>generalised coordinates</b>. <br>The first job is always the same: write $T$ in terms of the $q$'s and $\dot q$'s.</div>
+    <div class="example"><span class="tagline">Worked example: a particle in a plane, in polar coordinates $(r, \theta)$</span>
+      <div class="walk">
+        <div class="ln">$x = r\cos\theta$, $\ y = r\sin\theta$</div>
+        <div class="ln">$\dot x = \dot r\cos\theta - r\sin\theta\,\dot\theta$</div>
+        <div class="ln">$\dot y = \dot r\sin\theta + r\cos\theta\,\dot\theta$</div>
+        <div class="ln">Square and add. The cross terms $\mp 2r\dot r\dot\theta\sin\theta\cos\theta$ cancel.</div>
+        <div class="ln">$\dot x^2 + \dot y^2 = \dot r^2(\cos^2\theta + \sin^2\theta) + r^2\dot\theta^2(\sin^2\theta + \cos^2\theta) = \dot r^2 + r^2\dot\theta^2$</div>
+        <div class="ln">$T = \tfrac12 m\left(\dot r^2 + r^2\dot\theta^2\right)$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: the spherical pendulum</span>
+      A bob on a string of length $l$ can swing in any direction. Use spherical angles $(\theta, \varphi)$. Write $T$ and $V$. <br>(Speed in spherical coordinates: $v^2 = \dot r^2 + r^2\dot\theta^2 + r^2\sin^2\theta\,\dot\varphi^2$. Measure $\theta$ from the downward vertical.)
+      <div class="hint">$r = l$ is fixed, so $\dot r = 0$. Height below the support is $l\cos\theta$.</div>
+      <div class="walk">
+        <div class="ln">$\dot r = 0$, so $v^2 = l^2\dot\theta^2 + l^2\sin^2\theta\,\dot\varphi^2$</div>
+        <div class="ln">$T = \tfrac12 ml^2\left(\dot\theta^2 + \sin^2\theta\,\dot\varphi^2\right)$</div>
+        <div class="ln">Height $= -l\cos\theta$, so $V = -mgl\cos\theta$</div>
+      </div>
+    </div>
+    <div class="remember">Polar: $T = \tfrac12m(\dot r^2 + r^2\dot\theta^2)$. Spherical: add $r^2\sin^2\theta\,\dot\varphi^2$ inside.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The Euler–Lagrange equation">
+    <h2>Step 5 · The Lagrangian and the Euler–Lagrange equation</h2>
+    <div class="idea">The Lagrangian is $$L = T - V$$ For each coordinate $q$ there is one equation of motion: $$\frac{d}{dt}\left(\frac{\partial L}{\partial\dot q}\right) - \frac{\partial L}{\partial q} = 0$$</div>
+    <p>Where it comes from: nature picks the path that makes the <b>action</b> $S = \int L\,dt$ stationary (Hamilton's principle). Lesson 04 of Math (calculus of variations) is the same maths.</p>
+    <div class="example"><span class="tagline">Worked example: mass on a spring, $L = \tfrac12m\dot x^2 - \tfrac12kx^2$</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial L}{\partial\dot x} = m\dot x$</div>
+        <div class="ln">$\dfrac{d}{dt}\left(m\dot x\right) = m\ddot x$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial x} = -kx$</div>
+        <div class="ln">$m\ddot x - (-kx) = 0$, so $m\ddot x + kx = 0$ <span class="why">Hooke + Newton, as it should be</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A ball falls: $L = \tfrac12m\dot y^2 - mgy$. Find the equation of motion.
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial L}{\partial\dot y} = m\dot y$, so $\dfrac{d}{dt}(\ldots) = m\ddot y$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial y} = -mg$</div>
+        <div class="ln">$m\ddot y + mg = 0$, so $\ddot y = -g$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$L = T - V$. Euler–Lagrange: $\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q} - \dfrac{\partial L}{\partial q} = 0$, one equation per coordinate.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Recipe: pendulum & Atwood">
+    <h2>Step 6 · The four-line recipe</h2>
+    <div class="idea">Every problem goes the same way: <br>① choose coordinates <br>② write $T$ and $V$ <br>③ $L = T - V$ <br>④ Euler–Lagrange for each coordinate.</div>
+    <div class="example"><span class="tagline">Worked example: simple pendulum, length $l$</span>
+      <div class="walk">
+        <div class="ln">① One DoF: the angle $\theta$ from the vertical</div>
+        <div class="ln">② $T = \tfrac12ml^2\dot\theta^2$ (step 2, question 1) and $V = -mgl\cos\theta$</div>
+        <div class="ln">③ $L = \tfrac12ml^2\dot\theta^2 + mgl\cos\theta$</div>
+        <div class="ln">④ $\dfrac{\partial L}{\partial\dot\theta} = ml^2\dot\theta$, so $\dfrac{d}{dt}(\ldots) = ml^2\ddot\theta$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial\theta} = -mgl\sin\theta$</div>
+        <div class="ln">$ml^2\ddot\theta + mgl\sin\theta = 0$, so $\ddot\theta + \dfrac{g}{l}\sin\theta = 0$</div>
+        <div class="ln">Small angles: $\sin\theta \approx \theta$, so $\omega = \sqrt{g/l}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: Atwood machine</span>
+      Masses $m_1$ and $m_2$ hang over a light pulley on a string of length $\ell$. Let $x$ = how far $m_1$ is below the pulley. Find $\ddot x$.
+      <div class="hint">If $m_1$ is $x$ below, $m_2$ is $\ell - x$ below. Both move with speed $\dot x$. Heights below the pulley are negative.</div>
+      <div class="walk">
+        <div class="ln">① One DoF: $x$. Then $m_2$ is at depth $\ell - x$.</div>
+        <div class="ln">② $T = \tfrac12(m_1 + m_2)\dot x^2$</div>
+        <div class="ln">$V = -m_1gx - m_2g(\ell - x) = -(m_1 - m_2)gx + \text{const}$</div>
+        <div class="ln">③ $L = \tfrac12(m_1 + m_2)\dot x^2 + (m_1 - m_2)gx$</div>
+        <div class="ln">④ $(m_1 + m_2)\ddot x - (m_1 - m_2)g = 0$</div>
+        <div class="ln">$\ddot x = \dfrac{m_1 - m_2}{m_1 + m_2}\,g$ <span class="why">and the string tension never appeared</span></div>
+      </div>
+    </div>
+    <div class="remember">Recipe: coordinates → $T$, $V$ → $L = T - V$ → Euler–Lagrange. Constraint forces (tension, normal force) never appear.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Two coordinates: polar">
+    <h2>Step 7 · Two coordinates: a particle in a central potential</h2>
+    <div class="idea">With two coordinates you get two equations. Do them one at a time; each $q$ is treated separately.</div>
+    <div class="example"><span class="tagline">Worked example: $L = \tfrac12m\left(\dot r^2 + r^2\dot\theta^2\right) - V(r)$</span>
+      <div class="walk">
+        <div class="ln"><b>$r$ equation.</b> $\dfrac{\partial L}{\partial\dot r} = m\dot r$, so $\dfrac{d}{dt}(\ldots) = m\ddot r$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial r} = mr\dot\theta^2 - V'(r)$ <span class="why">$\frac{\partial}{\partial r}\left(\tfrac12mr^2\dot\theta^2\right) = mr\dot\theta^2$</span></div>
+        <div class="ln">$m\ddot r - mr\dot\theta^2 + V'(r) = 0$ <span class="why">$mr\dot\theta^2$ is the centrifugal term</span></div>
+        <div class="ln"><b>$\theta$ equation.</b> $\dfrac{\partial L}{\partial\dot\theta} = mr^2\dot\theta$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial\theta} = 0$ <span class="why">$\theta$ doesn't appear in $L$</span></div>
+        <div class="ln">$\dfrac{d}{dt}\left(mr^2\dot\theta\right) = 0$: angular momentum is constant</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: the Kepler potential $V = -k/r$</span>
+      Write the $r$ equation.
+      <div class="walk">
+        <div class="ln">$V'(r) = \dfrac{d}{dr}\left(-\dfrac{k}{r}\right) = +\dfrac{k}{r^2}$</div>
+        <div class="ln">$m\ddot r - mr\dot\theta^2 + \dfrac{k}{r^2} = 0$</div>
+      </div>
+    </div>
+    <div class="remember">Central potential: $m\ddot r - mr\dot\theta^2 + V'(r) = 0$ and $mr^2\dot\theta = $ const.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Cyclic coordinates">
+    <h2>Step 8 · Cyclic coordinates give free conservation laws</h2>
+    <div class="idea">The <b>generalised momentum</b> of $q$ is $p_q = \dfrac{\partial L}{\partial\dot q}$. <br>If $q$ itself does not appear in $L$, it is <b>cyclic</b> (or ignorable), and $p_q$ is conserved.</div>
+    <p>Why: Euler–Lagrange says $\dfrac{dp_q}{dt} = \dfrac{\partial L}{\partial q}$, and that is $0$.</p>
+    <div class="example"><span class="tagline">Worked example: projectile, $L = \tfrac12m(\dot x^2 + \dot y^2) - mgy$</span>
+      <div class="walk">
+        <div class="ln">$x$ is missing from $L$: cyclic</div>
+        <div class="ln">$p_x = \dfrac{\partial L}{\partial\dot x} = m\dot x$ is conserved <span class="why">no horizontal force</span></div>
+        <div class="ln">$y$ appears (in $mgy$), so $p_y$ is <b>not</b> conserved</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: spherical pendulum (from step 4)</span>
+      $L = \tfrac12ml^2\left(\dot\theta^2 + \sin^2\theta\,\dot\varphi^2\right) + mgl\cos\theta$. Which coordinate is cyclic? What is conserved?
+      <div class="walk">
+        <div class="ln">$\varphi$ never appears (only $\dot\varphi$ does): cyclic</div>
+        <div class="ln">$p_\varphi = \dfrac{\partial L}{\partial\dot\varphi} = ml^2\sin^2\theta\,\dot\varphi$ = const</div>
+        <div class="ln">That's $L_z$, angular momentum about the vertical axis</div>
+      </div>
+    </div>
+    <div class="remember">$p_q = \partial L/\partial\dot q$. If $q$ is missing from $L$ (cyclic), $p_q$ is conserved. Symmetry → conservation.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="The energy function">
+    <h2>Step 9 · The energy function $h$</h2>
+    <div class="idea">Define $$h = \sum_q \dot q\,\frac{\partial L}{\partial\dot q} - L$$ If $L$ has no explicit $t$, then $h$ is conserved. <br>If also $T$ is quadratic in the $\dot q$'s and $V$ doesn't depend on $\dot q$, then $h = T + V = E$.</div>
+    <div class="example"><span class="tagline">Worked example: pendulum, $L = \tfrac12ml^2\dot\theta^2 + mgl\cos\theta$</span>
+      <div class="walk">
+        <div class="ln">$\dot\theta\,\dfrac{\partial L}{\partial\dot\theta} = \dot\theta\cdot ml^2\dot\theta = ml^2\dot\theta^2$</div>
+        <div class="ln">$h = ml^2\dot\theta^2 - \tfrac12ml^2\dot\theta^2 - mgl\cos\theta$</div>
+        <div class="ln">$h = \tfrac12ml^2\dot\theta^2 - mgl\cos\theta = T + V$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: bead on a hoop spun at fixed rate $\omega$</span>
+      Hoop radius $R$, spinning about its vertical diameter. $\theta$ is the bead's angle from the bottom. $$L = \tfrac12mR^2\left(\dot\theta^2 + \omega^2\sin^2\theta\right) + mgR\cos\theta$$ Find $h$. Is it $T + V$? Is it conserved?
+      <div class="hint">Only $\dot\theta$ is a velocity here; $\omega$ is a fixed number, not a coordinate.</div>
+      <div class="walk">
+        <div class="ln">$\dot\theta\,\dfrac{\partial L}{\partial\dot\theta} = mR^2\dot\theta^2$</div>
+        <div class="ln">$h = mR^2\dot\theta^2 - \tfrac12mR^2\dot\theta^2 - \tfrac12mR^2\omega^2\sin^2\theta - mgR\cos\theta$</div>
+        <div class="ln">$h = \tfrac12mR^2\dot\theta^2 - \tfrac12mR^2\omega^2\sin^2\theta - mgR\cos\theta$</div>
+        <div class="ln">$T + V = \tfrac12mR^2\dot\theta^2 + \tfrac12mR^2\omega^2\sin^2\theta - mgR\cos\theta$. Different sign on the $\omega^2$ term, so $h \ne T + V$.</div>
+        <div class="ln">No explicit $t$ in $L$, so $h$ <b>is</b> conserved. $E$ is not: the motor driving the hoop does work.</div>
+      </div>
+    </div>
+    <div class="remember">$h = \sum\dot q\,\partial L/\partial\dot q - L$ is conserved when $\partial L/\partial t = 0$. It equals $T + V$ only when $T$ is quadratic in $\dot q$ (no moving constraints).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Adding a total derivative">
+    <h2>Step 10 · Two Lagrangians, same motion</h2>
+    <div class="idea">If $L' = L + \dfrac{dF(q, t)}{dt}$, then $L'$ gives <b>exactly the same</b> equations of motion as $L$. <br>So a Lagrangian is not unique.</div>
+    <div class="example"><span class="tagline">Worked example: $L' = \tfrac12m\dot x^2 + 2x\dot x$</span>
+      <div class="walk">
+        <div class="ln">Spot it: $2x\dot x = \dfrac{d}{dt}(x^2)$, a total derivative</div>
+        <div class="ln">Check anyway: $\dfrac{\partial L'}{\partial\dot x} = m\dot x + 2x$, so $\dfrac{d}{dt}(\ldots) = m\ddot x + 2\dot x$</div>
+        <div class="ln">$\dfrac{\partial L'}{\partial x} = 2\dot x$</div>
+        <div class="ln">$m\ddot x + 2\dot x - 2\dot x = 0$, so $m\ddot x = 0$: a free particle, same as $L = \tfrac12m\dot x^2$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $L = \tfrac12m\dot x^2 + t\dot x + x$. Find the equation of motion. Which $F(x, t)$ is hiding in it?
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial L}{\partial\dot x} = m\dot x + t$, so $\dfrac{d}{dt}(\ldots) = m\ddot x + 1$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial x} = 1$</div>
+        <div class="ln">$m\ddot x + 1 - 1 = 0$, so $m\ddot x = 0$</div>
+        <div class="ln">$F = tx$: $\ \dfrac{d}{dt}(tx) = x + t\dot x$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$L$ and $L + \frac{d}{dt}F(q, t)$ give the same equations of motion.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Charged particle & gauge">
+    <h2>Step 11 · A charged particle: a velocity-dependent potential</h2>
+    <div class="idea">In fields $\vec E = -\nabla\phi - \partial_t\vec A$ and $\vec B = \nabla\times\vec A$: $$L = \tfrac12mv^2 + q\vec A\cdot\vec v - q\phi$$ • Canonical momentum: $\vec p = m\vec v + q\vec A$ (not $m\vec v$). <br>• Hamiltonian: $H = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$.</div>
+    <div class="example"><span class="tagline">Worked example: what a gauge change does to $L$</span>
+      <div class="walk">
+        <div class="ln">Gauge change: $\vec A \to \vec A + \nabla\chi$ and $\phi \to \phi - \dfrac{\partial\chi}{\partial t}$ ($\vec E$, $\vec B$ unchanged)</div>
+        <div class="ln">Change in $L$: $\ q\,\nabla\chi\cdot\vec v + q\dfrac{\partial\chi}{\partial t}$</div>
+        <div class="ln">Chain rule for $\chi(\vec r(t), t)$: $\ \dfrac{d\chi}{dt} = \nabla\chi\cdot\vec v + \dfrac{\partial\chi}{\partial t}$</div>
+        <div class="ln">So $L \to L + q\dfrac{d\chi}{dt}$: a total derivative. Same motion (step 10) ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: uniform $B$ along $z$</span>
+      Take $\phi = 0$ and $\vec A = (0,\ Bx,\ 0)$. <br>(a) Check $\nabla\times\vec A = B\hat z$. (b) Write $L$. (c) Which coordinate is cyclic? (d) Find the $x$ equation.
+      <div class="walk">
+        <div class="ln">(a) $z$-component: $\partial_xA_y - \partial_yA_x = B - 0 = B$ ✓</div>
+        <div class="ln">(b) $L = \tfrac12m(\dot x^2 + \dot y^2 + \dot z^2) + qBx\dot y$</div>
+        <div class="ln">(c) $y$ is missing: $p_y = m\dot y + qBx$ is conserved <span class="why">canonical, not $m\dot y$</span></div>
+        <div class="ln">(d) $\dfrac{\partial L}{\partial\dot x} = m\dot x$ and $\dfrac{\partial L}{\partial x} = qB\dot y$, so $m\ddot x = qB\dot y$</div>
+        <div class="ln">Check with $q\vec v\times\vec B$: its $x$-part is $q\dot yB$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Charged particle: $L = \tfrac12mv^2 + q\vec A\cdot\vec v - q\phi$, $\ \vec p = m\vec v + q\vec A$. A gauge change adds $q\,d\chi/dt$ to $L$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Time-dependent L: damping">
+    <h2>Step 12 · A Lagrangian with $e^{\gamma t}$ gives friction</h2>
+    <div class="idea">Friction normally has no Lagrangian. But multiply the whole $L$ by $e^{\gamma t}$ and a damping term appears. <br>Careful: $\dfrac{d}{dt}$ now also hits the $e^{\gamma t}$.</div>
+    <div class="example"><span class="tagline">Worked example: $L = e^{\gamma t}\left[\tfrac12m\dot x^2 - V(x)\right]$</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial L}{\partial\dot x} = e^{\gamma t}m\dot x$</div>
+        <div class="ln">$\dfrac{d}{dt}\left(e^{\gamma t}m\dot x\right) = e^{\gamma t}\left(\gamma m\dot x + m\ddot x\right)$ <span class="why">product rule</span></div>
+        <div class="ln">$\dfrac{\partial L}{\partial x} = -e^{\gamma t}V'(x)$</div>
+        <div class="ln">$e^{\gamma t}\left(m\ddot x + \gamma m\dot x + V'(x)\right) = 0$</div>
+        <div class="ln">Divide by $e^{\gamma t}$ (never 0): $\ m\ddot x + \gamma m\dot x + V'(x) = 0$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $L = e^{2t}\left(\tfrac12\dot x^2 - \tfrac12x^2\right)$. Find the equation of motion. What kind of damping is it? (Math lesson 05.)
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial L}{\partial\dot x} = e^{2t}\dot x$, so $\dfrac{d}{dt}(\ldots) = e^{2t}(2\dot x + \ddot x)$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial x} = -e^{2t}x$</div>
+        <div class="ln">$\ddot x + 2\dot x + x = 0$</div>
+        <div class="ln">$r^2 + 2r + 1 = (r + 1)^2$: a double root, so <b>critically damped</b></div>
+      </div>
+    </div>
+    <div class="remember">$L = e^{\gamma t}\left[\tfrac12m\dot x^2 - V\right]$ gives $m\ddot x + \gamma m\dot x + V' = 0$ (damping $\gamma$).</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens: real CSIR questions">
+    <h2>Step 13 · Exam lens: real CSIR questions</h2>
+    <div class="idea">CSIR asks four kinds of Lagrangian question: <br>① get the equation of motion from a given $L$ <br>② count degrees of freedom <br>③ spot what's conserved <br>④ facts about the charged-particle $L$. <br>All four are fast if you run the recipe on paper.</div>
+    <div class="try"><span class="tagline">📝 June 2013 · Part B · Q44</span>
+      $L = \tfrac12m\dot x^2 - bx$ ($b > 0$). Then $x(t)$ is: <br>(A) $-\dfrac{b}{2m}t^2 + c_1t + c_2$ &nbsp; (B) $c_1t + c_2$ &nbsp; (C) $c_1\cos\frac{bt}{m} + c_2\sin\frac{bt}{m}$ &nbsp; (D) $c_1\cosh\frac{bt}{m} + c_2\sinh\frac{bt}{m}$
+      <div class="walk">
+        <div class="ln">$\dfrac{d}{dt}(m\dot x) = \dfrac{\partial L}{\partial x} = -b$, so $\ddot x = -\dfrac{b}{m}$ (constant)</div>
+        <div class="ln">Integrate twice: $x = -\dfrac{b}{2m}t^2 + c_1t + c_2$. <b>(A)</b> ✓ (book: A)</div>
+        <div class="ln">Trap: (C)/(D) would need a force $\propto x$; here the force is constant.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Dec 2014 · Part B · Q29</span>
+      $L = e^{\gamma t}\left[\tfrac12m\dot x^2 - V(x)\right]$. The equation of motion is: <br>(A) $m\ddot x + \gamma m\dot x + \frac{dV}{dx} = 0$ &nbsp; (B) $m\ddot x + \gamma m\dot x - \frac{dV}{dx} = 0$ &nbsp; (C) $m\ddot x - \gamma m\dot x + \frac{dV}{dx} = 0$ &nbsp; (D) $m\ddot x + \frac{dV}{dx} = 0$
+      <div class="walk">
+        <div class="ln">That's step 12 exactly: <b>(A)</b> ✓ (book: A)</div>
+        <div class="ln">Trap: (D) forgets that $\frac{d}{dt}$ hits $e^{\gamma t}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 2011 · Part C · Q43</span>
+      $L = \tfrac12mv^2 + e\vec A\cdot\vec v - e\phi$. Which is correct? <br>(A) The canonical momentum is $\vec p = m\vec v$ <br>(B) $H = \dfrac{p^2}{2m} + \dfrac{e}{m}\vec A\cdot\vec p + e\phi$ <br>(C) $L$ is unchanged by a gauge transformation <br>(D) Under a gauge transformation, $L$ changes by the total time derivative of a function of $\vec r$ and $t$
+      <div class="walk">
+        <div class="ln">(A) ✗: $\vec p = \partial L/\partial\vec v = m\vec v + e\vec A$</div>
+        <div class="ln">(B) ✗: $H = \dfrac{(\vec p - e\vec A)^2}{2m} + e\phi$. Expanded, the cross term is $-\dfrac{e}{m}\vec A\cdot\vec p$ (wrong sign in B), and B also lacks $\dfrac{e^2A^2}{2m}$.</div>
+        <div class="ln">(C) ✗ and (D) ✓: $L \to L + e\,\dfrac{d\chi}{dt}$ (step 11). <b>(D)</b> (book: D)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2013 · Part C · Q62</span>
+      The number of degrees of freedom of a rigid body in $d$ space dimensions is: <br>(A) $2d$ &nbsp; (B) $6$ &nbsp; (C) $d(d + 1)/2$ &nbsp; (D) $d!$
+      <div class="hint">Translations: $d$. Rotations: one for each pair of axes (each plane you can turn in).</div>
+      <div class="walk">
+        <div class="ln">Translations: $d$</div>
+        <div class="ln">Rotations: number of planes $= \binom{d}{2} = \dfrac{d(d - 1)}{2}$</div>
+        <div class="ln">Total: $d + \dfrac{d(d - 1)}{2} = \dfrac{2d + d^2 - d}{2} = \dfrac{d(d + 1)}{2}$. <b>(C)</b> ✓ (book: C)</div>
+        <div class="ln">Check $d = 3$: $\dfrac{3\cdot4}{2} = 6$ ✓ (B is right only in 3-D, which is the trap)</div>
+      </div>
+    </div>
+    <div class="remember">Rigid body in $d$ dimensions: $d$ translations + $\frac{d(d - 1)}{2}$ rotations $= \frac{d(d + 1)}{2}$ DoF.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Three particles, each confined to a plane, with no other links. How many DoF? &nbsp; (2) $L = \tfrac12m\dot x^2 - \tfrac12kx^2 + 3\dot x$. Equation of motion?
+      <div class="walk">
+        <div class="ln">(1) Each: $3 - 1 = 2$. Total: $3\cdot2 = 6$</div>
+        <div class="ln">(2) $3\dot x = \frac{d}{dt}(3x)$ changes nothing: $m\ddot x + kx = 0$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A particle on a cylinder of radius $R$ (coordinates $\varphi$, $z$) with $V = \tfrac12kz^2$. Write $L$, find the conserved momentum and the $z$ frequency. &nbsp; (4) $L = e^{t}\left(\tfrac12\dot x^2 - 2x^2\right)$. Equation of motion?
+      <div class="walk">
+        <div class="ln">(3) $v^2 = R^2\dot\varphi^2 + \dot z^2$, so $L = \tfrac12m(R^2\dot\varphi^2 + \dot z^2) - \tfrac12kz^2$</div>
+        <div class="ln">$\varphi$ is cyclic: $p_\varphi = mR^2\dot\varphi$ = const. $\ z$: $m\ddot z + kz = 0$, so $\omega = \sqrt{k/m}$</div>
+        <div class="ln">(4) $\gamma = 1$, $m = 1$, $V = 2x^2$ so $V' = 4x$: $\ \ddot x + \dot x + 4x = 0$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Bead on the spinning hoop of step 9. Find the equation of motion and all equilibrium angles. When does a new equilibrium appear?
+      <div class="walk">
+        <div class="ln">$\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot\theta} = mR^2\ddot\theta$</div>
+        <div class="ln">$\dfrac{\partial L}{\partial\theta} = mR^2\omega^2\sin\theta\cos\theta - mgR\sin\theta$</div>
+        <div class="ln">$\ddot\theta = \sin\theta\left(\omega^2\cos\theta - \dfrac{g}{R}\right)$</div>
+        <div class="ln">Equilibria: $\sin\theta = 0$ ($\theta = 0$ or $\pi$), or $\cos\theta = \dfrac{g}{R\omega^2}$</div>
+        <div class="ln">The second needs $\dfrac{g}{R\omega^2} &lt; 1$, i.e. $\omega^2 &gt; \dfrac{g}{R}$. Spin fast enough and the bead climbs off the bottom.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why don't constraint forces (tension, normal force) appear in Lagrange's method?</li>
+      <li>What is a cyclic coordinate, and what does it give you for free?</li>
+      <li>When is the energy function $h$ equal to the total energy $T + V$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. The coordinates are chosen so the constraints are already obeyed. Constraint forces do no work along the allowed motion, so they drop out of $T$ and $V$.</div>
+        <div class="ln">2. A coordinate missing from $L$. Its momentum $p_q = \partial L/\partial\dot q$ is conserved.</div>
+        <div class="ln">3. When $L$ has no explicit $t$, $T$ is quadratic in the $\dot q$'s (no moving constraints, like the spun hoop), and $V$ doesn't depend on velocities.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: equations of motion from a Lagrangian, polar Lagrangians, counting degrees of freedom).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 2.01 complete</h2>
+    <p>You can now turn any $T$ and $V$ into equations of motion, count degrees of freedom, and read off conserved quantities. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 13 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['mech-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

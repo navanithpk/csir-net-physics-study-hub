@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula sheets · Physics Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/library.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+<style>
+  .sheet table { border-collapse: collapse; width: 100%; margin: .5em 0 1.2em; }
+  .sheet td, .sheet th { border: 1px solid #ccc8; padding: .45em .6em; vertical-align: top; text-align: left; }
+  .sheet th { background: #8881; }
+  @media print { nav.side { display: none; } .sheet h2 { break-before: page; } .sheet h2:first-of-type { break-before: auto; } }
+</style>
+</head>
+<body data-root="">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a href="library.html">📚 Library</a>
+  <a class="on" href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>On this page</h4>
+  <a href="#diff">Differential calculus</a>
+  <a href="#int">Integral calculus &amp; ILATE</a>
+  <a href="#lap">Laplace &amp; inverse Laplace</a>
+  <a href="#four">Fourier</a>
+  <a href="#cplx">Complex analysis</a>
+  <a href="#pde">PDEs &amp; Green's functions</a>
+</nav>
+<main class="sheet">
+  <h1>📄 Formula sheets</h1>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs).</p>
+
+  <h2 id="diff">1 · Differential calculus</h2>
+  <table>
+    <tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr>
+    <tr><td>$x^n$</td><td>$nx^{n-1}$</td><td>$\sin x$</td><td>$\cos x$</td></tr>
+    <tr><td>$e^{ax}$</td><td>$ae^{ax}$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+    <tr><td>$a^x$</td><td>$a^x\ln a$</td><td>$\tan x$</td><td>$\sec^2x$</td></tr>
+    <tr><td>$\ln x$</td><td>$\dfrac1x$</td><td>$\cot x$</td><td>$-\csc^2x$</td></tr>
+    <tr><td>$\sinh x$</td><td>$\cosh x$</td><td>$\sec x$</td><td>$\sec x\tan x$</td></tr>
+    <tr><td>$\cosh x$</td><td>$\sinh x$</td><td>$\csc x$</td><td>$-\csc x\cot x$</td></tr>
+    <tr><td>$\sin^{-1}x$</td><td>$\dfrac{1}{\sqrt{1-x^2}}$</td><td>$\tan^{-1}x$</td><td>$\dfrac{1}{1+x^2}$</td></tr>
+    <tr><td>$\cos^{-1}x$</td><td>$-\dfrac{1}{\sqrt{1-x^2}}$</td><td>$\sqrt x$</td><td>$\dfrac{1}{2\sqrt x}$</td></tr>
+  </table>
+  <table>
+    <tr><th>Rule</th><th>Formula</th></tr>
+    <tr><td>Product</td><td>$(uv)' = u'v + uv'$</td></tr>
+    <tr><td>Quotient</td><td>$\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$</td></tr>
+    <tr><td>Chain</td><td>$\dfrac{d}{dx}f(g(x)) = f'(g)\,g'(x)$</td></tr>
+    <tr><td>Leibniz ($n$-th derivative of a product)</td><td>$(uv)^{(n)} = \sum_{r=0}^{n}\binom nr u^{(r)}v^{(n-r)}$</td></tr>
+    <tr><td>Log differentiation</td><td>$y = u^v$: $\ \ln y = v\ln u$, then differentiate</td></tr>
+    <tr><td>Implicit</td><td>$F(x, y) = 0$: $\ \dfrac{dy}{dx} = -\dfrac{F_x}{F_y}$</td></tr>
+    <tr><td>Total differential</td><td>$df = \dfrac{\partial f}{\partial x}dx + \dfrac{\partial f}{\partial y}dy$</td></tr>
+    <tr><td>Chain rule, 2 variables</td><td>$\dfrac{df}{dt} = f_x\dfrac{dx}{dt} + f_y\dfrac{dy}{dt}$</td></tr>
+    <tr><td>Mixed partials</td><td>$f_{xy} = f_{yx}$ (smooth $f$)</td></tr>
+    <tr><td>Taylor</td><td>$f(a + h) = f(a) + hf'(a) + \dfrac{h^2}{2!}f''(a) + \dots$</td></tr>
+    <tr><td>L'Hôpital</td><td>$\dfrac00$ or $\dfrac\infty\infty$: $\ \lim\dfrac fg = \lim\dfrac{f'}{g'}$</td></tr>
+    <tr><td>Max / min (1 variable)</td><td>$f' = 0$; $\ f'' &lt; 0$ max, $f'' &gt; 0$ min</td></tr>
+    <tr><td>Max / min (2 variables)</td><td>$f_x = f_y = 0$; $\ D = f_{xx}f_{yy} - f_{xy}^2$. $D &gt; 0$, $f_{xx} &lt; 0$: max. $D &gt; 0$, $f_{xx} &gt; 0$: min. $D &lt; 0$: saddle.</td></tr>
+    <tr><td>Lagrange multipliers</td><td>Extremise $f$ with $g = c$: $\ \nabla f = \lambda\nabla g$</td></tr>
+    <tr><td>Differentiate under $\int$</td><td>$\dfrac{d}{da}\displaystyle\int_{p}^{q}f(x, a)dx = \int_p^q\frac{\partial f}{\partial a}dx + f(q, a)q' - f(p, a)p'$</td></tr>
+  </table>
+  <table>
+    <tr><th>Series to know</th><th></th></tr>
+    <tr><td>$e^x$</td><td>$1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dots$</td></tr>
+    <tr><td>$\sin x$, $\ \cos x$</td><td>$x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dots$; $\quad 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dots$</td></tr>
+    <tr><td>$\ln(1 + x)$</td><td>$x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dots$ $\ (|x| &lt; 1)$</td></tr>
+    <tr><td>$(1 + x)^n$</td><td>$1 + nx + \dfrac{n(n-1)}{2!}x^2 + \dots$</td></tr>
+    <tr><td>$\tan x$</td><td>$x + \dfrac{x^3}{3} + \dfrac{2x^5}{15} + \dots$</td></tr>
+  </table>
+
+  <h2 id="int">2 · Integral calculus (and the ILATE rule)</h2>
+  <table>
+    <tr><th>$\int f\,dx$</th><th>Result ($+C$)</th><th>$\int f\,dx$</th><th>Result ($+C$)</th></tr>
+    <tr><td>$x^n$ $(n \ne -1)$</td><td>$\dfrac{x^{n+1}}{n+1}$</td><td>$\dfrac1x$</td><td>$\ln|x|$</td></tr>
+    <tr><td>$e^{ax}$</td><td>$\dfrac{e^{ax}}{a}$</td><td>$a^x$</td><td>$\dfrac{a^x}{\ln a}$</td></tr>
+    <tr><td>$\sin ax$</td><td>$-\dfrac{\cos ax}{a}$</td><td>$\cos ax$</td><td>$\dfrac{\sin ax}{a}$</td></tr>
+    <tr><td>$\tan x$</td><td>$-\ln|\cos x|$</td><td>$\sec^2 x$</td><td>$\tan x$</td></tr>
+    <tr><td>$\sec x$</td><td>$\ln|\sec x + \tan x|$</td><td>$\ln x$</td><td>$x\ln x - x$</td></tr>
+    <tr><td>$\dfrac{1}{a^2 + x^2}$</td><td>$\dfrac1a\tan^{-1}\dfrac xa$</td><td>$\dfrac{1}{\sqrt{a^2 - x^2}}$</td><td>$\sin^{-1}\dfrac xa$</td></tr>
+    <tr><td>$\dfrac{1}{x^2 - a^2}$</td><td>$\dfrac{1}{2a}\ln\left|\dfrac{x - a}{x + a}\right|$</td><td>$\dfrac{1}{\sqrt{x^2 \pm a^2}}$</td><td>$\ln\left|x + \sqrt{x^2 \pm a^2}\right|$</td></tr>
+    <tr><td>$e^{ax}\sin bx$</td><td>$\dfrac{e^{ax}(a\sin bx - b\cos bx)}{a^2 + b^2}$</td><td>$e^{ax}\cos bx$</td><td>$\dfrac{e^{ax}(a\cos bx + b\sin bx)}{a^2 + b^2}$</td></tr>
+  </table>
+  <div class="box key"><span class="label">By parts and the ILATE rule</span>
+    $\displaystyle\int u\,dv = uv - \int v\,du$ <br><br>
+    Choose $u$ (the part you <b>differentiate</b>) as whichever comes <b>first</b> in this list:<br>
+    <b>I</b>nverse trig ($\tan^{-1}x$) → <b>L</b>og ($\ln x$) → <b>A</b>lgebraic ($x^2$) → <b>T</b>rig ($\sin x$) → <b>E</b>xponential ($e^x$) <br><br>
+    Why it works: things early in the list get <i>simpler</i> when differentiated.<br>
+    Things late in the list stay just as easy to integrate.<br><br>
+    <b>Example 1:</b> $\int x e^{x}dx$<br>
+    • $x$ is A, $e^x$ is E. A comes first, so $u = x$, $dv = e^xdx$.<br>
+    • $du = dx$, $\ v = e^x$.<br>
+    • $xe^x - \int e^xdx = xe^x - e^x = (x - 1)e^x$.<br><br>
+    <b>Example 2:</b> $\int x\ln x\,dx$<br>
+    • L comes before A, so $u = \ln x$, $dv = x\,dx$.<br>
+    • $du = \dfrac1x dx$, $\ v = \dfrac{x^2}{2}$.<br>
+    • $\dfrac{x^2}{2}\ln x - \displaystyle\int\dfrac{x^2}{2}\cdot\dfrac1x dx = \dfrac{x^2}{2}\ln x - \dfrac{x^2}{4}$.<br><br>
+    <b>Repeated parts (tabular)</b> for $\int x^ne^{ax}dx$:<br>
+    • Keep differentiating $x^n$ until it reaches 0.<br>
+    • Keep integrating $e^{ax}$.<br>
+    • Multiply diagonally with signs $+, -, +, \dots$
+  </div>
+  <table>
+    <tr><th>Technique / property</th><th>Formula</th></tr>
+    <tr><td>Substitution</td><td>$\int f(g(x))g'(x)dx = \int f(u)du$; $\ \int\dfrac{f'}{f}dx = \ln|f|$</td></tr>
+    <tr><td>Trig substitutions</td><td>$\sqrt{a^2 - x^2}$: $x = a\sin\theta$; $\ \sqrt{a^2 + x^2}$: $x = a\tan\theta$; $\ \sqrt{x^2 - a^2}$: $x = a\sec\theta$</td></tr>
+    <tr><td>Odd / even</td><td>$\int_{-a}^{a}f = 0$ (odd $f$); $\ = 2\int_0^af$ (even $f$)</td></tr>
+    <tr><td>King's rule</td><td>$\int_0^af(x)dx = \int_0^af(a - x)dx$</td></tr>
+    <tr><td>Gamma</td><td>$\Gamma(n) = \int_0^\infty x^{n-1}e^{-x}dx$; $\ \Gamma(n+1) = n!$; $\ \Gamma(\tfrac12) = \sqrt\pi$; $\ \int_0^\infty x^ne^{-ax}dx = \dfrac{n!}{a^{n+1}}$</td></tr>
+    <tr><td>Gaussian</td><td>$\int_{-\infty}^{\infty}e^{-ax^2}dx = \sqrt{\pi/a}$; $\ \int_{-\infty}^{\infty}x^2e^{-ax^2}dx = \dfrac{1}{2a}\sqrt{\pi/a}$</td></tr>
+    <tr><td>Beta</td><td>$\int_0^1x^{m}(1-x)^{n}dx = \dfrac{m!\,n!}{(m+n+1)!}$; $\ \int_0^{\pi/2}\sin^m\theta\cos^n\theta\,d\theta = \tfrac12B\!\left(\tfrac{m+1}2, \tfrac{n+1}2\right)$</td></tr>
+    <tr><td>Wallis</td><td>$\int_0^{\pi/2}\sin^nx\,dx = \dfrac{(n-1)(n-3)\cdots}{n(n-2)\cdots}\times\left(\dfrac\pi2\text{ if } n \text{ even, else } 1\right)$</td></tr>
+    <tr><td>Jacobians</td><td>$dx\,dy = r\,dr\,d\theta$; $\ dV = r^2\sin\theta\,dr\,d\theta\,d\phi$ (spherical); $\ r\,dr\,d\phi\,dz$ (cylindrical)</td></tr>
+  </table>
+
+  <h2 id="lap">3 · Laplace transform and inverse Laplace</h2>
+  <p class="meta">$F(s) = \mathcal L\{f\} = \int_0^\infty f(t)e^{-st}dt$. Read each row left → right for $\mathcal L$, right → left for $\mathcal L^{-1}$.</p>
+  <table>
+    <tr><th>$f(t)$</th><th>$F(s)$</th><th>$f(t)$</th><th>$F(s)$</th></tr>
+    <tr><td>$1$</td><td>$\dfrac1s$</td><td>$\delta(t)$</td><td>$1$</td></tr>
+    <tr><td>$t^n$</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>$t^ne^{at}$</td><td>$\dfrac{n!}{(s - a)^{n+1}}$</td></tr>
+    <tr><td>$e^{at}$</td><td>$\dfrac{1}{s - a}$</td><td>$u(t - a)$ (step)</td><td>$\dfrac{e^{-as}}{s}$</td></tr>
+    <tr><td>$\sin\omega t$</td><td>$\dfrac{\omega}{s^2 + \omega^2}$</td><td>$\cos\omega t$</td><td>$\dfrac{s}{s^2 + \omega^2}$</td></tr>
+    <tr><td>$\sinh\omega t$</td><td>$\dfrac{\omega}{s^2 - \omega^2}$</td><td>$\cosh\omega t$</td><td>$\dfrac{s}{s^2 - \omega^2}$</td></tr>
+    <tr><td>$e^{at}\sin\omega t$</td><td>$\dfrac{\omega}{(s - a)^2 + \omega^2}$</td><td>$e^{at}\cos\omega t$</td><td>$\dfrac{s - a}{(s - a)^2 + \omega^2}$</td></tr>
+    <tr><td>$t\sin\omega t$</td><td>$\dfrac{2\omega s}{(s^2 + \omega^2)^2}$</td><td>$t\cos\omega t$</td><td>$\dfrac{s^2 - \omega^2}{(s^2 + \omega^2)^2}$</td></tr>
+  </table>
+  <table>
+    <tr><th>Property</th><th>Formula</th></tr>
+    <tr><td>Linearity</td><td>$\mathcal L\{af + bg\} = aF + bG$</td></tr>
+    <tr><td>First shift ($s$-shift)</td><td>$\mathcal L\{e^{at}f\} = F(s - a)$</td></tr>
+    <tr><td>Second shift ($t$-shift)</td><td>$\mathcal L\{f(t - a)u(t - a)\} = e^{-as}F(s)$</td></tr>
+    <tr><td>Derivatives</td><td>$\mathcal L\{f'\} = sF - f(0)$; $\ \mathcal L\{f''\} = s^2F - sf(0) - f'(0)$</td></tr>
+    <tr><td>Integral</td><td>$\mathcal L\left\{\int_0^tf\,d\tau\right\} = \dfrac{F(s)}{s}$</td></tr>
+    <tr><td>Multiply by $t$</td><td>$\mathcal L\{tf\} = -\dfrac{dF}{ds}$</td></tr>
+    <tr><td>Divide by $t$</td><td>$\mathcal L\left\{\dfrac ft\right\} = \int_s^\infty F(u)du$</td></tr>
+    <tr><td>Scaling</td><td>$\mathcal L\{f(at)\} = \dfrac1aF\!\left(\dfrac sa\right)$</td></tr>
+    <tr><td>Convolution</td><td>$\mathcal L\left\{\int_0^tf(\tau)g(t - \tau)d\tau\right\} = F(s)G(s)$</td></tr>
+    <tr><td>Initial / final value</td><td>$f(0^+) = \lim_{s\to\infty}sF(s)$; $\ f(\infty) = \lim_{s\to0}sF(s)$ (if it exists)</td></tr>
+  </table>
+  <div class="box key"><span class="label">Inverse Laplace: the recipe</span>
+    1. Make the top's degree lower than the bottom's (divide first if not). <br>
+    2. Factor the bottom. <br>
+    3. Simple factor $(s - r)$: <b>cover-up</b>. Its coefficient = the rest of $F$ at $s = r$. Gives $e^{rt}$. <br>
+    4. Repeated factor $(s - r)^2$: terms $\dfrac{A}{s - r} + \dfrac{B}{(s - r)^2}$ → $Ae^{rt} + Bte^{rt}$. $B$ by cover-up; $A$ by comparing the highest power of $s$. <br>
+    5. Quadratic with no real roots: complete the square, $(s - a)^2 + \omega^2$, and split the top into $(s - a)$ and a constant → $e^{at}\cos\omega t$ and $e^{at}\sin\omega t$. <br>
+    6. A factor $e^{-as}$ → shift the answer: $f(t - a)u(t - a)$. <br>
+    7. Check: $f(0) = \lim sF(s)$; large $s$ ↔ small $t$.
+  </div>
+  <p class="meta">Example: $\dfrac{1}{s^2(s + 1)} = -\dfrac1s + \dfrac{1}{s^2} + \dfrac{1}{s + 1} \to t - 1 + e^{-t}$ (June 2013, C61). &nbsp; $\dfrac{s + 3}{s^2 + 2s + 5} = \dfrac{(s + 1) + 2}{(s + 1)^2 + 4} \to e^{-t}(\cos2t + \sin2t)$.</p>
+
+  <h2 id="four">4 · Fourier series and transforms</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Series on $[-\pi, \pi]$</td><td>$f = \dfrac{a_0}{2} + \sum(a_n\cos nx + b_n\sin nx)$; $\ a_n = \dfrac1\pi\int f\cos nx$, $\ b_n = \dfrac1\pi\int f\sin nx$</td></tr>
+    <tr><td>Parity</td><td>Odd $f$: sines only. Even $f$: cosines only.</td></tr>
+    <tr><td>Period $2L$</td><td>Replace $nx$ by $\dfrac{n\pi x}{L}$, $\ \dfrac1\pi\int_{-\pi}^{\pi}$ by $\dfrac1L\int_{-L}^{L}$</td></tr>
+    <tr><td>Complex form</td><td>$c_n = \dfrac{1}{2\pi}\int_{-\pi}^{\pi}fe^{-inx}dx$; real $f$: $c_{-n} = c_n^*$</td></tr>
+    <tr><td>At a jump</td><td>The series gives the midpoint</td></tr>
+    <tr><td>Parseval</td><td>$\dfrac1\pi\int_{-\pi}^{\pi}f^2 = \dfrac{a_0^2}{2} + \sum(a_n^2 + b_n^2)$</td></tr>
+    <tr><td>Transform</td><td>$F(k) = \int f e^{-ikx}dx$; $\ f = \dfrac{1}{2\pi}\int Fe^{ikx}dk$</td></tr>
+    <tr><td>Pairs</td><td>$e^{-ax^2} \to \sqrt{\pi/a}\,e^{-k^2/4a}$; $\ e^{-a|x|} \to \dfrac{2a}{a^2 + k^2}$; box $|x| &lt; a$ $\to \dfrac{2\sin ka}{k}$; $\ \delta \to 1$; $\ 1 \to 2\pi\delta(k)$; $\ \cos k_0x \to \pi[\delta(k - k_0) + \delta(k + k_0)]$</td></tr>
+    <tr><td>Rules</td><td>$f(x - x_0) \to e^{-ikx_0}F$; $\ f' \to ikF$; $\ xf \to i\,dF/dk$; $\ f * g \to FG$</td></tr>
+  </table>
+
+  <h2 id="cplx">5 · Complex analysis</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Polar form, roots</td><td>$z = re^{i\theta}$; $\ z^n = Re^{i\phi}$ → $z = R^{1/n}e^{i(\phi + 2\pi k)/n}$, $k = 0 \dots n-1$</td></tr>
+    <tr><td>Cauchy–Riemann</td><td>$u_x = v_y$, $\ u_y = -v_x$; $\ f' = u_x + iv_x$</td></tr>
+    <tr><td>Harmonic</td><td>$u_{xx} + u_{yy} = 0$ (needed to be the real part of an analytic $f$)</td></tr>
+    <tr><td>No $\bar z$ test</td><td>Analytic ⇔ $f$ written in $z$ alone ($x = \frac{z + \bar z}{2}$, $y = \frac{z - \bar z}{2i}$)</td></tr>
+    <tr><td>Basic loop</td><td>$\oint(z - a)^ndz = 2\pi i$ if $n = -1$, else 0</td></tr>
+    <tr><td>Cauchy integral formula</td><td>$\oint\dfrac{f}{(z - a)^{n+1}}dz = \dfrac{2\pi i}{n!}f^{(n)}(a)$ ($a$ inside)</td></tr>
+    <tr><td>Residues</td><td>Simple pole of $g/h$: $\dfrac{g(a)}{h'(a)}$; order $m$: $\dfrac{1}{(m-1)!}\dfrac{d^{m-1}}{dz^{m-1}}[(z - a)^mf]_{z=a}$</td></tr>
+    <tr><td>Residue theorem</td><td>$\oint f\,dz = 2\pi i\,\Sigma$ residues inside (anticlockwise)</td></tr>
+    <tr><td>Real integrals</td><td>$\int_{-\infty}^{\infty}f\,dx = 2\pi i\,\Sigma$ upper-half-plane residues; $\ \int\dfrac{\cos kx}{x^2 + a^2}dx = \dfrac{\pi e^{-ka}}{a}$</td></tr>
+    <tr><td>Trig integrals</td><td>$z = e^{i\theta}$, $d\theta = \dfrac{dz}{iz}$; $\ \int_0^{2\pi}\dfrac{d\theta}{a + b\cos\theta} = \dfrac{2\pi}{\sqrt{a^2 - b^2}}$</td></tr>
+    <tr><td>Laurent in a ring</td><td>$\dfrac{1}{1 - w} = \sum w^n$, $|w| &lt; 1$: use $w = z/a$ inside $|a|$, $w = a/z$ outside</td></tr>
+  </table>
+
+  <h2 id="pde">6 · PDEs and Green's functions</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Separation</td><td>$u = X(x)T(t)$; both sides $= -k^2$. Ends fixed at $0, L$: $X = \sin\frac{n\pi x}{L}$</td></tr>
+    <tr><td>Wave equation</td><td>$u = \sum\sin\frac{n\pi x}{L}(A_n\cos\omega_nt + B_n\sin\omega_nt)$, $\omega_n = \frac{n\pi c}{L}$. Shape → $A_n$; velocity → $\omega_nB_n$</td></tr>
+    <tr><td>d'Alembert</td><td>$u = F(x - ct) + G(x + ct)$</td></tr>
+    <tr><td>Heat equation</td><td>$u = \sum A_n\sin\frac{n\pi x}{L}e^{-D(n\pi/L)^2t}$; spread $\sim\sqrt{Dt}$</td></tr>
+    <tr><td>Sine coefficients</td><td>$A_n = \frac2L\int_0^Lf\sin\frac{n\pi x}{L}dx$</td></tr>
+    <tr><td>Laplace, rectangle</td><td>$\sin kx$ with $\sinh ky$, $\cosh ky$, $e^{\pm ky}$</td></tr>
+    <tr><td>Laplace, sphere</td><td>$\sum(A_\ell r^\ell + B_\ell r^{-\ell-1})P_\ell(\cos\theta)$; inside $r^\ell$, outside $r^{-\ell-1}$</td></tr>
+    <tr><td>Point source</td><td>$\nabla^2\frac1r = -4\pi\delta^3(\mathbf r)$; in $d$ dimensions $r^{2-d}$ ($\ln r$ in 2-D)</td></tr>
+    <tr><td>Green's function</td><td>$LG = \delta(x - x')$, $y = \int G f\,dx'$. For $y''$ on $[0,1]$, $y = 0$ at ends: $G = x_&lt;(x_&gt; - 1)$</td></tr>
+  </table>
+</main>
+</div>
+</body>
+</html>

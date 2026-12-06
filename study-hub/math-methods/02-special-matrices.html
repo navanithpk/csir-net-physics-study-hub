@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Special matrices &amp; diagonalisation · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Special matrices &amp; diagonalisation</h1>
+  <p class="meta">Module 1 · Lesson 02 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ A puzzle to start</h2>
+    <p>Take $M = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$.</p>
+    <p>Could you find $M^{100}$?</p>
+    <p>Multiplying it out 100 times would take all day.</p>
+    <p>By the end of this lesson you'll write the answer in <b>one line</b>.</p>
+    <div class="idea">The trick: in the right coordinates (its eigenvectors), every matrix in this lesson becomes <b>diagonal</b>. Diagonal matrices are easy: powers, inverses and exponentials just act on each diagonal number.</div>
+    <p>Along the way you'll meet the matrices quantum mechanics is built from:</p>
+    <ul>
+      <li><b>Hermitian</b>: observables (energy, spin, position).</li>
+      <li><b>Unitary</b>: time evolution and rotations.</li>
+      <li><b>Pauli matrices</b>: spin ½.</li>
+    </ul>
+    <p class="meta">Builds on lesson 01: eigenvalues, eigenvectors, trace, det. If those feel shaky, do 5 "Mixed" problems in the Gym first.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Transpose, symmetric, antisymmetric">
+    <h2>Step 2 · Transpose; symmetric and antisymmetric</h2>
+    <div class="idea">The <b>transpose</b> $A^T$ flips the matrix across its main diagonal: row 1 becomes column 1.</div>
+    <p>Two names to know:</p>
+    <ul>
+      <li><b>Symmetric</b>: $A^T = A$ (the matrix is its own mirror image).</li>
+      <li><b>Antisymmetric</b>: $A^T = -A$. Its diagonal must be all zeros, because each diagonal entry has to equal its own negative.</li>
+    </ul>
+    <div class="example"><span class="tagline">Worked example: split a matrix into the two kinds</span>
+      $$A = \begin{pmatrix} 1 &amp; 4 \\ 2 &amp; 3 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Transpose (row 1 becomes column 1): $A^T = \begin{pmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{pmatrix}$</div>
+        <div class="ln">Symmetric part $S = \tfrac12(A + A^T) = \tfrac12\begin{pmatrix} 2 &amp; 6 \\ 6 &amp; 6 \end{pmatrix} = \begin{pmatrix} 1 &amp; 3 \\ 3 &amp; 3 \end{pmatrix}$</div>
+        <div class="ln">Antisymmetric part $K = \tfrac12(A - A^T) = \tfrac12\begin{pmatrix} 0 &amp; 2 \\ -2 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}$</div>
+        <div class="ln">Check: $S + K = \begin{pmatrix} 1+0 &amp; 3+1 \\ 3-1 &amp; 3+0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 4 \\ 2 &amp; 3 \end{pmatrix} = A$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $$B = \begin{pmatrix} 2 &amp; 5 \\ 1 &amp; 4 \end{pmatrix}$$
+      <p>Find $B^T$, $S$ and $K$.</p>
+      <div class="walk">
+        <div class="ln">$B^T = \begin{pmatrix} 2 &amp; 1 \\ 5 &amp; 4 \end{pmatrix}$</div>
+        <div class="ln">$S = \tfrac12\begin{pmatrix} 4 &amp; 6 \\ 6 &amp; 8 \end{pmatrix} = \begin{pmatrix} 2 &amp; 3 \\ 3 &amp; 4 \end{pmatrix}$</div>
+        <div class="ln">$K = \tfrac12\begin{pmatrix} 0 &amp; 4 \\ -4 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 2 \\ -2 &amp; 0 \end{pmatrix}$</div>
+        <div class="ln">Check: $S + K = \begin{pmatrix} 2 &amp; 5 \\ 1 &amp; 4 \end{pmatrix}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Symmetric: $A^T = A$. Antisymmetric: $A^T = -A$, so its diagonal is all zeros.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The dagger †">
+    <h2>Step 3 · The dagger: $A^\dagger$</h2>
+    <div class="idea">$A^\dagger$ ("A dagger") = take the <b>complex conjugate</b> of every entry ($i \to -i$), then <b>transpose</b>. The order of the two doesn't matter.</div>
+    <p class="meta">Complex conjugate reminder: $(a + bi)^* = a - bi$. Real numbers are unchanged.</p>
+    <div class="example"><span class="tagline">Worked example</span>
+      $$A = \begin{pmatrix} 1 &amp; 2+i \\ 3i &amp; 4 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Conjugate every entry: $\begin{pmatrix} 1 &amp; 2-i \\ -3i &amp; 4 \end{pmatrix}$</div>
+        <div class="ln">Transpose (flip across the diagonal): the $2-i$ moves down, the $-3i$ moves up.</div>
+        <div class="ln">$A^\dagger = \begin{pmatrix} 1 &amp; -3i \\ 2-i &amp; 4 \end{pmatrix}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $$B = \begin{pmatrix} i &amp; 1-i \\ 2 &amp; 5i \end{pmatrix}$$
+      <p>Find $B^\dagger$.</p>
+      <div class="hint">Conjugate first: $i \to -i$, $1 - i \to 1 + i$, $5i \to -5i$. Then flip.</div>
+      <div class="walk">
+        <div class="ln">Conjugate: $\begin{pmatrix} -i &amp; 1+i \\ 2 &amp; -5i \end{pmatrix}$</div>
+        <div class="ln">Transpose: $B^\dagger = \begin{pmatrix} -i &amp; 2 \\ 1+i &amp; -5i \end{pmatrix}$</div>
+      </div>
+    </div>
+    <div class="remember">$A^\dagger$ = conjugate every entry, then transpose.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Hermitian: how to spot one">
+    <h2>Step 4 · Spotting a Hermitian matrix</h2>
+    <div class="idea">$H$ is <b>Hermitian</b> if $H^\dagger = H$. The 5-second test: <br>• the diagonal entries are <b>real</b>; <br>• each entry below the diagonal is the <b>complex conjugate</b> of its mirror image above it.</div>
+    <div class="example"><span class="tagline">Worked example 1</span>
+      $$H = \begin{pmatrix} 2 &amp; 1-i \\ 1+i &amp; 3 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Diagonal: $2$ and $3$. Both real ✓</div>
+        <div class="ln">Mirror pair: above is $1 - i$, below is $1 + i$.</div>
+        <div class="ln">$(1-i)^* = 1 + i$ ✓. So $H$ is <b>Hermitian</b>.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example 2: the trap</span>
+      $$K = \begin{pmatrix} 1 &amp; i \\ i &amp; 1 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">It is symmetric: the mirror entries are equal ($i$ and $i$).</div>
+        <div class="ln">But Hermitian needs the lower one to be $i^* = -i$. It's $i$ ✗</div>
+        <div class="ln">So $K$ is <b>not</b> Hermitian. For complex matrices, symmetric ≠ Hermitian.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: Hermitian or not?</span>
+      $$\text{(a)}\begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix} \quad \text{(b)}\begin{pmatrix} 1 &amp; 2 \\ 2 &amp; i \end{pmatrix} \quad \text{(c)}\begin{pmatrix} 5 &amp; 3+2i \\ 3-2i &amp; -1 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">(a) Diagonal $0, 0$ real ✓. Above $-i$, below $i = (-i)^*$ ✓. <b>Hermitian</b> (it's the Pauli matrix $\sigma_y$).</div>
+        <div class="ln">(b) The diagonal entry $i$ is not real ✗. <b>Not Hermitian.</b></div>
+        <div class="ln">(c) Diagonal $5, -1$ real ✓. $(3+2i)^* = 3 - 2i$ ✓. <b>Hermitian.</b></div>
+      </div>
+    </div>
+    <p class="meta">Related: <b>anti-Hermitian</b> means $A^\dagger = -A$. Then $iA$ is Hermitian. For example, $i\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$.</p>
+    <div class="remember">Hermitian: real diagonal, and mirror entries are complex conjugates.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Length of a complex vector">
+    <h2>Step 5 · Length and "dot product" for complex vectors</h2>
+    <div class="idea">With complex entries, <b>conjugate the first vector</b> before multiplying: $$\langle u | v\rangle = u_1^* v_1 + u_2^* v_2 + \dots$$ Length² $= \langle v|v\rangle = |v_1|^2 + |v_2|^2 + \dots$</div>
+    <p class="meta">$|a + bi|^2 = a^2 + b^2$. For example $|1 + i|^2 = 1 + 1 = 2$ and $|i|^2 = 1$.</p>
+    <div class="example"><span class="tagline">Worked example: why the conjugate is needed</span>
+      $v = (1,\ i)$
+      <div class="walk">
+        <div class="ln">Without conjugating: $1\cdot 1 + i\cdot i = 1 + i^2 = 1 - 1 = 0$. A non-zero vector with length 0? Nonsense.</div>
+        <div class="ln">Correctly: $|1|^2 + |i|^2 = 1 + 1 = 2$</div>
+        <div class="ln">Length $= \sqrt2$. Normalised: $\tfrac{1}{\sqrt2}(1,\ i)$</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: are they orthogonal?</span>
+      $u = (1,\ i)$ and $w = (1,\ -i)$
+      <div class="walk">
+        <div class="ln">$\langle u|w\rangle = 1^*\cdot 1 + (i)^*\cdot(-i)$</div>
+        <div class="ln">$= 1 + (-i)(-i) = 1 + i^2 = 1 - 1 = 0$</div>
+        <div class="ln">Zero, so <b>orthogonal</b> ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $v = (1+i,\ 2)$. (a) Normalise $v$. (b) Is $w = (2,\ -1+i)$ orthogonal to $v$?
+      <div class="hint">(b) $\langle v|w\rangle = (1+i)^*\cdot 2 + 2^*\cdot(-1+i)$. The conjugate of $1+i$ is $1-i$.</div>
+      <div class="walk">
+        <div class="ln">(a) $|1+i|^2 + |2|^2 = 2 + 4 = 6$, so the length is $\sqrt6$ and $\hat v = \tfrac{1}{\sqrt6}(1+i,\ 2)$.</div>
+        <div class="ln">(b) $(1-i)\cdot 2 + 2\cdot(-1+i) = 2 - 2i - 2 + 2i = 0$</div>
+        <div class="ln">(b) Zero, so <b>yes</b>, orthogonal.</div>
+      </div>
+    </div>
+    <div class="remember">Complex inner product: conjugate the first vector. Length² $= \sum |v_i|^2$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Unitary & orthogonal">
+    <h2>Step 6 · Unitary and orthogonal matrices</h2>
+    <div class="idea">$U$ is <b>unitary</b> if $U^\dagger U = I$. In practice: its <b>columns</b> each have length 1 and are orthogonal to each other. Then $U^{-1} = U^\dagger$ for free.</div>
+    <p>The real version is called <b>orthogonal</b>: $R^T R = I$. Rotations are the classic example.</p>
+    <p>Consequences: $|\det U| = 1$ (for real orthogonal matrices, $\det = \pm 1$).</p>
+    <div class="example"><span class="tagline">Worked example 1: a rotation</span>
+      $$R = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Column 1 length²: $\cos^2\theta + \sin^2\theta = 1$ ✓</div>
+        <div class="ln">Column 2 length²: $\sin^2\theta + \cos^2\theta = 1$ ✓</div>
+        <div class="ln">Column 1 · column 2: $\cos\theta(-\sin\theta) + \sin\theta\cos\theta = 0$ ✓</div>
+        <div class="ln">Orthogonal. $\det R = \cos^2\theta + \sin^2\theta = 1$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example 2: a complex one</span>
+      $$U = \tfrac{1}{\sqrt2}\begin{pmatrix} 1 &amp; 1 \\ i &amp; -i \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Column 1 $= \tfrac{1}{\sqrt2}(1, i)$: length² $= \tfrac12(1 + 1) = 1$ ✓</div>
+        <div class="ln">Column 2 $= \tfrac{1}{\sqrt2}(1, -i)$: length² $= \tfrac12(1 + 1) = 1$ ✓</div>
+        <div class="ln">$\langle c_1|c_2\rangle = \tfrac12\left(1\cdot1 + (i)^*(-i)\right) = \tfrac12(1 + i^2) = 0$ ✓ (step 5)</div>
+        <div class="ln">Unitary. $\det U = \tfrac12\left(1\cdot(-i) - 1\cdot i\right) = \tfrac12(-2i) = -i$, and $|-i| = 1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: orthogonal or not? Give the det if it is.</span>
+      $$\text{(a)}\ \tfrac{1}{\sqrt2}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} \qquad \text{(b)}\ \tfrac15\begin{pmatrix} 3 &amp; 4 \\ 4 &amp; 3 \end{pmatrix}$$
+      <div class="hint">For (b), each column has length 1. Don't stop there: check the dot product too.</div>
+      <div class="walk">
+        <div class="ln">(a) Column lengths²: $\tfrac{1+1}{2} = 1$ and $\tfrac{1+1}{2} = 1$ ✓. Dot: $\tfrac{1\cdot1 + 1\cdot(-1)}{2} = 0$ ✓. <b>Orthogonal.</b></div>
+        <div class="ln">(a) $\det = \tfrac12(-1 - 1) = -1$. (Det $-1$ means a reflection, not a rotation.)</div>
+        <div class="ln">(b) Lengths²: $\tfrac{9+16}{25} = 1$ ✓ and $1$ ✓. Dot: $\tfrac{3\cdot4 + 4\cdot3}{25} = \tfrac{24}{25} \ne 0$ ✗</div>
+        <div class="ln">(b) <b>Not orthogonal.</b> Unit-length columns alone are not enough.</div>
+      </div>
+    </div>
+    <div class="remember">Unitary: orthonormal columns, $U^\dagger U = I$, $U^{-1} = U^\dagger$, $|\det U| = 1$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Inverse of a 2×2">
+    <h2>Step 7 · The inverse of a 2×2</h2>
+    <div class="idea">$$\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}$$ Swap $a$ and $d$. Change the signs of $b$ and $c$. Divide by the det.</div>
+    <div class="example"><span class="tagline">Worked example</span>
+      $$M = \begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">$\det = 4\cdot3 - 1\cdot2 = 10$</div>
+        <div class="ln">Swap 4 and 3, negate 1 and 2: $\begin{pmatrix} 3 &amp; -1 \\ -2 &amp; 4 \end{pmatrix}$</div>
+        <div class="ln">$M^{-1} = \tfrac{1}{10}\begin{pmatrix} 3 &amp; -1 \\ -2 &amp; 4 \end{pmatrix}$</div>
+        <div class="ln">Check, top-left of $MM^{-1}$: $\tfrac{1}{10}(4\cdot3 + 1\cdot(-2)) = \tfrac{10}{10} = 1$ ✓</div>
+        <div class="ln">Check, top-right: $\tfrac{1}{10}(4\cdot(-1) + 1\cdot4) = 0$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $$\text{(a)}\begin{pmatrix} 3 &amp; 5 \\ 1 &amp; 2 \end{pmatrix}^{-1} \qquad \text{(b)}\begin{pmatrix} 2 &amp; 4 \\ 1 &amp; 2 \end{pmatrix}^{-1}$$
+      <div class="walk">
+        <div class="ln">(a) $\det = 6 - 5 = 1$, so $M^{-1} = \begin{pmatrix} 2 &amp; -5 \\ -1 &amp; 3 \end{pmatrix}$</div>
+        <div class="ln">(a) Check the top row of $MM^{-1}$: $3\cdot2 + 5\cdot(-1) = 1$ and $3\cdot(-5) + 5\cdot3 = 0$ ✓</div>
+        <div class="ln">(b) $\det = 4 - 4 = 0$. <b>No inverse.</b> (Row 2 is half of row 1.)</div>
+      </div>
+    </div>
+    <div class="remember">2×2 inverse: swap $a$ and $d$, negate $b$ and $c$, divide by det.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Diagonalising: M = PDP⁻¹">
+    <h2>Step 8 · Diagonalising a matrix</h2>
+    <div class="idea">Put the eigenvectors in as the <b>columns of $P$</b>. Put the eigenvalues on the diagonal of $D$, <b>in the same order</b>. Then $$P^{-1}MP = D \qquad\text{or equivalently}\qquad M = PDP^{-1}.$$</div>
+    <p class="meta">Quick check that avoids $P^{-1}$: $MP = PD$. Each side's column $k$ is $\lambda_k \mathbf v_k$.</p>
+    <div class="example"><span class="tagline">Worked example: $M = \begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}$ (from lesson 01: $\lambda = 5 \to (1,1)$, $\lambda = 2 \to (1,-2)$)</span>
+      <div class="walk">
+        <div class="ln">$P = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}$, $D = \begin{pmatrix} 5 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}$</div>
+        <div class="ln">$\det P = 1\cdot(-2) - 1\cdot1 = -3$</div>
+        <div class="ln">$P^{-1} = \tfrac{1}{-3}\begin{pmatrix} -2 &amp; -1 \\ -1 &amp; 1 \end{pmatrix} = \tfrac13\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$ (step 7)</div>
+        <div class="ln">$MP = \begin{pmatrix} 4+1 &amp; 4-2 \\ 2+3 &amp; 2-6 \end{pmatrix} = \begin{pmatrix} 5 &amp; 2 \\ 5 &amp; -4 \end{pmatrix}$ <span class="why">columns are $5(1,1)$ and $2(1,-2)$</span></div>
+        <div class="ln">$P^{-1}(MP) = \tfrac13\begin{pmatrix} 2\cdot5 + 1\cdot5 &amp; 2\cdot2 + 1\cdot(-4) \\ 1\cdot5 - 1\cdot5 &amp; 1\cdot2 - 1\cdot(-4) \end{pmatrix} = \tfrac13\begin{pmatrix} 15 &amp; 0 \\ 0 &amp; 6 \end{pmatrix}$</div>
+        <div class="ln">$= \begin{pmatrix} 5 &amp; 0 \\ 0 &amp; 2 \end{pmatrix} = D$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $M = \begin{pmatrix} 5 &amp; 4 \\ 1 &amp; 2 \end{pmatrix}$ has $\lambda = 6 \to (4, 1)$ and $\lambda = 1 \to (1, -1)$. Write $P$ and $D$. Find $P^{-1}$. Check $MP = PD$.
+      <div class="walk">
+        <div class="ln">$P = \begin{pmatrix} 4 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$, $D = \begin{pmatrix} 6 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$</div>
+        <div class="ln">$\det P = -4 - 1 = -5$, so $P^{-1} = \tfrac{1}{-5}\begin{pmatrix} -1 &amp; -1 \\ -1 &amp; 4 \end{pmatrix} = \tfrac15\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -4 \end{pmatrix}$</div>
+        <div class="ln">$MP = \begin{pmatrix} 20+4 &amp; 5-4 \\ 4+2 &amp; 1-2 \end{pmatrix} = \begin{pmatrix} 24 &amp; 1 \\ 6 &amp; -1 \end{pmatrix}$</div>
+        <div class="ln">$PD = \begin{pmatrix} 4\cdot6 &amp; 1\cdot1 \\ 1\cdot6 &amp; -1\cdot1 \end{pmatrix} = \begin{pmatrix} 24 &amp; 1 \\ 6 &amp; -1 \end{pmatrix}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$M = PDP^{-1}$: eigenvectors as the columns of $P$, eigenvalues on the diagonal of $D$, in the same order.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Hermitian: real λ, orthogonal vectors">
+    <h2>Step 9 · Why Hermitian matrices are special</h2>
+    <div class="idea">A Hermitian matrix always has <b>real eigenvalues</b>, and eigenvectors for <b>different</b> eigenvalues are <b>orthogonal</b>.</div>
+    <div class="example"><span class="tagline">See why the eigenvalues are real, one line at a time</span>
+      <div class="walk">
+        <div class="ln">Start: $H\mathbf v = \lambda\mathbf v$</div>
+        <div class="ln">Multiply on the left by $\mathbf v^\dagger$: $\ \mathbf v^\dagger H \mathbf v = \lambda\, \mathbf v^\dagger\mathbf v$</div>
+        <div class="ln">$\mathbf v^\dagger\mathbf v = |\mathbf v|^2$ is a real, positive number (step 5).</div>
+        <div class="ln">Take the dagger of the number $\mathbf v^\dagger H \mathbf v$: it becomes $\mathbf v^\dagger H^\dagger \mathbf v = \mathbf v^\dagger H \mathbf v$, the same number. A number equal to its own conjugate is real.</div>
+        <div class="ln">So $\lambda = \dfrac{\text{real}}{\text{real}}$ is real ∎</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example</span>
+      $$H = \begin{pmatrix} 2 &amp; 1-i \\ 1+i &amp; 3 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Trace $= 5$. Det $= 6 - (1-i)(1+i) = 6 - 2 = 4$. <span class="why">$(1-i)(1+i) = 1 - i^2 = 2$</span></div>
+        <div class="ln">$\lambda^2 - 5\lambda + 4 = (\lambda - 4)(\lambda - 1)$, so $\lambda = 4, 1$: real ✓</div>
+        <div class="ln">$\lambda = 4$: row 1 of $H - 4I$ is $(-2,\ 1-i)$: $-2x + (1-i)y = 0$. Take $y = 2$: $x = 1 - i$. $\mathbf v_1 = (1-i,\ 2)$</div>
+        <div class="ln">$\lambda = 1$: row 1 of $H - I$ is $(1,\ 1-i)$: $x + (1-i)y = 0$. Take $y = 1$: $x = -1 + i$. $\mathbf v_2 = (-1+i,\ 1)$</div>
+        <div class="ln">$\langle \mathbf v_1|\mathbf v_2\rangle = (1+i)(-1+i) + 2\cdot1 = (-1 + i - i + i^2) + 2 = -2 + 2 = 0$. Orthogonal ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $$H = \begin{pmatrix} 1 &amp; i \\ -i &amp; 1 \end{pmatrix}$$
+      <p>Check it's Hermitian. Find both eigenvalues and eigenvectors. Check they're orthogonal.</p>
+      <div class="hint">$\det = 1\cdot1 - (i)(-i) = 1 - (-i^2) = 1 - 1 = 0$.</div>
+      <div class="walk">
+        <div class="ln">Hermitian: diagonal real, and $(i)^* = -i$ ✓</div>
+        <div class="ln">Trace $2$, det $0$: $\lambda^2 - 2\lambda = 0$, so $\lambda = 2, 0$</div>
+        <div class="ln">$\lambda = 2$: row 1 of $H - 2I$: $-x + iy = 0$, so $x = iy$. $\mathbf v_1 = (i,\ 1)$</div>
+        <div class="ln">$\lambda = 0$: row 1 of $H$: $x + iy = 0$, so $x = -iy$. $\mathbf v_2 = (-i,\ 1)$</div>
+        <div class="ln">$\langle\mathbf v_1|\mathbf v_2\rangle = (i)^*(-i) + 1\cdot1 = (-i)(-i) + 1 = i^2 + 1 = 0$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Hermitian ⇒ real eigenvalues, and orthogonal eigenvectors for different eigenvalues.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Powers: Mⁿ">
+    <h2>Step 10 · Powers the fast way: $M^n = PD^nP^{-1}$</h2>
+    <div class="idea">$M^2 = (PDP^{-1})(PDP^{-1}) = PD\,(P^{-1}P)\,DP^{-1} = PD^2P^{-1}$. The middle $P^{-1}P$ cancels every time, so $M^n = PD^nP^{-1}$. And $D^n$ just raises each diagonal entry to the power $n$.</div>
+    <div class="example"><span class="tagline">Worked example: the opening puzzle, $M = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$</span>
+      <div class="walk">
+        <div class="ln">Eigenvalues: trace 4, det 3, so $\lambda = 3, 1$. Eigenvectors: $(1, 1)$ and $(1, -1)$.</div>
+        <div class="ln">$P = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$, $\det P = -2$, $P^{-1} = \tfrac12\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$</div>
+        <div class="ln">$D^n = \begin{pmatrix} 3^n &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$, so $PD^n = \begin{pmatrix} 3^n &amp; 1 \\ 3^n &amp; -1 \end{pmatrix}$</div>
+        <div class="ln">$M^n = PD^nP^{-1} = \tfrac12\begin{pmatrix} 3^n + 1 &amp; 3^n - 1 \\ 3^n - 1 &amp; 3^n + 1 \end{pmatrix}$</div>
+        <div class="ln">Check $n = 2$: $\tfrac12\begin{pmatrix} 10 &amp; 8 \\ 8 &amp; 10 \end{pmatrix} = \begin{pmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{pmatrix}$. Directly: $M^2 = \begin{pmatrix} 4+1 &amp; 2+2 \\ 2+2 &amp; 1+4 \end{pmatrix}$ ✓</div>
+        <div class="ln">So $M^{100} = \tfrac12\begin{pmatrix} 3^{100} + 1 &amp; 3^{100} - 1 \\ 3^{100} - 1 &amp; 3^{100} + 1 \end{pmatrix}$, in one line 🎉</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      Use the formula to write $M^3$ for the same $M$. Then check its trace against $3^3 + 1^3$.
+      <div class="walk">
+        <div class="ln">$3^3 = 27$: $M^3 = \tfrac12\begin{pmatrix} 28 &amp; 26 \\ 26 &amp; 28 \end{pmatrix} = \begin{pmatrix} 14 &amp; 13 \\ 13 &amp; 14 \end{pmatrix}$</div>
+        <div class="ln">Trace $= 28$, and $3^3 + 1^3 = 28$ ✓ (eigenvalues of $M^3$ are $\lambda^3$, lesson 01 step 12)</div>
+      </div>
+    </div>
+    <div class="remember">$M^n = PD^nP^{-1}$. Raise each eigenvalue to the power $n$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="e^(iθM) when M² = I">
+    <h2>Step 11 · Exponentials of matrices</h2>
+    <p>$e^{M}$ means the same series as for numbers: $e^M = I + M + \tfrac{M^2}{2!} + \tfrac{M^3}{3!} + \dots$</p>
+    <div class="idea">If $M^2 = I$, the series folds up into cos and sin: $$e^{i\theta M} = \cos\theta\; I + i\sin\theta\; M$$</div>
+    <div class="example"><span class="tagline">See why, one line at a time</span>
+      <div class="walk">
+        <div class="ln">$e^{i\theta M} = \sum_k \frac{(i\theta)^k}{k!} M^k$</div>
+        <div class="ln">Because $M^2 = I$: even powers $M^0 = M^2 = M^4 = \dots = I$; odd powers $M^1 = M^3 = \dots = M$.</div>
+        <div class="ln">Even terms: $\left(1 - \tfrac{\theta^2}{2!} + \tfrac{\theta^4}{4!} - \dots\right) I = \cos\theta\; I$ <span class="why">since $i^2 = -1$, $i^4 = 1$</span></div>
+        <div class="ln">Odd terms: $i\left(\theta - \tfrac{\theta^3}{3!} + \dots\right) M = i\sin\theta\; M$</div>
+        <div class="ln">Add them: $e^{i\theta M} = \cos\theta\, I + i\sin\theta\, M$ ∎ <span class="why">the matrix version of Euler's formula</span></div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: $\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, and $\sigma_x^2 = I$</span>
+      <div class="walk">
+        <div class="ln">$e^{i\theta\sigma_x} = \cos\theta\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} + i\sin\theta\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$</div>
+        <div class="ln">$= \begin{pmatrix} \cos\theta &amp; i\sin\theta \\ i\sin\theta &amp; \cos\theta \end{pmatrix}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$, $\sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$ (both square to $I$). Find (a) $e^{i\pi\sigma_z/2}$ and (b) $e^{i\pi\sigma_y}$.
+      <div class="walk">
+        <div class="ln">(a) $\theta = \pi/2$: $\cos\tfrac\pi2 = 0$, $\sin\tfrac\pi2 = 1$, so $e^{i\pi\sigma_z/2} = i\sigma_z = \begin{pmatrix} i &amp; 0 \\ 0 &amp; -i \end{pmatrix}$</div>
+        <div class="ln">(a) Check directly: $\sigma_z$ is diagonal, so exponentiate the diagonal: $e^{i\pi/2} = i$ and $e^{-i\pi/2} = -i$ ✓</div>
+        <div class="ln">(b) $\theta = \pi$: $\cos\pi = -1$, $\sin\pi = 0$, so $e^{i\pi\sigma_y} = -I$</div>
+      </div>
+    </div>
+    <div class="remember">If $M^2 = I$: $e^{i\theta M} = \cos\theta\, I + i\sin\theta\, M$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Pauli matrix algebra">
+    <h2>Step 12 · The Pauli matrices</h2>
+    $$\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \quad \sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix} \quad \sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$$
+    <div class="idea">Three rules cover almost every exam question: <br>1. $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I$ <br>2. $\sigma_x\sigma_y = i\sigma_z$, $\ \sigma_y\sigma_z = i\sigma_x$, $\ \sigma_z\sigma_x = i\sigma_y$ (cyclic: x → y → z → x) <br>3. Swap the order and the sign flips: $\sigma_y\sigma_x = -i\sigma_z$</div>
+    <p class="meta">All three are Hermitian and unitary, with trace 0, det −1, and eigenvalues ±1.</p>
+    <div class="example"><span class="tagline">Worked example: check rule 2</span>
+      <div class="walk">
+        <div class="ln">$\sigma_x\sigma_y = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$</div>
+        <div class="ln">Top-left: $0\cdot0 + 1\cdot i = i$. Top-right: $0\cdot(-i) + 1\cdot0 = 0$.</div>
+        <div class="ln">Bottom-left: $1\cdot0 + 0\cdot i = 0$. Bottom-right: $1\cdot(-i) + 0\cdot0 = -i$.</div>
+        <div class="ln">$= \begin{pmatrix} i &amp; 0 \\ 0 &amp; -i \end{pmatrix} = i\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} = i\sigma_z$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      Multiply out $\sigma_y\sigma_x$ and confirm rule 3. Then, using the rules only (no multiplying), find $\sigma_z\sigma_y$.
+      <div class="walk">
+        <div class="ln">Top-left: $0\cdot0 + (-i)\cdot1 = -i$. Top-right: $0\cdot1 + (-i)\cdot0 = 0$.</div>
+        <div class="ln">Bottom-left: $i\cdot0 + 0\cdot1 = 0$. Bottom-right: $i\cdot1 + 0\cdot0 = i$.</div>
+        <div class="ln">$\sigma_y\sigma_x = \begin{pmatrix} -i &amp; 0 \\ 0 &amp; i \end{pmatrix} = -i\sigma_z$ ✓</div>
+        <div class="ln">$\sigma_z\sigma_y$ is the reverse of the cyclic $\sigma_y\sigma_z = i\sigma_x$, so $\sigma_z\sigma_y = -i\sigma_x$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma_i^2 = I$; $\sigma_x\sigma_y = i\sigma_z$ (cyclic x→y→z); reversing the order flips the sign.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Commutators">
+    <h2>Step 13 · Commutators and shared eigenvectors</h2>
+    <div class="idea">The <b>commutator</b> is $[A, B] = AB - BA$. If it is zero, $A$ and $B$ <b>commute</b>, and they share a set of eigenvectors (they can be diagonalised by the same $P$).</div>
+    <p class="meta">In quantum mechanics: commuting observables can be measured together. $[x, p] = i\hbar \ne 0$ is why position and momentum can't.</p>
+    <div class="example"><span class="tagline">Worked example 1</span>
+      <div class="walk">
+        <div class="ln">$[\sigma_x, \sigma_y] = \sigma_x\sigma_y - \sigma_y\sigma_x$</div>
+        <div class="ln">$= i\sigma_z - (-i\sigma_z)$ (step 12)</div>
+        <div class="ln">$= 2i\sigma_z$</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example 2: two that commute</span>
+      $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$, $B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$
+      <div class="walk">
+        <div class="ln">$AB = \begin{pmatrix} 0+1 &amp; 2+0 \\ 0+2 &amp; 1+0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$</div>
+        <div class="ln">$BA = \begin{pmatrix} 0+1 &amp; 0+2 \\ 2+0 &amp; 1+0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$</div>
+        <div class="ln">$[A, B] = 0$. They commute.</div>
+        <div class="ln">Shared eigenvectors: $(1,1)$ gives $A \to 3$, $B \to 1$; $(1,-1)$ gives $A \to 1$, $B \to -1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+      $$A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix},\quad B = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix}$$
+      <p>Find $[A, B]$ and its trace.</p>
+      <div class="walk">
+        <div class="ln">$AB = \begin{pmatrix} 1+2 &amp; 0+2 \\ 0+3 &amp; 0+3 \end{pmatrix} = \begin{pmatrix} 3 &amp; 2 \\ 3 &amp; 3 \end{pmatrix}$</div>
+        <div class="ln">$BA = \begin{pmatrix} 1+0 &amp; 2+0 \\ 1+0 &amp; 2+3 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 5 \end{pmatrix}$</div>
+        <div class="ln">$[A, B] = \begin{pmatrix} 2 &amp; 0 \\ 2 &amp; -2 \end{pmatrix}$</div>
+        <div class="ln">Trace $= 2 + (-2) = 0$. Always true: $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, so a commutator has trace 0.</div>
+      </div>
+    </div>
+    <div class="remember">$[A,B] = AB - BA$. Commuting ⇒ shared eigenvectors. A commutator always has trace 0.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="When diagonalising fails">
+    <h2>Step 14 · When you <i>can't</i> diagonalise</h2>
+    <div class="idea">You need $n$ independent eigenvectors to fill the $n$ columns of $P$. A <b>repeated</b> eigenvalue can come with too few. <br>Always safe: <b>distinct</b> eigenvalues, or <b>Hermitian / unitary</b> matrices (even with repeats).</div>
+    <div class="example"><span class="tagline">Worked example</span>
+      $$M = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">Triangular, so $\lambda = 1, 1$ (repeated).</div>
+        <div class="ln">$M - I = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}$. Row 1 says $y = 0$. Nothing restricts $x$.</div>
+        <div class="ln">Every eigenvector is a multiple of $(1, 0)$. Only <b>one</b> direction.</div>
+        <div class="ln">We can't fill two columns of $P$, so <b>not diagonalisable</b>.</div>
+        <div class="ln">Contrast: $I$ also has $\lambda = 1, 1$, but every vector is an eigenvector. Fine.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: diagonalisable or not?</span>
+      $$\text{(a)}\begin{pmatrix} 3 &amp; 2 \\ 0 &amp; 3 \end{pmatrix} \quad \text{(b)}\begin{pmatrix} 2 &amp; 1 \\ 0 &amp; 3 \end{pmatrix} \quad \text{(c)}\begin{pmatrix} 4 &amp; 1 \\ 1 &amp; 4 \end{pmatrix}$$
+      <div class="walk">
+        <div class="ln">(a) $\lambda = 3, 3$. $M - 3I = \begin{pmatrix} 0 &amp; 2 \\ 0 &amp; 0 \end{pmatrix}$ forces $y = 0$: one direction only. <b>Not diagonalisable.</b></div>
+        <div class="ln">(b) $\lambda = 2, 3$: distinct. <b>Diagonalisable.</b></div>
+        <div class="ln">(c) Real symmetric, so Hermitian. <b>Diagonalisable</b> (here $\lambda = 5, 3$).</div>
+      </div>
+    </div>
+    <div class="remember">Distinct eigenvalues or Hermitian ⇒ diagonalisable. A repeated λ with too few eigenvectors ⇒ not.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Real exam questions">
+    <h2>Step 15 · Three real CSIR questions</h2>
+    <p class="meta">From the Upkar solved papers. Do each on paper before opening the solution.</p>
+
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q21</span>
+      A 2×2 matrix $A$ has eigenvalues $e^{i\pi/5}$ and $e^{i\pi/6}$. The smallest $n$ such that $A^n = I$ is: (A) 20 (B) 30 (C) 60 (D) 120
+      <div class="hint">$A$ has distinct eigenvalues, so it is diagonalisable, and $A^n = PD^nP^{-1}$. When is $D^n = I$?</div>
+      <div class="walk">
+        <div class="ln">$A^n = I$ exactly when both eigenvalues of $A^n$ equal 1 (step 10).</div>
+        <div class="ln">$\left(e^{i\pi/5}\right)^n = e^{in\pi/5} = 1$ needs $n\pi/5 = 2\pi k$, so $n$ is a multiple of $10$.</div>
+        <div class="ln">$e^{in\pi/6} = 1$ needs $n$ to be a multiple of $12$.</div>
+        <div class="ln">Smallest common multiple of 10 and 12: $60$. <b>Answer (C).</b></div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ 2011, Part C, Q47</span>
+      $M = \begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{pmatrix}$. (i) Its eigenvalues are: (A) 0, 1, 2 (B) 0, 0, 3 (C) 1, 1, 1 (D) −1, 1, 3. (ii) $e^M$ simplifies to: (A) $I + \frac{e^3-1}{3}M$ (B) $I + M + \frac{M^2}{2!}$ (C) $I + 3^3 M$ (D) $(e - 1)M$
+      <div class="hint">All rows are equal, so det = 0. And work out $M^2$ entry by entry: each entry is $1 + 1 + 1$.</div>
+      <div class="walk">
+        <div class="ln">(i) All three rows are the same, so two eigenvalues are 0 (only one independent row).</div>
+        <div class="ln">(i) Sum = trace = 3, so the third is 3. <b>(B) 0, 0, 3.</b></div>
+        <div class="ln">(ii) $M^2$: each entry is $1\cdot1 + 1\cdot1 + 1\cdot1 = 3$, so $M^2 = 3M$.</div>
+        <div class="ln">(ii) Then $M^3 = 3M^2 = 9M$, and in general $M^k = 3^{k-1}M$.</div>
+        <div class="ln">(ii) $e^M = I + \sum_{k\ge1}\frac{3^{k-1}}{k!}M = I + \frac13\left(\sum_{k\ge1}\frac{3^k}{k!}\right)M = I + \frac{e^3 - 1}{3}M$. <b>(A).</b></div>
+        <div class="ln">Check with eigenvalues: on $(1,1,1)$, $M \to 3$, so $e^M \to 1 + \frac{e^3-1}{3}\cdot3 = e^3$ ✓</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ December 2012, Part C, Q47</span>
+      $U$ is a 2×2 unitary matrix with $\det U = e^{i\phi}$. How do you get a unitary $V$ with $\det V = 1$? (A) multiply $U$ by $e^{-i\phi/2}$ (B) multiply any single element of $U$ by $e^{-i\phi}$ (C) multiply any row or column of $U$ by $e^{-i\phi/2}$ (D) multiply $U$ by $e^{-i\phi}$
+      <div class="hint">For a 2×2 matrix, $\det(cU) = c^2\det U$, because both rows get the factor $c$.</div>
+      <div class="walk">
+        <div class="ln">Multiplying a unitary matrix by a phase $c = e^{i\alpha}$ keeps it unitary: $(cU)^\dagger(cU) = |c|^2 U^\dagger U = I$.</div>
+        <div class="ln">$\det(cU) = c^2 e^{i\phi}$. Set it to 1: $c^2 = e^{-i\phi}$, so $c = e^{-i\phi/2}$.</div>
+        <div class="ln"><b>Answer (A).</b></div>
+        <div class="ln">Why not the others: (D) gives $\det = e^{-2i\phi}e^{i\phi} = e^{-i\phi}$, not 1. (C) multiplies only one row, so $\det = e^{-i\phi/2}e^{i\phi} = e^{i\phi/2}$, not 1. (B) changes a single entry, which breaks the orthonormal columns, so it isn't even unitary.</div>
+      </div>
+    </div>
+    <div class="remember">$A^n = I$ ⇔ every eigenvalue$^n = 1$. If $M^2 = cM$, then $M^k = c^{k-1}M$.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 16 · Practice set (choose your level)</h2>
+    <p>Pick by energy today. Do them on paper first; every answer is hidden until you say you've written yours.</p>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) $A = \begin{pmatrix} 2 &amp; -i \\ 3 &amp; 1+i \end{pmatrix}$. Find $A^\dagger$. &nbsp; (2) Invert $\begin{pmatrix} 2 &amp; 1 \\ 5 &amp; 3 \end{pmatrix}$.
+      <div class="walk">
+        <div class="ln">(1) Conjugate: $\begin{pmatrix} 2 &amp; i \\ 3 &amp; 1-i \end{pmatrix}$. Transpose: $A^\dagger = \begin{pmatrix} 2 &amp; 3 \\ i &amp; 1-i \end{pmatrix}$.</div>
+        <div class="ln">(2) $\det = 6 - 5 = 1$, so the inverse is $\begin{pmatrix} 3 &amp; -1 \\ -5 &amp; 2 \end{pmatrix}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A 2×2 Hermitian matrix $A$ has trace 4 and det 3. Find the eigenvalues of $A$, the eigenvalues of $e^A$, and $\det e^A$. &nbsp; (4) Find $[\sigma_z, \sigma_x]$.
+      <div class="walk">
+        <div class="ln">(3) $\lambda^2 - 4\lambda + 3 = (\lambda-1)(\lambda-3)$, so $\lambda = 1, 3$.</div>
+        <div class="ln">(3) $e^A$ has eigenvalues $e^1$ and $e^3$ (lesson 01 step 12, $f(\lambda) = e^\lambda$).</div>
+        <div class="ln">(3) $\det e^A = e\cdot e^3 = e^4 = e^{\operatorname{tr}A}$. Always true: $\det e^A = e^{\operatorname{tr} A}$.</div>
+        <div class="ln">(4) $\sigma_z\sigma_x = i\sigma_y$ (cyclic) and $\sigma_x\sigma_z = -i\sigma_y$, so $[\sigma_z,\sigma_x] = 2i\sigma_y$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Prove that every eigenvalue of a unitary matrix has $|\lambda| = 1$. &nbsp; (6) (2011, Part B, Q32) An electron in a field $\mathbf B$ has $H = \mu\,\boldsymbol\sigma\cdot\mathbf B$. With $\omega = \mu B/\hbar$, simplify $e^{iHt/\hbar}$.
+      <div class="hint">(6) Write $\boldsymbol\sigma\cdot\mathbf B = B\,(\boldsymbol\sigma\cdot\hat{\mathbf n})$ and show $(\boldsymbol\sigma\cdot\hat{\mathbf n})^2 = I$ using step 12. Then use step 11.</div>
+      <div class="walk">
+        <div class="ln">(5) $U\mathbf v = \lambda\mathbf v$. Its dagger: $\mathbf v^\dagger U^\dagger = \lambda^*\mathbf v^\dagger$.</div>
+        <div class="ln">(5) Multiply the two: $\mathbf v^\dagger U^\dagger U\mathbf v = \lambda^*\lambda\,\mathbf v^\dagger\mathbf v$. The left side is $\mathbf v^\dagger\mathbf v$ because $U^\dagger U = I$.</div>
+        <div class="ln">(5) So $|\mathbf v|^2 = |\lambda|^2|\mathbf v|^2$, giving $|\lambda|^2 = 1$ ∎</div>
+        <div class="ln">(6) $(\boldsymbol\sigma\cdot\hat{\mathbf n})^2 = \sum_{ij} n_in_j\sigma_i\sigma_j$. Squared terms give $(n_x^2 + n_y^2 + n_z^2)I = I$. Cross terms cancel in pairs, because $\sigma_i\sigma_j = -\sigma_j\sigma_i$.</div>
+        <div class="ln">(6) $Ht/\hbar = \frac{\mu B t}{\hbar}\,\boldsymbol\sigma\cdot\hat{\mathbf n} = \omega t\;\boldsymbol\sigma\cdot\hat{\mathbf n}$</div>
+        <div class="ln">(6) Step 11 with $\theta = \omega t$: $e^{iHt/\hbar} = I\cos\omega t + i\,\frac{\boldsymbol\sigma\cdot\mathbf B}{B}\sin\omega t$. That's option (B) in the paper.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 17 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>How do you tell, in five seconds, whether a matrix is Hermitian?</li>
+      <li>What goes into $P$ and $D$ when you diagonalise, and why does it make $M^n$ easy?</li>
+      <li>Why must quantum observables be Hermitian?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Real diagonal, and each entry below the diagonal is the conjugate of its mirror above.</div>
+        <div class="ln">2. Eigenvectors as the columns of $P$, eigenvalues on the diagonal of $D$. Then $M^n = PD^nP^{-1}$, and $D^n$ just raises each eigenvalue to the power $n$.</div>
+        <div class="ln">3. A measurement gives an eigenvalue, and measured values are real numbers. Hermitian matrices are the ones with guaranteed real eigenvalues (and orthogonal eigenvectors, so the outcomes are cleanly distinct states).</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then:</p>
+    <ul>
+      <li><a href="../review.html">🧠 Review cards</a>: this lesson's Remember lines are now in your deck.</li>
+      <li><a href="../gym.html">🏋 Gym</a>: new problem types for inverses, diagonalising, powers, commutators, Hermitian checks and Pauli products.</li>
+    </ul>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 02 complete</h2>
+    <p>That's the core of linear algebra for quantum mechanics. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a> ("Mixed" now includes lesson 02).</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 15's exam questions from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['math-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

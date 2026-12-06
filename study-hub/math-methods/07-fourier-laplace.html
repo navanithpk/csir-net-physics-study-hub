@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Fourier & Laplace transforms · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Fourier & Laplace transforms</h1>
+  <p class="meta">Module 1 · Lesson 07 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Every signal is a chord of pure waves</h2>
+    <p>A prism splits white light into colours. Your ear splits a sound into pitches. Both are doing a <b>Fourier analysis</b>: writing a signal as a sum of pure sine waves.</p>
+    <div class="idea">• <b>Fourier series</b>: a <i>periodic</i> function = a sum of sines and cosines at whole-number multiples of one frequency. <br>• <b>Fourier transform</b>: any function = a continuous spread of frequencies $k$. <br>• <b>Laplace transform</b>: a cousin built for initial-value problems; it turns ODEs into algebra.</div>
+    <p>🔗 It's everywhere: momentum space in QM is the Fourier transform of position space; a diffraction pattern is the Fourier transform of the slit; the uncertainty principle is a Fourier fact.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Fourier series">
+    <h2>Step 2 · Fourier series on $[-\pi, \pi]$</h2>
+    <div class="idea">$$f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty\big(a_n\cos nx + b_n\sin nx\big)$$ $$a_n = \frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n = \frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$$</div>
+    <p class="meta">Why it works: $\sin nx$ and $\cos mx$ are orthogonal on $[-\pi, \pi]$ (like the Legendre polynomials in lesson 06). Multiplying by $\cos nx$ and integrating kills every term except the one you want.</p>
+    <div class="example"><span class="tagline">Worked example: the square wave, $f = -1$ for $-\pi &lt; x &lt; 0$ and $f = +1$ for $0 &lt; x &lt; \pi$</span>
+      <div class="walk">
+        <div class="ln">$f$ is odd, and $\cos nx$ is even: odd × even is odd, so every $a_n = 0$</div>
+        <div class="ln">$b_n = \dfrac1\pi\displaystyle\int_{-\pi}^{\pi}f\sin nx\,dx = \dfrac2\pi\int_0^\pi\sin nx\,dx$ <span class="why">odd × odd is even: double the right half</span></div>
+        <div class="ln">$\displaystyle\int_0^\pi\sin nx\,dx = \left[-\frac{\cos nx}{n}\right]_0^\pi = \frac{1 - \cos n\pi}{n}$</div>
+        <div class="ln">$\cos n\pi = (-1)^n$. Odd $n$: $1 - (-1) = 2$. Even $n$: $1 - 1 = 0$.</div>
+        <div class="ln">So $b_n = \dfrac{4}{n\pi}$ for odd $n$, 0 for even $n$: $\ f = \dfrac4\pi\left(\sin x + \dfrac{\sin3x}{3} + \dfrac{\sin5x}{5} + \dots\right)$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $f(x) = x$ on $(-\pi, \pi)$. Find $b_n$.
+      <div class="hint">$x$ is odd, so only sines. Use $\int_0^\pi x\sin nx\,dx$ by parts (lesson 04): $u = x$.</div>
+      <div class="walk">
+        <div class="ln">$b_n = \dfrac2\pi\displaystyle\int_0^\pi x\sin nx\,dx$</div>
+        <div class="ln">By parts: $\left[-\dfrac{x\cos nx}{n}\right]_0^\pi + \dfrac1n\displaystyle\int_0^\pi\cos nx\,dx = -\dfrac{\pi\cos n\pi}{n} + 0$</div>
+        <div class="ln">$b_n = \dfrac2\pi\cdot\left(-\dfrac{\pi(-1)^n}{n}\right) = \dfrac{2(-1)^{n+1}}{n}$</div>
+        <div class="ln">$x = 2\left(\sin x - \dfrac{\sin2x}{2} + \dfrac{\sin3x}{3} - \dots\right)$</div>
+      </div>
+    </div>
+    <div class="remember">$a_n = \frac1\pi\int f\cos nx$, $b_n = \frac1\pi\int f\sin nx$ over $[-\pi,\pi]$. Odd $f$: sines only. Even $f$: cosines only.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Even functions; any period">
+    <h2>Step 3 · Even functions, and any period $2L$</h2>
+    <div class="idea">Even $f$ → cosines only: $\ a_n = \dfrac2\pi\displaystyle\int_0^\pi f\cos nx\,dx$. <br>Period $2L$ instead of $2\pi$: replace $nx$ by $\dfrac{n\pi x}{L}$ and $\dfrac1\pi\int_{-\pi}^{\pi}$ by $\dfrac1L\int_{-L}^{L}$.</div>
+    <div class="example"><span class="tagline">Worked example: $f = |x|$ on $[-\pi, \pi]$</span>
+      <div class="walk">
+        <div class="ln">Even, so $b_n = 0$. $\ a_0 = \dfrac2\pi\displaystyle\int_0^\pi x\,dx = \dfrac2\pi\cdot\dfrac{\pi^2}{2} = \pi$, so $\dfrac{a_0}{2} = \dfrac\pi2$</div>
+        <div class="ln">$\displaystyle\int_0^\pi x\cos nx\,dx = \left[\frac{x\sin nx}{n}\right]_0^\pi - \frac1n\int_0^\pi\sin nx\,dx = 0 - \frac{1 - \cos n\pi}{n^2}$</div>
+        <div class="ln">Odd $n$: $-\dfrac{2}{n^2}$; even $n$: 0. So $a_n = \dfrac2\pi\cdot\left(-\dfrac{2}{n^2}\right) = -\dfrac{4}{\pi n^2}$ (odd $n$)</div>
+        <div class="ln">$|x| = \dfrac\pi2 - \dfrac4\pi\left(\cos x + \dfrac{\cos3x}{9} + \dfrac{\cos5x}{25} + \dots\right)$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: sines or cosines?</span>
+      (a) $x^2$ &nbsp; (b) $x^3$ &nbsp; (c) $e^{-|x|}$ &nbsp; (d) $x\cos x$
+      <div class="walk">
+        <div class="ln">(a) even → cosines (plus $a_0$) &nbsp; (b) odd → sines</div>
+        <div class="ln">(c) even → cosines &nbsp; (d) odd × even = odd → sines</div>
+      </div>
+    </div>
+    <div class="remember">Even $f$: cosines, $a_n = \frac2\pi\int_0^\pi f\cos nx$. Period $2L$: use $\cos\frac{n\pi x}{L}$, $\sin\frac{n\pi x}{L}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Summing series; Parseval">
+    <h2>Step 4 · Free sums of number series, and Parseval</h2>
+    <div class="idea">• Put a clever $x$ into a Fourier series and you get the sum of a number series. <br>• At a jump, the series converges to the <b>midpoint</b> of the jump. <br>• <b>Parseval</b>: $\ \dfrac1\pi\displaystyle\int_{-\pi}^{\pi}f^2\,dx = \frac{a_0^2}{2} + \sum_{n\ge1}(a_n^2 + b_n^2)$ (energy is the same in both pictures).</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$|x|$ at $x = 0$: $\ 0 = \dfrac\pi2 - \dfrac4\pi\left(1 + \dfrac19 + \dfrac1{25} + \dots\right)$</div>
+        <div class="ln">So $1 + \dfrac19 + \dfrac1{25} + \dots = \dfrac\pi2\cdot\dfrac\pi4 = \dfrac{\pi^2}{8}$</div>
+        <div class="ln">Square wave at $x = \pi/2$: $\ 1 = \dfrac4\pi\left(1 - \dfrac13 + \dfrac15 - \dots\right)$, so $1 - \dfrac13 + \dfrac15 - \dots = \dfrac\pi4$</div>
+        <div class="ln">Square wave at $x = 0$ (a jump from −1 to +1): every $\sin 0 = 0$, so the series gives 0, the midpoint ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: Parseval on $f = x$</span>
+      Use $b_n = 2(-1)^{n+1}/n$ from step 2 to find $\sum_{n\ge1}1/n^2$.
+      <div class="walk">
+        <div class="ln">Left: $\dfrac1\pi\displaystyle\int_{-\pi}^{\pi}x^2dx = \dfrac1\pi\cdot\dfrac{2\pi^3}{3} = \dfrac{2\pi^2}{3}$</div>
+        <div class="ln">Right: $\sum b_n^2 = \sum\dfrac{4}{n^2}$</div>
+        <div class="ln">$4\sum\dfrac1{n^2} = \dfrac{2\pi^2}{3}$, so $\sum\dfrac{1}{n^2} = \dfrac{\pi^2}{6}$ (the famous Basel sum, lesson 04 step 14) ✓</div>
+      </div>
+    </div>
+    <div class="remember">At a jump a Fourier series gives the midpoint. Parseval: $\frac1\pi\int f^2 = \frac{a_0^2}{2} + \sum(a_n^2 + b_n^2)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Complex Fourier series">
+    <h2>Step 5 · The complex form</h2>
+    <div class="idea">$$f(x) = \sum_{n=-\infty}^{\infty}c_ne^{inx},\qquad c_n = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\,e^{-inx}dx$$ One formula instead of two. For real $f$: $c_{-n} = c_n^*$.</div>
+    <div class="example"><span class="tagline">Worked example: $f = e^{x}$? No, keep it small: $f = \cos 2x + 3\sin x$</span>
+      <div class="walk">
+        <div class="ln">$\cos2x = \dfrac{e^{2ix} + e^{-2ix}}{2}$, so $c_2 = c_{-2} = \tfrac12$</div>
+        <div class="ln">$\sin x = \dfrac{e^{ix} - e^{-ix}}{2i}$, so $3\sin x$ gives $c_1 = \dfrac{3}{2i} = -\dfrac{3i}{2}$ and $c_{-1} = \dfrac{3i}{2}$</div>
+        <div class="ln">Check $c_{-1} = c_1^*$: $\left(-\tfrac{3i}{2}\right)^* = \tfrac{3i}{2}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the $c_n$ for $f = 2 + \sin 3x$.
+      <div class="walk">
+        <div class="ln">$c_0 = 2$</div>
+        <div class="ln">$\sin3x = \dfrac{e^{3ix} - e^{-3ix}}{2i}$: $\ c_3 = \dfrac{1}{2i} = -\dfrac i2$, $\ c_{-3} = \dfrac i2$. All others 0.</div>
+      </div>
+    </div>
+    <div class="remember">$c_n = \frac{1}{2\pi}\int f e^{-inx}dx$. Real $f$: $c_{-n} = c_n^*$. Use $\cos = \frac{e^{i\theta}+e^{-i\theta}}{2}$, $\sin = \frac{e^{i\theta}-e^{-i\theta}}{2i}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Fourier transform">
+    <h2>Step 6 · The Fourier transform</h2>
+    <div class="idea">Let the period go to infinity: the sum over $n$ becomes an integral over $k$. $$F(k) = \int_{-\infty}^{\infty}f(x)\,e^{-ikx}dx,\qquad f(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty}F(k)\,e^{ikx}dk$$</div>
+    <p class="meta">⚠️ Books differ on where the $2\pi$ goes (some put $1/\sqrt{2\pi}$ on both), and on the sign in the exponent. CSIR usually asks "proportional to", so the convention rarely matters. This lesson uses the one above throughout.</p>
+    <div class="example"><span class="tagline">Worked example: a box, $f = 1$ for $|x| &lt; a$, else 0</span>
+      <div class="walk">
+        <div class="ln">$F(k) = \displaystyle\int_{-a}^{a}e^{-ikx}dx = \left[\frac{e^{-ikx}}{-ik}\right]_{-a}^{a} = \frac{e^{-ika} - e^{ika}}{-ik}$</div>
+        <div class="ln">$e^{ika} - e^{-ika} = 2i\sin ka$, so $F(k) = \dfrac{-2i\sin ka}{-ik} = \dfrac{2\sin ka}{k}$</div>
+        <div class="ln">At $k = 0$: $\dfrac{2\sin ka}{k} \to 2a$ (the area of the box ✓). First zeros at $k = \pm\pi/a$.</div>
+        <div class="ln">Narrow box (small $a$) → wide spectrum (zeros far out). That's the single-slit diffraction pattern.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) What is $F(0)$ for any $f$? &nbsp; (b) Box of half-width $a = 2$: where is the first zero of $F$?
+      <div class="walk">
+        <div class="ln">(a) $F(0) = \int f(x)\,dx$: the area under $f$</div>
+        <div class="ln">(b) $\sin 2k = 0$ first at $2k = \pi$: $\ k = \pi/2$</div>
+      </div>
+    </div>
+    <div class="remember">$F(k) = \int f e^{-ikx}dx$; inverse has $\frac{1}{2\pi}$. Box of half-width $a$ → $2\sin(ka)/k$. Narrow in $x$ ⇔ wide in $k$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="FT of a Gaussian">
+    <h2>Step 7 · The Gaussian transforms into a Gaussian</h2>
+    <div class="idea">$$e^{-ax^2}\ \longrightarrow\ \sqrt{\frac{\pi}{a}}\;e^{-k^2/4a}$$ Width in $x$ about $1/\sqrt a$, width in $k$ about $\sqrt a$: their product is fixed. That's the <b>uncertainty principle</b> in disguise.</div>
+    <div class="example"><span class="tagline">Worked derivation: complete the square</span>
+      <div class="walk">
+        <div class="ln">$F(k) = \displaystyle\int e^{-ax^2 - ikx}dx$</div>
+        <div class="ln">$-ax^2 - ikx = -a\left(x + \dfrac{ik}{2a}\right)^2 - \dfrac{k^2}{4a}$ <span class="why">expand the square: $-a x^2 - ikx + \frac{k^2}{4a}$, then subtract that $\frac{k^2}{4a}$</span></div>
+        <div class="ln">$F(k) = e^{-k^2/4a}\displaystyle\int e^{-a(x + ik/2a)^2}dx$</div>
+        <div class="ln">The shifted Gaussian integral is still $\sqrt{\pi/a}$ (lesson 04, step 9). So $F = \sqrt{\pi/a}\,e^{-k^2/4a}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Transform of $e^{-x^2/2}$. &nbsp; (b) Transform of $e^{-4x^2}$.
+      <div class="walk">
+        <div class="ln">(a) $a = \tfrac12$: $\sqrt{2\pi}\,e^{-k^2/2}$. The standard Gaussian is its own transform (up to $\sqrt{2\pi}$).</div>
+        <div class="ln">(b) $a = 4$: $\sqrt{\pi/4}\,e^{-k^2/16} = \tfrac{\sqrt\pi}{2}e^{-k^2/16}$. Narrow in $x$, so wide in $k$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$e^{-ax^2} \to \sqrt{\pi/a}\,e^{-k^2/4a}$. Narrow Gaussian ↔ wide Gaussian.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Transform rules">
+    <h2>Step 8 · The rules that save you from integrating</h2>
+    <div class="box key"><span class="label">If $f(x) \to F(k)$, then:</span>
+      Shift: $\ f(x - x_0) \to e^{-ikx_0}F(k)$ <br>
+      Derivative: $\ f'(x) \to ik\,F(k)$ &nbsp; (each derivative multiplies by $ik$) <br>
+      Scaling: $\ f(ax) \to \dfrac{1}{|a|}F\!\left(\dfrac ka\right)$ <br>
+      Delta: $\ \delta(x) \to 1$ &nbsp; and &nbsp; $1 \to 2\pi\,\delta(k)$ <br>
+      Symmetry: real and even $f$ → real, even $F$; &nbsp; real and odd $f$ → purely imaginary, odd $F$
+    </div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$\delta(x)$: $\displaystyle\int\delta(x)e^{-ikx}dx = e^{0} = 1$ <span class="why">the delta picks out the value at x = 0</span></div>
+        <div class="ln">$\delta(x - 3)$: shift rule, $e^{-3ik}\cdot1 = e^{-3ik}$</div>
+        <div class="ln">Derivative rule, why: $\int f'e^{-ikx}dx = \big[fe^{-ikx}\big] - \int f\,(-ik)e^{-ikx}dx = 0 + ik\,F$ <span class="why">by parts; f vanishes at ±∞</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Transform of $\delta''(x)$. &nbsp; (b) Transform of $e^{-(x-2)^2}$.
+      <div class="walk">
+        <div class="ln">(a) Two derivatives: $(ik)^2\cdot1 = -k^2$</div>
+        <div class="ln">(b) $e^{-x^2} \to \sqrt\pi\,e^{-k^2/4}$; shift by 2: $\ \sqrt\pi\,e^{-k^2/4}\,e^{-2ik}$</div>
+      </div>
+    </div>
+    <div class="remember">Shift → $e^{-ikx_0}$; derivative → $ik$; $\delta \to 1$; $1 \to 2\pi\delta(k)$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Lorentzians & pure waves">
+    <h2>Step 9 · Two more you must know: $e^{-a|x|}$ and a pure wave</h2>
+    <div class="idea">$$e^{-a|x|}\ \longrightarrow\ \frac{2a}{a^2 + k^2}\quad\text{(a Lorentzian)}$$ $$\cos k_0x\ \longrightarrow\ \pi\big[\delta(k - k_0) + \delta(k + k_0)\big]$$ A pure wave has all its "weight" at exactly $\pm k_0$: two spikes.</div>
+    <div class="example"><span class="tagline">Worked derivations</span>
+      <div class="walk">
+        <div class="ln">Split at 0: $\displaystyle\int_0^\infty e^{-(a + ik)x}dx + \int_{-\infty}^0e^{(a - ik)x}dx = \frac{1}{a + ik} + \frac{1}{a - ik}$</div>
+        <div class="ln">Common denominator: $\dfrac{(a - ik) + (a + ik)}{a^2 + k^2} = \dfrac{2a}{a^2 + k^2}$</div>
+        <div class="ln">$e^{ik_0x} = 1\cdot e^{ik_0x}$: transform of 1 is $2\pi\delta(k)$; multiplying by $e^{ik_0x}$ shifts it to $2\pi\delta(k - k_0)$</div>
+        <div class="ln">$\cos k_0x = \tfrac12(e^{ik_0x} + e^{-ik_0x}) \to \pi[\delta(k - k_0) + \delta(k + k_0)]$: real, two equal positive spikes</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Transform of $\sin k_0x$: real or imaginary? Signs of the spikes? &nbsp; (b) Transform of $e^{-2|x|}$.
+      <div class="walk">
+        <div class="ln">(a) $\sin k_0x = \dfrac{e^{ik_0x} - e^{-ik_0x}}{2i} \to \dfrac{2\pi}{2i}[\delta(k - k_0) - \delta(k + k_0)] = -i\pi[\delta(k - k_0) - \delta(k + k_0)]$</div>
+        <div class="ln">(a) Purely <b>imaginary</b>, opposite-sign spikes (sine is odd ✓ step 8). Its real part is zero.</div>
+        <div class="ln">(b) $a = 2$: $\dfrac{4}{4 + k^2}$</div>
+      </div>
+    </div>
+    <div class="remember">$e^{-a|x|} \to \frac{2a}{a^2+k^2}$. $\cos k_0x \to$ two equal real spikes at $\pm k_0$; $\sin k_0x \to$ imaginary, opposite spikes.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Convolution">
+    <h2>Step 10 · Convolution: blurring becomes multiplying</h2>
+    <div class="idea">$$(f * g)(x) = \int f(y)\,g(x - y)\,dy\quad\longrightarrow\quad F(k)\,G(k)$$ Smearing one function with another (a blur) is just a product in $k$-space.</div>
+    <div class="example"><span class="tagline">Worked example</span>
+      <div class="walk">
+        <div class="ln">A box of half-width $a$, convolved with itself, gives a triangle of half-width $2a$ (slide one box across the other and track the overlap).</div>
+        <div class="ln">So the triangle's transform is $\left(\dfrac{2\sin ka}{k}\right)^2$: no new integral needed.</div>
+        <div class="ln">🔗 A real slit pattern = (ideal pattern) × (blur of your detector): the convolution theorem is why you can "deconvolve".</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Convolve $e^{-x^2}$ with $e^{-x^2}$. Use the transforms instead of integrating.
+      <div class="walk">
+        <div class="ln">Each transforms to $\sqrt\pi\,e^{-k^2/4}$. Product: $\pi\,e^{-k^2/2}$</div>
+        <div class="ln">That's the transform of $e^{-ax^2}$ with $\tfrac{1}{4a} = \tfrac12$, so $a = \tfrac12$; $\ e^{-x^2/2} \to \sqrt{2\pi}e^{-k^2/2}$</div>
+        <div class="ln">$\pi e^{-k^2/2} = \sqrt{\tfrac\pi2}\cdot\sqrt{2\pi}\,e^{-k^2/2}$, so $f * f = \sqrt{\tfrac\pi2}\,e^{-x^2/2}$: still a Gaussian, wider (variances add)</div>
+      </div>
+    </div>
+    <div class="remember">Convolution in $x$ ⇔ product in $k$: $f * g \to FG$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Laplace transform">
+    <h2>Step 11 · The Laplace transform</h2>
+    <div class="idea">$$F(s) = \mathcal L\{f\} = \int_0^\infty f(t)\,e^{-st}dt$$ Only $t \ge 0$ matters: perfect for "start the clock at $t = 0$" problems.</div>
+    <div class="box key"><span class="label">The table</span>
+      $1 \to \dfrac1s$ &nbsp;·&nbsp; $t^n \to \dfrac{n!}{s^{n+1}}$ &nbsp;·&nbsp; $e^{at} \to \dfrac{1}{s - a}$ &nbsp;·&nbsp; $\sin\omega t \to \dfrac{\omega}{s^2 + \omega^2}$ &nbsp;·&nbsp; $\cos\omega t \to \dfrac{s}{s^2 + \omega^2}$
+    </div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">$\mathcal L\{e^{at}\} = \displaystyle\int_0^\infty e^{-(s - a)t}dt = \frac{1}{s - a}$ (for $s &gt; a$)</div>
+        <div class="ln">$\mathcal L\{t^n\} = \displaystyle\int_0^\infty t^ne^{-st}dt = \frac{n!}{s^{n+1}}$ <span class="why">the Gamma integral, lesson 04 step 8</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Get $\mathcal L\{\sin\omega t\}$ and $\mathcal L\{\cos\omega t\}$ from $\mathcal L\{e^{i\omega t}\}$.
+      <div class="walk">
+        <div class="ln">$\mathcal L\{e^{i\omega t}\} = \dfrac{1}{s - i\omega} = \dfrac{s + i\omega}{(s - i\omega)(s + i\omega)} = \dfrac{s + i\omega}{s^2 + \omega^2}$</div>
+        <div class="ln">$e^{i\omega t} = \cos\omega t + i\sin\omega t$. Real part: $\dfrac{s}{s^2 + \omega^2}$ (cos). Imaginary part: $\dfrac{\omega}{s^2 + \omega^2}$ (sin) ✓</div>
+      </div>
+    </div>
+    <div class="remember">$\mathcal L\{t^n\} = n!/s^{n+1}$, $\ \mathcal L\{e^{at}\} = 1/(s-a)$, $\ \sin \to \omega/(s^2+\omega^2)$, $\ \cos \to s/(s^2+\omega^2)$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Laplace rules">
+    <h2>Step 12 · Two Laplace rules: derivatives and shifts</h2>
+    <div class="idea">• $\mathcal L\{f'\} = sF - f(0)$ <br>• $\mathcal L\{f''\} = s^2F - s\,f(0) - f'(0)$ <br>• $\mathcal L\{e^{at}f(t)\} = F(s - a)$: multiplying by $e^{at}$ shifts $s$.</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">Why the derivative rule: $\displaystyle\int_0^\infty f'e^{-st}dt = \big[fe^{-st}\big]_0^\infty + s\int_0^\infty fe^{-st}dt = -f(0) + sF$ <span class="why">by parts</span></div>
+        <div class="ln">$\mathcal L\{te^{-2t}\}$: $\mathcal L\{t\} = \dfrac{1}{s^2}$, shift $s \to s + 2$: $\ \dfrac{1}{(s + 2)^2}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\mathcal L\{e^{-t}\cos2t\}$ &nbsp; (b) $\mathcal L\{t^2e^{3t}\}$
+      <div class="walk">
+        <div class="ln">(a) $\cos2t \to \dfrac{s}{s^2 + 4}$; shift $s \to s + 1$: $\ \dfrac{s + 1}{(s + 1)^2 + 4}$</div>
+        <div class="ln">(b) $t^2 \to \dfrac{2}{s^3}$; shift $s \to s - 3$: $\ \dfrac{2}{(s - 3)^3}$</div>
+      </div>
+    </div>
+    <div class="remember">$\mathcal L\{f'\} = sF - f(0)$. $\ \mathcal L\{e^{at}f\} = F(s - a)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Inverse Laplace">
+    <h2>Step 13 · Going back: partial fractions</h2>
+    <div class="idea">Split $F(s)$ into simple fractions, then read each one off the table backwards. <br><b>Cover-up trick</b> for a simple factor $(s - r)$: its coefficient is the rest of $F$, evaluated at $s = r$.</div>
+    <div class="example"><span class="tagline">Worked example: $\dfrac{1}{s(s + 1)}$</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{s(s + 1)} = \dfrac{A}{s} + \dfrac{B}{s + 1}$</div>
+        <div class="ln">$A$: cover up $s$, put $s = 0$ in $\dfrac{1}{s + 1}$: $A = 1$</div>
+        <div class="ln">$B$: cover up $(s + 1)$, put $s = -1$ in $\dfrac1s$: $B = -1$</div>
+        <div class="ln">$\dfrac1s - \dfrac{1}{s + 1} \to 1 - e^{-t}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Inverse transform of $\dfrac{1}{(s + 1)(s + 2)}$.
+      <div class="walk">
+        <div class="ln">$s = -1$: $\dfrac{1}{-1 + 2} = 1$. $\ s = -2$: $\dfrac{1}{-2 + 1} = -1$</div>
+        <div class="ln">$\dfrac{1}{s + 1} - \dfrac{1}{s + 2} \to e^{-t} - e^{-2t}$</div>
+        <div class="ln">Check at $t = 0$: $1 - 1 = 0$. Large $s$: $F \approx 1/s^2 \leftrightarrow t$, and $e^{-t} - e^{-2t} \approx t$ for small $t$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Inverse Laplace: partial fractions, cover-up for each $(s - r)$, then $\frac{1}{s-r} \to e^{rt}$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Solving ODEs with Laplace">
+    <h2>Step 14 · Solving an ODE with Laplace</h2>
+    <div class="idea">Transform the whole equation (the initial conditions go in automatically), solve for $Y(s)$ with algebra, then transform back.</div>
+    <div class="example"><span class="tagline">Worked example: $y' + 2y = 4$, $\ y(0) = 0$ (lesson 05, step 3)</span>
+      <div class="walk">
+        <div class="ln">$sY - 0 + 2Y = \dfrac4s$</div>
+        <div class="ln">$Y = \dfrac{4}{s(s + 2)}$</div>
+        <div class="ln">Cover-up: $s = 0$ gives $\tfrac42 = 2$; $s = -2$ gives $\tfrac{4}{-2} = -2$. $\ Y = \dfrac2s - \dfrac{2}{s + 2}$</div>
+        <div class="ln">$y = 2 - 2e^{-2t}$: the same answer as lesson 05 ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $y'' - 3y' + 2y = 0$, $\ y(0) = 1$, $\ y'(0) = 0$.
+      <div class="walk">
+        <div class="ln">$(s^2Y - s\cdot1 - 0) - 3(sY - 1) + 2Y = 0$</div>
+        <div class="ln">$Y(s^2 - 3s + 2) = s - 3$, so $Y = \dfrac{s - 3}{(s - 1)(s - 2)}$</div>
+        <div class="ln">$s = 1$: $\dfrac{1 - 3}{1 - 2} = 2$. $\ s = 2$: $\dfrac{2 - 3}{2 - 1} = -1$</div>
+        <div class="ln">$y = 2e^t - e^{2t}$. Check: $y(0) = 1$ ✓, $y'(0) = 2 - 2 = 0$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Laplace on an ODE: transform (ICs enter via $sF - f(0)$), solve for $Y$, partial fractions, invert.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Real exam questions">
+    <h2>Step 15 · Three real CSIR questions</h2>
+    <p class="meta">From the Upkar solved papers. The book's answers agree with the ones below.</p>
+
+    <div class="try"><span class="tagline">✍️ December 2013, Part C, Q47</span>
+      The Fourier transform of the derivative of the Dirac delta function, $\delta'(x)$, is proportional to: (A) 0 (B) 1 (C) $\sin k$ (D) $ik$
+      <div class="walk">
+        <div class="ln">$\delta(x) \to 1$, and each derivative multiplies by $ik$ (step 8)</div>
+        <div class="ln">$\delta'(x) \to ik\cdot1 = ik$. <b>(D).</b></div>
+        <div class="ln">Sanity check: $\delta'$ is odd, so its transform must be odd and imaginary (step 8). Only $ik$ is ✓</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ June 2013, Part C, Q61</span>
+      The inverse Laplace transform of $\dfrac{1}{s^2(s + 1)}$ is: (A) $\tfrac12t^2e^{-t}$ (B) $\tfrac12t^2 + 1 - e^{-t}$ (C) $t - 1 + e^{-t}$ (D) $\tfrac12t^2(1 - e^{-t})$
+      <div class="hint">$s^2$ is a repeated factor, so you need $\dfrac As + \dfrac{B}{s^2} + \dfrac{C}{s + 1}$.</div>
+      <div class="walk">
+        <div class="ln">$C$: cover up $(s + 1)$, put $s = -1$ in $\dfrac{1}{s^2}$: $C = 1$</div>
+        <div class="ln">$B$: cover up $s^2$, put $s = 0$ in $\dfrac{1}{s + 1}$: $B = 1$</div>
+        <div class="ln">$A$: write $1 = As(s + 1) + B(s + 1) + Cs^2$; the $s^2$ terms give $A + C = 0$, so $A = -1$</div>
+        <div class="ln">$-\dfrac1s + \dfrac{1}{s^2} + \dfrac{1}{s + 1} \to -1 + t + e^{-t}$. <b>(C).</b></div>
+        <div class="ln">Speed check: large $s$, $F \approx 1/s^3 \leftrightarrow t^2/2$ at small $t$. (C) $\approx t - 1 + (1 - t + \tfrac{t^2}{2}) = \tfrac{t^2}{2}$ ✓; (B) $\approx t$ ✗; (D) $\approx \tfrac{t^3}{2}$ ✗.</div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q62</span>
+      The graph shows a real periodic function: a single pure wave, symmetric about $x = 0$ (a cosine shape). Which graph is the <b>real part</b> of its Fourier transform? (A) two spikes at $\pm k_0$, one up and one down (B) two equal upward spikes at $\pm k_0$ (C) a triangle centred at $k = 0$ (D) a step: one sign for $k &gt; 0$, the other for $k &lt; 0$
+      <div class="walk">
+        <div class="ln">A pure wave has only one frequency, so its transform is spikes at $\pm k_0$. (C) and (D) are spread out ✗</div>
+        <div class="ln">$\cos k_0x \to \pi[\delta(k - k_0) + \delta(k + k_0)]$: real, both spikes up (step 9). <b>(B).</b></div>
+        <div class="ln">(A) would be a sine, but a sine's transform is purely imaginary, so its real part is zero.</div>
+        <div class="ln">(The book's drawing is small and its phase is hard to read; the book's answer, (B), confirms it's a cosine.)</div>
+      </div>
+    </div>
+    <div class="remember">Exam reflex: transform of $\delta^{(n)}$ is $(ik)^n$. Inverse Laplace: partial fractions, then check small $t$ ↔ large $s$.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 16 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) $\mathcal L\{t^2\}$ &nbsp; (2) Does $x^2$ on $[-\pi, \pi]$ have a sine series or a cosine series?
+      <div class="walk">
+        <div class="ln">(1) $\dfrac{2!}{s^3} = \dfrac{2}{s^3}$</div>
+        <div class="ln">(2) Even, so cosines (plus a constant)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Fourier transform of $e^{-2|x|}$. &nbsp; (4) Inverse Laplace of $\dfrac{s + 3}{(s + 1)(s + 2)}$. &nbsp; (5) If $f(x) \to F(k)$, what is the transform of $f(x - 3)$?
+      <div class="walk">
+        <div class="ln">(3) $\dfrac{2\cdot2}{4 + k^2} = \dfrac{4}{4 + k^2}$</div>
+        <div class="ln">(4) $s = -1$: $\dfrac{2}{1} = 2$. $\ s = -2$: $\dfrac{1}{-1} = -1$. $\ 2e^{-t} - e^{-2t}$</div>
+        <div class="ln">(5) $e^{-3ik}F(k)$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (6) Use the $|x|$ series (step 3) at $x = \pi$ to get $\sum_{\text{odd}}1/n^2$ again. &nbsp; (7) Show that the transform of $xf(x)$ is $i\,dF/dk$.
+      <div class="walk">
+        <div class="ln">(6) At $x = \pi$: $\cos n\pi = -1$ for odd $n$. $\ \pi = \dfrac\pi2 + \dfrac4\pi\sum_{\text{odd}}\dfrac{1}{n^2}$, so $\sum_{\text{odd}}\dfrac1{n^2} = \dfrac\pi2\cdot\dfrac\pi4 = \dfrac{\pi^2}{8}$ ✓</div>
+        <div class="ln">(7) $\dfrac{dF}{dk} = \displaystyle\int f(x)(-ix)e^{-ikx}dx = -i\int xf\,e^{-ikx}dx$</div>
+        <div class="ln">(7) So $\int xf\,e^{-ikx}dx = \dfrac{1}{-i}\dfrac{dF}{dk} = i\dfrac{dF}{dk}$ ✓ (in QM: $x \to i\,d/dk$ in momentum space)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 17 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>How does the parity of $f$ decide which Fourier coefficients survive?</li>
+      <li>Why does a narrow function have a wide Fourier transform? Give one example.</li>
+      <li>Why is the Laplace transform so handy for initial-value problems?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Odd $f$ × even $\cos$ is odd and integrates to 0, so only sines survive; even $f$ keeps only cosines.</div>
+        <div class="ln">2. Sharp features need many high frequencies to build them. A box of half-width $a$ → zeros at $k = \pi/a$; a Gaussian $e^{-ax^2}$ → width $\sqrt a$ in $k$.</div>
+        <div class="ln">3. Derivatives become multiplication by $s$, and the initial values drop in through $sF - f(0)$. The ODE becomes algebra.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Laplace transforms, inverse Laplace, ODEs by Laplace, Fourier transforms).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 07 complete</h2>
+    <p>You can now move between a function and its spectrum, and turn ODEs into algebra. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 15 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['math-07'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

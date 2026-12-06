@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library · Physics Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/library.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+</head>
+<body data-root="">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a class="on" href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>On this page</h4>
+  <a href="#books">Textbooks by module</a>
+  <a href="#free">Free resources</a>
+  <a href="#add">Adding a book</a>
+</nav>
+<main>
+  <h1>📚 Library</h1>
+  <p class="meta">The standard university textbooks for each CSIR module. Once a book's PDF is here, every lesson step gets a "Go deeper" link that opens the book at the right page.</p>
+  <div class="box key"><span class="label">How to use books (don't read cover to cover)</span>
+    Lesson first → then read only the pages linked in that step's 📚 box → then the book's end-of-section problems if you have energy. <b>Start here</b> books are enough for the exam. <b>Reference</b> books are for looking things up.
+  </div>
+  <h2 id="books">Textbooks by module</h2>
+  <div id="books-list"></div>
+  <h2 id="free">Free resources (legal, ready now)</h2>
+  <div id="free-list"></div>
+  <h2 id="add">Adding a book</h2>
+  <ol>
+    <li>Get the book legally. Indian low-price editions (Pearson, Wiley India, Cambridge) are usually ₹400–900. Your university library, or the <a href="https://ndl.iitkgp.ac.in/" target="_blank">National Digital Library of India</a>, may give you free access.</li>
+    <li>Copy the PDF into the folder <code>study-hub/library/</code>, using the file name shown on the book's card (e.g. <code>boas.pdf</code>).</li>
+    <li>Tell your tutor "I've added Boas". They'll find the exact pages for every lesson step and switch the links on.</li>
+  </ol>
+</main>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const MODS = ["General", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle"];
+  const LV = { start: ["Start here", "g"], alt: ["Alternative", "y"], ref: ["Reference", "r"] };
+  const B = LIBRARY.books;
+  let html = "";
+  for (let m = 1; m <= 9; m++) {
+    const list = Object.entries(B).filter(([, b]) => b.module === m);
+    html += `<h3>${m} · ${MODS[m]}</h3><div class="grid">` + list.map(([k, b]) => `
+      <div class="card"><span class="tier ${LV[b.level][1]}">${LV[b.level][0]}</span>
+        <b>${b.title}</b><span style="color:var(--muted)">${b.author}</span>
+        <p style="margin:.5rem 0">${b.why}</p>${b.note ? `<p style="margin:.3rem 0;color:var(--warm)">${b.note}</p>` : ""}
+        <div class="st">${b.have ? `<a href="library/${b.file}" target="_blank">📄 Open the book</a>` : `Not added yet · file name: <code>${b.file}</code>`}</div>
+      </div>`).join("") + `</div>`;
+  }
+  document.getElementById("books-list").innerHTML = html;
+  document.getElementById("free-list").innerHTML = `<div class="grid">` + LIBRARY.free.map((f) => `
+    <a class="card" href="${f.url}" target="_blank"><span class="tier g">Free</span><b>${f.title}</b>
+      <span style="color:var(--muted)">${f.by}${f.module ? " · " + MODS[f.module] : ""}</span>
+      <p style="margin:.5rem 0">${f.why}</p><div class="st">Opens in your browser ↗</div></a>`).join("") + `</div>`;
+});
+</script>
+</body>
+</html>

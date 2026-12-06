@@ -1,0 +1,32 @@
+# Question bank: Classical Mechanics (from the Upkar solved papers)
+
+Format and status marks as in `math-methods.md`: ✅ read from the page image, solved, and checked against the book's answer; 🔎 found by text search, not read yet. "Book page" is the PDF page (L/R = column).
+
+| Paper | Part | Q | Lesson | Sub-topic | Diff. | Answer | Status | Book page | Used in |
+|---|---|---|---|---|---|---|---|---|---|
+| 2011 | B | 27 | 02 | Time-dependent H: which statement holds (Liouville) | 🟡 | D | ✅ | 9L–R | 02 step 13 |
+| 2011 | C | 43 | 01 | Charged-particle L: momentum, H, gauge change | 🟡 | D | ✅ | 11R | 01 step 13 |
+| 2011 | C | 48 | 06 | Rigid body | 🟡 | — | 🔎 | 12L | |
+| 2012 | B | 28 | 02 | Damped (in water) pendulum: phase-space picture | 🟢 | D (inward spiral) | ✅ | 24R | 02 step 13 |
+| 2012 | B | 30 | 02 | L = ẋ²/2x − V → H | 🟢 | A (½xp² + V) | ✅ | 25L | 02 step 12 |
+| 2012 | C | 50 | 03 | Poisson bracket {\|r\|, \|p\|} | 🟡 | B (= r̂·p̂; book prints r̄·p̄) | ✅ | 27L | 03 step 10 |
+| 2012 | C | 60 | 05 | Normal modes | 🟡 | — | 🔎 | 28L | |
+| Dec 2012 | C | 50 | 04 | Planet: angular momentum | 🟡 | — | 🔎 | 43L | |
+| Dec 2012 | C | 51 | 02 | Pendulum H given: find dL/dt | 🟡 | A (−(2g/l)p_θ sin θ) | ✅ | 43L | 02 step 12 |
+| Dec 2012 | C | 52 | 02 | Phase-space trajectory | 🟡 | — | 🔎 | 43L | |
+| June 2013 | B | 43 | 04 | Radial oscillation frequency about a circular orbit, V = −k/r | 🟡 | B (book) | ✅ (read) | 60R | |
+| June 2013 | B | 44 | 01 | L = ½mẋ² − bx: find x(t) | 🟢 | A | ✅ | 60R | 01 step 13 |
+| June 2013 | B | 45 | 06 | Cylinder vs sphere rolling down an incline | 🟡 | D (book) | ✅ (read) | 60R | |
+| June 2013 | C | 62 | 01 | DoF of a rigid body in d dimensions | 🟢 | C (d(d+1)/2) | ✅ | 62R | 01 step 13 |
+| June 2013 | C | ~ | 07 | Muon lifetime / time dilation | 🟢 | — | 🔎 | 63R | |
+| Dec 2013 | B | 27 | 03 | {A,{B,C}} − {{A,B},C} = ? (Jacobi) | 🟡 | D ({{C,A},B}) | ✅ | 73R | 03 step 10 |
+| Dec 2013 | B | 28 | 02 | Relativistic H = √(p² + m²) + V → L | 🟡 | B (−m√(1 − ẋ²) − V) | ✅ | 73R | 02 step 12 |
+| Dec 2013 | C | ~ | 05 | Ring pendulum with springs | 🔴 | — | 🔎 | 76R | |
+| June 2014 | C | 33 | 02 | L = ½mq̇² − (λ/2)qq̇² → H | 🟢 | B (p²/2(m − λq)) | ✅ | 90R | 02 step 12 |
+| June 2014 | C | 41 | 01 | Pendulum with extra acceleration | 🟡 | — | 🔎 | 91L | |
+| June 2014 | C | 66 | 03 | Generating function for Q = q², P = p/2q | 🟢 | B (q²P) | ✅ | 94R | 03 step 10 |
+| Dec 2014 | B | 29 | 01 | L = e^{γt}[½mẋ² − V]: equation of motion | 🟢 | A | ✅ | 117L | 01 step 13 |
+| Dec 2014 | C | 50 | 03 | Σ ε_ijk {x_i, {p_j, L_k}} | 🔴 | B (6) | ✅ | 120L | 03 step 10 |
+| Dec 2014 | C | 51 | 03 | Oscillator H under F₁ = −Q/q | 🟡 | D | ✅ | 120L | 03 step 10 |
+| Dec 2014 | C | 36 | — | (classical mechanics, not read yet) | — | — | 🔎 | 118L | |
+| Dec 2014 | C | 42 | — | (classical mechanics, not read yet) | — | — | 🔎 | 118R | |

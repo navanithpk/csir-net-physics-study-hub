@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · PDEs & Green's functions · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-09" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>PDEs & Green's functions</h1>
+  <p class="meta">Module 1 · Lesson 09 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Why a guitar string plays a chord</h2>
+    <p>Pluck a string and you hear one note plus fainter notes at 2×, 3×, 4× its frequency. Those are the string's <b>modes</b>. Every linear PDE in physics works the same way: break the problem into simple modes, solve each one, add them up.</p>
+    <div class="idea">Three equations cover most of physics: <br>• <b>Wave</b>: $u_{tt} = c^2u_{xx}$ (strings, light, sound) <br>• <b>Heat / diffusion</b>: $u_t = D\,u_{xx}$ (temperature, diffusion; Schrödinger is its imaginary cousin) <br>• <b>Laplace / Poisson</b>: $\nabla^2V = 0$ or $-\rho/\varepsilon_0$ (electrostatics, steady temperature)</div>
+    <p>🔗 Uses lesson 05 (ODEs), lesson 06 (Legendre, Bessel) and lesson 07 (Fourier series). This is where they all meet.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Separation of variables">
+    <h2>Step 2 · Separation of variables</h2>
+    <div class="idea">Guess $u(x, t) = X(x)\,T(t)$. Put it in. Divide by $XT$. One side depends only on $x$, the other only on $t$, so <b>both equal a constant</b>. One PDE becomes two ODEs.</div>
+    <div class="example"><span class="tagline">Worked example: heat equation $u_t = D\,u_{xx}$, with $u = 0$ at $x = 0$ and $x = L$</span>
+      <div class="walk">
+        <div class="ln">$X\,T' = D\,X''\,T$. Divide by $D\,X\,T$: $\ \dfrac{T'}{DT} = \dfrac{X''}{X}$</div>
+        <div class="ln">Left: only $t$. Right: only $x$. Both $= -k^2$ (a constant; the minus sign is so things decay)</div>
+        <div class="ln">$X'' = -k^2X$ gives $X = \sin kx$ or $\cos kx$. $\ X(0) = 0$ kills $\cos$.</div>
+        <div class="ln">$X(L) = 0$: $\sin kL = 0$, so $k = \dfrac{n\pi}{L}$, $n = 1, 2, 3, \dots$</div>
+        <div class="ln">$T' = -Dk^2T$ gives $T = e^{-Dk^2t}$. Mode $n$: $\ u_n = \sin\dfrac{n\pi x}{L}\,e^{-D(n\pi/L)^2t}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Separate the wave equation $u_{tt} = c^2u_{xx}$ with $u = 0$ at $x = 0, L$. What are the modes?
+      <div class="walk">
+        <div class="ln">$XT'' = c^2X''T$, so $\dfrac{T''}{c^2T} = \dfrac{X''}{X} = -k^2$</div>
+        <div class="ln">Same $X$ as before: $\sin\dfrac{n\pi x}{L}$</div>
+        <div class="ln">$T'' = -c^2k^2T$: an oscillator with $\omega_n = ck = \dfrac{n\pi c}{L}$</div>
+        <div class="ln">$u_n = \sin\dfrac{n\pi x}{L}\left(A_n\cos\omega_nt + B_n\sin\omega_nt\right)$</div>
+      </div>
+    </div>
+    <div class="remember">Separation: $u = X(x)T(t)$, divide by $XT$, set both sides $= -k^2$. Ends fixed at 0 and $L$: $X = \sin\frac{n\pi x}{L}$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Vibrating string">
+    <h2>Step 3 · The vibrating string: fitting the start</h2>
+    <div class="idea">General solution: add up all the modes. $$u = \sum_n\sin\frac{n\pi x}{L}\left(A_n\cos\omega_nt + B_n\sin\omega_nt\right),\qquad \omega_n = \frac{n\pi c}{L}$$ • Starting shape $u(x, 0)$ fixes the $A_n$. <br>• Starting velocity $u_t(x, 0)$ fixes $\omega_nB_n$.</div>
+    <div class="example"><span class="tagline">Worked example: $L = \pi$, $c = 2$, $\ u(x, 0) = 3\sin2x$, $\ u_t(x, 0) = 0$</span>
+      <div class="walk">
+        <div class="ln">$L = \pi$, so the modes are $\sin nx$, with $\omega_n = nc = 2n$</div>
+        <div class="ln">$u(x, 0) = \sum A_n\sin nx = 3\sin2x$: only $A_2 = 3$</div>
+        <div class="ln">$u_t(x, 0) = \sum\omega_nB_n\sin nx = 0$: all $B_n = 0$</div>
+        <div class="ln">$u = 3\sin2x\cos4t$ <span class="why">$\omega_2 = 2\cdot2 = 4$</span></div>
+        <div class="ln">Check: $u_{tt} = -48\sin2x\cos4t$; $\ c^2u_{xx} = 4\cdot(-12\sin2x\cos4t) = -48\sin2x\cos4t$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $L = \pi$, $c = 1$, $\ u(x, 0) = 0$, $\ u_t(x, 0) = 2\sin3x$.
+      <div class="walk">
+        <div class="ln">All $A_n = 0$. Modes $\sin nx$, $\omega_n = n$</div>
+        <div class="ln">$\omega_3B_3 = 2$: $\ 3B_3 = 2$, so $B_3 = \tfrac23$</div>
+        <div class="ln">$u = \tfrac23\sin3x\sin3t$. Check: $u_t = 2\sin3x\cos3t$, at $t = 0$: $2\sin3x$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">String: shape gives $A_n$; velocity gives $\omega_nB_n$ (divide by $\omega_n = n\pi c/L$!). Frequencies $f_n = nc/2L$: harmonics.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="General starting shapes">
+    <h2>Step 4 · Any starting shape: Fourier sine series</h2>
+    <div class="idea">If $u(x, 0) = f(x)$ is not a single sine, expand it (lesson 07, period $2L$, odd extension): $$A_n = \frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}dx$$</div>
+    <div class="example"><span class="tagline">Worked example: a plucked shape $f = x(\pi - x)$ on $[0, \pi]$</span>
+      <div class="walk">
+        <div class="ln">$A_n = \dfrac2\pi\displaystyle\int_0^\pi x(\pi - x)\sin nx\,dx$</div>
+        <div class="ln">By parts twice (ILATE: $u = x(\pi - x)$): the integral equals $\dfrac{2(1 - (-1)^n)}{n^3}$</div>
+        <div class="ln">Odd $n$: $\dfrac{4}{n^3}$; even $n$: 0. So $A_n = \dfrac2\pi\cdot\dfrac{4}{n^3} = \dfrac{8}{\pi n^3}$ (odd $n$)</div>
+        <div class="ln">$u(x, t) = \dfrac8\pi\left(\sin x\cos ct + \dfrac{\sin3x\cos3ct}{27} + \dots\right)$</div>
+        <div class="ln">The $1/n^3$ makes the fundamental dominate: a smooth pluck sounds "pure".</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Check $A_1 = 8/\pi$ in a different way: compare $f$ and $A_1\sin x$ at the midpoint $x = \pi/2$.
+      <div class="walk">
+        <div class="ln">$f(\pi/2) = \dfrac\pi2\cdot\dfrac\pi2 = \dfrac{\pi^2}{4} \approx 2.467$</div>
+        <div class="ln">$A_1\sin(\pi/2) = \dfrac8\pi \approx 2.546$. Next term: $\dfrac{8}{27\pi}\sin\dfrac{3\pi}{2} \approx -0.094$</div>
+        <div class="ln">$2.546 - 0.094 = 2.452$: already close to $2.467$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Starting shape not a single sine → Fourier sine series: $A_n = \frac2L\int_0^Lf\sin\frac{n\pi x}{L}dx$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Heat equation">
+    <h2>Step 5 · The heat equation: high modes die first</h2>
+    <div class="idea">$$u = \sum_nA_n\sin\frac{n\pi x}{L}\,e^{-t/\tau_n},\qquad \tau_n = \frac{L^2}{D\,n^2\pi^2}$$ Mode $n$ dies $n^2$ times faster than mode 1. Sharp features smooth out first. <br>Diffusion length after time $t$: about $\sqrt{Dt}$ (double the distance takes <b>four</b> times as long).</div>
+    <div class="example"><span class="tagline">Worked example: $L = \pi$, $D = 1$, $\ u(x, 0) = 5\sin x + 2\sin3x$</span>
+      <div class="walk">
+        <div class="ln">Each mode decays on its own: $\sin nx \to \sin nx\,e^{-Dn^2t}$</div>
+        <div class="ln">$u = 5\sin x\,e^{-t} + 2\sin3x\,e^{-9t}$</div>
+        <div class="ln">At $t = 1$: the $\sin3x$ part has shrunk by $e^{-9} \approx 10^{-4}$; the $\sin x$ part only by $e^{-1} \approx 0.37$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Same rod, $D = 2$, $\ u(x, 0) = 4\sin2x$. Find $u$. &nbsp; (b) A dye spreads 1 mm in 10 s. Roughly how long to spread 3 mm?
+      <div class="walk">
+        <div class="ln">(a) $Dn^2 = 2\cdot4 = 8$: $\ u = 4\sin2x\,e^{-8t}$</div>
+        <div class="ln">(b) Distance $\propto\sqrt t$: 3× the distance needs $3^2 = 9$× the time: about 90 s</div>
+      </div>
+    </div>
+    <div class="remember">Heat: mode $n$ decays as $e^{-D(n\pi/L)^2t}$, so high modes vanish first. Spread $\sim\sqrt{Dt}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Is it a solution? Plug in">
+    <h2>Step 6 · The exam shortcut: plug it in</h2>
+    <div class="idea">Most CSIR PDE questions give you four candidate answers. Don't solve the PDE: <b>check each option</b> against the equation, then the boundary and initial conditions. <br>Bonus fact: any $u = F(x - ct) + G(x + ct)$ solves the wave equation (d'Alembert).</div>
+    <div class="example"><span class="tagline">Worked examples</span>
+      <div class="walk">
+        <div class="ln">Does $u = e^{-(x - 3t)^2}$ solve $u_{tt} = 9u_{xx}$? It's $F(x - ct)$ with $c = 3$ ✓</div>
+        <div class="ln">Does $u = x^2 + 2t$ solve $u_t = u_{xx}$? $\ u_t = 2$, $u_{xx} = 2$ ✓</div>
+        <div class="ln">Does $u = \sin x\,e^{-2t}$ solve $u_t = u_{xx}$? $\ u_t = -2\sin x\,e^{-2t}$, $u_{xx} = -\sin x\,e^{-2t}$ ✗</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: which solve Laplace's equation $V_{xx} + V_{yy} = 0$?</span>
+      (a) $x^2 - y^2$ &nbsp; (b) $e^{x}\sin y$ &nbsp; (c) $x^2 + y^2$ &nbsp; (d) $\sin x\sinh y$
+      <div class="walk">
+        <div class="ln">(a) $2 - 2 = 0$ ✓ &nbsp; (b) $e^x\sin y - e^x\sin y = 0$ ✓</div>
+        <div class="ln">(c) $2 + 2 = 4$ ✗ &nbsp; (d) $-\sin x\sinh y + \sin x\sinh y = 0$ ✓</div>
+        <div class="ln">Pattern: $\sin$ in one variable pairs with $\sinh$ / $e$ in the other (lesson 08: real parts of analytic functions).</div>
+      </div>
+    </div>
+    <div class="remember">Exam PDE: test each option in the equation, then in the boundary/initial conditions. $F(x - ct) + G(x + ct)$ always solves the wave equation.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Laplace in a rectangle">
+    <h2>Step 7 · Laplace's equation in a rectangle</h2>
+    <div class="idea">Separate $V = X(x)Y(y)$: $\ \dfrac{X''}{X} = -\dfrac{Y''}{Y} = -k^2$. <br>If $X$ oscillates ($\sin kx$), then $Y$ grows or decays ($\sinh ky$, $e^{\pm ky}$). Signs must be opposite.</div>
+    <div class="example"><span class="tagline">Worked example: box $0 \le x \le a$, $0 \le y \le b$; $V = 0$ on three sides, $V = V_0\sin\dfrac{\pi x}{a}$ on the top ($y = b$)</span>
+      <div class="walk">
+        <div class="ln">$V = 0$ at $x = 0, a$: $X = \sin\dfrac{n\pi x}{a}$. The top only has $n = 1$, so $k = \pi/a$</div>
+        <div class="ln">$Y'' = k^2Y$ with $Y(0) = 0$: $\ Y = \sinh\dfrac{\pi y}{a}$</div>
+        <div class="ln">Match the top: $V = V_0\sin\dfrac{\pi x}{a}\,\dfrac{\sinh(\pi y/a)}{\sinh(\pi b/a)}$</div>
+        <div class="ln">At $y = b$ the sinh ratio is 1 ✓; at $y = 0$ it's 0 ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A semi-infinite strip $0 \le x \le a$, $y \ge 0$. $V = 0$ on the sides, $V = V_0\sin\dfrac{2\pi x}{a}$ on the bottom, $V \to 0$ as $y \to \infty$.
+      <div class="walk">
+        <div class="ln">$X = \sin\dfrac{2\pi x}{a}$, so $k = 2\pi/a$</div>
+        <div class="ln">$Y = e^{\pm ky}$; $V \to 0$ at infinity kills $e^{+ky}$</div>
+        <div class="ln">$V = V_0\sin\dfrac{2\pi x}{a}\,e^{-2\pi y/a}$</div>
+      </div>
+    </div>
+    <div class="remember">Laplace in a box: $\sin kx$ pairs with $\sinh ky$ or $e^{\pm ky}$. Pick the one that fits the boundaries.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Laplace in a sphere">
+    <h2>Step 8 · Laplace's equation in spherical coordinates</h2>
+    <div class="idea">With no $\phi$ dependence: $$V(r, \theta) = \sum_\ell\left(A_\ell r^\ell + \frac{B_\ell}{r^{\ell+1}}\right)P_\ell(\cos\theta)$$ <b>Inside</b> a sphere: keep $r^\ell$ (finite at the centre). <b>Outside</b>: keep $r^{-(\ell+1)}$ (dies at infinity).</div>
+    <div class="example"><span class="tagline">Worked example: sphere of radius $R$ with $V = V_0\cos\theta$ on its surface</span>
+      <div class="walk">
+        <div class="ln">$\cos\theta = P_1(\cos\theta)$: only $\ell = 1$</div>
+        <div class="ln">Inside: $V = A_1r\cos\theta$. At $r = R$: $A_1R = V_0$, so $V = V_0\dfrac rR\cos\theta = \dfrac{V_0}{R}z$: a uniform field inside</div>
+        <div class="ln">Outside: $V = \dfrac{B_1}{r^2}\cos\theta$. At $r = R$: $B_1 = V_0R^2$, so $V = V_0\dfrac{R^2}{r^2}\cos\theta$: a dipole outside</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Surface potential $V_0\cos^2\theta$. Find $V$ inside.
+      <div class="hint">Lesson 06, step 5: $x^2 = \tfrac23P_2(x) + \tfrac13P_0(x)$.</div>
+      <div class="walk">
+        <div class="ln">$\cos^2\theta = \tfrac13 + \tfrac23P_2(\cos\theta)$</div>
+        <div class="ln">$\ell = 0$ part: $\tfrac{V_0}{3}$ (times $r^0$). $\ \ell = 2$ part: $\tfrac{2V_0}{3}\left(\tfrac rR\right)^2P_2(\cos\theta)$</div>
+        <div class="ln">$V = \dfrac{V_0}{3} + \dfrac{2V_0}{3}\dfrac{r^2}{R^2}P_2(\cos\theta)$. Check at the centre: $V_0/3$ = the average of $\cos^2\theta$ over the sphere ✓</div>
+      </div>
+    </div>
+    <div class="remember">Sphere: $V = \sum(A_\ell r^\ell + B_\ell r^{-\ell-1})P_\ell(\cos\theta)$. Inside keep $r^\ell$, outside keep $r^{-\ell-1}$; match each $P_\ell$ at $r = R$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Poisson & the point source">
+    <h2>Step 9 · Poisson's equation and the point source</h2>
+    <div class="idea">$$\nabla^2\frac1r = -4\pi\,\delta^3(\mathbf r)$$ $1/r$ is harmonic everywhere except the origin, where it hides a delta function. That's why $V = \dfrac{q}{4\pi\varepsilon_0r}$ solves $\nabla^2V = -\rho/\varepsilon_0$ for a point charge.</div>
+    <div class="example"><span class="tagline">Worked derivation</span>
+      <div class="walk">
+        <div class="ln">For $r \ne 0$: $\nabla^2\dfrac1r = \dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\cdot\left(-\dfrac{1}{r^2}\right)\right) = \dfrac{1}{r^2}\dfrac{d}{dr}(-1) = 0$</div>
+        <div class="ln">But the flux through any sphere: $\nabla\dfrac1r = -\dfrac{\hat{\mathbf r}}{r^2}$, area $4\pi r^2$: total $-4\pi$, not 0</div>
+        <div class="ln">Divergence theorem: $\int\nabla^2(1/r)\,dV = -4\pi$, all of it at $r = 0$. So $\nabla^2(1/r) = -4\pi\delta^3$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: other dimensions</span>
+      In $d$ dimensions, $\nabla^2f(r) = \dfrac{1}{r^{d-1}}\dfrac{d}{dr}\left(r^{d-1}f'\right)$. Show $f = r^{2-d}$ is harmonic for $r \ne 0$.
+      <div class="walk">
+        <div class="ln">$f' = (2 - d)r^{1-d}$</div>
+        <div class="ln">$r^{d-1}f' = (2 - d)$, a constant. Its derivative is 0 ✓</div>
+        <div class="ln">So the point-source potential is $1/r$ in 3-D, $1/r^2$ in 4-D, and $\ln r$ in 2-D (the $d = 2$ special case).</div>
+      </div>
+    </div>
+    <div class="remember">$\nabla^2(1/r) = -4\pi\delta^3(\mathbf r)$. In $d$ dimensions the harmonic point source is $r^{2-d}$ ($\ln r$ in 2-D).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Green's function (1D)">
+    <h2>Step 10 · Green's functions: solve once for a kick, reuse forever</h2>
+    <div class="idea">To solve $Ly = f(x)$: first solve with a delta "kick", $LG(x, x') = \delta(x - x')$. Then add up kicks: $$y(x) = \int G(x, x')\,f(x')\,dx'$$ For $y'' = f$: $G$ is a straight line on each side of $x'$, obeys the boundary conditions, is continuous, and its <b>slope jumps by 1</b> at $x'$ (lesson 05, step 13).</div>
+    <div class="example"><span class="tagline">Worked example: $y'' = f$ on $[0, 1]$, $\ y(0) = y(1) = 0$</span>
+      <div class="walk">
+        <div class="ln">Left of $x'$: $G = Ax$ (zero at 0). Right of $x'$: $G = B(x - 1)$ (zero at 1)</div>
+        <div class="ln">Continuous at $x'$: $Ax' = B(x' - 1)$</div>
+        <div class="ln">Slope jump: $B - A = 1$. Solve: $A = x' - 1$, $B = x'$</div>
+        <div class="ln">$G = x(x' - 1)$ for $x &lt; x'$; $\ G = x'(x - 1)$ for $x &gt; x'$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use $G$ to solve $y'' = 1$ with $y(0) = y(1) = 0$. Check against the direct answer.
+      <div class="walk">
+        <div class="ln">$y = \displaystyle\int_0^x x'(x - 1)\,dx' + \int_x^1x(x' - 1)\,dx'$</div>
+        <div class="ln">First: $(x - 1)\dfrac{x^2}{2}$. Second: $x\left[\dfrac{x'^2}{2} - x'\right]_x^1 = x\left(-\dfrac12 - \dfrac{x^2}{2} + x\right)$</div>
+        <div class="ln">Add: $\dfrac{x^3 - x^2}{2} - \dfrac x2 - \dfrac{x^3}{2} + x^2 = \dfrac{x^2 - x}{2}$</div>
+        <div class="ln">Direct: $y'' = 1$ gives $y = \dfrac{x^2}{2} + Cx + D$; $y(0) = 0$, $y(1) = 0$ give $D = 0$, $C = -\tfrac12$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Green's function: $LG = \delta(x - x')$, then $y = \int G f\,dx'$. For $y''$: piecewise linear, continuous, slope jumps by 1.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Real exam questions">
+    <h2>Step 11 · Three real CSIR questions</h2>
+    <p class="meta">From the Upkar solved papers. The book's answers agree with the ones below.</p>
+
+    <div class="try"><span class="tagline">✍️ June 2013, Part C, Q56</span>
+      $u_{tt} - u_{xx} = 0$, with $u(0, t) = u(L, t) = 0$, $\ u(x, 0) = \sin\dfrac{\pi x}{L}$, $\ u_t(x, 0) = \sin\dfrac{2\pi x}{L}$. The solution is: <br>
+      (A) $\sin\frac{\pi x}{L}\cos\frac{\pi t}{L} + \frac{L}{2\pi}\sin\frac{2\pi x}{L}\cos\frac{2\pi t}{L}$ <br>
+      (B) $2\sin\frac{\pi x}{L}\cos\frac{\pi t}{L} - \sin\frac{\pi x}{L}\cos\frac{2\pi t}{L}$ <br>
+      (C) $\sin\frac{\pi x}{L}\cos\frac{2\pi t}{L} + \frac L\pi\sin\frac{2\pi x}{L}\sin\frac{\pi t}{L}$ <br>
+      (D) $\sin\frac{\pi x}{L}\cos\frac{\pi t}{L} + \frac{L}{2\pi}\sin\frac{2\pi x}{L}\sin\frac{2\pi t}{L}$
+      <div class="walk">
+        <div class="ln">$c = 1$, so mode $n$ has $\omega_n = n\pi/L$: each $\sin\frac{n\pi x}{L}$ must go with $\frac{n\pi t}{L}$ in time. That kills (C).</div>
+        <div class="ln">Starting velocity is not zero, so we need a $\sin(\text{time})$ term. That kills (A) and (B).</div>
+        <div class="ln">Check (D): $u_t(x, 0) = \dfrac{L}{2\pi}\cdot\dfrac{2\pi}{L}\sin\dfrac{2\pi x}{L} = \sin\dfrac{2\pi x}{L}$ ✓. $\ u(x, 0) = \sin\dfrac{\pi x}{L}$ ✓. <b>(D).</b></div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ 2011, Part B, Q29</span>
+      In a charge-free region, $V(x, y) = 4e^{2x} + f(x) - 3y^2$. Both $E_x$ and $V$ are zero at the origin. Find $f(x)$: (A) $3x^2 - 4e^{2x} + 8x$ (B) $3x^2 - 4e^{2x} + 16x$ (C) $4e^{2x} - 8$ (D) $3x^2 - 4e^{2x}$
+      <div class="walk">
+        <div class="ln">Charge-free: $\nabla^2V = 0$. $\ V_{xx} = 16e^{2x} + f''$, $\ V_{yy} = -6$</div>
+        <div class="ln">$f'' = 6 - 16e^{2x}$. Integrate: $f' = 6x - 8e^{2x} + c_1$</div>
+        <div class="ln">$E_x = -V_x = -(8e^{2x} + f') = -(6x + c_1)$. Zero at origin: $c_1 = 0$</div>
+        <div class="ln">$f = 3x^2 - 4e^{2x} + c_2$. $\ V(0, 0) = 4 + (-4 + c_2) = c_2 = 0$</div>
+        <div class="ln">$f = 3x^2 - 4e^{2x}$. <b>(D).</b></div>
+      </div>
+    </div>
+
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q22</span>
+      In four dimensions, $\left(\partial_1^2 + \partial_2^2 + \partial_3^2 + \partial_4^2\right)\dfrac{1}{x_1^2 + x_2^2 + x_3^2 + x_4^2}$ is proportional to: (A) $\delta(x_1 + x_2 + x_3 + x_4)$ (B) $\delta(x_1)\delta(x_2)\delta(x_3)\delta(x_4)$ (C) $(x_1^2 + \dots + x_4^2)^{-3/2}$ (D) $(x_1^2 + \dots + x_4^2)^{-2}$
+      <div class="walk">
+        <div class="ln">The function is $1/r^2 = r^{2-d}$ with $d = 4$: harmonic for $r \ne 0$ (step 9). So (C) and (D) are out.</div>
+        <div class="ln">The flux of $\nabla(1/r^2) = -2\hat{\mathbf r}/r^3$ through a 3-sphere (area $2\pi^2r^3$) is $-4\pi^2 \ne 0$: a point source at the origin</div>
+        <div class="ln">A point at the origin in 4-D is $\delta^4(x) = \delta(x_1)\delta(x_2)\delta(x_3)\delta(x_4)$. <b>(B).</b> (A) would be spread over a whole 3-D surface.</div>
+      </div>
+    </div>
+    <div class="remember">Exam reflex: for a PDE with options, test time-frequency matching, initial shape, initial velocity. "Charge-free" means $\nabla^2V = 0$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Does $u = \cos(x + 2t)$ solve $u_{tt} = 4u_{xx}$? &nbsp; (2) Inside a sphere, which radial factor goes with $P_3$?
+      <div class="walk">
+        <div class="ln">(1) Yes: it's $G(x + ct)$ with $c = 2$</div>
+        <div class="ln">(2) $r^3$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) $u_t = 3u_{xx}$ on $[0, \pi]$, ends at 0, $\ u(x, 0) = \sin2x - \sin5x$. Find $u$. &nbsp; (4) Outside a sphere of radius $R$ with surface potential $V_0$ (constant), what is $V$?
+      <div class="walk">
+        <div class="ln">(3) $Dn^2$: $3\cdot4 = 12$ and $3\cdot25 = 75$. $\ u = \sin2x\,e^{-12t} - \sin5x\,e^{-75t}$</div>
+        <div class="ln">(4) Only $\ell = 0$: $V = B_0/r$, and $B_0/R = V_0$. $\ V = V_0R/r$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Find the Green's function for $y'' = f$ with $y(0) = 0$, $y'(0) = 0$ (an initial-value problem) and use it to write $y$ as an integral.
+      <div class="walk">
+        <div class="ln">For $x &lt; x'$: $G = 0$ (nothing has happened yet; satisfies both conditions)</div>
+        <div class="ln">At $x'$: continuous ($G = 0$) and slope jumps by 1, so for $x &gt; x'$: $G = x - x'$</div>
+        <div class="ln">$y(x) = \displaystyle\int_0^x(x - x')f(x')\,dx'$. Check with $f = 1$: $\int_0^x(x - x')dx' = \tfrac{x^2}{2}$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why can both sides of a separated equation be set equal to a constant?</li>
+      <li>In a vibrating string, how do the initial shape and the initial velocity enter the solution?</li>
+      <li>What is a Green's function, and why is it useful?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. One side depends only on $x$, the other only on $t$. Changing $x$ can't change the $t$ side, so neither side can change: both are a constant.</div>
+        <div class="ln">2. The shape sets the $\cos\omega_nt$ coefficients $A_n$. The velocity sets $\omega_nB_n$, the coefficients of $\sin\omega_nt$ (times $\omega_n$).</div>
+        <div class="ln">3. The response to a single delta kick. Any source is a sum of kicks, so the solution is $\int G\,f\,dx'$; you solve the hard part once.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: vibrating strings, heat equation modes, Laplace's equation in a sphere).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 09 complete</h2>
+    <p>You can now separate variables, fit initial and boundary conditions, and use Green's functions. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 11 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['math-09'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
