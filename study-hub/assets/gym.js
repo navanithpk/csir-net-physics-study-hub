@@ -1058,6 +1058,92 @@
     } },
   });
 
+  // ---------- Module 2 · Lesson 04: central forces, orbits & scattering ----------
+  Object.assign(GEN, {
+    redmass: { lesson: "mech-04", name: "Reduced mass & the centre of mass", make() {
+      const [m1, m2] = pick([[3, 6], [4, 12], [6, 12], [10, 15], [5, 20], [4, 4], [6, 30], [12, 24], [6, 3], [12, 4], [20, 5], [15, 10]]);
+      const M = m1 + m2, k = pick([1, 2, 3]), d = M * k, mu = (m1 * m2) / M;
+      return { prompt: `Two bodies, $m_1 = ${m1}$ kg and $m_2 = ${m2}$ kg, are $${d}$ m apart. Find the reduced mass $\\mu$ and each body's distance from the centre of mass.`, steps: [
+        `$\\mu = \\dfrac{m_1m_2}{m_1 + m_2} = \\dfrac{${m1}\\cdot${m2}}{${m1} + ${m2}} = \\dfrac{${m1 * m2}}{${M}} = ${mu}$ kg`,
+        `$r_1 = \\dfrac{m_2}{m_1 + m_2}\\,r = \\dfrac{${m2}}{${M}}\\cdot${d} = ${m2 * k}$ m`,
+        `$r_2 = \\dfrac{m_1}{m_1 + m_2}\\,r = \\dfrac{${m1}}{${M}}\\cdot${d} = ${m1 * k}$ m`,
+        `Check: $m_1r_1 = ${m1}\\cdot${m2 * k} = ${m1 * m2 * k}$ and $m_2r_2 = ${m2}\\cdot${m1 * k} = ${m1 * m2 * k}$ ✓`,
+        `Answer: $\\mu = ${mu}$ kg, $r_1 = ${m2 * k}$ m, $r_2 = ${m1 * k}$ m`] };
+    } },
+    orbscale: { lesson: "mech-04", name: "Kepler III: how speed and period scale", make() {
+      const c = pick([2, 3, 4, 5]);
+      if (Math.random() < 0.6) {
+        const f = c * c;
+        return { prompt: `A satellite moves from a circular orbit of radius $r$ to one of radius $${f}r$. By what factors do its speed and its period change?`, steps: [
+          `$v = \\sqrt{GM/r} \\propto r^{-1/2}$: $\\ ${f}^{-1/2} = \\dfrac{1}{\\sqrt{${f}}} = \\dfrac{1}{${c}}$`,
+          `$T \\propto r^{3/2}$: $\\ ${f}^{3/2} = (\\sqrt{${f}})^3 = ${c}^3 = ${c ** 3}$`,
+          `Answer: speed ÷ ${c}, period × ${c ** 3}`] };
+      }
+      const f = c ** 3;
+      return { prompt: `A planet's orbital period is $${f}$ times Earth's. How many times larger is the semi-major axis of its orbit?`, steps: [
+        `Kepler III: $T^2 \\propto a^3$, so $a \\propto T^{2/3}$`,
+        `$${f}^{2/3} = \\left(\\sqrt[3]{${f}}\\right)^2 = ${c}^2 = ${c * c}$`,
+        `Answer: × ${c * c}`] };
+    } },
+    powlaw: { lesson: "mech-04", name: "Power-law forces: stable? closed?", make() {
+      const [V, F, n] = pick([["kr", "-k", 0], ["\\tfrac12kr^2", "-kr", 1], ["kr^3", "-3kr^2", 2], ["kr^4", "-4kr^3", 3],
+        ["-\\dfrac{k}{r}", "-\\dfrac{k}{r^2}", -2], ["-\\dfrac{k}{r^2}", "-\\dfrac{2k}{r^3}", -3], ["-\\dfrac{k}{r^3}", "-\\dfrac{3k}{r^4}", -4], ["k\\ln r", "-\\dfrac{k}{r}", -1]]);
+      const s = n + 3, steps = [`$F = -\\dfrac{dV}{dr} = ${F}$`, `$F \\propto -r^n$ with $n = ${n}$`, `$n + 3 = ${n} + 3 = ${s}$`];
+      if (s <= 0) steps.push(`$n + 3 ${s === 0 ? "= 0" : "\\lt 0"}$: no restoring force when the orbit is nudged`, `Answer: circular orbits are unstable`);
+      else {
+        const r = Math.sqrt(s), whole = Number.isInteger(r), rs = whole ? `${r}` : `\\sqrt{${s}} \\approx ${r.toFixed(2)}`;
+        steps.push(`$\\dfrac{\\omega_r}{\\omega_\\theta} = \\sqrt{n + 3} = ${whole && s > 1 ? `\\sqrt{${s}} = ${r}` : rs}$`,
+          `Turn from nearest to farthest point: $\\dfrac{180°}{${whole ? r : r.toFixed(2)}} ${whole ? "=" : "\\approx"} ${(180 / r).toFixed(0)}°$`,
+          `Answer: $\\omega_r/\\omega_\\theta = ${rs}$; stable; ${n === -2 || n === 1 ? "every bound orbit closes" : "orbits don't close (they precess)"}`);
+      }
+      return { prompt: `A particle moves in $V(r) = ${V}$ with $k \\gt 0$. Find $\\omega_r/\\omega_\\theta$ for a slightly disturbed circular orbit. Is the circular orbit stable?`, steps };
+    } },
+    ellipse: { lesson: "mech-04", name: "Kepler ellipse from nearest & farthest points", make() {
+      let rn, rx; do { rn = R(1, 6); rx = R(2, 12); } while (rx <= rn || (rn + rx) % 2);
+      const S = rn + rx, a = S / 2, P = rn * rx, e = fr(rx - rn, S), pp = fr(2 * P, S);
+      return { prompt: `A planet's nearest and farthest distances from the Sun are $r_{\\min} = ${rn}$ and $r_{\\max} = ${rx}$. Find $a$, $e$, the semi-latus rectum $p$ and the semi-minor axis $b$.`, steps: [
+        `$a = \\dfrac{r_{\\min} + r_{\\max}}{2} = \\dfrac{${rn} + ${rx}}{2} = ${a}$`,
+        `$e = \\dfrac{r_{\\max} - r_{\\min}}{r_{\\max} + r_{\\min}} = \\dfrac{${rx - rn}}{${S}} = ${frS(e)}$`,
+        `$p = \\dfrac{2r_{\\min}r_{\\max}}{r_{\\min} + r_{\\max}} = \\dfrac{2\\cdot${rn}\\cdot${rx}}{${S}} = \\dfrac{${2 * P}}{${S}} = ${frS(pp)}$`,
+        `$b^2 = a^2 - (a - r_{\\min})^2 = r_{\\min}r_{\\max} = ${P}$, so $b = ${sqrtF(P)}$`,
+        `Check: $\\dfrac{b^2}{a} = ${a === 1 ? P : `\\dfrac{${P}}{${a}}`}${gcd(P, a) > 1 && a > 1 ? ` = ${frS(fr(P, a))}$` : "$"}, the same as $p$ ✓`,
+        `Answer: $a = ${a}$, $e = ${frS(e)}$, $p = ${frS(pp)}$, $b = ${sqrtF(P)}$`] };
+    } },
+    visviva: { lesson: "mech-04", name: "Vis-viva & escape speed", make() {
+      if (Math.random() < 0.3) {
+        const v = pick([3, 4, 5, 6, 7.9, 8, 10]);
+        return { prompt: `A body moves on a circular orbit at $${v}$ km/s. What is the escape speed from the same point?`, steps: [
+          `Circle: $v^2 = GM/r$. Escape ($E = 0$): $v^2 = 2GM/r$`, `So $v_{\\text{esc}} = \\sqrt2\\,v_{\\text{circ}}$`,
+          `Answer: $${v}\\cdot1.414 \\approx ${(v * Math.SQRT2).toFixed(1)}$ km/s`] };
+      }
+      let r, a; do { r = R(1, 6); a = R(1, 6); } while (r >= 2 * a || r === a);
+      const v2 = fr(2 * a - r, r * a);
+      return { prompt: `Units with $GM = 1$. A body is on a Kepler ellipse with semi-major axis $a = ${a}$. Find its speed where $r = ${r}$.`, steps: [
+        `Vis-viva: $v^2 = GM\\left(\\dfrac2r - \\dfrac1a\\right) = \\dfrac{2}{${r}} - \\dfrac{1}{${a}}$`,
+        `Common denominator $${r * a}$: $\\ \\dfrac{${2 * a}}{${r * a}} - \\dfrac{${r}}{${r * a}} = \\dfrac{${2 * a - r}}{${r * a}}${v2[1] !== r * a ? ` = ${frS(v2)}` : ""}$`,
+        `Answer: $v = \\sqrt{${frS(v2)}} \\approx ${Math.sqrt(v2[0] / v2[1]).toFixed(2)}$`] };
+    } },
+    ruthratio: { lesson: "mech-04", name: "Rutherford scattering: count ratios", make() {
+      const S4 = { 60: [1, 16], 90: [1, 4], 120: [9, 16], 180: [1, 1] }, sinS = { 60: "\\tfrac12", 90: "\\tfrac{1}{\\sqrt2}", 120: "\\tfrac{\\sqrt3}{2}", 180: "1" };
+      const N1 = 144 * R(1, 5);
+      if (Math.random() < 0.7) {
+        let t1, t2; do { t1 = pick([60, 90, 120, 180]); t2 = pick([60, 90, 120, 180]); } while (t1 === t2);
+        const [a1, b1] = S4[t1], [a2, b2] = S4[t2], rat = fr(a1 * b2, b1 * a2), N2 = (N1 * rat[0]) / rat[1];
+        return { prompt: `In a Rutherford experiment a detector counts $${N1}$ α-particles per minute at $${t1}°$. How many per minute at $${t2}°$ (same beam, same detector size)?`, steps: [
+          `$N \\propto \\dfrac{1}{\\sin^4(\\theta/2)}$, so $\\dfrac{N_2}{N_1} = \\dfrac{\\sin^4 ${t1 / 2}°}{\\sin^4 ${t2 / 2}°}$`,
+          `$\\sin ${t1 / 2}° = ${sinS[t1]}$, so $\\sin^4 ${t1 / 2}° = ${frS([a1, b1])}$`,
+          `$\\sin ${t2 / 2}° = ${sinS[t2]}$, so $\\sin^4 ${t2 / 2}° = ${frS([a2, b2])}$`,
+          `$\\dfrac{N_2}{N_1} = ${frS([a1, b1])} \\div ${frS([a2, b2])} = ${frS(rat)}$`,
+          `Answer: $N_2 = ${N1}\\cdot${frS(rat)} = ${N2}$ per minute`] };
+      }
+      const f = pick([2, 3]), up = Math.random() < 0.5, t = pick([60, 90, 120, 180]), N2 = up ? N1 / (f * f) : N1 * f * f;
+      return { prompt: `A Rutherford detector at $${t}°$ counts $${N1}$ per minute. The beam energy is ${up ? "multiplied" : "divided"} by $${f}$. New count at the same angle?`, steps: [
+        `$\\dfrac{d\\sigma}{d\\Omega} = \\left(\\dfrac{k}{4E}\\right)^2\\dfrac{1}{\\sin^4(\\theta/2)} \\propto \\dfrac{1}{E^2}$`,
+        `Energy ${up ? "×" : "÷"} $${f}$, so the count ${up ? "÷" : "×"} $${f}^2 = ${f * f}$`,
+        `Answer: $${N1} ${up ? "\\div" : "\\times"} ${f * f} = ${N2}$ per minute`] };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);

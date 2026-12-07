@@ -16,7 +16,7 @@ window.LESSONS = [
   { id: "mech-01", module: 2, n: "01", title: "Lagrangian mechanics", file: "classical-mechanics/01-lagrangian.html", ready: true },
   { id: "mech-02", module: 2, n: "02", title: "Hamiltonian mechanics & phase space", file: "classical-mechanics/02-hamiltonian.html", ready: true },
   { id: "mech-03", module: 2, n: "03", title: "Poisson brackets & canonical transformations", file: "classical-mechanics/03-poisson-canonical.html", ready: true },
-  { id: "mech-04", module: 2, n: "04", title: "Central forces, orbits & scattering", file: "classical-mechanics/04-central-forces.html" },
+  { id: "mech-04", module: 2, n: "04", title: "Central forces, orbits & scattering", file: "classical-mechanics/04-central-forces.html", ready: true },
   { id: "mech-05", module: 2, n: "05", title: "Small oscillations & normal modes", file: "classical-mechanics/05-small-oscillations.html" },
   { id: "mech-06", module: 2, n: "06", title: "Rigid bodies & rotating frames", file: "classical-mechanics/06-rigid-bodies.html" },
   { id: "mech-07", module: 2, n: "07", title: "Special relativity", file: "classical-mechanics/07-special-relativity.html" },

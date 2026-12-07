@@ -10,7 +10,7 @@ What's inside:
 
 Lessons so far:
 - Module 1, Mathematical Methods: lessons 01–09.
-- Module 2, Classical Mechanics: lessons 2.01–2.03.
+- Module 2, Classical Mechanics: lessons 2.01–2.04.
 - Module 8, Condensed Matter: lessons 8.01–8.04 (crystal structure; reciprocal lattice & X-ray diffraction; phonons & heat capacity; free-electron model).
 
 ## Run it
