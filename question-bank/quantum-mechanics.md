@@ -16,16 +16,17 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2012 | C | ~ | 08 | Variational estimate with trial $(a^2 - x^2)$ | 🟡 | — | 🔎 | 27R | |
 | 2012 | C | 68 | 06 | Spin-orbit $a\,\vec L\cdot\vec S$ | 🟡 | — | 🔎 | 29L | |
 | 2012 | C | 72 | 02 | Electron in a box of length $L$ | 🟡 | — | 🔎 | 29L | |
-| Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A (book) | 🔎 | 41R | |
+| Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A ($-a^2/2m\omega^2$ shift) | ✅ | 41R | 03 step 16 |
 | Dec 2012 | B | 36 | 01 | $\Delta p$ for $\psi \propto a^2 - x^2$ | 🟡 | D ($\sqrt5\hbar/\sqrt2a$) | ✅ | 41R | 01 step 13 |
 | Dec 2012 | B | 41 | 02 | 6 electrons in a 1-D well: minimum energy | 🟢 | A ($14\pi^2\hbar^2/mL^2$) | ✅ | 42L | 02 step 15 |
 | Dec 2012 | B | 37 | 05 | Commutator of $i(xp_y - yp_x)$ and $yp_z + zp_y$ | 🟡 | C (book) | 🔎 | 41R | |
-| Dec 2012 | C | ~ | 03 | Oscillator: uncertainty in a mix of $\|0\rangle$, $\|1\rangle$ | 🟡 | — | 🔎 | 44L | |
+| Dec 2012 | C | 59 | 03 | Oscillator: $\Delta x$ in $\tfrac{1}{\sqrt2}(\|0\rangle + \|1\rangle)$ | 🟡 | A ($\sqrt{\hbar/2m\omega}$) | ✅ | 44R | 03 step 17 |
 | Dec 2012 | C | ~ | 08 | Infinite well + perturbation: first-order shift | 🟡 | — | 🔎 | 44L | |
-| June 2013 | C | ~ | 03 | Normalised $b_1\|0\rangle + b_2\|1\rangle$: an expectation value | 🟡 | — | 🔎 | 59R | |
+| June 2013 | B | 37 | 03 | $b_1\|0\rangle + b_2\|1\rangle$: when is $\langle x\rangle$ a "minimum"? | 🟡 | As printed A; book D (= the maximum; the book's working wrongly keeps $\langle0\|x\|0\rangle$, $\langle1\|x\|1\rangle$) | ✅ ⚠️ | 59R–60L | 03 step 17 |
+| June 2013 | B | 40 | 03 | Hermite generating function: $H_4(0)$ | 🟢 | A (12) | ✅ | 60L | 03 step 8 |
 | June 2013 | C | ~ | 06 | Un-normalised $\psi$: eigenvalue of $L^2$ | 🟡 | — | 🔎 | 60L | |
 | Dec 2013 | B | 34 | 06 | Spin | 🟡 | — | 🔎 | 74L | |
-| Dec 2013 | B | 35 | 03 | Oscillator with a linear term | 🟢 | — | 🔎 | 74R | |
+| Dec 2013 | B | 35 | 03 | Oscillator $+\lambda x$: gap between the first two levels | 🟢 | D ($\hbar\omega$) | ✅ | 74R | 03 step 16 |
 | Dec 2013 | B | 36 | 06 | $\langle L_z\rangle$ in a superposition | 🟢 | — | 🔎 | 74R | |
 | Dec 2013 | B | 37 | 10 | Three identical fermions in two levels | 🟢 | — | 🔎 | 74R | |
 | Dec 2013 | C | 53 | 05 | $\psi = Ae^{-x^4}$ is an eigenfunction: find $V$ | 🟡 | — | 🔎 | 77L | |
@@ -36,7 +37,7 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2014 | ? | 25 | 02 | 3-D box ground state | 🟢 | — | 🔎 | 89R | |
 | June 2014 | ? | 27 | 07 | $\Delta p_r$ in the hydrogen ground state | 🔴 | — | 🔎 | 89R | |
 | June 2014 | ? | 31 | 10 | Two non-interacting particles | 🟡 | — | 🔎 | 90L | |
-| June 2014 | ? | 32 | 02 | 2-D potential $V(x, y)$ | 🟡 | — | 🔎 | 90L | |
+| June 2014 | B | 32 | 03 | 2-D oscillator $\tfrac12m\omega^2(4x^2 + y^2)$, $E = \tfrac52\hbar\omega$: eigenfunction | 🟡 | A | ✅ | 90L | 03 step 16 |
 | June 2014 | C | 63 | 05 | Matrices (operators) | 🟡 | — | 🔎 | 94L | |
 | June 2014 | C | 53 | 02 | $\psi \propto \sin^3(\pi x/a)$ in the well: $\langle E\rangle$ | 🟡 | C ($9\pi^2\hbar^2/10ma^2$) | ✅ | 92R | 02 step 16 |
 | June 2014 | C | 67 | — | Not QM: fixed points of a 1-D flow $dx/dt$ (mis-tagged by the text search) | 🟡 | — | 🔎 | 94R | |
@@ -45,8 +46,8 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2014 | C | 72 | 08 | Ground-state eigenfunction (trial / variational) | 🟡 | — | 🔎 | 95L | |
 | Dec 2014 | ? | 34 | 06 | Eigenfunction of $L_x$ built from $Y_{1m}$ | 🟡 | — | 🔎 | 117R | |
 | Dec 2014 | ? | 35 | 05 | Commutator $[x, pe^{-p}]$ | 🟢 | — | 🔎 | 117R | |
-| Dec 2014 | ? | 37 | 03 | Normalised eigenstates (oscillator) | 🟡 | — | 🔎 | 118L | |
+| Dec 2014 | B | 37 | 02 | $\tfrac{1}{\sqrt2}(\psi_1 + \psi_2)$: first time it is orthogonal to itself | 🟡 | B ($\pi\hbar/(E_2 - E_1)$) | ✅ | 118L | 03 step 13 |
 | Dec 2014 | C | 57 | 09 | WKB levels for $V = a\|x\|$ | 🟡 | — | 🔎 | 121L | |
-| Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | — | 🔎 | 121L | |
+| Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | C ($\sqrt{\hbar/2m\omega}$, $c_0 = 1/\sqrt2$) | ✅ | 121L–121R | 03 step 17 |
 | Dec 2014 | C | 64 | 08 | Three-state Hamiltonian + perturbation | 🟡 | — | 🔎 | 122L | |
 | Dec 2014 | C | 65 | 04 | Attractive delta potential: ground-state energy | 🟢 | — | 🔎 | 122L | |
