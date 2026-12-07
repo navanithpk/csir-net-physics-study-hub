@@ -7,7 +7,7 @@
 | 02 | Stationary states & the infinite well (1-D, 2-D, 3-D boxes, time evolution) | 01, Math 05 (ODEs) | 4 solved (2012 B36, Dec 2012 B41, Dec 2013 C54, June 2014 C53) + ~3 more |
 | 03 | Harmonic oscillator: ladder operators, states, expectation values | 01–02 | 8 solved (Dec 2012 B35, C59; June 2013 B37 ⚠️ book slip, B40; Dec 2013 B35; June 2014 B32; Dec 2014 B37, C59) |
 | 04 | Free particle, delta potential, finite well, steps, barriers, tunnelling | 01–02 | 3 solved (2012 C55; June 2014 C72; Dec 2014 C65) |
-| 05 | Operators, commutators, Dirac notation, matrix mechanics | Math 01–02 (eigenvalues) | ~5 |
+| 05 | Operators, commutators, Dirac notation, matrix mechanics | Math 01–02 (eigenvalues) | 7 solved (2012 B38, C56; Dec 2012 B37; Dec 2013 C53; June 2014 C63; Dec 2014 B35, B36) |
 | 06 | Angular momentum & spin (L², Lz, ladders, Pauli matrices, addition) | 05 | ~10 |
 | 07 | Hydrogen atom & 3-D problems | 06, Math 06 (special functions) | ~4 |
 | 08 | Time-independent perturbation theory & the variational method | 02–03, 05 | ~5 |

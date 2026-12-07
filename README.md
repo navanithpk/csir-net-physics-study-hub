@@ -11,7 +11,7 @@ What's inside:
 Lessons so far:
 - Module 1, Mathematical Methods: lessons 01–09.
 - Module 2, Classical Mechanics: lessons 2.01–2.04.
-- Module 4, Quantum Mechanics: lessons 4.01–4.04 (the wave function; stationary states & the infinite well; the harmonic oscillator; free particle, wells, barriers & tunnelling).
+- Module 4, Quantum Mechanics: lessons 4.01–4.05 (the wave function; stationary states & the infinite well; the harmonic oscillator; free particle, wells, barriers & tunnelling; operators, commutators & Dirac notation).
 - Module 8, Condensed Matter: lessons 8.01–8.04 (crystal structure; reciprocal lattice & X-ray diffraction; phonons & heat capacity; free-electron model).
 
 ## Run it

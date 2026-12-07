@@ -285,6 +285,18 @@ window.LIBRARY = {
       13: [{ book: "griffithsQM", where: "§2.6 Problem 2.29: odd bound states (is there always one?)", pages: [82, 82] }],
       14: [{ book: "griffithsQM", where: "§2.6 Scattering states: transmission and the Ramsauer–Townsend effect", pages: [80, 82] }],
     },
+    "qm-05": {
+      3: [{ book: "griffithsQM", where: "§3.1 Hilbert space: inner products and normalisation", pages: [93, 96] }],
+      4: [{ book: "griffithsQM", where: "§3.6 Dirac notation: operators as matrices, projectors, completeness", pages: [118, 121] }],
+      5: [{ book: "griffithsQM", where: "§3.2.1 Hermitian operators (and Problems 3.4–3.5 on adjoints)", pages: [96, 98] }],
+      6: [{ book: "griffithsQM", where: "§3.4 Generalized statistical interpretation: outcomes and probabilities", pages: [106, 108] }],
+      7: [{ book: "griffithsQM", where: "§2.3.1 The commutator [x, p] = iħ, with a test function", pages: [43, 43] }],
+      9: [{ book: "griffithsQM", where: "Problem 3.15: commuting operators share eigenfunctions", pages: [113, 113] }],
+      10: [{ book: "griffithsQM", where: "§3.5.1 Proof of the generalized uncertainty principle", pages: [110, 112] }],
+      11: [{ book: "griffithsQM", where: "§3.5.3 How expectation values change in time (Eq. 3.71)", pages: [114, 115] }],
+      12: [{ book: "griffithsQM", where: "§3.4 The momentum-space wave function, and Example 3.4 (the delta well)", pages: [108, 109] }],
+      13: [{ book: "griffithsQM", where: "§3.6 Example 3.8: a two-level system", pages: [120, 122] }],
+    },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },
            { book: "goldstein", where: "§3.1 Reduction to the equivalent one-body problem", pages: [70, 72] }],

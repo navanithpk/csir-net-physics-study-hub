@@ -11,16 +11,17 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2012 | B | 35 | 06 | Spin component along $\hat n$ | 🟡 | — | 🔎 | 25R | |
 | 2012 | B | 36 | 02 | Cubic box: which $\psi$ has $E = 14E_0$ | 🟢 | D ($1^2 + 2^2 + 3^2 = 14$) | ✅ | 25R | 02 step 15 |
 | 2012 | B | 37 | 06 | Which operators a given $\psi$ is an eigenfunction of | 🟡 | — | 🔎 | 25R | |
-| 2012 | B | 38 | 05 | Commutator $[x^2, p^2]$ | 🟢 | — | 🔎 | 25R | |
+| 2012 | B | 38 | 05 | Commutator $[x^2, p^2]$ | 🟢 | B ($2i\hbar(xp + px)$; paper prints $h$) | ✅ | 25R | 05 step 14 |
 | 2012 | C | 53 | 10 | Born approximation: $V_0 \to 2V_0$ | 🟢 | — | 🔎 | 27L | |
 | 2012 | C | 54 | 08 | Variational estimate with trial $(a^2 - x^2)$ in the infinite well | 🟡 | — | 🔎 | 27R | |
+| 2012 | C | 56 | 05 | Which $\theta$-operator is self-adjoint in spherical coordinates | 🟡 | C ($-\frac{i\hbar}{\sin\theta}\partial_\theta$) | ✅ | 27R | 05 step 16 |
 | 2012 | C | 55 | 04 | Wall + well of width $t$: minimum depth for a bound state | 🟡 | A ($\pi^2\hbar^2/8mt^2$; paper prints $h$) | ✅ | 27R | 04 step 15 |
 | 2012 | C | 68 | 06 | Spin-orbit $a\,\vec L\cdot\vec S$ | 🟡 | — | 🔎 | 29L | |
 | 2012 | C | 72 | 02 | Electron in a box of length $L$ | 🟡 | — | 🔎 | 29L | |
 | Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A ($-a^2/2m\omega^2$ shift) | ✅ | 41R | 03 step 16 |
 | Dec 2012 | B | 36 | 01 | $\Delta p$ for $\psi \propto a^2 - x^2$ | 🟡 | D ($\sqrt5\hbar/\sqrt2a$) | ✅ | 41R | 01 step 13 |
 | Dec 2012 | B | 41 | 02 | 6 electrons in a 1-D well: minimum energy | 🟢 | A ($14\pi^2\hbar^2/mL^2$) | ✅ | 42L | 02 step 15 |
-| Dec 2012 | B | 37 | 05 | Commutator of $i(xp_y - yp_x)$ and $yp_z + zp_y$ | 🟡 | C (book) | 🔎 | 41R | |
+| Dec 2012 | B | 37 | 05 | Commutator of $i(xp_y - yp_x)$ and $yp_z + zp_y$ | 🟡 | C ($\hbar(xp_z + p_xz)$) | ✅ | 41R | 05 step 14 |
 | Dec 2012 | C | 59 | 03 | Oscillator: $\Delta x$ in $\tfrac{1}{\sqrt2}(\|0\rangle + \|1\rangle)$ | 🟡 | A ($\sqrt{\hbar/2m\omega}$) | ✅ | 44R | 03 step 17 |
 | Dec 2012 | C | ~ | 08 | Infinite well + perturbation: first-order shift | 🟡 | — | 🔎 | 44L | |
 | June 2013 | B | 37 | 03 | $b_1\|0\rangle + b_2\|1\rangle$: when is $\langle x\rangle$ a "minimum"? | 🟡 | As printed A; book D (= the maximum; the book's working wrongly keeps $\langle0\|x\|0\rangle$, $\langle1\|x\|1\rangle$) | ✅ ⚠️ | 59R–60L | 03 step 17 |
@@ -30,7 +31,7 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | Dec 2013 | B | 35 | 03 | Oscillator $+\lambda x$: gap between the first two levels | 🟢 | D ($\hbar\omega$) | ✅ | 74R | 03 step 16 |
 | Dec 2013 | B | 36 | 06 | $\langle L_z\rangle$ in a superposition | 🟢 | — | 🔎 | 74R | |
 | Dec 2013 | B | 37 | 10 | Three identical fermions in two levels | 🟢 | — | 🔎 | 74R | |
-| Dec 2013 | C | 53 | 05 | $\psi = Ae^{-x^4}$ is an eigenfunction: find $V$ | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 53 | 05 | $\psi = Ae^{-x^4}$ is an eigenfunction: find $V$ | 🟡 | D ($16x^6 - 12x^2$) | ✅ | 77L | 05 step 16 |
 | Dec 2013 | C | 54 | 02 | Well $-a$ to $a$, ground state: $P(-a/2 < x < a/2)$ | 🟡 | B ($\tfrac12 + \tfrac1\pi$) | ✅ | 77L | 02 step 16 |
 | Dec 2013 | C | 55 | 06 | $\langle L_x\rangle$ | 🟡 | — | 🔎 | 77L | |
 | Dec 2013 | C | 56 | 06 | Simultaneous eigenstate | 🟡 | — | 🔎 | 77L | |
@@ -39,14 +40,15 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2014 | ? | 27 | 07 | $\Delta p_r$ in the hydrogen ground state | 🔴 | — | 🔎 | 89R | |
 | June 2014 | ? | 31 | 10 | Two non-interacting particles | 🟡 | — | 🔎 | 90L | |
 | June 2014 | B | 32 | 03 | 2-D oscillator $\tfrac12m\omega^2(4x^2 + y^2)$, $E = \tfrac52\hbar\omega$: eigenfunction | 🟡 | A | ✅ | 90L | 03 step 16 |
-| June 2014 | C | 63 | 05 | Matrices (operators) | 🟡 | — | 🔎 | 94L | |
+| June 2014 | C | 63 | 05 | Commutators of three $3\times3$ matrices | 🟡 | D ($[A, B] = C$, $[B, C] = 0$, $[C, A] = B$) | ✅ | 94L | 05 step 15 |
 | June 2014 | C | 53 | 02 | $\psi \propto \sin^3(\pi x/a)$ in the well: $\langle E\rangle$ | 🟡 | C ($9\pi^2\hbar^2/10ma^2$) | ✅ | 92R | 02 step 16 |
 | June 2014 | C | 67 | — | Not QM: fixed points of a 1-D flow $dx/dt$ (mis-tagged by the text search) | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 69 | 07 | Hydrogen ground state | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 71 | 10 | Scattering amplitude $f(\theta)$ | 🔴 | — | 🔎 | 95L | |
 | June 2014 | C | 72 | 04 | $V = -\delta(x)$, ground state $Ae^{-\alpha\|x\|}$: first-order shift from $bx^2$ | 🟡 | D ($b/2\alpha^2$) | ✅ | 95L | 04 step 16 |
 | Dec 2014 | ? | 34 | 06 | Eigenfunction of $L_x$ built from $Y_{1m}$ | 🟡 | — | 🔎 | 117R | |
-| Dec 2014 | ? | 35 | 05 | Commutator $[x, pe^{-p}]$ | 🟢 | — | 🔎 | 117R | |
+| Dec 2014 | B | 35 | 05 | Commutator $[x, pe^{-p}]$ | 🟢 | A ($i(1 - p)e^{-p}$) | ✅ | 117R–118L | 05 step 14 |
+| Dec 2014 | B | 36 | 05 | Quantise classical $H = \omega xp$ (Hermitian ordering) | 🟡 | B ($-i\hbar\omega(x\partial_x + \tfrac12)$) | ✅ | 118L | 05 step 15 |
 | Dec 2014 | B | 37 | 02 | $\tfrac{1}{\sqrt2}(\psi_1 + \psi_2)$: first time it is orthogonal to itself | 🟡 | B ($\pi\hbar/(E_2 - E_1)$) | ✅ | 118L | 03 step 13 |
 | Dec 2014 | C | 57 | 09 | WKB levels for $V = a\|x\|$ | 🟡 | — | 🔎 | 121L | |
 | Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | C ($\sqrt{\hbar/2m\omega}$, $c_0 = 1/\sqrt2$) | ✅ | 121L–121R | 03 step 17 |
