@@ -269,5 +269,17 @@ window.LIBRARY = {
       11: [{ book: "kittel", where: "Ch 5: Density of states in 1-D and 3-D; Debye model", pages: [108, 114] }],
       12: [{ book: "kittel", where: "Ch 5: Debye T³ law", pages: [114, 116] }],
     },
+    "cmp-04": {
+      3:  [{ book: "kittel", where: "Ch 6: Electrical conductivity and Ohm's law", pages: [147, 148] }],
+      4:  [{ book: "kittel", where: "Ch 6: Free electron gas in three dimensions", pages: [137, 141] }],
+      5:  [{ book: "kittel", where: "Ch 6: Free electron gas in 3-D (Table 1: Fermi parameters)", pages: [137, 141] }],
+      7:  [{ book: "kittel", where: "Ch 6: Density of states (Fig. 6)", pages: [139, 141] }],
+      8:  [{ book: "kittel", where: "Ch 6: Energy levels in one dimension", pages: [134, 136] }],
+      9:  [{ book: "kittel", where: "Ch 6: Effect of temperature on the Fermi–Dirac distribution", pages: [136, 137] }],
+      10: [{ book: "kittel", where: "Ch 6: Heat capacity of the electron gas", pages: [141, 145] }],
+      11: [{ book: "kittel", where: "Ch 6: Experimental heat capacity of metals (C/T vs T²)", pages: [145, 147] }],
+      12: [{ book: "kittel", where: "Ch 6: Motion in magnetic fields; Hall effect", pages: [152, 156] }],
+      13: [{ book: "kittel", where: "Ch 6: Thermal conductivity; ratio to electrical conductivity", pages: [156, 157] }],
+    },
   },
 };

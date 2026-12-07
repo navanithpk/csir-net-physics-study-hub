@@ -16,9 +16,13 @@ Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answe
 | 2012 | C | 71 | Phonons: long-wavelength velocity from ω²(k) | 🟡 | D | **D** | $\omega_0a/\sqrt2$. ✅ Used in 8.03 step 14 |
 | 2012 | B | — | Bands: spectra of metal / insulator / semiconductor | 🟢 | ? | not yet checked | For 8.05 |
 | Dec 2012 | C | — | Superconductivity: Ginzburg–Landau free energy | 🔴 | ? | not yet checked | For 8.08 |
-| Dec 2012 | C | — | Hall sensor | 🟡 | ? | not yet checked | For 8.04 |
+| 2012 | B | 39 | Free electrons: density of states for $\varepsilon \propto k^s$ in $d$ dims | 🟡 | C | **C** | $D \propto \varepsilon^{d/s - 1}$. ✅ Used in 8.04 step 15 |
+| Dec 2012 | C | 64 | Free electrons: Hall sensor carrier density | 🟡 | B | **B** | $n = 1.25\times10^{22}$ m⁻³. ✅ Used in 8.04 step 16 |
+| Dec 2012 | C | 72 | Free electrons: 2-D Fermi gas, total energy | 🟡 | A | **A** | $12\pi^2$ (in the question's units). ✅ Used in 8.04 step 15 |
+| June 2013 | C | 66 | Free electrons: kinetic inductance of a wire | 🔴 | C | **C** | $L = ml/(ne^2A)$. ✅ Used in 8.04 step 16 |
+| June 2013 | C | 73 | Free electrons: density of states in 2-D for $E \propto k$ | 🟡 | C | **C** | $D \propto E$. ✅ Used in 8.04 step 15 |
 | June 2013 | C | 67 | Phonons: sound velocity of a diatomic chain | 🟡 | B | **B** | $a\sqrt{K/2(M_1 + M_2)}$. ✅ Used in 8.03 step 14 |
 | Dec 2013 | C | 70 | Phonons: monatomic chain dispersion | 🟢 | C | **C** | $2\omega_0\sin(ka/2)$. ✅ Used in 8.03 step 14 |
 | June 2014 | C | — | Bands: fcc tight binding | 🔴 | ? | not yet checked | For 8.05 |
-| June 2014 | C | — | Free electrons: Fermi-gas pressure | 🟡 | ? | not yet checked | For 8.04 |
+| June 2014 | C | 46 | Free electrons: Fermi-gas pressure | 🟡 | A | **A** | $P \propto n^{5/3}$. ✅ Used in 8.04 step 15 |
 | Dec 2014 | C | 68 | Phonons: low-T heat capacity, cubic vs tetragonal | 🟡 | D | **D** | $T^3$ for both (still 3-D, linear dispersion). ✅ Used in 8.03 step 14 |

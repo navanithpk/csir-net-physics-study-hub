@@ -23,7 +23,7 @@ window.LESSONS = [
   { id: "cmp-01", module: 8, n: "01", title: "Crystal structure", file: "condensed-matter/01-crystal-structure.html", ready: true },
   { id: "cmp-02", module: 8, n: "02", title: "Reciprocal lattice & X-ray diffraction", file: "condensed-matter/02-diffraction.html", ready: true },
   { id: "cmp-03", module: 8, n: "03", title: "Lattice vibrations & heat capacity", file: "condensed-matter/03-phonons.html", ready: true },
-  { id: "cmp-04", module: 8, n: "04", title: "Free-electron model", file: "condensed-matter/04-free-electrons.html" },
+  { id: "cmp-04", module: 8, n: "04", title: "Free-electron model", file: "condensed-matter/04-free-electrons.html", ready: true },
   { id: "cmp-05", module: 8, n: "05", title: "Band theory", file: "condensed-matter/05-bands.html" },
   { id: "cmp-06", module: 8, n: "06", title: "Semiconductors", file: "condensed-matter/06-semiconductors.html" },
   { id: "cmp-07", module: 8, n: "07", title: "Magnetism", file: "condensed-matter/07-magnetism.html" },

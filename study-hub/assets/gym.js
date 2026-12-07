@@ -1216,6 +1216,58 @@
     } },
   });
 
+  // ---- Module 8 · lesson 04: free electrons ----
+  const sci = (x, p = 3) => { const e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e;
+    if (e >= 0 && e <= 2 && +x.toPrecision(p) < 1000) return `${+x.toPrecision(p)}`; /* plain numbers stay plain */
+    const ms = m.toPrecision(p); return ms === (10).toPrecision(p) ? `${(1).toPrecision(p)}\\times10^{${e + 1}}` : `${ms}\\times10^{${e}}`; };
+  const powS = (num, den) => { const g = gcd(num, den), a = num / g, b = den / g; return b === 1 ? `${a}` : `${a}/${b}`; };
+  Object.assign(GEN, {
+    fermik: { lesson: "cmp-04", name: "Fermi sphere radius from the structure", make() {
+      const L = pick(["SC", "BCC", "FCC"]), at = LAT[L].n, v = R(1, 3), z = at * v, X = 3 * z;
+      const vw = ["", "monovalent", "divalent", "trivalent"][v];
+      return { prompt: `A ${vw} metal has ${an(L)} ${latName[L]} structure with cube side $a$. Find its Fermi wavevector $k_F$.`, steps: [
+        `${latName[L]}: ${at} atom${at > 1 ? "s" : ""} per cube, ${v} free electron${v > 1 ? "s" : ""} each: $${at}\\cdot${v} = ${z}$ electrons per cube`,
+        `$n = \\dfrac{${z}}{a^3}$`, `$k_F = (3\\pi^2n)^{1/3} = \\left(\\dfrac{3\\pi^2\\cdot${z}}{a^3}\\right)^{1/3}$`,
+        `Answer: $k_F = \\left(\\dfrac{${X}\\pi^2}{a^3}\\right)^{1/3}$`] };
+    } },
+    fermiscale: { lesson: "cmp-04", name: "Fermi gas: how things scale with n", make() {
+      const r = pick([8, 27, 64, 125]), c = Math.round(Math.cbrt(r)), q = pick(["k_F", "E_F", "P"]);
+      const p = { k_F: [1, 3], E_F: [2, 3], P: [5, 3] }[q], val = c ** p[0], name = { k_F: "Fermi wavevector $k_F$", E_F: "Fermi energy $E_F$", P: "degeneracy pressure $P$ (at $T = 0$)" }[q];
+      return { prompt: `The electron density of a free-electron gas is multiplied by ${r}. By what factor does the ${name} change?`, steps: [
+        `$${q} \\propto n^{${powS(p[0], p[1])}}$`, p[0] === 1 ? `$${r}^{1/3} = ${c}$  (because $${c}^3 = ${c}\\cdot${c}\\cdot${c} = ${r}$)` : `$${r}^{${powS(p[0], p[1])}} = (${r}^{1/3})^{${p[0]}} = ${c}^{${p[0]}} = ${val}$`, `Answer: × ${val}`] };
+    } },
+    hall: { lesson: "cmp-04", name: "Hall effect", make() {
+      let I, B, t, nm, ne, n, VH, den;
+      do { // keep the Hall voltage realistic: 1 μV to 5 V
+        I = pick([1, 2, 4, 5]); B = pick([0.1, 0.2, 0.5, 1]); t = pick([1, 10, 100]); nm = pick([1, 2, 4, 5]); ne = pick([20, 21, 22]);
+        n = nm * 10 ** ne; den = n * 1.6e-19 * t * 1e-6; VH = (I * 1e-3 * B) / den;
+      } while (VH > 5 || VH < 1e-6);
+      if (Math.random() < 0.5) return { prompt: `A strip of thickness $${t}$ μm has $n = ${sci(n, 1)}$ m⁻³ electrons. It carries $I = ${I}$ mA in a field $B = ${B}$ T. Find the Hall voltage.`, steps: [
+        `$V_H = \\dfrac{IB}{nqt}$`, `$nqt = ${sci(n, 1)}\\cdot1.6\\times10^{-19}\\cdot${sci(t * 1e-6, 1)} = ${sci(den)}$`,
+        `$IB = ${sci(I * 1e-3, 1)}\\cdot${B} = ${sci(I * 1e-3 * B)}$`, `Answer: $V_H = \\dfrac{${sci(I * 1e-3 * B)}}{${sci(den)}} = ${sci(VH)}$ V`] };
+      const S = VH / B; // sensitivity V/T
+      return { prompt: `A Hall sensor ($${t}$ μm thick) must give $${sci(S)}$ V per tesla at a current of $${I}$ mA. What carrier density is needed?`, steps: [
+        `Sensitivity $\\dfrac{V_H}{B} = \\dfrac{I}{nqt}$, so $n = \\dfrac{I}{qt\\,(V_H/B)}$`, `$qt\\,(V_H/B) = 1.6\\times10^{-19}\\cdot${sci(t * 1e-6, 1)}\\cdot${sci(S)} = ${sci(1.6e-19 * t * 1e-6 * S)}$`,
+        `Answer: $n = \\dfrac{${sci(I * 1e-3, 1)}}{${sci(1.6e-19 * t * 1e-6 * S)}} = ${sci(n)}$ m⁻³`] };
+    } },
+    drude: { lesson: "cmp-04", name: "Drude conductivity and mobility", make() {
+      const nm = pick([1, 2, 5, 8]), tm = pick([1, 2, 3, 4]), n = nm * 1e28, tau = tm * 1e-14, e = 1.6e-19, me = 9.11e-31;
+      const s = (n * e * e * tau) / me, mu = (e * tau) / me;
+      return { prompt: `A metal has $n = ${nm}\\times10^{28}$ m⁻³ and collision time $\\tau = ${tm}\\times10^{-14}$ s. Find $\\sigma$ and the mobility $\\mu$. ($e = 1.6\\times10^{-19}$ C, $m = 9.11\\times10^{-31}$ kg)`, steps: [
+        `$\\sigma = \\dfrac{ne^2\\tau}{m} = \\dfrac{${nm}\\times10^{28}\\cdot2.56\\times10^{-38}\\cdot${tm}\\times10^{-14}}{9.11\\times10^{-31}}$`,
+        `Top: $${sci(n * e * e * tau)}$. So $\\sigma = ${sci(s)}$ S/m`, `$\\mu = \\dfrac{e\\tau}{m} = \\dfrac{1.6\\times10^{-19}\\cdot${tm}\\times10^{-14}}{9.11\\times10^{-31}} = ${sci(mu)}$ m² V⁻¹ s⁻¹`,
+        `Answer: $\\sigma \\approx ${sci(s)}$ S/m, $\\mu \\approx ${sci(mu)}$ m² V⁻¹ s⁻¹`] };
+    } },
+    dospow: { lesson: "cmp-04", name: "Density of states: which power of E?", make() {
+      const [d, s, what] = pick([[1, 2, "free electrons in a 1-D wire"], [2, 2, "free electrons in a 2-D layer"], [3, 2, "free electrons in 3-D"], [3, 1, "photons in 3-D ($E = \\hbar ck$)"], [2, 1, "2-D electrons with $E = u\\hbar k$ (like graphene)"], [1, 1, "particles with $E \\propto k$ in 1-D"]]);
+      const num = d - s, pw = powS(Math.abs(num), s).replace(/^/, num < 0 ? "-" : "");
+      const ex = num === 0 ? "constant" : pw === "1" ? "\\propto E \\ \\text{(linear)}" : `\\propto E^{${pw}}`;
+      return { prompt: `How does the density of states $D(E)$ depend on $E$ for ${what}?`, steps: [
+        `Rule: $E \\propto k^s$ in $d$ dimensions gives $D(E) \\propto E^{d/s - 1}$`, `Here $d = ${d}$, $s = ${s}$: $\\ \\dfrac{${d}}{${s}} - 1 = ${num === 0 ? "0" : (num < 0 ? "-" : "") + powS(Math.abs(num), s)}$`,
+        `Answer: ${num === 0 ? "$D(E)$ is constant" : `$D(E) ${ex}$`}`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

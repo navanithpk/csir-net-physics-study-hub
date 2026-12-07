@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Free-electron model · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Free-electron model</h1>
+  <p class="meta">Module 8 · Lesson 04 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ The electrons that wouldn't take any heat</h2>
+    <p>In 1900, Paul Drude pictured a metal as a box of free electrons, bouncing around like gas molecules. It explained Ohm's law beautifully.</p>
+    <p>But it had a problem. A gas of $N$ particles should store $\tfrac32NkT$ of heat. Metals showed almost none of this extra heat capacity.</p>
+    <p>In 1927, Arnold Sommerfeld fixed it with one new rule: Pauli's exclusion principle. Electrons stack up into energy levels, two per level, like water filling a tank. Only the ones at the very top can absorb a little heat.</p>
+    <div class="idea">Metal electrons fill every state up to the <b>Fermi energy</b> $E_F$, a few eV. <br>That's huge compared with $kT \approx 0.025$ eV at room temperature. <br>So only a thin layer of electrons, near $E_F$, can take part in heat and conduction.</div>
+    <p>🔗 This is Fermi–Dirac statistics (Stat Mech) applied to a particle in a box (QM).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) What does Pauli's exclusion principle say? <br>
+      (2) Energy of a free particle with wavevector $k$? <br>
+      (3) The Fermi–Dirac distribution $f(E)$? <br>
+      (4) $f(E)$ at $E = \mu$? <br>
+      (5) Volume of a sphere of radius $k$?
+      <div class="walk">
+        <div class="ln">(1) No two identical fermions can be in the same quantum state. One orbital holds 2 electrons (spin up, spin down).</div>
+        <div class="ln">(2) $E = \dfrac{\hbar^2k^2}{2m}$</div>
+        <div class="ln">(3) $f(E) = \dfrac{1}{e^{(E - \mu)/kT} + 1}$</div>
+        <div class="ln">(4) $\dfrac{1}{1 + 1} = \dfrac12$</div>
+        <div class="ln">(5) $\tfrac43\pi k^3$</div>
+        <div class="ln">Score 4–5: go at your pace. Score 0–3: no problem. Each of these is used below.</div>
+      </div>
+    </div>
+    <div class="remember">Fermi–Dirac: $f(E) = 1/(e^{(E - \mu)/kT} + 1)$; $f(\mu) = \tfrac12$. One orbital holds 2 electrons.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Drude: Ohm's law">
+    <h2>Step 3 · Drude's model: where Ohm's law comes from</h2>
+    <div class="idea">An electron is pushed by the field and stopped by collisions, on average every $\tau$ seconds. <br>Balance the two: $$\sigma = \frac{ne^2\tau}{m},\qquad \text{mobility } \mu = \frac{e\tau}{m}$$</div>
+    <div class="example"><span class="tagline">Worked example: derive it</span>
+      <div class="walk">
+        <div class="ln">Force on one electron: $-eE$ from the field, $-mv/\tau$ from collisions (a friction)</div>
+        <div class="ln">Steady state: $0 = -eE - \dfrac{mv}{\tau}$, so $v = -\dfrac{e\tau}{m}E$ (the drift velocity)</div>
+        <div class="ln">Current density: $j = n(-e)v = n(-e)\left(-\dfrac{e\tau}{m}E\right) = \dfrac{ne^2\tau}{m}E$</div>
+        <div class="ln">$j = \sigma E$ with $\sigma = \dfrac{ne^2\tau}{m}$. That's Ohm's law.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Copper: $n = 8.47\times10^{28}$ m⁻³, resistivity $\rho = 1.7\times10^{-8}$ Ω m. Find $\tau$. ($m = 9.11\times10^{-31}$ kg, $e = 1.60\times10^{-19}$ C)
+      <div class="walk">
+        <div class="ln">$\sigma = 1/\rho$, so $\tau = \dfrac{m}{ne^2\rho}$</div>
+        <div class="ln">$ne^2\rho = 8.47\times10^{28}\cdot(1.60\times10^{-19})^2\cdot1.7\times10^{-8} = 8.47\times10^{28}\cdot2.56\times10^{-38}\cdot1.7\times10^{-8} = 3.69\times10^{-17}$</div>
+        <div class="ln">$\tau = \dfrac{9.11\times10^{-31}}{3.69\times10^{-17}} \approx 2.5\times10^{-14}$ s</div>
+      </div>
+    </div>
+    <div class="remember">Drude: $\sigma = ne^2\tau/m$; mobility $\mu = e\tau/m$; drift velocity $v = -\mu E$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The Fermi sphere">
+    <h2>Step 4 · Filling the Fermi sphere</h2>
+    <div class="idea">At $T = 0$, $N$ electrons fill the lowest $\vec k$ states, 2 per state. The filled region is a sphere in $k$-space with radius $$k_F = (3\pi^2n)^{1/3},\qquad n = N/V$$</div>
+    <div class="example"><span class="tagline">Worked example: derive it</span>
+      <div class="walk">
+        <div class="ln">Each allowed $\vec k$ takes up $\dfrac{(2\pi)^3}{V}$ of $k$-space (lesson 8.03, step 11)</div>
+        <div class="ln">Number of $\vec k$ values inside the sphere: $\dfrac{\tfrac43\pi k_F^3}{(2\pi)^3/V} = \dfrac{Vk_F^3}{6\pi^2}$</div>
+        <div class="ln">Two electrons each: $N = 2\cdot\dfrac{Vk_F^3}{6\pi^2} = \dfrac{Vk_F^3}{3\pi^2}$</div>
+        <div class="ln">Solve: $k_F^3 = 3\pi^2\dfrac NV = 3\pi^2n$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: sodium</span>
+      Sodium is BCC with $a = 4.23$ Å and 1 free electron per atom. Find $n$ and $k_F$.
+      <div class="hint">BCC has 2 atoms per cube (lesson 8.01).</div>
+      <div class="walk">
+        <div class="ln">$n = \dfrac{2}{a^3} = \dfrac{2}{(4.23\times10^{-10})^3} = \dfrac{2}{7.57\times10^{-29}} = 2.64\times10^{28}$ m⁻³</div>
+        <div class="ln">$3\pi^2n = 29.61\cdot2.64\times10^{28} = 7.82\times10^{29}$</div>
+        <div class="ln">$k_F = (7.82\times10^{29})^{1/3} \approx 9.2\times10^{9}$ m⁻¹</div>
+      </div>
+    </div>
+    <div class="remember">Fermi wavevector: $k_F = (3\pi^2n)^{1/3}$ (2 electrons per $\vec k$).</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Fermi energy, temperature, velocity">
+    <h2>Step 5 · Fermi energy, temperature and velocity</h2>
+    <div class="idea">From $k_F$: <br>• Fermi energy $E_F = \dfrac{\hbar^2k_F^2}{2m} = \dfrac{\hbar^2}{2m}(3\pi^2n)^{2/3}$ <br>• Fermi temperature $T_F = E_F/k_B$ <br>• Fermi velocity $v_F = \hbar k_F/m$</div>
+    <div class="example"><span class="tagline">Worked example: copper, $n = 8.47\times10^{28}$ m⁻³</span>
+      <div class="walk">
+        <div class="ln">$k_F = (3\pi^2\cdot8.47\times10^{28})^{1/3} = (2.508\times10^{30})^{1/3} = 1.36\times10^{10}$ m⁻¹</div>
+        <div class="ln">$E_F = \dfrac{(1.055\times10^{-34})^2\cdot(1.36\times10^{10})^2}{2\cdot9.11\times10^{-31}} = 1.13\times10^{-18}$ J $= 7.0$ eV</div>
+        <div class="ln">$T_F = \dfrac{1.13\times10^{-18}}{1.38\times10^{-23}} \approx 82\,000$ K <span class="why">far above any melting point</span></div>
+        <div class="ln">$v_F = \dfrac{1.055\times10^{-34}\cdot1.36\times10^{10}}{9.11\times10^{-31}} = 1.57\times10^{6}$ m/s</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: sodium, $k_F = 9.2\times10^{9}$ m⁻¹</span>
+      Find $E_F$ in eV. (Shortcut: $E_F$ scales as $k_F^2$.)
+      <div class="walk">
+        <div class="ln">$\dfrac{E_F(\text{Na})}{E_F(\text{Cu})} = \left(\dfrac{9.2}{13.6}\right)^2 = 0.458$</div>
+        <div class="ln">$E_F(\text{Na}) = 0.458\cdot7.0 \approx 3.2$ eV</div>
+      </div>
+    </div>
+    <div class="remember">$E_F = \frac{\hbar^2}{2m}(3\pi^2n)^{2/3}$ (a few eV); $T_F = E_F/k_B$ (~$10^4$–$10^5$ K); $v_F = \hbar k_F/m$ (~$10^6$ m/s).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Energy and pressure">
+    <h2>Step 6 · Total energy and degeneracy pressure</h2>
+    <div class="idea">Even at $T = 0$ the electrons have a lot of energy, and they push outward: <br>• average energy per electron $= \tfrac35E_F$, so $U_0 = \tfrac35NE_F$ <br>• pressure $P = \tfrac25nE_F \propto n^{5/3}$</div>
+    <div class="example"><span class="tagline">Worked example: why $n^{5/3}$</span>
+      <div class="walk">
+        <div class="ln">$E_F \propto n^{2/3} = (N/V)^{2/3}$, so $U_0 = \tfrac35NE_F \propto NV^{-2/3}$</div>
+        <div class="ln">$P = -\dfrac{\partial U_0}{\partial V} = -\left(-\tfrac23\right)\dfrac{U_0}{V} = \tfrac23\cdot\tfrac35\dfrac{NE_F}{V} = \tfrac25nE_F$</div>
+        <div class="ln">$nE_F \propto n\cdot n^{2/3} = n^{5/3}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Squeeze an electron gas so $n$ doubles. By what factor do $E_F$ and $P$ change?
+      <div class="walk">
+        <div class="ln">$E_F$: $2^{2/3} \approx 1.59$</div>
+        <div class="ln">$P$: $2^{5/3} \approx 3.17$ <span class="why">this degeneracy pressure is what holds up white dwarf stars</span></div>
+      </div>
+    </div>
+    <div class="remember">Free Fermi gas at $T = 0$: $U_0 = \frac35NE_F$, $P = \frac25nE_F \propto n^{5/3}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Density of states (3-D)">
+    <h2>Step 7 · Density of states in 3-D</h2>
+    <div class="idea">$D(E)\,dE$ = number of electron states between $E$ and $E + dE$. <br>In 3-D: $$D(E) = \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt E \ \propto\ \sqrt E$$ At the top of the sea: $D(E_F) = \dfrac{3N}{2E_F}$.</div>
+    <div class="example"><span class="tagline">Worked example: derive $D(E)$</span>
+      <div class="walk">
+        <div class="ln">States below energy $E$: put $k = \sqrt{2mE}/\hbar$ into $N = \dfrac{Vk^3}{3\pi^2}$ (step 4)</div>
+        <div class="ln">$N(E) = \dfrac{V}{3\pi^2}\left(\dfrac{2mE}{\hbar^2}\right)^{3/2}$</div>
+        <div class="ln">Differentiate: $D(E) = \dfrac{dN}{dE} = \dfrac{V}{3\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\cdot\dfrac32E^{1/2} = \dfrac{V}{2\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\sqrt E$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that $D(E_F) = \dfrac{3N}{2E_F}$.
+      <div class="hint">$N(E) \propto E^{3/2}$. What is $dN/dE$ divided by $N$?</div>
+      <div class="walk">
+        <div class="ln">$N(E) = cE^{3/2}$, so $D(E) = \tfrac32cE^{1/2} = \tfrac32\dfrac{N(E)}{E}$</div>
+        <div class="ln">At $E_F$, $N(E_F) = N$: $D(E_F) = \dfrac{3N}{2E_F}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">3-D free electrons: $D(E) \propto \sqrt E$, and $D(E_F) = 3N/(2E_F)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="DOS in any dimension">
+    <h2>Step 8 · Density of states in any dimension: $E^{d/s - 1}$</h2>
+    <div class="idea">If $E \propto k^s$ in $d$ dimensions: $$D(E) \propto E^{d/s - 1}$$ Free electrons ($s = 2$): <br>• 1-D: $E^{-1/2}$ <br>• 2-D: constant <br>• 3-D: $E^{1/2}$</div>
+    <div class="example"><span class="tagline">Worked example: where it comes from</span>
+      <div class="walk">
+        <div class="ln">Number of states with wavevector below $k$: $\propto k^d$ (a $d$-dimensional sphere)</div>
+        <div class="ln">$E \propto k^s$ means $k \propto E^{1/s}$, so $N(E) \propto E^{d/s}$</div>
+        <div class="ln">$D(E) = dN/dE \propto E^{d/s - 1}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Photons in 3-D ($E = \hbar ck$). &nbsp; (b) Free electrons in 2-D.
+      <div class="walk">
+        <div class="ln">(a) $d = 3$, $s = 1$: $D \propto E^{3 - 1} = E^2$ <span class="why">that $E^2$ gives Planck's $\nu^2$ factor</span></div>
+        <div class="ln">(b) $d = 2$, $s = 2$: $D \propto E^{0}$, a constant</div>
+      </div>
+    </div>
+    <div class="remember">$E \propto k^s$ in $d$ dimensions: $D(E) \propto E^{d/s - 1}$. Free electrons: 1-D $E^{-1/2}$, 2-D constant, 3-D $E^{1/2}$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Warm electrons: Fermi–Dirac">
+    <h2>Step 9 · At $T > 0$: only the edge of the sea moves</h2>
+    <div class="idea">At temperature $T$, $f(E)$ drops from 1 to 0 over a width of a few $kT$ around $\mu \approx E_F$. <br>Deep electrons can't move up: the states above them are full. <br>A useful symmetry: $f(\mu + x) + f(\mu - x) = 1$.</div>
+    <div class="example"><span class="tagline">Worked example: $E - \mu = kT\ln3$</span>
+      <div class="walk">
+        <div class="ln">$e^{(E - \mu)/kT} = e^{\ln3} = 3$</div>
+        <div class="ln">$f = \dfrac{1}{3 + 1} = \dfrac14$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $E - \mu = -kT\ln3$. &nbsp; (b) $E - \mu = 10kT$.
+      <div class="walk">
+        <div class="ln">(a) $e^{-\ln3} = \tfrac13$, so $f = \dfrac{1}{\tfrac13 + 1} = \dfrac34$. And $\tfrac14 + \tfrac34 = 1$ ✓ (the symmetry)</div>
+        <div class="ln">(b) $f = \dfrac{1}{e^{10} + 1} \approx 4.5\times10^{-5}$: practically empty</div>
+      </div>
+    </div>
+    <div class="remember">$f(\mu + x) + f(\mu - x) = 1$; $f$ changes only within a few $kT$ of $\mu$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Electron heat capacity">
+    <h2>Step 10 · Electron heat capacity: $C_{el} = \gamma T$</h2>
+    <div class="idea">Only a fraction $\sim T/T_F$ of the electrons are near the edge, and each gains $\sim kT$. Done carefully: $$C_{el} = \frac{\pi^2}{2}Nk\,\frac{T}{T_F} = \gamma T$$ Linear in $T$, and tiny at room temperature. That solves Drude's puzzle.</div>
+    <div class="example"><span class="tagline">Worked example: copper at 300 K ($T_F \approx 82\,000$ K)</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{C_{el}}{Nk} = \dfrac{\pi^2}{2}\cdot\dfrac{300}{82\,000} = 4.93\cdot0.00366 = 0.018$</div>
+        <div class="ln">Drude's classical guess: $\tfrac32 = 1.5$. The lattice: $3$ (Dulong–Petit)</div>
+        <div class="ln">So electrons add only about 0.6% to the total. ✓ What experiments see.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Rough picture: $N\dfrac{T}{T_F}$ electrons each get $\sim kT$. Show that this gives $C \propto T$.
+      <div class="walk">
+        <div class="ln">Extra energy $\approx N\dfrac{T}{T_F}\cdot kT = \dfrac{Nk}{T_F}T^2$</div>
+        <div class="ln">$C = \dfrac{dU}{dT} \approx \dfrac{2Nk}{T_F}T \propto T$ ✓ (the exact number $\pi^2/2$ replaces 2)</div>
+      </div>
+    </div>
+    <div class="remember">Electron heat capacity: $C_{el} = \frac{\pi^2}{2}Nk\,(T/T_F) = \gamma T$, linear in $T$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Metals at low T: γT + βT³">
+    <h2>Step 11 · A metal at low temperature: $C = \gamma T + \beta T^3$</h2>
+    <div class="idea">A metal has both electrons ($\gamma T$) and phonons ($\beta T^3$, lesson 8.03). <br>Plot $C/T$ against $T^2$: $\ \dfrac CT = \gamma + \beta T^2$, a straight line. <br>The intercept gives $\gamma$; the slope gives $\beta$. <br>At low enough $T$ the electrons win, because $T$ falls more slowly than $T^3$.</div>
+    <div class="example"><span class="tagline">Worked example: $\gamma = 0.7$ mJ mol⁻¹ K⁻², $\beta = 0.05$ mJ mol⁻¹ K⁻⁴</span>
+      <div class="walk">
+        <div class="ln">The two are equal when $\gamma T = \beta T^3$, i.e. $T^2 = \gamma/\beta = 0.7/0.05 = 14$</div>
+        <div class="ln">$T = \sqrt{14} \approx 3.7$ K. Below this, electrons dominate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A plot of $C/T$ against $T^2$ has intercept $1.0$ mJ mol⁻¹ K⁻² and slope $0.04$ mJ mol⁻¹ K⁻⁴. Find $\gamma$, $\beta$, and the crossover temperature.
+      <div class="walk">
+        <div class="ln">$\gamma = 1.0$ mJ mol⁻¹ K⁻² (intercept), $\beta = 0.04$ mJ mol⁻¹ K⁻⁴ (slope)</div>
+        <div class="ln">$T^2 = 1.0/0.04 = 25$, so $T = 5$ K</div>
+      </div>
+    </div>
+    <div class="remember">Metal at low $T$: $C = \gamma T + \beta T^3$; plot $C/T$ vs $T^2$ (intercept $\gamma$, slope $\beta$).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Hall effect">
+    <h2>Step 12 · The Hall effect: counting carriers</h2>
+    <div class="idea">Current $I$ along a strip (thickness $t$), field $B$ across it. The magnetic force pushes carriers to one side, building a voltage $$V_H = \frac{IB}{nqt},\qquad R_H = \frac{1}{nq}$$ The sign of $R_H$ tells you the carrier: negative for electrons, positive for holes.</div>
+    <div class="example"><span class="tagline">Worked example: derive it</span>
+      <div class="walk">
+        <div class="ln">Steady state: the sideways electric force cancels the magnetic one: $qE_H = qvB$, so $E_H = vB$</div>
+        <div class="ln">Current $I = nqv\cdot(\text{width } w)(\text{thickness } t)$, so $v = \dfrac{I}{nqwt}$</div>
+        <div class="ln">$V_H = E_Hw = vBw = \dfrac{IB}{nqt}$ <span class="why">the width cancels</span></div>
+        <div class="ln">Copper: $R_H = -\dfrac{1}{8.47\times10^{28}\cdot1.60\times10^{-19}} = -7.4\times10^{-11}$ m³/C</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A semiconductor strip: $n = 10^{22}$ m⁻³ electrons, $t = 0.1$ mm, $I = 2$ mA, $B = 0.5$ T. Find $V_H$.
+      <div class="walk">
+        <div class="ln">$nqt = 10^{22}\cdot1.6\times10^{-19}\cdot10^{-4} = 0.16$</div>
+        <div class="ln">$V_H = \dfrac{2\times10^{-3}\cdot0.5}{0.16} = \dfrac{10^{-3}}{0.16} = 6.25$ mV</div>
+        <div class="ln">Much bigger than in copper: fewer carriers, bigger Hall voltage. That's why Hall sensors use semiconductors.</div>
+      </div>
+    </div>
+    <div class="remember">Hall: $V_H = IB/(nqt)$, $R_H = 1/(nq)$ (negative for electrons). Fewer carriers → bigger $V_H$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Wiedemann–Franz law">
+    <h2>Step 13 · Wiedemann–Franz: heat and charge travel together</h2>
+    <div class="idea">In a metal the same electrons carry heat and charge. So their ratio is universal: $$\frac{\kappa}{\sigma T} = L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 = 2.44\times10^{-8}\ \text{W}\,\Omega\,\text{K}^{-2}$$ ($L$ is the Lorenz number.)</div>
+    <div class="example"><span class="tagline">Worked example: copper at 300 K, $\sigma = 5.9\times10^7$ S/m</span>
+      <div class="walk">
+        <div class="ln">$\kappa = L\sigma T = 2.44\times10^{-8}\cdot5.9\times10^{7}\cdot300$</div>
+        <div class="ln">$= 1.44\cdot300 \approx 432$ W m⁻¹ K⁻¹ <span class="why">measured: 401 ✓</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A metal at 300 K has $\kappa = 73$ W m⁻¹ K⁻¹. Estimate its conductivity $\sigma$.
+      <div class="walk">
+        <div class="ln">$\sigma = \dfrac{\kappa}{LT} = \dfrac{73}{2.44\times10^{-8}\cdot300} = \dfrac{73}{7.32\times10^{-6}}$</div>
+        <div class="ln">$\approx 1.0\times10^{7}$ S/m <span class="why">about right for iron</span></div>
+      </div>
+    </div>
+    <div class="remember">Wiedemann–Franz: $\kappa/(\sigma T) = L = \frac{\pi^2}{3}(k_B/e)^2 \approx 2.44\times10^{-8}$ W Ω K⁻².</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="AC Drude & plasma frequency">
+    <h2>Step 14 · Fast fields: plasma frequency and kinetic inductance</h2>
+    <div class="idea">At frequency $\omega$: $\ \sigma(\omega) = \dfrac{\sigma_0}{1 - i\omega\tau}$. <br>• When $\omega\tau \gg 1$, the electrons' <b>inertia</b> dominates. The current lags the field, like an inductor. <br>• Light below the <b>plasma frequency</b> $\omega_p = \sqrt{\dfrac{ne^2}{\varepsilon_0m}}$ is reflected; above it the metal turns transparent.</div>
+    <div class="example"><span class="tagline">Worked example: copper</span>
+      <div class="walk">
+        <div class="ln">$\omega_p^2 = \dfrac{8.47\times10^{28}\cdot2.56\times10^{-38}}{8.85\times10^{-12}\cdot9.11\times10^{-31}} = \dfrac{2.17\times10^{-9}}{8.06\times10^{-42}} = 2.69\times10^{32}$</div>
+        <div class="ln">$\omega_p = 1.64\times10^{16}$ s⁻¹</div>
+        <div class="ln">Wavelength $\lambda_p = \dfrac{2\pi c}{\omega_p} = \dfrac{1.88\times10^{9}}{1.64\times10^{16}} \approx 115$ nm, in the ultraviolet. So metals reflect all visible light: they are shiny.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Sodium has $n = 2.65\times10^{28}$ m⁻³, about $\tfrac13$ of copper's. Estimate $\lambda_p$.
+      <div class="hint">$\omega_p \propto \sqrt n$, so $\lambda_p \propto 1/\sqrt n$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{\lambda_p(\text{Na})}{\lambda_p(\text{Cu})} = \sqrt{\dfrac{8.47}{2.65}} = \sqrt{3.20} = 1.79$</div>
+        <div class="ln">$\lambda_p \approx 1.79\cdot115 \approx 205$ nm <span class="why">measured: sodium turns transparent near 210 nm ✓</span></div>
+      </div>
+    </div>
+    <div class="remember">AC Drude: $\sigma(\omega) = \sigma_0/(1 - i\omega\tau)$. Plasma frequency $\omega_p = \sqrt{ne^2/\varepsilon_0m}$: reflect below, transparent above.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Exam lens: the Fermi gas">
+    <h2>Step 15 · Exam lens (1): the Fermi gas</h2>
+    <div class="try"><span class="tagline">📝 Dec 2012 · Part C · Q72</span>
+      A monovalent metal with an FCC structure; the cube's volume is $a^3$. The radius of the Fermi sphere is: &nbsp; (A) $\left(\frac{12\pi^2}{a^3}\right)^{1/3}$ &nbsp; (B) $\left(\frac{3\pi^2}{a^3}\right)^{1/3}$ &nbsp; (C) $\left(\frac{\pi^2}{a^3}\right)^{1/3}$ &nbsp; (D) $\frac1a$
+      <div class="walk">
+        <div class="ln">FCC: 4 atoms per cube, 1 electron each: $n = \dfrac{4}{a^3}$</div>
+        <div class="ln">$k_F = (3\pi^2n)^{1/3} = \left(\dfrac{3\pi^2\cdot4}{a^3}\right)^{1/3} = \left(\dfrac{12\pi^2}{a^3}\right)^{1/3}$</div>
+        <div class="ln"><b>(A)</b> ✓ (book: A). Trap: (B) forgets the 4 atoms per cube.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2014 · Part C · Q46</span>
+      At $T = 0$ the pressure of a 3-D non-relativistic free Fermi gas depends on the density $n$ as: &nbsp; (A) $n^{5/3}$ &nbsp; (B) $n^{1/3}$ &nbsp; (C) $n^{2/3}$ &nbsp; (D) $n^{4/3}$
+      <div class="walk">
+        <div class="ln">Step 6: $P = \tfrac25nE_F$, and $E_F \propto n^{2/3}$</div>
+        <div class="ln">$P \propto n\cdot n^{2/3} = n^{5/3}$. <b>(A)</b> ✓ (book: A). Trap: (C) is $E_F$, not $P$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 2012 · Q39</span>
+      Non-interacting particles in $d$ dimensions with $\varepsilon = Ak^s$. The density of states $N(\varepsilon)$ is proportional to: &nbsp; (A) $\varepsilon^{s/d - 1}$ &nbsp; (B) $\varepsilon^{d/s + 1}$ &nbsp; (C) $\varepsilon^{d/s - 1}$ &nbsp; (D) $\varepsilon^{s/d + 1}$
+      <div class="walk">
+        <div class="ln">Step 8: $N(\varepsilon) \propto \varepsilon^{d/s - 1}$. <b>(C)</b> ✓ (book: C)</div>
+        <div class="ln">Check: $d = 3$, $s = 2$ gives $\varepsilon^{1/2}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2013 · Part C · Q73</span>
+      A 2-D electron system has $E = u\hbar k$. The density of states $D(E)$ goes as: &nbsp; (A) $1/\sqrt E$ &nbsp; (B) $\sqrt E$ &nbsp; (C) $E$ &nbsp; (D) constant
+      <div class="walk">
+        <div class="ln">$d = 2$, $s = 1$: $D \propto E^{2/1 - 1} = E$. <b>(C)</b> ✓ (book: C)</div>
+        <div class="ln">Trap: (D) is right for ordinary 2-D electrons ($s = 2$), not for this linear (graphene-like) one.</div>
+      </div>
+    </div>
+    <div class="remember">Monovalent FCC: $n = 4/a^3$, so $k_F = (12\pi^2/a^3)^{1/3}$. Check atoms per cube before using $(3\pi^2n)^{1/3}$.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Exam lens: transport">
+    <h2>Step 16 · Exam lens (2): Hall effect and Drude</h2>
+    <div class="try"><span class="tagline">📝 Dec 2012 · Part C · Q64</span>
+      A Hall sensor: Si film $1$ μm thick, sensitivity $500$ mV/T at a current of $1$ mA. The carrier density should be: &nbsp; (A) $1.25\times10^{26}$ &nbsp; (B) $1.25\times10^{22}$ &nbsp; (C) $4.1\times10^{21}$ &nbsp; (D) $4.1\times10^{20}$ m⁻³
+      <div class="walk">
+        <div class="ln">Sensitivity $= \dfrac{V_H}{B} = \dfrac{I}{nqt}$ (step 12)</div>
+        <div class="ln">$n = \dfrac{I}{qt\cdot(V_H/B)} = \dfrac{10^{-3}}{1.6\times10^{-19}\cdot10^{-6}\cdot0.5}$</div>
+        <div class="ln">Denominator: $1.6\times10^{-19}\cdot10^{-6}\cdot0.5 = 8\times10^{-26}$. So $n = \dfrac{10^{-3}}{8\times10^{-26}} = 1.25\times10^{22}$ m⁻³</div>
+        <div class="ln"><b>(B)</b> ✓ (book: B)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2013 · Part C · Q66</span>
+      From the frequency-dependent Drude formula, the kinetic inductance of a wire (length $l$, area $A$, electron density $n$, mass $m$) is: &nbsp; (A) $\frac{mA}{ne^2l}$ &nbsp; (B) zero &nbsp; (C) $\frac{ml}{ne^2A}$ &nbsp; (D) $\frac{m\sqrt A}{ne^2l^2}$
+      <div class="hint">Resistance is $R = \dfrac{l}{\sigma A}$. Put in $\sigma(\omega)$ and look for a term $-i\omega L$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{\sigma(\omega)} = \dfrac{1 - i\omega\tau}{\sigma_0} = \dfrac{m}{ne^2\tau} - i\omega\dfrac{m}{ne^2}$ <span class="why">using $\sigma_0 = ne^2\tau/m$</span></div>
+        <div class="ln">Impedance $Z = \dfrac{l}{\sigma A} = \dfrac{ml}{ne^2\tau A} - i\omega\dfrac{ml}{ne^2A}$</div>
+        <div class="ln">The first term is the ordinary resistance. The second has the form of an inductor, $-i\omega L$ (in the $e^{-i\omega t}$ convention)</div>
+        <div class="ln">$L = \dfrac{ml}{ne^2A}$. <b>(C)</b> ✓ (book: C). Check: longer and thinner wire → more inductance, like resistance ✓</div>
+      </div>
+    </div>
+    <div class="remember">Kinetic inductance of a wire: $L = \dfrac{ml}{ne^2A}$ (electron inertia, from $\sigma(\omega)$).</div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 17 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How does $E_F$ depend on $n$? &nbsp; (2) The sign of the Hall coefficient for holes?
+      <div class="walk">
+        <div class="ln">(1) $E_F \propto n^{2/3}$</div>
+        <div class="ln">(2) Positive</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A divalent metal with a BCC structure (cube side $a$). Find $k_F$. &nbsp; (4) Two metals have electron densities in the ratio $8 : 1$. Ratio of their Fermi energies?
+      <div class="walk">
+        <div class="ln">(3) 2 atoms × 2 electrons $= 4$ per cube: $n = 4/a^3$, so $k_F = (12\pi^2/a^3)^{1/3}$</div>
+        <div class="ln">(4) $8^{2/3} = 4$, so $4 : 1$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Show that the average energy of an electron at $T = 0$ is $\tfrac35E_F$.
+      <div class="walk">
+        <div class="ln">$\langle E\rangle = \dfrac{\int_0^{E_F}E\,D(E)\,dE}{\int_0^{E_F}D(E)\,dE}$, with $D \propto E^{1/2}$</div>
+        <div class="ln">Top: $\int_0^{E_F}E^{3/2}dE = \tfrac25E_F^{5/2}$. Bottom: $\int_0^{E_F}E^{1/2}dE = \tfrac23E_F^{3/2}$</div>
+        <div class="ln">$\langle E\rangle = \dfrac{\tfrac25E_F^{5/2}}{\tfrac23E_F^{3/2}} = \dfrac{2}{5}\cdot\dfrac{3}{2}E_F = \dfrac35E_F$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 18 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 18 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why don't metal electrons add $\tfrac32Nk$ to the heat capacity?</li>
+      <li>What does the sign of the Hall voltage tell you?</li>
+      <li>Why does $k_F$ depend only on the electron density?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Pauli: the states just above most electrons are already full. Only those within $\sim kT$ of $E_F$ (a fraction $T/T_F$) can absorb heat, so $C_{el} \propto T$ and is tiny.</div>
+        <div class="ln">2. Whether the charge carriers are negative (electrons) or positive (holes).</div>
+        <div class="ln">3. Each electron needs its own $k$-state (two per $\vec k$). The states are spread evenly in $k$-space, so the sphere's size depends only on how many electrons per volume.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Fermi energy, Hall effect, Drude, and density-of-states powers).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 8.04 complete</h2>
+    <p>You can now use Drude's model, fill the Fermi sphere, find $E_F$, $T_F$ and $v_F$, explain the tiny electron heat capacity, and use the Hall effect and Wiedemann–Franz law. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo steps 15–16 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
