@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Free particle, wells, barriers &amp; tunnelling · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Free particle, wells, barriers &amp; tunnelling</h1>
+  <p class="meta">Module 4 · Lesson 04 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ How the Sun cheats</h2>
+    <p>The Sun's core is hot: about 15 million kelvin. Hot, but not hot enough.</p>
+    <p>Two protons repel each other. To touch and fuse, they must climb an electric "hill" about a thousand times taller than their typical thermal energy. Classically, almost none make it. The Sun should be dark.</p>
+    <p>In 1928 George Gamow saw the way out. A quantum particle doesn't have to climb the hill. It can <b>tunnel</b> through it. The chance is tiny, but the Sun has a lot of protons. Gamow used the same idea that year to explain alpha decay.</p>
+    <div class="idea">A quantum particle can cross a barrier taller than its energy. The chance falls off like $e^{-2\kappa a}$: exponentially in the barrier's width $a$.</div>
+    <p>Today the same effect runs the scanning tunnelling microscope, flash memory and the tunnel diode. In this lesson we build it from scratch: free waves, steps, barriers, the delta well and the finite well.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) Solve $\psi'' = -k^2\psi$. Then solve $\psi'' = +\kappa^2\psi$. <br>
+      (2) Which way does $e^{i(kx - \omega t)}$ move? <br>
+      (3) $|3 + 4i|^2$? And $\left|\dfrac{1 - i}{1 + i}\right|^2$? <br>
+      (4) $\sinh x$ for large $x$? <br>
+      (5) Where $V$ jumps by a finite amount, which of $\psi$ and $\psi'$ stay continuous?
+      <div class="walk">
+        <div class="ln">(1) $e^{\pm ikx}$ (waves). $\ e^{\pm\kappa x}$ (growth and decay).</div>
+        <div class="ln">(2) $+x$: the phase is constant where $x = (\omega/k)t$, which moves right.</div>
+        <div class="ln">(3) $3^2 + 4^2 = 9 + 16 = 25$. $\ |1 - i|^2 = 2$ and $|1 + i|^2 = 2$, so the ratio is $1$.</div>
+        <div class="ln">(4) $\sinh x = \tfrac12(e^x - e^{-x}) \approx \tfrac12e^x$</div>
+        <div class="ln">(5) Both. ($\psi'$ only kinks where $V$ is infinite, as at a delta spike or a hard wall.)</div>
+      </div>
+    </div>
+    <div class="remember">$\psi'' = -k^2\psi$ gives waves $e^{\pm ikx}$. $\ \psi'' = +\kappa^2\psi$ gives $e^{\pm\kappa x}$. Where $V$ is finite, $\psi$ and $\psi'$ are both continuous.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Bound vs scattering states">
+    <h2>Step 3 · Bound states vs scattering states</h2>
+    <div class="idea">Compare $E$ with the potential far away, at $x \to \pm\infty$. <br>• $E$ below $V$ on <b>both</b> sides: the particle is trapped. These are <b>bound states</b>: discrete energies, normalisable $\psi$. <br>• $E$ above $V$ on <b>either</b> side: the particle can escape to infinity. These are <b>scattering states</b>: any energy, $\psi$ not normalisable.</div>
+    <div class="example"><span class="tagline">Worked example: the finite well, $V = -V_0$ for $|x| &lt; a$, $V = 0$ outside</span>
+      <div class="walk">
+        <div class="ln">Far away, $V = 0$ on both sides.</div>
+        <div class="ln">$-V_0 &lt; E &lt; 0$: below 0 on both sides, so <b>bound</b> (a few discrete levels).</div>
+        <div class="ln">$E &gt; 0$: above 0, so <b>scattering</b> (any energy).</div>
+        <div class="ln">$E &lt; -V_0$: impossible. $E$ must be above the lowest point of $V$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify. (a) The harmonic oscillator. (b) A step: $V = 0$ for $x &lt; 0$, $V = V_0$ for $x &gt; 0$, with $E = \tfrac12V_0$.
+      <div class="hint">For (b), look at the left side.</div>
+      <div class="walk">
+        <div class="ln">(a) $V \to \infty$ on both sides. Every $E$ is below that, so all states are bound (discrete $E_n$).</div>
+        <div class="ln">(b) On the left, $E = \tfrac12V_0 &gt; 0 = V(-\infty)$. The particle can run off to $-\infty$, so this is a <b>scattering</b> state, even though it can never get through to the right.</div>
+      </div>
+    </div>
+    <div class="remember">Bound state: $E$ below $V(-\infty)$ and below $V(+\infty)$ (discrete, normalisable). Scattering state: $E$ above $V$ at either infinity (continuous $E$).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The free particle">
+    <h2>Step 4 · The free particle and wave packets</h2>
+    <div class="idea">With $V = 0$: $\ \psi = Ae^{ikx}$, $\ E = \dfrac{\hbar^2k^2}{2m}$, for any $k$. <br>A plane wave can't be normalised. A real particle is a <b>packet</b>: a sum of many $k$'s. <br>• The ripples move at the <b>phase velocity</b> $v_p = \omega/k$. <br>• The packet moves at the <b>group velocity</b> $v_g = d\omega/dk$.</div>
+    <div class="example"><span class="tagline">Worked example: $v_p$ and $v_g$ for a free particle</span>
+      <div class="walk">
+        <div class="ln">$\hbar\omega = E = \dfrac{\hbar^2k^2}{2m}$, so $\omega = \dfrac{\hbar k^2}{2m}$</div>
+        <div class="ln">$v_p = \dfrac{\omega}{k} = \dfrac{\hbar k}{2m}$</div>
+        <div class="ln">$v_g = \dfrac{d\omega}{dk} = \dfrac{2\hbar k}{2m} = \dfrac{\hbar k}{m}$</div>
+        <div class="ln">Classical speed: $v = \dfrac pm = \dfrac{\hbar k}{m}$. It matches $v_g$ ✓</div>
+        <div class="ln">So $v_g = 2v_p$. The packet moves at the classical speed. The ripples inside move at half that.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Deep-water waves have $\omega = \sqrt{gk}$. Find $v_p$, $v_g$ and their ratio.
+      <div class="walk">
+        <div class="ln">$v_p = \dfrac{\sqrt{gk}}{k} = \sqrt{\dfrac gk}$</div>
+        <div class="ln">$v_g = \dfrac{d}{dk}(gk)^{1/2} = \dfrac12(gk)^{-1/2}\cdot g = \dfrac12\sqrt{\dfrac gk}$</div>
+        <div class="ln">$v_g = \tfrac12v_p$. (Watch a boat's wake: the crests run through the group and vanish at its front.)</div>
+      </div>
+    </div>
+    <div class="remember">Free particle: $E = \hbar^2k^2/2m$ for any $k$ (continuous). $v_{\text{group}} = \hbar k/m$ = classical speed = $2v_{\text{phase}}$. Plane waves aren't normalisable; real particles are packets.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Probability current, R and T">
+    <h2>Step 5 · Counting particles: current, $R$ and $T$</h2>
+    <div class="idea">From lesson 4.01, the probability current is $$J = \frac{\hbar}{m}\,\text{Im}\left(\psi^*\frac{d\psi}{dx}\right)$$ For a plane wave $Ae^{ikx}$: $\ J = \dfrac{\hbar k}{m}|A|^2$ = density × speed. <br>Send in $Ae^{ikx}$. Get back $Be^{-ikx}$. Get through $Fe^{ik'x}$. Then $$R = \frac{|B|^2}{|A|^2},\qquad T = \frac{k'}{k}\cdot\frac{|F|^2}{|A|^2}$$ The factor $k'/k$ matters when the far side has a different speed.</div>
+    <div class="example"><span class="tagline">Worked example: $J$ for $\psi = Ae^{ikx} + Be^{-ikx}$</span>
+      <div class="walk">
+        <div class="ln">$\psi' = ik\left(Ae^{ikx} - Be^{-ikx}\right)$</div>
+        <div class="ln">$\psi^*\psi' = ik\left(A^*e^{-ikx} + B^*e^{ikx}\right)\left(Ae^{ikx} - Be^{-ikx}\right)$</div>
+        <div class="ln">Multiply out: $\ ik\left(|A|^2 - |B|^2 - A^*Be^{-2ikx} + AB^*e^{2ikx}\right)$</div>
+        <div class="ln">The last two terms are $w^* - w$ with $w = A^*Be^{-2ikx}$: purely imaginary. Times $ik$, they become real. So they drop out of Im.</div>
+        <div class="ln">$\text{Im}(\psi^*\psi') = k\left(|A|^2 - |B|^2\right)$, so $J = \dfrac{\hbar k}{m}\left(|A|^2 - |B|^2\right)$</div>
+        <div class="ln">Incoming flow minus reflected flow. No mixing between them.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $J$ for a decaying wave $\psi = Ce^{-\kappa x}$ with $C$ real.
+      <div class="walk">
+        <div class="ln">$\psi' = -\kappa Ce^{-\kappa x}$</div>
+        <div class="ln">$\psi^*\psi' = -\kappa C^2e^{-2\kappa x}$: real.</div>
+        <div class="ln">Im of a real number is 0, so $J = 0$. A decaying wave carries no current.</div>
+      </div>
+    </div>
+    <div class="remember">$J = \frac{\hbar}{m}\text{Im}(\psi^*\psi')$. $\ Ae^{ikx}$ carries $\frac{\hbar k}{m}|A|^2$; a real decaying exponential carries none. $\ T = \frac{k'}{k}\left|\frac FA\right|^2$ when the far side has a different $k$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="The step, E > V₀">
+    <h2>Step 6 · The potential step with $E &gt; V_0$</h2>
+    <div class="idea">$V = 0$ for $x &lt; 0$ and $V = V_0$ for $x &gt; 0$. With $E &gt; V_0$ the particle has enough energy to go over. Quantum mechanics still reflects part of it: $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2,\qquad T = \frac{4k_1k_2}{(k_1 + k_2)^2}$$ where $k_1 = \dfrac{\sqrt{2mE}}{\hbar}$ and $k_2 = \dfrac{\sqrt{2m(E - V_0)}}{\hbar}$.</div>
+    <div class="example"><span class="tagline">Worked example: derive $R$ and $T$, then use $E = \tfrac43V_0$</span>
+      <div class="walk">
+        <div class="ln">Left: $\psi = Ae^{ik_1x} + Be^{-ik_1x}$. $\ $ Right: $\psi = Ce^{ik_2x}$ (nothing comes back from $+\infty$).</div>
+        <div class="ln">$\psi$ continuous at 0: $\ A + B = C$</div>
+        <div class="ln">$\psi'$ continuous at 0: $\ ik_1(A - B) = ik_2C$, so $k_1(A - B) = k_2C$</div>
+        <div class="ln">Put $C = A + B$ in: $\ k_1A - k_1B = k_2A + k_2B$, so $B = \dfrac{k_1 - k_2}{k_1 + k_2}A$</div>
+        <div class="ln">$C = A + B = \dfrac{(k_1 + k_2) + (k_1 - k_2)}{k_1 + k_2}A = \dfrac{2k_1}{k_1 + k_2}A$</div>
+        <div class="ln">$T = \dfrac{k_2}{k_1}\cdot\dfrac{4k_1^2}{(k_1 + k_2)^2} = \dfrac{4k_1k_2}{(k_1 + k_2)^2}$</div>
+        <div class="ln">Now $E = \tfrac43V_0$: $\ \dfrac{k_2}{k_1} = \sqrt{\dfrac{E - V_0}{E}} = \sqrt{\dfrac{1/3}{4/3}} = \sqrt{\dfrac14} = \dfrac12$. Take $k_1 = 2$, $k_2 = 1$.</div>
+        <div class="ln">$R = \left(\dfrac{2 - 1}{2 + 1}\right)^2 = \dfrac19$. $\ T = \dfrac{4\cdot2\cdot1}{3^2} = \dfrac89$. Check: $\tfrac19 + \tfrac89 = 1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn (Griffiths Problem 2.35)</span>
+      A <b>cliff</b>: $V = 0$ for $x &lt; 0$ and $V = -V_0$ for $x &gt; 0$. The particle comes in from the left with $E = \tfrac13V_0$. Find $R$.
+      <div class="hint">Same formulas. Now $k_2 = \sqrt{2m(E + V_0)}/\hbar$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{k_2}{k_1} = \sqrt{\dfrac{E + V_0}{E}} = \sqrt{\dfrac{1/3 + 1}{1/3}} = \sqrt{4} = 2$. Take $k_1 = 1$, $k_2 = 2$.</div>
+        <div class="ln">$R = \left(\dfrac{1 - 2}{1 + 2}\right)^2 = \dfrac19$</div>
+        <div class="ln">The same as the step up! The formula is symmetric in $k_1 \leftrightarrow k_2$. One particle in nine bounces back off a cliff.</div>
+      </div>
+    </div>
+    <div class="remember">Step with $E &gt; V_0$: $R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$, $T = \frac{4k_1k_2}{(k_1 + k_2)^2}$. Symmetric in $k_1 \leftrightarrow k_2$: a step down reflects as much as a step up.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The step, E < V₀">
+    <h2>Step 7 · The step with $E &lt; V_0$: total reflection, with a leak</h2>
+    <div class="idea">Now the right side has $\psi'' = \kappa^2\psi$ with $$\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$$ The growing solution blows up, so $\psi = Ce^{-\kappa x}$. <br>• $R = 1$: everything comes back. <br>• But $\psi$ is not zero inside the wall. It leaks in a distance about $1/\kappa$.</div>
+    <div class="example"><span class="tagline">Worked example: (a) show $R = 1$; (b) $1/\kappa$ for an electron with $V_0 - E = 1$ eV</span>
+      <div class="walk">
+        <div class="ln">(a) $\psi$ continuous: $A + B = C$. $\ \psi'$ continuous: $ik(A - B) = -\kappa C$</div>
+        <div class="ln">Substitute: $ikA - ikB = -\kappa A - \kappa B$, so $A(ik + \kappa) = B(ik - \kappa)$</div>
+        <div class="ln">$\dfrac BA = \dfrac{\kappa + ik}{-\kappa + ik}$. Both have modulus $\sqrt{\kappa^2 + k^2}$, so $R = |B/A|^2 = 1$ ✓</div>
+        <div class="ln">(b) $2m\Delta E = 2\cdot9.11\times10^{-31}\cdot1.602\times10^{-19} = 2.92\times10^{-49}$</div>
+        <div class="ln">$\sqrt{2.92\times10^{-49}} = 5.40\times10^{-25}$. Divide by $\hbar = 1.055\times10^{-34}$: $\ \kappa = 5.12\times10^{9}$ m$^{-1}$ $= 5.12$ nm$^{-1}$</div>
+        <div class="ln">$1/\kappa = 1/5.12 = 0.195$ nm: about two atom-widths. Handy rule for an electron: $\kappa \approx 5.12\ \text{nm}^{-1}\times\sqrt{\Delta E/\text{eV}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Electron with $V_0 - E = 4$ eV: $\kappa$ and $1/\kappa$? (b) The same for a proton ($m_p = 1836\,m_e$).
+      <div class="hint">$\kappa \propto \sqrt{m\,\Delta E}$.</div>
+      <div class="walk">
+        <div class="ln">(a) $\kappa = 5.12\cdot\sqrt4 = 5.12\cdot2 = 10.2$ nm$^{-1}$. $\ 1/\kappa = 0.098$ nm.</div>
+        <div class="ln">(b) $\sqrt{1836} = 42.8$. $\ \kappa = 10.2\cdot42.8 = 439$ nm$^{-1}$. $\ 1/\kappa = 0.0023$ nm: almost no leak.</div>
+      </div>
+    </div>
+    <div class="remember">Step with $E &lt; V_0$: $R = 1$ exactly, yet $\psi$ leaks in as $e^{-\kappa x}$, $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. Electron: $\kappa \approx 5.12$ nm$^{-1} \times \sqrt{\Delta E/\text{eV}}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="The barrier: tunnelling">
+    <h2>Step 8 · The square barrier: tunnelling</h2>
+    <div class="idea">A barrier of height $V_0$ and width $a$. With $E &lt; V_0$, the leak from step 7 reaches the far side, so some of the wave gets out. Exactly: $$\frac1T = 1 + \frac{V_0^2\sinh^2(\kappa a)}{4E(V_0 - E)}$$ For a thick barrier ($\kappa a \gg 1$): $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa a}$$ (Griffiths writes the width as $2a$. Here it's $a$.)</div>
+    <svg viewBox="0 0 520 172" style="max-width:560px;width:100%;display:block;margin:.6rem auto" aria-label="A wave hits a square barrier, decays inside it and leaves with a small amplitude">
+      <rect x="230" y="40" width="60" height="90" fill="#4aa3ff" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="10" y1="130" x2="510" y2="130" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="10" y1="90" x2="510" y2="90" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+      <g fill="none" stroke="#4aa3ff" stroke-width="2">
+        <polyline points="35,90.0 38,82.3 41,75.3 44,69.8 47,66.2 50,65.0 53,66.2 56,69.8 59,75.3 62,82.3 65,90.0 68,97.7 71,104.7 74,110.2 77,113.8 80,115.0 83,113.8 86,110.2 89,104.7 92,97.7 95,90.0 98,82.3 101,75.3 104,69.8 107,66.2 110,65.0 113,66.2 116,69.8 119,75.3 122,82.3 125,90.0 128,97.7 131,104.7 134,110.2 137,113.8 140,115.0 143,113.8 146,110.2 149,104.7 152,97.7 155,90.0 158,82.3 161,75.3 164,69.8 167,66.2 170,65.0 173,66.2 176,69.8 179,75.3 182,82.3 185,90.0 188,97.7 191,104.7 194,110.2 197,113.8 200,115.0 203,113.8 206,110.2 209,104.7 212,97.7 215,90.0 218,82.3 221,75.3 224,69.8 227,66.2 230,65.0"/>
+        <polyline points="230,65.0 233,66.9 236,68.7 239,70.4 242,71.9 245,73.3 248,74.6 251,75.8 254,76.9 257,77.9 260,78.8 263,79.7 266,80.5 269,81.2 272,81.9 275,82.5 278,83.1 281,83.6 284,84.1 287,84.6 290,85.0"/>
+        <polyline points="290,85.0 293,85.2 296,86.0 299,87.1 302,88.5 305,90.0 308,91.5 311,92.9 314,94.0 317,94.8 320,95.0 323,94.8 326,94.0 329,92.9 332,91.5 335,90.0 338,88.5 341,87.1 344,86.0 347,85.2 350,85.0 353,85.2 356,86.0 359,87.1 362,88.5 365,90.0 368,91.5 371,92.9 374,94.0 377,94.8 380,95.0 383,94.8 386,94.0 389,92.9 392,91.5 395,90.0 398,88.5 401,87.1 404,86.0 407,85.2 410,85.0 413,85.2 416,86.0 419,87.1 422,88.5 425,90.0 428,91.5 431,92.9 434,94.0 437,94.8 440,95.0 443,94.8 446,94.0 449,92.9 452,91.5 455,90.0 458,88.5 461,87.1 464,86.0 467,85.2 470,85.0 473,85.2 476,86.0 479,87.1 482,88.5 485,90.0 488,91.5 491,92.9 494,94.0 497,94.8 500,95.0"/>
+      </g>
+      <g fill="currentColor" font-size="15" text-anchor="middle">
+        <text x="260" y="30">V₀ (width a)</text>
+        <text x="14" y="84" text-anchor="start" font-size="13">E</text>
+        <text x="130" y="160">in + reflected</text>
+        <text x="260" y="160">e^(−κx)</text>
+        <text x="400" y="160">transmitted (small)</text>
+      </g>
+    </svg>
+    <div class="example"><span class="tagline">Worked example: electron, $E = 1$ eV, $V_0 = 5$ eV, $a = 0.5$ nm</span>
+      <div class="walk">
+        <div class="ln">$V_0 - E = 4$ eV, so $\kappa = 5.12\cdot\sqrt4 = 10.25$ nm$^{-1}$</div>
+        <div class="ln">$\kappa a = 10.25\cdot0.5 = 5.12$: thick, so use the approximation. $\ 2\kappa a = 10.25$</div>
+        <div class="ln">$e^{-10.25} = 3.55\times10^{-5}$</div>
+        <div class="ln">Prefactor: $\dfrac{16\cdot1\cdot4}{5^2} = \dfrac{64}{25} = 2.56$</div>
+        <div class="ln">$T \approx 2.56\cdot3.55\times10^{-5} = 9.1\times10^{-5}$: about 1 electron in 11 000.</div>
+        <div class="ln">Check with the exact formula: $\sinh(5.12) \approx 83.9$, $\ \sinh^2 \approx 7040$. $\ \dfrac1T = 1 + \dfrac{25\cdot7040}{16} = 11\,001$, so $T = 9.1\times10^{-5}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Same electron and height, but the barrier is twice as wide: $a = 1$ nm. Find $T$. By what factor did it drop?
+      <div class="walk">
+        <div class="ln">$2\kappa a = 2\cdot10.25\cdot1 = 20.5$. $\ e^{-20.5} = 1.25\times10^{-9}$</div>
+        <div class="ln">$T \approx 2.56\cdot1.25\times10^{-9} = 3.2\times10^{-9}$</div>
+        <div class="ln">Factor: $\dfrac{9.1\times10^{-5}}{3.2\times10^{-9}} \approx 28\,000$. Doubling the width roughly <b>squared</b> the tiny exponential.</div>
+      </div>
+    </div>
+    <div class="remember">Barrier of width $a$, $E &lt; V_0$: $T \approx \frac{16E(V_0 - E)}{V_0^2}e^{-2\kappa a}$ when $\kappa a \gg 1$. The exponential rules: double the width and the tiny factor gets squared.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Tunnelling in the real world">
+    <h2>Step 9 · Tunnelling in the real world</h2>
+    <div class="idea">Everything sits in the exponent $2\kappa a$, with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. So $T$ is extremely sensitive to: <br>• the width $a$; <br>• the mass $m$; <br>• the height above the particle, $V_0 - E$.</div>
+    <div class="example"><span class="tagline">Worked example: the scanning tunnelling microscope</span>
+      <div class="walk">
+        <div class="ln">A metal tip hovers over a surface. Electrons tunnel across the vacuum gap. The barrier height is about the work function, 4 eV.</div>
+        <div class="ln">$\kappa = 5.12\cdot\sqrt4 = 10.25$ nm$^{-1}$</div>
+        <div class="ln">Widen the gap by $0.1$ nm: the current changes by $e^{-2\cdot10.25\cdot0.1} = e^{-2.05} = 0.129$</div>
+        <div class="ln">So the current drops about 8×. A bump one-tenth of an atom high is easy to see. That's how STMs image single atoms.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Send a <b>proton</b> at the barrier of step 8 ($V_0 - E = 4$ eV, $a = 0.5$ nm). Estimate $T$. ($\sqrt{1836} = 42.8$, and $e^{-439} \approx 10^{-190.7}$.)
+      <div class="walk">
+        <div class="ln">$\kappa_p = 10.25\cdot42.8 = 439$ nm$^{-1}$</div>
+        <div class="ln">$2\kappa_p a = 2\cdot439\cdot0.5 = 439$</div>
+        <div class="ln">$T \approx 2.56\cdot10^{-190.7} \approx 5\times10^{-191}$. Never. This is why electrons tunnel through thin oxides and atoms (mostly) don't.</div>
+      </div>
+    </div>
+    <div class="remember">$T \propto e^{-2\kappa a}$ with $\kappa \propto \sqrt{m(V_0 - E)}$. An STM gap $0.1$ nm wider cuts the current about 8×. Heavy particles hardly tunnel.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="The delta well: bound state">
+    <h2>Step 10 · The delta-function well: one bound state</h2>
+    <div class="idea">$V = -\alpha\,\delta(x)$: an infinitely narrow, infinitely deep well of "strength" $\alpha$. <br>• Away from 0, $V = 0$. With $E &lt; 0$, $\psi \propto e^{-\kappa|x|}$. <br>• At 0, $\psi$ is continuous but its <b>slope jumps</b>: $$\Delta\psi' = -\frac{2m\alpha}{\hbar^2}\psi(0)$$ (Integrate the Schrödinger equation from $-\epsilon$ to $+\epsilon$.)</div>
+    <div class="example"><span class="tagline">Worked example: find $\kappa$, $E$ and the normalised $\psi$</span>
+      <div class="walk">
+        <div class="ln">Try $\psi = Be^{-\kappa|x|}$. Then $\psi(0) = B$.</div>
+        <div class="ln">Slope just right of 0: $-\kappa B$. Slope just left: $+\kappa B$. $\ \Delta\psi' = -\kappa B - \kappa B = -2\kappa B$</div>
+        <div class="ln">Jump condition: $-2\kappa B = -\dfrac{2m\alpha}{\hbar^2}B$, so $\kappa = \dfrac{m\alpha}{\hbar^2}$</div>
+        <div class="ln">$E = -\dfrac{\hbar^2\kappa^2}{2m} = -\dfrac{\hbar^2}{2m}\cdot\dfrac{m^2\alpha^2}{\hbar^4} = -\dfrac{m\alpha^2}{2\hbar^2}$</div>
+        <div class="ln">Normalise: $1 = 2B^2\displaystyle\int_0^\infty e^{-2\kappa x}dx = 2B^2\cdot\dfrac{1}{2\kappa} = \dfrac{B^2}{\kappa}$, so $B = \sqrt\kappa$</div>
+        <div class="ln">Only one $\kappa$ works, so there is exactly <b>one</b> bound state.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In this state, find the probability that $|x| &lt; 1/\kappa$.
+      <div class="walk">
+        <div class="ln">$|\psi|^2 = \kappa e^{-2\kappa|x|}$</div>
+        <div class="ln">$P = 2\displaystyle\int_0^{1/\kappa}\kappa e^{-2\kappa x}dx = 2\kappa\cdot\dfrac{1 - e^{-2}}{2\kappa} = 1 - e^{-2}$</div>
+        <div class="ln">$= 1 - 0.135 = 0.865$</div>
+      </div>
+    </div>
+    <div class="remember">$V = -\alpha\delta(x)$ has exactly one bound state: $\psi = \sqrt\kappa\,e^{-\kappa|x|}$, $\kappa = m\alpha/\hbar^2$, $E = -m\alpha^2/2\hbar^2$. At the spike, $\psi'$ jumps by $-(2m\alpha/\hbar^2)\psi(0)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="The delta: scattering">
+    <h2>Step 11 · Scattering off a delta: $T = 1/(1 + |E_b|/E)$</h2>
+    <div class="idea">Now $E &gt; 0$. Let $\beta = \dfrac{m\alpha}{\hbar^2k}$. Matching gives $$T = \frac{1}{1 + \beta^2} = \frac{1}{1 + |E_b|/E},\qquad |E_b| = \frac{m\alpha^2}{2\hbar^2}$$ $|E_b|$ is the binding energy from step 10. The answer only has $\alpha^2$, so a delta <b>barrier</b> ($+\alpha\delta$) transmits exactly as much as a delta well.</div>
+    <div class="example"><span class="tagline">Worked example: derive $T$</span>
+      <div class="walk">
+        <div class="ln">Left: $Ae^{ikx} + Be^{-ikx}$. $\ $ Right: $Fe^{ikx}$.</div>
+        <div class="ln">$\psi$ continuous: $\ F = A + B$</div>
+        <div class="ln">Slope jump: $ikF - ik(A - B) = -\dfrac{2m\alpha}{\hbar^2}(A + B)$</div>
+        <div class="ln">Divide by $ik$ (and use $-1/i = i$): $\ F - A + B = 2i\beta(A + B)$</div>
+        <div class="ln">Put $F = A + B$: $\ 2B = 2i\beta(A + B)$, so $B(1 - i\beta) = i\beta A$ and $B = \dfrac{i\beta}{1 - i\beta}A$</div>
+        <div class="ln">$F = A + B = \dfrac{(1 - i\beta) + i\beta}{1 - i\beta}A = \dfrac{1}{1 - i\beta}A$</div>
+        <div class="ln">$T = \left|\dfrac FA\right|^2 = \dfrac{1}{1 + \beta^2}$. With $k^2 = 2mE/\hbar^2$: $\ \beta^2 = \dfrac{m^2\alpha^2}{\hbar^4}\cdot\dfrac{\hbar^2}{2mE} = \dfrac{m\alpha^2}{2\hbar^2E} = \dfrac{|E_b|}{E}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $T$ and $R$ at $E = |E_b|$? (b) At $E = 3|E_b|$? (c) At what $E$ is $T = 0.9$?
+      <div class="walk">
+        <div class="ln">(a) $T = \dfrac{1}{1 + 1} = \dfrac12$, $\ R = \dfrac12$</div>
+        <div class="ln">(b) $T = \dfrac{1}{1 + 1/3} = \dfrac34$, $\ R = \dfrac14$</div>
+        <div class="ln">(c) $\dfrac{1}{1 + x} = \dfrac{9}{10}$ gives $1 + x = \dfrac{10}{9}$, so $x = \dfrac19$ and $E = 9|E_b|$</div>
+      </div>
+    </div>
+    <div class="remember">Delta well or delta barrier ($\pm\alpha$): $T = \frac{1}{1 + |E_b|/E}$ with $|E_b| = m\alpha^2/2\hbar^2$. $T = \tfrac12$ when $E$ equals the binding energy.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="The finite well: bound states">
+    <h2>Step 12 · The finite square well: how many bound states?</h2>
+    <div class="idea">$V = -V_0$ for $|x| &lt; a$ (width $2a$), $V = 0$ outside. Inside, $\psi$ wiggles with $l = \sqrt{2m(E + V_0)}/\hbar$. Outside, it decays with $\kappa$. <br>One number decides everything: $$z_0 = \frac a\hbar\sqrt{2mV_0}$$ A new bound state appears each time $z_0$ passes a multiple of $\pi/2$: $$N = \left\lfloor\frac{2z_0}{\pi}\right\rfloor + 1$$ States alternate even, odd, even, …</div>
+    <div class="example"><span class="tagline">Worked example: where the rule comes from, then an electron in a 10 eV well with $a = 0.4$ nm</span>
+      <div class="walk">
+        <div class="ln">Even state: $\psi = \cos(lx)$ inside, $e^{-\kappa|x|}$ outside. Match $\psi'/\psi$ at $x = a$: $\ -l\tan(la) = -\kappa$</div>
+        <div class="ln">Let $z = la$. Since $l^2 + \kappa^2 = 2mV_0/\hbar^2$: $\ (\kappa a)^2 = z_0^2 - z^2$. So $\tan z = \sqrt{z_0^2/z^2 - 1}$</div>
+        <div class="ln">Odd states give $-\cot z = \sqrt{z_0^2/z^2 - 1}$. Graph both: the branches start at $z = 0, \tfrac\pi2, \pi, \tfrac{3\pi}2, \dots$, and each one with start below $z_0$ gives a state.</div>
+        <div class="ln">Electron: $z_0 = a\kappa_{V_0} = 0.4\cdot5.12\sqrt{10} = 0.4\cdot5.12\cdot3.162 = 6.48$</div>
+        <div class="ln">$\dfrac{2z_0}{\pi} = \dfrac{12.96}{3.142} = 4.13$, so $N = 4 + 1 = 5$ bound states.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Electron, $V_0 = 1$ eV, $a = 0.5$ nm: how many bound states? (b) A very shallow well with $z_0 = \pi/4$?
+      <div class="walk">
+        <div class="ln">(a) $z_0 = 0.5\cdot5.12\cdot1 = 2.56$. $\ \dfrac{2\cdot2.56}{3.142} = 1.63$, so $N = 1 + 1 = 2$ (one even, one odd).</div>
+        <div class="ln">(b) $\dfrac{2\cdot\pi/4}{\pi} = 0.5$, so $N = 0 + 1 = 1$. In 1-D, any symmetric well, however shallow, has at least one bound state.</div>
+      </div>
+    </div>
+    <div class="remember">Finite well (width $2a$, depth $V_0$): $z_0 = \frac a\hbar\sqrt{2mV_0}$; number of bound states $N = \lfloor 2z_0/\pi\rfloor + 1$. In 1-D there's always at least one (even) state.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Wall + well: a minimum depth">
+    <h2>Step 13 · A wall next to a well: now there's a minimum depth</h2>
+    <div class="idea">$V = \infty$ for $x &lt; 0$, $V = -V_0$ for $0 &lt; x &lt; t$, $V = 0$ beyond. The wall forces $\psi(0) = 0$. <br>• That's exactly the <b>odd</b> states of a symmetric well of width $2t$. <br>• The first odd state needs $z_0 \ge \pi/2$. <br>So a bound state is <b>not</b> guaranteed. The same thing happens for a 3-D square well, because $u(r) = rR(r)$ must vanish at $r = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: the minimum depth</span>
+      <div class="walk">
+        <div class="ln">Half-width here is $t$: $\ z_0 = \dfrac t\hbar\sqrt{2mV_0}$</div>
+        <div class="ln">Need $z_0 \ge \dfrac\pi2$: $\ \dfrac{t^2\cdot2mV_0}{\hbar^2} \ge \dfrac{\pi^2}{4}$</div>
+        <div class="ln">$V_0 \ge \dfrac{\pi^2\hbar^2}{4\cdot2mt^2} = \dfrac{\pi^2\hbar^2}{8mt^2}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The well is 10 times deeper than this minimum. How many bound states?
+      <div class="hint">$z_0 \propto \sqrt{V_0}$. Odd states start at $z_0 = \tfrac\pi2, \tfrac{3\pi}2, \tfrac{5\pi}2, \dots$</div>
+      <div class="walk">
+        <div class="ln">$z_0 = \dfrac\pi2\sqrt{10} = 1.571\cdot3.162 = 4.97$</div>
+        <div class="ln">Thresholds: $\tfrac\pi2 = 1.57$ ✓, $\ \tfrac{3\pi}2 = 4.71$ ✓, $\ \tfrac{5\pi}2 = 7.85$ ✗</div>
+        <div class="ln">2 bound states.</div>
+      </div>
+    </div>
+    <div class="remember">Wall + well of width $t$ (or a 3-D well of radius $t$): only odd states survive, so a bound state needs $V_0 \ge \pi^2\hbar^2/8mt^2$. Not guaranteed!</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Perfect transmission">
+    <h2>Step 14 · Over the well: perfect transmission</h2>
+    <div class="idea">For $E &gt; 0$, the finite well (width $2a$) transmits $$\frac1T = 1 + \frac{V_0^2}{4E(E + V_0)}\sin^2\left(\frac{2a}{\hbar}\sqrt{2m(E + V_0)}\right)$$ $T = 1$ exactly when the sine is 0: the well holds a whole number of half-wavelengths. That gives $$E_n + V_0 = \frac{n^2\pi^2\hbar^2}{2m(2a)^2}$$ the infinite-well levels! Electrons pass through noble-gas atoms like this almost unseen: the <b>Ramsauer–Townsend effect</b> (1921).</div>
+    <div class="example"><span class="tagline">Worked example: let $u = \dfrac{\pi^2\hbar^2}{2m(2a)^2}$ and $V_0 = 5u$. Where is $T = 1$?</span>
+      <div class="walk">
+        <div class="ln">$E_n = n^2u - V_0 = (n^2 - 5)u$, and we need $E &gt; 0$</div>
+        <div class="ln">$n = 1$: $-4u$ ✗. $\ n = 2$: $-u$ ✗. $\ n = 3$: $9 - 5 = 4$, so $E = 4u$ ✓</div>
+        <div class="ln">Next: $n = 4$ gives $16 - 5 = 11u$; $\ n = 5$ gives $25 - 5 = 20u$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Same units, $V_0 = 12u$. Find the first two energies with $T = 1$.
+      <div class="walk">
+        <div class="ln">$n^2 &gt; 12$ needs $n \ge 4$.</div>
+        <div class="ln">$n = 4$: $16 - 12 = 4u$. $\ n = 5$: $25 - 12 = 13u$.</div>
+      </div>
+    </div>
+    <div class="remember">Finite well, $E &gt; 0$: $T = 1$ exactly when $E + V_0 = n^2\pi^2\hbar^2/2m(2a)^2$, i.e. the well fits whole half-wavelengths (Ramsauer–Townsend).</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Exam lens: minimum depth">
+    <h2>Step 15 · Exam lens I: a wall, a well and a minimum depth</h2>
+    <div class="idea">Spot the wall. Wall means $\psi = 0$ there, so only odd states. Then use $z_0 = \pi/2$.</div>
+    <div class="try"><span class="tagline">📝 2012, Part C, Q55</span>
+      $V = \infty$ for $x &lt; 0$, $V = -V_m$ for $0 \le x \le t$, $V = 0$ for $x &gt; t$. For at least one bound state, the minimum depth is: <br>
+      (A) $\dfrac{\hbar^2\pi^2}{8mt^2}$ &nbsp; (B) $\dfrac{\hbar^2\pi^2}{2mt^2}$ &nbsp; (C) $\dfrac{2\hbar^2\pi^2}{mt^2}$ &nbsp; (D) $\dfrac{\hbar^2\pi^2}{mt^2}$ <br>
+      <small>(The paper prints $h$; read it as $\hbar$.)</small>
+      <div class="walk">
+        <div class="ln">The wall at $x = 0$ forces $\psi(0) = 0$: odd states of a width-$2t$ well.</div>
+        <div class="ln">First odd state at $z_0 = \dfrac t\hbar\sqrt{2mV_m} = \dfrac\pi2$</div>
+        <div class="ln">$V_m = \dfrac{\pi^2\hbar^2}{8mt^2}$. <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">Trap: "1-D wells always bind, so any depth works". That's only for a well with no wall.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR-style quick one</span>
+      A beam hits a step with $E = 2V_0$. What fraction is reflected?
+      <div class="walk">
+        <div class="ln">$\dfrac{k_2}{k_1} = \sqrt{\dfrac{2V_0 - V_0}{2V_0}} = \dfrac{1}{\sqrt2}$</div>
+        <div class="ln">$R = \left(\dfrac{\sqrt2 - 1}{\sqrt2 + 1}\right)^2 = \left(\dfrac{0.414}{2.414}\right)^2 = 0.172^2 = 0.029$: about 3%.</div>
+        <div class="ln">Neat form: multiply top and bottom by $\sqrt2 - 1$: $\ \dfrac{\sqrt2 - 1}{\sqrt2 + 1} = (\sqrt2 - 1)^2 = 3 - 2\sqrt2$, so $R = (3 - 2\sqrt2)^2 = 17 - 12\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="remember">Wall + well (2012 C55): minimum depth $\pi^2\hbar^2/8mt^2$, from $z_0 = \pi/2$. Step with $E = 2V_0$: $R = (3 - 2\sqrt2)^2 \approx 0.03$.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Exam lens: the delta well">
+    <h2>Step 16 · Exam lens II: the delta well</h2>
+    <div class="idea">Know the delta ground state cold: $\psi = \sqrt\kappa\,e^{-\kappa|x|}$. Then expectation values are one integral: $$\int_0^\infty x^ne^{-cx}dx = \frac{n!}{c^{n+1}}$$</div>
+    <div class="try"><span class="tagline">📝 June 2014, Part C, Q72</span>
+      $V = -\delta(x)$ has ground state $Ae^{-\alpha|x|}$. A perturbation $H' = bx^2$ is added. The first-order energy correction is: <br>
+      (A) $\dfrac{b}{\sqrt2\alpha^2}$ &nbsp; (B) $\dfrac{b}{\alpha^2}$ &nbsp; (C) $\dfrac{2b}{\alpha^2}$ &nbsp; (D) $\dfrac{b}{2\alpha^2}$
+      <div class="hint">First-order correction = $\langle\psi|H'|\psi\rangle$ (lesson 4.08). Here that's $b\langle x^2\rangle$.</div>
+      <div class="walk">
+        <div class="ln">Normalised: $A^2 = \alpha$, so $|\psi|^2 = \alpha e^{-2\alpha|x|}$</div>
+        <div class="ln">$\langle x^2\rangle = 2\alpha\displaystyle\int_0^\infty x^2e^{-2\alpha x}dx = 2\alpha\cdot\dfrac{2!}{(2\alpha)^3} = \dfrac{4\alpha}{8\alpha^3} = \dfrac{1}{2\alpha^2}$</div>
+        <div class="ln">$E^{(1)} = b\langle x^2\rangle = \dfrac{b}{2\alpha^2}$. <b>(D)</b> (book: D ✓)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Dec 2014, Part C, Q65 (a preview of the variational method, lesson 4.08)</span>
+      For $V = -b\,\delta(x)$, use the trial function $A\cos(\pi x/2a)$ for $|x| &lt; a$ (0 outside). The variational ground-state energy is: <br>
+      (A) $-\dfrac{mb^2}{\pi^2\hbar^2}$ &nbsp; (B) $-\dfrac{2mb^2}{\pi^2\hbar^2}$ &nbsp; (C) $-\dfrac{mb^2}{2\pi^2\hbar^2}$ &nbsp; (D) $-\dfrac{mb^2}{4\pi^2\hbar^2}$
+      <div class="hint">Find $\langle H\rangle$ as a function of $a$, then pick the $a$ that makes it smallest.</div>
+      <div class="walk">
+        <div class="ln">Normalise: $A^2\displaystyle\int_{-a}^{a}\cos^2\dfrac{\pi x}{2a}dx = A^2a = 1$, so $A^2 = 1/a$</div>
+        <div class="ln">Kinetic: inside, $\psi'' = -\left(\dfrac{\pi}{2a}\right)^2\psi$, so $\langle T\rangle = \dfrac{\hbar^2}{2m}\cdot\dfrac{\pi^2}{4a^2} = \dfrac{\pi^2\hbar^2}{8ma^2}$</div>
+        <div class="ln">Potential: $\langle V\rangle = -b|\psi(0)|^2 = -bA^2 = -\dfrac ba$</div>
+        <div class="ln">$E(a) = \dfrac{\pi^2\hbar^2}{8ma^2} - \dfrac ba$. $\ $ Set $\dfrac{dE}{da} = -\dfrac{\pi^2\hbar^2}{4ma^3} + \dfrac{b}{a^2} = 0$, so $a = \dfrac{\pi^2\hbar^2}{4mb}$</div>
+        <div class="ln">Then $\dfrac1a = \dfrac{4mb}{\pi^2\hbar^2}$. $\ E = \dfrac{\pi^2\hbar^2}{8m}\cdot\dfrac{16m^2b^2}{\pi^4\hbar^4} - b\cdot\dfrac{4mb}{\pi^2\hbar^2} = \dfrac{2mb^2}{\pi^2\hbar^2} - \dfrac{4mb^2}{\pi^2\hbar^2}$</div>
+        <div class="ln">$E = -\dfrac{2mb^2}{\pi^2\hbar^2}$. <b>(B)</b> (book: B ✓)</div>
+        <div class="ln">Sanity check: the exact answer is $-\dfrac{mb^2}{2\hbar^2}$. Ours is $\dfrac{4}{\pi^2} = 0.41$ of that: above the true energy, as a variational estimate must be.</div>
+      </div>
+    </div>
+    <div class="remember">Delta ground state $\sqrt\kappa\,e^{-\kappa|x|}$: $\langle x^2\rangle = 1/2\kappa^2$ (June 2014 C72: $b/2\alpha^2$). $\ \int_0^\infty x^ne^{-cx}dx = n!/c^{n+1}$.</div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 17 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Bound or scattering: delta well with $E &gt; 0$? &nbsp; (2) A step with $E &lt; V_0$: $R$? &nbsp; (3) How many bound states does $-\alpha\delta(x)$ have?
+      <div class="walk">
+        <div class="ln">(1) Scattering &nbsp; (2) $1$ &nbsp; (3) One</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Step with $E = \tfrac{25}{16}V_0$: $R$ and $T$? <br>
+      (5) Delta well: at what $E$ is $R = \tfrac15$? (In units of $|E_b|$.) <br>
+      (6) A well of width $2a$ has $z_0 = 5$. How many bound states? How many if a wall is put at $x = 0$ (keeping only $x &gt; 0$)?
+      <div class="walk">
+        <div class="ln">(4) $\dfrac{k_2}{k_1} = \sqrt{\dfrac{9/16}{25/16}} = \dfrac35$. Take $5$ and $3$: $\ R = \left(\dfrac{2}{8}\right)^2 = \dfrac1{16}$, $\ T = \dfrac{4\cdot15}{64} = \dfrac{15}{16}$</div>
+        <div class="ln">(5) $R = 1 - T = \dfrac{|E_b|/E}{1 + |E_b|/E} = \dfrac{1}{E/|E_b| + 1} = \dfrac15$, so $E = 4|E_b|$</div>
+        <div class="ln">(6) $\dfrac{2\cdot5}{\pi} = 3.18$, so $N = 4$. With the wall, only the odd ones: thresholds $\tfrac\pi2 = 1.57$ and $\tfrac{3\pi}2 = 4.71$ are below 5, so 2.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Two delta wells: $V = -\alpha[\delta(x - d) + \delta(x + d)]$. Show the even ground state satisfies $\kappa = \dfrac{m\alpha}{\hbar^2}\left(1 + e^{-2\kappa d}\right)$. Is it more or less bound than a single delta? <br>
+      (8) For the step with $E &gt; V_0$, check $R + T = 1$ from the formulas in general.
+      <div class="hint">(7) Even: $\psi = \cosh\kappa x$ between the spikes, $Ce^{-\kappa|x|}$ outside. Apply continuity and the slope jump at $x = d$.</div>
+      <div class="walk">
+        <div class="ln">(7) Continuity at $d$: $Ce^{-\kappa d} = \cosh\kappa d$. Slopes at $d$: right $-\kappa\cosh\kappa d$, left $\kappa\sinh\kappa d$.</div>
+        <div class="ln">Jump: $-\kappa\cosh\kappa d - \kappa\sinh\kappa d = -\dfrac{2m\alpha}{\hbar^2}\cosh\kappa d$, so $\kappa(1 + \tanh\kappa d) = \dfrac{2m\alpha}{\hbar^2}$</div>
+        <div class="ln">$1 + \tanh y = \dfrac{2e^{y}}{e^{y} + e^{-y}} = \dfrac{2}{1 + e^{-2y}}$. So $\kappa = \dfrac{m\alpha}{\hbar^2}(1 + e^{-2\kappa d})$ ✓</div>
+        <div class="ln">The bracket is above 1, so $\kappa$ is bigger: more bound. (As $d \to 0$, $\kappa \to 2m\alpha/\hbar^2$: one delta of strength $2\alpha$.) This is the 1-D cartoon of the chemical bond in H$_2^+$.</div>
+        <div class="ln">(8) $(k_1 - k_2)^2 + 4k_1k_2 = k_1^2 - 2k_1k_2 + k_2^2 + 4k_1k_2 = (k_1 + k_2)^2$. Divide by $(k_1 + k_2)^2$: $\ R + T = 1$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 18 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 18 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why does a particle with $E &gt; V_0$ still sometimes bounce back from a step?</li>
+      <li>Why does tunnelling depend so strongly on width and mass?</li>
+      <li>Why does every 1-D symmetric well have a bound state, but a well next to a wall might not?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. The wavelength changes suddenly at the step. Matching $\psi$ and $\psi'$ there can't be done with a forward wave alone, so a reflected wave is needed: $R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$, which is zero only if $k_1 = k_2$.</div>
+        <div class="ln">2. Inside the barrier $\psi$ decays as $e^{-\kappa x}$, so the amplitude that reaches the far side is $e^{-\kappa a}$ and $T \sim e^{-2\kappa a}$. Both $a$ and $\kappa \propto \sqrt{m(V_0 - E)}$ sit in the exponent.</div>
+        <div class="ln">3. The even ground state needs no minimum $z_0$: its branch of $\tan z$ starts at $z = 0$. A wall kills the even states ($\psi(0) = 0$), and the first odd one only appears once $z_0 \ge \pi/2$.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: step reflection, delta wells, counting bound states, tunnelling estimates).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 4.04 complete</h2>
+    <p>You can now tell bound from scattering states, compute $R$ and $T$ for steps, barriers and delta spikes, estimate tunnelling, find the delta-well bound state, and count the bound states of a finite well, with or without a wall. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo 2012 Q55 (step 15) from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qm-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

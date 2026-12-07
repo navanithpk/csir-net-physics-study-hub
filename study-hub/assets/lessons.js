@@ -23,7 +23,7 @@ window.LESSONS = [
   { id: "qm-01", module: 4, n: "01", title: "The wave function", file: "quantum-mechanics/01-wave-function.html", ready: true },
   { id: "qm-02", module: 4, n: "02", title: "Stationary states & the infinite well", file: "quantum-mechanics/02-stationary-states.html", ready: true },
   { id: "qm-03", module: 4, n: "03", title: "The harmonic oscillator", file: "quantum-mechanics/03-harmonic-oscillator.html", ready: true },
-  { id: "qm-04", module: 4, n: "04", title: "Free particle, wells, barriers & tunnelling", file: "quantum-mechanics/04-barriers.html" },
+  { id: "qm-04", module: 4, n: "04", title: "Free particle, wells, barriers & tunnelling", file: "quantum-mechanics/04-barriers.html", ready: true },
   { id: "qm-05", module: 4, n: "05", title: "Operators, commutators & Dirac notation", file: "quantum-mechanics/05-formalism.html" },
   { id: "qm-06", module: 4, n: "06", title: "Angular momentum & spin", file: "quantum-mechanics/06-angular-momentum.html" },
   { id: "qm-07", module: 4, n: "07", title: "The hydrogen atom", file: "quantum-mechanics/07-hydrogen.html" },

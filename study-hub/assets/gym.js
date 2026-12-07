@@ -1353,6 +1353,76 @@
     } },
   });
 
+  // ---- Module 4 · lesson 04: barriers & tunnelling ----
+  const p3 = (x) => +x.toPrecision(3);
+  const sqEv = (n) => (isSq(n) ? `${Math.sqrt(n)}` : `\\sqrt{${n}}`);
+  Object.assign(GEN, {
+    qstep: { lesson: "qm-04", name: "Reflection at a potential step", make() {
+      let p, q; do { q = R(2, 7); p = R(1, q - 1); } while (gcd(p, q) !== 1);
+      const down = p > 1 && Math.random() < 0.5, V0 = q * q - p * p, E = down ? p * p : q * q;
+      const k1 = down ? p : q, k2 = down ? q : p, s = k1 + k2;
+      const Rf = fr((k1 - k2) * (k1 - k2), s * s), Tf = fr(4 * k1 * k2, s * s);
+      const ratio = down
+        ? `$\\dfrac{k_2}{k_1} = \\sqrt{\\dfrac{E + V_0}{E}} = ${E === 1 ? `\\sqrt{${E + V0}} = ${q}` : `\\sqrt{\\dfrac{${E + V0}}{${E}}} = \\dfrac{${q}}{${p}}`}$`
+        : `$\\dfrac{k_2}{k_1} = \\sqrt{\\dfrac{E - V_0}{E}} = \\sqrt{\\dfrac{${E - V0}}{${E}}} = \\dfrac{${p}}{${q}}$`;
+      return { prompt: down
+        ? `A particle with $E = ${E}$ eV comes from the left to a cliff: $V$ drops from $0$ to $-${V0}$ eV at $x = 0$. Find $R$ and $T$.`
+        : `A particle with $E = ${E}$ eV meets a step up to $V_0 = ${V0}$ eV. Find $R$ and $T$.`, steps: [
+        ratio,
+        `Take $k_1 = ${k1}$, $k_2 = ${k2}$`,
+        `$R = \\left(\\dfrac{${k1} - ${k2}}{${k1} + ${k2}}\\right)^2 = \\left(\\dfrac{${k1 - k2}}{${s}}\\right)^2 = ${frS(Rf)}$`,
+        `$T = \\dfrac{4\\cdot${k1}\\cdot${k2}}{${s}^2} = \\dfrac{${4 * k1 * k2}}{${s * s}}${gcd(4 * k1 * k2, s * s) === 1 ? "" : ` = ${frS(Tf)}`}$`,
+        `Check: $${frS(Rf)} + ${frS(Tf)} = 1$ ✓`,
+        `Answer: $R = ${frS(Rf)}$, $T = ${frS(Tf)}$`] };
+    } },
+    qdelta: { lesson: "qm-04", name: "Delta well: bound state and transmission", make() {
+      if (Math.random() < 0.5) {
+        const al = R(1, 6), aS = al === 1 ? "" : `${al}`;
+        return { prompt: `Units with $m = \\hbar = 1$. $V = -${aS}\\,\\delta(x)$. Find $\\kappa$, the bound-state energy and $\\langle x^2\\rangle$.`, steps: [
+          `$\\kappa = \\dfrac{m\\alpha}{\\hbar^2} = ${al}$`,
+          `$E = -\\dfrac{m\\alpha^2}{2\\hbar^2} = -\\dfrac{${al}^2}{2} = ${frS(fr(-al * al, 2))}$`,
+          `$\\psi = ${al === 1 ? "" : `${rt1(al)}\\,`}e^{-${aS}|x|}$, so $|\\psi|^2 = ${aS}e^{-${2 * al}|x|}$`,
+          `$\\langle x^2\\rangle = 2\\kappa\\displaystyle\\int_0^\\infty x^2e^{-2\\kappa x}dx = 2\\kappa\\cdot\\dfrac{2!}{(2\\kappa)^3} = \\dfrac{1}{2\\kappa^2} = \\dfrac{1}{${2 * al * al}}$`,
+          `Answer: $\\kappa = ${al}$, $\\ E = ${frS(fr(-al * al, 2))}$, $\\ \\langle x^2\\rangle = \\tfrac{1}{${2 * al * al}}$`] };
+      }
+      const al = R(1, 4), E = R(1, 10), sg = pick(["-", ""]), ra = fr(al * al, 2 * E);
+      const T = fr(2 * E, 2 * E + al * al), Rr = fr(al * al, 2 * E + al * al);
+      return { prompt: `Units with $m = \\hbar = 1$. A particle with $E = ${E}$ hits $V = ${sg}${al === 1 ? "" : al}\\,\\delta(x)$. Find $T$ and $R$.`, steps: [
+        `The sign of $\\alpha$ doesn't matter: $T = \\dfrac{1}{1 + |E_b|/E}$ with $|E_b| = \\dfrac{m\\alpha^2}{2\\hbar^2}$`,
+        `$|E_b| = \\dfrac{${al}^2}{2} = ${frS(fr(al * al, 2))}$`,
+        `$\\dfrac{|E_b|}{E} = ${E === 1 ? "" : `\\dfrac{${frS(fr(al * al, 2))}}{${E}} = `}${frS(ra)}$`,
+        `$T = \\dfrac{1}{1 + ${frS(ra)}} = ${frS(T)}$`,
+        `$R = 1 - T = ${frS(Rr)}$`,
+        `Answer: $T = ${frS(T)}$, $R = ${frS(Rr)}$`] };
+    } },
+    qwells: { lesson: "qm-04", name: "Counting bound states in a finite well", make() {
+      let V0, a, z0, r; const wall = Math.random() < 0.4;
+      do { V0 = R(1, 20); a = R(1, 10) / 10; z0 = 5.123 * a * Math.sqrt(V0); r = (2 * z0) / Math.PI; } while (Math.abs(r - Math.round(r)) < 0.08);
+      const N = wall ? Math.floor((r + 1) / 2) : Math.floor(r) + 1, odd = [];
+      for (let j = 1; j <= Math.max(1, N + 1); j += 2) odd.push(j);
+      const zl = `$z_0 = ${wall ? "t" : "a"}\\cdot5.12\\sqrt{V_0} = ${a}\\cdot5.12\\cdot${isSq(V0) ? Math.sqrt(V0) : p3(Math.sqrt(V0))} = ${p3(z0)}$ (lengths in nm, $V_0$ in eV)`;
+      return { prompt: wall
+        ? `An electron moves in $V = \\infty$ for $x &lt; 0$, $V = -${V0}$ eV for $0 &lt; x &lt; t$, $V = 0$ for $x &gt; t$, with $t = ${a}$ nm. How many bound states?`
+        : `An electron is in a finite square well of depth $${V0}$ eV and width $2a = ${+(2 * a).toFixed(1)}$ nm. How many bound states?`, steps: [
+        zl,
+        `$\\dfrac{2z_0}{\\pi} = \\dfrac{${p3(2 * p3(z0))}}{3.142} = ${p3(r)}$`,
+        wall ? `The wall forces $\\psi(0) = 0$: only odd states. They appear as $2z_0/\\pi$ passes $1, 3, 5, \\dots$` : `A new state appears each time $2z_0/\\pi$ passes a whole number: $N = \\lfloor 2z_0/\\pi\\rfloor + 1$`,
+        wall ? (N === 0 ? `$${p3(r)} &lt; 1$: not even the first odd state fits, so $N = 0$` : `$${p3(r)}$ is past ${odd.slice(0, N).join(", ")}, so $N = ${N}$`) : `$N = ${Math.floor(r)} + 1 = ${N}$`,
+        `Answer: ${N === 0 ? "no bound state (the well is too shallow or narrow)" : `${N} bound state${N === 1 ? "" : "s"}`}`] };
+    } },
+    qtunnel: { lesson: "qm-04", name: "Tunnelling through a barrier", make() {
+      let E, V0, a, k, x;
+      do { E = R(1, 5); V0 = E + R(2, 9); a = R(2, 10) / 10; k = +(5.12 * Math.sqrt(V0 - E)).toPrecision(4); x = +(2 * k * a).toFixed(2); } while (k * a < 2.5 || x > 30);
+      const num = 16 * E * (V0 - E), pre = p3(num / (V0 * V0)), ex = Math.exp(-x), T = pre * ex;
+      return { prompt: `An electron with $E = ${E}$ eV meets a barrier of height $V_0 = ${V0}$ eV and width $a = ${a}$ nm. Estimate $T$.`, steps: [
+        `$V_0 - E = ${V0 - E}$ eV, so $\\kappa = 5.12\\cdot${sqEv(V0 - E)} = ${k}$ nm$^{-1}$`,
+        `$\\kappa a = ${p3(k * a)}$: thick, so $T \\approx \\dfrac{16E(V_0 - E)}{V_0^2}e^{-2\\kappa a}$`,
+        `$2\\kappa a = ${x}$, $\\ e^{-${x}} = ${sci(ex)}$`,
+        `Prefactor: $\\dfrac{16\\cdot${E}\\cdot${V0 - E}}{${V0}^2} = \\dfrac{${num}}{${V0 * V0}} = ${pre}$`,
+        `Answer: $T \\approx ${pre}\\cdot${sci(ex)} = ${sci(T)}$`] };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);

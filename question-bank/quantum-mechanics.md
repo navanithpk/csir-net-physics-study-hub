@@ -13,7 +13,8 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2012 | B | 37 | 06 | Which operators a given $\psi$ is an eigenfunction of | 🟡 | — | 🔎 | 25R | |
 | 2012 | B | 38 | 05 | Commutator $[x^2, p^2]$ | 🟢 | — | 🔎 | 25R | |
 | 2012 | C | 53 | 10 | Born approximation: $V_0 \to 2V_0$ | 🟢 | — | 🔎 | 27L | |
-| 2012 | C | ~ | 08 | Variational estimate with trial $(a^2 - x^2)$ | 🟡 | — | 🔎 | 27R | |
+| 2012 | C | 54 | 08 | Variational estimate with trial $(a^2 - x^2)$ in the infinite well | 🟡 | — | 🔎 | 27R | |
+| 2012 | C | 55 | 04 | Wall + well of width $t$: minimum depth for a bound state | 🟡 | A ($\pi^2\hbar^2/8mt^2$; paper prints $h$) | ✅ | 27R | 04 step 15 |
 | 2012 | C | 68 | 06 | Spin-orbit $a\,\vec L\cdot\vec S$ | 🟡 | — | 🔎 | 29L | |
 | 2012 | C | 72 | 02 | Electron in a box of length $L$ | 🟡 | — | 🔎 | 29L | |
 | Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A ($-a^2/2m\omega^2$ shift) | ✅ | 41R | 03 step 16 |
@@ -43,11 +44,11 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2014 | C | 67 | — | Not QM: fixed points of a 1-D flow $dx/dt$ (mis-tagged by the text search) | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 69 | 07 | Hydrogen ground state | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 71 | 10 | Scattering amplitude $f(\theta)$ | 🔴 | — | 🔎 | 95L | |
-| June 2014 | C | 72 | 08 | Ground-state eigenfunction (trial / variational) | 🟡 | — | 🔎 | 95L | |
+| June 2014 | C | 72 | 04 | $V = -\delta(x)$, ground state $Ae^{-\alpha\|x\|}$: first-order shift from $bx^2$ | 🟡 | D ($b/2\alpha^2$) | ✅ | 95L | 04 step 16 |
 | Dec 2014 | ? | 34 | 06 | Eigenfunction of $L_x$ built from $Y_{1m}$ | 🟡 | — | 🔎 | 117R | |
 | Dec 2014 | ? | 35 | 05 | Commutator $[x, pe^{-p}]$ | 🟢 | — | 🔎 | 117R | |
 | Dec 2014 | B | 37 | 02 | $\tfrac{1}{\sqrt2}(\psi_1 + \psi_2)$: first time it is orthogonal to itself | 🟡 | B ($\pi\hbar/(E_2 - E_1)$) | ✅ | 118L | 03 step 13 |
 | Dec 2014 | C | 57 | 09 | WKB levels for $V = a\|x\|$ | 🟡 | — | 🔎 | 121L | |
 | Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | C ($\sqrt{\hbar/2m\omega}$, $c_0 = 1/\sqrt2$) | ✅ | 121L–121R | 03 step 17 |
 | Dec 2014 | C | 64 | 08 | Three-state Hamiltonian + perturbation | 🟡 | — | 🔎 | 122L | |
-| Dec 2014 | C | 65 | 04 | Attractive delta potential: ground-state energy | 🟢 | — | 🔎 | 122L | |
+| Dec 2014 | C | 65 | 04 | $V = -b\delta(x)$, variational trial $\cos(\pi x/2a)$: ground-state energy | 🟡 | B ($-2mb^2/\pi^2\hbar^2$; exact is $-mb^2/2\hbar^2$) | ✅ | 122L | 04 step 16 |
