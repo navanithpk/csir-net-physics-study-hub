@@ -9,7 +9,7 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2011 | C | 49 | 10 | Two spin-½ particles | 🟡 | — | 🔎 | 12R | |
 | 2011 | C | 63 | 07 | Hydrogen ground state: $P(r > a_0)$ | 🟡 | — | 🔎 | 15R | |
 | 2012 | B | 35 | 06 | Spin component along $\hat n$ | 🟡 | — | 🔎 | 25R | |
-| 2012 | B | 36 | 02 | Particle in a cubic box | 🟢 | — | 🔎 | 25R | |
+| 2012 | B | 36 | 02 | Cubic box: which $\psi$ has $E = 14E_0$ | 🟢 | D ($1^2 + 2^2 + 3^2 = 14$) | ✅ | 25R | 02 step 15 |
 | 2012 | B | 37 | 06 | Which operators a given $\psi$ is an eigenfunction of | 🟡 | — | 🔎 | 25R | |
 | 2012 | B | 38 | 05 | Commutator $[x^2, p^2]$ | 🟢 | — | 🔎 | 25R | |
 | 2012 | C | 53 | 10 | Born approximation: $V_0 \to 2V_0$ | 🟢 | — | 🔎 | 27L | |
@@ -18,6 +18,7 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2012 | C | 72 | 02 | Electron in a box of length $L$ | 🟡 | — | 🔎 | 29L | |
 | Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A (book) | 🔎 | 41R | |
 | Dec 2012 | B | 36 | 01 | $\Delta p$ for $\psi \propto a^2 - x^2$ | 🟡 | D ($\sqrt5\hbar/\sqrt2a$) | ✅ | 41R | 01 step 13 |
+| Dec 2012 | B | 41 | 02 | 6 electrons in a 1-D well: minimum energy | 🟢 | A ($14\pi^2\hbar^2/mL^2$) | ✅ | 42L | 02 step 15 |
 | Dec 2012 | B | 37 | 05 | Commutator of $i(xp_y - yp_x)$ and $yp_z + zp_y$ | 🟡 | C (book) | 🔎 | 41R | |
 | Dec 2012 | C | ~ | 03 | Oscillator: uncertainty in a mix of $\|0\rangle$, $\|1\rangle$ | 🟡 | — | 🔎 | 44L | |
 | Dec 2012 | C | ~ | 08 | Infinite well + perturbation: first-order shift | 🟡 | — | 🔎 | 44L | |
@@ -28,7 +29,7 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | Dec 2013 | B | 36 | 06 | $\langle L_z\rangle$ in a superposition | 🟢 | — | 🔎 | 74R | |
 | Dec 2013 | B | 37 | 10 | Three identical fermions in two levels | 🟢 | — | 🔎 | 74R | |
 | Dec 2013 | C | 53 | 05 | $\psi = Ae^{-x^4}$ is an eigenfunction: find $V$ | 🟡 | — | 🔎 | 77L | |
-| Dec 2013 | C | 54 | 02 | Infinite well ground state | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 54 | 02 | Well $-a$ to $a$, ground state: $P(-a/2 < x < a/2)$ | 🟡 | B ($\tfrac12 + \tfrac1\pi$) | ✅ | 77L | 02 step 16 |
 | Dec 2013 | C | 55 | 06 | $\langle L_x\rangle$ | 🟡 | — | 🔎 | 77L | |
 | Dec 2013 | C | 56 | 06 | Simultaneous eigenstate | 🟡 | — | 🔎 | 77L | |
 | Dec 2013 | C | 67 | 08 | Perturbation $aL^2$ | 🟡 | — | 🔎 | 78R | |
@@ -37,7 +38,8 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2014 | ? | 31 | 10 | Two non-interacting particles | 🟡 | — | 🔎 | 90L | |
 | June 2014 | ? | 32 | 02 | 2-D potential $V(x, y)$ | 🟡 | — | 🔎 | 90L | |
 | June 2014 | C | 63 | 05 | Matrices (operators) | 🟡 | — | 🔎 | 94L | |
-| June 2014 | C | 67 | 02 | Time evolution of a 1-D state | 🟡 | — | 🔎 | 94R | |
+| June 2014 | C | 53 | 02 | $\psi \propto \sin^3(\pi x/a)$ in the well: $\langle E\rangle$ | 🟡 | C ($9\pi^2\hbar^2/10ma^2$) | ✅ | 92R | 02 step 16 |
+| June 2014 | C | 67 | — | Not QM: fixed points of a 1-D flow $dx/dt$ (mis-tagged by the text search) | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 69 | 07 | Hydrogen ground state | 🟡 | — | 🔎 | 94R | |
 | June 2014 | C | 71 | 10 | Scattering amplitude $f(\theta)$ | 🔴 | — | 🔎 | 95L | |
 | June 2014 | C | 72 | 08 | Ground-state eigenfunction (trial / variational) | 🟡 | — | 🔎 | 95L | |

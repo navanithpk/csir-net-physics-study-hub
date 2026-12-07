@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Stationary states & the infinite well · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Stationary states &amp; the infinite well</h1>
+  <p class="meta">Module 4 · Lesson 02 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Colour from size alone</h2>
+    <p>Take tiny crystals of cadmium selenide, a few nanometres across. Shine UV light on them and they glow.</p>
+    <p>The small crystals glow <b>blue</b>. The bigger ones glow <b>red</b>. It's the same material each time. Only the size changes.</p>
+    <p>These are <b>quantum dots</b>. They won the 2023 Nobel Prize in Chemistry (Bawendi, Brus and Ekimov), and they're in some TV screens today.</p>
+    <p>The reason: an electron trapped in a small box can only have certain energies. A smaller box spaces those energies further apart, so the light it gives off is bluer.</p>
+    <div class="idea">A particle trapped in a box has <b>quantised</b> energies: $E_n \propto n^2/L^2$. This lesson derives that, and then uses the box to learn how quantum states move in time.</div>
+    <p>The infinite well is the "hello world" of quantum mechanics. CSIR asks about it in almost every paper.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) General solution of $y'' = -k^2y$? <br>
+      (2) For which $\theta$ is $\sin\theta = 0$? <br>
+      (3) $\sin^2\theta$ in terms of $\cos2\theta$? <br>
+      (4) $|e^{-i\omega t}|^2$? <br>
+      (5) $\sin A\sin B$ as a sum of cosines?
+      <div class="walk">
+        <div class="ln">(1) $y = A\sin kx + B\cos kx$</div>
+        <div class="ln">(2) $\theta = n\pi$, with $n = 0, \pm1, \pm2, \dots$</div>
+        <div class="ln">(3) $\sin^2\theta = \tfrac12(1 - \cos2\theta)$</div>
+        <div class="ln">(4) $e^{-i\omega t}\cdot e^{+i\omega t} = 1$</div>
+        <div class="ln">(5) $\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$</div>
+      </div>
+    </div>
+    <div class="remember">$y'' = -k^2y \Rightarrow y = A\sin kx + B\cos kx$; $\ \sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Separation of variables">
+    <h2>Step 3 · Stationary states: splitting off the time</h2>
+    <div class="idea">If $V$ doesn't depend on time, try $\Psi(x, t) = \psi(x)\,e^{-iEt/\hbar}$. Then $\psi$ obeys the <b>time-independent</b> Schrödinger equation: $$-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$$</div>
+    <p>These are called <b>stationary states</b>: $|\Psi|^2 = |\psi|^2$ never changes in time.</p>
+    <div class="example"><span class="tagline">Worked example: where the equation comes from</span>
+      <div class="walk">
+        <div class="ln">Start: $i\hbar\dfrac{\partial\Psi}{\partial t} = -\dfrac{\hbar^2}{2m}\dfrac{\partial^2\Psi}{\partial x^2} + V\Psi$</div>
+        <div class="ln">Try $\Psi = \psi(x)\,\varphi(t)$. Then $\dfrac{\partial\Psi}{\partial t} = \psi\varphi'$ and $\dfrac{\partial^2\Psi}{\partial x^2} = \psi''\varphi$</div>
+        <div class="ln">Substitute: $i\hbar\,\psi\varphi' = -\dfrac{\hbar^2}{2m}\psi''\varphi + V\psi\varphi$</div>
+        <div class="ln">Divide by $\psi\varphi$: $\ i\hbar\dfrac{\varphi'}{\varphi} = -\dfrac{\hbar^2}{2m}\dfrac{\psi''}{\psi} + V$</div>
+        <div class="ln">The left side depends only on $t$. The right side depends only on $x$. So both equal the same constant. Call it $E$.</div>
+        <div class="ln">Time part: $\varphi' = -\dfrac{iE}{\hbar}\varphi$, so $\varphi = e^{-iEt/\hbar}$</div>
+        <div class="ln">Space part: multiply by $\psi$: $\ -\dfrac{\hbar^2}{2m}\psi'' + V\psi = E\psi$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\Psi = \psi(x)e^{-iEt/\hbar}$. Show that $|\Psi|^2$ doesn't depend on $t$. Then explain why $\langle x\rangle$ is constant too.
+      <div class="walk">
+        <div class="ln">$|\Psi|^2 = \Psi^*\Psi = \psi^*e^{+iEt/\hbar}\cdot\psi e^{-iEt/\hbar}$</div>
+        <div class="ln">$= \psi^*\psi\cdot e^0 = |\psi(x)|^2$: no $t$ left</div>
+        <div class="ln">$\langle x\rangle = \displaystyle\int x|\Psi|^2dx = \int x|\psi|^2dx$: no $t$ either. Nothing moves in a stationary state.</div>
+      </div>
+    </div>
+    <div class="remember">Stationary state: $\Psi = \psi(x)e^{-iEt/\hbar}$, with $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$. $|\Psi|^2$ and every $\langle Q\rangle$ are constant in time.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The infinite well: energies">
+    <h2>Step 4 · The infinite well: allowed energies</h2>
+    <div class="idea">$V = 0$ for $0 &lt; x &lt; L$, and $V = \infty$ outside. The wave function must vanish at both walls. Only whole numbers of half-waves fit, so $$E_n = \frac{n^2\pi^2\hbar^2}{2mL^2} = \frac{n^2h^2}{8mL^2},\qquad n = 1, 2, 3, \dots$$</div>
+    <div class="example"><span class="tagline">Worked example: derive $E_n$</span>
+      <div class="walk">
+        <div class="ln">Outside: $V = \infty$, so $\psi = 0$ there.</div>
+        <div class="ln">Inside: $-\dfrac{\hbar^2}{2m}\psi'' = E\psi$, so $\psi'' = -k^2\psi$ with $k = \dfrac{\sqrt{2mE}}{\hbar}$</div>
+        <div class="ln">Solution: $\psi = A\sin kx + B\cos kx$</div>
+        <div class="ln">$\psi(0) = 0$: $\ A\cdot0 + B\cdot1 = 0$, so $B = 0$</div>
+        <div class="ln">$\psi(L) = 0$: $\ A\sin kL = 0$. $A = 0$ gives no particle, so $\sin kL = 0$</div>
+        <div class="ln">$kL = n\pi$, so $k_n = \dfrac{n\pi}{L}$ <span class="why">$n = 0$ gives $\psi = 0$; negative $n$ only flips the sign of $\psi$</span></div>
+        <div class="ln">$E_n = \dfrac{\hbar^2k_n^2}{2m} = \dfrac{\hbar^2}{2m}\cdot\dfrac{n^2\pi^2}{L^2} = \dfrac{n^2\pi^2\hbar^2}{2mL^2}$</div>
+        <div class="ln">Pattern: $E_1, 4E_1, 9E_1, 16E_1, \dots$ The lowest energy is <b>not zero</b>: confinement costs energy (Heisenberg, lesson 4.01).</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: an electron in a box $L = 1$ nm. Find $E_1$ in eV.</span>
+      <div class="walk">
+        <div class="ln">Write it with $\hbar c$: $\ E_1 = \dfrac{\pi^2(\hbar c)^2}{2(mc^2)L^2}$</div>
+        <div class="ln">$\hbar c = 197.3$ eV·nm, $\ mc^2 = 511{,}000$ eV</div>
+        <div class="ln">$(\hbar c)^2 = 197.3^2 = 38{,}927$ eV²·nm²</div>
+        <div class="ln">Top: $\pi^2\cdot38{,}927 = 9.870\cdot38{,}927 = 384{,}210$</div>
+        <div class="ln">Bottom: $2\cdot511{,}000\cdot1^2 = 1{,}022{,}000$</div>
+        <div class="ln">$E_1 = 384{,}210/1{,}022{,}000 = 0.376$ eV</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Same electron, but $L = 2$ nm. (a) $E_1$? (b) Photon energy when it drops from $n = 3$ to $n = 2$? (c) Its wavelength? (Use $\lambda = 1240/E$, with $E$ in eV and $\lambda$ in nm.)
+      <div class="hint">$E_1 \propto 1/L^2$. Doubling $L$ divides $E_1$ by 4.</div>
+      <div class="walk">
+        <div class="ln">(a) $E_1 = 0.376/2^2 = 0.376/4 = 0.094$ eV</div>
+        <div class="ln">(b) $E_3 - E_2 = (9 - 4)E_1 = 5\cdot0.094 = 0.470$ eV</div>
+        <div class="ln">(c) $\lambda = 1240/0.470 = 2638$ nm: infrared</div>
+      </div>
+    </div>
+    <div class="remember">Infinite well of width $L$: $E_n = n^2\pi^2\hbar^2/2mL^2 = n^2h^2/8mL^2$, $n = 1, 2, 3, \dots$ An electron in a 1 nm box has $E_1 \approx 0.376$ eV.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The wave functions">
+    <h2>Step 5 · The wave functions: $\psi_n = \sqrt{2/L}\,\sin(n\pi x/L)$</h2>
+    <div class="idea">$\psi_n$ is a standing wave with $n$ half-wavelengths in the box. <br>• It has $n - 1$ nodes inside the box. <br>• About the centre, odd $n$ is symmetric and even $n$ is antisymmetric. <br>• For every $n$: $\langle x\rangle = L/2$.</div>
+    <svg viewBox="0 0 520 172" style="max-width:520px;width:100%;display:block;margin:.6rem auto" aria-label="The first three wave functions in the infinite well">
+      <g fill="none" stroke-width="2">
+        <line x1="20" y1="10" x2="20" y2="140" stroke="currentColor"/><line x1="160" y1="10" x2="160" y2="140" stroke="currentColor"/>
+        <line x1="190" y1="10" x2="190" y2="140" stroke="currentColor"/><line x1="330" y1="10" x2="330" y2="140" stroke="currentColor"/>
+        <line x1="360" y1="10" x2="360" y2="140" stroke="currentColor"/><line x1="500" y1="10" x2="500" y2="140" stroke="currentColor"/>
+        <line x1="20" y1="80" x2="160" y2="80" stroke="#888" stroke-dasharray="3 3"/><line x1="190" y1="80" x2="330" y2="80" stroke="#888" stroke-dasharray="3 3"/><line x1="360" y1="80" x2="500" y2="80" stroke="#888" stroke-dasharray="3 3"/>
+        <path d="M20 80 Q90 -20 160 80" stroke="#4aa3ff"/>
+        <path d="M190 80 Q225 -20 260 80 Q295 180 330 80" stroke="#ff8c42"/>
+        <path d="M360 80 Q383 -20 407 80 Q430 180 453 80 Q477 -20 500 80" stroke="#5cd65c"/>
+      </g>
+      <g fill="currentColor" font-size="13" text-anchor="middle">
+        <text x="90" y="164">n = 1 (0 nodes)</text><text x="260" y="164">n = 2 (1 node)</text><text x="430" y="164">n = 3 (2 nodes)</text>
+      </g>
+    </svg>
+    <div class="example"><span class="tagline">Worked example: normalise, then find where the $n = 2$ particle is most likely</span>
+      <div class="walk">
+        <div class="ln">$\displaystyle\int_0^LA^2\sin^2\frac{n\pi x}{L}dx = A^2\int_0^L\tfrac12\left(1 - \cos\frac{2n\pi x}{L}\right)dx$</div>
+        <div class="ln">The cosine integrates to $\dfrac{L}{2n\pi}\sin\dfrac{2n\pi x}{L}$, which is 0 at both ends. So the integral is $A^2\cdot\dfrac L2$</div>
+        <div class="ln">$A^2\dfrac L2 = 1$, so $A = \sqrt{2/L}$ (the same for every $n$)</div>
+        <div class="ln">$n = 2$: node where $\sin(2\pi x/L) = 0$ inside: $2\pi x/L = \pi$, so $x = L/2$</div>
+        <div class="ln">Most likely where $|\psi|^2$ peaks: $\sin(2\pi x/L) = \pm1$, so $2\pi x/L = \pi/2$ or $3\pi/2$</div>
+        <div class="ln">$x = L/4$ or $3L/4$. Never at the centre!</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $n = 3$: (a) where are the nodes? (b) Where is the particle most likely? (c) Is $\psi_3$ symmetric or antisymmetric about $x = L/2$?
+      <div class="walk">
+        <div class="ln">(a) $3\pi x/L = \pi, 2\pi$, so $x = L/3$ and $2L/3$</div>
+        <div class="ln">(b) $3\pi x/L = \pi/2, 3\pi/2, 5\pi/2$, so $x = L/6$, $L/2$, $5L/6$</div>
+        <div class="ln">(c) $n$ is odd, so symmetric. Check: it has a peak at the centre.</div>
+      </div>
+    </div>
+    <div class="remember">$\psi_n = \sqrt{2/L}\sin(n\pi x/L)$: $n - 1$ nodes inside; odd $n$ symmetric about $L/2$, even $n$ antisymmetric; $\langle x\rangle = L/2$ for all $n$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Orthonormality">
+    <h2>Step 6 · Orthonormality: the $\psi_n$ are like perpendicular unit vectors</h2>
+    <div class="idea">$$\int_0^L\psi_m\psi_n\,dx = \delta_{mn} = \begin{cases}1 &amp; m = n\\ 0 &amp; m \ne n\end{cases}$$ Different states don't overlap, just as $\hat x\cdot\hat y = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: check $\int\psi_1\psi_2\,dx = 0$</span>
+      <div class="walk">
+        <div class="ln">$\displaystyle\int_0^L\psi_1\psi_2\,dx = \frac2L\int_0^L\sin\frac{\pi x}{L}\sin\frac{2\pi x}{L}dx$</div>
+        <div class="ln">Use $\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$: $\ = \dfrac1L\displaystyle\int_0^L\left[\cos\frac{\pi x}{L} - \cos\frac{3\pi x}{L}\right]dx$</div>
+        <div class="ln">$= \dfrac1L\left[\dfrac L\pi\sin\dfrac{\pi x}{L} - \dfrac{L}{3\pi}\sin\dfrac{3\pi x}{L}\right]_0^L$</div>
+        <div class="ln">$\sin\pi = 0$, $\sin3\pi = 0$, $\sin0 = 0$. So the result is $0$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that $\displaystyle\int_0^L\psi_1\psi_3\,dx = 0$.
+      <div class="walk">
+        <div class="ln">$\dfrac2L\cdot\dfrac12\displaystyle\int_0^L\left[\cos\frac{2\pi x}{L} - \cos\frac{4\pi x}{L}\right]dx$</div>
+        <div class="ln">$= \dfrac1L\left[\dfrac{L}{2\pi}\sin\dfrac{2\pi x}{L} - \dfrac{L}{4\pi}\sin\dfrac{4\pi x}{L}\right]_0^L$</div>
+        <div class="ln">$\sin2\pi = \sin4\pi = 0$, so the result is $0$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$\int_0^L\psi_m\psi_n\,dx = \delta_{mn}$: the well states are orthonormal, like $\hat x, \hat y, \hat z$. (It's the Fourier sine series, Math 1.07.)</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Expanding a state">
+    <h2>Step 7 · Any state is a mix of the $\psi_n$</h2>
+    <div class="idea">Any $f(x)$ that vanishes at the walls can be written $$f = \sum_nc_n\psi_n,\qquad c_n = \int_0^L\psi_n\,f\,dx$$ Finding $c_n$ is like taking a dot product with a unit vector. <b>Shortcut</b>: if $f$ is built from sines and cosines of $\pi x/L$, rewrite it as a sum of $\sin(n\pi x/L)$ and read off the $c_n$.</div>
+    <div class="example"><span class="tagline">Worked example: $\psi = A\sin\frac{\pi x}{L}\left(1 + 2\cos\frac{\pi x}{L}\right)$. Probabilities and $\langle E\rangle$?</span>
+      <div class="walk">
+        <div class="ln">Write $\theta = \pi x/L$. Expand: $\psi = A(\sin\theta + 2\sin\theta\cos\theta)$</div>
+        <div class="ln">$2\sin\theta\cos\theta = \sin2\theta$, so $\psi = A\left(\sin\dfrac{\pi x}{L} + \sin\dfrac{2\pi x}{L}\right)$</div>
+        <div class="ln">Each sine is $\sqrt{L/2}\,\psi_n$, so $\psi = A\sqrt{L/2}\,(\psi_1 + \psi_2)$</div>
+        <div class="ln">Equal amounts of $\psi_1$ and $\psi_2$: $\ P(E_1) = P(E_2) = \tfrac12$</div>
+        <div class="ln">$\langle E\rangle = \tfrac12\cdot E_1 + \tfrac12\cdot4E_1 = \tfrac52E_1$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\psi = A\sin\frac{\pi x}{L}\cos^2\frac{\pi x}{L}$. Which energies can you measure, with what probabilities? $\langle E\rangle$?
+      <div class="hint">$\cos^2\theta = 1 - \sin^2\theta$. And from $\sin3\theta = 3\sin\theta - 4\sin^3\theta$: $\ \sin^3\theta = \tfrac14(3\sin\theta - \sin3\theta)$.</div>
+      <div class="walk">
+        <div class="ln">$\sin\theta\cos^2\theta = \sin\theta(1 - \sin^2\theta) = \sin\theta - \sin^3\theta$</div>
+        <div class="ln">$= \sin\theta - \tfrac34\sin\theta + \tfrac14\sin3\theta = \tfrac14(\sin\theta + \sin3\theta)$</div>
+        <div class="ln">So $\psi \propto \psi_1 + \psi_3$: equal amounts. $\ P(E_1) = P(E_3) = \tfrac12$</div>
+        <div class="ln">$\langle E\rangle = \tfrac12\cdot E_1 + \tfrac12\cdot9E_1 = 5E_1$</div>
+      </div>
+    </div>
+    <div class="remember">$c_n = \int_0^L\psi_nf\,dx$. Shortcut for trig products: rewrite as $\sum b_n\sin(n\pi x/L)$; then $P(E_n) = b_n^2/\sum b_m^2$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="⟨E⟩ without expanding">
+    <h2>Step 8 · $\langle E\rangle$ without expanding</h2>
+    <div class="idea">Inside the well $V = 0$, so $\langle H\rangle = \dfrac{\langle p^2\rangle}{2m} = \dfrac{\hbar^2}{2m}\displaystyle\int_0^L|\psi'|^2dx$ (lesson 4.01, step 9). <br>Any guess gives $\langle H\rangle \ge E_1$: the true ground state has the lowest possible energy.</div>
+    <div class="example"><span class="tagline">Worked example: the parabola $\psi = \sqrt{30/L^5}\,x(L - x)$</span>
+      <div class="walk">
+        <div class="ln">$\psi' = \sqrt{30/L^5}\,(L - 2x)$</div>
+        <div class="ln">$\displaystyle\int_0^L(L - 2x)^2dx = \left[-\frac{(L - 2x)^3}{6}\right]_0^L = \frac{L^3}{6} + \frac{L^3}{6} = \frac{L^3}{3}$</div>
+        <div class="ln">$\displaystyle\int|\psi'|^2dx = \frac{30}{L^5}\cdot\frac{L^3}{3} = \frac{10}{L^2}$</div>
+        <div class="ln">$\langle H\rangle = \dfrac{\hbar^2}{2m}\cdot\dfrac{10}{L^2} = \dfrac{5\hbar^2}{mL^2}$</div>
+        <div class="ln">Compare $E_1 = \dfrac{\pi^2\hbar^2}{2mL^2}$: $\ \dfrac{\langle H\rangle}{E_1} = \dfrac{5}{\pi^2/2} = \dfrac{10}{\pi^2} = 1.013$</div>
+        <div class="ln">Only 1.3% above $E_1$: the parabola looks a lot like $\sin(\pi x/L)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The "tent": $\psi = Ax$ for $0 &lt; x &lt; L/2$ and $\psi = A(L - x)$ for $L/2 &lt; x &lt; L$. Find $A$, then $\langle H\rangle/E_1$.
+      <div class="hint">By symmetry, do the left half and double it. $|\psi'| = A$ everywhere.</div>
+      <div class="walk">
+        <div class="ln">$\displaystyle\int|\psi|^2 = 2\int_0^{L/2}A^2x^2dx = 2A^2\cdot\frac{(L/2)^3}{3} = 2A^2\cdot\frac{L^3}{24} = \frac{A^2L^3}{12}$</div>
+        <div class="ln">$= 1$, so $A^2 = 12/L^3$</div>
+        <div class="ln">$\displaystyle\int|\psi'|^2dx = A^2\cdot L = \frac{12}{L^2}$</div>
+        <div class="ln">$\langle H\rangle = \dfrac{\hbar^2}{2m}\cdot\dfrac{12}{L^2} = \dfrac{6\hbar^2}{mL^2}$</div>
+        <div class="ln">$\dfrac{\langle H\rangle}{E_1} = \dfrac{6}{\pi^2/2} = \dfrac{12}{\pi^2} = 1.216$: worse than the parabola, because the kink costs energy. Still above $E_1$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Inside an infinite well: $\langle H\rangle = \frac{\hbar^2}{2m}\int|\psi'|^2dx \ge E_1$. Parabola $x(L - x)$: $\langle H\rangle = (10/\pi^2)E_1 \approx 1.013E_1$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Time evolution">
+    <h2>Step 9 · How a mixture moves in time</h2>
+    <div class="idea">Give each stationary state its own clock: $$\Psi(x, 0) = \sum c_n\psi_n \ \Rightarrow\ \Psi(x, t) = \sum c_n\psi_n\,e^{-iE_nt/\hbar}$$ <br>• The probabilities $|c_n|^2$ never change, so $\langle E\rangle$ is constant. <br>• But $|\Psi|^2$ does change: the clocks run at different speeds, so the states drift in and out of step.</div>
+    <div class="example"><span class="tagline">Worked example: $\Psi(x, 0) = \frac{1}{\sqrt2}(\psi_1 + \psi_2)$. Find $|\Psi(x, t)|^2$.</span>
+      <div class="walk">
+        <div class="ln">Write $\omega_n = E_n/\hbar$. $\ \Psi = \dfrac{1}{\sqrt2}\left(\psi_1e^{-i\omega_1t} + \psi_2e^{-i\omega_2t}\right)$</div>
+        <div class="ln">$|\Psi|^2 = \Psi^*\Psi = \tfrac12\left[\psi_1^2 + \psi_2^2 + \psi_1\psi_2\left(e^{i(\omega_2 - \omega_1)t} + e^{-i(\omega_2 - \omega_1)t}\right)\right]$ <span class="why">the $\psi_n$ are real</span></div>
+        <div class="ln">$e^{i\theta} + e^{-i\theta} = 2\cos\theta$: $\ |\Psi|^2 = \tfrac12(\psi_1^2 + \psi_2^2) + \psi_1\psi_2\cos\omega t$</div>
+        <div class="ln">$\omega = \omega_2 - \omega_1 = \dfrac{E_2 - E_1}{\hbar} = \dfrac{4E_1 - E_1}{\hbar} = \dfrac{3E_1}{\hbar}$</div>
+        <div class="ln">The particle sloshes back and forth at the <b>difference</b> frequency.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\Psi(x, 0) = \frac{1}{\sqrt2}(\psi_1 + \psi_3)$. (a) At what angular frequency does $|\Psi|^2$ oscillate? (b) Its period? (c) Does $\langle E\rangle$ change in time?
+      <div class="walk">
+        <div class="ln">(a) $\omega = \dfrac{E_3 - E_1}{\hbar} = \dfrac{9E_1 - E_1}{\hbar} = \dfrac{8E_1}{\hbar}$</div>
+        <div class="ln">(b) $T = \dfrac{2\pi}{\omega} = \dfrac{2\pi\hbar}{8E_1} = \dfrac{\pi\hbar}{4E_1}$</div>
+        <div class="ln">(c) No: $|c_1|^2 = |c_3|^2 = \tfrac12$ forever, so $\langle E\rangle = \tfrac12(1 + 9)E_1 = 5E_1$ always.</div>
+        <div class="ln">Bonus: every $e^{-in^2E_1t/\hbar}$ returns to 1 when $E_1t/\hbar = 2\pi$. So <i>any</i> state in the well comes back exactly after $T_{\text{rev}} = 2\pi\hbar/E_1 = 4mL^2/\pi\hbar$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Psi(t) = \sum c_n\psi_ne^{-iE_nt/\hbar}$. $|c_n|^2$ and $\langle E\rangle$ are fixed; $|\Psi|^2$ oscillates at $\omega = (E_m - E_n)/\hbar$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="⟨x⟩ sloshes">
+    <h2>Step 10 · Watching $\langle x\rangle$ slosh</h2>
+    <div class="idea">For $\Psi(x, 0) = \frac{1}{\sqrt2}(\psi_1 + \psi_2)$: $$\langle x\rangle(t) = \frac L2 - \frac{16L}{9\pi^2}\cos\frac{3E_1t}{\hbar}$$ It swings between $0.32L$ and $0.68L$. $\langle x\rangle$ only moves if you mix states of <b>opposite symmetry</b> (one odd $n$, one even $n$).</div>
+    <div class="example"><span class="tagline">Worked example: derive it</span>
+      <div class="walk">
+        <div class="ln">$\langle x\rangle = \displaystyle\int x|\Psi|^2dx = \tfrac12\int x\psi_1^2 + \tfrac12\int x\psi_2^2 + \cos\omega t\int x\psi_1\psi_2$ (step 9)</div>
+        <div class="ln">$\int x\psi_n^2dx = L/2$ for every $n$ (step 5). So the first two terms give $\tfrac12\cdot\tfrac L2 + \tfrac12\cdot\tfrac L2 = \tfrac L2$</div>
+        <div class="ln">Cross term: $\displaystyle\int_0^Lx\psi_1\psi_2\,dx = \frac2L\cdot\frac12\int_0^Lx\left[\cos\frac{\pi x}{L} - \cos\frac{3\pi x}{L}\right]dx$</div>
+        <div class="ln">By parts: $\displaystyle\int_0^Lx\cos kx\,dx = \left[\frac{x\sin kx}{k}\right]_0^L + \left[\frac{\cos kx}{k^2}\right]_0^L = 0 + \frac{\cos kL - 1}{k^2}$</div>
+        <div class="ln">$k = \pi/L$: $\ \dfrac{-1 - 1}{\pi^2/L^2} = -\dfrac{2L^2}{\pi^2}$. $\quad k = 3\pi/L$: $\ \dfrac{-1 - 1}{9\pi^2/L^2} = -\dfrac{2L^2}{9\pi^2}$</div>
+        <div class="ln">Cross term $= \dfrac1L\left(-\dfrac{2L^2}{\pi^2} + \dfrac{2L^2}{9\pi^2}\right) = \dfrac1L\cdot\dfrac{-18L^2 + 2L^2}{9\pi^2} = -\dfrac{16L}{9\pi^2}$</div>
+        <div class="ln">$\langle x\rangle = \dfrac L2 - \dfrac{16L}{9\pi^2}\cos\dfrac{3E_1t}{\hbar}$. $\ \dfrac{16}{9\pi^2} = \dfrac{16}{88.83} = 0.180$, so it swings from $0.32L$ to $0.68L$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\Psi(x, 0) = \frac{1}{\sqrt2}(\psi_1 - \psi_2)$: where does $\langle x\rangle$ start? <br>
+      (b) $\Psi(x, 0) = \frac{1}{\sqrt2}(\psi_1 + \psi_3)$: find $\langle x\rangle(t)$.
+      <div class="hint">(b) Use the by-parts result with $k = 2\pi/L$ and $4\pi/L$. What is $\cos kL$ then?</div>
+      <div class="walk">
+        <div class="ln">(a) The cross term flips sign: $\langle x\rangle = \dfrac L2 + \dfrac{16L}{9\pi^2}\cos\omega t$. It starts at $0.68L$, on the right.</div>
+        <div class="ln">(b) $\psi_1\psi_3 \to \tfrac12\left[\cos\frac{2\pi x}{L} - \cos\frac{4\pi x}{L}\right]$</div>
+        <div class="ln">$\cos(2\pi) - 1 = 0$ and $\cos(4\pi) - 1 = 0$, so the cross term is 0</div>
+        <div class="ln">$\langle x\rangle = L/2$ for all $t$. Both states are symmetric about the centre, so their mix is too: $|\Psi|^2$ "breathes" but doesn't slosh.</div>
+      </div>
+    </div>
+    <div class="remember">$\frac{1}{\sqrt2}(\psi_1 + \psi_2)$: $\langle x\rangle = \frac L2 - \frac{16L}{9\pi^2}\cos\frac{3E_1t}{\hbar}$. $\langle x\rangle$ moves only if odd-$n$ and even-$n$ states are mixed.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="The symmetric well (−a to a)">
+    <h2>Step 11 · The same well, centred: $-a &lt; x &lt; a$</h2>
+    <div class="idea">CSIR often puts the well from $-a$ to $a$. Its width is $2a$, so $$E_n = \frac{n^2\pi^2\hbar^2}{2m(2a)^2} = \frac{n^2\pi^2\hbar^2}{8ma^2}$$ Odd $n$: $\psi_n = \frac{1}{\sqrt a}\cos\frac{n\pi x}{2a}$. Even $n$: $\psi_n = \frac{1}{\sqrt a}\sin\frac{n\pi x}{2a}$.</div>
+    <div class="example"><span class="tagline">Worked example: get $\psi_1$ and $\psi_2$ by shifting the old box</span>
+      <div class="walk">
+        <div class="ln">Old box: $0 &lt; x' &lt; L$. Set $x' = x + a$ and $L = 2a$.</div>
+        <div class="ln">$\psi_n = \sqrt{\dfrac{2}{2a}}\sin\dfrac{n\pi(x + a)}{2a} = \dfrac{1}{\sqrt a}\sin\left(\dfrac{n\pi x}{2a} + \dfrac{n\pi}{2}\right)$</div>
+        <div class="ln">$n = 1$: $\ \sin(\theta + \tfrac\pi2) = \cos\theta$, so $\psi_1 = \dfrac{1}{\sqrt a}\cos\dfrac{\pi x}{2a}$</div>
+        <div class="ln">$n = 2$: $\ \sin(\theta + \pi) = -\sin\theta$, so $\psi_2 = -\dfrac{1}{\sqrt a}\sin\dfrac{\pi x}{a}$ (the overall sign doesn't matter)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Find $\psi_3$ for the well $-a &lt; x &lt; a$. <br> (b) Compare its $E_1$ with that of a well $0 &lt; x &lt; a$.
+      <div class="walk">
+        <div class="ln">(a) $\sin\left(\dfrac{3\pi x}{2a} + \dfrac{3\pi}{2}\right) = -\cos\dfrac{3\pi x}{2a}$, so $\psi_3 = \dfrac{1}{\sqrt a}\cos\dfrac{3\pi x}{2a}$ (up to sign)</div>
+        <div class="ln">(b) Width $2a$ versus $a$: $E_1 \propto 1/(\text{width})^2$, so the centred well's $E_1$ is $\tfrac14$ as big.</div>
+      </div>
+    </div>
+    <div class="remember">Well $-a &lt; x &lt; a$ (width $2a$): $E_n = n^2\pi^2\hbar^2/8ma^2$; $\psi_1 = \frac{1}{\sqrt a}\cos\frac{\pi x}{2a}$, $\psi_2 = \frac{1}{\sqrt a}\sin\frac{\pi x}{a}$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="2-D and 3-D boxes">
+    <h2>Step 12 · Boxes in 2-D and 3-D</h2>
+    <div class="idea">In a box, $x$, $y$ and $z$ separate. The wave function is a product and the energies add: $$\psi = \psi_{n_x}(x)\,\psi_{n_y}(y)\,\psi_{n_z}(z),\qquad E = \frac{\pi^2\hbar^2}{2m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right)$$ Every $n \ge 1$. For a cube: $E = E_0(n_x^2 + n_y^2 + n_z^2)$ with $E_0 = \pi^2\hbar^2/2mL^2$.</div>
+    <div class="example"><span class="tagline">Worked example: why it separates, and the cube's lowest two levels</span>
+      <div class="walk">
+        <div class="ln">Try $\psi = X(x)Y(y)Z(z)$: $\ -\dfrac{\hbar^2}{2m}(X''YZ + XY''Z + XYZ'') = E\,XYZ$</div>
+        <div class="ln">Divide by $XYZ$: $\ -\dfrac{\hbar^2}{2m}\left(\dfrac{X''}{X} + \dfrac{Y''}{Y} + \dfrac{Z''}{Z}\right) = E$</div>
+        <div class="ln">Each fraction depends on one variable only, so each is a constant. Each one is a 1-D box: $E = E_x + E_y + E_z$</div>
+        <div class="ln">Cube ground state: $(1, 1, 1)$: $\ E = (1 + 1 + 1)E_0 = 3E_0$</div>
+        <div class="ln">Next: one of the $n$'s is 2: $(2, 1, 1)$, $(1, 2, 1)$, $(1, 1, 2)$: $\ E = (4 + 1 + 1)E_0 = 6E_0$</div>
+        <div class="ln">Three different states share $6E_0$: the level is <b>3-fold degenerate</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A 2-D box with sides $L_x = L$ and $L_y = 2L$. Find the three lowest energies in units of $E_0 = \pi^2\hbar^2/2mL^2$.
+      <div class="hint">$E = E_0\left(n_x^2 + \dfrac{n_y^2}{4}\right)$. The long side makes $n_y$ cheap.</div>
+      <div class="walk">
+        <div class="ln">$(1, 1)$: $\ 1 + \tfrac14 = 1.25$</div>
+        <div class="ln">$(1, 2)$: $\ 1 + \tfrac44 = 2$</div>
+        <div class="ln">$(1, 3)$: $\ 1 + \tfrac94 = 3.25$ <span class="why">$(2, 1)$ gives $4 + \tfrac14 = 4.25$, higher</span></div>
+        <div class="ln">Lowest three: $1.25E_0$, $2E_0$, $3.25E_0$</div>
+      </div>
+    </div>
+    <div class="remember">Cube: $E = \frac{\pi^2\hbar^2}{2mL^2}(n_x^2 + n_y^2 + n_z^2)$, all $n \ge 1$. Ground state $3E_0$; first excited $6E_0$, 3-fold degenerate.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Counting degeneracy">
+    <h2>Step 13 · Counting degeneracy</h2>
+    <div class="idea">Degeneracy = the number of <b>ordered</b> triples $(n_x, n_y, n_z)$ with the same $n_x^2 + n_y^2 + n_z^2$. <br>• Three different numbers: 6 orderings. <br>• Two equal: 3 orderings. <br>• All equal: 1. <br>Watch out: sometimes two different sets of numbers give the same sum ("accidental" degeneracy).</div>
+    <div class="example"><span class="tagline">Worked example: the cube level $14E_0$</span>
+      <div class="walk">
+        <div class="ln">Squares available: $1, 4, 9, 16, \dots$ Need three of them adding to 14.</div>
+        <div class="ln">$9 + 4 + 1 = 14$ ✓. Any other? $4 + 4 + 4 = 12$ ✗, $9 + 4 + 4 = 17$ ✗, $9 + 1 + 1 = 11$ ✗. So only $\{3, 2, 1\}$</div>
+        <div class="ln">Three different numbers: $3! = 6$ orderings: $(1,2,3), (1,3,2), (2,1,3), (2,3,1), (3,1,2), (3,2,1)$</div>
+        <div class="ln">$14E_0$ is 6-fold degenerate.</div>
+        <div class="ln">The cube ladder: $3\,(1)$, $6\,(3)$, $9\,(3)$, $11\,(3)$, $12\,(1)$, $14\,(6)$, …</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Degeneracy of the cube level $27E_0$?
+      <div class="hint">Try $25 + 1 + 1$. Is there another?</div>
+      <div class="walk">
+        <div class="ln">$25 + 1 + 1 = 27$: $\{5, 1, 1\}$, two equal, so 3 orderings</div>
+        <div class="ln">$9 + 9 + 9 = 27$: $\{3, 3, 3\}$, all equal, so 1 ordering</div>
+        <div class="ln">(Check others: $16 + 9 + 1 = 26$, $16 + 9 + 4 = 29$, $16 + 4 + 4 = 24$: none give 27.)</div>
+        <div class="ln">Total: $3 + 1 = 4$-fold. The $(3,3,3)$ state is the "accidental" extra.</div>
+      </div>
+    </div>
+    <div class="remember">Degeneracy = number of ordered $(n_x, n_y, n_z)$ with the same $\sum n^2$. All different: 6; two equal: 3; all equal: 1. Check for a second set (27 = 25 + 1 + 1 = 9 + 9 + 9).</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Filling a box with particles">
+    <h2>Step 14 · Putting many particles in the box</h2>
+    <div class="idea">Non-interacting particles: fill levels from the bottom and add up the energies. <br>• Spin-½ fermions (electrons): at most <b>2 per level</b> (spin up and down). <br>• Spinless fermions: 1 per level. <br>• Bosons: all of them in the ground state.</div>
+    <div class="example"><span class="tagline">Worked example: 4 electrons in a 1-D well. Lowest total energy?</span>
+      <div class="walk">
+        <div class="ln">$n = 1$ takes 2 electrons: $2\cdot1E_1 = 2E_1$</div>
+        <div class="ln">$n = 2$ takes the other 2: $2\cdot4E_1 = 8E_1$</div>
+        <div class="ln">Total: $2E_1 + 8E_1 = 10E_1$</div>
+        <div class="ln">The highest filled level, $4E_1$, is the <b>Fermi energy</b>. This is the free-electron gas of lesson 8.04, in 1-D.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Lowest total energy, in units of $E_1$, for: (a) 5 electrons; (b) 3 spinless fermions; (c) 3 bosons.
+      <div class="walk">
+        <div class="ln">(a) $2\cdot1 + 2\cdot4 + 1\cdot9 = 2 + 8 + 9 = 19$: $\ 19E_1$</div>
+        <div class="ln">(b) One per level: $1 + 4 + 9 = 14$: $\ 14E_1$</div>
+        <div class="ln">(c) All in $n = 1$: $3\cdot1 = 3$: $\ 3E_1$</div>
+      </div>
+    </div>
+    <div class="remember">$N$ electrons in a box: 2 per level, add the energies (4 electrons: $10E_1$). Spinless fermions: 1 per level. Bosons: all in the ground state.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Exam lens: energies">
+    <h2>Step 15 · Exam lens I: counting energies</h2>
+    <div class="idea">Turn the energy into a whole number in units of $E_0$ (or $E_1$), then match squares.</div>
+    <div class="try"><span class="tagline">📝 2012, Part B, Q36</span>
+      A particle of mass $m$ is in a cubic box of side $a$ (zero potential inside, infinite outside). It is in an eigenstate with energy $E = \dfrac{14\pi^2\hbar^2}{2ma^2}$. Its wave function is $\left(\frac2a\right)^{3/2}$ times: <br>
+      (A) $\sin\frac{3\pi x}{a}\sin\frac{5\pi y}{a}\sin\frac{6\pi z}{a}$ &nbsp; (B) $\sin\frac{7\pi x}{a}\sin\frac{4\pi y}{a}\sin\frac{3\pi z}{a}$ <br>
+      (C) $\sin\frac{4\pi x}{a}\sin\frac{8\pi y}{a}\sin\frac{2\pi z}{a}$ &nbsp; (D) $\sin\frac{\pi x}{a}\sin\frac{2\pi y}{a}\sin\frac{3\pi z}{a}$ &nbsp; (the paper prints $h$ for $\hbar$)
+      <div class="hint">Which option has $n_x^2 + n_y^2 + n_z^2 = 14$?</div>
+      <div class="walk">
+        <div class="ln">$E = 14E_0$, so we need $n_x^2 + n_y^2 + n_z^2 = 14$</div>
+        <div class="ln">(A) $9 + 25 + 36 = 70$ ✗. (B) $49 + 16 + 9 = 74$ ✗. (C) $16 + 64 + 4 = 84$ ✗</div>
+        <div class="ln">(D) $1 + 4 + 9 = 14$ ✓. <b>(D)</b> (book: D ✓)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Dec 2012, Part B, Q41</span>
+      Six non-interacting spin-½ electrons of mass $m$ are in a 1-D infinite well of width $L$. The minimum total energy is: <br>
+      (A) $\dfrac{14\pi^2\hbar^2}{mL^2}$ &nbsp; (B) $\dfrac{91\pi^2\hbar^2}{mL^2}$ &nbsp; (C) $\dfrac{7\pi^2\hbar^2}{mL^2}$ &nbsp; (D) $\dfrac{3\pi^2\hbar^2}{mL^2}$
+      <div class="hint">Two per level. Which levels get filled?</div>
+      <div class="walk">
+        <div class="ln">Levels $n = 1, 2, 3$, two electrons each: $\ 2(1 + 4 + 9)E_1 = 2\cdot14E_1 = 28E_1$</div>
+        <div class="ln">$E_1 = \dfrac{\pi^2\hbar^2}{2mL^2}$: $\ 28\cdot\dfrac{\pi^2\hbar^2}{2mL^2} = \dfrac{14\pi^2\hbar^2}{mL^2}$. <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">Trap: the 91 in (B) is $1 + 4 + 9 + 16 + 25 + 36$, from forgetting spin and putting one electron per level.</div>
+      </div>
+    </div>
+    <div class="remember">6 electrons in a 1-D well: levels 1, 2, 3 doubly filled, $28E_1 = 14\pi^2\hbar^2/mL^2$. Forgetting spin gives the trap answer 91.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Exam lens: wave functions">
+    <h2>Step 16 · Exam lens II: probabilities and mixtures</h2>
+    <div class="idea">Two skills from this lesson: integrate $\cos^2$ over part of a well, and rewrite a trig power as a sum of $\psi_n$.</div>
+    <div class="try"><span class="tagline">📝 Dec 2013, Part C, Q54</span>
+      A particle is in the ground state of an infinite well with $V = 0$ for $-a \le x \le a$. The probability of finding it between $-a/2$ and $a/2$ is: <br>
+      (A) $\tfrac12$ &nbsp; (B) $\tfrac12 + \tfrac1\pi$ &nbsp; (C) $\tfrac12 - \tfrac1\pi$ &nbsp; (D) $\tfrac1\pi$
+      <div class="hint">Step 11: $\psi_1 = \frac{1}{\sqrt a}\cos\frac{\pi x}{2a}$. Then use $\cos^2\theta = \tfrac12(1 + \cos2\theta)$.</div>
+      <div class="walk">
+        <div class="ln">$P = \dfrac1a\displaystyle\int_{-a/2}^{a/2}\cos^2\frac{\pi x}{2a}dx = \frac{1}{2a}\int_{-a/2}^{a/2}\left(1 + \cos\frac{\pi x}{a}\right)dx$</div>
+        <div class="ln">$= \dfrac{1}{2a}\left[x + \dfrac a\pi\sin\dfrac{\pi x}{a}\right]_{-a/2}^{a/2}$</div>
+        <div class="ln">$x$ part: $\tfrac a2 - (-\tfrac a2) = a$. $\ $ Sine part: $\dfrac a\pi\left(\sin\dfrac\pi2 - \sin\left(-\dfrac\pi2\right)\right) = \dfrac a\pi(1 + 1) = \dfrac{2a}{\pi}$</div>
+        <div class="ln">$P = \dfrac{1}{2a}\left(a + \dfrac{2a}{\pi}\right) = \dfrac12 + \dfrac1\pi \approx 0.82$. <b>(B)</b> (book: B ✓)</div>
+        <div class="ln">Sense check: more than half, because the ground state piles up in the middle.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2014, Part C, Q53</span>
+      A particle in the infinite well $0 &lt; x &lt; a$ is prepared in the state $\psi = A\sin^3(\pi x/a)$. The expectation value of the energy is: <br>
+      (A) $\dfrac{5\hbar^2\pi^2}{2ma^2}$ &nbsp; (B) $\dfrac{9\hbar^2\pi^2}{2ma^2}$ &nbsp; (C) $\dfrac{9\hbar^2\pi^2}{10ma^2}$ &nbsp; (D) $\dfrac{\hbar^2\pi^2}{2ma^2}$
+      <div class="hint">$\sin^3\theta = \tfrac14(3\sin\theta - \sin3\theta)$ (step 7). You never need $A$.</div>
+      <div class="walk">
+        <div class="ln">$\psi \propto 3\sin\dfrac{\pi x}{a} - \sin\dfrac{3\pi x}{a} \propto 3\psi_1 - \psi_3$</div>
+        <div class="ln">$\sum b^2 = 3^2 + 1^2 = 10$: $\ P(E_1) = \tfrac{9}{10}$, $\ P(E_3) = \tfrac{1}{10}$</div>
+        <div class="ln">$\langle E\rangle = \tfrac{9}{10}E_1 + \tfrac{1}{10}\cdot9E_1 = \tfrac{18}{10}E_1 = \tfrac95E_1$</div>
+        <div class="ln">$\tfrac95\cdot\dfrac{\pi^2\hbar^2}{2ma^2} = \dfrac{9\pi^2\hbar^2}{10ma^2}$. <b>(C)</b> (book: C ✓)</div>
+      </div>
+    </div>
+    <div class="remember">$\sin^3\theta = \frac14(3\sin\theta - \sin3\theta)$, so $\sin^3(\pi x/a)$ is 90% $\psi_1$ and 10% $\psi_3$: $\langle E\rangle = \frac95E_1$.</div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 17 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) $E_3/E_1$? &nbsp; (2) The well's width is doubled. What happens to $E_1$? &nbsp; (3) How many nodes does $\psi_4$ have inside the well?
+      <div class="walk">
+        <div class="ln">(1) $9$ &nbsp; (2) It drops to $\tfrac14$ &nbsp; (3) $4 - 1 = 3$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) An electron is in a box with $L = 0.5$ nm. Find $E_1$ in eV. <br>
+      (5) Degeneracy of the cube level $11E_0$? <br>
+      (6) Well $0 &lt; x &lt; L$, ground state. Probability of finding the particle in the middle third, $L/3 &lt; x &lt; 2L/3$?
+      <div class="walk">
+        <div class="ln">(4) $E_1 \propto 1/L^2$: $\ 0.376\cdot\dfrac{1}{0.5^2} = 0.376\cdot4 = 1.50$ eV</div>
+        <div class="ln">(5) $9 + 1 + 1 = 11$, the only way: $\{3, 1, 1\}$, so 3-fold</div>
+        <div class="ln">(6) $P = \dfrac2L\displaystyle\int\sin^2\frac{\pi x}{L}dx = \frac1L\left[x - \frac{L}{2\pi}\sin\frac{2\pi x}{L}\right]_{L/3}^{2L/3}$</div>
+        <div class="ln">$x$ part: $\dfrac1L\cdot\dfrac L3 = \dfrac13$. Sine part: $-\dfrac{1}{2\pi}\left(\sin\dfrac{4\pi}{3} - \sin\dfrac{2\pi}{3}\right) = -\dfrac{1}{2\pi}\left(-\dfrac{\sqrt3}{2} - \dfrac{\sqrt3}{2}\right) = \dfrac{\sqrt3}{2\pi}$</div>
+        <div class="ln">$P = \dfrac13 + \dfrac{\sqrt3}{2\pi} = 0.333 + 0.276 = 0.609$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) $\Psi(x, 0) = \sqrt{30/L^5}\,x(L - x)$. Find every $c_n$. What fraction of the time does an energy measurement give $E_1$?
+      <div class="hint">$c_n = \int\psi_n\Psi\,dx$. Integrate by parts twice; the boundary terms vanish.</div>
+      <div class="walk">
+        <div class="ln">Let $k = n\pi/L$ and $I_n = \displaystyle\int_0^Lx(L - x)\sin kx\,dx$</div>
+        <div class="ln">First by parts ($u = x(L - x)$, $dv = \sin kx\,dx$): $\ I_n = \left[-\dfrac{x(L - x)\cos kx}{k}\right]_0^L + \dfrac1k\displaystyle\int_0^L(L - 2x)\cos kx\,dx$. The bracket is 0 at both ends.</div>
+        <div class="ln">Second by parts: $\displaystyle\int_0^L(L - 2x)\cos kx\,dx = \left[\frac{(L - 2x)\sin kx}{k}\right]_0^L + \frac2k\int_0^L\sin kx\,dx = 0 + \frac{2}{k^2}(1 - \cos n\pi)$</div>
+        <div class="ln">So $I_n = \dfrac{2}{k^3}(1 - (-1)^n)$: zero for even $n$, and $\dfrac{4}{k^3} = \dfrac{4L^3}{n^3\pi^3}$ for odd $n$</div>
+        <div class="ln">$c_n = \sqrt{\dfrac2L}\sqrt{\dfrac{30}{L^5}}\cdot\dfrac{4L^3}{n^3\pi^3} = \dfrac{\sqrt{60}}{L^3}\cdot\dfrac{4L^3}{n^3\pi^3} = \dfrac{8\sqrt{15}}{n^3\pi^3}$ (odd $n$)</div>
+        <div class="ln">$|c_1|^2 = \dfrac{64\cdot15}{\pi^6} = \dfrac{960}{961.39} = 0.9986$: you get $E_1$ 99.86% of the time.</div>
+        <div class="ln">Cross-check with step 8: $\langle E\rangle = \sum|c_n|^2n^2E_1 = \dfrac{960}{\pi^6}\sum_{\text{odd}}\dfrac{1}{n^4}E_1 = \dfrac{960}{\pi^6}\cdot\dfrac{\pi^4}{96}E_1 = \dfrac{10}{\pi^2}E_1$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 18 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 18 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why is a stationary state called "stationary", even though $\Psi$ has a time factor?</li>
+      <li>Why are the infinite-well energies quantised, and why can't $E$ be zero?</li>
+      <li>A mix of $\psi_1$ and $\psi_2$ sloshes. A mix of $\psi_1$ and $\psi_3$ doesn't. Why?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. The time factor $e^{-iEt/\hbar}$ is a pure phase. It cancels in $|\Psi|^2$, so every probability and every average stays fixed.</div>
+        <div class="ln">2. $\psi$ must vanish at both walls, so only whole numbers of half-waves fit: $k = n\pi/L$. $E = 0$ would need $\psi'' = 0$, a straight line through both zeros, which is $\psi = 0$: no particle.</div>
+        <div class="ln">3. The time-dependent part of $\langle x\rangle$ is $\int x\psi_m\psi_n$. It vanishes if both states have the same symmetry about the centre. $\psi_1$ (symmetric) and $\psi_2$ (antisymmetric) have opposite symmetry, so their product is lopsided.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: box energies, degeneracy counting, filling a box, probabilities in the well).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 4.02 complete</h2>
+    <p>You can now solve the infinite well, expand a state in its energy states, follow it in time, count 3-D degeneracies and fill a box with electrons. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo the $\sin^3$ question in step 16 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['qm-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

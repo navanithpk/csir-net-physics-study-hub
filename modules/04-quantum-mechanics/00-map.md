@@ -4,7 +4,7 @@
 | # | Lesson | Builds on | PYQs seen (2011–Dec 2014, see `question-bank/quantum-mechanics.md`) |
 |---|---|---|---|
 | 01 | The wave function: Born's rule, normalisation, Schrödinger equation, current, ⟨x⟩, ⟨p⟩, uncertainty, measurement | Math 04 (integrals) | 2 (2011 B35, Dec 2012 B36) |
-| 02 | Stationary states & the infinite well (1-D, 2-D, 3-D boxes, time evolution) | 01, Math 05 (ODEs) | ~6 |
+| 02 | Stationary states & the infinite well (1-D, 2-D, 3-D boxes, time evolution) | 01, Math 05 (ODEs) | 4 solved (2012 B36, Dec 2012 B41, Dec 2013 C54, June 2014 C53) + ~3 more |
 | 03 | Harmonic oscillator: ladder operators, states, expectation values | 01–02 | ~6 |
 | 04 | Free particle, delta potential, finite well, steps, barriers, tunnelling | 01–02 | ~1–2 |
 | 05 | Operators, commutators, Dirac notation, matrix mechanics | Math 01–02 (eigenvalues) | ~5 |

@@ -1214,6 +1214,68 @@
     } },
   });
 
+  // ---------- Module 4 · Lesson 02: stationary states & the infinite well ----------
+  Object.assign(GEN, {
+    qboxE: { lesson: "qm-02", name: "Infinite-well energies", make() {
+      if (Math.random() < 0.5) {
+        const f = pick([2, 3]), up = Math.random() < 0.5, base = R(2, 6), n = R(1, 3);
+        const E1 = up ? f * f * base : base, E1n = up ? base : f * f * base;
+        return { prompt: `A particle in an infinite well has $E_1 = ${E1}$ meV. The width is ${up ? "multiplied" : "divided"} by $${f}$. Find the new $E_{${n}}$.`, steps: [
+          `$E_n = \\dfrac{n^2\\pi^2\\hbar^2}{2mL^2} \\propto \\dfrac{1}{L^2}$`,
+          `Width ${up ? "×" : "÷"} $${f}$, so energies ${up ? "÷" : "×"} $${f}^2 = ${f * f}$: new $E_1 = ${E1} ${up ? "\\div" : "\\times"} ${f * f} = ${E1n}$ meV`,
+          ...(n === 1 ? [] : [`$E_{${n}} = ${n}^2E_1 = ${n * n}\\cdot${E1n}$`]),
+          `Answer: $E_{${n}} = ${n * n * E1n}$ meV`] };
+      }
+      const E1 = R(2, 20); let ni, nf; do { ni = R(2, 5); nf = R(1, 4); } while (nf >= ni);
+      const d = ni * ni - nf * nf;
+      return { prompt: `A particle in an infinite well has $E_1 = ${E1}$ meV. It drops from $n = ${ni}$ to $n = ${nf}$. Energy of the emitted photon?`, steps: [
+        `$E_n = n^2E_1$`,
+        `$\\Delta E = (${ni}^2 - ${nf}^2)E_1 = (${ni * ni} - ${nf * nf})E_1 = ${d}E_1$`,
+        `Answer: $\\Delta E = ${d}\\cdot${E1} = ${d * E1}$ meV`] };
+    } },
+    qdegen: { lesson: "qm-02", name: "Box degeneracy", make() {
+      const dim = pick([2, 3]), top = dim === 2 ? 5 : 4, st = [];
+      for (let i = 0; i < dim; i++) st.push(R(1, top));
+      const S = st.reduce((s, v) => s + v * v, 0), m = Math.floor(Math.sqrt(S)), sets = {};
+      const walk = (pre) => { if (pre.length === dim) { if (pre.reduce((s, v) => s + v * v, 0) === S) { const k = [...pre].sort((a, b) => b - a).join(","); sets[k] = (sets[k] || 0) + 1; } return; } for (let v = 1; v <= m; v++) walk([...pre, v]); };
+      walk([]);
+      const keys = Object.keys(sets).sort((a, b) => +b.split(",")[0] - +a.split(",")[0]), deg = keys.reduce((s, k) => s + sets[k], 0);
+      const sq = (k) => k.split(",").map((v) => v * v).join(" + "), why = (k) => { const u = new Set(k.split(",")).size; return u === dim ? "all different" : u === 1 ? "all equal" : "two equal"; };
+      const nm = dim === 2 ? "n_x^2 + n_y^2" : "n_x^2 + n_y^2 + n_z^2", box = dim === 2 ? "square box" : "cubic box";
+      return { prompt: `A particle in a ${box} of side $L$ is in the state $(${st.join(", ")})$. Find its energy in units of $E_0 = \\pi^2\\hbar^2/2mL^2$, and the degeneracy of that level.`, steps: [
+        `$E = E_0(${nm}) = (${st.map((v) => v * v).join(" + ")})E_0 = ${S}E_0$`,
+        `Find every set of ${dim} squares (each $\\ge 1$) adding to $${S}$:`,
+        ...keys.map((k) => `$\\{${k}\\}$: $\\ ${sq(k)} = ${S}$. ${why(k)[0].toUpperCase() + why(k).slice(1)}, so $${sets[k]}$ ordering${sets[k] === 1 ? "" : "s"}`),
+        `Answer: $E = ${S}E_0$, ${keys.length > 1 ? `$${keys.map((k) => sets[k]).join(" + ")} = ${deg}$` : `$${deg}$`}-fold${deg === 1 ? ", i.e. non-degenerate" : " degenerate"}`] };
+    } },
+    qfill: { lesson: "qm-02", name: "Filling a box with particles", make() {
+      const kind = pick(["electrons", "spinless fermions", "bosons"]), N = R(2, kind === "electrons" ? 8 : 5), per = kind === "electrons" ? 2 : kind === "bosons" ? N : 1;
+      const occ = []; let left = N, n = 1; while (left > 0) { const k = Math.min(per, left); occ.push([n, k]); left -= k; n++; }
+      const T = occ.reduce((s, [j, k]) => s + k * j * j, 0), top = occ[occ.length - 1][0];
+      const rule = kind === "electrons" ? "Spin-½: at most 2 per level" : kind === "bosons" ? "Bosons: all in the ground state" : "Spinless fermions: 1 per level";
+      return { prompt: `$${N}$ non-interacting ${kind} of mass $m$ are in a 1-D infinite well of width $L$. Find the lowest total energy, in units of $E_1 = \\pi^2\\hbar^2/2mL^2$ and of $\\pi^2\\hbar^2/mL^2$.`, steps: [
+        rule,
+        `Fill: ${occ.map(([j, k]) => `$n = ${j}$: ${k}`).join("; ")}`,
+        `$E = ${occ.map(([j, k]) => `${k}\\cdot${j * j}`).join(" + ")} = ${T}$, so $E = ${T}E_1$`,
+        ...(kind === "bosons" ? [] : [`Highest filled level: $${top}^2E_1 = ${top * top}E_1$${kind === "electrons" ? " (the Fermi energy)" : ""}`]),
+        `Answer: $${T}E_1 = ${frS(fr(T, 2)) === "1" ? "" : frS(fr(T, 2))}\\dfrac{\\pi^2\\hbar^2}{mL^2}$`] };
+    } },
+    qwellprob: { lesson: "qm-02", name: "Probability in part of the well", make() {
+      const n = R(1, 3), f = pick([[1, 4], [1, 3], [1, 6], [1, 8], [3, 4], [2, 3]]), th = fr(2 * n * f[0], f[1]);
+      const s = Math.sin(Math.PI * th[0] / th[1]), a = Math.abs(s);
+      const kind = a < 1e-9 ? 0 : Math.abs(a - 1) < 1e-9 ? 1 : Math.abs(a - Math.sqrt(3) / 2) < 1e-9 ? 3 : 2; // 0, 1, √3/2, √2/2
+      const sinS = kind === 0 ? "0" : `${s < 0 ? "-" : ""}${kind === 1 ? "1" : kind === 3 ? "\\tfrac{\\sqrt3}{2}" : "\\tfrac{\\sqrt2}{2}"}`;
+      const term = kind === 1 ? `\\dfrac{1}{${2 * n === 1 ? "" : 2 * n}\\pi}` : `\\dfrac{\\sqrt${kind}}{${4 * n}\\pi}`;
+      const fS = frS(f), P = f[0] / f[1] - s / (2 * n * Math.PI);
+      const ans = kind === 0 ? fS : `${fS} ${s > 0 ? "-" : "+"} ${term}`;
+      return { prompt: `A particle is in the state $\\psi_{${n}} = \\sqrt{2/L}\\,\\sin(${n === 1 ? "" : n}\\pi x/L)$ of the well $0 \\lt x \\lt L$. Find the probability that it is in $0 \\lt x \\lt ${f[0] === 1 ? "" : f[0]}L/${f[1]}$.`, steps: [
+        `$P = \\dfrac2L\\displaystyle\\int_0^{${fS}L}\\sin^2\\frac{${n === 1 ? "" : n}\\pi x}{L}dx = \\left[\\frac xL - \\frac{1}{${2 * n}\\pi}\\sin\\frac{${2 * n}\\pi x}{L}\\right]_0^{${fS}L}$`,
+        `At $x = ${fS}L$: the angle is $${2 * n}\\pi\\cdot${fS} = ${piFr(th)}$, and $\\sin${piFr(th)} = ${sinS}$`,
+        kind === 0 ? `The sine term is 0, so $P = ${fS}$` : `$P = ${fS} - \\dfrac{1}{${2 * n}\\pi}\\cdot\\left(${sinS}\\right) = ${ans}$`,
+        `Answer: $P = ${ans} \\approx ${P.toFixed(3)}$`] };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);
