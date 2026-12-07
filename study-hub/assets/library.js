@@ -243,5 +243,18 @@ window.LIBRARY = {
       10: [{ book: "kittel", where: "Ch 1: Index system for crystal planes and directions", pages: [11, 13] }],
       11: [{ book: "kittel", where: "Ch 1: Why five-fold rotations are impossible (Fig. 7)", pages: [6, 8] }],
     },
+    "cmp-02": {
+      3:  [{ book: "kittel", where: "Ch 2: Diffraction of waves by crystals; Bragg law", pages: [25, 26] }],
+      4:  [{ book: "kittel", where: "Ch 2: Bragg law (orders of reflection)", pages: [25, 26] }],
+      6:  [{ book: "kittel", where: "Ch 2: Fourier analysis; reciprocal lattice vectors", pages: [27, 30] }],
+      7:  [{ book: "kittel", where: "Ch 2: Reciprocal lattice vectors and lattice planes", pages: [29, 30] }],
+      8:  [{ book: "kittel", where: "Ch 2: Reciprocal lattices to sc, bcc and fcc", pages: [34, 39] }],
+      9:  [{ book: "kittel", where: "Ch 2: Diffraction conditions; Laue equations", pages: [30, 33] }],
+      10: [{ book: "kittel", where: "Ch 2: Fourier analysis of the basis; structure factor", pages: [39, 41] }],
+      11: [{ book: "kittel", where: "Ch 2: Structure factors of bcc and fcc", pages: [40, 41] }],
+      12: [{ book: "kittel", where: "Ch 2: Structure factor of fcc (KBr and KCl); atomic form factor", pages: [40, 42] }],
+      13: [{ book: "kittel", where: "Ch 2: Brillouin zones", pages: [33, 36] }],
+      14: [{ book: "kittel", where: "Ch 2: Fourier analysis of periodic functions", pages: [27, 29] }],
+    },
   },
 };

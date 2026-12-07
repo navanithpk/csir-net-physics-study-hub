@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Reciprocal lattice &amp; X-ray diffraction · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Reciprocal lattice &amp; X-ray diffraction</h1>
+  <p class="meta">Module 8 · Lesson 02 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ A father and son who read crystals with light</h2>
+    <p>In 1912, Max von Laue had an idea. X-rays might have a wavelength of about 1 Å. Atoms in a crystal are also about 1 Å apart.</p>
+    <p>So a crystal should act like a <b>diffraction grating</b> for X-rays. They tried it, and a pattern of sharp spots appeared.</p>
+    <p>Within a year, William Henry Bragg and his son William Lawrence Bragg turned those spots into a simple rule, and used it to find where the atoms sit. Lawrence won the Nobel Prize at 25, still the youngest physics laureate.</p>
+    <div class="idea">The spots in a diffraction pattern are a map of the crystal's <b>reciprocal lattice</b>. <br>Read the map, and you know the crystal.</div>
+    <p>🔗 The reciprocal lattice is the Fourier transform of the lattice (Math lesson 07). It is also the crystal's "momentum space" (QM).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) Two waves meet. Their path difference is $\Delta$. When do they add up (constructive interference)? <br>
+      (2) Cubic crystal: the spacing $d_{hkl}$ of planes? <br>
+      (3) What is $e^{i\pi}$? And $e^{2\pi i n}$ for a whole number $n$? <br>
+      (4) Where are the 4 atoms of the FCC cube (in units of $a$)? <br>
+      (5) Volume of the box built on vectors $\vec a_1, \vec a_2, \vec a_3$?
+      <div class="walk">
+        <div class="ln">(1) $\Delta = n\lambda$, with $n$ a whole number</div>
+        <div class="ln">(2) $d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$ (lesson 8.01)</div>
+        <div class="ln">(3) $e^{i\pi} = -1$. $\ e^{2\pi i n} = 1$</div>
+        <div class="ln">(4) $(0,0,0)$, $(\tfrac12,\tfrac12,0)$, $(\tfrac12,0,\tfrac12)$, $(0,\tfrac12,\tfrac12)$</div>
+        <div class="ln">(5) $V = \vec a_1\cdot(\vec a_2\times\vec a_3)$</div>
+        <div class="ln">Score 4–5: go at your pace. Score 0–3: no problem. Each of these is reused below, step by step.</div>
+      </div>
+    </div>
+    <div class="remember">$e^{i\pi} = -1$, and $e^{2\pi in} = 1$ for any whole number $n$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Bragg's law">
+    <h2>Step 3 · Bragg's law</h2>
+    <div class="idea">Treat each plane of atoms as a weak mirror. The rays from two neighbouring planes differ in path by $2d\sin\theta$. They add up when $$2d\sin\theta = n\lambda$$ Here $\theta$ is the angle between the ray and the <b>plane</b> (not the normal).</div>
+    <div class="example"><span class="tagline">Worked example: $d = 2.00$ Å, $\lambda = 1.54$ Å (copper X-rays)</span>
+      <div class="walk">
+        <div class="ln">Path difference: the lower ray travels an extra $d\sin\theta$ going in, and another $d\sin\theta$ coming out: $2d\sin\theta$</div>
+        <div class="ln">First order, $n = 1$: $\sin\theta = \dfrac{\lambda}{2d} = \dfrac{1.54}{4.00} = 0.385$</div>
+        <div class="ln">$\theta = \sin^{-1}(0.385) \approx 22.6^\circ$ <span class="why">a diffractometer reads $2\theta \approx 45.3^\circ$</span></div>
+        <div class="ln">Highest order: $\sin\theta \le 1$ means $n \le \dfrac{2d}{\lambda} = \dfrac{4.00}{1.54} = 2.6$. So only $n = 1, 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $d = 2.82$ Å, $\lambda = 1.54$ Å. Find the first-order angle $\theta$. How many orders can appear?
+      <div class="walk">
+        <div class="ln">$\sin\theta = \dfrac{1.54}{2\cdot2.82} = \dfrac{1.54}{5.64} = 0.273$</div>
+        <div class="ln">$\theta \approx 15.8^\circ$</div>
+        <div class="ln">$n \le \dfrac{5.64}{1.54} = 3.66$, so 3 orders</div>
+      </div>
+    </div>
+    <div class="remember">Bragg: $2d\sin\theta = n\lambda$, $\theta$ measured from the plane. Orders possible: $n \le 2d/\lambda$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Higher orders = new planes">
+    <h2>Step 4 · A higher order is just another set of planes</h2>
+    <div class="idea">The $(222)$ planes are half as far apart as the $(111)$ planes: $d_{222} = d_{111}/2$. <br>So "2nd order from $(111)$" is the same as "1st order from $(222)$". <br>That's why we usually write Bragg's law with $n = 1$: $\ \lambda = 2d_{hkl}\sin\theta$.</div>
+    <div class="example"><span class="tagline">Worked example: $a = 4$ Å</span>
+      <div class="walk">
+        <div class="ln">$d_{111} = 4/\sqrt3 = 2.31$ Å</div>
+        <div class="ln">$d_{222} = 4/\sqrt{12} = 4/(2\sqrt3) = 1.15$ Å $= d_{111}/2$ ✓</div>
+        <div class="ln">2nd order, $(111)$: $2\cdot2.31\cdot\sin\theta = 2\lambda$. 1st order, $(222)$: $2\cdot1.15\cdot\sin\theta = \lambda$. Same equation ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why can't visible light ($\lambda \approx 5000$ Å) give Bragg spots from a crystal with $d = 3$ Å?
+      <div class="hint">What is the largest value $\sin\theta$ can take?</div>
+      <div class="walk">
+        <div class="ln">We need $\sin\theta = \dfrac{\lambda}{2d} = \dfrac{5000}{6} \approx 833$</div>
+        <div class="ln">But $\sin\theta \le 1$. So we need $\lambda \le 2d = 6$ Å. Visible light is far too long.</div>
+      </div>
+    </div>
+    <div class="remember">$n$-th order from $(hkl)$ = 1st order from $(nh\,nk\,nl)$. Diffraction needs $\lambda \le 2d$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Cubic crystals: sin²θ">
+    <h2>Step 5 · Cubic crystals: the $\sin^2\theta$ formula</h2>
+    <div class="idea">Put $d_{hkl} = a/\sqrt{N}$, with $N = h^2 + k^2 + l^2$, into $\lambda = 2d\sin\theta$: $$\sin^2\theta = \frac{\lambda^2}{4a^2}\,N$$ So $\sin^2\theta$ is proportional to $N$.</div>
+    <div class="example"><span class="tagline">Worked example: $a = 4.00$ Å, $\lambda = 1.54$ Å, the $(200)$ line</span>
+      <div class="walk">
+        <div class="ln">$N = 2^2 + 0 + 0 = 4$</div>
+        <div class="ln">$\sin^2\theta = \dfrac{1.54^2}{4\cdot4.00^2}\cdot4 = \dfrac{2.372}{64}\cdot4 = 0.148$</div>
+        <div class="ln">$\sin\theta = \sqrt{0.148} = 0.385$, so $\theta \approx 22.6^\circ$ <span class="why">same as step 3, since $d_{200} = 4/2 = 2$ Å ✓</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $a = 3.00$ Å, $\lambda = 1.50$ Å. Find $\theta$ for the $(110)$ line.
+      <div class="walk">
+        <div class="ln">$N = 1 + 1 + 0 = 2$</div>
+        <div class="ln">$\sin^2\theta = \dfrac{1.50^2}{4\cdot3.00^2}\cdot2 = \dfrac{2.25}{36}\cdot2 = 0.125$</div>
+        <div class="ln">$\sin\theta = \sqrt{0.125} = 0.354$, so $\theta \approx 20.7^\circ$</div>
+      </div>
+    </div>
+    <div class="remember">Cubic: $\sin^2\theta = \dfrac{\lambda^2}{4a^2}(h^2 + k^2 + l^2)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="The reciprocal lattice">
+    <h2>Step 6 · The reciprocal lattice</h2>
+    <div class="idea">For lattice vectors $\vec a_1, \vec a_2, \vec a_3$, build three new vectors $\vec b_j$ with one rule: $$\vec a_i\cdot\vec b_j = 2\pi\,\delta_{ij}$$ The formula that does it: $\ \vec b_1 = 2\pi\dfrac{\vec a_2\times\vec a_3}{\vec a_1\cdot(\vec a_2\times\vec a_3)}$, and cyclic ($1 \to 2 \to 3$). <br>All points $\vec G = h\vec b_1 + k\vec b_2 + l\vec b_3$ form the <b>reciprocal lattice</b>. Its units are 1/length.</div>
+    <div class="example"><span class="tagline">Worked example: simple cubic, $\vec a_1 = a\hat x$, $\vec a_2 = a\hat y$, $\vec a_3 = a\hat z$</span>
+      <div class="walk">
+        <div class="ln">$\vec a_2\times\vec a_3 = a^2(\hat y\times\hat z) = a^2\hat x$</div>
+        <div class="ln">Volume: $\vec a_1\cdot(a^2\hat x) = a^3$</div>
+        <div class="ln">$\vec b_1 = 2\pi\dfrac{a^2\hat x}{a^3} = \dfrac{2\pi}{a}\hat x$. Likewise $\vec b_2 = \dfrac{2\pi}{a}\hat y$, $\vec b_3 = \dfrac{2\pi}{a}\hat z$</div>
+        <div class="ln">So the reciprocal of SC (side $a$) is SC (side $2\pi/a$)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: tetragonal</span>
+      $\vec a_1 = 2\hat x$, $\vec a_2 = 2\hat y$, $\vec a_3 = 5\hat z$ (in Å). Find $\vec b_1, \vec b_2, \vec b_3$.
+      <div class="hint">For perpendicular axes, each $\vec b_j$ points along $\vec a_j$ with length $2\pi/|\vec a_j|$.</div>
+      <div class="walk">
+        <div class="ln">$\vec b_1 = \dfrac{2\pi}{2}\hat x = \pi\hat x$ Å⁻¹</div>
+        <div class="ln">$\vec b_2 = \pi\hat y$ Å⁻¹</div>
+        <div class="ln">$\vec b_3 = \dfrac{2\pi}{5}\hat z$ Å⁻¹. <span class="why">Long in real space ↔ short in reciprocal space</span></div>
+      </div>
+    </div>
+    <div class="remember">Reciprocal lattice: $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$, $\ \vec b_1 = 2\pi\dfrac{\vec a_2\times\vec a_3}{\vec a_1\cdot(\vec a_2\times\vec a_3)}$. SC side $a$ → SC side $2\pi/a$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="G is perpendicular to the planes">
+    <h2>Step 7 · $\vec G_{hkl}$: one vector per family of planes</h2>
+    <div class="idea">The reciprocal vector $\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$: <br>• points <b>perpendicular</b> to the $(hkl)$ planes <br>• has length $|\vec G_{hkl}| = \dfrac{2\pi}{d_{hkl}}$</div>
+    <div class="example"><span class="tagline">Worked example: check it in a cubic crystal</span>
+      <div class="walk">
+        <div class="ln">$\vec G_{hkl} = \dfrac{2\pi}{a}(h, k, l)$: it points along $[hkl]$, which is $\perp (hkl)$ (lesson 8.01) ✓</div>
+        <div class="ln">$|\vec G| = \dfrac{2\pi}{a}\sqrt{h^2 + k^2 + l^2}$</div>
+        <div class="ln">$= \dfrac{2\pi}{a/\sqrt{h^2 + k^2 + l^2}} = \dfrac{2\pi}{d_{hkl}}$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $a = 4$ Å. Find $|\vec G_{111}|$ two ways.
+      <div class="walk">
+        <div class="ln">Way 1: $\dfrac{2\pi}{4}\sqrt3 = \dfrac{\pi\sqrt3}{2} = \dfrac{3.1416\cdot1.732}{2} = 2.72$ Å⁻¹</div>
+        <div class="ln">Way 2: $d_{111} = 4/\sqrt3 = 2.309$ Å, so $\dfrac{2\pi}{2.309} = 2.72$ Å⁻¹ ✓</div>
+      </div>
+    </div>
+    <div class="remember">$\vec G_{hkl} \perp (hkl)$ planes, and $|\vec G_{hkl}| = 2\pi/d_{hkl}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="BCC ↔ FCC">
+    <h2>Step 8 · The reciprocal of BCC is FCC (and back)</h2>
+    <div class="idea">• Reciprocal of BCC (cube side $a$) = FCC with cube side $4\pi/a$. <br>• Reciprocal of FCC (cube side $a$) = BCC with cube side $4\pi/a$. <br>• Volume of the reciprocal cell $= (2\pi)^3/V_{\text{cell}}$.</div>
+    <div class="example"><span class="tagline">Worked example: find $\vec b_1$ for BCC</span>
+      <div class="walk">
+        <div class="ln">BCC primitive vectors: $\vec a_1 = \tfrac a2(-1,1,1)$, $\vec a_2 = \tfrac a2(1,-1,1)$, $\vec a_3 = \tfrac a2(1,1,-1)$</div>
+        <div class="ln">$\vec a_2\times\vec a_3 = \tfrac{a^2}{4}\,(1,-1,1)\times(1,1,-1)$. One component at a time:</div>
+        <div class="ln">$x$: $(-1)(-1) - (1)(1) = 1 - 1 = 0$</div>
+        <div class="ln">$y$: $(1)(1) - (1)(-1) = 1 + 1 = 2$</div>
+        <div class="ln">$z$: $(1)(1) - (-1)(1) = 1 + 1 = 2$. So $\vec a_2\times\vec a_3 = \tfrac{a^2}{4}(0, 2, 2)$</div>
+        <div class="ln">Volume: $\vec a_1\cdot\tfrac{a^2}{4}(0,2,2) = \tfrac a2\cdot\tfrac{a^2}{4}(0 + 2 + 2) = \tfrac{a^3}{2}$ <span class="why">BCC: 2 points per cube, so half the cube ✓</span></div>
+        <div class="ln">$\vec b_1 = 2\pi\cdot\dfrac{\tfrac{a^2}{4}(0,2,2)}{a^3/2} = \dfrac{2\pi}{a}(0, 1, 1)$</div>
+        <div class="ln">Likewise $\vec b_2 = \tfrac{2\pi}{a}(1,0,1)$, $\vec b_3 = \tfrac{2\pi}{a}(1,1,0)$: exactly the FCC vectors, with cube side $2\cdot\tfrac{2\pi}{a} = \tfrac{4\pi}{a}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Check the defining rule: compute $\vec a_1\cdot\vec b_1$ and $\vec a_2\cdot\vec b_1$.
+      <div class="walk">
+        <div class="ln">$\vec a_1\cdot\vec b_1 = \tfrac a2\cdot\tfrac{2\pi}{a}\big((-1)\cdot0 + 1\cdot1 + 1\cdot1\big) = \pi\cdot2 = 2\pi$ ✓</div>
+        <div class="ln">$\vec a_2\cdot\vec b_1 = \pi\big(1\cdot0 + (-1)\cdot1 + 1\cdot1\big) = \pi\cdot0 = 0$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Reciprocal of BCC (side $a$) is FCC (side $4\pi/a$), and vice versa. Reciprocal cell volume $= (2\pi)^3/V_{\text{cell}}$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Laue condition: Δk = G">
+    <h2>Step 9 · The Laue condition: $\Delta\vec k = \vec G$</h2>
+    <div class="idea">A wave comes in with $\vec k$ and leaves with $\vec k'$. Same energy, so $|\vec k'| = |\vec k| = 2\pi/\lambda$. <br>A diffraction spot appears <b>only when</b> $$\vec k' - \vec k = \vec G$$ for some reciprocal lattice vector $\vec G$. That's Bragg's law in vector form.</div>
+    <div class="example"><span class="tagline">Worked example: get Bragg's law back</span>
+      <div class="walk">
+        <div class="ln">$\vec k$ and $\vec k'$ have the same length and differ in direction by $2\theta$</div>
+        <div class="ln">They form an isosceles triangle with $\Delta\vec k$: $\ |\Delta\vec k| = 2k\sin\theta$</div>
+        <div class="ln">Set it equal to $|\vec G| = \dfrac{2\pi n}{d}$ (the $n$-th vector along that direction): $\ 2\cdot\dfrac{2\pi}{\lambda}\sin\theta = \dfrac{2\pi n}{d}$</div>
+        <div class="ln">Cancel $2\pi$ and rearrange: $2d\sin\theta = n\lambda$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $\lambda = 1.54$ Å and $|\vec G| = 2.72$ Å⁻¹ (the $(111)$ vector from step 7). Find $\theta$.
+      <div class="walk">
+        <div class="ln">$\sin\theta = \dfrac{|\vec G|}{2k} = \dfrac{|\vec G|\lambda}{4\pi} = \dfrac{2.72\cdot1.54}{12.57} = 0.333$</div>
+        <div class="ln">$\theta \approx 19.5^\circ$</div>
+        <div class="ln">Check with Bragg: $\dfrac{\lambda}{2d_{111}} = \dfrac{1.54}{2\cdot2.309} = 0.333$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Laue: $\vec k' - \vec k = \vec G$ with $|\vec k'| = |\vec k|$. Equivalent to Bragg ($|\Delta\vec k| = 2k\sin\theta$).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Structure factor">
+    <h2>Step 10 · The structure factor: when a spot disappears</h2>
+    <div class="idea">If the cube holds several atoms, their waves can cancel. Add them up: $$S_{hkl} = \sum_j f_j\, e^{-2\pi i(hx_j + ky_j + lz_j)}$$ ($x_j, y_j, z_j$ = atom positions in units of $a$; $f_j$ = how strongly atom $j$ scatters.) <br>The spot's brightness is $\propto |S_{hkl}|^2$. If $S_{hkl} = 0$, the spot is missing.</div>
+    <div class="example"><span class="tagline">Worked example: BCC, atoms at $(0,0,0)$ and $(\tfrac12,\tfrac12,\tfrac12)$</span>
+      <div class="walk">
+        <div class="ln">$S = f\left[e^{0} + e^{-2\pi i(h + k + l)/2}\right] = f\left[1 + e^{-i\pi(h + k + l)}\right]$</div>
+        <div class="ln">$e^{-i\pi m} = (-1)^m$ <span class="why">step 2: $e^{i\pi} = -1$</span></div>
+        <div class="ln">$h + k + l$ even: $S = f(1 + 1) = 2f$ → spot appears</div>
+        <div class="ln">$h + k + l$ odd: $S = f(1 - 1) = 0$ → spot missing. So BCC has no $(100)$, no $(111)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: FCC</span>
+      Atoms at $(0,0,0)$, $(\tfrac12,\tfrac12,0)$, $(\tfrac12,0,\tfrac12)$, $(0,\tfrac12,\tfrac12)$. When is $S \ne 0$?
+      <div class="walk">
+        <div class="ln">$S = f\left[1 + (-1)^{h+k} + (-1)^{h+l} + (-1)^{k+l}\right]$</div>
+        <div class="ln">All of $h, k, l$ even, or all odd: every sum is even, so $S = 4f$</div>
+        <div class="ln">Mixed, e.g. $(100)$: $1 + (-1) + (-1) + 1 = 0$. Missing.</div>
+        <div class="ln">FCC rule: $h, k, l$ <b>unmixed</b> (all even or all odd)</div>
+      </div>
+    </div>
+    <div class="remember">$S_{hkl} = \sum f_j e^{-2\pi i(hx_j + ky_j + lz_j)}$. BCC: $h + k + l$ even. FCC: $h, k, l$ all even or all odd.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Reading a powder pattern">
+    <h2>Step 11 · Reading a powder pattern: SC, BCC or FCC?</h2>
+    <div class="idea">List the allowed $N = h^2 + k^2 + l^2$ in order: <br>• SC: 1, 2, 3, 4, 5, 6, 8, … (never 7) <br>• BCC: 2, 4, 6, 8, 10, 12, 14, … (ratio 1 : 2 : 3 : 4 : 5 : 6 : 7) <br>• FCC: 3, 4, 8, 11, 12, … (ratio 3 : 4 : 8 : 11) <br>Since $\sin^2\theta \propto N$, the ratios of $\sin^2\theta$ tell you the lattice.</div>
+    <div class="example"><span class="tagline">Worked example: lines at $\sin^2\theta = 0.0675,\ 0.0900,\ 0.1800,\ 0.2475$ ($\lambda = 1.50$ Å)</span>
+      <div class="walk">
+        <div class="ln">Divide by the smallest: $1 : 1.33 : 2.67 : 3.67$</div>
+        <div class="ln">Multiply by 3 to clear fractions: $3 : 4 : 8 : 11$ → <b>FCC</b> ($(111), (200), (220), (311)$)</div>
+        <div class="ln">So $\dfrac{\lambda^2}{4a^2} = \dfrac{0.0675}{3} = 0.0225$</div>
+        <div class="ln">$\dfrac{\lambda}{2a} = \sqrt{0.0225} = 0.15$, so $a = \dfrac{1.50}{2\cdot0.15} = 5.00$ Å</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Seven lines at $\sin^2\theta = 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14$. SC or BCC? (The ratio 1 : 2 : 3 : … fits both at first sight.)
+      <div class="hint">Look at the 7th line. Can a sum of three squares equal 7?</div>
+      <div class="walk">
+        <div class="ln">Ratios $1 : 2 : 3 : 4 : 5 : 6 : 7$</div>
+        <div class="ln">If SC, the 7th line would need $N = 7$. But no $h^2 + k^2 + l^2$ equals 7.</div>
+        <div class="ln">So it is <b>BCC</b>, with $N = 2, 4, \dots, 14$. Then $\dfrac{\lambda^2}{4a^2} = \dfrac{0.02}{2} = 0.01$</div>
+      </div>
+    </div>
+    <div class="remember">Allowed $N$: SC 1, 2, 3, 4, 5, 6, 8 (no 7); BCC 2, 4, 6, 8, … (ratios 1:2:3…7); FCC 3, 4, 8, 11, 12.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Two kinds of atoms">
+    <h2>Step 12 · Two kinds of atoms: NaCl, KCl, diamond</h2>
+    <div class="idea">With two kinds of atoms, the spots don't vanish, they just get dimmer. <br>NaCl is FCC with Na at $(0,0,0)$ and Cl shifted by $(\tfrac12,\tfrac12,\tfrac12)$: <br>• $h, k, l$ all even: $S = 4(f_{\text{Na}} + f_{\text{Cl}})$, bright <br>• all odd: $S = 4(f_{\text{Na}} - f_{\text{Cl}})$, faint</div>
+    <div class="example"><span class="tagline">Worked example: KCl looks like simple cubic</span>
+      <div class="walk">
+        <div class="ln">K⁺ and Cl⁻ both have 18 electrons, so $f_{\text{K}} \approx f_{\text{Cl}}$</div>
+        <div class="ln">All-odd lines: $4(f_{\text{K}} - f_{\text{Cl}}) \approx 0$. So $(111)$, $(311)$ vanish.</div>
+        <div class="ln">Only all-even lines remain: $(200), (220), (222), \dots$</div>
+        <div class="ln">X-rays can't tell K from Cl, so they "see" a simple cubic lattice with side $a/2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn: diamond</span>
+      Diamond = FCC + a second atom at $(\tfrac14,\tfrac14,\tfrac14)$. Its extra factor is $1 + e^{-i\pi(h+k+l)/2}$. Is $(222)$ allowed? Is $(111)$?
+      <div class="walk">
+        <div class="ln">$(222)$: FCC allows it (all even). Extra factor: $1 + e^{-i\pi\cdot6/2} = 1 + e^{-3\pi i} = 1 + (-1) = 0$. <b>Forbidden.</b></div>
+        <div class="ln">$(111)$: FCC allows it (all odd). $1 + e^{-3\pi i/2} = 1 + i \ne 0$. <b>Allowed</b>.</div>
+        <div class="ln">Diamond rule: all odd, or all even with $h + k + l$ a multiple of 4</div>
+      </div>
+    </div>
+    <div class="remember">NaCl: all even → $4(f_1 + f_2)$, all odd → $4(f_1 - f_2)$. KCl looks SC (side $a/2$). Diamond: all odd, or all even with $h + k + l = 4n$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Brillouin zones">
+    <h2>Step 13 · The first Brillouin zone</h2>
+    <div class="idea">The <b>first Brillouin zone</b> is the Wigner–Seitz cell of the reciprocal lattice. That means all $\vec k$ closer to $\vec G = 0$ than to any other $\vec G$. <br>Its edges are exactly where Bragg reflection happens. In 1-D, with spacing $a$: $\ -\dfrac{\pi}{a} \lt k \le \dfrac{\pi}{a}$.</div>
+    <div class="example"><span class="tagline">Worked example: why the zone edge matters (1-D, spacing $a$)</span>
+      <div class="walk">
+        <div class="ln">Reciprocal lattice: $G = 0, \pm\dfrac{2\pi}{a}, \pm\dfrac{4\pi}{a}, \dots$</div>
+        <div class="ln">Halfway between $0$ and $\tfrac{2\pi}{a}$: the zone edge at $k = \tfrac{\pi}{a}$</div>
+        <div class="ln">A wave there has $\lambda = \dfrac{2\pi}{k} = 2a$</div>
+        <div class="ln">Bragg at head-on incidence ($\theta = 90^\circ$): $2a\cdot1 = \lambda$ ✓. The wave is reflected back. That opens band gaps (lesson 8.05) and stops phonons from travelling (lesson 8.03).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Simple cubic, side $a$. What shape is the first Brillouin zone? What is its volume?
+      <div class="walk">
+        <div class="ln">The reciprocal lattice is SC with side $2\pi/a$ (step 6)</div>
+        <div class="ln">Its Wigner–Seitz cell is a cube of side $2\pi/a$, from $-\pi/a$ to $\pi/a$ along each axis</div>
+        <div class="ln">Volume $= (2\pi/a)^3$ $= (2\pi)^3/V_{\text{cell}}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">First Brillouin zone = Wigner–Seitz cell of the reciprocal lattice; 1-D: $-\pi/a$ to $\pi/a$. Bragg reflection happens at its edges.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens: real CSIR questions">
+    <h2>Step 14 · Exam lens: real CSIR questions</h2>
+    <div class="try"><span class="tagline">📝 2011 · Part C · Q57B (seen in 8.01, now with the full picture)</span>
+      X-rays of $\lambda = 1.5$ Å hit an ionic fcc crystal with $a = 6.00$ Å. $\sin\theta$ for the $(111)$ reflection is: &nbsp; (A) $\frac{\sqrt3}{4}$ &nbsp; (B) $\frac{\sqrt3}{8}$ &nbsp; (C) $\frac14$ &nbsp; (D) $\frac18$
+      <div class="walk">
+        <div class="ln">Is $(111)$ even allowed? All odd → unmixed → yes for FCC (step 10). For NaCl type it's the faint $4(f_1 - f_2)$ line (step 12).</div>
+        <div class="ln">$\sin\theta = \dfrac{\lambda\sqrt N}{2a} = \dfrac{1.5\sqrt3}{2\cdot6} = \dfrac{1.5\sqrt3}{12} = \dfrac{\sqrt3}{8}$</div>
+        <div class="ln"><b>(B)</b> ✓ (book: B)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2014 · Part C · Q56</span>
+      An electron in a BCC lattice (cube side $a$). A Bloch function is $f(\vec r)\,e^{i\vec k\cdot\vec r}$. Which $f(\vec r)$ is allowed? <br>
+      (A) $1 + \cos\frac{2\pi}{a}(x + y - z) + \cos\frac{2\pi}{a}(-x + y + z) + \cos\frac{2\pi}{a}(x - y + z)$ <br>
+      (B) $1 + \cos\frac{2\pi}{a}(x + y) + \cos\frac{2\pi}{a}(y + z) + \cos\frac{2\pi}{a}(z + x)$ <br>
+      (C) the same as (B) with $\frac{\pi}{a}$ &nbsp; (D) the same as (A) with $\frac{\pi}{a}$
+      <div class="hint">$f$ must repeat with the lattice. A function $\cos(\vec G\cdot\vec r)$ does that only if $\vec G$ is a reciprocal lattice vector. Which reciprocal vectors does BCC have (step 8)?</div>
+      <div class="walk">
+        <div class="ln">Bloch's theorem: $f(\vec r + \vec R) = f(\vec r)$ for every lattice vector $\vec R$</div>
+        <div class="ln">$\cos(\vec G\cdot\vec r)$ repeats exactly when $\vec G\cdot\vec R$ is a multiple of $2\pi$, i.e. $\vec G$ is in the reciprocal lattice</div>
+        <div class="ln">BCC's reciprocal lattice is FCC: $\vec G = \tfrac{2\pi}{a}(1,1,0)$, $\tfrac{2\pi}{a}(0,1,1)$, $\tfrac{2\pi}{a}(1,0,1)$ (step 8). These give $\tfrac{2\pi}{a}(x + y)$, $\tfrac{2\pi}{a}(y + z)$, $\tfrac{2\pi}{a}(z + x)$ → <b>(B)</b></div>
+        <div class="ln">Check (A) with the body-centre vector $\vec R = \tfrac a2(1,1,1)$: $\tfrac{2\pi}{a}\cdot\tfrac a2(1 + 1 - 1) = \pi$. $\cos$ flips sign ✗</div>
+        <div class="ln">Check (B): $\tfrac{2\pi}{a}\cdot\tfrac a2(1 + 1) = 2\pi$ ✓. <b>(B)</b> (book: B)</div>
+      </div>
+    </div>
+    <div class="remember">A function with the lattice's periodicity is a sum of $e^{i\vec G\cdot\vec r}$ over reciprocal lattice vectors $\vec G$ only.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Which is the first (lowest-angle) line of a BCC metal? Of an FCC metal? &nbsp; (2) A 2-D square lattice has side 3 Å. Length of $\vec b_1$?
+      <div class="walk">
+        <div class="ln">(1) BCC: $(110)$, $N = 2$. FCC: $(111)$, $N = 3$.</div>
+        <div class="ln">(2) $2\pi/3 \approx 2.09$ Å⁻¹</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) In a powder pattern of a cubic metal, the first two lines have $\sin^2\theta$ in the ratio $3 : 4$. Which lattice, and which planes? &nbsp; (4) An FCC crystal has $a = 4\sqrt3$ Å and $\lambda = 2$ Å. Find $\theta$ of its first line.
+      <div class="walk">
+        <div class="ln">(3) $N = 3, 4$: FCC, lines $(111)$ and $(200)$</div>
+        <div class="ln">(4) First line $(111)$: $\sin\theta = \dfrac{\lambda\sqrt3}{2a} = \dfrac{2\sqrt3}{2\cdot4\sqrt3} = \dfrac14$, so $\theta \approx 14.5^\circ$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Find the reciprocal of FCC: use $\vec a_1 = \tfrac a2(0,1,1)$, $\vec a_2 = \tfrac a2(1,0,1)$, $\vec a_3 = \tfrac a2(1,1,0)$ and compute $\vec b_1$.
+      <div class="walk">
+        <div class="ln">$\vec a_2\times\vec a_3 = \tfrac{a^2}{4}\,(1,0,1)\times(1,1,0)$</div>
+        <div class="ln">$x$: $(0)(0) - (1)(1) = -1$. $\ y$: $(1)(1) - (1)(0) = 1$. $\ z$: $(1)(1) - (0)(1) = 1$. So $\tfrac{a^2}{4}(-1, 1, 1)$</div>
+        <div class="ln">Volume: $\tfrac a2\cdot\tfrac{a^2}{4}(0 + 1 + 1) = \tfrac{a^3}{4}$ (FCC: 4 points per cube ✓)</div>
+        <div class="ln">$\vec b_1 = 2\pi\cdot\dfrac{\tfrac{a^2}{4}(-1,1,1)}{a^3/4} = \dfrac{2\pi}{a}(-1, 1, 1)$: a BCC vector, cube side $4\pi/a$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Where does the $2d\sin\theta$ in Bragg's law come from?</li>
+      <li>What is a reciprocal lattice vector $\vec G_{hkl}$, in terms of the planes?</li>
+      <li>Why does BCC have no $(100)$ line?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. The ray reflected from the lower plane travels an extra $d\sin\theta$ on the way in and again on the way out.</div>
+        <div class="ln">2. It points perpendicular to the $(hkl)$ planes, and its length is $2\pi/d_{hkl}$.</div>
+        <div class="ln">3. The body-centre atoms sit exactly halfway between the $(100)$ planes. Their waves arrive half a wavelength out of step and cancel: $S = f(1 + e^{-i\pi}) = 0$.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Bragg angles, allowed reflections, and the reciprocal lattice).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 8.02 complete</h2>
+    <p>You can now use Bragg's law, build a reciprocal lattice, predict which X-ray lines appear, and read a powder pattern. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 14 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -7,7 +7,8 @@ Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answe
 | 2011 | C | 55A | Crystal structure: graphene Wigner–Seitz cell | 🟡 | D | **D** | Area $\frac{3\sqrt3}{2}a^2$. ✅ Used in lesson 8.01 step 12 |
 | 2011 | C | 55B | Crystal structure: graphene Bravais lattice | 🟡 | B | **D** ⚠️ | Book says rectangular ($\vec c_1, \vec c_2$). Correct: hexagonal with $\vec b_1, \vec b_2$ (next-nearest, length $\sqrt3a$). ✅ Used in 8.01 |
 | 2011 | C | 57A | Crystal structure: density → lattice constant (NaCl type) | 🟢 | A | **A** | $a = 6.00$ Å. ✅ Used in 8.01 |
-| 2011 | C | 57B | Diffraction: Bragg angle of (111) | 🟢 | B | **B** | $\sin\theta = \sqrt3/8$. ✅ Used in 8.01 (and for 8.02) |
+| 2011 | C | 57B | Diffraction: Bragg angle of (111) | 🟢 | B | **B** | $\sin\theta = \sqrt3/8$. ✅ Used in 8.01 and 8.02 step 14 |
+| June 2014 | C | 56 | Reciprocal lattice: periodic part of a Bloch function in BCC | 🟡 | B | **B** | Cosines of the FCC reciprocal vectors $\frac{2\pi}{a}(1,1,0)$ etc. ✅ Used in 8.02 step 14 |
 | Dec 2014 | C | 67 | Crystal structure: NaCl packing fraction | 🟡 | B | **B** | $\frac{2\pi}{3}\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$. ✅ Used in 8.01 |
 | 2011 | C | 56A/B | Superconductivity: type II, penetration depth & coherence length | 🟡 | A / B | not yet checked | For lesson 8.08 |
 | 2012 | C | 61 | Magnetism: ferromagnet M(T) | 🟡 | ? | not yet checked | For 8.07 |

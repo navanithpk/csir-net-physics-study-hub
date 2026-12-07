@@ -21,7 +21,7 @@ window.LESSONS = [
   { id: "mech-06", module: 2, n: "06", title: "Rigid bodies & rotating frames", file: "classical-mechanics/06-rigid-bodies.html" },
   { id: "mech-07", module: 2, n: "07", title: "Special relativity", file: "classical-mechanics/07-special-relativity.html" },
   { id: "cmp-01", module: 8, n: "01", title: "Crystal structure", file: "condensed-matter/01-crystal-structure.html", ready: true },
-  { id: "cmp-02", module: 8, n: "02", title: "Reciprocal lattice & X-ray diffraction", file: "condensed-matter/02-diffraction.html" },
+  { id: "cmp-02", module: 8, n: "02", title: "Reciprocal lattice & X-ray diffraction", file: "condensed-matter/02-diffraction.html", ready: true },
   { id: "cmp-03", module: 8, n: "03", title: "Lattice vibrations & heat capacity", file: "condensed-matter/03-phonons.html" },
   { id: "cmp-04", module: 8, n: "04", title: "Free-electron model", file: "condensed-matter/04-free-electrons.html" },
   { id: "cmp-05", module: 8, n: "05", title: "Band theory", file: "condensed-matter/05-bands.html" },

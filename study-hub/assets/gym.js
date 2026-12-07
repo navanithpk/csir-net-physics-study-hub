@@ -1116,6 +1116,54 @@
     } },
   });
 
+  // ---- Module 8 · lesson 02: diffraction ----
+  const LINES = { // first allowed reflections, one representative per N = h² + k² + l²
+    SC: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 0, 0], [2, 1, 0], [2, 1, 1]],
+    BCC: [[1, 1, 0], [2, 0, 0], [2, 1, 1], [2, 2, 0], [3, 1, 0], [2, 2, 2]],
+    FCC: [[1, 1, 1], [2, 0, 0], [2, 2, 0], [3, 1, 1], [2, 2, 2], [4, 0, 0]],
+  };
+  const NN = (v) => v.reduce((s, x) => s + x * x, 0), deg = (s) => ((Math.asin(s) * 180) / Math.PI).toFixed(1), n4 = (x) => `${+x.toFixed(4)}`;
+  const latName = { SC: "simple cubic", BCC: "BCC", FCC: "FCC", DIA: "diamond" }, an = (L) => (L === "FCC" ? "an" : "a");
+  Object.assign(GEN, {
+    bragg: { lesson: "cmp-02", name: "Bragg angle of a cubic line", make() {
+      const L = pick(["SC", "BCC", "FCC"]), hkl = pick(LINES[L].slice(0, 4)), a = pick([3, 3.5, 4, 4.5, 5, 5.5, 6]), lam = pick([1.54, 1.5]);
+      const N = NN(hkl), d = a / Math.sqrt(N), s = lam / (2 * d);
+      return { prompt: `${L === "FCC" ? "An" : "A"} ${latName[L]} crystal has $a = ${a}$ Å. X-rays of $\\lambda = ${lam}$ Å. Find the Bragg angle $\\theta$ of the $(${hkl.join("")})$ line.`, steps: [
+        `$N = ${hkl.map((x) => `${x}^2`).join(" + ")} = ${N}$`, `$d = \\dfrac{a}{\\sqrt{N}} = \\dfrac{${a}}{\\sqrt{${N}}} = ${d.toFixed(3)}$ Å`,
+        `$\\sin\\theta = \\dfrac{\\lambda}{2d} = \\dfrac{${lam}}{2\\cdot${d.toFixed(3)}} = ${s.toFixed(3)}$`, `Answer: $\\theta = \\sin^{-1}(${s.toFixed(3)}) \\approx ${deg(s)}^\\circ$`] };
+    } },
+    allowed: { lesson: "cmp-02", name: "Which X-ray lines appear?", make() {
+      if (Math.random() < 0.35) {
+        const L = pick(["SC", "BCC", "FCC"]), ls = LINES[L].slice(0, 4), rule = { SC: "every $(hkl)$ is allowed (1 atom per cube, $S = f$)", BCC: "$h + k + l$ must be even", FCC: "$h, k, l$ must be all even or all odd" }[L];
+        return { prompt: `List the first four X-ray lines (lowest angle first) of ${an(L)} ${latName[L]} crystal, with $N = h^2 + k^2 + l^2$.`, steps: [
+          `Rule: ${rule}`, `Go up in $N$ and keep the allowed ones: ${ls.map((v) => `$(${v.join("")})$, $N = ${NN(v)}$`).join("; ")}`,
+          `Answer: ${ls.map((v) => `$(${v.join("")})$`).join(", ")} (ratio ${ls.map(NN).join(" : ")})`] };
+      }
+      const L = pick(["SC", "BCC", "FCC", "DIA"]), pool = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 0, 0], [2, 1, 0], [2, 1, 1], [2, 2, 0], [3, 1, 0], [3, 1, 1], [2, 2, 2], [4, 0, 0], [3, 3, 1], [4, 2, 0], [4, 2, 2]];
+      const v = pick(pool), [h, k, l] = v, sum = h + k + l, ev = v.filter((x) => x % 2 === 0).length, un = ev === 0 || ev === 3, hk = `(${v.join("")})`;
+      const q = `Does the $${hk}$ reflection appear for ${an(L)} ${latName[L]} crystal?`;
+      if (L === "SC") return { prompt: q, steps: ["Simple cubic: one atom per cube, so $S = f$, never zero", `Answer: yes, $${hk}$ appears`] };
+      if (L === "BCC") return { prompt: q, steps: [`BCC: $S = f[1 + (-1)^{h+k+l}]$`, `$h + k + l = ${h} + ${k} + ${l} = ${sum}$, which is ${sum % 2 ? "odd" : "even"}`,
+        sum % 2 ? `$S = f(1 - 1) = 0$. Answer: no, $${hk}$ is missing` : `$S = 2f$. Answer: yes, $${hk}$ appears`] };
+      const fcc = [`FCC part: $h, k, l = ${h}, ${k}, ${l}$ are ${un ? `all ${ev ? "even" : "odd"} (unmixed)` : "mixed"}`];
+      if (L === "FCC") return { prompt: q, steps: [...fcc, un ? `$S = 4f$. Answer: yes, $${hk}$ appears` : `$S = 0$. Answer: no, $${hk}$ is missing`] };
+      if (!un) return { prompt: q, steps: ["Diamond = FCC × an extra factor $1 + e^{-i\\pi(h+k+l)/2}$", ...fcc, `So the FCC part is already 0. Answer: no, $${hk}$ is missing`] };
+      if (ev === 0) return { prompt: q, steps: ["Diamond = FCC × an extra factor $1 + e^{-i\\pi(h+k+l)/2}$", ...fcc, `All odd: $h + k + l = ${sum}$ is odd, so the extra factor is $1 \\pm i \\ne 0$`, `Answer: yes, $${hk}$ appears`] };
+      return { prompt: q, steps: ["Diamond = FCC × an extra factor $1 + e^{-i\\pi(h+k+l)/2}$", ...fcc, `$h + k + l = ${sum}$: extra factor $1 + e^{-i\\pi\\cdot${sum}/2} = 1 + (${(sum / 2) % 2 ? "-1" : "1"}) = ${(sum / 2) % 2 ? 0 : 2}$`,
+        (sum / 2) % 2 ? `Answer: no, $${hk}$ is missing ($h + k + l$ is not a multiple of 4)` : `Answer: yes, $${hk}$ appears ($h + k + l$ is a multiple of 4)`] };
+    } },
+    powder: { lesson: "cmp-02", name: "Powder pattern: BCC or FCC?", make() {
+      const L = pick(["BCC", "FCC"]), u = pick([0.01, 0.0125, 0.02, 0.0225, 0.025, 0.03]), lam = 1.5, Ns = LINES[L].slice(0, 4).map(NN), s2 = Ns.map((N) => N * u);
+      const r = s2.map((x) => (x / s2[0]).toFixed(2)), a = lam / (2 * Math.sqrt(u));
+      return { prompt: `A cubic metal (BCC or FCC) gives its first four lines at $\\sin^2\\theta = ${s2.map(n4).join(",\\ ")}$ with $\\lambda = 1.5$ Å. Which lattice is it, and what is $a$?`, steps: [
+        `Divide by the smallest: $${r.join(" : ")}$`,
+        L === "BCC" ? "That is $1 : 2 : 3 : 4$, so $N = 2, 4, 6, 8$: <b>BCC</b> ($(110), (200), (211), (220)$)" : "Multiply by 3: $3 : 4 : 8 : 11$, so <b>FCC</b> ($(111), (200), (220), (311)$)",
+        `$\\dfrac{\\lambda^2}{4a^2} = \\dfrac{${n4(s2[0])}}{${Ns[0]}} = ${n4(u)}$`,
+        `$\\dfrac{\\lambda}{2a} = \\sqrt{${n4(u)}} = ${n4(Math.sqrt(u))}$, so $a = \\dfrac{1.5}{2\\cdot${n4(Math.sqrt(u))}} = ${a.toFixed(2)}$ Å`,
+        `Answer: ${L}, $a \\approx ${a.toFixed(2)}$ Å`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {
