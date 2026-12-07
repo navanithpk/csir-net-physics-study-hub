@@ -256,5 +256,18 @@ window.LIBRARY = {
       13: [{ book: "kittel", where: "Ch 2: Brillouin zones", pages: [33, 36] }],
       14: [{ book: "kittel", where: "Ch 2: Fourier analysis of periodic functions", pages: [27, 29] }],
     },
+    "cmp-03": {
+      3:  [{ book: "kittel", where: "Ch 4: Vibrations of crystals with a monatomic basis", pages: [91, 93] }],
+      4:  [{ book: "kittel", where: "Ch 4: First Brillouin zone", pages: [93, 94] }],
+      5:  [{ book: "kittel", where: "Ch 4: Group velocity; long wavelength limit", pages: [94, 95] }],
+      6:  [{ book: "kittel", where: "Ch 4: Two atoms per primitive basis (acoustic and optical branches)", pages: [95, 99] }],
+      7:  [{ book: "kittel", where: "Ch 4: Two atoms per primitive basis (counting branches)", pages: [95, 99] }],
+      8:  [{ book: "kittel", where: "Ch 4: Quantization of elastic waves; phonon momentum", pages: [99, 100] },
+           { book: "kittel", where: "Ch 5: Phonon heat capacity; Planck distribution", pages: [107, 108] }],
+      9:  [{ book: "kittel", where: "Ch 5: Phonon heat capacity", pages: [107, 108] }],
+      10: [{ book: "kittel", where: "Ch 5: Einstein model of the density of states", pages: [114, 117] }],
+      11: [{ book: "kittel", where: "Ch 5: Density of states in 1-D and 3-D; Debye model", pages: [108, 114] }],
+      12: [{ book: "kittel", where: "Ch 5: Debye T³ law", pages: [114, 116] }],
+    },
   },
 };

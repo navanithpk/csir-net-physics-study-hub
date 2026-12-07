@@ -13,11 +13,12 @@ Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answe
 | 2011 | C | 56A/B | Superconductivity: type II, penetration depth & coherence length | 🟡 | A / B | not yet checked | For lesson 8.08 |
 | 2012 | C | 61 | Magnetism: ferromagnet M(T) | 🟡 | ? | not yet checked | For 8.07 |
 | 2012 | C | 70 | Defects: vacancy ratio (Boltzmann) | 🟢 | ? | not yet checked | Defects |
-| 2012 | C | 71 | Phonons: dispersion / sound velocity | 🟡 | ? | not yet checked | For 8.03 |
+| 2012 | C | 71 | Phonons: long-wavelength velocity from ω²(k) | 🟡 | D | **D** | $\omega_0a/\sqrt2$. ✅ Used in 8.03 step 14 |
 | 2012 | B | — | Bands: spectra of metal / insulator / semiconductor | 🟢 | ? | not yet checked | For 8.05 |
 | Dec 2012 | C | — | Superconductivity: Ginzburg–Landau free energy | 🔴 | ? | not yet checked | For 8.08 |
 | Dec 2012 | C | — | Hall sensor | 🟡 | ? | not yet checked | For 8.04 |
-| June 2013 | C | — | Phonons: diatomic chain | 🟡 | ? | not yet checked | For 8.03 |
+| June 2013 | C | 67 | Phonons: sound velocity of a diatomic chain | 🟡 | B | **B** | $a\sqrt{K/2(M_1 + M_2)}$. ✅ Used in 8.03 step 14 |
+| Dec 2013 | C | 70 | Phonons: monatomic chain dispersion | 🟢 | C | **C** | $2\omega_0\sin(ka/2)$. ✅ Used in 8.03 step 14 |
 | June 2014 | C | — | Bands: fcc tight binding | 🔴 | ? | not yet checked | For 8.05 |
 | June 2014 | C | — | Free electrons: Fermi-gas pressure | 🟡 | ? | not yet checked | For 8.04 |
-| Dec 2014 | C | 68 | Phonons: heat capacity of a layered/tetragonal solid | 🟡 | ? | not yet checked | For 8.03 |
+| Dec 2014 | C | 68 | Phonons: low-T heat capacity, cubic vs tetragonal | 🟡 | D | **D** | $T^3$ for both (still 3-D, linear dispersion). ✅ Used in 8.03 step 14 |

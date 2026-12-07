@@ -1164,6 +1164,58 @@
     } },
   });
 
+  // ---- Module 8 · lesson 03: phonons ----
+  const KA = [ // [ka shown, sin(ka/2) shown, its value, ω/ω0 shown]
+    ["\\tfrac{\\pi}{3}", "\\sin\\tfrac{\\pi}{6} = \\tfrac12", 0.5, "\\omega_0"],
+    ["\\tfrac{\\pi}{2}", "\\sin\\tfrac{\\pi}{4} = \\tfrac{\\sqrt2}{2}", Math.SQRT1_2, "\\sqrt2\\,\\omega_0"],
+    ["\\tfrac{2\\pi}{3}", "\\sin\\tfrac{\\pi}{3} = \\tfrac{\\sqrt3}{2}", Math.sqrt(3) / 2, "\\sqrt3\\,\\omega_0"],
+    ["\\pi", "\\sin\\tfrac{\\pi}{2} = 1", 1, "2\\omega_0"],
+  ];
+  Object.assign(GEN, {
+    chain: { lesson: "cmp-03", name: "Monatomic chain: ω(k) and sound speed", make() {
+      const w0 = R(1, 5), C = w0 * w0;
+      if (Math.random() < 0.5) {
+        const [ka, sn, sv, wS] = pick(KA), w = 2 * w0 * sv;
+        return { prompt: `A monatomic chain has $C/m = ${C}\\times10^{26}$ s⁻². Find $\\omega$ at $ka = ${ka}$.`, steps: [
+          `$\\omega_0 = \\sqrt{C/m} = \\sqrt{${C}\\times10^{26}} = ${w0}\\times10^{13}$ s⁻¹`, `$\\omega = 2\\omega_0\\,|\\sin(ka/2)|$, and $${sn}$`,
+          ...(sv === 1 ? [] : [`$\\omega = 2\\omega_0\\cdot${sn.split("= ")[1]} = ${wS}$`]), `Answer: $\\omega = ${wS} \\approx ${+(w).toFixed(2)}\\times10^{13}$ s⁻¹`] };
+      }
+      const a = R(2, 5), u = R(1, 2), v = a * u * 1000; // realistic sound speeds: 2–10 km/s
+      return { prompt: `A monatomic chain has spacing $a = ${a}$ Å and $C/m = ${u * u}\\times10^{26}$ s⁻². Find the speed of sound.`, steps: [
+        `$\\sqrt{C/m} = ${u}\\times10^{13}$ s⁻¹`, `$v_s = a\\sqrt{C/m} = ${a}\\times10^{-10}\\cdot${u}\\times10^{13} = ${a * u}\\times10^{3}$ m/s`, `Answer: $v_s = ${v}$ m/s`] };
+    } },
+    phonon: { lesson: "cmp-03", name: "Phonon occupation number", make() {
+      const m = R(2, 6), n = m - 1;
+      return { prompt: `A phonon mode has $\\hbar\\omega = kT\\ln ${m}$. Find the average number of phonons $\\langle n\\rangle$ in it.`, steps: [
+        `$\\langle n\\rangle = \\dfrac{1}{e^{\\hbar\\omega/kT} - 1}$`, `$e^{\\hbar\\omega/kT} = e^{\\ln ${m}} = ${m}$`,
+        `Answer: $\\langle n\\rangle = \\dfrac{1}{${m} - 1} = ${n === 1 ? "1" : `\\dfrac{1}{${n}}`}$`] };
+    } },
+    einstein: { lesson: "cmp-03", name: "Einstein heat capacity", make() {
+      const x = pick([1, 2, 3]), ex = { 1: 2.718, 2: 7.389, 3: 20.09 }[x], d = ex - 1, d2 = d * d, top = x * x * ex, r = top / d2;
+      const Ts = x === 1 ? "\\theta_E" : `\\theta_E/${x}`, eS = x === 1 ? "e" : `e^{${x}}`, topS = x === 1 ? `${ex}` : `${x * x}\\cdot${ex} = ${top.toFixed(3)}`;
+      return { prompt: `In the Einstein model, find $C_V/3Nk$ at $T = ${Ts}$. (Use $${eS} = ${ex}$.)`, steps: [
+        `$x = \\theta_E/T = ${x}$`, `$${eS} - 1 = ${d.toFixed(3)}$, $\\ (${d.toFixed(3)})^2 = ${d2.toFixed(3)}$`,
+        `$x^2e^x = ${topS}$`, `Answer: $\\dfrac{C_V}{3Nk} = \\dfrac{${top.toFixed(3)}}{${d2.toFixed(3)}} \\approx ${r.toFixed(3)}$`] };
+    } },
+    debye: { lesson: "cmp-03", name: "Debye T³ law", make() {
+      if (Math.random() < 0.5) {
+        const T1 = R(2, 5), f = R(2, 3), T2 = T1 * f, C1 = R(1, 5), C2 = C1 * f ** 3;
+        return { prompt: `At $T = ${T1}$ K a solid has $C_V = ${C1}$ mJ mol⁻¹ K⁻¹ (with $T \\ll \\theta_D$). Estimate $C_V$ at ${T2} K.`, steps: [
+          `$C_V \\propto T^3$, and $\\dfrac{${T2}}{${T1}} = ${f}$`, `Factor: $${f}^3 = ${f ** 3}$`, `Answer: $C_V \\approx ${C1}\\cdot${f ** 3} = ${C2}$ mJ mol⁻¹ K⁻¹`] };
+      }
+      const th = pick([100, 200, 300, 400, 500]), m = pick([10, 20, 50, 100].filter((q) => th / q === Math.round(th / q))), T = th / m, C = 1944 / m ** 3;
+      return { prompt: `A solid has $\\theta_D = ${th}$ K. Estimate its molar heat capacity at $T = ${T}$ K using the Debye $T^3$ law.`, steps: [
+        `$C_V \\approx 1944\\left(\\dfrac{T}{\\theta_D}\\right)^3$ J mol⁻¹ K⁻¹`, `$\\dfrac{T}{\\theta_D} = \\dfrac{${T}}{${th}} = \\dfrac{1}{${m}}$, cubed: $\\dfrac{1}{${m ** 3}}$`,
+        `Answer: $C_V \\approx \\dfrac{1944}{${m ** 3}} \\approx ${C.toPrecision(3)}$ J mol⁻¹ K⁻¹`] };
+    } },
+    tpower: { lesson: "cmp-03", name: "Low-T heat capacity: which power of T?", make() {
+      const c = pick([[1, 1, "phonons in a 1-D chain"], [2, 1, "phonons in a 2-D sheet"], [3, 1, "phonons in a 3-D crystal"], [3, 2, "spin waves (magnons) in a 3-D ferromagnet"], [2, 2, "spin waves in a 2-D ferromagnet"], [1, 2, "excitations with $\\omega \\propto k^2$ in 1-D"]]);
+      const [d, s, what] = c, g = gcd(d, s), ex = s / g === 1 ? `${d / g}` : `${d / g}/${s / g}`;
+      return { prompt: `Low temperature: how does the heat capacity of ${what} depend on $T$?`, steps: [
+        `Rule: $\\omega \\propto k^s$ in $d$ dimensions gives $C \\propto T^{d/s}$`, `Here $d = ${d}$ and $\\omega \\propto k${s === 1 ? "" : "^2"}$, so $s = ${s}$`, `Answer: $C \\propto ${ex === "1" ? "T" : `T^{${ex}}`}$${ex === "1" ? " (linear in $T$)" : ""}`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

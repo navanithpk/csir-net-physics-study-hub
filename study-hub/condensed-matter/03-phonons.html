@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Lattice vibrations &amp; heat capacity · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Lattice vibrations &amp; heat capacity</h1>
+  <p class="meta">Module 8 · Lesson 03 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ The diamond that refused to warm up</h2>
+    <p>In 1819, Dulong and Petit found a rule: every solid element needs about the same heat per mole to warm by 1 K, about 25 J. Classical physics explained it neatly.</p>
+    <p>But diamond broke the rule. At room temperature it needed far less heat. And as solids got colder, every one of them broke it.</p>
+    <p>In 1907, Einstein had an idea. Planck had said light energy comes in packets $\hbar\omega$. Why not the vibrations of atoms too? A packet too big for the heat available simply can't be bought, so the solid stops absorbing heat.</p>
+    <div class="idea">The atoms in a crystal vibrate together, as waves. <br>Each wave's energy comes in packets $\hbar\omega$ called <b>phonons</b>. <br>Counting phonons explains why heat capacity falls to zero as $T \to 0$.</div>
+    <p>🔗 Phonons are the normal modes of the lattice (Classical Mechanics, small oscillations), quantised like the harmonic oscillator (QM), and counted with Bose–Einstein statistics (Stat Mech).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) Mass $m$ on a spring $C$: angular frequency? <br>
+      (2) For small $x$: $\sin x \approx\ ?$ $\ 1 - \cos x \approx\ ?$ <br>
+      (3) Write $1 - \cos\theta$ using $\sin^2$. <br>
+      (4) Classical equipartition: average energy per quadratic term? So for one 3-D oscillator? <br>
+      (5) Group velocity of a wave with $\omega(k)$?
+      <div class="walk">
+        <div class="ln">(1) $\omega = \sqrt{C/m}$</div>
+        <div class="ln">(2) $\sin x \approx x$. $\ 1 - \cos x \approx \tfrac{x^2}{2}$</div>
+        <div class="ln">(3) $1 - \cos\theta = 2\sin^2\tfrac{\theta}{2}$</div>
+        <div class="ln">(4) $\tfrac12 kT$. A 3-D oscillator has 6 quadratic terms (3 kinetic, 3 potential): $3kT$</div>
+        <div class="ln">(5) $v_g = \dfrac{d\omega}{dk}$</div>
+        <div class="ln">Score 4–5: go at your pace. Score 0–3: no problem. Each of these is used below.</div>
+      </div>
+    </div>
+    <div class="remember">$1 - \cos\theta = 2\sin^2(\theta/2)$; for small $x$, $1 - \cos x \approx x^2/2$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The monatomic chain">
+    <h2>Step 3 · A chain of balls and springs</h2>
+    <div class="idea">A row of atoms, mass $m$, spacing $a$, joined by springs $C$. Atom $s$ is displaced by $u_s$. <br>Try a wave $u_s = u\,e^{i(ska - \omega t)}$. It works if $$\omega = 2\sqrt{\frac{C}{m}}\,\left|\sin\frac{ka}{2}\right|$$</div>
+    <div class="example"><span class="tagline">Worked example: derive it</span>
+      <div class="walk">
+        <div class="ln">Force on atom $s$: the right spring pulls with $C(u_{s+1} - u_s)$, the left with $C(u_{s-1} - u_s)$</div>
+        <div class="ln">Newton: $m\ddot u_s = C(u_{s+1} + u_{s-1} - 2u_s)$</div>
+        <div class="ln">Put in the wave. $\ddot u_s = -\omega^2u_s$, and $u_{s\pm1} = u_s\,e^{\pm ika}$:</div>
+        <div class="ln">$-m\omega^2 = C(e^{ika} + e^{-ika} - 2) = C(2\cos ka - 2)$ <span class="why">divide both sides by $u_s$</span></div>
+        <div class="ln">$\omega^2 = \dfrac{2C}{m}(1 - \cos ka) = \dfrac{2C}{m}\cdot2\sin^2\dfrac{ka}{2} = \dfrac{4C}{m}\sin^2\dfrac{ka}{2}$ <span class="why">step 2, (3)</span></div>
+        <div class="ln">Square root: $\omega = 2\sqrt{C/m}\,|\sin(ka/2)|$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Let $\omega_{\max} = 2\sqrt{C/m}$. Find $\omega$ at $ka = \pi$, $ka = \pi/3$, and $ka = \pi/2$.
+      <div class="walk">
+        <div class="ln">$ka = \pi$: $\sin\tfrac{\pi}{2} = 1$, so $\omega = \omega_{\max}$ (the top)</div>
+        <div class="ln">$ka = \pi/3$: $\sin\tfrac{\pi}{6} = \tfrac12$, so $\omega = \tfrac12\omega_{\max}$</div>
+        <div class="ln">$ka = \pi/2$: $\sin\tfrac{\pi}{4} = \tfrac{\sqrt2}{2}$, so $\omega = \tfrac{\sqrt2}{2}\omega_{\max} \approx 0.71\,\omega_{\max}$</div>
+      </div>
+    </div>
+    <div class="remember">Monatomic chain: $\omega^2 = \dfrac{4C}{m}\sin^2\dfrac{ka}{2}$, so $\omega = 2\sqrt{C/m}\,|\sin(ka/2)|$, maximum $2\sqrt{C/m}$ at $k = \pi/a$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Only the first zone counts">
+    <h2>Step 4 · Only $-\pi/a \lt k \le \pi/a$ is new</h2>
+    <div class="idea">The atoms only exist at $x = sa$. A wave with $k$ and a wave with $k + \dfrac{2\pi}{a}$ move the atoms in exactly the same way. <br>So every different motion has a $k$ in the first Brillouin zone (lesson 8.02).</div>
+    <div class="example"><span class="tagline">Worked example: why $k$ and $k + 2\pi/a$ are the same</span>
+      <div class="walk">
+        <div class="ln">$e^{is(k + 2\pi/a)a} = e^{iska}\cdot e^{2\pi is}$</div>
+        <div class="ln">$s$ is a whole number, so $e^{2\pi is} = 1$</div>
+        <div class="ln">Every atom moves the same in both waves. The extra wiggles fall <b>between</b> atoms, where nothing is.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which $k$ in the first zone describes the same motion as $k = \dfrac{3\pi}{2a}$?
+      <div class="walk">
+        <div class="ln">Subtract $\dfrac{2\pi}{a}$: $\dfrac{3\pi}{2a} - \dfrac{4\pi}{2a} = -\dfrac{\pi}{2a}$</div>
+        <div class="ln">$-\dfrac{\pi}{2a}$ lies between $-\dfrac{\pi}{a}$ and $\dfrac{\pi}{a}$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Lattice waves with $k$ and $k + 2\pi/a$ are the same motion: only the first Brillouin zone is needed.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Sound speed & group velocity">
+    <h2>Step 5 · Sound speed, and a standing wave at the zone edge</h2>
+    <div class="idea">Group velocity: $v_g = \dfrac{d\omega}{dk} = a\sqrt{\dfrac{C}{m}}\cos\dfrac{ka}{2}$. <br>• Long waves ($k \to 0$): $\omega \approx a\sqrt{C/m}\,k$, a straight line. Its slope is the <b>speed of sound</b> $v_s = a\sqrt{C/m}$. <br>• Zone edge ($k = \pi/a$): $v_g = 0$. A standing wave: the Bragg reflection of lesson 8.02.</div>
+    <div class="example"><span class="tagline">Worked example: $a = 2.5$ Å, $C = 20$ N/m, $m = 50$ amu</span>
+      <div class="walk">
+        <div class="ln">$m = 50\cdot1.66\times10^{-27} = 8.30\times10^{-26}$ kg</div>
+        <div class="ln">$C/m = 20/(8.30\times10^{-26}) = 2.41\times10^{26}$ s⁻². $\ \sqrt{C/m} = 1.55\times10^{13}$ s⁻¹</div>
+        <div class="ln">$v_s = a\sqrt{C/m} = 2.5\times10^{-10}\cdot1.55\times10^{13} \approx 3.9\times10^{3}$ m/s <span class="why">a typical sound speed in a solid ✓</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $a = 3.0$ Å, $C = 15$ N/m, $m = 60$ amu. Find $v_s$.
+      <div class="walk">
+        <div class="ln">$m = 60\cdot1.66\times10^{-27} = 9.96\times10^{-26}$ kg</div>
+        <div class="ln">$C/m = 1.51\times10^{26}$ s⁻², so $\sqrt{C/m} = 1.23\times10^{13}$ s⁻¹</div>
+        <div class="ln">$v_s = 3.0\times10^{-10}\cdot1.23\times10^{13} \approx 3.7\times10^{3}$ m/s</div>
+      </div>
+    </div>
+    <div class="remember">Chain: $v_g = a\sqrt{C/m}\cos(ka/2)$. Sound speed (as $k \to 0$) $v_s = a\sqrt{C/m}$; $v_g = 0$ at the zone edge (standing wave).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Two masses: acoustic & optical">
+    <h2>Step 6 · Two different masses: acoustic and optical branches</h2>
+    <div class="idea">Alternate masses $M_1$, $M_2$ (repeat distance $a$, springs $C$). Now there are two solutions: $$\omega^2 = C\left(\tfrac{1}{M_1} + \tfrac{1}{M_2}\right) \pm C\sqrt{\left(\tfrac{1}{M_1} + \tfrac{1}{M_2}\right)^2 - \tfrac{4\sin^2(ka/2)}{M_1M_2}}$$ • <b>Acoustic</b> (minus sign): neighbours move together; $\omega \to 0$ as $k \to 0$. <br>• <b>Optical</b> (plus sign): neighbours move against each other. In an ionic crystal this shakes charges, so light can excite it. <br>• Between them, at the zone edge: a <b>gap</b> with no waves.</div>
+    <div class="example"><span class="tagline">Worked example: $M_1 = M$, $M_2 = 2M$</span>
+      <div class="walk">
+        <div class="ln">$\tfrac{1}{M_1} + \tfrac{1}{M_2} = \tfrac1M + \tfrac{1}{2M} = \tfrac{3}{2M}$</div>
+        <div class="ln">$k = 0$ ($\sin = 0$): the root is $C\cdot\tfrac{3}{2M}$, so $\omega^2 = \tfrac{3C}{2M} \pm \tfrac{3C}{2M}$</div>
+        <div class="ln">Plus sign (optical): $\omega^2 = \tfrac{3C}{M}$. Minus sign (acoustic): $\omega = 0$</div>
+        <div class="ln">Zone edge ($\sin = 1$): the root is $C\sqrt{\tfrac{9}{4M^2} - \tfrac{4}{2M^2}} = C\sqrt{\tfrac{1}{4M^2}} = \tfrac{C}{2M}$</div>
+        <div class="ln">$\omega^2 = \tfrac{3C}{2M} \pm \tfrac{C}{2M}$: optical $\tfrac{2C}{M}$, acoustic $\tfrac{C}{M}$</div>
+        <div class="ln">Gap: from $\sqrt{C/M}$ up to $\sqrt{2C/M}$. In general the edges are $\sqrt{2C/M_{\text{heavy}}}$ (acoustic top) and $\sqrt{2C/M_{\text{light}}}$ (optical bottom).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What happens to the gap when $M_1 = M_2$?
+      <div class="walk">
+        <div class="ln">Both edges become $\sqrt{2C/M}$, so the gap closes</div>
+        <div class="ln">It makes sense: equal masses are just a monatomic chain with spacing $a/2$. The two "branches" are one curve, folded back at $k = \pi/a$.</div>
+      </div>
+    </div>
+    <div class="remember">Diatomic chain: acoustic ($\omega \to 0$ at $k = 0$) and optical branches. Zone-edge gap from $\sqrt{2C/M_{\text{heavy}}}$ to $\sqrt{2C/M_{\text{light}}}$; it closes when $M_1 = M_2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Counting branches">
+    <h2>Step 7 · Counting branches and modes</h2>
+    <div class="idea">A 3-D crystal with $N$ primitive cells and $p$ atoms per cell has: <br>• $3p$ branches: <b>3 acoustic</b> (1 longitudinal + 2 transverse) and <b>$3p - 3$ optical</b> <br>• $3pN$ modes in total (one per degree of freedom)</div>
+    <div class="example"><span class="tagline">Worked example: NaCl</span>
+      <div class="walk">
+        <div class="ln">FCC with a 2-atom basis (lesson 8.01): $p = 2$</div>
+        <div class="ln">Branches: $3\cdot2 = 6$. Acoustic 3; optical $6 - 3 = 3$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Copper (FCC, 1 atom per primitive cell)? &nbsp; (b) A crystal with 5 atoms per primitive cell?
+      <div class="walk">
+        <div class="ln">(a) $p = 1$: 3 branches, all acoustic, no optical</div>
+        <div class="ln">(b) $p = 5$: $15$ branches: 3 acoustic, $15 - 3 = 12$ optical</div>
+      </div>
+    </div>
+    <div class="remember">$p$ atoms per primitive cell: $3p$ branches, 3 acoustic and $3p - 3$ optical; $3pN$ modes in all.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Phonons">
+    <h2>Step 8 · Phonons: vibration energy comes in packets</h2>
+    <div class="idea">Each mode is a quantum oscillator: energy $(n + \tfrac12)\hbar\omega$. <br>We say the mode holds $n$ <b>phonons</b>. <br>At temperature $T$ the average number is the Planck (Bose–Einstein) value: $$\langle n\rangle = \frac{1}{e^{\hbar\omega/kT} - 1}$$</div>
+    <div class="example"><span class="tagline">Worked example: $\hbar\omega = kT\ln2$</span>
+      <div class="walk">
+        <div class="ln">$e^{\hbar\omega/kT} = e^{\ln2} = 2$</div>
+        <div class="ln">$\langle n\rangle = \dfrac{1}{2 - 1} = 1$ phonon on average</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\hbar\omega = kT\ln3$. &nbsp; (b) $\hbar\omega = 0.01\,kT$ (a very soft mode). &nbsp; (c) $\hbar\omega = 10\,kT$.
+      <div class="hint">For small $x$, $e^x - 1 \approx x$.</div>
+      <div class="walk">
+        <div class="ln">(a) $e^{\ln3} = 3$, so $\langle n\rangle = \dfrac{1}{3 - 1} = \dfrac12$</div>
+        <div class="ln">(b) $e^{0.01} - 1 \approx 0.01$, so $\langle n\rangle \approx 100$. Energy $\approx 100\hbar\omega = kT$: the classical answer ✓</div>
+        <div class="ln">(c) $e^{10} \approx 22000$, so $\langle n\rangle \approx 4.5\times10^{-5}$. The mode is "frozen out".</div>
+      </div>
+    </div>
+    <div class="remember">Phonon occupation $\langle n\rangle = 1/(e^{\hbar\omega/kT} - 1)$: about $kT/\hbar\omega$ when $\hbar\omega \ll kT$; nearly 0 ("frozen") when $\hbar\omega \gg kT$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Dulong–Petit (high T)">
+    <h2>Step 9 · High temperature: the Dulong–Petit law</h2>
+    <div class="idea">When $kT$ is much bigger than every $\hbar\omega$, each atom is a classical 3-D oscillator with energy $3kT$. <br>So $U = 3NkT$ and $$C_V = 3Nk = 3R \approx 24.9\ \text{J mol}^{-1}\text{K}^{-1}$$</div>
+    <div class="example"><span class="tagline">Worked example</span>
+      <div class="walk">
+        <div class="ln">One mole: $N = N_A$, and $N_Ak = R = 8.314$ J mol⁻¹ K⁻¹</div>
+        <div class="ln">$C_V = 3\cdot8.314 = 24.9$ J mol⁻¹ K⁻¹</div>
+        <div class="ln">Copper at room temperature: 24.4 measured ✓. Diamond: about 6. Diamond's stiff bonds give large $\hbar\omega$, so many modes are frozen even at 300 K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Predict the heat capacity of aluminium ($M = 27$ g/mol) per gram.
+      <div class="walk">
+        <div class="ln">$\dfrac{24.9}{27} = 0.92$ J g⁻¹ K⁻¹ <span class="why">measured: 0.90 ✓</span></div>
+      </div>
+    </div>
+    <div class="remember">Dulong–Petit (high $T$): $C_V = 3Nk = 3R \approx 25$ J mol⁻¹ K⁻¹.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Einstein model">
+    <h2>Step 10 · The Einstein model</h2>
+    <div class="idea">Einstein's simplest guess: all $3N$ modes have the same frequency $\omega_E$. With $x = \dfrac{\hbar\omega_E}{kT} = \dfrac{\theta_E}{T}$: $$C_V = 3Nk\,\frac{x^2e^x}{(e^x - 1)^2}$$ • High $T$ ($x \to 0$): $C_V \to 3Nk$ ✓ <br>• Low $T$ ($x$ large): $C_V \approx 3Nk\,x^2e^{-x}$, which falls <b>exponentially</b>. Real solids fall more slowly, as $T^3$.</div>
+    <div class="example"><span class="tagline">Worked example: $T = \theta_E$, so $x = 1$</span>
+      <div class="walk">
+        <div class="ln">$e^1 = 2.718$, $\ e - 1 = 1.718$, $\ (1.718)^2 = 2.952$</div>
+        <div class="ln">$\dfrac{1^2\cdot2.718}{2.952} = 0.921$</div>
+        <div class="ln">$C_V = 0.921\cdot3Nk$: still 92% of the classical value</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $T = \theta_E/2$, so $x = 2$. Find $C_V/3Nk$. ($e^2 = 7.389$)
+      <div class="walk">
+        <div class="ln">$e^2 - 1 = 6.389$, $\ (6.389)^2 = 40.82$</div>
+        <div class="ln">$\dfrac{2^2\cdot7.389}{40.82} = \dfrac{29.56}{40.82} = 0.724$</div>
+      </div>
+    </div>
+    <div class="remember">Einstein: $C_V = 3Nk\,\dfrac{x^2e^x}{(e^x - 1)^2}$, $x = \theta_E/T$. → $3Nk$ at high $T$; falls exponentially at low $T$ (too fast).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Debye: counting modes">
+    <h2>Step 11 · The Debye model: count the modes</h2>
+    <div class="idea">Debye kept the real low-$\omega$ physics: sound waves, $\omega = vk$. He counted the $k$ values up to a cutoff $k_D$ that holds exactly $3N$ modes: $$k_D = \left(6\pi^2\frac{N}{V}\right)^{1/3},\qquad \omega_D = vk_D,\qquad \theta_D = \frac{\hbar\omega_D}{k_B}$$ The density of modes grows as $\omega^2$: $\ g(\omega) = \dfrac{3V\omega^2}{2\pi^2v^3}$ (for $\omega \le \omega_D$).</div>
+    <div class="example"><span class="tagline">Worked example: where $6\pi^2$ comes from</span>
+      <div class="walk">
+        <div class="ln">In a box of volume $V$, each allowed $\vec k$ takes up a volume $\dfrac{(2\pi)^3}{V}$ of $k$-space</div>
+        <div class="ln">Inside a sphere of radius $k$: $\dfrac{\tfrac43\pi k^3}{(2\pi)^3/V} = \dfrac{Vk^3}{6\pi^2}$ values, for each of the 3 polarisations</div>
+        <div class="ln">Set $3\cdot\dfrac{Vk_D^3}{6\pi^2} = 3N$: $\ k_D^3 = 6\pi^2\dfrac NV$</div>
+        <div class="ln">Modes below $\omega$: $\dfrac{3V\omega^3}{6\pi^2v^3}$. Differentiate in $\omega$: $g(\omega) = \dfrac{3V\omega^2}{2\pi^2v^3}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Simple cubic, $a = 3$ Å, sound speed $v = 3000$ m/s. Find $k_D$ and $\theta_D$. ($\hbar = 1.055\times10^{-34}$ J s, $k_B = 1.381\times10^{-23}$ J/K)
+      <div class="walk">
+        <div class="ln">$N/V = 1/a^3$, so $k_D = \dfrac{(6\pi^2)^{1/3}}{a} = \dfrac{3.90}{3\times10^{-10}} = 1.30\times10^{10}$ m⁻¹</div>
+        <div class="ln">$\omega_D = 3000\cdot1.30\times10^{10} = 3.90\times10^{13}$ s⁻¹</div>
+        <div class="ln">$\theta_D = \dfrac{1.055\times10^{-34}\cdot3.90\times10^{13}}{1.381\times10^{-23}} \approx 298$ K</div>
+      </div>
+    </div>
+    <div class="remember">Debye: $\omega = vk$ up to $k_D = (6\pi^2N/V)^{1/3}$ (3N modes); $g(\omega) \propto \omega^2$; $\theta_D = \hbar vk_D/k_B$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Debye T³ law">
+    <h2>Step 12 · Low temperature: the Debye $T^3$ law</h2>
+    <div class="idea">For $T \ll \theta_D$: $$C_V \approx \frac{12\pi^4}{5}Nk\left(\frac{T}{\theta_D}\right)^3 \approx 1944\left(\frac{T}{\theta_D}\right)^3\ \text{J mol}^{-1}\text{K}^{-1}$$ Why $T^3$, in a picture: <br>• only phonons with $\hbar\omega \lesssim kT$ are awake <br>• they fill a $k$-sphere of radius $\approx kT/\hbar v$, so their number $\propto T^3$ <br>• each carries about $kT$, so $U \propto T^4$, and $C = dU/dT \propto T^3$</div>
+    <div class="example"><span class="tagline">Worked example: $\theta_D = 300$ K, $T = 10$ K</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{T}{\theta_D} = \dfrac{10}{300} = \dfrac{1}{30}$, $\ \left(\dfrac{1}{30}\right)^3 = \dfrac{1}{27000}$</div>
+        <div class="ln">$C_V \approx \dfrac{1944}{27000} = 0.072$ J mol⁻¹ K⁻¹ <span class="why">about 350 times less than at room temperature</span></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A solid has $C_V = 2$ mJ mol⁻¹ K⁻¹ at 4 K. Estimate it at 8 K (still $\ll \theta_D$).
+      <div class="walk">
+        <div class="ln">Doubling $T$ multiplies $C$ by $2^3 = 8$</div>
+        <div class="ln">$C_V \approx 2\cdot8 = 16$ mJ mol⁻¹ K⁻¹</div>
+      </div>
+    </div>
+    <div class="remember">Debye $T^3$ law ($T \ll \theta_D$): $C_V = \frac{12\pi^4}{5}Nk(T/\theta_D)^3 \approx 1944\,(T/\theta_D)^3$ J mol⁻¹ K⁻¹.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Dimension rule: C ∝ T^(d/s)">
+    <h2>Step 13 · The power-law shortcut: $C \propto T^{d/s}$</h2>
+    <div class="idea">The step-12 picture works in any dimension $d$ and for any dispersion $\omega \propto k^s$: $$C \propto T^{d/s}\quad\text{at low } T$$ Phonons ($s = 1$): $T^1$ in 1-D, $T^2$ in 2-D, $T^3$ in 3-D. <br>Only the <b>dimension</b> and the <b>power $s$</b> matter, not the spring constants or the crystal system.</div>
+    <div class="example"><span class="tagline">Worked example: where $d/s$ comes from</span>
+      <div class="walk">
+        <div class="ln">Awake modes: $\hbar\omega \lesssim kT$, i.e. $k^s \lesssim T$, so $k \lesssim T^{1/s}$</div>
+        <div class="ln">Number of $k$ values in $d$ dimensions $\propto k^d \propto T^{d/s}$</div>
+        <div class="ln">Each holds about $kT$: $U \propto T^{d/s + 1}$, so $C \propto T^{d/s}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Spin waves (magnons) in a 3-D ferromagnet have $\omega \propto k^2$. How does their heat capacity go? &nbsp; (b) Phonons in a 2-D sheet, $\omega \propto k$?
+      <div class="walk">
+        <div class="ln">(a) $d = 3$, $s = 2$: $C \propto T^{3/2}$ (Bloch's law, lesson 8.07)</div>
+        <div class="ln">(b) $d = 2$, $s = 1$: $C \propto T^2$</div>
+      </div>
+    </div>
+    <div class="remember">Low-$T$ heat capacity $\propto T^{d/s}$ for $\omega \propto k^s$ in $d$ dimensions: phonons $T^d$; 3-D magnons $T^{3/2}$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens: real CSIR questions">
+    <h2>Step 14 · Exam lens: real CSIR questions</h2>
+    <div class="try"><span class="tagline">📝 Dec 2013 · Part C · Q70</span>
+      A monatomic chain: masses $m$, spacing $a$, spring constant $m\omega_0^2$. The dispersion relation is: <br>(A) $2\omega_0(1 - \cos\frac{ka}{2})$ &nbsp; (B) $2\omega_0\sin^{-2}\frac{ka}{2}$ &nbsp; (C) $2\omega_0\sin\frac{ka}{2}$ &nbsp; (D) $2\omega_0\tan\frac{ka}{2}$
+      <div class="walk">
+        <div class="ln">Step 3: $\omega = 2\sqrt{C/m}\,|\sin(ka/2)|$</div>
+        <div class="ln">$C = m\omega_0^2$, so $\sqrt{C/m} = \omega_0$</div>
+        <div class="ln">$\omega = 2\omega_0\sin(ka/2)$. <b>(C)</b> ✓ (book: C)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 2012 · Part C · Q71</span>
+      $\omega^2(k) = \omega_0^2(3 - \cos k_xa - \cos k_ya - \cos k_za)$. The phonon velocity at long wavelength is: &nbsp; (A) $\omega_0a/\sqrt3$ &nbsp; (B) $\omega_0a$ &nbsp; (C) $\sqrt3\,\omega_0a$ &nbsp; (D) $\omega_0a/\sqrt2$
+      <div class="hint">Long wavelength = small $k$. Use $1 - \cos x \approx x^2/2$ on each term.</div>
+      <div class="walk">
+        <div class="ln">Write $3 - \sum\cos = (1 - \cos k_xa) + (1 - \cos k_ya) + (1 - \cos k_za)$</div>
+        <div class="ln">$\approx \tfrac12(k_x^2 + k_y^2 + k_z^2)a^2 = \tfrac12k^2a^2$</div>
+        <div class="ln">$\omega^2 \approx \tfrac12\omega_0^2a^2k^2$, so $\omega \approx \dfrac{\omega_0a}{\sqrt2}k$</div>
+        <div class="ln">Velocity $= \omega/k = \omega_0a/\sqrt2$. <b>(D)</b> ✓ (book: D)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 June 2013 · Part C · Q67</span>
+      Diatomic chain (masses $M_1$, $M_2$, spring $K$, repeat distance $a$), with the step-6 dispersion. The velocity of sound is: <br>(A) $\sqrt{\frac{K(M_1 + M_2)}{2M_1M_2}}\,a$ &nbsp; (B) $\sqrt{\frac{K}{2(M_1 + M_2)}}\,a$ &nbsp; (C) $\sqrt{\frac{K(M_1 + M_2)}{M_1M_2}}\,a$ &nbsp; (D) $\sqrt{\frac{KM_1M_2}{2(M_1 + M_2)^3}}\,a$
+      <div class="walk">
+        <div class="ln">Sound = acoustic branch (minus sign), small $k$. Factor: $\omega^2 = K\tfrac{M_1 + M_2}{M_1M_2}\left[1 - \sqrt{1 - y}\right]$, with $y = \tfrac{4M_1M_2}{(M_1 + M_2)^2}\sin^2\tfrac{ka}{2}$</div>
+        <div class="ln">Small $y$: $1 - \sqrt{1 - y} \approx \tfrac y2$. Small $k$: $\sin^2\tfrac{ka}{2} \approx \tfrac{k^2a^2}{4}$</div>
+        <div class="ln">$\omega^2 \approx K\tfrac{M_1 + M_2}{M_1M_2}\cdot\tfrac12\cdot\tfrac{4M_1M_2}{(M_1 + M_2)^2}\cdot\tfrac{k^2a^2}{4} = \dfrac{K}{2(M_1 + M_2)}k^2a^2$</div>
+        <div class="ln">$v = \omega/k = a\sqrt{\dfrac{K}{2(M_1 + M_2)}}$. <b>(B)</b> ✓ (book: B). Check $M_1 = M_2 = m$: $\tfrac a2\sqrt{K/m}$, the monatomic answer with spacing $a/2$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Dec 2014 · Part C · Q68</span>
+      Two solids: one simple cubic, one tetragonal (spring constant along $c$ is half that along $a$ and $b$). At low $T$ the lattice heat capacity goes as: <br>(A) $T^2$ tetragonal, $T^3$ cubic &nbsp; (B) $T$ tetragonal, $T^3$ cubic &nbsp; (C) $T$ for both &nbsp; (D) $T^3$ for both
+      <div class="walk">
+        <div class="ln">Both are 3-D crystals, and their long-wave phonons still have $\omega \propto k$ (just a different speed along $c$)</div>
+        <div class="ln">Step 13: $d = 3$, $s = 1$, so $T^3$ for both. Weaker springs change the prefactor, not the power.</div>
+        <div class="ln"><b>(D)</b> ✓ (book: D). The trap: thinking "different along $c$" lowers the dimension.</div>
+      </div>
+    </div>
+    <div class="remember">Long-wavelength speed: expand $\omega^2$ for small $k$ ($1 - \cos x \approx x^2/2$), then $v = \omega/k$.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many optical branches does diamond have (2 atoms per primitive cell)? &nbsp; (2) What does $C_V$ tend to at high $T$, per mole?
+      <div class="walk">
+        <div class="ln">(1) $3\cdot2 - 3 = 3$</div>
+        <div class="ln">(2) $3R \approx 25$ J mol⁻¹ K⁻¹</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) A monatomic chain has $\omega_{\max} = 4\times10^{13}$ s⁻¹ and $a = 2$ Å. Find the sound speed. &nbsp; (4) A solid with $\theta_D = 200$ K: estimate $C_V$ at 2 K.
+      <div class="walk">
+        <div class="ln">(3) $\omega_{\max} = 2\sqrt{C/m}$, so $\sqrt{C/m} = 2\times10^{13}$ s⁻¹. $\ v_s = a\sqrt{C/m} = 2\times10^{-10}\cdot2\times10^{13} = 4000$ m/s</div>
+        <div class="ln">(4) $(2/200)^3 = 10^{-6}$, so $C_V \approx 1944\times10^{-6} \approx 1.9\times10^{-3}$ J mol⁻¹ K⁻¹</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (5) Show that the Einstein formula gives $3Nk$ at high $T$. Use $e^x \approx 1 + x$.
+      <div class="walk">
+        <div class="ln">Small $x$: $e^x - 1 \approx x$, so $(e^x - 1)^2 \approx x^2$</div>
+        <div class="ln">$\dfrac{x^2e^x}{(e^x - 1)^2} \approx \dfrac{x^2\cdot1}{x^2} = 1$</div>
+        <div class="ln">So $C_V \to 3Nk$ ✓ (Dulong–Petit)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>What is the difference between an acoustic and an optical branch?</li>
+      <li>Why does the heat capacity of a solid fall as it gets cold?</li>
+      <li>Why is the Debye model better than Einstein's at low temperature?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Acoustic: neighbouring atoms move together, and $\omega \to 0$ for long waves (sound). Optical: neighbours move against each other, with a non-zero $\omega$ even at $k = 0$.</div>
+        <div class="ln">2. Vibration energy comes in packets $\hbar\omega$. When $kT$ is smaller than a mode's $\hbar\omega$, that mode can't be excited ("frozen"), so it no longer stores heat.</div>
+        <div class="ln">3. Einstein gives every mode the same large $\hbar\omega$, so all freeze out together, exponentially. Real crystals always have long sound waves with tiny $\hbar\omega$. Debye includes them, and their number $\propto T^3$.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: chain dispersion, phonon numbers, Einstein and Debye heat capacity, power laws).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 8.03 complete</h2>
+    <p>You can now find the dispersion of a chain, tell acoustic from optical branches, count phonons, and get a solid's heat capacity at high and low temperature. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo step 14 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
