@@ -1,0 +1,50 @@
+# Question bank: Quantum Mechanics (from the Upkar solved papers)
+
+Format and status marks as in `math-methods.md`: ✅ read from the page image, solved, and checked against the book's answer; 🔎 found by text search, not read yet. "Book page" is the PDF page (L/R = column). "Lesson" is the planned Module 4 lesson (`qm-NN`). A "?" in the Part column means the part boundary for that paper isn't confirmed yet.
+
+| Paper | Part | Q | Lesson | Sub-topic | Diff. | Answer | Status | Book page | Used in |
+|---|---|---|---|---|---|---|---|---|---|
+| 2011 | B | 34 | 07 | Hydrogen: degeneracy of $E_n$ | 🟢 | — | 🔎 | 10R | |
+| 2011 | B | 35 | 01 | ⟨H⟩ for an un-normalised superposition $\tfrac{1}{\sqrt2}\phi_0 + i\phi_1$ | 🟢 | D ($(E_0 + 2E_1)/3$) | ✅ | 10R | 01 step 13 |
+| 2011 | C | 49 | 10 | Two spin-½ particles | 🟡 | — | 🔎 | 12R | |
+| 2011 | C | 63 | 07 | Hydrogen ground state: $P(r > a_0)$ | 🟡 | — | 🔎 | 15R | |
+| 2012 | B | 35 | 06 | Spin component along $\hat n$ | 🟡 | — | 🔎 | 25R | |
+| 2012 | B | 36 | 02 | Particle in a cubic box | 🟢 | — | 🔎 | 25R | |
+| 2012 | B | 37 | 06 | Which operators a given $\psi$ is an eigenfunction of | 🟡 | — | 🔎 | 25R | |
+| 2012 | B | 38 | 05 | Commutator $[x^2, p^2]$ | 🟢 | — | 🔎 | 25R | |
+| 2012 | C | 53 | 10 | Born approximation: $V_0 \to 2V_0$ | 🟢 | — | 🔎 | 27L | |
+| 2012 | C | ~ | 08 | Variational estimate with trial $(a^2 - x^2)$ | 🟡 | — | 🔎 | 27R | |
+| 2012 | C | 68 | 06 | Spin-orbit $a\,\vec L\cdot\vec S$ | 🟡 | — | 🔎 | 29L | |
+| 2012 | C | 72 | 02 | Electron in a box of length $L$ | 🟡 | — | 🔎 | 29L | |
+| Dec 2012 | B | 35 | 03 | Oscillator plus linear term $-ax$: energies | 🟢 | A (book) | 🔎 | 41R | |
+| Dec 2012 | B | 36 | 01 | $\Delta p$ for $\psi \propto a^2 - x^2$ | 🟡 | D ($\sqrt5\hbar/\sqrt2a$) | ✅ | 41R | 01 step 13 |
+| Dec 2012 | B | 37 | 05 | Commutator of $i(xp_y - yp_x)$ and $yp_z + zp_y$ | 🟡 | C (book) | 🔎 | 41R | |
+| Dec 2012 | C | ~ | 03 | Oscillator: uncertainty in a mix of $\|0\rangle$, $\|1\rangle$ | 🟡 | — | 🔎 | 44L | |
+| Dec 2012 | C | ~ | 08 | Infinite well + perturbation: first-order shift | 🟡 | — | 🔎 | 44L | |
+| June 2013 | C | ~ | 03 | Normalised $b_1\|0\rangle + b_2\|1\rangle$: an expectation value | 🟡 | — | 🔎 | 59R | |
+| June 2013 | C | ~ | 06 | Un-normalised $\psi$: eigenvalue of $L^2$ | 🟡 | — | 🔎 | 60L | |
+| Dec 2013 | B | 34 | 06 | Spin | 🟡 | — | 🔎 | 74L | |
+| Dec 2013 | B | 35 | 03 | Oscillator with a linear term | 🟢 | — | 🔎 | 74R | |
+| Dec 2013 | B | 36 | 06 | $\langle L_z\rangle$ in a superposition | 🟢 | — | 🔎 | 74R | |
+| Dec 2013 | B | 37 | 10 | Three identical fermions in two levels | 🟢 | — | 🔎 | 74R | |
+| Dec 2013 | C | 53 | 05 | $\psi = Ae^{-x^4}$ is an eigenfunction: find $V$ | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 54 | 02 | Infinite well ground state | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 55 | 06 | $\langle L_x\rangle$ | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 56 | 06 | Simultaneous eigenstate | 🟡 | — | 🔎 | 77L | |
+| Dec 2013 | C | 67 | 08 | Perturbation $aL^2$ | 🟡 | — | 🔎 | 78R | |
+| June 2014 | ? | 25 | 02 | 3-D box ground state | 🟢 | — | 🔎 | 89R | |
+| June 2014 | ? | 27 | 07 | $\Delta p_r$ in the hydrogen ground state | 🔴 | — | 🔎 | 89R | |
+| June 2014 | ? | 31 | 10 | Two non-interacting particles | 🟡 | — | 🔎 | 90L | |
+| June 2014 | ? | 32 | 02 | 2-D potential $V(x, y)$ | 🟡 | — | 🔎 | 90L | |
+| June 2014 | C | 63 | 05 | Matrices (operators) | 🟡 | — | 🔎 | 94L | |
+| June 2014 | C | 67 | 02 | Time evolution of a 1-D state | 🟡 | — | 🔎 | 94R | |
+| June 2014 | C | 69 | 07 | Hydrogen ground state | 🟡 | — | 🔎 | 94R | |
+| June 2014 | C | 71 | 10 | Scattering amplitude $f(\theta)$ | 🔴 | — | 🔎 | 95L | |
+| June 2014 | C | 72 | 08 | Ground-state eigenfunction (trial / variational) | 🟡 | — | 🔎 | 95L | |
+| Dec 2014 | ? | 34 | 06 | Eigenfunction of $L_x$ built from $Y_{1m}$ | 🟡 | — | 🔎 | 117R | |
+| Dec 2014 | ? | 35 | 05 | Commutator $[x, pe^{-p}]$ | 🟢 | — | 🔎 | 117R | |
+| Dec 2014 | ? | 37 | 03 | Normalised eigenstates (oscillator) | 🟡 | — | 🔎 | 118L | |
+| Dec 2014 | C | 57 | 09 | WKB levels for $V = a\|x\|$ | 🟡 | — | 🔎 | 121L | |
+| Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | — | 🔎 | 121L | |
+| Dec 2014 | C | 64 | 08 | Three-state Hamiltonian + perturbation | 🟡 | — | 🔎 | 122L | |
+| Dec 2014 | C | 65 | 04 | Attractive delta potential: ground-state energy | 🟢 | — | 🔎 | 122L | |
