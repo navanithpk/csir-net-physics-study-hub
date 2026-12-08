@@ -48,16 +48,16 @@
   }
   function eigvecSteps(M, l) {
     const A = [[M[0][0] - l, M[0][1]], [M[1][0], M[1][1] - l]];
-    const steps = [`For $\\lambda = ${l}$: $M - ${p(l)}I = ${pm(A)}$`];
+    const steps = [`For $\\lambda = ${l}$, the matrix is $M - ${p(l)}I = ${pm(A)}$.`];
     let v, row;
     if (A[0][0] !== 0 || A[0][1] !== 0) { v = [A[0][1], -A[0][0]]; row = 1; }
     else { v = [A[1][1], -A[1][0]]; row = 2; }
     const r = A[row - 1];
     v = norm(v);
-    steps.push(`Row ${row} says $${eqn(r[0], r[1])}$`);
-    steps.push(`A solution: $\\mathbf v = ${vec(v)}$ <span class="why">Check: ${p(r[0])}·${p(v[0])} + ${p(r[1])}·${p(v[1])} = 0 ✓</span>`);
+    steps.push(`Row ${row} gives the equation $${eqn(r[0], r[1])}$.`);
+    steps.push(`A solution is $\\mathbf v = ${vec(v)}$. <span class="why">Check: ${p(r[0])}·${p(v[0])} + ${p(r[1])}·${p(v[1])} = 0 ✓</span>`);
     const Mv = mul(M, v);
-    steps.push(`Check: $M${vec(v)} = ${vec(Mv)} = ${l}\\cdot${vec(v)}$ ✓`);
+    steps.push(`As a check, $M${vec(v)} = ${vec(Mv)} = ${l}\\cdot${vec(v)}$, as required.`);
     return { steps, v };
   }
 
@@ -65,34 +65,34 @@
     matvec: { name: "Matrix × vector", make() {
       const M = [[R(-4, 5), R(-4, 5)], [R(-4, 5), R(-4, 5)]], v = [R(-3, 3), R(-3, 3)];
       const out = mul(M, v);
-      return { prompt: `$$${pm(M)}\\begin{pmatrix} ${v[0]} \\\\ ${v[1]} \\end{pmatrix} = \\;?$$`, steps: [
-        `Top (row 1): $${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])} = ${out[0]}$`,
-        `Bottom (row 2): $${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])} = ${out[1]}$`,
+      return { prompt: `Find the product of the matrix and the vector below. $$${pm(M)}\\begin{pmatrix} ${v[0]} \\\\ ${v[1]} \\end{pmatrix}$$`, steps: [
+        `The top entry uses row 1: $${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])} = ${out[0]}$.`,
+        `The bottom entry uses row 2: $${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])} = ${out[1]}$.`,
         `Answer: $\\begin{pmatrix} ${out[0]} \\\\ ${out[1]} \\end{pmatrix}$`] };
     } },
     trace: { name: "Trace", make() {
       const n = pick([2, 3, 3]); const M = Array.from({ length: n }, () => Array.from({ length: n }, () => R(-6, 9)));
       const d = M.map((r, i) => r[i]); const t = d.reduce((a, b) => a + b, 0);
-      return { prompt: `Find the trace of $$${pm(M)}$$`, steps: [
-        `Diagonal entries: $${d.join(",\\ ")}$`, `Sum: $${d.map(p).join(" + ")} = ${t}$`, `$\\operatorname{tr} = ${t}$`] };
+      return { prompt: `Find the trace of the following matrix. $$${pm(M)}$$`, steps: [
+        `The diagonal entries are $${d.join(",\\ ")}$.`, `Their sum is $${d.map(p).join(" + ")} = ${t}$.`, `Answer: $\\operatorname{tr} = ${t}$`] };
     } },
     det2: { name: "Determinant 2×2", make() {
       const M = [[R(-5, 7), R(-5, 7)], [R(-5, 7), R(-5, 7)]]; const ad = M[0][0] * M[1][1], bc = M[0][1] * M[1][0];
-      return { prompt: `$$\\det${pm(M)} = \\;?$$`, steps: [
-        `$ad = ${M[0][0]}\\cdot${p(M[1][1])} = ${ad}$`, `$bc = ${M[0][1]}\\cdot${p(M[1][0])} = ${bc}$`,
-        `$\\det = ad - bc = ${ad} - ${p(bc)} = ${ad - bc}$`] };
+      return { prompt: `Evaluate the following determinant. $$\\det${pm(M)}$$`, steps: [
+        `The leading product is $ad = ${M[0][0]}\\cdot${p(M[1][1])} = ${ad}$.`, `The other product is $bc = ${M[0][1]}\\cdot${p(M[1][0])} = ${bc}$.`,
+        `Answer: $\\det = ad - bc = ${ad} - ${p(bc)} = ${ad - bc}$`] };
     } },
     det3: { name: "Determinant 3×3", make() {
       const M = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => (Math.random() < 0.25 ? 0 : R(-3, 4))));
       const [[a, b, c], [d, e, f], [g, h, i]] = M;
       const m1 = e * i - f * h, m2 = d * i - f * g, m3 = d * h - e * g;
       const tot = a * m1 - b * m2 + c * m3;
-      return { prompt: `$$\\det${pm(M)} = \\;?$$`, steps: [
-        `Signs along the top row: $+${p(a)},\\ -${p(b)},\\ +${p(c)}$`,
-        `Entry $${a}$: minor $\\det${pm([[e, f], [h, i]])} = ${e * i} - ${p(f * h)} = ${m1}$. Contribution: $+${p(a)}\\cdot${p(m1)} = ${a * m1}$`,
-        `Entry $${b}$: minor $\\det${pm([[d, f], [g, i]])} = ${d * i} - ${p(f * g)} = ${m2}$. Contribution: $-${p(b)}\\cdot${p(m2)} = ${-b * m2}$`,
-        `Entry $${c}$: minor $\\det${pm([[d, e], [g, h]])} = ${d * h} - ${p(e * g)} = ${m3}$. Contribution: $+${p(c)}\\cdot${p(m3)} = ${c * m3}$`,
-        `Total: $${a * m1} + ${p(-b * m2)} + ${p(c * m3)} = ${tot}$`] };
+      return { prompt: `Evaluate the following determinant by expanding along the top row. $$\\det${pm(M)}$$`, steps: [
+        `With the signs attached, the top-row entries are $+${p(a)},\\ -${p(b)},\\ +${p(c)}$.`,
+        `For the entry $${a}$, the minor is $\\det${pm([[e, f], [h, i]])} = ${e * i} - ${p(f * h)} = ${m1}$, so the contribution is $+${p(a)}\\cdot${p(m1)} = ${a * m1}$.`,
+        `For the entry $${b}$, the minor is $\\det${pm([[d, f], [g, i]])} = ${d * i} - ${p(f * g)} = ${m2}$, so the contribution is $-${p(b)}\\cdot${p(m2)} = ${-b * m2}$.`,
+        `For the entry $${c}$, the minor is $\\det${pm([[d, e], [g, h]])} = ${d * h} - ${p(e * g)} = ${m3}$, so the contribution is $+${p(c)}\\cdot${p(m3)} = ${c * m3}$.`,
+        `Answer: $\\det = ${a * m1} + ${p(-b * m2)} + ${p(c * m3)} = ${tot}$`] };
     } },
     check: { name: "Is it an eigenvector?", make() {
       const { M, ls } = eigenMatrix();
@@ -100,47 +100,47 @@
       if (isEig) { l = pick(ls); v = eigvecSteps(M, l).v; if (Math.random() < 0.4) v = v.map((x) => -x); }
       else { do { v = [R(-2, 3), R(-2, 3)]; const w = mul(M, v); if ((v[0] || v[1]) && w[0] * v[1] - w[1] * v[0] !== 0) break; } while (true); }
       const w = mul(M, v);
-      const steps = [`Multiply: $M${vec(v)} = (${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])},\\ ${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])}) = ${vec(w)}$`];
-      if (isEig) steps.push(`$${vec(w)} = ${l}\\cdot${vec(v)}$, so <b>yes</b>, it's an eigenvector, with $\\lambda = ${l}$`);
+      const steps = [`Multiplying gives $M${vec(v)} = (${M[0][0]}\\cdot${p(v[0])} + ${p(M[0][1])}\\cdot${p(v[1])},\\ ${M[1][0]}\\cdot${p(v[0])} + ${p(M[1][1])}\\cdot${p(v[1])}) = ${vec(w)}$.`];
+      if (isEig) steps.push(`Since $${vec(w)} = ${l}\\cdot${vec(v)}$, the vector <b>is</b> an eigenvector, with $\\lambda = ${l}$.`);
       else {
         let why;
-        if (v[0] === 0) why = `The top of $\\mathbf v$ is 0 but the top of $M\\mathbf v$ is ${w[0]}, so no multiple works.`;
-        else if (v[1] === 0) why = `The bottom of $\\mathbf v$ is 0 but the bottom of $M\\mathbf v$ is ${w[1]}, so no multiple works.`;
-        else why = `The top needs factor $${frac(w[0], v[0])}$ but the bottom needs $${frac(w[1], v[1])}$. They differ.`;
-        steps.push(why, `So <b>no</b>, it's not an eigenvector.`);
+        if (v[0] === 0) why = `The first entry of $\\mathbf v$ is 0, but the first entry of $M\\mathbf v$ is ${w[0]}, so no multiple of $\\mathbf v$ can match.`;
+        else if (v[1] === 0) why = `The second entry of $\\mathbf v$ is 0, but the second entry of $M\\mathbf v$ is ${w[1]}, so no multiple of $\\mathbf v$ can match.`;
+        else why = `The first entries require the factor $${frac(w[0], v[0])}$, but the second entries require $${frac(w[1], v[1])}$, and these differ.`;
+        steps.push(why, `The vector is therefore <b>not</b> an eigenvector.`);
       }
-      return { prompt: `Is $\\mathbf v = ${vec(v)}$ an eigenvector of $M = ${pm(M)}$? If yes, what is $\\lambda$?`, steps };
+      return { prompt: `Determine whether $\\mathbf v = ${vec(v)}$ is an eigenvector of the matrix $M = ${pm(M)}$. If it is, find the corresponding eigenvalue $\\lambda$.`, steps };
     } },
     eig2: { name: "Eigenvalues 2×2", make() {
       const { M, ls } = eigenMatrix(); const t = M[0][0] + M[1][1], d = det2(M);
-      return { prompt: `Find the eigenvalues of $$M = ${pm(M)}$$`, steps: [
-        `Trace: $${M[0][0]} + ${p(M[1][1])} = ${t}$`,
-        `Det: $${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$`,
-        `Equation: $${poly(t, d)} = 0$`,
-        `Factor: $${fac(ls[0])}${fac(ls[1])} = 0$ <span class="why">Two numbers that add to ${t} and multiply to ${d}</span>`,
-        `$\\lambda = ${ls[0]},\\ ${ls[1]}$`,
-        `Check: sum $${ls[0]} + ${p(ls[1])} = ${t}$ = trace ✓, product $${ls[0]}\\cdot${p(ls[1])} = ${d}$ = det ✓`] };
+      return { prompt: `Find the eigenvalues of the following matrix. $$M = ${pm(M)}$$`, steps: [
+        `The trace is $${M[0][0]} + ${p(M[1][1])} = ${t}$.`,
+        `The determinant is $${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$.`,
+        `The characteristic equation is therefore $${poly(t, d)} = 0$.`,
+        `It factorises as $${fac(ls[0])}${fac(ls[1])} = 0$. <span class="why">Two numbers whose sum is ${t} and whose product is ${d}</span>`,
+        `The eigenvalues are $\\lambda = ${ls[0]}$ and $\\lambda = ${ls[1]}$.`,
+        `As a check, the sum $${ls[0]} + ${p(ls[1])} = ${t}$ equals the trace, and the product $${ls[0]}\\cdot${p(ls[1])} = ${d}$ equals the determinant.`] };
     } },
     evec2: { name: "Eigenvectors 2×2", make() {
       const { M, ls } = eigenMatrix();
       const a = eigvecSteps(M, ls[0]), b = eigvecSteps(M, ls[1]);
-      return { prompt: `$M = ${pm(M)}$ has eigenvalues $${ls[0]}$ and $${ls[1]}$. Find an eigenvector for each.`, steps: [...a.steps, ...b.steps] };
+      return { prompt: `The matrix $M = ${pm(M)}$ has eigenvalues $${ls[0]}$ and $${ls[1]}$. Find an eigenvector corresponding to each eigenvalue.`, steps: [...a.steps, ...b.steps] };
     } },
     tri: { name: "Triangular 3×3", make() {
       const dg = [R(-4, 7), R(-4, 7), R(-4, 7)]; const up = Math.random() < 0.5;
       const M = [0, 1, 2].map((i) => [0, 1, 2].map((j) => (i === j ? dg[i] : (up ? j > i : j < i) ? R(-5, 9) : 0)));
       const det = dg[0] * dg[1] * dg[2], tr = dg[0] + dg[1] + dg[2];
-      return { prompt: `Find the eigenvalues, trace and determinant of $$${pm(M)}$$`, steps: [
-        `Everything ${up ? "below" : "above"} the diagonal is 0, so it's triangular.`,
-        `Eigenvalues = diagonal: $${dg.join(",\\ ")}$`,
-        `Trace = sum: $${dg.map(p).join(" + ")} = ${tr}$`,
-        `Det = product: $${dg.map(p).join("\\cdot")} = ${det}$`] };
+      return { prompt: `Find the eigenvalues, the trace and the determinant of the following matrix. $$${pm(M)}$$`, steps: [
+        `Every entry ${up ? "below" : "above"} the diagonal is zero, so the matrix is triangular.`,
+        `Its eigenvalues are therefore its diagonal entries, $${dg.join(",\\ ")}$.`,
+        `The trace is their sum, $${dg.map(p).join(" + ")} = ${tr}$.`,
+        `The determinant is their product, $${dg.map(p).join("\\cdot")} = ${det}$.`] };
     } },
     missing: { name: "Missing eigenvalue", make() {
       const l = [R(-3, 5), R(-3, 5), R(-3, 5)]; const tr = l[0] + l[1] + l[2];
       return { prompt: `A 3×3 matrix has trace $${tr}$. Two of its eigenvalues are $${l[0]}$ and $${l[1]}$. Find the third eigenvalue and the determinant.`, steps: [
-        `Sum rule: $${l[0]} + ${p(l[1])} + x = ${tr}$`, `$x = ${tr} - ${p(l[0] + l[1])} = ${l[2]}$`,
-        `Det = product: $${l.map(p).join("\\cdot")} = ${l[0] * l[1] * l[2]}$`] };
+        `By the sum rule, $${l[0]} + ${p(l[1])} + x = ${tr}$.`, `Hence the third eigenvalue is $x = ${tr} - ${p(l[0] + l[1])} = ${l[2]}$.`,
+        `The determinant is the product of the eigenvalues, $${l.map(p).join("\\cdot")} = ${l[0] * l[1] * l[2]}$.`] };
     } },
     func: { name: "Eigenvalues of f(A)", make() {
       const n = pick([2, 3]); let l = []; while (l.length < n) { const x = R(-3, 4); if (x !== 0 && !l.includes(x)) l.push(x); }
@@ -155,16 +155,16 @@
       const F = pick(fs);
       if (F.inv) {
         const prod = l.reduce((a, b) => a * b, 1);
-        return { prompt: `$A$ has eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues and the determinant of $A^{-1}$.`, steps: [
-          `$f(\\lambda) = 1/\\lambda$`, `Eigenvalues: $${l.map((x) => frac(1, x)).join(",\\ ")}$`,
-          `$\\det A^{-1}$ = product = $${frac(1, prod)}$ <span class="why">= 1/det A, where det A = ${prod}</span>`] };
+        return { prompt: `A ${n}×${n} matrix $A$ has the eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues and the determinant of $A^{-1}$.`, steps: [
+          `The eigenvalues of $A^{-1}$ are $f(\\lambda) = 1/\\lambda$.`, `They are therefore $${l.map((x) => frac(1, x)).join(",\\ ")}$.`,
+          `The determinant of $A^{-1}$ is their product, $${frac(1, prod)}$. <span class="why">= 1/det A, where det A = ${prod}</span>`] };
       }
       const vals = l.map(F.f);
-      return { prompt: `$A$ has eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues, trace and determinant of $${F.tex}$.`, steps: [
-        `Apply $f(\\lambda)$ to each eigenvalue:`,
-        ...l.map((x, i) => `$f(${x}) = ${F.ftex(x)} = ${vals[i]}$`),
-        `Trace = sum: $${vals.map(p).join(" + ")} = ${vals.reduce((a, b) => a + b, 0)}$`,
-        `Det = product: $${vals.map(p).join("\\cdot")} = ${vals.reduce((a, b) => a * b, 1)}$`] };
+      return { prompt: `A ${n}×${n} matrix $A$ has the eigenvalues $${l.join(",\\ ")}$. Find the eigenvalues, the trace and the determinant of $${F.tex}$.`, steps: [
+        `Apply $f(\\lambda)$ to each eigenvalue of $A$.`,
+        ...l.map((x, i) => `$f(${x}) = ${F.ftex(x)} = ${vals[i]}$.`),
+        `The trace is the sum of these eigenvalues, $${vals.map(p).join(" + ")} = ${vals.reduce((a, b) => a + b, 0)}$.`,
+        `The determinant is their product, $${vals.map(p).join("\\cdot")} = ${vals.reduce((a, b) => a * b, 1)}$.`] };
     } },
   };
 
