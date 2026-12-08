@@ -66,7 +66,7 @@ Note: progress saved on `localhost` is kept separately from progress saved on `f
 ## Your progress
 
 - Progress (lesson position, card schedule, Gym stats, streak) is saved in the browser on that computer.
-- To keep a backup file, use **💾 Set up your progress file** at the bottom of the sidebar. This needs a Chromium browser.
+- To keep a backup file, use the **💾** button at the right of the top bar (**Set up your progress file**). This needs a Chromium browser.
 - Each person's progress stays on their own computer. Nothing is uploaded.
 
 ## Textbook readings ("📚 Go deeper")

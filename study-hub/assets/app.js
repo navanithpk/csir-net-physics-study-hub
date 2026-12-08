@@ -161,9 +161,11 @@ Cancel = replace the file with the progress in this window.`);
       unsupported: `💾 <a href="#" data-a="backup">Download a progress backup</a>`,
     };
     el.innerHTML = T[state] + (state === "on" ? ` <a href="#" class="sv-t" data-a="choose">change</a>` : "");
+    const b = document.getElementById("savebtn");
+    if (b) { b.classList.toggle("warn", state !== "on"); b.title = state === "on" ? `Saving to ${name}` : "Progress file: needs attention"; }
   };
   const mount = () => {
-    const nav = document.querySelector("nav.side");
+    const nav = document.getElementById("savebox") || document.querySelector("nav.side");
     if (!nav) return;
     el = document.createElement("div"); el.className = "savefile"; nav.appendChild(el);
     el.addEventListener("click", (e) => {
@@ -272,6 +274,8 @@ function setupSteps() {
     links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", !!(j < rec.max || rec.finished)); });
     if (bar) bar.style.width = `${((k + 1) / steps.length) * 100}%`;
     if (label) label.textContent = `Step ${k + 1} of ${steps.length}`;
+    const ml = document.getElementById("stepmenu-label");
+    if (ml) ml.textContent = `Step ${k + 1} of ${steps.length}: ${steps[k].dataset.title}`;
     window.scrollTo(0, 0);
   }
   function finish() {
@@ -361,27 +365,135 @@ function setupMCQ(group) {
   });
 }
 
-// ---------- Sidebar lesson list (from lessons.js) ----------
+// ---------- Page shell: top bar instead of the old sidebar ----------
+// Every page still carries <nav class="side"> (main links, then optional "On this page" or
+// "Steps in this lesson" lists). This turns it into: a slim top bar, a row of "On this page"
+// chips, and, on lessons, a pinned "Step k of n" menu.
+function setupShell() {
+  const side = document.querySelector("nav.side");
+  if (!side) return;
+  const root = document.body.dataset.root || "";
+  const main = document.querySelector("main");
+  const onLink = side.querySelector(":scope > a.on");
+  const onHref = onLink ? onLink.getAttribute("href") : "";
+  const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
+  const bar = document.createElement("header");
+  bar.className = "topbar";
+  bar.innerHTML = `<a class="brand" href="${root}index.html">⚛ Physics Study Hub</a>
+    <button class="lessonsbtn" id="lessonsbtn" title="All lessons (shortcut: /)">☰ Lessons</button>
+    ${items.map(([f, t]) => `<a href="${root}${f}" class="${onHref.endsWith(f) ? "on" : ""}">${t}</a>`).join("")}
+    <span class="spacer"></span>
+    <span class="savewrap"><button id="savebtn" class="savebtn" title="Progress file">💾</button><div id="savebox" class="savebox" hidden></div></span>`;
+  // "On this page" links become chips at the top of the page; lesson steps go into a menu.
+  let mode = "", chips = [];
+  for (const el of [...side.children]) {
+    if (el.tagName === "H4") { mode = /steps/i.test(el.textContent) ? "steps" : /on this page/i.test(el.textContent) ? "chips" : "skip"; continue; }
+    if (mode === "chips" && el.tagName === "A") chips.push(el);
+  }
+  if (chips.length && main) {
+    const toc = document.createElement("nav");
+    toc.className = "toc onpage";
+    chips.forEach((a) => toc.appendChild(a));
+    const h1 = main.querySelector("h1");
+    const after = h1 && h1.nextElementSibling && h1.nextElementSibling.classList.contains("meta") ? h1.nextElementSibling : h1;
+    if (after) after.after(toc); else main.prepend(toc);
+  }
+  const stepnav = side.querySelector("#stepnav");
+  const stepbar = document.querySelector(".stepbar");
+  if (stepnav && stepbar) {
+    const head = document.createElement("div");
+    head.className = "lessonhead";
+    head.innerHTML = `<details class="stepmenu"><summary><span id="stepmenu-label">Steps</span> ▾</summary></details>`;
+    const menu = head.querySelector("details");
+    menu.appendChild(stepnav);
+    stepnav.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
+    document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.open = false; });
+    stepbar.before(head);
+    head.appendChild(stepbar);
+    const lab = document.getElementById("steplabel");
+    if (lab) { const prev = lab.previousSibling; if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s*·\s*$/, ""); lab.remove(); }
+  }
+  side.remove();
+  document.body.prepend(bar);
+  const tbh = () => document.documentElement.style.setProperty("--tb", `${bar.offsetHeight}px`);
+  tbh(); new ResizeObserver(tbh).observe(bar);
+  const sb = bar.querySelector("#savebtn"), box = bar.querySelector("#savebox");
+  sb.onclick = (e) => { e.stopPropagation(); box.hidden = !box.hidden; };
+  document.addEventListener("click", (e) => { if (!box.hidden && !box.contains(e.target) && e.target !== sb) box.hidden = true; });
+}
+
+// ---------- Lessons panel (from lessons.js): search, modules fold away ----------
 function setupLessonNav() {
-  const box = document.getElementById("lessonnav");
-  if (!box || !window.LESSONS) return;
+  const btn = document.getElementById("lessonsbtn");
+  if (!btn || !window.LESSONS) return;
   const root = document.body.dataset.root || "";
   const here = document.body.dataset.lesson;
-  const done = (id) => { const L = (HUB.S.lessons || {})[id]; return !!(L && L.finished); };
+  const L = HUB.S.lessons || {};
+  const esc = (s) => s.replace(/&/g, "&amp;");
+  const hereMod = (LESSONS.find((l) => l.id === here) || {}).module;
+  const label = (l) => (/^\d+$/.test(l.n) ? `${l.module}.${l.n}` : l.n);
+  // Continue: the lesson seen most recently
+  const last = LESSONS.filter((l) => l.ready && L[l.id] && L[l.id].seen).sort((a, b) => L[b.id].seen - L[a.id].seen)[0];
   let html = "";
+  if (last) {
+    const r = L[last.id];
+    html += `<a class="lp-cont" href="${root}${last.file}">▸ Continue: <b>${label(last)} · ${esc(last.title)}</b> <span class="st">${r.finished ? "finished" : `step ${(r.at || 0) + 1} of ${r.total || "?"}`}</span></a>`;
+  }
+  const later = [];
   for (let m = 0; m < MODULES.length; m++) {
     const list = LESSONS.filter((l) => l.module === m);
-    if (!list.length) continue;
-    html += `<h4>${m} · ${MODULES[m]}</h4>`;
-    let soon = 0;
+    const ready = list.filter((l) => l.ready);
+    if (!ready.length) { later.push(`${m} · ${esc(MODULES[m])}`); continue; }
+    const done = ready.filter((l) => L[l.id] && L[l.id].finished).length;
+    html += `<details class="lp-mod" data-m="${m}" ${m === hereMod ? "open" : ""}><summary><span>${m} · ${esc(MODULES[m])}</span><span class="st">${done} of ${ready.length} done${list.length > ready.length ? ` · ${list.length - ready.length} to come` : ""}</span></summary><div class="lp-list">`;
     for (const l of list) {
-      const label = `${l.n} · ${l.title.replace(/&/g, "&amp;")}`;
-      if (l.ready) html += `<a href="${root}${l.file}" class="${l.id === here ? "on" : ""} ${done(l.id) ? "done" : ""}">${label}</a>`;
-      else if (soon++ < 2) html += `<span class="soon">${label}</span>`;
-      else if (soon === 3) html += `<span class="soon">…</span>`;
+      const fin = L[l.id] && L[l.id].finished;
+      const t = `${label(l)} · ${esc(l.title)}`;
+      html += l.ready
+        ? `<a href="${root}${l.file}" class="${l.id === here ? "on" : ""} ${fin ? "done" : ""}" data-q="${t.toLowerCase()}">${t}</a>`
+        : `<span class="soon" data-q="${t.toLowerCase()}">${t} <i>(not written yet)</i></span>`;
     }
+    html += `</div></details>`;
   }
-  box.innerHTML = html;
+  if (later.length) html += `<div class="lp-later"><b>Modules not started yet:</b> ${later.join(" · ")}</div>`;
+  const panel = document.createElement("div");
+  panel.id = "lessons";
+  panel.hidden = true;
+  panel.innerHTML = `<div class="lp" role="dialog" aria-label="All lessons">
+    <div class="lp-head"><input type="search" placeholder="Search lessons, e.g. Fourier or 4.03" aria-label="Search lessons"><button class="btn" id="lp-close">Close</button></div>
+    <div class="lp-body">${html}</div></div>`;
+  document.body.appendChild(panel);
+  const input = panel.querySelector("input");
+  const mods = [...panel.querySelectorAll(".lp-mod")];
+  const wasOpen = new Map(mods.map((d) => [d, d.open]));
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    for (const d of mods) {
+      let any = false;
+      d.querySelectorAll("[data-q]").forEach((x) => { const hit = !q || x.dataset.q.includes(q); x.style.display = hit ? "" : "none"; any = any || hit; });
+      const modHit = q && d.querySelector("summary").textContent.toLowerCase().includes(q);
+      if (modHit) d.querySelectorAll("[data-q]").forEach((x) => (x.style.display = ""));
+      d.style.display = !q || any || modHit ? "" : "none";
+      d.open = q ? true : wasOpen.get(d);
+    }
+    const cont = panel.querySelector(".lp-cont");
+    if (cont) cont.style.display = q ? "none" : "";
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const first = [...panel.querySelectorAll(".lp-list a")].find((a) => a.offsetParent);
+    if (first) location.href = first.href;
+  });
+  const open = () => { panel.hidden = false; input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); document.body.style.overflow = "hidden"; };
+  const close = () => { panel.hidden = true; document.body.style.overflow = ""; };
+  btn.onclick = open;
+  panel.querySelector("#lp-close").onclick = close;
+  panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) { close(); return; }
+    if (e.key === "/" && panel.hidden && !e.target.matches("input, textarea, select")) { e.preventDefault(); open(); }
+  }, true);
 }
 
 // ---------- Sidebar badges ----------
@@ -394,6 +506,7 @@ function setupBadges() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupShell();
   HUB.math(document.body);
   document.querySelectorAll(".try").forEach(setupTry);
   document.querySelectorAll(".walk").forEach(setupWalk);
