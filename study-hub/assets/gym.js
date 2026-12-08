@@ -1571,51 +1571,51 @@
     hfloor: { lesson: "hs-01", name: "Box pushed on a rough floor: static or sliding?", make() {
       const m = R(2, 10), k = R(1, MU.length - 2), ms = MU[k + 1], mk = MU[R(0, k)], N = 10 * m, fmax = r2(ms * N);
       let F; do F = R(Math.ceil(0.5 * fmax), Math.ceil(1.8 * fmax)); while (F === fmax);
-      const steps = [`$N = mg = ${m}\\cdot10 = ${N}$ N`, `$f_{s,\\max} = \\mu_sN = ${ms}\\cdot${N} = ${fmax}$ N`];
-      if (F < fmax) steps.push(`$${F} \\lt ${fmax}$: it doesn't slide. Static friction just balances the push: $f = ${F}$ N`, `Answer: at rest, $f = ${F}$ N, $a = 0$`);
+      const steps = [`The normal force is $N = mg = ${m}\\cdot10 = ${N}$ N.`, `The largest possible static friction is $f_{s,\\max} = \\mu_sN = ${ms}\\cdot${N} = ${fmax}$ N.`];
+      if (F < fmax) steps.push(`Since $${F} \\lt ${fmax}$, the box does not slide, and static friction exactly balances the push: $f = ${F}$ N.`, `Answer: the box stays at rest, $f = ${F}$ N, $a = 0$`);
       else { const fk = r2(mk * N), a = (F - fk) / m;
-        steps.push(`$${F} \\gt ${fmax}$: it slides, so friction is kinetic: $f_k = ${mk}\\cdot${N} = ${fk}$ N`,
-          `$a = \\dfrac{${F} - ${fk}}{${m}} ${eqv(a)}\\ \\text{m/s}^2$`, `Answer: slides, $f = ${fk}$ N, $a ${eqv(a)}\\ \\text{m/s}^2$`); }
-      return { prompt: `${anN(m)} ${m} kg box on a floor with $\\mu_s = ${ms}$, $\\mu_k = ${mk}$ is pushed horizontally with ${F} N. Does it move? Find the friction force and the acceleration. ($g = 10\\ \\text{m/s}^2$)`, steps };
+        steps.push(`Since $${F} \\gt ${fmax}$, the box slides, so the friction is kinetic: $f_k = ${mk}\\cdot${N} = ${fk}$ N.`,
+          `The acceleration is $a = \\dfrac{${F} - ${fk}}{${m}} ${eqv(a)}\\ \\text{m/s}^2$.`, `Answer: the box slides, $f = ${fk}$ N, $a ${eqv(a)}\\ \\text{m/s}^2$`); }
+      return { prompt: `${anN(m)} ${m} kg box rests on a level floor. The coefficients of static and kinetic friction between the box and the floor are $\\mu_s = ${ms}$ and $\\mu_k = ${mk}$. The box is pushed horizontally with a force of ${F} N. Determine whether the box moves, and find the friction force acting on it and its acceleration. (Take $g = 10\\ \\text{m/s}^2$.)`, steps };
     } },
     hstop: { lesson: "hs-01", name: "Sliding to a stop", make() {
       const v = pick([4, 5, 6, 8, 10, 12, 15, 20, 24, 30]), mu = pick(MU.slice(1)), a = r2(10 * mu), t = v / a, d = (v * v) / (2 * a);
-      return { prompt: `A block slides at ${v} m/s on a level floor with $\\mu_k = ${mu}$. How long and how far until it stops? ($g = 10\\ \\text{m/s}^2$)`, steps: [
-        `Only friction acts: $\\mu_kmg = ma$, so $a = \\mu_kg = ${mu}\\cdot10 = ${a}\\ \\text{m/s}^2$ (the mass cancels)`,
-        `$t = \\dfrac{v}{a} = \\dfrac{${v}}{${a}} ${eqv(t)}$ s`,
-        `$d = \\dfrac{v^2}{2a} = \\dfrac{${v * v}}{${r2(2 * a)}} ${eqv(d)}$ m`,
+      return { prompt: `A block slides along a level floor with an initial speed of ${v} m/s. The coefficient of kinetic friction between the block and the floor is $\\mu_k = ${mu}$. Find the time the block takes to come to rest and the distance it travels in that time. (Take $g = 10\\ \\text{m/s}^2$.)`, steps: [
+        `Friction is the only horizontal force, so $\\mu_kmg = ma$ and the deceleration is $a = \\mu_kg = ${mu}\\cdot10 = ${a}\\ \\text{m/s}^2$. The mass cancels.`,
+        `The stopping time is $t = \\dfrac{v}{a} = \\dfrac{${v}}{${a}} ${eqv(t)}$ s.`,
+        `The stopping distance is $d = \\dfrac{v^2}{2a} = \\dfrac{${v * v}}{${r2(2 * a)}} ${eqv(d)}$ m.`,
         `Answer: $t ${eqv(t)}$ s, $\\ d ${eqv(d)}$ m`] };
     } },
     hincl: { lesson: "hs-01", name: "Released on a rough incline", make() {
       const th = pick([37, 53]), [s, c] = ANG[th], mu = pick(MU), m = R(1, 10), L = pick([2, 4, 5, 8, 9, 10, 16, 18, 20]);
-      const mc = r2(mu * c), steps = [`$\\sin${th}° = ${s}$, $\\ \\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$`];
-      if (s <= mc) steps.push(`Pull down the slope ($\\propto ${s}$) $\\le$ friction limit ($\\propto ${mc}$), since $\\tan${th}° = ${r2(s / c)} \\le ${mu}$: it stays at rest`,
-        `Friction balances $mg\\sin\\theta = ${m}\\cdot10\\cdot${s} = ${r2(10 * m * s)}$ N`, `Answer: stays at rest; friction $= ${r2(10 * m * s)}$ N`);
+      const mc = r2(mu * c), steps = [`Here $\\sin${th}° = ${s}$ and $\\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$.`];
+      if (s <= mc) steps.push(`The component of the weight down the slope ($\\propto ${s}$) does not exceed the friction limit ($\\propto ${mc}$), because $\\tan${th}° = ${r2(s / c)} \\le ${mu}$. The block stays at rest.`,
+        `The friction therefore balances $mg\\sin\\theta = ${m}\\cdot10\\cdot${s} = ${r2(10 * m * s)}$ N.`, `Answer: the block stays at rest; friction $= ${r2(10 * m * s)}$ N`);
       else { const a = r2(10 * (s - mc)), t = Math.sqrt((2 * L) / a), v = Math.sqrt(2 * a * L);
-        steps.push(`$\\tan${th}° = ${r2(s / c)} \\gt ${mu}$: it slides`, `$a = g(\\sin\\theta - \\mu\\cos\\theta) = 10(${s} - ${mc}) = ${a}\\ \\text{m/s}^2$`,
-          `$t = \\sqrt{\\dfrac{2L}{a}} = \\sqrt{\\dfrac{${2 * L}}{${a}}} ${eqv(t)}$ s; $\\ v = \\sqrt{2aL} = \\sqrt{${r2(2 * a * L)}} ${eqv(v)}$ m/s`,
+        steps.push(`Since $\\tan${th}° = ${r2(s / c)} \\gt ${mu}$, the block slides.`, `The acceleration is $a = g(\\sin\\theta - \\mu\\cos\\theta) = 10(${s} - ${mc}) = ${a}\\ \\text{m/s}^2$.`,
+          `The time to reach the bottom is $t = \\sqrt{\\dfrac{2L}{a}} = \\sqrt{\\dfrac{${2 * L}}{${a}}} ${eqv(t)}$ s, and the final speed is $v = \\sqrt{2aL} = \\sqrt{${r2(2 * a * L)}} ${eqv(v)}$ m/s.`,
           `Answer: $a = ${a}\\ \\text{m/s}^2$, $t ${eqv(t)}$ s, $v ${eqv(v)}$ m/s`); }
-      return { prompt: `${anN(m)} ${m} kg block is released from rest on a ${L} m long incline at $${th}°$, with $\\mu_s = \\mu_k = ${mu}$. Does it slide? If so, find $a$, the time to the bottom and the final speed; if not, the friction force. ($g = 10$, $\\sin37° = \\cos53° = 0.6$)`, steps };
+      return { prompt: `${anN(m)} ${m} kg block is released from rest at the top of a ${L} m long incline at $${th}°$ to the horizontal. The coefficients of static and kinetic friction are $\\mu_s = \\mu_k = ${mu}$. Determine whether the block slides. If it does, find its acceleration, the time it takes to reach the bottom and its speed there; if it does not, find the friction force acting on it. (Take $g = 10\\ \\text{m/s}^2$ and $\\sin37° = \\cos53° = 0.6$.)`, steps };
     } },
     hpush: { lesson: "hs-01", name: "Pushing up an incline, or holding a block", make() {
       const th = pick([37, 53]), [s, c] = ANG[th], mu = pick(MU), m = R(2, 20), W = 10 * m, mc = r2(mu * c);
       const up = r2(W * (s + mc)), hold = r2(W * (s - mc));
-      return { prompt: `${anN(m)} ${m} kg crate sits on a $${th}°$ ramp with $\\mu = ${mu}$. What force along the ramp pushes it up at steady speed? What is the smallest force along the ramp that stops it sliding down? ($g = 10$, $\\sin37° = \\cos53° = 0.6$)`, steps: [
-        `$mg = ${W}$ N; $\\ \\sin${th}° = ${s}$, $\\ \\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$`,
-        `Up at steady speed (friction points down the slope): $F = ${W}(${s} + ${mc}) = ${up}$ N`,
-        hold > 0 ? `Holding (friction points up the slope): $F = ${W}(${s} - ${mc}) = ${hold}$ N` : `Holding: $${s} - ${mc} \\le 0$, so friction alone holds it ($\\tan${th}° \\le \\mu$): no force needed`,
-        `Answer: push up with ${up} N; smallest hold ${hold > 0 ? `${hold} N` : "0 N (it rests by itself)"}`] };
+      return { prompt: `${anN(m)} ${m} kg crate sits on a $${th}°$ ramp with $\\mu = ${mu}$. Find the force, applied along the ramp, needed to push the crate up at constant speed, and the smallest force along the ramp that prevents it from sliding down. (Take $g = 10\\ \\text{m/s}^2$ and $\\sin37° = \\cos53° = 0.6$.)`, steps: [
+        `Here $mg = ${W}$ N, $\\sin${th}° = ${s}$ and $\\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$.`,
+        `When the crate moves up at constant speed, friction acts down the slope, so $F = ${W}(${s} + ${mc}) = ${up}$ N.`,
+        hold > 0 ? `When the crate is only just held, friction acts up the slope, so $F = ${W}(${s} - ${mc}) = ${hold}$ N.` : `For holding, $${s} - ${mc} \\le 0$, that is, $\\tan${th}° \\le \\mu$, so friction alone keeps the crate at rest and no force is needed.`,
+        `Answer: push up with ${up} N; smallest hold ${hold > 0 ? `${hold} N` : "0 N (the crate rests by itself)"}`] };
     } },
     hpulley: { lesson: "hs-01", name: "Block on a rough table pulled by a hanging mass", make() {
       const m1 = R(1, 8), m2 = R(1, 8), mu = pick(MU), f = r2(10 * mu * m1), D = 10 * m2;
-      const steps = [`Driving force $m_2g = ${D}$ N; friction limit $\\mu m_1g = ${mu}\\cdot${10 * m1} = ${f}$ N`];
-      if (D <= f) steps.push(`$${D} \\le ${f}$: friction can hold it. Nothing moves; $T = m_2g = ${D}$ N`, `Answer: no motion, $a = 0$, $T = ${D}$ N`);
+      const steps = [`The driving force is $m_2g = ${D}$ N, and the friction limit on the block is $\\mu m_1g = ${mu}\\cdot${10 * m1} = ${f}$ N.`];
+      if (D <= f) steps.push(`Since $${D} \\le ${f}$, friction can hold the system, so nothing moves and the tension is $T = m_2g = ${D}$ N.`, `Answer: no motion, $a = 0$, $T = ${D}$ N`);
       else { const a = (D - f) / (m1 + m2), T = m2 * (10 - a);
-        steps.push(`$a = \\dfrac{${D} - ${f}}{${m1} + ${m2}} = \\dfrac{${r2(D - f)}}{${m1 + m2}} ${eqv(a)}\\ \\text{m/s}^2$`,
-          `$T = m_2(g - a) = ${m2}(10 - ${r2(a)}) ${eqv(T)}$ N`,
-          `Check on $m_1$: $T - f ${eqv(T - f)}$ and $m_1a ${eqv(m1 * a)}$ ✓`,
+        steps.push(`The acceleration is $a = \\dfrac{${D} - ${f}}{${m1} + ${m2}} = \\dfrac{${r2(D - f)}}{${m1 + m2}} ${eqv(a)}\\ \\text{m/s}^2$.`,
+          `The tension follows from the hanging mass: $T = m_2(g - a) = ${m2}(10 - ${r2(a)}) ${eqv(T)}$ N.`,
+          `As a check on the block, $T - f ${eqv(T - f)}$ N and $m_1a ${eqv(m1 * a)}$ N ✓`,
           `Answer: $a ${eqv(a)}\\ \\text{m/s}^2$, $T ${eqv(T)}$ N`); }
-      return { prompt: `${anN(m1)} ${m1} kg block on a table ($\\mu_s = \\mu_k = ${mu}$) is tied by a string over a smooth pulley to a hanging ${m2} kg mass. Find the acceleration and the tension. ($g = 10\\ \\text{m/s}^2$)`, steps };
+      return { prompt: `${anN(m1)} ${m1} kg block on a table ($\\mu_s = \\mu_k = ${mu}$) is connected by a light string, passing over a smooth pulley at the edge of the table, to a hanging ${m2} kg mass. Find the acceleration of the system and the tension in the string. (Take $g = 10\\ \\text{m/s}^2$.)`, steps };
     } },
   });
 
