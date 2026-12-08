@@ -1672,30 +1672,31 @@
   Object.assign(GEN, {
     cubicgeo: { lesson: "cmp-01", name: "Cubic lattices: neighbours & atoms", make() {
       const L = pick(["SC", "BCC", "FCC"]), k = R(1, 4);
+      const ask = "Find the number of atoms per conventional cube, the number of nearest neighbours and their distance, and the radius of the atoms modelled as touching spheres.";
       if (L === "SC") {
         const a = 2 * k;
-        return { prompt: `A simple cubic crystal has $a = ${a}$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
-          `Atoms: $8\\cdot\\tfrac18 = 1$`, `Neighbours along the edges: 6, at distance $a = ${a}$ Å`, `Radius: $r = \\tfrac a2 = ${k}$ Å`, `Answer: 1 atom, 6 neighbours at ${a} Å, $r = ${k}$ Å`] };
+        return { prompt: `A simple cubic crystal has a lattice constant $a = ${a}$ Å. ${ask}`, steps: [
+          `The cube contains $8\\cdot\\tfrac18 = 1$ atom.`, `The neighbours lie along the edges: there are 6, at distance $a = ${a}$ Å.`, `The radius is $r = \\tfrac a2 = ${k}$ Å.`, `Answer: 1 atom, 6 neighbours at ${a} Å, $r = ${k}$ Å`] };
       }
       if (L === "BCC") {
         const m = 2 * k, d = 3 * k, r2 = 3 * k;
-        return { prompt: `A BCC crystal has $a = ${m}\\sqrt3$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
-          `Atoms: $8\\cdot\\tfrac18 + 1 = 2$`, `Neighbours along the body diagonal: 8, at $\\tfrac{\\sqrt3}{2}a = \\tfrac{\\sqrt3}{2}\\cdot${m}\\sqrt3 = \\tfrac{${3 * m}}{2} = ${d}$ Å`,
-          `Radius: $r = \\tfrac{${d}}{2} = ${r2 / 2}$ Å`, `Answer: 2 atoms, 8 neighbours at ${d} Å, $r = ${r2 / 2}$ Å`] };
+        return { prompt: `A BCC crystal has a lattice constant $a = ${m}\\sqrt3$ Å. ${ask}`, steps: [
+          `The cube contains $8\\cdot\\tfrac18 + 1 = 2$ atoms.`, `The neighbours lie along the body diagonal: there are 8, at distance $\\tfrac{\\sqrt3}{2}a = \\tfrac{\\sqrt3}{2}\\cdot${m}\\sqrt3 = \\tfrac{${3 * m}}{2} = ${d}$ Å.`,
+          `The radius is $r = \\tfrac{${d}}{2} = ${r2 / 2}$ Å.`, `Answer: 2 atoms, 8 neighbours at ${d} Å, $r = ${r2 / 2}$ Å`] };
       }
       const d = 2 * k;
-      return { prompt: `An FCC crystal has $a = ${d}\\sqrt2$ Å. Find the atoms per cube, the number of nearest neighbours, their distance, and the touching-sphere radius.`, steps: [
-        `Atoms: $8\\cdot\\tfrac18 + 6\\cdot\\tfrac12 = 4$`, `Neighbours along the face diagonals: 12, at $\\tfrac{a}{\\sqrt2} = \\tfrac{${d}\\sqrt2}{\\sqrt2} = ${d}$ Å`,
-        `Radius: $r = \\tfrac{${d}}{2} = ${k}$ Å`, `Answer: 4 atoms, 12 neighbours at ${d} Å, $r = ${k}$ Å`] };
+      return { prompt: `An FCC crystal has a lattice constant $a = ${d}\\sqrt2$ Å. ${ask}`, steps: [
+        `The cube contains $8\\cdot\\tfrac18 + 6\\cdot\\tfrac12 = 4$ atoms.`, `The neighbours lie along the face diagonals: there are 12, at distance $\\tfrac{a}{\\sqrt2} = \\tfrac{${d}\\sqrt2}{\\sqrt2} = ${d}$ Å.`,
+        `The radius is $r = \\tfrac{${d}}{2} = ${k}$ Å.`, `Answer: 4 atoms, 12 neighbours at ${d} Å, $r = ${k}$ Å`] };
     } },
     density: { lesson: "cmp-01", name: "Density from the lattice constant", make() {
       const L = pick(["SC", "BCC", "FCC"]), n = LAT[L].n, a = R(30, 60) / 10, M = R(20, 200);
       const a3 = a ** 3, NA = 0.6022 * a3, rho = ((n * M) / NA).toPrecision(3);
-      return { prompt: `${{ SC: "A simple cubic (SC)", BCC: "A BCC", FCC: "An FCC" }[L]} element has $a = ${a.toFixed(1)}$ Å and molar mass $M = ${M}$ g/mol. Find its density.`, steps: [
-        `${L}: $n = ${n}$, so $nM = ${n}\\cdot${M} = ${n * M}$ g/mol`,
-        `$a^3 = ${a.toFixed(1)}^3\\times10^{-24} = ${a3.toFixed(2)}\\times10^{-24}$ cm³`,
-        `$N_Aa^3 = 6.022\\times10^{23}\\cdot${a3.toFixed(2)}\\times10^{-24} = 0.6022\\cdot${a3.toFixed(2)} = ${NA.toFixed(2)}$ cm³/mol`,
-        `$\\rho = \\dfrac{${n * M}}{${NA.toFixed(2)}} = ${rho}$ g/cm³`, `Answer: $\\rho \\approx ${rho}$ g/cm³`] };
+      return { prompt: `${{ SC: "A simple cubic (SC)", BCC: "A BCC", FCC: "An FCC" }[L]} element has a lattice constant $a = ${a.toFixed(1)}$ Å and a molar mass $M = ${M}$ g/mol. Find its density. (Take $N_A = 6.022\\times10^{23}$ mol$^{-1}$.)`, steps: [
+        `For ${L}, $n = ${n}$, so $nM = ${n}\\cdot${M} = ${n * M}$ g/mol.`,
+        `The cell volume is $a^3 = ${a.toFixed(1)}^3\\times10^{-24} = ${a3.toFixed(2)}\\times10^{-24}$ cm³.`,
+        `Then $N_Aa^3 = 6.022\\times10^{23}\\cdot${a3.toFixed(2)}\\times10^{-24} = 0.6022\\cdot${a3.toFixed(2)} = ${NA.toFixed(2)}$ cm³/mol.`,
+        `Hence $\\rho = \\dfrac{${n * M}}{${NA.toFixed(2)}} = ${rho}$ g/cm³.`, `Answer: $\\rho \\approx ${rho}$ g/cm³`] };
     } },
     miller: { lesson: "cmp-01", name: "Miller indices from intercepts", make() {
       const opts = [[1, 1], [2, 1], [3, 1], [-1, 1], [-2, 1], [1, 2], [0, 0]]; // [p, q] = p/q; [0,0] = ∞
@@ -1705,19 +1706,19 @@
       const rS = (x) => (x[0] === 0 ? "0" : x[1] === 1 ? `${x[0]}` : `${x[0] < 0 ? "-" : ""}\\tfrac{${Math.abs(x[0])}}{${x[1]}}`);
       const L = rec.reduce((l, x) => (l * x[1]) / gcd(l, x[1]), 1), hkl = rec.map((x) => (x[0] * L) / x[1]);
       const ax = ["a", "b", "c"], cut = I.map((x, i) => (x[0] === 0 ? `\\infty` : `${x[1] === 1 ? (x[0] === 1 ? "" : x[0] === -1 ? "-" : x[0]) : `\\tfrac{${x[0]}}{${x[1]}}`}${ax[i]}`)).join(",\\ ");
-      return { prompt: `A plane cuts the axes at $${cut}$. Find its Miller indices.`, steps: [
-        `① Intercepts in units of $a, b, c$: $${I.map(iS).join(",\\ ")}$`, `② Reciprocals: $${rec.map(rS).join(",\\ ")}$`,
-        L === 1 ? `③ Already whole numbers: $(${mi(hkl)})$` : `③ Multiply by ${L}: $${hkl.join(",\\ ")}$ → $(${mi(hkl)})$`, `Answer: $(${mi(hkl)})$`] };
+      return { prompt: `A crystal plane cuts the $x$-, $y$- and $z$-axes at $${cut}$. Find its Miller indices.`, steps: [
+        `① In units of $a$, $b$ and $c$, the intercepts are $${I.map(iS).join(",\\ ")}$.`, `② The reciprocals are $${rec.map(rS).join(",\\ ")}$.`,
+        L === 1 ? `③ These are already whole numbers, giving $(${mi(hkl)})$.` : `③ Multiplying by ${L} gives $${hkl.join(",\\ ")}$, that is, $(${mi(hkl)})$.`, `Answer: $(${mi(hkl)})$`] };
     } },
     dspace: { lesson: "cmp-01", name: "Plane spacing d(hkl), cubic", make() {
       const set = [[1, 1, 0], [1, 1, 1], [2, 0, 0], [2, 1, 0], [2, 1, 1], [2, 2, 0], [2, 2, 1], [3, 1, 1], [2, 2, 2], [3, 2, 1]];
       const hkl = pick(set), a = pick([2, 3, 4, 5, 6, 8, 9, 12]), N = hkl.reduce((s, x) => s + x * x, 0), [s, t] = sqS(N), g = gcd(a, s);
       const num = a / g, den = s / g, d = a / Math.sqrt(N);
       const exact = den === 1 && t === 1 ? `${num}` : `\\dfrac{${num}}{${den === 1 ? "" : den}${rt(t)}}`;
-      return { prompt: `A cubic crystal has $a = ${a}$ Å. Find the spacing of the $(${hkl.join("")})$ planes.`, steps: [
-        `$h^2 + k^2 + l^2 = ${hkl.map((x) => `${x}^2`).join(" + ")} = ${N}$`,
-        s > 1 ? `$\\sqrt{${N}} = ${s}${rt(t)}$` : `$\\sqrt{${N}}$ doesn't simplify`,
-        `$d = \\dfrac{a}{\\sqrt{${N}}} = \\dfrac{${a}}{${s > 1 ? s : ""}${t === 1 && s === 1 ? "1" : rt(t)}} = ${exact}${t === 1 ? "" : ` \\approx ${d.toFixed(2)}`}$ Å`,
+      return { prompt: `A cubic crystal has a lattice constant $a = ${a}$ Å. Find the spacing of the $(${hkl.join("")})$ planes.`, steps: [
+        `The sum of squares is $h^2 + k^2 + l^2 = ${hkl.map((x) => `${x}^2`).join(" + ")} = ${N}$.`,
+        s > 1 ? `Its square root simplifies to $\\sqrt{${N}} = ${s}${rt(t)}$.` : `Its square root, $\\sqrt{${N}}$, does not simplify.`,
+        `Hence $d = \\dfrac{a}{\\sqrt{${N}}} = \\dfrac{${a}}{${s > 1 ? s : ""}${t === 1 && s === 1 ? "1" : rt(t)}} = ${exact}${t === 1 ? "" : ` \\approx ${d.toFixed(2)}`}$ Å.`,
         `Answer: $d_{${hkl.join("")}} = ${exact}${t === 1 ? "" : ` \\approx ${d.toFixed(2)}`}$ Å`] };
     } },
   });

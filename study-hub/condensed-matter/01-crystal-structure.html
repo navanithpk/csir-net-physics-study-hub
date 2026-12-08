@@ -29,310 +29,314 @@
 </nav>
 <main>
   <h1>Crystal structure</h1>
-  <p class="meta">Module 8 · Lesson 01 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 8 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ The crystal that broke into smaller copies of itself</h2>
-    <p>Around 1781, René-Just Haüy dropped a piece of calcite. It broke into smaller pieces, and every piece had the <b>same slanted-box shape</b> as the original. He broke those, and got the same shape again.</p>
-    <p>His guess: a crystal is built from identical tiny bricks, stacked the same way over and over. That guess is the whole of this lesson.</p>
-    <div class="idea">A crystal = a repeating pattern of points (the <b>lattice</b>) + a group of atoms placed at each point (the <b>basis</b>). <br>Everything in solid state physics starts here: X-ray patterns, phonons, energy bands.</div>
-    <p>🔗 Lesson 8.02 (diffraction) is the Fourier transform of this lesson's lattice (Math lesson 07).</p>
+    <h2>The crystal that broke into smaller copies of itself</h2>
+    <p>Around 1781, René-Just Haüy dropped a piece of calcite. It broke into smaller pieces, and every piece had the <b>same slanted-box shape</b> as the original. When he broke those, he obtained the same shape again.</p>
+    <p>He guessed that a crystal is built from identical tiny bricks, stacked in the same way over and over. That guess is the content of this whole lesson.</p>
+    <div class="idea">A crystal is a repeating pattern of points (the <b>lattice</b>) together with a group of atoms placed at each point (the <b>basis</b>). <br>Everything in solid-state physics starts here: X-ray patterns, phonons and energy bands.</div>
+    <p>🔗 Lesson 8.02 (diffraction) is the Fourier transform of this lesson's lattice (lesson 1.07).</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) How many atoms are in the conventional cube of SC, BCC and FCC? <br>
-      (2) A cube has side $a$. How long is its face diagonal? Its body diagonal? <br>
-      (3) Volume of a sphere of radius $r$? <br>
-      (4) How many nearest neighbours does an atom have in FCC? <br>
-      (5) The Miller indices of the cube face perpendicular to $x$?
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) How many atoms are there in the conventional cube of the SC, BCC and FCC lattices? <br>
+      (2) A cube has side $a$. Find the lengths of its face diagonal and its body diagonal. <br>
+      (3) Give the volume of a sphere of radius $r$. <br>
+      (4) How many nearest neighbours does an atom have in the FCC lattice? <br>
+      (5) Give the Miller indices of the cube face perpendicular to the $x$-axis.
       <div class="walk">
-        <div class="ln">(1) SC 1, BCC 2, FCC 4</div>
-        <div class="ln">(2) Face: $\sqrt{a^2 + a^2} = \sqrt2\,a$. Body: $\sqrt{a^2 + a^2 + a^2} = \sqrt3\,a$</div>
-        <div class="ln">(3) $\tfrac43\pi r^3$</div>
-        <div class="ln">(4) 12</div>
-        <div class="ln">(5) $(100)$</div>
-        <div class="ln">Score 4–5: skim steps 3–5, slow down from step 6. Score 0–3: take every step.</div>
+        <div class="ln">(1) SC has 1, BCC has 2 and FCC has 4.</div>
+        <div class="ln">(2) The face diagonal is $\sqrt{a^2 + a^2} = \sqrt2\,a$, and the body diagonal is $\sqrt{a^2 + a^2 + a^2} = \sqrt3\,a$.</div>
+        <div class="ln">(3) The volume is $\tfrac43\pi r^3$.</div>
+        <div class="ln">(4) It has 12.</div>
+        <div class="ln">(5) The indices are $(100)$.</div>
+        <div class="ln">With a score of 4 or 5, skim steps 3 to 5 and slow down from step 6. With a score of 0 to 3, work through every step.</div>
       </div>
     </div>
-    <div class="remember">Cube of side $a$: face diagonal $\sqrt2\,a$, body diagonal $\sqrt3\,a$.</div>
+    <div class="remember">A cube of side $a$ has a face diagonal of $\sqrt2\,a$ and a body diagonal of $\sqrt3\,a$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Lattice + basis">
-    <h2>Step 3 · Lattice + basis = crystal</h2>
-    <div class="idea">• A <b>Bravais lattice</b> is an infinite set of points where <b>every point sees exactly the same surroundings</b>. Every point is $\vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$ (whole numbers $n_i$). <br>• The <b>basis</b> is the group of atoms you attach to each point.</div>
-    <div class="example"><span class="tagline">Worked example: is the honeycomb (graphene) a Bravais lattice?</span>
+    <h2>Step 3 · A lattice plus a basis makes a crystal</h2>
+    <div class="idea">• A <b>Bravais lattice</b> is an infinite set of points in which <b>every point has exactly the same surroundings</b>. Every point can be written $\vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$, with whole numbers $n_i$. <br>• The <b>basis</b> is the group of atoms attached to each point.</div>
+    <div class="example"><span class="tagline">Worked example: decide whether the honeycomb lattice of graphene is a Bravais lattice</span>
       <div class="walk">
-        <div class="ln">Look at two neighbouring carbon atoms, A and B</div>
-        <div class="ln">A's three bonds point up-left, up-right and down. B's point down-left, down-right and up.</div>
-        <div class="ln">Their surroundings differ (mirror images), so the honeycomb is <b>not</b> a Bravais lattice</div>
-        <div class="ln">Fix: take a <b>triangular (hexagonal)</b> lattice, and attach a <b>2-atom basis</b> (one A, one B) to each point</div>
+        <div class="ln">Consider two neighbouring carbon atoms, A and B.</div>
+        <div class="ln">The three bonds of A point up-left, up-right and down; those of B point down-left, down-right and up.</div>
+        <div class="ln">Their surroundings differ (they are mirror images), so the honeycomb is <b>not</b> a Bravais lattice.</div>
+        <div class="ln">Instead, it is a <b>triangular (hexagonal)</b> lattice with a <b>two-atom basis</b>, one A and one B, attached to each point.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) CsCl: Cs at the cube corners, Cl at the body centre. Is it BCC? &nbsp; (b) NaCl: what lattice and basis?
-      <div class="hint">For BCC, the body centre must be the <b>same kind of atom</b> as the corners.</div>
+      (a) In CsCl, Cs atoms sit at the cube corners and a Cl atom at the body centre. Is this a BCC lattice? (b) Give the lattice and the basis of NaCl.
+      <div class="hint">For BCC, the body-centre atom must be the <b>same kind of atom</b> as the corner atoms.</div>
       <div class="walk">
-        <div class="ln">(a) No. The centre atom differs from the corners, so the points aren't all equivalent. It's <b>simple cubic</b> with a basis: Cs at $(0,0,0)$, Cl at $(\tfrac12,\tfrac12,\tfrac12)a$.</div>
-        <div class="ln">(b) <b>FCC</b> lattice with a 2-atom basis: Na at $(0,0,0)$, Cl at $(\tfrac12,0,0)a$</div>
-        <div class="ln">(Diamond is also FCC with a 2-atom basis: $(0,0,0)$ and $(\tfrac14,\tfrac14,\tfrac14)a$.)</div>
+        <div class="ln">(a) No. The centre atom differs from the corner atoms, so the points are not all equivalent. The structure is <b>simple cubic</b> with a basis of Cs at $(0,0,0)$ and Cl at $(\tfrac12,\tfrac12,\tfrac12)a$.</div>
+        <div class="ln">(b) NaCl is an <b>FCC</b> lattice with a two-atom basis: Na at $(0,0,0)$ and Cl at $(\tfrac12,0,0)a$.</div>
+        <div class="ln">(Diamond is also FCC with a two-atom basis, at $(0,0,0)$ and $(\tfrac14,\tfrac14,\tfrac14)a$.)</div>
       </div>
     </div>
-    <div class="remember">Crystal = Bravais lattice + basis. Honeycomb = triangular + 2 atoms; CsCl = SC + 2 atoms (not BCC); NaCl and diamond = FCC + 2 atoms.</div>
+    <div class="remember">A crystal is a Bravais lattice plus a basis: the honeycomb is triangular with 2 atoms, CsCl is simple cubic with 2 atoms (not BCC), and NaCl and diamond are FCC with 2 atoms.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Unit cells: counting atoms">
-    <h2>Step 4 · Unit cells, and counting what's inside</h2>
-    <div class="idea">• A <b>primitive cell</b> holds exactly 1 lattice point. <br>• The <b>conventional cell</b> is a bigger, nicer-shaped box (for cubic lattices, the cube). <br>Counting rule: a corner atom is shared by 8 cubes ($\tfrac18$ each), a face atom by 2 ($\tfrac12$), an edge atom by 4 ($\tfrac14$), a body atom by 1.</div>
-    <div class="example"><span class="tagline">Worked example: SC, BCC, FCC</span>
+    <h2>Step 4 · Unit cells, and counting what lies inside them</h2>
+    <div class="idea">• A <b>primitive cell</b> contains exactly one lattice point. <br>• The <b>conventional cell</b> is a larger box of more convenient shape; for cubic lattices it is the cube. <br>To count atoms: a corner atom is shared by 8 cubes ($\tfrac18$ each), a face atom by 2 ($\tfrac12$), an edge atom by 4 ($\tfrac14$), and a body atom belongs to one cube.</div>
+    <div class="example"><span class="tagline">Worked example: count the atoms in the SC, BCC and FCC cubes</span>
       <div class="walk">
-        <div class="ln">SC: 8 corners: $8\cdot\tfrac18 = 1$</div>
-        <div class="ln">BCC: corners + 1 body centre: $8\cdot\tfrac18 + 1 = 2$</div>
-        <div class="ln">FCC: corners + 6 face centres: $8\cdot\tfrac18 + 6\cdot\tfrac12 = 1 + 3 = 4$</div>
+        <div class="ln">SC has 8 corners: $8\cdot\tfrac18 = 1$.</div>
+        <div class="ln">BCC has the corners and 1 body centre: $8\cdot\tfrac18 + 1 = 2$.</div>
+        <div class="ln">FCC has the corners and 6 face centres: $8\cdot\tfrac18 + 6\cdot\tfrac12 = 1 + 3 = 4$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn: NaCl</span>
-      In the NaCl cube, Na sits on the corners and face centres, Cl on the 12 edge midpoints and the body centre. Count each.
+      In the conventional cube of NaCl, Na atoms sit at the corners and face centres, and Cl atoms at the 12 edge midpoints and the body centre. Count the atoms of each kind.
       <div class="walk">
-        <div class="ln">Na: $8\cdot\tfrac18 + 6\cdot\tfrac12 = 4$</div>
-        <div class="ln">Cl: $12\cdot\tfrac14 + 1 = 3 + 1 = 4$</div>
-        <div class="ln">So <b>4 NaCl units</b> per conventional cube (that's the "4" in density questions)</div>
+        <div class="ln">For Na, $8\cdot\tfrac18 + 6\cdot\tfrac12 = 4$.</div>
+        <div class="ln">For Cl, $12\cdot\tfrac14 + 1 = 3 + 1 = 4$.</div>
+        <div class="ln">There are therefore <b>4 NaCl formula units</b> per conventional cube; this is the "4" in density questions.</div>
       </div>
     </div>
-    <div class="remember">Per cube: corner $\tfrac18$, edge $\tfrac14$, face $\tfrac12$, body 1. SC 1, BCC 2, FCC 4; NaCl has 4 formula units.</div>
+    <div class="remember">In a cube, a corner atom counts $\tfrac18$, an edge atom $\tfrac14$, a face atom $\tfrac12$ and a body atom 1, so SC has 1, BCC 2 and FCC 4 atoms, and NaCl has 4 formula units.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="7 systems, 14 lattices">
-    <h2>Step 5 · 7 crystal systems, 14 Bravais lattices</h2>
-    <div class="idea">The box's shape ($a, b, c$ and angles $\alpha, \beta, \gamma$) gives <b>7 crystal systems</b>. Adding centred versions (body, face, base) gives <b>14 Bravais lattices</b> in 3-D. In 2-D there are <b>5</b>.</div>
-    <div class="example"><span class="tagline">The table, from most to least symmetric</span>
+    <h2>Step 5 · Seven crystal systems and fourteen Bravais lattices</h2>
+    <div class="idea">The shape of the box (lengths $a, b, c$ and angles $\alpha, \beta, \gamma$) gives <b>7 crystal systems</b>. Adding the centred versions (body, face and base) gives <b>14 Bravais lattices</b> in three dimensions. In two dimensions there are <b>5</b>.</div>
+    <div class="example"><span class="tagline">The table, from the most to the least symmetric</span>
       <div class="walk">
-        <div class="ln">Cubic: $a = b = c$, all $90^\circ$ → P, I (body), F (face): <b>3</b></div>
-        <div class="ln">Tetragonal: $a = b \ne c$, all $90^\circ$ → P, I: <b>2</b></div>
-        <div class="ln">Orthorhombic: $a \ne b \ne c$, all $90^\circ$ → P, C (base), I, F: <b>4</b></div>
-        <div class="ln">Hexagonal: $a = b \ne c$, $\gamma = 120^\circ$ → P: <b>1</b>. Trigonal: $a = b = c$, equal angles $\ne 90^\circ$ → <b>1</b></div>
-        <div class="ln">Monoclinic → P, C: <b>2</b>. Triclinic (nothing equal) → <b>1</b>. Total $3 + 2 + 4 + 1 + 1 + 2 + 1 = 14$</div>
+        <div class="ln">Cubic ($a = b = c$, all angles $90^\circ$) has P, I (body-centred) and F (face-centred): <b>3</b> lattices.</div>
+        <div class="ln">Tetragonal ($a = b \ne c$, all angles $90^\circ$) has P and I: <b>2</b>.</div>
+        <div class="ln">Orthorhombic ($a \ne b \ne c$, all angles $90^\circ$) has P, C (base-centred), I and F: <b>4</b>.</div>
+        <div class="ln">Hexagonal ($a = b \ne c$, $\gamma = 120^\circ$) has P: <b>1</b>. Trigonal ($a = b = c$, equal angles $\ne 90^\circ$) has <b>1</b>.</div>
+        <div class="ln">Monoclinic has P and C: <b>2</b>. Triclinic (nothing equal) has <b>1</b>. The total is $3 + 2 + 4 + 1 + 1 + 2 + 1 = 14$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Why is there no "base-centred cubic"?
-      <div class="hint">Centre only the top and bottom faces of a cube. Is it still equally symmetric along $x$, $y$ and $z$?</div>
+      Explain why there is no base-centred cubic lattice.
+      <div class="hint">Centre only the top and bottom faces of a cube. Is the arrangement still equally symmetric along $x$, $y$ and $z$?</div>
       <div class="walk">
-        <div class="ln">Centring only two faces picks out one axis, so the cube's 3-fold symmetry about the body diagonal is lost</div>
-        <div class="ln">The result is really a tetragonal lattice (a smaller tetragonal cell describes it)</div>
+        <div class="ln">Centring only two faces singles out one axis, so the 3-fold symmetry of the cube about its body diagonal is lost.</div>
+        <div class="ln">The result is in fact a tetragonal lattice, described by a smaller tetragonal cell.</div>
       </div>
     </div>
-    <div class="remember">3-D: 7 crystal systems, 14 Bravais lattices (cubic has 3: P, I, F). 2-D: 5 lattices.</div>
+    <div class="remember">In three dimensions there are 7 crystal systems and 14 Bravais lattices (cubic has 3: P, I and F); in two dimensions there are 5 lattices.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Nearest neighbours">
     <h2>Step 6 · Nearest neighbours</h2>
-    <div class="idea">Find where atoms touch: <br>• SC: along the edge. Distance $a$, <b>6</b> neighbours. <br>• BCC: along the body diagonal. Distance $\tfrac{\sqrt3}{2}a$, <b>8</b> neighbours. <br>• FCC: along the face diagonal. Distance $\tfrac{a}{\sqrt2}$, <b>12</b> neighbours.</div>
-    <div class="example"><span class="tagline">Worked example: BCC</span>
+    <div class="idea">Find where the atoms touch: <br>• SC: along the edge, at distance $a$, with <b>6</b> neighbours. <br>• BCC: along the body diagonal, at distance $\tfrac{\sqrt3}{2}a$, with <b>8</b> neighbours. <br>• FCC: along the face diagonal, at distance $\tfrac{a}{\sqrt2}$, with <b>12</b> neighbours.</div>
+    <div class="example"><span class="tagline">Worked example: find the nearest-neighbour distance in BCC</span>
       <div class="walk">
-        <div class="ln">The centre atom sits at $(\tfrac a2, \tfrac a2, \tfrac a2)$; a corner at $(0, 0, 0)$</div>
-        <div class="ln">Distance: $\sqrt{3\cdot\left(\tfrac a2\right)^2} = \tfrac{\sqrt3}{2}a$ <span class="why">half the body diagonal</span></div>
-        <div class="ln">The centre atom touches all 8 corners: coordination number 8</div>
+        <div class="ln">The centre atom sits at $(\tfrac a2, \tfrac a2, \tfrac a2)$ and a corner atom at $(0, 0, 0)$.</div>
+        <div class="ln">Their distance is $\sqrt{3\cdot\left(\tfrac a2\right)^2} = \tfrac{\sqrt3}{2}a$, which is half the body diagonal.</div>
+        <div class="ln">The centre atom touches all 8 corners, so the coordination number is 8.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn: FCC</span>
-      Find the nearest-neighbour distance and count the neighbours.
-      <div class="hint">Take the corner atom at the origin. The closest face-centre atoms are at $(\tfrac a2, \tfrac a2, 0)$ and similar.</div>
+      For the FCC lattice, find the nearest-neighbour distance and count the nearest neighbours.
+      <div class="hint">Take the corner atom at the origin. The closest face-centre atoms are at $(\tfrac a2, \tfrac a2, 0)$ and the equivalent positions.</div>
       <div class="walk">
-        <div class="ln">Distance to $(\tfrac a2, \tfrac a2, 0)$: $\sqrt{2\cdot\left(\tfrac a2\right)^2} = \tfrac{a}{\sqrt2}$ (half the face diagonal)</div>
-        <div class="ln">In the $xy$-plane: $(\pm\tfrac a2, \pm\tfrac a2, 0)$ gives 4</div>
-        <div class="ln">Same in the $yz$- and $xz$-planes: $3\cdot4 = 12$</div>
+        <div class="ln">The distance to $(\tfrac a2, \tfrac a2, 0)$ is $\sqrt{2\cdot\left(\tfrac a2\right)^2} = \tfrac{a}{\sqrt2}$, which is half the face diagonal.</div>
+        <div class="ln">In the $xy$-plane, the positions $(\pm\tfrac a2, \pm\tfrac a2, 0)$ give 4 neighbours.</div>
+        <div class="ln">The $yz$- and $xz$-planes give 4 each as well, so there are $3\cdot4 = 12$.</div>
       </div>
     </div>
-    <div class="remember">Nearest neighbours: SC $a$ (6), BCC $\frac{\sqrt3}{2}a$ (8), FCC $\frac{a}{\sqrt2}$ (12).</div>
+    <div class="remember">The nearest-neighbour distances are $a$ for SC (6 neighbours), $\frac{\sqrt3}{2}a$ for BCC (8) and $\frac{a}{\sqrt2}$ for FCC (12).</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Packing fraction">
-    <h2>Step 7 · Packing fraction</h2>
-    <div class="idea">Make the atoms hard spheres that just touch (radius = half the nearest-neighbour distance). Then $$\text{packing fraction} = \frac{(\text{atoms per cell})\cdot\tfrac43\pi r^3}{a^3}$$ • SC: $\tfrac{\pi}{6} \approx 0.52$ <br>• BCC: $\tfrac{\sqrt3\pi}{8} \approx 0.68$ <br>• FCC: $\tfrac{\pi}{3\sqrt2} \approx 0.74$ (the densest possible, shared with hcp)</div>
-    <div class="example"><span class="tagline">Worked example: BCC</span>
+    <h2>Step 7 · The packing fraction</h2>
+    <div class="idea">Model the atoms as hard spheres that just touch, with radius equal to half the nearest-neighbour distance. Then $$\text{packing fraction} = \frac{(\text{atoms per cell})\cdot\tfrac43\pi r^3}{a^3}.$$ • SC: $\tfrac{\pi}{6} \approx 0.52$. <br>• BCC: $\tfrac{\sqrt3\pi}{8} \approx 0.68$. <br>• FCC: $\tfrac{\pi}{3\sqrt2} \approx 0.74$, the densest possible packing, shared with hcp.</div>
+    <div class="example"><span class="tagline">Worked example: find the packing fraction of BCC</span>
       <div class="walk">
-        <div class="ln">Touching along the body diagonal: $4r = \sqrt3\,a$, so $r = \dfrac{\sqrt3}{4}a$</div>
-        <div class="ln">$r^3 = \dfrac{3\sqrt3}{64}a^3$ <span class="why">$(\sqrt3)^3 = 3\sqrt3$, $4^3 = 64$</span></div>
-        <div class="ln">2 atoms: $2\cdot\tfrac43\pi\cdot\dfrac{3\sqrt3}{64}a^3 = \dfrac{24\sqrt3\pi}{192}a^3 = \dfrac{\sqrt3\pi}{8}a^3$</div>
-        <div class="ln">Divide by $a^3$: $\dfrac{\sqrt3\pi}{8} \approx \dfrac{1.732\cdot3.1416}{8} \approx 0.68$</div>
+        <div class="ln">The atoms touch along the body diagonal, so $4r = \sqrt3\,a$ and $r = \dfrac{\sqrt3}{4}a$.</div>
+        <div class="ln">Since $(\sqrt3)^3 = 3\sqrt3$ and $4^3 = 64$, $r^3 = \dfrac{3\sqrt3}{64}a^3$.</div>
+        <div class="ln">Two atoms fill $2\cdot\tfrac43\pi\cdot\dfrac{3\sqrt3}{64}a^3 = \dfrac{24\sqrt3\pi}{192}a^3 = \dfrac{\sqrt3\pi}{8}a^3$.</div>
+        <div class="ln">Dividing by $a^3$ gives $\dfrac{\sqrt3\pi}{8} \approx \dfrac{1.732\cdot3.1416}{8} \approx 0.68$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn: FCC</span>
-      <div class="hint">Atoms touch along the face diagonal: $4r = \sqrt2\,a$.</div>
+      Find the packing fraction of the FCC lattice.
+      <div class="hint">The atoms touch along the face diagonal: $4r = \sqrt2\,a$.</div>
       <div class="walk">
-        <div class="ln">$r = \dfrac{\sqrt2}{4}a = \dfrac{a}{2\sqrt2}$, so $r^3 = \dfrac{a^3}{16\sqrt2}$ <span class="why">$(2\sqrt2)^3 = 8\cdot2\sqrt2 = 16\sqrt2$</span></div>
-        <div class="ln">4 atoms: $4\cdot\tfrac43\pi\cdot\dfrac{a^3}{16\sqrt2} = \dfrac{16\pi}{48\sqrt2}a^3 = \dfrac{\pi}{3\sqrt2}a^3$</div>
-        <div class="ln">Packing $= \dfrac{\pi}{3\sqrt2} \approx \dfrac{3.1416}{4.243} \approx 0.74$</div>
+        <div class="ln">The radius is $r = \dfrac{\sqrt2}{4}a = \dfrac{a}{2\sqrt2}$, and since $(2\sqrt2)^3 = 8\cdot2\sqrt2 = 16\sqrt2$, $r^3 = \dfrac{a^3}{16\sqrt2}$.</div>
+        <div class="ln">Four atoms fill $4\cdot\tfrac43\pi\cdot\dfrac{a^3}{16\sqrt2} = \dfrac{16\pi}{48\sqrt2}a^3 = \dfrac{\pi}{3\sqrt2}a^3$.</div>
+        <div class="ln">The packing fraction is therefore $\dfrac{\pi}{3\sqrt2} \approx \dfrac{3.1416}{4.243} \approx 0.74$.</div>
       </div>
     </div>
-    <div class="remember">Packing: SC $\pi/6 \approx 0.52$, BCC $\sqrt3\pi/8 \approx 0.68$, FCC (and hcp) $\pi/(3\sqrt2) \approx 0.74$.</div>
+    <div class="remember">The packing fractions are $\pi/6 \approx 0.52$ for SC, $\sqrt3\pi/8 \approx 0.68$ for BCC, and $\pi/(3\sqrt2) \approx 0.74$ for FCC and hcp.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Density ↔ lattice constant">
     <h2>Step 8 · Density and the lattice constant</h2>
-    <div class="idea">One cube holds $n$ atoms (or formula units) of molar mass $M$: $$\rho = \frac{nM}{N_A\,a^3}$$ So you can get $a$ from $\rho$, or $\rho$ from $a$. Use cm: $1\ \text{Å} = 10^{-8}$ cm.</div>
-    <div class="example"><span class="tagline">Worked example: copper, FCC, $a = 3.61$ Å, $M = 63.5$ g/mol</span>
+    <div class="idea">If one cube holds $n$ atoms (or formula units) of molar mass $M$, the density is $$\rho = \frac{nM}{N_A\,a^3}.$$ This gives $a$ from $\rho$, or $\rho$ from $a$. Work in centimetres: $1\ \text{Å} = 10^{-8}$ cm.</div>
+    <div class="example"><span class="tagline">Worked example: find the density of copper, which is FCC with $a = 3.61$ Å and $M = 63.5$ g/mol</span>
       <div class="walk">
-        <div class="ln">$n = 4$, so the mass on top is $4\cdot63.5 = 254$ g/mol</div>
-        <div class="ln">$a^3 = (3.61\times10^{-8})^3 = 47.05\times10^{-24} = 4.705\times10^{-23}$ cm³</div>
-        <div class="ln">$N_Aa^3 = 6.022\times10^{23}\cdot4.705\times10^{-23} = 28.33$ cm³/mol</div>
-        <div class="ln">$\rho = 254/28.33 = 8.97$ g/cm³ <span class="why">the measured value is 8.96 ✓</span></div>
+        <div class="ln">With $n = 4$, the numerator is $4\cdot63.5 = 254$ g/mol.</div>
+        <div class="ln">The cell volume is $a^3 = (3.61\times10^{-8})^3 = 47.05\times10^{-24} = 4.705\times10^{-23}$ cm³.</div>
+        <div class="ln">Then $N_Aa^3 = 6.022\times10^{23}\cdot4.705\times10^{-23} = 28.33$ cm³/mol.</div>
+        <div class="ln">Hence $\rho = 254/28.33 = 8.97$ g/cm³, in agreement with the measured value of 8.96 g/cm³.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: sodium, BCC, $a = 4.29$ Å, $M = 23.0$ g/mol</span>
+    <div class="try"><span class="tagline">✍️ Your turn: sodium</span>
+      Sodium is BCC with $a = 4.29$ Å and $M = 23.0$ g/mol. Find its density.
       <div class="walk">
-        <div class="ln">$n = 2$: $2\cdot23.0 = 46.0$</div>
-        <div class="ln">$a^3 = 4.29^3\times10^{-24} = 78.95\times10^{-24} = 7.895\times10^{-23}$ cm³</div>
-        <div class="ln">$N_Aa^3 = 6.022\cdot7.895 = 47.54$</div>
-        <div class="ln">$\rho = 46.0/47.54 = 0.968$ g/cm³ <span class="why">sodium floats on water ✓</span></div>
+        <div class="ln">With $n = 2$, the numerator is $2\cdot23.0 = 46.0$ g/mol.</div>
+        <div class="ln">The cell volume is $a^3 = 4.29^3\times10^{-24} = 78.95\times10^{-24} = 7.895\times10^{-23}$ cm³.</div>
+        <div class="ln">Then $N_Aa^3 = 6.022\cdot7.895 = 47.54$ cm³/mol.</div>
+        <div class="ln">Hence $\rho = 46.0/47.54 = 0.968$ g/cm³, consistent with sodium floating on water.</div>
       </div>
     </div>
-    <div class="remember">$\rho = \dfrac{nM}{N_Aa^3}$ ($n$ = 1, 2, 4 for SC, BCC, FCC; 4 for NaCl). Work in cm.</div>
+    <div class="remember">The density is $\rho = \dfrac{nM}{N_Aa^3}$, with $n = 1, 2, 4$ for SC, BCC and FCC and 4 for NaCl; work in centimetres.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Miller indices">
     <h2>Step 9 · Miller indices: naming a plane</h2>
-    <div class="idea">Three moves: <br>① write where the plane cuts the axes, in units of $a, b, c$ <br>② take reciprocals ($1/\infty = 0$ if it never cuts) <br>③ multiply to clear fractions → $(hkl)$. A negative index gets a bar: $\bar1$.</div>
-    <div class="example"><span class="tagline">Worked example: intercepts $2a$, $3b$, $\infty$</span>
+    <div class="idea">There are three moves: <br>① write down where the plane cuts the axes, in units of $a$, $b$ and $c$; <br>② take reciprocals, using $1/\infty = 0$ for an axis the plane never cuts; <br>③ multiply to clear fractions, giving $(hkl)$. A negative index is written with a bar, as in $\bar1$.</div>
+    <div class="example"><span class="tagline">Worked example: find the Miller indices of a plane with intercepts $2a$, $3b$ and $\infty$</span>
       <div class="walk">
-        <div class="ln">① $2,\ 3,\ \infty$</div>
-        <div class="ln">② $\tfrac12,\ \tfrac13,\ 0$</div>
-        <div class="ln">③ ×6: $3,\ 2,\ 0$ → $(320)$</div>
+        <div class="ln">① The intercepts are $2,\ 3,\ \infty$.</div>
+        <div class="ln">② The reciprocals are $\tfrac12,\ \tfrac13,\ 0$.</div>
+        <div class="ln">③ Multiplying by 6 gives $3,\ 2,\ 0$, so the plane is $(320)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Intercepts $a$, $-b$, $2c$. &nbsp; (b) A plane parallel to $y$ and $z$ that cuts $x$ at $\tfrac a2$.
+      Find the Miller indices of (a) a plane with intercepts $a$, $-b$ and $2c$, and (b) a plane parallel to $y$ and $z$ that cuts the $x$-axis at $\tfrac a2$.
       <div class="walk">
-        <div class="ln">(a) $1, -1, 2$ → reciprocals $1, -1, \tfrac12$ → ×2: $(2\bar21)$</div>
-        <div class="ln">(b) $\tfrac12, \infty, \infty$ → $2, 0, 0$ → $(200)$. <span class="why">Don't reduce it to (100): (200) is a different set of planes, twice as close together</span></div>
+        <div class="ln">(a) The intercepts $1, -1, 2$ have reciprocals $1, -1, \tfrac12$; multiplying by 2 gives $(2\bar21)$.</div>
+        <div class="ln">(b) The intercepts $\tfrac12, \infty, \infty$ have reciprocals $2, 0, 0$, giving $(200)$. Do not reduce this to $(100)$: $(200)$ is a different set of planes, twice as closely spaced.</div>
       </div>
     </div>
-    <div class="remember">Miller indices: intercepts → reciprocals → clear fractions. Parallel to an axis → 0. $(hkl)$ one plane, $\{hkl\}$ family, $[uvw]$ direction.</div>
+    <div class="remember">Miller indices come from intercepts, then reciprocals, then clearing fractions, with 0 for an axis parallel to the plane; $(hkl)$ is one plane, $\{hkl\}$ the family and $[uvw]$ a direction.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Plane spacing & angles">
-    <h2>Step 10 · Spacing of planes and angles (cubic)</h2>
-    <div class="idea">In a cubic crystal: $$d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$$ The direction $[hkl]$ is perpendicular to the plane $(hkl)$. The angle between two directions comes from the dot product.</div>
-    <div class="example"><span class="tagline">Worked example: $a = 4$ Å</span>
+    <h2>Step 10 · Spacing of planes and angles in a cubic crystal</h2>
+    <div class="idea">In a cubic crystal, $$d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}.$$ The direction $[hkl]$ is perpendicular to the plane $(hkl)$, and the angle between two directions follows from the dot product.</div>
+    <div class="example"><span class="tagline">Worked example: find the spacings and an angle for a cubic crystal with $a = 4$ Å</span>
       <div class="walk">
-        <div class="ln">$d_{100} = 4/\sqrt1 = 4$ Å</div>
-        <div class="ln">$d_{110} = 4/\sqrt2 = 2\sqrt2 \approx 2.83$ Å</div>
-        <div class="ln">$d_{111} = 4/\sqrt3 \approx 2.31$ Å</div>
-        <div class="ln">Angle between $[111]$ and $[100]$: $\cos\phi = \dfrac{1\cdot1 + 1\cdot0 + 1\cdot0}{\sqrt3\cdot1} = \dfrac{1}{\sqrt3}$, so $\phi \approx 54.7^\circ$</div>
+        <div class="ln">The spacing of the $(100)$ planes is $d_{100} = 4/\sqrt1 = 4$ Å.</div>
+        <div class="ln">The spacing of the $(110)$ planes is $d_{110} = 4/\sqrt2 = 2\sqrt2 \approx 2.83$ Å.</div>
+        <div class="ln">The spacing of the $(111)$ planes is $d_{111} = 4/\sqrt3 \approx 2.31$ Å.</div>
+        <div class="ln">The angle between $[111]$ and $[100]$ has $\cos\phi = \dfrac{1\cdot1 + 1\cdot0 + 1\cdot0}{\sqrt3\cdot1} = \dfrac{1}{\sqrt3}$, so $\phi \approx 54.7^\circ$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $a = 6$ Å. Find $d_{111}$ and $d_{220}$. Then the angle between $[110]$ and $[111]$.
+      A cubic crystal has $a = 6$ Å. Find $d_{111}$ and $d_{220}$, and the angle between the directions $[110]$ and $[111]$.
       <div class="walk">
-        <div class="ln">$d_{111} = 6/\sqrt3 = 2\sqrt3 \approx 3.46$ Å</div>
-        <div class="ln">$d_{220} = 6/\sqrt8 = 6/(2\sqrt2) = \tfrac{3}{\sqrt2} \approx 2.12$ Å</div>
-        <div class="ln">$\cos\phi = \dfrac{1 + 1 + 0}{\sqrt2\cdot\sqrt3} = \dfrac{2}{\sqrt6} = \sqrt{\tfrac23}$, so $\phi \approx 35.3^\circ$</div>
+        <div class="ln">The first spacing is $d_{111} = 6/\sqrt3 = 2\sqrt3 \approx 3.46$ Å.</div>
+        <div class="ln">The second is $d_{220} = 6/\sqrt8 = 6/(2\sqrt2) = \tfrac{3}{\sqrt2} \approx 2.12$ Å.</div>
+        <div class="ln">The angle has $\cos\phi = \dfrac{1 + 1 + 0}{\sqrt2\cdot\sqrt3} = \dfrac{2}{\sqrt6} = \sqrt{\tfrac23}$, so $\phi \approx 35.3^\circ$.</div>
       </div>
     </div>
-    <div class="remember">Cubic: $d_{hkl} = a/\sqrt{h^2 + k^2 + l^2}$; $[hkl] \perp (hkl)$; angle from $\cos\phi = \hat u\cdot\hat v$.</div>
+    <div class="remember">In a cubic crystal, $d_{hkl} = a/\sqrt{h^2 + k^2 + l^2}$, the direction $[hkl]$ is perpendicular to the plane $(hkl)$, and angles follow from $\cos\phi = \hat u\cdot\hat v$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Why no 5-fold symmetry">
-    <h2>Step 11 · Why a crystal can't have 5-fold symmetry</h2>
-    <div class="idea">A lattice can only have rotation symmetries of order <b>1, 2, 3, 4, 6</b>. Never 5, 7, 8, …</div>
-    <div class="example"><span class="tagline">Worked example: the proof in four lines</span>
+    <h2>Step 11 · Why a crystal cannot have 5-fold symmetry</h2>
+    <div class="idea">A lattice can have rotation symmetries only of order <b>1, 2, 3, 4 and 6</b>, never 5, 7, 8 or higher.</div>
+    <div class="example"><span class="tagline">Worked derivation: the proof in four lines</span>
       <div class="walk">
-        <div class="ln">Write the rotation in lattice coordinates: every entry is a whole number (it maps lattice points to lattice points), so its trace is a whole number</div>
-        <div class="ln">In ordinary coordinates, the same rotation by $\theta$ has trace $1 + 2\cos\theta$ (trace doesn't depend on coordinates)</div>
-        <div class="ln">So $2\cos\theta$ is a whole number: $-2, -1, 0, 1, 2$</div>
-        <div class="ln">$\theta = 180^\circ, 120^\circ, 90^\circ, 60^\circ, 0^\circ$ → orders 2, 3, 4, 6, 1</div>
+        <div class="ln">Written in lattice coordinates, the rotation matrix has whole-number entries, because it maps lattice points to lattice points; its trace is therefore a whole number.</div>
+        <div class="ln">In ordinary coordinates, the same rotation by $\theta$ has trace $1 + 2\cos\theta$, and the trace does not depend on the coordinates.</div>
+        <div class="ln">Hence $2\cos\theta$ is a whole number: $-2, -1, 0, 1$ or $2$.</div>
+        <div class="ln">This gives $\theta = 180^\circ, 120^\circ, 90^\circ, 60^\circ, 0^\circ$, that is, orders 2, 3, 4, 6 and 1.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Show that 8-fold symmetry is impossible.
+      Show that 8-fold rotation symmetry is impossible in a crystal.
       <div class="walk">
-        <div class="ln">$\theta = 360^\circ/8 = 45^\circ$, so $2\cos45^\circ = \sqrt2$, which is not a whole number ✗</div>
-        <div class="ln">🔬 Cameo: in 1982 Dan Shechtman saw 10-fold diffraction patterns. Colleagues mocked him, but these "quasicrystals" are ordered without being periodic. He won the 2011 Nobel Prize in Chemistry.</div>
+        <div class="ln">Here $\theta = 360^\circ/8 = 45^\circ$, so $2\cos45^\circ = \sqrt2$, which is not a whole number.</div>
+        <div class="ln">🔬 In 1982 Dan Shechtman observed 10-fold diffraction patterns. Colleagues mocked him, but these "quasicrystals" are ordered without being periodic, and he received the 2011 Nobel Prize in Chemistry.</div>
       </div>
     </div>
-    <div class="remember">Allowed crystal rotations: 1, 2, 3, 4, 6-fold only ($2\cos\theta$ must be a whole number).</div>
+    <div class="remember">The only rotation symmetries allowed in a crystal are 1-, 2-, 3-, 4- and 6-fold, because $2\cos\theta$ must be a whole number.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Exam lens: real CSIR questions">
     <h2>Step 12 · Exam lens: real CSIR questions</h2>
-    <div class="try"><span class="tagline">📝 2011 · Part C · Q57A</span>
-      X-rays of wavelength 1.5 Å hit an ionic crystal with an fcc lattice. Density 3.32 g/cm³, molecular weight 108 amu (1 amu $= 1.66\times10^{-24}$ g). The lattice constant is: &nbsp; (A) 6.00 Å &nbsp; (B) 4.56 Å &nbsp; (C) 4.00 Å &nbsp; (D) 2.56 Å
+    <div class="try"><span class="tagline">✍️ 2011, Part C, Q57A</span>
+      X-rays of wavelength 1.5 Å are incident on an ionic crystal with an FCC lattice. The density of the crystal is 3.32 g/cm³ and its molecular weight is 108 amu (1 amu $= 1.66\times10^{-24}$ g). The lattice constant is: &nbsp; (A) 6.00 Å &nbsp; (B) 4.56 Å &nbsp; (C) 4.00 Å &nbsp; (D) 2.56 Å
       <div class="walk">
-        <div class="ln">Ionic fcc (NaCl type): 4 formula units per cube</div>
-        <div class="ln">Mass per cube: $4\cdot108\cdot1.66\times10^{-24} = 432\cdot1.66\times10^{-24} = 7.171\times10^{-22}$ g</div>
-        <div class="ln">$a^3 = \dfrac{7.171\times10^{-22}}{3.32} = 2.16\times10^{-22} = 216\times10^{-24}$ cm³</div>
-        <div class="ln">$a = 6\times10^{-8}$ cm $= 6.00$ Å <span class="why">$216 = 6^3$</span>. <b>(A)</b> ✓ (book: A)</div>
+        <div class="ln">An ionic FCC crystal of the NaCl type has 4 formula units per cube.</div>
+        <div class="ln">The mass per cube is $4\cdot108\cdot1.66\times10^{-24} = 432\cdot1.66\times10^{-24} = 7.171\times10^{-22}$ g.</div>
+        <div class="ln">The cell volume is $a^3 = \dfrac{7.171\times10^{-22}}{3.32} = 2.16\times10^{-22} = 216\times10^{-24}$ cm³.</div>
+        <div class="ln">Since $216 = 6^3$, $a = 6\times10^{-8}$ cm $= 6.00$ Å, which is option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2011 · Part C · Q57B</span>
-      Same crystal. $\sin\theta$ for the $(111)$ reflection is: &nbsp; (A) $\frac{\sqrt3}{4}$ &nbsp; (B) $\frac{\sqrt3}{8}$ &nbsp; (C) $\frac14$ &nbsp; (D) $\frac18$
+    <div class="try"><span class="tagline">✍️ 2011, Part C, Q57B</span>
+      For the same crystal, the value of $\sin\theta$ for the $(111)$ reflection is: &nbsp; (A) $\frac{\sqrt3}{4}$ &nbsp; (B) $\frac{\sqrt3}{8}$ &nbsp; (C) $\frac14$ &nbsp; (D) $\frac18$
       <div class="walk">
-        <div class="ln">$d_{111} = \dfrac{6}{\sqrt3} = 2\sqrt3$ Å</div>
-        <div class="ln">Bragg (next lesson): $2d\sin\theta = \lambda$, so $\sin\theta = \dfrac{1.5}{2\cdot2\sqrt3} = \dfrac{1.5}{4\sqrt3}$</div>
-        <div class="ln">$= \dfrac{1.5\sqrt3}{12} = \dfrac{\sqrt3}{8}$. <b>(B)</b> ✓ (book: B)</div>
+        <div class="ln">The spacing is $d_{111} = \dfrac{6}{\sqrt3} = 2\sqrt3$ Å.</div>
+        <div class="ln">Bragg's law (next lesson), $2d\sin\theta = \lambda$, gives $\sin\theta = \dfrac{1.5}{2\cdot2\sqrt3} = \dfrac{1.5}{4\sqrt3}$.</div>
+        <div class="ln">Rationalising, $\sin\theta = \dfrac{1.5\sqrt3}{12} = \dfrac{\sqrt3}{8}$, which is option <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014 · Part C · Q67</span>
-      NaCl as touching spheres: Na radius $r_1$, Cl radius $r_2$, centres on a simple cubic lattice. The packing fraction is: <br>(A) $\pi\left[\left(\frac{r_1}{r_1 + r_2}\right)^3 + \left(\frac{r_2}{r_1 + r_2}\right)^3\right]$ &nbsp; (B) $\frac{2\pi}{3}\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$ &nbsp; (C) $\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$ &nbsp; (D) $\pi\frac{r_1^3 + r_2^3}{2(r_1 + r_2)^3}$
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q67</span>
+      Model NaCl as touching spheres, with Na of radius $r_1$ and Cl of radius $r_2$, their centres forming a simple cubic lattice. The packing fraction is: <br>(A) $\pi\left[\left(\frac{r_1}{r_1 + r_2}\right)^3 + \left(\frac{r_2}{r_1 + r_2}\right)^3\right]$ &nbsp; (B) $\frac{2\pi}{3}\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$ &nbsp; (C) $\frac{r_1^3 + r_2^3}{(r_1 + r_2)^3}$ &nbsp; (D) $\pi\frac{r_1^3 + r_2^3}{2(r_1 + r_2)^3}$
       <div class="walk">
-        <div class="ln">Small cube of side $r_1 + r_2$ (neighbours touch). Its 8 corners alternate: 4 Na, 4 Cl.</div>
-        <div class="ln">Each corner contributes $\tfrac18$: $4\cdot\tfrac18 = \tfrac12$ Na sphere and $\tfrac12$ Cl sphere</div>
-        <div class="ln">Filled volume: $\tfrac12\cdot\tfrac43\pi(r_1^3 + r_2^3) = \tfrac{2\pi}{3}(r_1^3 + r_2^3)$</div>
-        <div class="ln">Divide by $(r_1 + r_2)^3$: <b>(B)</b> ✓ (book: B). Check $r_1 = r_2$: $\tfrac{2\pi}{3}\cdot\tfrac{2}{8} = \tfrac\pi6$, the SC value ✓</div>
+        <div class="ln">Take the small cube of side $r_1 + r_2$, since neighbours touch. Its 8 corners alternate between 4 Na and 4 Cl.</div>
+        <div class="ln">Each corner contributes $\tfrac18$, so the cube contains $4\cdot\tfrac18 = \tfrac12$ of an Na sphere and $\tfrac12$ of a Cl sphere.</div>
+        <div class="ln">The filled volume is $\tfrac12\cdot\tfrac43\pi(r_1^3 + r_2^3) = \tfrac{2\pi}{3}(r_1^3 + r_2^3)$.</div>
+        <div class="ln">Dividing by $(r_1 + r_2)^3$ gives option <b>(B)</b>, in agreement with the book. As a check, for $r_1 = r_2$ it gives $\tfrac{2\pi}{3}\cdot\tfrac{2}{8} = \tfrac\pi6$, the SC value.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2011 · Part C · Q55 (graphene, C–C spacing $a$)</span>
-      A. The Wigner–Seitz (primitive) cell area is: &nbsp; (A) $2a^2$ &nbsp; (B) $\frac{\sqrt3}{2}a^2$ &nbsp; (C) $6\sqrt3a^2$ &nbsp; (D) $\frac{3\sqrt3}{2}a^2$ <br>
-      B. The Bravais lattice is: (A) rectangular, vectors $\vec d_1, \vec d_2$ &nbsp; (B) rectangular, $\vec c_1, \vec c_2$ &nbsp; (C) hexagonal, $\vec a_1, \vec a_2$ (hexagon edges) &nbsp; (D) hexagonal, $\vec b_1, \vec b_2$ (to the next-nearest atoms)
+    <div class="try"><span class="tagline">✍️ 2011, Part C, Q55 (graphene, with carbon–carbon spacing $a$)</span>
+      A. The area of the Wigner–Seitz (primitive) cell is: &nbsp; (A) $2a^2$ &nbsp; (B) $\frac{\sqrt3}{2}a^2$ &nbsp; (C) $6\sqrt3a^2$ &nbsp; (D) $\frac{3\sqrt3}{2}a^2$ <br>
+      B. The Bravais lattice is: (A) rectangular, with vectors $\vec d_1, \vec d_2$ &nbsp; (B) rectangular, with $\vec c_1, \vec c_2$ &nbsp; (C) hexagonal, with $\vec a_1, \vec a_2$ (along hexagon edges) &nbsp; (D) hexagonal, with $\vec b_1, \vec b_2$ (to the next-nearest atoms)
       <div class="walk">
-        <div class="ln">Step 3: honeycomb = triangular (hexagonal) lattice + 2-atom basis. Lattice vectors join <b>equivalent</b> atoms: the next-nearest neighbours, distance $\sqrt3a$, $60^\circ$ apart</div>
-        <div class="ln">A: area $= |\vec b_1\times\vec b_2| = (\sqrt3a)^2\sin60^\circ = 3a^2\cdot\tfrac{\sqrt3}{2} = \tfrac{3\sqrt3}{2}a^2$. <b>(D)</b> ✓ (book: D). Check: one hexagon has area $\tfrac{3\sqrt3}{2}a^2$ and holds $6\cdot\tfrac13 = 2$ atoms ✓</div>
-        <div class="ln">B: the hexagon edges $\vec a_1, \vec a_2$ join <b>inequivalent</b> atoms, so not (C). In the figure $\vec b_1, \vec b_2$ go to next-nearest atoms: <b>(D)</b>.</div>
-        <div class="ln">⚠️ The book says (B), rectangular. I disagree: a rectangular lattice can't have graphene's 6-fold symmetry (step 11), and $\vec c_2$ runs along a hexagon edge, joining inequivalent atoms.</div>
+        <div class="ln">From step 3, the honeycomb is a triangular (hexagonal) lattice with a two-atom basis. The lattice vectors join <b>equivalent</b> atoms, which are the next-nearest neighbours, at distance $\sqrt3a$ and $60^\circ$ apart.</div>
+        <div class="ln">A: The area is $|\vec b_1\times\vec b_2| = (\sqrt3a)^2\sin60^\circ = 3a^2\cdot\tfrac{\sqrt3}{2} = \tfrac{3\sqrt3}{2}a^2$, which is option <b>(D)</b>, in agreement with the book. As a check, one hexagon has area $\tfrac{3\sqrt3}{2}a^2$ and contains $6\cdot\tfrac13 = 2$ atoms.</div>
+        <div class="ln">B: The hexagon edges $\vec a_1, \vec a_2$ join <b>inequivalent</b> atoms, so the answer is not (C). In the figure, $\vec b_1, \vec b_2$ point to next-nearest atoms, so the answer is <b>(D)</b>.</div>
+        <div class="ln">⚠️ The book gives (B), rectangular. I disagree: a rectangular lattice cannot have the 6-fold symmetry of graphene (step 11), and $\vec c_2$ runs along a hexagon edge, joining inequivalent atoms.</div>
       </div>
     </div>
-    <div class="remember">Ionic fcc (NaCl type) has 4 formula units per cube. Graphene: hexagonal lattice, $|\vec a| = \sqrt3\times$(C–C distance), cell area $\frac{3\sqrt3}{2}a^2$.</div>
+    <div class="remember">An ionic FCC crystal of the NaCl type has 4 formula units per cube; graphene is a hexagonal lattice with $|\vec a| = \sqrt3$ times the carbon–carbon distance and a primitive-cell area of $\frac{3\sqrt3}{2}a^2$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Practice set">
     <h2>Step 13 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) Coordination number of BCC? &nbsp; (2) Miller indices of a plane with intercepts $a$, $a$, $a$?
+      (1) What is the coordination number of the BCC lattice? <br>
+      (2) Give the Miller indices of a plane with intercepts $a$, $a$ and $a$.
       <div class="walk">
-        <div class="ln">(1) 8</div>
-        <div class="ln">(2) $(111)$</div>
+        <div class="ln">(1) It is 8.</div>
+        <div class="ln">(2) The indices are $(111)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) FCC with $a = 4\sqrt2$ Å: nearest-neighbour distance and atomic radius? &nbsp; (4) An element is BCC with $a = 3$ Å, $\rho = 7.9$ g/cm³ ... how many atoms per cm³?
+      (3) An FCC crystal has $a = 4\sqrt2$ Å. Find the nearest-neighbour distance and the atomic radius. <br>
+      (4) An element crystallises in the BCC structure with $a = 3$ Å and density 7.9 g/cm³. Find the number of atoms per cm³.
       <div class="walk">
-        <div class="ln">(3) $\dfrac{a}{\sqrt2} = \dfrac{4\sqrt2}{\sqrt2} = 4$ Å; radius $= 2$ Å</div>
-        <div class="ln">(4) The density isn't needed: $\dfrac{2}{a^3} = \dfrac{2}{27\times10^{-24}} = 7.4\times10^{22}$ atoms/cm³</div>
+        <div class="ln">(3) The distance is $\dfrac{a}{\sqrt2} = \dfrac{4\sqrt2}{\sqrt2} = 4$ Å, so the radius is 2 Å.</div>
+        <div class="ln">(4) The density is not needed: the number is $\dfrac{2}{a^3} = \dfrac{2}{27\times10^{-24}} = 7.4\times10^{22}$ atoms/cm³.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) Diamond: FCC + basis at $(0,0,0)$ and $(\tfrac14,\tfrac14,\tfrac14)a$. Find atoms per cube, nearest-neighbour distance, and the packing fraction.
+      (5) Diamond is an FCC lattice with a basis at $(0,0,0)$ and $(\tfrac14,\tfrac14,\tfrac14)a$. Find the number of atoms per cube, the nearest-neighbour distance and the packing fraction.
       <div class="walk">
-        <div class="ln">Atoms: $4\cdot2 = 8$</div>
-        <div class="ln">Nearest neighbours: $\sqrt{3\cdot(a/4)^2} = \tfrac{\sqrt3}{4}a$ (4 of them: tetrahedral bonds)</div>
-        <div class="ln">$r = \tfrac{\sqrt3}{8}a$, $\ r^3 = \tfrac{3\sqrt3}{512}a^3$. Packing $= 8\cdot\tfrac43\pi\cdot\tfrac{3\sqrt3}{512} = \tfrac{\sqrt3\pi}{16} \approx 0.34$ (very open, so covalent bonds, not packing, hold it together)</div>
+        <div class="ln">The cube contains $4\cdot2 = 8$ atoms.</div>
+        <div class="ln">The nearest-neighbour distance is $\sqrt{3\cdot(a/4)^2} = \tfrac{\sqrt3}{4}a$, with 4 neighbours forming tetrahedral bonds.</div>
+        <div class="ln">The radius is $r = \tfrac{\sqrt3}{8}a$, so $r^3 = \tfrac{3\sqrt3}{512}a^3$, and the packing fraction is $8\cdot\tfrac43\pi\cdot\tfrac{3\sqrt3}{512} = \tfrac{\sqrt3\pi}{16} \approx 0.34$. The structure is very open, held together by covalent bonds rather than by packing.</div>
       </div>
     </div>
   </section>
@@ -340,29 +344,29 @@
   <!-- STEP 14 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 14 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>What's the difference between a lattice and a crystal structure?</li>
-      <li>Why does CsCl count as simple cubic, not BCC?</li>
-      <li>How do you get the lattice constant from the density?</li>
+      <li>What is the difference between a lattice and a crystal structure?</li>
+      <li>Why does CsCl count as simple cubic rather than BCC?</li>
+      <li>How do you obtain the lattice constant from the density?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. The lattice is the repeating set of points (all equivalent). The crystal structure is the lattice plus the basis of atoms attached at each point.</div>
+        <div class="ln">1. The lattice is the repeating set of equivalent points. The crystal structure is the lattice together with the basis of atoms attached to each point.</div>
         <div class="ln">2. The body-centre atom (Cl) differs from the corner atoms (Cs), so the corners and the centre are not equivalent points.</div>
-        <div class="ln">3. Count atoms (or formula units) per cube, $n$. Then $a^3 = \dfrac{nM}{N_A\rho}$, and take the cube root.</div>
+        <div class="ln">3. Count the atoms (or formula units) per cube, $n$. Then $a^3 = \dfrac{nM}{N_A\rho}$, and take the cube root.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: cubic lattice geometry, Miller indices and plane spacing).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on cubic lattice geometry, Miller indices and plane spacing.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 8.01 complete</h2>
-    <p>You can now describe a crystal as lattice + basis, count atoms per cell, find neighbour distances, packing and density, and name planes with Miller indices. To lock it in:</p>
+    <h2>Lesson 8.01 complete</h2>
+    <p>You can now describe a crystal as a lattice plus a basis, count the atoms in a cell, find neighbour distances, packing fractions and densities, and name planes with Miller indices. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 12 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the questions of step 12 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['cmp-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
