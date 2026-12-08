@@ -25,7 +25,7 @@ window.LIBRARY = {
     pathria: { module: 5, title: "Statistical Mechanics", author: "Pathria & Beale", level: "ref", why: "The standard MSc text for ensembles, Bose and Fermi gases, and phase transitions.", file: "pathria.pdf" },
     reif:    { module: 5, title: "Fundamentals of Statistical and Thermal Physics", author: "F. Reif", level: "alt", why: "Careful and thorough, with excellent problems.", file: "reif.pdf" },
     // 6 · Electronics & Experimental Methods
-    boylestad: { module: 6, title: "Electronic Devices and Circuit Theory", author: "Boylestad & Nashelsky", level: "start", why: "Devices, transistors, op-amps, with plenty of numericals.", file: "boylestad.pdf", have: true, offsets: [[1, 11], [609, 26]], edition: "7th edition (Prentice Hall)", note: "⚠️ Your copy is missing Ch. 12 (Compound Configurations) and Ch. 13 (Discrete and IC Manufacturing): pp. 544–608. In their place the scan has a stray copy of Ch. 17 and a chapter from a different Boylestad book." },
+    boylestad: { module: 6, title: "Electronic Devices and Circuit Theory", author: "Boylestad & Nashelsky", level: "start", why: "Devices, transistors, op-amps, with plenty of numericals.", file: "boylestad-11e.pdf", have: true, offset: 21, edition: "11th edition (Pearson, 2013)" },
     horowitz: { module: 6, title: "The Art of Electronics", author: "Horowitz & Hill", level: "ref", why: "Practical intuition for real circuits.", file: "horowitz.pdf" },
     taylorErr: { module: 6, title: "An Introduction to Error Analysis", author: "John R. Taylor", level: "start", why: "Short and clear: errors, propagation, least squares. Covers the whole \"experimental methods\" unit.", file: "taylor-errors.pdf" },
     // 7 · Atomic & Molecular Physics
