@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     html += `<h3>${m} · ${MODS[m]}</h3><div class="grid">` + list.map(([k, b]) => `
       <div class="card"><span class="tier ${LV[b.level][1]}">${LV[b.level][0]}</span>
         <b>${b.title}</b><span style="color:var(--muted)">${b.author}</span>
-        <p style="margin:.5rem 0">${b.why}</p>${b.note ? `<p style="margin:.3rem 0;color:var(--warm)">${b.note}</p>` : ""}
+        <p style="margin:.5rem 0">${b.why}</p>${b.note ? `<p style="margin:.3rem 0;color:var(${b.note.startsWith("⚠️") ? "--warm" : "--muted"})">${b.note}</p>` : ""}
         <div class="st">${b.have ? `<a href="library/${b.file}" target="_blank">📄 Open the book</a>` : `Not added yet · file name: <code>${b.file}</code>`}</div>
       </div>`).join("") + `</div>`;
   }
