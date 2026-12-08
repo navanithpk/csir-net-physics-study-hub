@@ -29,69 +29,69 @@
 </nav>
 <main>
   <h1>The harmonic oscillator</h1>
-  <p class="meta">Module 4 · Lesson 03 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 4 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ Why helium never freezes</h2>
-    <p>Cool almost anything far enough and it freezes. Helium doesn't. At normal pressure it stays liquid all the way down to absolute zero.</p>
-    <p>The reason: each atom sits in a shallow dip made by its neighbours. Even at zero temperature it keeps a minimum jiggle, its <b>zero-point energy</b> $\tfrac12\hbar\omega$. For light, weakly bound helium, that jiggle is enough to shake any crystal apart.</p>
-    <p>The same oscillator shows up everywhere: atoms in molecules, phonons in solids (lesson 8.03), the modes of light itself, even a pendulum near the bottom of its swing.</p>
-    <div class="idea">Near the bottom of <b>any</b> smooth dip, the potential looks like a parabola. So the quantum harmonic oscillator, with energies $(n + \tfrac12)\hbar\omega$, describes small vibrations of almost everything.</div>
-    <p>CSIR asks about it in almost every paper. The main tool here, <b>ladder operators</b>, comes back for angular momentum and spin (lesson 4.06).</p>
+    <h2>Why helium never freezes</h2>
+    <p>Almost any substance freezes if it is cooled far enough. Helium does not: at normal pressure it stays liquid all the way down to absolute zero.</p>
+    <p>The reason is that each atom sits in a shallow dip formed by its neighbours. Even at zero temperature it keeps a minimum amount of vibration, its <b>zero-point energy</b> $\tfrac12\hbar\omega$. For light, weakly bound helium atoms, this vibration is enough to shake any crystal apart.</p>
+    <p>The same oscillator appears everywhere: atoms in molecules, phonons in solids (lesson 8.03), the modes of light itself, and a pendulum near the bottom of its swing.</p>
+    <div class="idea">Near the bottom of <b>any</b> smooth dip, the potential looks like a parabola. The quantum harmonic oscillator, with energies $(n + \tfrac12)\hbar\omega$, therefore describes the small vibrations of almost everything.</div>
+    <p>CSIR asks about it in almost every paper. The main tool of this lesson, the <b>ladder operator</b>, returns for angular momentum and spin (lesson 4.06).</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) Taylor-expand $V(x)$ about a minimum $x_0$, up to $(x - x_0)^2$. <br>
-      (2) Angular frequency of a mass $m$ on a spring $k$? <br>
-      (3) $[\hat x, \hat p]$? <br>
-      (4) $\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}dx$? <br>
-      (5) For operators $A$, $B$: expand $(A + iB)(A - iB)$. Careful, they may not commute.
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Expand $V(x)$ in a Taylor series about a minimum $x_0$, up to the term in $(x - x_0)^2$. <br>
+      (2) Give the angular frequency of a mass $m$ attached to a spring of constant $k$. <br>
+      (3) Evaluate the commutator $[\hat x, \hat p]$. <br>
+      (4) Evaluate $\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}dx$. <br>
+      (5) For operators $A$ and $B$, which need not commute, expand $(A + iB)(A - iB)$.
       <div class="walk">
-        <div class="ln">(1) $V \approx V(x_0) + 0 + \tfrac12V''(x_0)(x - x_0)^2$ <span class="why">$V'(x_0) = 0$ at a minimum</span></div>
-        <div class="ln">(2) $\omega = \sqrt{k/m}$</div>
-        <div class="ln">(3) $i\hbar$</div>
-        <div class="ln">(4) $\sqrt{\pi/a}$</div>
-        <div class="ln">(5) $A^2 - iAB + iBA + B^2 = A^2 + B^2 - i[A, B]$</div>
+        <div class="ln">(1) The expansion is $V \approx V(x_0) + 0 + \tfrac12V''(x_0)(x - x_0)^2$, <span class="why">because $V'(x_0) = 0$ at a minimum.</span></div>
+        <div class="ln">(2) The angular frequency is $\omega = \sqrt{k/m}$.</div>
+        <div class="ln">(3) The commutator is $i\hbar$.</div>
+        <div class="ln">(4) The integral is $\sqrt{\pi/a}$.</div>
+        <div class="ln">(5) The product is $A^2 - iAB + iBA + B^2 = A^2 + B^2 - i[A, B]$.</div>
       </div>
     </div>
-    <div class="remember">Near a minimum: $V \approx V(x_0) + \tfrac12V''(x_0)(x - x_0)^2$. $\ (A + iB)(A - iB) = A^2 + B^2 - i[A, B]$.</div>
+    <div class="remember">Near a minimum, $V \approx V(x_0) + \tfrac12V''(x_0)(x - x_0)^2$, and for operators $(A + iB)(A - iB) = A^2 + B^2 - i[A, B]$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Every dip is a parabola">
     <h2>Step 3 · Every dip is a parabola</h2>
-    <div class="idea">$H = \dfrac{p^2}{2m} + \dfrac12m\omega^2x^2$. For any smooth potential, near a minimum $x_0$, the "spring constant" is $V''(x_0)$, so $$\omega = \sqrt{\frac{V''(x_0)}{m}}$$ Natural units: length $x_0 = \sqrt{\hbar/m\omega}$, energy $\hbar\omega$.</div>
-    <div class="example"><span class="tagline">Worked example: $V = \tfrac14(x^2 - 1)^2$. Small oscillations about $x = 1$?</span>
+    <div class="idea">The oscillator Hamiltonian is $H = \dfrac{p^2}{2m} + \dfrac12m\omega^2x^2$. For any smooth potential near a minimum $x_0$, the effective spring constant is $V''(x_0)$, so $$\omega = \sqrt{\frac{V''(x_0)}{m}}.$$ The natural units are the length $x_0 = \sqrt{\hbar/m\omega}$ and the energy $\hbar\omega$.</div>
+    <div class="example"><span class="tagline">Worked example: find the angular frequency of small oscillations about $x = 1$ in the potential $V = \tfrac14(x^2 - 1)^2$</span>
       <div class="walk">
-        <div class="ln">$V' = \tfrac14\cdot2(x^2 - 1)\cdot2x = x(x^2 - 1) = x^3 - x$</div>
-        <div class="ln">$V' = 0$ at $x = 1$ ✓ (also at $0$ and $-1$)</div>
-        <div class="ln">$V'' = 3x^2 - 1$. At $x = 1$: $\ 3 - 1 = 2$ (positive, so a minimum)</div>
-        <div class="ln">$\omega = \sqrt{2/m}$</div>
+        <div class="ln">The derivative is $V' = \tfrac14\cdot2(x^2 - 1)\cdot2x = x(x^2 - 1) = x^3 - x$.</div>
+        <div class="ln">It vanishes at $x = 1$, as required (and also at $0$ and $-1$).</div>
+        <div class="ln">The second derivative is $V'' = 3x^2 - 1$, which at $x = 1$ equals $3 - 1 = 2$; it is positive, so $x = 1$ is a minimum.</div>
+        <div class="ln">Hence $\omega = \sqrt{2/m}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A model molecule: $V = \dfrac{a}{x^2} - \dfrac bx$ ($a, b &gt; 0$). Find the minimum $x_0$, then $\omega$.
+      A model molecule has the potential $V = \dfrac{a}{x^2} - \dfrac bx$, with $a, b &gt; 0$. Find the position $x_0$ of the minimum, and then the angular frequency $\omega$ of small oscillations about it.
       <div class="walk">
-        <div class="ln">$V' = -\dfrac{2a}{x^3} + \dfrac{b}{x^2} = 0$, so $b x = 2a$ and $x_0 = \dfrac{2a}{b}$</div>
-        <div class="ln">$V'' = \dfrac{6a}{x^4} - \dfrac{2b}{x^3}$</div>
-        <div class="ln">$x_0^4 = \dfrac{16a^4}{b^4}$: $\ \dfrac{6a}{x_0^4} = \dfrac{6ab^4}{16a^4} = \dfrac{3b^4}{8a^3}$</div>
-        <div class="ln">$x_0^3 = \dfrac{8a^3}{b^3}$: $\ \dfrac{2b}{x_0^3} = \dfrac{2b^4}{8a^3}$</div>
-        <div class="ln">$V''(x_0) = \dfrac{3b^4 - 2b^4}{8a^3} = \dfrac{b^4}{8a^3}$, so $\omega = \sqrt{\dfrac{b^4}{8a^3m}} = \dfrac{b^2}{\sqrt{8a^3m}}$</div>
+        <div class="ln">Setting $V' = -\dfrac{2a}{x^3} + \dfrac{b}{x^2} = 0$ gives $bx = 2a$, so $x_0 = \dfrac{2a}{b}$.</div>
+        <div class="ln">The second derivative is $V'' = \dfrac{6a}{x^4} - \dfrac{2b}{x^3}$.</div>
+        <div class="ln">Since $x_0^4 = \dfrac{16a^4}{b^4}$, the first term is $\dfrac{6a}{x_0^4} = \dfrac{6ab^4}{16a^4} = \dfrac{3b^4}{8a^3}$.</div>
+        <div class="ln">Since $x_0^3 = \dfrac{8a^3}{b^3}$, the second term is $\dfrac{2b}{x_0^3} = \dfrac{2b^4}{8a^3}$.</div>
+        <div class="ln">Hence $V''(x_0) = \dfrac{3b^4 - 2b^4}{8a^3} = \dfrac{b^4}{8a^3}$, and $\omega = \sqrt{\dfrac{b^4}{8a^3m}} = \dfrac{b^2}{\sqrt{8a^3m}}$.</div>
       </div>
     </div>
-    <div class="remember">Near any minimum: $\omega = \sqrt{V''(x_0)/m}$. Natural scales: length $x_0 = \sqrt{\hbar/m\omega}$, energy $\hbar\omega$.</div>
+    <div class="remember">Near any minimum, $\omega = \sqrt{V''(x_0)/m}$, and the natural scales are the length $x_0 = \sqrt{\hbar/m\omega}$ and the energy $\hbar\omega$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="The energy ladder">
     <h2>Step 4 · The energy ladder: $E_n = (n + \tfrac12)\hbar\omega$</h2>
-    <div class="idea">$$E_n = \left(n + \tfrac12\right)\hbar\omega,\qquad n = 0, 1, 2, \dots$$ <br>• The rungs are <b>equally spaced</b>, by $\hbar\omega$. <br>• The bottom rung is $\tfrac12\hbar\omega$, not 0. (Compare the infinite well: $n^2$, getting further apart.) <br>We prove this in steps 5 and 6.</div>
+    <div class="idea">The energy levels are $$E_n = \left(n + \tfrac12\right)\hbar\omega,\qquad n = 0, 1, 2, \dots$$ <br>• The levels are <b>equally spaced</b>, by $\hbar\omega$. <br>• The lowest level is $\tfrac12\hbar\omega$, not 0. (Compare the infinite well, where the levels go as $n^2$ and spread further apart.) <br>Steps 5 and 6 prove this result.</div>
     <svg viewBox="0 0 520 190" style="max-width:560px;width:100%;display:block;margin:.6rem auto" aria-label="Parabolic potential with four equally spaced energy levels">
       <path d="M60 10 Q260 330 460 10" fill="none" stroke="currentColor" stroke-width="2"/>
       <g stroke="#4aa3ff" stroke-width="2">
@@ -103,391 +103,393 @@
         <text x="260" y="65">n = 2 · 5/2 ħω</text><text x="260" y="25">n = 3 · 7/2 ħω</text>
       </g>
     </svg>
-    <div class="example"><span class="tagline">Worked example: the HCl molecule. Take $k = 480$ N/m and reduced mass $\mu = 1.6\times10^{-27}$ kg. Find $\hbar\omega$ in eV.</span>
+    <div class="example"><span class="tagline">Worked example: the HCl molecule has spring constant $k = 480$ N/m and reduced mass $\mu = 1.6\times10^{-27}$ kg; find $\hbar\omega$ in eV</span>
       <div class="walk">
-        <div class="ln">$\omega = \sqrt{k/\mu} = \sqrt{\dfrac{480}{1.6\times10^{-27}}} = \sqrt{3.0\times10^{29}} = 5.48\times10^{14}$ rad/s</div>
-        <div class="ln">$\hbar\omega = 1.055\times10^{-34}\cdot5.48\times10^{14} = 5.78\times10^{-20}$ J</div>
-        <div class="ln">In eV: $\dfrac{5.78\times10^{-20}}{1.602\times10^{-19}} = 0.361$ eV</div>
-        <div class="ln">The photon that lifts it one rung: $\lambda = 1240/0.361 = 3435$ nm $\approx 3.4\ \mu$m, in the infrared. (HCl really absorbs at 0.358 eV.)</div>
+        <div class="ln">The angular frequency is $\omega = \sqrt{k/\mu} = \sqrt{\dfrac{480}{1.6\times10^{-27}}} = \sqrt{3.0\times10^{29}} = 5.48\times10^{14}$ rad/s.</div>
+        <div class="ln">The quantum of energy is $\hbar\omega = 1.055\times10^{-34}\cdot5.48\times10^{14} = 5.78\times10^{-20}$ J.</div>
+        <div class="ln">In electronvolts this is $\dfrac{5.78\times10^{-20}}{1.602\times10^{-19}} = 0.361$ eV.</div>
+        <div class="ln">The photon that raises the molecule by one level has $\lambda = 1240/0.361 = 3435$ nm $\approx 3.4\ \mu$m, in the infrared. (HCl actually absorbs at 0.358 eV.)</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      H$_2$ has $\hbar\omega = 0.545$ eV. D$_2$ has the same spring (same electrons) but each atom is twice as heavy. (a) $\hbar\omega$ for D$_2$? (b) Its zero-point energy?
-      <div class="hint">$\omega = \sqrt{k/\mu}$. Doubling the masses doubles $\mu$.</div>
+      The H$_2$ molecule has $\hbar\omega = 0.545$ eV. The D$_2$ molecule has the same spring constant (the same electrons), but each atom is twice as heavy. Find (a) $\hbar\omega$ for D$_2$ and (b) its zero-point energy.
+      <div class="hint">Use $\omega = \sqrt{k/\mu}$; doubling both masses doubles $\mu$.</div>
       <div class="walk">
-        <div class="ln">(a) $\omega \propto 1/\sqrt\mu$: $\ 0.545/\sqrt2 = 0.545/1.414 = 0.385$ eV</div>
-        <div class="ln">(b) $\tfrac12\hbar\omega = 0.385/2 = 0.193$ eV</div>
+        <div class="ln">(a) Since $\omega \propto 1/\sqrt\mu$, the quantum is $0.545/\sqrt2 = 0.545/1.414 = 0.385$ eV.</div>
+        <div class="ln">(b) The zero-point energy is $\tfrac12\hbar\omega = 0.385/2 = 0.193$ eV.</div>
       </div>
     </div>
-    <div class="remember">$E_n = (n + \tfrac12)\hbar\omega$: equally spaced by $\hbar\omega$; zero-point energy $\tfrac12\hbar\omega$. Molecular vibrations: $\hbar\omega \sim 0.1$–$0.5$ eV (infrared).</div>
+    <div class="remember">The oscillator levels $E_n = (n + \tfrac12)\hbar\omega$ are equally spaced by $\hbar\omega$, with zero-point energy $\tfrac12\hbar\omega$; molecular vibrations have $\hbar\omega \sim 0.1$–$0.5$ eV, in the infrared.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Ladder operators">
     <h2>Step 5 · Ladder operators: factorising $H$</h2>
-    <div class="idea">Define $$a = \sqrt{\frac{m\omega}{2\hbar}}\left(x + \frac{ip}{m\omega}\right),\qquad a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(x - \frac{ip}{m\omega}\right)$$ Then $[a, a^\dagger] = 1$ and $$H = \hbar\omega\left(a^\dagger a + \tfrac12\right)$$ $N = a^\dagger a$ is the "number operator": it counts the rung.</div>
-    <div class="example"><span class="tagline">Worked example: compute $aa^\dagger$ and $a^\dagger a$</span>
+    <div class="idea">Define $$a = \sqrt{\frac{m\omega}{2\hbar}}\left(x + \frac{ip}{m\omega}\right),\qquad a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(x - \frac{ip}{m\omega}\right).$$ Then $[a, a^\dagger] = 1$ and $$H = \hbar\omega\left(a^\dagger a + \tfrac12\right).$$ The operator $N = a^\dagger a$ is the number operator; it counts the level.</div>
+    <div class="example"><span class="tagline">Worked derivation: compute $aa^\dagger$ and $a^\dagger a$</span>
       <div class="walk">
-        <div class="ln">Use step 2's identity with $A = x$, $B = p/m\omega$: $\ aa^\dagger = \dfrac{m\omega}{2\hbar}\left(x^2 + \dfrac{p^2}{m^2\omega^2} - \dfrac{i}{m\omega}[x, p]\right)$</div>
-        <div class="ln">$-\dfrac{i}{m\omega}[x, p] = -\dfrac{i}{m\omega}\cdot i\hbar = \dfrac{\hbar}{m\omega}$</div>
-        <div class="ln">So $aa^\dagger = \dfrac{1}{\hbar\omega}\left(\dfrac{p^2}{2m} + \dfrac12m\omega^2x^2\right) + \dfrac{m\omega}{2\hbar}\cdot\dfrac{\hbar}{m\omega} = \dfrac{H}{\hbar\omega} + \dfrac12$</div>
-        <div class="ln">Same steps with $-i$ swapped for $+i$: $\ a^\dagger a = \dfrac{H}{\hbar\omega} - \dfrac12$</div>
-        <div class="ln">Subtract: $[a, a^\dagger] = aa^\dagger - a^\dagger a = \tfrac12 + \tfrac12 = 1$</div>
-        <div class="ln">Rearrange the second: $H = \hbar\omega\left(a^\dagger a + \tfrac12\right)$</div>
+        <div class="ln">Using the identity of step 2 with $A = x$ and $B = p/m\omega$, $aa^\dagger = \dfrac{m\omega}{2\hbar}\left(x^2 + \dfrac{p^2}{m^2\omega^2} - \dfrac{i}{m\omega}[x, p]\right)$.</div>
+        <div class="ln">The commutator term is $-\dfrac{i}{m\omega}[x, p] = -\dfrac{i}{m\omega}\cdot i\hbar = \dfrac{\hbar}{m\omega}$.</div>
+        <div class="ln">Hence $aa^\dagger = \dfrac{1}{\hbar\omega}\left(\dfrac{p^2}{2m} + \dfrac12m\omega^2x^2\right) + \dfrac{m\omega}{2\hbar}\cdot\dfrac{\hbar}{m\omega} = \dfrac{H}{\hbar\omega} + \dfrac12$.</div>
+        <div class="ln">The same steps with $-i$ and $+i$ exchanged give $a^\dagger a = \dfrac{H}{\hbar\omega} - \dfrac12$.</div>
+        <div class="ln">Subtracting gives $[a, a^\dagger] = aa^\dagger - a^\dagger a = \tfrac12 + \tfrac12 = 1$.</div>
+        <div class="ln">Rearranging the second result gives $H = \hbar\omega\left(a^\dagger a + \tfrac12\right)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
       With $N = a^\dagger a$, show that $[N, a] = -a$ and $[N, a^\dagger] = a^\dagger$.
-      <div class="hint">$[AB, C] = A[B, C] + [A, C]B$.</div>
+      <div class="hint">Use $[AB, C] = A[B, C] + [A, C]B$.</div>
       <div class="walk">
-        <div class="ln">$[a^\dagger a, a] = a^\dagger[a, a] + [a^\dagger, a]a = 0 + (-1)a = -a$</div>
-        <div class="ln">$[a^\dagger a, a^\dagger] = a^\dagger[a, a^\dagger] + [a^\dagger, a^\dagger]a = a^\dagger\cdot1 + 0 = a^\dagger$</div>
+        <div class="ln">The first commutator is $[a^\dagger a, a] = a^\dagger[a, a] + [a^\dagger, a]a = 0 + (-1)a = -a$.</div>
+        <div class="ln">The second is $[a^\dagger a, a^\dagger] = a^\dagger[a, a^\dagger] + [a^\dagger, a^\dagger]a = a^\dagger\cdot1 + 0 = a^\dagger$.</div>
       </div>
     </div>
-    <div class="remember">$a = \sqrt{\frac{m\omega}{2\hbar}}\left(x + \frac{ip}{m\omega}\right)$; $\ [a, a^\dagger] = 1$; $\ H = \hbar\omega(a^\dagger a + \tfrac12)$; $\ [N, a^\dagger] = a^\dagger$, $[N, a] = -a$.</div>
+    <div class="remember">With $a = \sqrt{\frac{m\omega}{2\hbar}}\left(x + \frac{ip}{m\omega}\right)$, $[a, a^\dagger] = 1$ and $H = \hbar\omega(a^\dagger a + \tfrac12)$, while $[N, a^\dagger] = a^\dagger$ and $[N, a] = -a$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Climbing the ladder">
     <h2>Step 6 · Climbing the ladder</h2>
-    <div class="idea">$a^\dagger$ climbs one rung and $a$ steps down one: $$a^\dagger|n\rangle = \sqrt{n + 1}\,|n + 1\rangle,\qquad a|n\rangle = \sqrt n\,|n - 1\rangle,\qquad a|0\rangle = 0$$ Memory hook: the square root is always the <b>bigger</b> of the two rung numbers.</div>
-    <div class="example"><span class="tagline">Worked example: why the rungs are $\hbar\omega$ apart, and where $\sqrt{n + 1}$ comes from</span>
+    <div class="idea">The operator $a^\dagger$ raises the state by one level and $a$ lowers it by one: $$a^\dagger|n\rangle = \sqrt{n + 1}\,|n + 1\rangle,\qquad a|n\rangle = \sqrt n\,|n - 1\rangle,\qquad a|0\rangle = 0.$$ To remember the factors: the square root always contains the <b>larger</b> of the two level numbers.</div>
+    <div class="example"><span class="tagline">Worked derivation: show why the levels are $\hbar\omega$ apart, and where the factor $\sqrt{n + 1}$ comes from</span>
       <div class="walk">
-        <div class="ln">$[N, a^\dagger] = a^\dagger$ means $Na^\dagger = a^\dagger N + a^\dagger$</div>
-        <div class="ln">On $|n\rangle$: $\ N(a^\dagger|n\rangle) = a^\dagger n|n\rangle + a^\dagger|n\rangle = (n + 1)(a^\dagger|n\rangle)$. So $a^\dagger|n\rangle$ is on rung $n + 1$, which is $\hbar\omega$ higher.</div>
-        <div class="ln">Its length squared: $\ \langle n|aa^\dagger|n\rangle = \langle n|(N + 1)|n\rangle = n + 1$ <span class="why">$aa^\dagger = a^\dagger a + 1$</span></div>
-        <div class="ln">So $a^\dagger|n\rangle = \sqrt{n + 1}\,|n + 1\rangle$</div>
-        <div class="ln">Going down must stop: $\langle n|a^\dagger a|n\rangle = n \ge 0$. The bottom rung has $a|0\rangle = 0$, so $H|0\rangle = \hbar\omega(0 + \tfrac12)|0\rangle$: $\ E_0 = \tfrac12\hbar\omega$</div>
+        <div class="ln">The relation $[N, a^\dagger] = a^\dagger$ means $Na^\dagger = a^\dagger N + a^\dagger$.</div>
+        <div class="ln">Acting on $|n\rangle$ gives $N(a^\dagger|n\rangle) = a^\dagger n|n\rangle + a^\dagger|n\rangle = (n + 1)(a^\dagger|n\rangle)$, so $a^\dagger|n\rangle$ lies on level $n + 1$, which is $\hbar\omega$ higher.</div>
+        <div class="ln">Its squared length is $\langle n|aa^\dagger|n\rangle = \langle n|(N + 1)|n\rangle = n + 1$, <span class="why">because $aa^\dagger = a^\dagger a + 1$.</span></div>
+        <div class="ln">Hence $a^\dagger|n\rangle = \sqrt{n + 1}\,|n + 1\rangle$.</div>
+        <div class="ln">Going down must stop, because $\langle n|a^\dagger a|n\rangle = n \ge 0$. The lowest level satisfies $a|0\rangle = 0$, so $H|0\rangle = \hbar\omega(0 + \tfrac12)|0\rangle$ and $E_0 = \tfrac12\hbar\omega$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find: (a) $a|3\rangle$ &nbsp; (b) $a^\dagger|3\rangle$ &nbsp; (c) $a^\dagger a|3\rangle$ &nbsp; (d) $(a^\dagger)^2|1\rangle$ &nbsp; (e) $a^2|1\rangle$
+      Evaluate (a) $a|3\rangle$, (b) $a^\dagger|3\rangle$, (c) $a^\dagger a|3\rangle$, (d) $(a^\dagger)^2|1\rangle$ and (e) $a^2|1\rangle$.
       <div class="walk">
-        <div class="ln">(a) $\sqrt3\,|2\rangle$</div>
-        <div class="ln">(b) $\sqrt4\,|4\rangle = 2|4\rangle$</div>
-        <div class="ln">(c) $a^\dagger(\sqrt3|2\rangle) = \sqrt3\cdot\sqrt3|3\rangle = 3|3\rangle$ (the number operator reads off 3 ✓)</div>
-        <div class="ln">(d) $a^\dagger(\sqrt2|2\rangle) = \sqrt2\cdot\sqrt3|3\rangle = \sqrt6\,|3\rangle$</div>
-        <div class="ln">(e) $a(\sqrt1|0\rangle) = a|0\rangle = 0$</div>
+        <div class="ln">(a) $a|3\rangle = \sqrt3\,|2\rangle$.</div>
+        <div class="ln">(b) $a^\dagger|3\rangle = \sqrt4\,|4\rangle = 2|4\rangle$.</div>
+        <div class="ln">(c) $a^\dagger a|3\rangle = a^\dagger(\sqrt3|2\rangle) = \sqrt3\cdot\sqrt3|3\rangle = 3|3\rangle$; as a check, the number operator gives 3.</div>
+        <div class="ln">(d) $(a^\dagger)^2|1\rangle = a^\dagger(\sqrt2|2\rangle) = \sqrt2\cdot\sqrt3|3\rangle = \sqrt6\,|3\rangle$.</div>
+        <div class="ln">(e) $a^2|1\rangle = a(\sqrt1|0\rangle) = a|0\rangle = 0$.</div>
       </div>
     </div>
-    <div class="remember">$a^\dagger|n\rangle = \sqrt{n + 1}|n + 1\rangle$, $\ a|n\rangle = \sqrt n|n - 1\rangle$, $\ a|0\rangle = 0$, $\ a^\dagger a|n\rangle = n|n\rangle$. The root holds the bigger rung number.</div>
+    <div class="remember">The ladder rules are $a^\dagger|n\rangle = \sqrt{n + 1}|n + 1\rangle$, $a|n\rangle = \sqrt n|n - 1\rangle$, $a|0\rangle = 0$ and $a^\dagger a|n\rangle = n|n\rangle$; the square root holds the larger level number.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="The ground state ψ₀">
-    <h2>Step 7 · The ground state: a Gaussian</h2>
-    <div class="idea">$a|0\rangle = 0$ is a first-order equation. Its solution is $$\psi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}$$</div>
-    <div class="example"><span class="tagline">Worked example: solve $a\psi_0 = 0$</span>
+    <h2>Step 7 · The ground state is a Gaussian</h2>
+    <div class="idea">The condition $a|0\rangle = 0$ is a first-order differential equation. Its normalised solution is $$\psi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}.$$</div>
+    <div class="example"><span class="tagline">Worked derivation: solve $a\psi_0 = 0$</span>
       <div class="walk">
-        <div class="ln">$p = -i\hbar\dfrac{d}{dx}$, so $\dfrac{ip}{m\omega} = \dfrac{\hbar}{m\omega}\dfrac{d}{dx}$</div>
-        <div class="ln">$a\psi_0 = 0$: $\ x\psi_0 + \dfrac{\hbar}{m\omega}\psi_0' = 0$, so $\dfrac{\psi_0'}{\psi_0} = -\dfrac{m\omega}{\hbar}x$</div>
-        <div class="ln">Integrate: $\ln\psi_0 = -\dfrac{m\omega x^2}{2\hbar} + \text{const}$, so $\psi_0 = Ae^{-m\omega x^2/2\hbar}$</div>
-        <div class="ln">Normalise: $A^2\displaystyle\int e^{-m\omega x^2/\hbar}dx = A^2\sqrt{\frac{\pi\hbar}{m\omega}} = 1$ <span class="why">step 2, with $a = m\omega/\hbar$</span></div>
-        <div class="ln">$A^2 = \sqrt{\dfrac{m\omega}{\pi\hbar}}$, so $A = \left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4}$</div>
+        <div class="ln">Since $p = -i\hbar\dfrac{d}{dx}$, the term $\dfrac{ip}{m\omega}$ equals $\dfrac{\hbar}{m\omega}\dfrac{d}{dx}$.</div>
+        <div class="ln">The condition $a\psi_0 = 0$ becomes $x\psi_0 + \dfrac{\hbar}{m\omega}\psi_0' = 0$, so $\dfrac{\psi_0'}{\psi_0} = -\dfrac{m\omega}{\hbar}x$.</div>
+        <div class="ln">Integrating gives $\ln\psi_0 = -\dfrac{m\omega x^2}{2\hbar} + \text{const}$, so $\psi_0 = Ae^{-m\omega x^2/2\hbar}$.</div>
+        <div class="ln">Normalising, $A^2\displaystyle\int e^{-m\omega x^2/\hbar}dx = A^2\sqrt{\frac{\pi\hbar}{m\omega}} = 1$, <span class="why">by the Gaussian integral of step 2 with $a = m\omega/\hbar$.</span></div>
+        <div class="ln">Hence $A^2 = \sqrt{\dfrac{m\omega}{\pi\hbar}}$, so $A = \left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Check directly that $\psi_0 = e^{-\alpha x^2/2}$, with $\alpha = m\omega/\hbar$, has energy $\tfrac12\hbar\omega$.
+      Show directly that $\psi_0 = e^{-\alpha x^2/2}$, with $\alpha = m\omega/\hbar$, satisfies $H\psi_0 = \tfrac12\hbar\omega\,\psi_0$.
       <div class="walk">
-        <div class="ln">$\psi_0' = -\alpha x\,\psi_0$</div>
-        <div class="ln">$\psi_0'' = -\alpha\psi_0 + (-\alpha x)(-\alpha x)\psi_0 = (\alpha^2x^2 - \alpha)\psi_0$</div>
-        <div class="ln">$-\dfrac{\hbar^2}{2m}\psi_0'' = \left(\dfrac{\hbar^2\alpha}{2m} - \dfrac{\hbar^2\alpha^2x^2}{2m}\right)\psi_0 = \left(\dfrac{\hbar\omega}{2} - \dfrac12m\omega^2x^2\right)\psi_0$</div>
-        <div class="ln">Add $V\psi_0 = \tfrac12m\omega^2x^2\psi_0$: the $x^2$ terms cancel, leaving $H\psi_0 = \tfrac12\hbar\omega\,\psi_0$ ✓</div>
+        <div class="ln">The first derivative is $\psi_0' = -\alpha x\,\psi_0$.</div>
+        <div class="ln">The second derivative is $\psi_0'' = -\alpha\psi_0 + (-\alpha x)(-\alpha x)\psi_0 = (\alpha^2x^2 - \alpha)\psi_0$.</div>
+        <div class="ln">The kinetic term is $-\dfrac{\hbar^2}{2m}\psi_0'' = \left(\dfrac{\hbar^2\alpha}{2m} - \dfrac{\hbar^2\alpha^2x^2}{2m}\right)\psi_0 = \left(\dfrac{\hbar\omega}{2} - \dfrac12m\omega^2x^2\right)\psi_0$.</div>
+        <div class="ln">Adding $V\psi_0 = \tfrac12m\omega^2x^2\psi_0$ cancels the $x^2$ terms, leaving $H\psi_0 = \tfrac12\hbar\omega\,\psi_0$, as required.</div>
       </div>
     </div>
-    <div class="remember">$\psi_0 = (m\omega/\pi\hbar)^{1/4}e^{-m\omega x^2/2\hbar}$, from $a\psi_0 = 0$. The Gaussian's width is $x_0 = \sqrt{\hbar/m\omega}$.</div>
+    <div class="remember">The ground state $\psi_0 = (m\omega/\pi\hbar)^{1/4}e^{-m\omega x^2/2\hbar}$ follows from $a\psi_0 = 0$, and its width is set by $x_0 = \sqrt{\hbar/m\omega}$.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Excited states & Hermite">
     <h2>Step 8 · Excited states: Hermite polynomials</h2>
-    <div class="idea">With $\xi = x/x_0$: $$\psi_n \propto H_n(\xi)\,e^{-\xi^2/2}$$ <br>• $H_0 = 1$, $H_1 = 2\xi$, $H_2 = 4\xi^2 - 2$, $H_3 = 8\xi^3 - 12\xi$. <br>• Recursion: $H_{n + 1} = 2\xi H_n - 2nH_{n - 1}$. <br>• $\psi_n$ has $n$ nodes and parity $(-1)^n$: even $n$ symmetric, odd $n$ antisymmetric. <br>(Hermite polynomials: Math 1.06.)</div>
-    <div class="example"><span class="tagline">Worked example: build $\psi_1$ from $\psi_0$</span>
+    <div class="idea">With $\xi = x/x_0$, the excited states are $$\psi_n \propto H_n(\xi)\,e^{-\xi^2/2}.$$ <br>• The first Hermite polynomials are $H_0 = 1$, $H_1 = 2\xi$, $H_2 = 4\xi^2 - 2$ and $H_3 = 8\xi^3 - 12\xi$. <br>• They obey the recursion $H_{n + 1} = 2\xi H_n - 2nH_{n - 1}$. <br>• The state $\psi_n$ has $n$ nodes and parity $(-1)^n$: it is symmetric for even $n$ and antisymmetric for odd $n$. <br>(Hermite polynomials were introduced in lesson 1.06.)</div>
+    <div class="example"><span class="tagline">Worked example: construct $\psi_1$ from $\psi_0$</span>
       <div class="walk">
-        <div class="ln">In terms of $\xi$: $\ a^\dagger = \dfrac{1}{\sqrt2}\left(\xi - \dfrac{d}{d\xi}\right)$</div>
-        <div class="ln">$\dfrac{d}{d\xi}e^{-\xi^2/2} = -\xi e^{-\xi^2/2}$</div>
-        <div class="ln">$a^\dagger e^{-\xi^2/2} = \dfrac{1}{\sqrt2}(\xi + \xi)e^{-\xi^2/2} = \sqrt2\,\xi e^{-\xi^2/2}$</div>
-        <div class="ln">$\propto H_1(\xi)e^{-\xi^2/2}$ with $H_1 = 2\xi$ ✓: one node, at $x = 0$; odd</div>
+        <div class="ln">In terms of $\xi$, the raising operator is $a^\dagger = \dfrac{1}{\sqrt2}\left(\xi - \dfrac{d}{d\xi}\right)$.</div>
+        <div class="ln">The derivative of the Gaussian is $\dfrac{d}{d\xi}e^{-\xi^2/2} = -\xi e^{-\xi^2/2}$.</div>
+        <div class="ln">Hence $a^\dagger e^{-\xi^2/2} = \dfrac{1}{\sqrt2}(\xi + \xi)e^{-\xi^2/2} = \sqrt2\,\xi e^{-\xi^2/2}$.</div>
+        <div class="ln">This is proportional to $H_1(\xi)e^{-\xi^2/2}$ with $H_1 = 2\xi$, as required; it has one node, at $x = 0$, and is odd.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn (this is June 2013, Part B, Q40)</span>
-      Use the recursion to find $H_4(\xi)$, then $H_4(0)$. Options: (A) 12 &nbsp; (B) 6 &nbsp; (C) 24 &nbsp; (D) $-6$
+    <div class="try"><span class="tagline">✍️ Your turn (June 2013, Part B, Q40)</span>
+      Use the recursion relation to find $H_4(\xi)$, and hence $H_4(0)$. The options are (A) 12, (B) 6, (C) 24 and (D) $-6$.
       <div class="walk">
-        <div class="ln">$H_2 = 2\xi\cdot2\xi - 2\cdot1\cdot1 = 4\xi^2 - 2$</div>
-        <div class="ln">$H_3 = 2\xi(4\xi^2 - 2) - 2\cdot2\cdot2\xi = 8\xi^3 - 4\xi - 8\xi = 8\xi^3 - 12\xi$</div>
-        <div class="ln">$H_4 = 2\xi(8\xi^3 - 12\xi) - 2\cdot3(4\xi^2 - 2) = 16\xi^4 - 24\xi^2 - 24\xi^2 + 12 = 16\xi^4 - 48\xi^2 + 12$</div>
-        <div class="ln">$H_4(0) = 12$. <b>(A)</b> (book: A ✓). Shortcut: $H_n(0) = 0$ for odd $n$; from the recursion, $H_{n + 1}(0) = -2nH_{n - 1}(0)$, so $H_2(0) = -2$, $H_4(0) = -6\cdot(-2) = 12$.</div>
+        <div class="ln">The recursion gives $H_2 = 2\xi\cdot2\xi - 2\cdot1\cdot1 = 4\xi^2 - 2$.</div>
+        <div class="ln">Next, $H_3 = 2\xi(4\xi^2 - 2) - 2\cdot2\cdot2\xi = 8\xi^3 - 4\xi - 8\xi = 8\xi^3 - 12\xi$.</div>
+        <div class="ln">Then $H_4 = 2\xi(8\xi^3 - 12\xi) - 2\cdot3(4\xi^2 - 2) = 16\xi^4 - 24\xi^2 - 24\xi^2 + 12 = 16\xi^4 - 48\xi^2 + 12$.</div>
+        <div class="ln">Hence $H_4(0) = 12$, which is option <b>(A)</b>, in agreement with the book. A shortcut: $H_n(0) = 0$ for odd $n$, and the recursion gives $H_{n + 1}(0) = -2nH_{n - 1}(0)$, so $H_2(0) = -2$ and $H_4(0) = -6\cdot(-2) = 12$.</div>
       </div>
     </div>
-    <div class="remember">$\psi_n \propto H_n(\xi)e^{-\xi^2/2}$, $\xi = x/x_0$: $n$ nodes, parity $(-1)^n$. $H_{n + 1} = 2\xi H_n - 2nH_{n - 1}$; $H_2 = 4\xi^2 - 2$, $H_4(0) = 12$.</div>
+    <div class="remember">The states are $\psi_n \propto H_n(\xi)e^{-\xi^2/2}$ with $\xi = x/x_0$, having $n$ nodes and parity $(-1)^n$; the recursion is $H_{n + 1} = 2\xi H_n - 2nH_{n - 1}$, with $H_2 = 4\xi^2 - 2$ and $H_4(0) = 12$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="x and p from ladders">
-    <h2>Step 9 · $x$ and $p$ in ladder language</h2>
-    <div class="idea">Add and subtract $a$ and $a^\dagger$: $$x = \sqrt{\frac{\hbar}{2m\omega}}\,(a + a^\dagger),\qquad p = i\sqrt{\frac{m\hbar\omega}{2}}\,(a^\dagger - a)$$ Now averages need no integrals: just count the rungs.</div>
-    <div class="example"><span class="tagline">Worked example: $\langle x\rangle$ and $\langle x^2\rangle$ in $|n\rangle$</span>
+    <h2>Step 9 · Writing $x$ and $p$ with ladder operators</h2>
+    <div class="idea">Adding and subtracting $a$ and $a^\dagger$ gives $$x = \sqrt{\frac{\hbar}{2m\omega}}\,(a + a^\dagger),\qquad p = i\sqrt{\frac{m\hbar\omega}{2}}\,(a^\dagger - a).$$ Expectation values then need no integrals; only the level changes have to be counted.</div>
+    <div class="example"><span class="tagline">Worked example: find $\langle x\rangle$ and $\langle x^2\rangle$ in the state $|n\rangle$</span>
       <div class="walk">
-        <div class="ln">$\langle n|x|n\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\left(\langle n|a|n\rangle + \langle n|a^\dagger|n\rangle\right) = 0$ <span class="why">$a|n\rangle \propto |n - 1\rangle$, which is orthogonal to $|n\rangle$</span></div>
-        <div class="ln">$(a + a^\dagger)^2 = a^2 + aa^\dagger + a^\dagger a + (a^\dagger)^2$</div>
-        <div class="ln">$a^2$ and $(a^\dagger)^2$ move two rungs, so they give 0 in $\langle n|\cdots|n\rangle$</div>
-        <div class="ln">$\langle n|aa^\dagger|n\rangle = n + 1$ and $\langle n|a^\dagger a|n\rangle = n$</div>
-        <div class="ln">$\langle x^2\rangle = \dfrac{\hbar}{2m\omega}(n + 1 + n) = \dfrac{\hbar}{2m\omega}(2n + 1)$</div>
+        <div class="ln">The mean position is $\langle n|x|n\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\left(\langle n|a|n\rangle + \langle n|a^\dagger|n\rangle\right) = 0$, <span class="why">because $a|n\rangle \propto |n - 1\rangle$, which is orthogonal to $|n\rangle$.</span></div>
+        <div class="ln">The square is $(a + a^\dagger)^2 = a^2 + aa^\dagger + a^\dagger a + (a^\dagger)^2$.</div>
+        <div class="ln">The terms $a^2$ and $(a^\dagger)^2$ change the level by two, so they give 0 in $\langle n|\cdots|n\rangle$.</div>
+        <div class="ln">The remaining terms give $\langle n|aa^\dagger|n\rangle = n + 1$ and $\langle n|a^\dagger a|n\rangle = n$.</div>
+        <div class="ln">Hence $\langle x^2\rangle = \dfrac{\hbar}{2m\omega}(n + 1 + n) = \dfrac{\hbar}{2m\omega}(2n + 1)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find $\langle p^2\rangle$ in $|n\rangle$. Then show $\langle T\rangle = \langle V\rangle = \tfrac12E_n$.
+      Find $\langle p^2\rangle$ in the state $|n\rangle$, and then show that $\langle T\rangle = \langle V\rangle = \tfrac12E_n$.
       <div class="walk">
-        <div class="ln">$p^2 = i^2\dfrac{m\hbar\omega}{2}(a^\dagger - a)^2 = -\dfrac{m\hbar\omega}{2}\left((a^\dagger)^2 - a^\dagger a - aa^\dagger + a^2\right)$</div>
-        <div class="ln">In $|n\rangle$: $\ \langle p^2\rangle = \dfrac{m\hbar\omega}{2}(n + n + 1) = \dfrac{m\hbar\omega}{2}(2n + 1)$</div>
-        <div class="ln">$\langle T\rangle = \dfrac{\langle p^2\rangle}{2m} = \dfrac{\hbar\omega}{4}(2n + 1)$</div>
-        <div class="ln">$\langle V\rangle = \tfrac12m\omega^2\cdot\dfrac{\hbar}{2m\omega}(2n + 1) = \dfrac{\hbar\omega}{4}(2n + 1)$</div>
-        <div class="ln">Both are $\tfrac12\cdot\hbar\omega(n + \tfrac12) = \tfrac12E_n$ ✓ (the virial theorem)</div>
+        <div class="ln">The square of the momentum is $p^2 = i^2\dfrac{m\hbar\omega}{2}(a^\dagger - a)^2 = -\dfrac{m\hbar\omega}{2}\left((a^\dagger)^2 - a^\dagger a - aa^\dagger + a^2\right)$.</div>
+        <div class="ln">In the state $|n\rangle$ this gives $\langle p^2\rangle = \dfrac{m\hbar\omega}{2}(n + n + 1) = \dfrac{m\hbar\omega}{2}(2n + 1)$.</div>
+        <div class="ln">The kinetic energy is $\langle T\rangle = \dfrac{\langle p^2\rangle}{2m} = \dfrac{\hbar\omega}{4}(2n + 1)$.</div>
+        <div class="ln">The potential energy is $\langle V\rangle = \tfrac12m\omega^2\cdot\dfrac{\hbar}{2m\omega}(2n + 1) = \dfrac{\hbar\omega}{4}(2n + 1)$.</div>
+        <div class="ln">Both equal $\tfrac12\cdot\hbar\omega(n + \tfrac12) = \tfrac12E_n$, as the virial theorem requires.</div>
       </div>
     </div>
-    <div class="remember">$x = \sqrt{\frac{\hbar}{2m\omega}}(a + a^\dagger)$, $p = i\sqrt{\frac{m\hbar\omega}{2}}(a^\dagger - a)$. In $|n\rangle$: $\langle x\rangle = \langle p\rangle = 0$, $\langle x^2\rangle = \frac{\hbar}{2m\omega}(2n + 1)$, $\langle T\rangle = \langle V\rangle = \frac12E_n$.</div>
+    <div class="remember">With $x = \sqrt{\frac{\hbar}{2m\omega}}(a + a^\dagger)$ and $p = i\sqrt{\frac{m\hbar\omega}{2}}(a^\dagger - a)$, the state $|n\rangle$ has $\langle x\rangle = \langle p\rangle = 0$, $\langle x^2\rangle = \frac{\hbar}{2m\omega}(2n + 1)$ and $\langle T\rangle = \langle V\rangle = \frac12E_n$.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Uncertainty in |n⟩">
-    <h2>Step 10 · Uncertainty in each rung</h2>
-    <div class="idea">In $|n\rangle$: $$\Delta x\,\Delta p = \left(n + \tfrac12\right)\hbar$$ Only the ground state hits Heisenberg's floor $\hbar/2$.</div>
-    <div class="example"><span class="tagline">Worked example: derive it</span>
+    <h2>Step 10 · The uncertainty product in each level</h2>
+    <div class="idea">In the state $|n\rangle$, $$\Delta x\,\Delta p = \left(n + \tfrac12\right)\hbar.$$ Only the ground state reaches Heisenberg's lower limit $\hbar/2$.</div>
+    <div class="example"><span class="tagline">Worked derivation: obtain $\Delta x\,\Delta p$ for the state $|n\rangle$</span>
       <div class="walk">
-        <div class="ln">$\langle x\rangle = \langle p\rangle = 0$, so $(\Delta x)^2 = \langle x^2\rangle$ and $(\Delta p)^2 = \langle p^2\rangle$</div>
-        <div class="ln">$(\Delta x)^2(\Delta p)^2 = \dfrac{\hbar}{2m\omega}(2n + 1)\cdot\dfrac{m\hbar\omega}{2}(2n + 1) = \dfrac{\hbar^2}{4}(2n + 1)^2$</div>
-        <div class="ln">$\Delta x\,\Delta p = \dfrac\hbar2(2n + 1) = \left(n + \tfrac12\right)\hbar$</div>
-        <div class="ln">$n = 0$: exactly $\hbar/2$. The Gaussian is the minimum-uncertainty shape (lesson 4.01, step 10).</div>
+        <div class="ln">Since $\langle x\rangle = \langle p\rangle = 0$, the variances are $(\Delta x)^2 = \langle x^2\rangle$ and $(\Delta p)^2 = \langle p^2\rangle$.</div>
+        <div class="ln">Their product is $(\Delta x)^2(\Delta p)^2 = \dfrac{\hbar}{2m\omega}(2n + 1)\cdot\dfrac{m\hbar\omega}{2}(2n + 1) = \dfrac{\hbar^2}{4}(2n + 1)^2$.</div>
+        <div class="ln">Hence $\Delta x\,\Delta p = \dfrac\hbar2(2n + 1) = \left(n + \tfrac12\right)\hbar$.</div>
+        <div class="ln">For $n = 0$ the product is exactly $\hbar/2$; the Gaussian is the minimum-uncertainty shape (lesson 4.01, step 10).</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\Delta x\,\Delta p$ in $|2\rangle$? (b) $\Delta x$ in $|2\rangle$, in units of $x_0 = \sqrt{\hbar/m\omega}$?
+      For the state $|2\rangle$, find (a) $\Delta x\,\Delta p$ and (b) $\Delta x$ in units of $x_0 = \sqrt{\hbar/m\omega}$.
       <div class="walk">
-        <div class="ln">(a) $(2 + \tfrac12)\hbar = \tfrac52\hbar$</div>
-        <div class="ln">(b) $(\Delta x)^2 = \dfrac{\hbar}{2m\omega}\cdot5 = \dfrac52x_0^2$, so $\Delta x = \sqrt{5/2}\,x_0 \approx 1.58x_0$</div>
+        <div class="ln">(a) The product is $(2 + \tfrac12)\hbar = \tfrac52\hbar$.</div>
+        <div class="ln">(b) The variance is $(\Delta x)^2 = \dfrac{\hbar}{2m\omega}\cdot5 = \dfrac52x_0^2$, so $\Delta x = \sqrt{5/2}\,x_0 \approx 1.58x_0$.</div>
       </div>
     </div>
-    <div class="remember">In $|n\rangle$: $\Delta x\,\Delta p = (n + \frac12)\hbar$. Only $|0\rangle$ reaches the minimum $\hbar/2$.</div>
+    <div class="remember">In the state $|n\rangle$, $\Delta x\,\Delta p = (n + \frac12)\hbar$, so only $|0\rangle$ reaches the minimum $\hbar/2$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Matrix elements & selection rule">
     <h2>Step 11 · Matrix elements and the selection rule</h2>
-    <div class="idea">$x$ changes the rung by exactly one: $$\langle m|x|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt n\,\delta_{m, n - 1} + \sqrt{n + 1}\,\delta_{m, n + 1}\right)$$ Light couples to the dipole $\propto x$, so an oscillator absorbs only for $\Delta n = \pm1$: one infrared line, at $\omega$ (Module 7, vibrational spectra).</div>
-    <div class="example"><span class="tagline">Worked example: three matrix elements. Write $\ell^2 = \hbar/2m\omega$.</span>
+    <div class="idea">The operator $x$ changes the level by exactly one: $$\langle m|x|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt n\,\delta_{m, n - 1} + \sqrt{n + 1}\,\delta_{m, n + 1}\right).$$ Light couples to the dipole moment, which is proportional to $x$, so an oscillator absorbs only for $\Delta n = \pm1$; it has a single infrared line, at $\omega$ (Module 7, vibrational spectra).</div>
+    <div class="example"><span class="tagline">Worked example: evaluate three matrix elements, writing $\ell^2 = \hbar/2m\omega$</span>
       <div class="walk">
-        <div class="ln">$\langle3|x|2\rangle = \ell\,\langle3|a^\dagger|2\rangle = \ell\sqrt3$</div>
-        <div class="ln">$\langle4|x|2\rangle = 0$: one $a$ or $a^\dagger$ can't move two rungs</div>
-        <div class="ln">$\langle4|x^2|2\rangle$: only $(a^\dagger)^2$ moves up two. $\ (a^\dagger)^2|2\rangle = \sqrt3\sqrt4|4\rangle$, so the answer is $\ell^2\sqrt{12} = 2\sqrt3\,\ell^2$</div>
+        <div class="ln">The first is $\langle3|x|2\rangle = \ell\,\langle3|a^\dagger|2\rangle = \ell\sqrt3$.</div>
+        <div class="ln">The second is $\langle4|x|2\rangle = 0$, because a single $a$ or $a^\dagger$ cannot change the level by two.</div>
+        <div class="ln">For $\langle4|x^2|2\rangle$, only $(a^\dagger)^2$ raises the level by two. Since $(a^\dagger)^2|2\rangle = \sqrt3\sqrt4|4\rangle$, the result is $\ell^2\sqrt{12} = 2\sqrt3\,\ell^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find (a) $\langle1|x|0\rangle$, (b) $\langle2|x^2|0\rangle$, and (c), the challenge, $\langle0|x^4|0\rangle$.
-      <div class="hint">(c) In $(a + a^\dagger)^4$, keep only the orderings that go up twice and down twice without ever going below rung 0. Read them right to left.</div>
+      Evaluate (a) $\langle1|x|0\rangle$, (b) $\langle2|x^2|0\rangle$ and, as a challenge, (c) $\langle0|x^4|0\rangle$.
+      <div class="hint">For (c), keep only the orderings in $(a + a^\dagger)^4$ that go up twice and down twice without ever going below level 0. Read them from right to left.</div>
       <div class="walk">
-        <div class="ln">(a) $\ell\sqrt1 = \sqrt{\hbar/2m\omega}$</div>
-        <div class="ln">(b) $(a^\dagger)^2|0\rangle = \sqrt1\sqrt2|2\rangle$, so $\ell^2\sqrt2$</div>
-        <div class="ln">(c) up-up-down-down: $0 \to 1 \to 2 \to 1 \to 0$, weight $\sqrt1\cdot\sqrt2\cdot\sqrt2\cdot\sqrt1 = 2$</div>
-        <div class="ln">up-down-up-down: $0 \to 1 \to 0 \to 1 \to 0$, weight $1\cdot1\cdot1\cdot1 = 1$</div>
-        <div class="ln">Total: $\langle0|x^4|0\rangle = 3\ell^4 = 3\left(\dfrac{\hbar}{2m\omega}\right)^2$</div>
+        <div class="ln">(a) The element is $\ell\sqrt1 = \sqrt{\hbar/2m\omega}$.</div>
+        <div class="ln">(b) Since $(a^\dagger)^2|0\rangle = \sqrt1\sqrt2|2\rangle$, the element is $\ell^2\sqrt2$.</div>
+        <div class="ln">(c) The path up, up, down, down ($0 \to 1 \to 2 \to 1 \to 0$) has weight $\sqrt1\cdot\sqrt2\cdot\sqrt2\cdot\sqrt1 = 2$.</div>
+        <div class="ln">The path up, down, up, down ($0 \to 1 \to 0 \to 1 \to 0$) has weight $1\cdot1\cdot1\cdot1 = 1$.</div>
+        <div class="ln">The total is $\langle0|x^4|0\rangle = 3\ell^4 = 3\left(\dfrac{\hbar}{2m\omega}\right)^2$.</div>
       </div>
     </div>
-    <div class="remember">$\langle n + 1|x|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\sqrt{n + 1}$, zero unless $\Delta n = \pm1$ (the selection rule). $\langle0|x^4|0\rangle = 3(\hbar/2m\omega)^2$.</div>
+    <div class="remember">The element $\langle n + 1|x|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\sqrt{n + 1}$, and $\langle m|x|n\rangle$ vanishes unless $\Delta n = \pm1$ (the selection rule); also $\langle0|x^4|0\rangle = 3(\hbar/2m\omega)^2$.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Mixtures: ⟨x⟩ and ⟨p⟩">
-    <h2>Step 12 · Mixtures of $|0\rangle$ and $|1\rangle$</h2>
-    <div class="idea">For $|\psi\rangle = c_0|0\rangle + c_1|1\rangle$ (normalised): $$\langle x\rangle = 2\,\text{Re}(c_0^*c_1)\sqrt{\frac{\hbar}{2m\omega}},\qquad \langle p\rangle = 2\,\text{Im}(c_0^*c_1)\sqrt{\frac{m\hbar\omega}{2}}$$ Only the cross terms survive, since $\langle0|x|0\rangle = \langle1|x|1\rangle = 0$.</div>
-    <div class="example"><span class="tagline">Worked example: $|\psi\rangle = \tfrac35|0\rangle + \tfrac45|1\rangle$. Find $\langle x\rangle$ and $\langle E\rangle$.</span>
+    <h2>Step 12 · Superpositions of $|0\rangle$ and $|1\rangle$</h2>
+    <div class="idea">For the normalised state $|\psi\rangle = c_0|0\rangle + c_1|1\rangle$, $$\langle x\rangle = 2\,\text{Re}(c_0^*c_1)\sqrt{\frac{\hbar}{2m\omega}},\qquad \langle p\rangle = 2\,\text{Im}(c_0^*c_1)\sqrt{\frac{m\hbar\omega}{2}}.$$ Only the cross terms survive, since $\langle0|x|0\rangle = \langle1|x|1\rangle = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: for $|\psi\rangle = \tfrac35|0\rangle + \tfrac45|1\rangle$, find $\langle x\rangle$ and $\langle E\rangle$</span>
       <div class="walk">
-        <div class="ln">Check: $\tfrac{9}{25} + \tfrac{16}{25} = 1$ ✓</div>
-        <div class="ln">$\langle x\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\left(c_0c_1\langle0|a|1\rangle + c_1c_0\langle1|a^\dagger|0\rangle\right) = 2\cdot\tfrac35\cdot\tfrac45\sqrt{\tfrac{\hbar}{2m\omega}} = \tfrac{24}{25}\sqrt{\tfrac{\hbar}{2m\omega}}$</div>
-        <div class="ln">$\langle E\rangle = \tfrac{9}{25}\cdot\tfrac12\hbar\omega + \tfrac{16}{25}\cdot\tfrac32\hbar\omega = \dfrac{9 + 48}{50}\hbar\omega = \tfrac{57}{50}\hbar\omega$</div>
+        <div class="ln">As a check on normalisation, $\tfrac{9}{25} + \tfrac{16}{25} = 1$, as required.</div>
+        <div class="ln">The mean position is $\langle x\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\left(c_0c_1\langle0|a|1\rangle + c_1c_0\langle1|a^\dagger|0\rangle\right) = 2\cdot\tfrac35\cdot\tfrac45\sqrt{\tfrac{\hbar}{2m\omega}} = \tfrac{24}{25}\sqrt{\tfrac{\hbar}{2m\omega}}$.</div>
+        <div class="ln">The mean energy is $\langle E\rangle = \tfrac{9}{25}\cdot\tfrac12\hbar\omega + \tfrac{16}{25}\cdot\tfrac32\hbar\omega = \dfrac{9 + 48}{50}\hbar\omega = \tfrac{57}{50}\hbar\omega$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $|\psi\rangle = \tfrac{1}{\sqrt2}(|0\rangle + i|1\rangle)$. Find $\langle x\rangle$ and $\langle p\rangle$.
+      For the state $|\psi\rangle = \tfrac{1}{\sqrt2}(|0\rangle + i|1\rangle)$, find $\langle x\rangle$ and $\langle p\rangle$.
       <div class="walk">
-        <div class="ln">$c_0^*c_1 = \tfrac{1}{\sqrt2}\cdot\tfrac{i}{\sqrt2} = \tfrac i2$: real part 0, imaginary part $\tfrac12$</div>
-        <div class="ln">$\langle x\rangle = 0$</div>
-        <div class="ln">$\langle p\rangle = 2\cdot\tfrac12\sqrt{\tfrac{m\hbar\omega}{2}} = \sqrt{\tfrac{m\hbar\omega}{2}}$: the particle is at the centre, moving at full speed, like a pendulum passing the bottom.</div>
+        <div class="ln">The cross term is $c_0^*c_1 = \tfrac{1}{\sqrt2}\cdot\tfrac{i}{\sqrt2} = \tfrac i2$, whose real part is 0 and imaginary part is $\tfrac12$.</div>
+        <div class="ln">Hence $\langle x\rangle = 0$.</div>
+        <div class="ln">The mean momentum is $\langle p\rangle = 2\cdot\tfrac12\sqrt{\tfrac{m\hbar\omega}{2}} = \sqrt{\tfrac{m\hbar\omega}{2}}$: the particle is at the centre and moving at full speed, like a pendulum passing through the bottom of its swing.</div>
       </div>
     </div>
-    <div class="remember">$c_0|0\rangle + c_1|1\rangle$: $\langle x\rangle = 2\,\text{Re}(c_0^*c_1)\sqrt{\hbar/2m\omega}$, $\ \langle p\rangle = 2\,\text{Im}(c_0^*c_1)\sqrt{m\hbar\omega/2}$.</div>
+    <div class="remember">For $c_0|0\rangle + c_1|1\rangle$, $\langle x\rangle = 2\,\text{Re}(c_0^*c_1)\sqrt{\hbar/2m\omega}$ and $\langle p\rangle = 2\,\text{Im}(c_0^*c_1)\sqrt{m\hbar\omega/2}$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Time evolution">
-    <h2>Step 13 · The mixture swings like a classical pendulum</h2>
-    <div class="idea">Each rung gets its clock $e^{-iE_nt/\hbar}$. The cross term $c_0^*c_1$ picks up $e^{-i(E_1 - E_0)t/\hbar} = e^{-i\omega t}$. So for real $c_0$, $c_1$: $$\langle x\rangle(t) = 2c_0c_1\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t$$ It swings at the classical frequency $\omega$ (Ehrenfest's theorem).</div>
-    <div class="example"><span class="tagline">Worked example: derive $\langle x\rangle(t)$ and $\langle p\rangle(t)$</span>
+    <h2>Step 13 · The superposition oscillates like a classical pendulum</h2>
+    <div class="idea">Each level carries its own phase factor $e^{-iE_nt/\hbar}$, so the cross term $c_0^*c_1$ acquires $e^{-i(E_1 - E_0)t/\hbar} = e^{-i\omega t}$. For real $c_0$ and $c_1$, $$\langle x\rangle(t) = 2c_0c_1\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t,$$ which oscillates at the classical frequency $\omega$ (Ehrenfest's theorem).</div>
+    <div class="example"><span class="tagline">Worked derivation: obtain $\langle x\rangle(t)$ and $\langle p\rangle(t)$</span>
       <div class="walk">
-        <div class="ln">$|\psi(t)\rangle = c_0e^{-i\omega t/2}|0\rangle + c_1e^{-3i\omega t/2}|1\rangle$</div>
-        <div class="ln">New cross term: $\ (c_0e^{-i\omega t/2})^*(c_1e^{-3i\omega t/2}) = c_0c_1e^{-i\omega t}$</div>
-        <div class="ln">$\text{Re}(e^{-i\omega t}) = \cos\omega t$: $\ \langle x\rangle = 2c_0c_1\sqrt{\tfrac{\hbar}{2m\omega}}\cos\omega t$</div>
-        <div class="ln">$\text{Im}(e^{-i\omega t}) = -\sin\omega t$: $\ \langle p\rangle = -2c_0c_1\sqrt{\tfrac{m\hbar\omega}{2}}\sin\omega t$</div>
-        <div class="ln">Check: $m\dfrac{d\langle x\rangle}{dt} = -2c_0c_1\,m\omega\sqrt{\tfrac{\hbar}{2m\omega}}\sin\omega t = -2c_0c_1\sqrt{\tfrac{m\hbar\omega}{2}}\sin\omega t = \langle p\rangle$ ✓</div>
+        <div class="ln">The evolved state is $|\psi(t)\rangle = c_0e^{-i\omega t/2}|0\rangle + c_1e^{-3i\omega t/2}|1\rangle$.</div>
+        <div class="ln">The new cross term is $(c_0e^{-i\omega t/2})^*(c_1e^{-3i\omega t/2}) = c_0c_1e^{-i\omega t}$.</div>
+        <div class="ln">Since $\text{Re}(e^{-i\omega t}) = \cos\omega t$, the mean position is $\langle x\rangle = 2c_0c_1\sqrt{\tfrac{\hbar}{2m\omega}}\cos\omega t$.</div>
+        <div class="ln">Since $\text{Im}(e^{-i\omega t}) = -\sin\omega t$, the mean momentum is $\langle p\rangle = -2c_0c_1\sqrt{\tfrac{m\hbar\omega}{2}}\sin\omega t$.</div>
+        <div class="ln">As a check, $m\dfrac{d\langle x\rangle}{dt} = -2c_0c_1\,m\omega\sqrt{\tfrac{\hbar}{2m\omega}}\sin\omega t = -2c_0c_1\sqrt{\tfrac{m\hbar\omega}{2}}\sin\omega t = \langle p\rangle$, as required.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Your turn: Dec 2014, Part B, Q37</span>
-      $\psi_1$ and $\psi_2$ are normalised eigenstates with energies $E_1 &lt; E_2$. At $t = 0$, $\psi = \tfrac{1}{\sqrt2}(\psi_1 + \psi_2)$. The shortest time $T$ at which $\psi(T)$ is orthogonal to $\psi(0)$ is: <br>
+    <div class="try"><span class="tagline">✍️ Your turn: December 2014, Part B, Q37</span>
+      The states $\psi_1$ and $\psi_2$ are normalised energy eigenstates with energies $E_1 &lt; E_2$. At $t = 0$ the system is in the state $\psi = \tfrac{1}{\sqrt2}(\psi_1 + \psi_2)$. The shortest time $T$ at which $\psi(T)$ is orthogonal to $\psi(0)$ is: <br>
       (A) $\dfrac{2\pi\hbar}{E_2 - E_1}$ &nbsp; (B) $\dfrac{\pi\hbar}{E_2 - E_1}$ &nbsp; (C) $\dfrac{\pi\hbar}{2(E_2 - E_1)}$ &nbsp; (D) $\dfrac{\pi\hbar}{4(E_2 - E_1)}$
       <div class="walk">
-        <div class="ln">$\langle\psi(0)|\psi(T)\rangle = \tfrac12\left(e^{-iE_1T/\hbar} + e^{-iE_2T/\hbar}\right) = \tfrac12e^{-iE_1T/\hbar}\left(1 + e^{-i(E_2 - E_1)T/\hbar}\right)$</div>
-        <div class="ln">Zero when $e^{-i(E_2 - E_1)T/\hbar} = -1$, first at $(E_2 - E_1)T/\hbar = \pi$</div>
-        <div class="ln">$T = \dfrac{\pi\hbar}{E_2 - E_1}$. <b>(B)</b> (book: B ✓). For neighbouring oscillator rungs, $T = \pi/\omega$: half a classical period.</div>
+        <div class="ln">The overlap is $\langle\psi(0)|\psi(T)\rangle = \tfrac12\left(e^{-iE_1T/\hbar} + e^{-iE_2T/\hbar}\right) = \tfrac12e^{-iE_1T/\hbar}\left(1 + e^{-i(E_2 - E_1)T/\hbar}\right)$.</div>
+        <div class="ln">It vanishes when $e^{-i(E_2 - E_1)T/\hbar} = -1$, which first happens at $(E_2 - E_1)T/\hbar = \pi$.</div>
+        <div class="ln">Hence $T = \dfrac{\pi\hbar}{E_2 - E_1}$, which is option <b>(B)</b>, in agreement with the book. For neighbouring oscillator levels, $T = \pi/\omega$, which is half a classical period.</div>
       </div>
     </div>
-    <div class="remember">$c_0|0\rangle + c_1|1\rangle$ (real $c$'s): $\langle x\rangle(t) = 2c_0c_1\sqrt{\hbar/2m\omega}\cos\omega t$. An equal mix becomes orthogonal to itself first at $T = \pi\hbar/(E_2 - E_1)$.</div>
+    <div class="remember">For $c_0|0\rangle + c_1|1\rangle$ with real coefficients, $\langle x\rangle(t) = 2c_0c_1\sqrt{\hbar/2m\omega}\cos\omega t$, and an equal superposition first becomes orthogonal to itself at $T = \pi\hbar/(E_2 - E_1)$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Adding a linear term">
-    <h2>Step 14 · Adding a linear term: complete the square</h2>
-    <div class="idea">A constant force (an electric field, gravity) adds $-ax$ to the potential. Complete the square: $$\tfrac12m\omega^2x^2 - ax = \tfrac12m\omega^2\left(x - \frac{a}{m\omega^2}\right)^2 - \frac{a^2}{2m\omega^2}$$ The same parabola, moved sideways and down. So $E_n = (n + \tfrac12)\hbar\omega - \dfrac{a^2}{2m\omega^2}$. The spacing is still $\hbar\omega$.</div>
-    <div class="example"><span class="tagline">Worked example: complete the square, line by line</span>
+    <h2>Step 14 · Adding a linear term: completing the square</h2>
+    <div class="idea">A constant force, such as an electric field or gravity, adds a term $-ax$ to the potential. Completing the square gives $$\tfrac12m\omega^2x^2 - ax = \tfrac12m\omega^2\left(x - \frac{a}{m\omega^2}\right)^2 - \frac{a^2}{2m\omega^2}.$$ This is the same parabola, moved sideways and down. Hence $E_n = (n + \tfrac12)\hbar\omega - \dfrac{a^2}{2m\omega^2}$, and the spacing is still $\hbar\omega$.</div>
+    <div class="example"><span class="tagline">Worked derivation: complete the square, line by line</span>
       <div class="walk">
-        <div class="ln">Factor out $\tfrac12m\omega^2$: $\ \tfrac12m\omega^2\left(x^2 - \dfrac{2a}{m\omega^2}x\right)$</div>
-        <div class="ln">Let $s = \dfrac{a}{m\omega^2}$: $\ x^2 - 2sx = (x - s)^2 - s^2$</div>
-        <div class="ln">So $V = \tfrac12m\omega^2(x - s)^2 - \tfrac12m\omega^2s^2$</div>
-        <div class="ln">$\tfrac12m\omega^2s^2 = \tfrac12m\omega^2\cdot\dfrac{a^2}{m^2\omega^4} = \dfrac{a^2}{2m\omega^2}$</div>
-        <div class="ln">Shift $x' = x - s$ ($p$ is unchanged): an ordinary oscillator, plus the constant $-\dfrac{a^2}{2m\omega^2}$</div>
+        <div class="ln">Factor out $\tfrac12m\omega^2$ to get $\tfrac12m\omega^2\left(x^2 - \dfrac{2a}{m\omega^2}x\right)$.</div>
+        <div class="ln">Let $s = \dfrac{a}{m\omega^2}$; then $x^2 - 2sx = (x - s)^2 - s^2$.</div>
+        <div class="ln">Hence $V = \tfrac12m\omega^2(x - s)^2 - \tfrac12m\omega^2s^2$.</div>
+        <div class="ln">The constant is $\tfrac12m\omega^2s^2 = \tfrac12m\omega^2\cdot\dfrac{a^2}{m^2\omega^4} = \dfrac{a^2}{2m\omega^2}$.</div>
+        <div class="ln">With the shift $x' = x - s$ (which leaves $p$ unchanged), the problem is an ordinary oscillator plus the constant $-\dfrac{a^2}{2m\omega^2}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A charge $q$ on a spring, in a field $\mathcal E$: $V = \tfrac12m\omega^2x^2 - q\mathcal Ex$. (a) Where is the new centre? (b) The ground-state energy? (c) $\langle x\rangle$ in the ground state?
+      A particle of charge $q$ attached to a spring is placed in a uniform electric field $\mathcal E$, so that $V = \tfrac12m\omega^2x^2 - q\mathcal Ex$. Find (a) the new centre of oscillation, (b) the ground-state energy and (c) $\langle x\rangle$ in the ground state.
       <div class="walk">
-        <div class="ln">(a) $a = q\mathcal E$: centre at $s = \dfrac{q\mathcal E}{m\omega^2}$</div>
-        <div class="ln">(b) $E_0 = \tfrac12\hbar\omega - \dfrac{q^2\mathcal E^2}{2m\omega^2}$</div>
-        <div class="ln">(c) The Gaussian is centred at $s$: $\ \langle x\rangle = \dfrac{q\mathcal E}{m\omega^2}$. The field induces a dipole $q\langle x\rangle \propto \mathcal E$, which is polarisability.</div>
+        <div class="ln">(a) Here $a = q\mathcal E$, so the centre is at $s = \dfrac{q\mathcal E}{m\omega^2}$.</div>
+        <div class="ln">(b) The ground-state energy is $E_0 = \tfrac12\hbar\omega - \dfrac{q^2\mathcal E^2}{2m\omega^2}$.</div>
+        <div class="ln">(c) The Gaussian is centred at $s$, so $\langle x\rangle = \dfrac{q\mathcal E}{m\omega^2}$. The field induces a dipole moment $q\langle x\rangle \propto \mathcal E$; this is polarisability.</div>
       </div>
     </div>
-    <div class="remember">$V = \frac12m\omega^2x^2 - ax$: centre moves to $a/m\omega^2$; $E_n = (n + \frac12)\hbar\omega - a^2/2m\omega^2$; spacing unchanged.</div>
+    <div class="remember">For $V = \frac12m\omega^2x^2 - ax$, the centre moves to $a/m\omega^2$ and $E_n = (n + \frac12)\hbar\omega - a^2/2m\omega^2$, with the spacing unchanged.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="2-D and 3-D oscillators">
-    <h2>Step 15 · Oscillators in 2-D and 3-D</h2>
-    <div class="idea">$V = \tfrac12m(\omega_x^2x^2 + \omega_y^2y^2 + \omega_z^2z^2)$ separates like the box in lesson 4.02. The energies add: $$E = (n_x + \tfrac12)\hbar\omega_x + (n_y + \tfrac12)\hbar\omega_y + (n_z + \tfrac12)\hbar\omega_z$$ Isotropic (all $\omega$ equal), with $N = n_x + n_y + n_z$: <br>• 2-D: $E = (N + 1)\hbar\omega$, degeneracy $N + 1$. <br>• 3-D: $E = (N + \tfrac32)\hbar\omega$, degeneracy $\tfrac12(N + 1)(N + 2)$.</div>
-    <div class="example"><span class="tagline">Worked example: $V = \tfrac12m\omega^2(x^2 + 4y^2)$. Lowest levels and the ground state.</span>
+    <h2>Step 15 · Oscillators in two and three dimensions</h2>
+    <div class="idea">The potential $V = \tfrac12m(\omega_x^2x^2 + \omega_y^2y^2 + \omega_z^2z^2)$ separates like the box of lesson 4.02, and the energies add: $$E = (n_x + \tfrac12)\hbar\omega_x + (n_y + \tfrac12)\hbar\omega_y + (n_z + \tfrac12)\hbar\omega_z.$$ For an isotropic oscillator (all $\omega$ equal), with $N = n_x + n_y + n_z$: <br>• in two dimensions, $E = (N + 1)\hbar\omega$ with degeneracy $N + 1$; <br>• in three dimensions, $E = (N + \tfrac32)\hbar\omega$ with degeneracy $\tfrac12(N + 1)(N + 2)$.</div>
+    <div class="example"><span class="tagline">Worked example: for $V = \tfrac12m\omega^2(x^2 + 4y^2)$, find the lowest levels and the ground-state wave function</span>
       <div class="walk">
-        <div class="ln">$\omega_x = \omega$. $\ \omega_y^2 = 4\omega^2$, so $\omega_y = 2\omega$</div>
-        <div class="ln">$E = (n_x + \tfrac12)\hbar\omega + (n_y + \tfrac12)2\hbar\omega = (n_x + 2n_y + \tfrac32)\hbar\omega$</div>
-        <div class="ln">$(0, 0)$: $\tfrac32\hbar\omega$. $\ (1, 0)$: $\tfrac52\hbar\omega$. $\ (2, 0)$ and $(0, 1)$: both $\tfrac72\hbar\omega$, 2-fold.</div>
-        <div class="ln">Ground state: each direction is a Gaussian with <b>its own</b> $\omega$: $\ \psi_{00} \propto e^{-m\omega x^2/2\hbar}\,e^{-m(2\omega)y^2/2\hbar} = \exp\left[-\dfrac{m\omega}{2\hbar}(x^2 + 2y^2)\right]$</div>
+        <div class="ln">The frequencies are $\omega_x = \omega$ and, since $\omega_y^2 = 4\omega^2$, $\omega_y = 2\omega$.</div>
+        <div class="ln">The energy is $E = (n_x + \tfrac12)\hbar\omega + (n_y + \tfrac12)2\hbar\omega = (n_x + 2n_y + \tfrac32)\hbar\omega$.</div>
+        <div class="ln">The state $(0, 0)$ has $\tfrac32\hbar\omega$, the state $(1, 0)$ has $\tfrac52\hbar\omega$, and the states $(2, 0)$ and $(0, 1)$ both have $\tfrac72\hbar\omega$, a twofold degenerate level.</div>
+        <div class="ln">In the ground state, each direction is a Gaussian with <b>its own</b> $\omega$: $\psi_{00} \propto e^{-m\omega x^2/2\hbar}\,e^{-m(2\omega)y^2/2\hbar} = \exp\left[-\dfrac{m\omega}{2\hbar}(x^2 + 2y^2)\right]$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      3-D isotropic oscillator, $N = 3$. (a) Energy? (b) List the states by type and check the degeneracy formula.
+      For a three-dimensional isotropic oscillator with $N = 3$, find (a) the energy and (b) the states of that level, grouped by type, and check the degeneracy formula.
       <div class="walk">
-        <div class="ln">(a) $(3 + \tfrac32)\hbar\omega = \tfrac92\hbar\omega$</div>
-        <div class="ln">(b) $(3, 0, 0)$ type: 3 orderings. $(2, 1, 0)$ type: all different, so 6. $(1, 1, 1)$: 1.</div>
-        <div class="ln">Total $3 + 6 + 1 = 10$. Formula: $\tfrac12\cdot4\cdot5 = 10$ ✓</div>
+        <div class="ln">(a) The energy is $(3 + \tfrac32)\hbar\omega = \tfrac92\hbar\omega$.</div>
+        <div class="ln">(b) States of type $(3, 0, 0)$ have 3 orderings, states of type $(2, 1, 0)$ have all numbers different and so 6 orderings, and $(1, 1, 1)$ has 1.</div>
+        <div class="ln">The total is $3 + 6 + 1 = 10$, and the formula gives $\tfrac12\cdot4\cdot5 = 10$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Isotropic oscillator: 2-D $E = (N + 1)\hbar\omega$, degeneracy $N + 1$; 3-D $E = (N + \frac32)\hbar\omega$, degeneracy $\frac12(N + 1)(N + 2)$. Anisotropic: each direction keeps its own $\omega$.</div>
+    <div class="remember">An isotropic oscillator has $E = (N + 1)\hbar\omega$ with degeneracy $N + 1$ in two dimensions, and $E = (N + \frac32)\hbar\omega$ with degeneracy $\frac12(N + 1)(N + 2)$ in three; in an anisotropic oscillator each direction keeps its own $\omega$.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Exam lens: shifted & 2-D oscillators">
-    <h2>Step 16 · Exam lens I: shifted and 2-D oscillators</h2>
-    <div class="idea">A linear term moves the whole ladder; differences between rungs don't change. In 2-D, give each direction its own $\omega$.</div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part B, Q35</span>
-      The energy eigenvalues of a particle in $V = \tfrac12m\omega^2x^2 - ax$ are: <br>
+    <h2>Step 16 · Exam lens I: shifted and two-dimensional oscillators</h2>
+    <div class="idea">A linear term shifts the whole ladder, so differences between levels do not change. In two dimensions, give each direction its own $\omega$.</div>
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q35</span>
+      The energy eigenvalues of a particle in the potential $V = \tfrac12m\omega^2x^2 - ax$ are: <br>
       (A) $(n + \tfrac12)\hbar\omega - \dfrac{a^2}{2m\omega^2}$ &nbsp; (B) $(n + \tfrac12)\hbar\omega + \dfrac{a^2}{2m\omega^2}$ &nbsp; (C) $(n + \tfrac12)\hbar\omega - \dfrac{a^2}{m\omega^2}$ &nbsp; (D) $(n + \tfrac12)\hbar\omega$
       <div class="walk">
-        <div class="ln">Step 14: completing the square leaves $-\dfrac{a^2}{2m\omega^2}$. <b>(A)</b> (book: A ✓)</div>
-        <div class="ln">Sense check: the new minimum is <i>below</i> zero, so the energies drop. That rules out (B) and (D).</div>
+        <div class="ln">By step 14, completing the square leaves the constant $-\dfrac{a^2}{2m\omega^2}$, so the answer is option <b>(A)</b>, in agreement with the book.</div>
+        <div class="ln">As a check, the new minimum lies <i>below</i> zero, so the energies must decrease; this rules out (B) and (D).</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part B, Q35</span>
-      $H = \dfrac{p^2}{2m} + \tfrac12m\omega^2x^2 + \lambda x$. The difference between the energies of the first two levels is ($\langle x\rangle$ is taken in the ground state): <br>
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q35</span>
+      A particle has the Hamiltonian $H = \dfrac{p^2}{2m} + \tfrac12m\omega^2x^2 + \lambda x$. The difference between the energies of the first two levels is (where $\langle x\rangle$ is taken in the ground state): <br>
       (A) $\hbar\omega - \lambda\langle x\rangle$ &nbsp; (B) $\hbar\omega + \lambda\langle x\rangle$ &nbsp; (C) $\hbar\omega + \dfrac{\lambda^2}{2m\omega^2}$ &nbsp; (D) $\hbar\omega$
       <div class="walk">
-        <div class="ln">Every level shifts by the same $-\dfrac{\lambda^2}{2m\omega^2}$, so it cancels in the difference</div>
-        <div class="ln">$E_1 - E_0 = \hbar\omega$. <b>(D)</b> (book: D ✓). The $\langle x\rangle$ options are decoys.</div>
+        <div class="ln">Every level shifts by the same amount, $-\dfrac{\lambda^2}{2m\omega^2}$, so the shift cancels in the difference.</div>
+        <div class="ln">Hence $E_1 - E_0 = \hbar\omega$, which is option <b>(D)</b>, in agreement with the book. The options containing $\langle x\rangle$ are distractors.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 June 2014, Part B, Q32</span>
-      A particle in $V(x, y) = \tfrac12m\omega^2(4x^2 + y^2)$ has energy $E = \tfrac52\hbar\omega$. Its un-normalised eigenfunction is: <br>
+    <div class="try"><span class="tagline">✍️ June 2014, Part B, Q32</span>
+      A particle moves in the two-dimensional potential $V(x, y) = \tfrac12m\omega^2(4x^2 + y^2)$ and has energy $E = \tfrac52\hbar\omega$. Its un-normalised energy eigenfunction is: <br>
       (A) $y\exp\left[-\tfrac{m\omega}{2\hbar}(2x^2 + y^2)\right]$ &nbsp; (B) $x\exp\left[-\tfrac{m\omega}{2\hbar}(2x^2 + y^2)\right]$ <br>
       (C) $y\exp\left[-\tfrac{m\omega}{2\hbar}(x^2 + y^2)\right]$ &nbsp; (D) $xy\exp\left[-\tfrac{m\omega}{2\hbar}(x^2 + y^2)\right]$
-      <div class="hint">Which direction is stiffer? Then $E = (2n_x + n_y + \tfrac32)\hbar\omega$.</div>
+      <div class="hint">Which direction is stiffer? Then show that $E = (2n_x + n_y + \tfrac32)\hbar\omega$.</div>
       <div class="walk">
-        <div class="ln">$\omega_x = 2\omega$, $\omega_y = \omega$: $\ E = (2n_x + 1)\hbar\omega + (n_y + \tfrac12)\hbar\omega = (2n_x + n_y + \tfrac32)\hbar\omega$</div>
-        <div class="ln">$\tfrac52$: $\ 2n_x + n_y = 1$, so $n_x = 0$, $n_y = 1$</div>
-        <div class="ln">$n_y = 1$ gives a factor $H_1 \propto y$. The Gaussians: $\ e^{-m(2\omega)x^2/2\hbar}e^{-m\omega y^2/2\hbar} = \exp\left[-\tfrac{m\omega}{2\hbar}(2x^2 + y^2)\right]$</div>
-        <div class="ln"><b>(A)</b> (book: A ✓)</div>
+        <div class="ln">The frequencies are $\omega_x = 2\omega$ and $\omega_y = \omega$, so $E = (2n_x + 1)\hbar\omega + (n_y + \tfrac12)\hbar\omega = (2n_x + n_y + \tfrac32)\hbar\omega$.</div>
+        <div class="ln">For $E = \tfrac52\hbar\omega$ we need $2n_x + n_y = 1$, so $n_x = 0$ and $n_y = 1$.</div>
+        <div class="ln">The value $n_y = 1$ gives a factor $H_1 \propto y$, and the Gaussians combine to $e^{-m(2\omega)x^2/2\hbar}e^{-m\omega y^2/2\hbar} = \exp\left[-\tfrac{m\omega}{2\hbar}(2x^2 + y^2)\right]$.</div>
+        <div class="ln">The answer is therefore option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">A linear term shifts all levels by $-a^2/2m\omega^2$; level differences stay $\hbar\omega$. $V = \frac12m\omega^2(4x^2 + y^2)$: $\omega_x = 2\omega$, and its Gaussian is $e^{-m\omega x^2/\hbar}$.</div>
+    <div class="remember">A linear term shifts every level by $-a^2/2m\omega^2$, so level differences stay $\hbar\omega$; for $V = \frac12m\omega^2(4x^2 + y^2)$, $\omega_x = 2\omega$ and the $x$ Gaussian is $e^{-m\omega x^2/\hbar}$.</div>
   </section>
 
   <!-- STEP 17 -->
   <section class="step" data-title="Exam lens: ⟨x⟩ and Δx">
-    <h2>Step 17 · Exam lens II: $\langle x\rangle$ and $\Delta x$ in a mixture</h2>
-    <div class="idea">Write $x$ with ladders and keep only the terms that connect the rungs present.</div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part C, Q59</span>
-      $\Delta x$ in the state $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$ is: <br>
+    <h2>Step 17 · Exam lens II: $\langle x\rangle$ and $\Delta x$ in a superposition</h2>
+    <div class="idea">Write $x$ with ladder operators and keep only the terms that connect the levels present in the state.</div>
+    <div class="try"><span class="tagline">✍️ December 2012, Part C, Q59</span>
+      The uncertainty $\Delta x$ of a harmonic oscillator in the state $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$ is: <br>
       (A) $\sqrt{\hbar/2m\omega}$ &nbsp; (B) $\sqrt{\hbar/m\omega}$ &nbsp; (C) $\sqrt{2\hbar/m\omega}$ &nbsp; (D) $\sqrt{\hbar/4m\omega}$
       <div class="walk">
-        <div class="ln">Write $\ell^2 = \hbar/2m\omega$. Step 12: $\ \langle x\rangle = 2\cdot\tfrac12\cdot\ell = \ell$</div>
-        <div class="ln">$\langle x^2\rangle = \ell^2\langle(a + a^\dagger)^2\rangle$. The diagonal part: $\tfrac12(2\cdot0 + 1) + \tfrac12(2\cdot1 + 1) = \tfrac12 + \tfrac32 = 2$</div>
-        <div class="ln">The $a^2$, $(a^\dagger)^2$ parts need rungs 2 apart: none here. So $\langle x^2\rangle = 2\ell^2$</div>
-        <div class="ln">$(\Delta x)^2 = 2\ell^2 - \ell^2 = \ell^2$, so $\Delta x = \sqrt{\hbar/2m\omega}$. <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">Write $\ell^2 = \hbar/2m\omega$. By step 12, $\langle x\rangle = 2\cdot\tfrac12\cdot\ell = \ell$.</div>
+        <div class="ln">Next, $\langle x^2\rangle = \ell^2\langle(a + a^\dagger)^2\rangle$, and the diagonal part is $\tfrac12(2\cdot0 + 1) + \tfrac12(2\cdot1 + 1) = \tfrac12 + \tfrac32 = 2$.</div>
+        <div class="ln">The terms $a^2$ and $(a^\dagger)^2$ need levels two apart, and there are none here, so $\langle x^2\rangle = 2\ell^2$.</div>
+        <div class="ln">Hence $(\Delta x)^2 = 2\ell^2 - \ell^2 = \ell^2$, so $\Delta x = \sqrt{\hbar/2m\omega}$, which is option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014, Part C, Q59</span>
-      $|\psi\rangle = c_0|0\rangle + c_1|1\rangle$ with real $c_0^2 + c_1^2 = 1$. For what $c_0$ is $\langle x\rangle$ largest, and what is that value? <br>
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q59</span>
+      An oscillator is in the state $|\psi\rangle = c_0|0\rangle + c_1|1\rangle$, with real coefficients satisfying $c_0^2 + c_1^2 = 1$. For what value of $c_0$ is $\langle x\rangle$ largest, and what is that largest value? <br>
       (A) $\sqrt{\hbar/m\omega}$, $c_0 = \tfrac{1}{\sqrt2}$ &nbsp; (B) $\sqrt{\hbar/2m\omega}$, $c_0 = \tfrac12$ &nbsp; (C) $\sqrt{\hbar/2m\omega}$, $c_0 = \tfrac{1}{\sqrt2}$ &nbsp; (D) $\sqrt{\hbar/m\omega}$, $c_0 = \tfrac12$
-      <div class="hint">$(c_0 - c_1)^2 \ge 0$ gives $2c_0c_1 \le c_0^2 + c_1^2$.</div>
+      <div class="hint">The inequality $(c_0 - c_1)^2 \ge 0$ gives $2c_0c_1 \le c_0^2 + c_1^2$.</div>
       <div class="walk">
-        <div class="ln">$\langle x\rangle = 2c_0c_1\sqrt{\hbar/2m\omega}$</div>
-        <div class="ln">$2c_0c_1 \le c_0^2 + c_1^2 = 1$, with equality when $c_0 = c_1 = \tfrac{1}{\sqrt2}$</div>
-        <div class="ln">Largest $\langle x\rangle = \sqrt{\hbar/2m\omega}$ at $c_0 = \tfrac{1}{\sqrt2}$. <b>(C)</b> (book: C ✓)</div>
+        <div class="ln">The mean position is $\langle x\rangle = 2c_0c_1\sqrt{\hbar/2m\omega}$.</div>
+        <div class="ln">Since $2c_0c_1 \le c_0^2 + c_1^2 = 1$, with equality when $c_0 = c_1 = \tfrac{1}{\sqrt2}$, the factor is at most 1.</div>
+        <div class="ln">The largest value is $\langle x\rangle = \sqrt{\hbar/2m\omega}$, at $c_0 = \tfrac{1}{\sqrt2}$, which is option <b>(C)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">🔎 Spot the book's slip: June 2013, Part B, Q37</span>
-      $|\psi\rangle = b_1|0\rangle + b_2|1\rangle$, normalised, real $b$'s. $\langle x\rangle$ is a <b>minimum</b> when: (A) $b_2 = 0$ ($b_1 = 1$) &nbsp; (B) $b_2 = b_1/\sqrt2$ &nbsp; (C) $b_2 = b_1/2$ &nbsp; (D) $b_2 = b_1$
+    <div class="try"><span class="tagline">✍️ June 2013, Part B, Q37 (a slip in the book)</span>
+      An oscillator is in the normalised state $|\psi\rangle = b_1|0\rangle + b_2|1\rangle$, with real coefficients. The expectation value $\langle x\rangle$ is a <b>minimum</b> when: (A) $b_2 = 0$ ($b_1 = 1$); (B) $b_2 = b_1/\sqrt2$; (C) $b_2 = b_1/2$; (D) $b_2 = b_1$.
       <div class="walk">
-        <div class="ln">$\langle x\rangle = 2b_1b_2\sqrt{\hbar/2m\omega}$. Evaluate $2b_1b_2$ for each option:</div>
-        <div class="ln">(A) $0$. &nbsp; (B) $b_1^2 = \tfrac23$, so $2b_1b_2 = \sqrt2\cdot\tfrac23 = 0.94$. &nbsp; (C) $b_1^2 = \tfrac45$, so $2b_1b_2 = \tfrac45$. &nbsp; (D) $1$.</div>
-        <div class="ln">As printed ("minimum"), the answer is <b>(A)</b>. (D) is the <i>maximum</i>.</div>
-        <div class="ln">The book says (D), but its working includes $b_1^2\langle0|x|0\rangle + b_2^2\langle1|x|1\rangle$ as if they were non-zero. Both are 0. Most likely the paper meant "maximum", which makes (D) right. Know both readings.</div>
+        <div class="ln">The mean position is $\langle x\rangle = 2b_1b_2\sqrt{\hbar/2m\omega}$, so evaluate $2b_1b_2$ for each option.</div>
+        <div class="ln">Option (A) gives $0$. Option (B) has $b_1^2 = \tfrac23$, so $2b_1b_2 = \sqrt2\cdot\tfrac23 = 0.94$. Option (C) has $b_1^2 = \tfrac45$, so $2b_1b_2 = \tfrac45$. Option (D) gives $1$.</div>
+        <div class="ln">As printed ("minimum"), the answer is therefore <b>(A)</b>; option (D) gives the <i>maximum</i>.</div>
+        <div class="ln">The book gives (D), but its working treats $b_1^2\langle0|x|0\rangle + b_2^2\langle1|x|1\rangle$ as if these terms were non-zero, whereas both are 0. Most likely the paper intended "maximum", for which (D) is correct. Be prepared for both readings.</div>
       </div>
     </div>
-    <div class="remember">$c_0|0\rangle + c_1|1\rangle$: $\langle x\rangle = 2c_0c_1\sqrt{\hbar/2m\omega}$, largest ($\sqrt{\hbar/2m\omega}$) at $c_0 = c_1 = 1/\sqrt2$, where also $\Delta x = \sqrt{\hbar/2m\omega}$.</div>
+    <div class="remember">For $c_0|0\rangle + c_1|1\rangle$, $\langle x\rangle = 2c_0c_1\sqrt{\hbar/2m\omega}$, which is largest, equal to $\sqrt{\hbar/2m\omega}$, at $c_0 = c_1 = 1/\sqrt2$, where also $\Delta x = \sqrt{\hbar/2m\omega}$.</div>
   </section>
 
   <!-- STEP 18 -->
   <section class="step" data-title="Practice set">
     <h2>Step 18 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $E_3$ in units of $\hbar\omega$? &nbsp; (2) How many nodes does $\psi_5$ have? &nbsp; (3) $a^\dagger a|4\rangle$?
+      (1) Give $E_3$ in units of $\hbar\omega$. <br>
+      (2) How many nodes does $\psi_5$ have? <br>
+      (3) Evaluate $a^\dagger a|4\rangle$.
       <div class="walk">
-        <div class="ln">(1) $\tfrac72$ &nbsp; (2) 5 &nbsp; (3) $4|4\rangle$</div>
+        <div class="ln">(1) $E_3 = \tfrac72\hbar\omega$. (2) It has 5 nodes. (3) $a^\dagger a|4\rangle = 4|4\rangle$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (4) $\langle2|x^2|2\rangle$ in units of $\hbar/2m\omega$? <br>
-      (5) 3-D isotropic oscillator: degeneracy of $E = \tfrac72\hbar\omega$? <br>
-      (6) $|\psi\rangle = \tfrac{1}{\sqrt2}(|1\rangle + |2\rangle)$: $\langle x\rangle$?
+      (4) Find $\langle2|x^2|2\rangle$ in units of $\hbar/2m\omega$. <br>
+      (5) Find the degeneracy of the level $E = \tfrac72\hbar\omega$ of a three-dimensional isotropic oscillator. <br>
+      (6) Find $\langle x\rangle$ in the state $|\psi\rangle = \tfrac{1}{\sqrt2}(|1\rangle + |2\rangle)$.
       <div class="walk">
-        <div class="ln">(4) $2\cdot2 + 1 = 5$</div>
-        <div class="ln">(5) $N + \tfrac32 = \tfrac72$, so $N = 2$: $\ \tfrac12\cdot3\cdot4 = 6$</div>
-        <div class="ln">(6) $\langle1|x|2\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\sqrt2$. $\ \langle x\rangle = 2\cdot\tfrac12\cdot\sqrt2\sqrt{\tfrac{\hbar}{2m\omega}} = \sqrt{\tfrac{\hbar}{m\omega}}$</div>
+        <div class="ln">(4) The value is $2\cdot2 + 1 = 5$.</div>
+        <div class="ln">(5) From $N + \tfrac32 = \tfrac72$, $N = 2$, so the degeneracy is $\tfrac12\cdot3\cdot4 = 6$.</div>
+        <div class="ln">(6) The element is $\langle1|x|2\rangle = \sqrt{\tfrac{\hbar}{2m\omega}}\sqrt2$, so $\langle x\rangle = 2\cdot\tfrac12\cdot\sqrt2\sqrt{\tfrac{\hbar}{2m\omega}} = \sqrt{\tfrac{\hbar}{m\omega}}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (7) The "half oscillator": $V = \tfrac12m\omega^2x^2$ for $x &gt; 0$ and $V = \infty$ for $x &lt; 0$. Its energies? <br>
-      (8) In the ground state, what is the probability of finding the particle <b>outside</b> the classical turning points? (Use $\text{erf}(1) = 0.8427$.)
-      <div class="hint">(7) $\psi$ must vanish at $x = 0$. Which full-oscillator states already do? (8) Classically, $E = \tfrac12\hbar\omega$ reaches $\tfrac12m\omega^2x_t^2 = \tfrac12\hbar\omega$.</div>
+      (7) The "half oscillator" has $V = \tfrac12m\omega^2x^2$ for $x &gt; 0$ and $V = \infty$ for $x &lt; 0$. Find its energy levels. <br>
+      (8) For the ordinary oscillator in its ground state, find the probability of finding the particle <b>outside</b> the classical turning points. (Use $\text{erf}(1) = 0.8427$.)
+      <div class="hint">For (7), the wave function must vanish at $x = 0$; which states of the full oscillator already do? For (8), a classical particle with $E = \tfrac12\hbar\omega$ turns where $\tfrac12m\omega^2x_t^2 = \tfrac12\hbar\omega$.</div>
       <div class="walk">
-        <div class="ln">(7) The odd states ($n = 1, 3, 5, \dots$) vanish at 0 and solve the equation for $x &gt; 0$. So $E = \tfrac32, \tfrac72, \tfrac{11}{2}, \dots\ \hbar\omega$, spaced by $2\hbar\omega$.</div>
-        <div class="ln">(8) Turning point: $x_t^2 = \hbar/m\omega$, so $x_t = x_0$</div>
-        <div class="ln">$|\psi_0|^2 = \dfrac{1}{\sqrt\pi\,x_0}e^{-x^2/x_0^2}$. Let $u = x/x_0$: $\ P(|x| &gt; x_0) = \dfrac{2}{\sqrt\pi}\displaystyle\int_1^\infty e^{-u^2}du = 1 - \text{erf}(1)$</div>
-        <div class="ln">$= 1 - 0.8427 = 0.157$: about 16% of the time the particle is where classical physics forbids it. This is the seed of tunnelling (lesson 4.04).</div>
+        <div class="ln">(7) The odd states ($n = 1, 3, 5, \dots$) vanish at 0 and solve the equation for $x &gt; 0$, so $E = \tfrac32, \tfrac72, \tfrac{11}{2}, \dots\ \hbar\omega$, spaced by $2\hbar\omega$.</div>
+        <div class="ln">(8) The turning point satisfies $x_t^2 = \hbar/m\omega$, so $x_t = x_0$.</div>
+        <div class="ln">The density is $|\psi_0|^2 = \dfrac{1}{\sqrt\pi\,x_0}e^{-x^2/x_0^2}$. With $u = x/x_0$, $P(|x| &gt; x_0) = \dfrac{2}{\sqrt\pi}\displaystyle\int_1^\infty e^{-u^2}du = 1 - \text{erf}(1)$.</div>
+        <div class="ln">Numerically, $P = 1 - 0.8427 = 0.157$: about 16% of the time the particle is found where classical physics forbids it. This is the origin of tunnelling (lesson 4.04).</div>
       </div>
     </div>
   </section>
@@ -495,29 +497,29 @@
   <!-- STEP 19 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 19 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>Why does the oscillator describe small vibrations of almost anything?</li>
-      <li>How do $a$ and $a^\dagger$ prove the levels are equally spaced, and why must there be a lowest rung?</li>
-      <li>Why does a mix of $|0\rangle$ and $|1\rangle$ have a non-zero, oscillating $\langle x\rangle$, while $|0\rangle$ alone doesn't?</li>
+      <li>Why does the harmonic oscillator describe the small vibrations of almost any system?</li>
+      <li>How do $a$ and $a^\dagger$ prove that the levels are equally spaced, and why must there be a lowest level?</li>
+      <li>Why does a superposition of $|0\rangle$ and $|1\rangle$ have a non-zero, oscillating $\langle x\rangle$, while $|0\rangle$ alone does not?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. Near a minimum, $V'(x_0) = 0$, so the first non-constant Taylor term is $\tfrac12V''(x_0)(x - x_0)^2$: a parabola with $\omega = \sqrt{V''/m}$.</div>
-        <div class="ln">2. $[N, a^\dagger] = a^\dagger$, so $a^\dagger$ raises $N$ by exactly 1 and the energy by exactly $\hbar\omega$. Going down, $\langle n|a^\dagger a|n\rangle = n \ge 0$ can't go negative, so the ladder must end at a state with $a|0\rangle = 0$, which has energy $\tfrac12\hbar\omega$.</div>
-        <div class="ln">3. $x \propto a + a^\dagger$ only connects neighbouring rungs. $|0\rangle$ alone has no neighbour to connect to. The cross term $c_0^*c_1$ carries the phase $e^{-i\omega t}$, so $\langle x\rangle$ swings at $\omega$.</div>
+        <div class="ln">1. Near a minimum $V'(x_0) = 0$, so the first non-constant term of the Taylor series is $\tfrac12V''(x_0)(x - x_0)^2$, a parabola with $\omega = \sqrt{V''/m}$.</div>
+        <div class="ln">2. Since $[N, a^\dagger] = a^\dagger$, the operator $a^\dagger$ raises $N$ by exactly 1 and the energy by exactly $\hbar\omega$. Going down, $\langle n|a^\dagger a|n\rangle = n \ge 0$ cannot become negative, so the ladder must end at a state with $a|0\rangle = 0$, whose energy is $\tfrac12\hbar\omega$.</div>
+        <div class="ln">3. Since $x \propto a + a^\dagger$, it connects only neighbouring levels, and $|0\rangle$ alone has no neighbour to connect to. In the superposition, the cross term $c_0^*c_1$ carries the phase $e^{-i\omega t}$, so $\langle x\rangle$ oscillates at $\omega$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: ladder operators, matrix elements of $x$, ⟨x⟩ in a mixture, the shifted oscillator, 2-D/3-D degeneracy).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on ladder operators, matrix elements of $x$, $\langle x\rangle$ in a superposition, the shifted oscillator and degeneracy in two and three dimensions.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 4.03 complete</h2>
-    <p>You can now find $\omega$ near any minimum, use $a$ and $a^\dagger$ to get energies, wave functions, $\langle x^2\rangle$ and matrix elements without integrals, follow a mixture in time, and handle shifted and multi-dimensional oscillators. To lock it in:</p>
+    <h2>Lesson 4.03 complete</h2>
+    <p>You can now find $\omega$ near any minimum, use $a$ and $a^\dagger$ to obtain energies, wave functions, $\langle x^2\rangle$ and matrix elements without integrals, follow a superposition in time, and handle shifted and multi-dimensional oscillators. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo Dec 2012 Q59 (step 17) from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve December 2012, Part C, Q59 (step 17) again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['qm-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

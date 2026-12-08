@@ -1290,14 +1290,14 @@
       let k = n0, P = 1, zero = false;
       for (let i = ops.length - 1; i >= 0; i--) {
         const o = ops[i];
-        if (o === "a" && k === 0) { steps.push(`$a|0\\rangle = 0$, so everything is $0$`); zero = true; break; }
+        if (o === "a" && k === 0) { steps.push(`Since $a|0\\rangle = 0$, the whole expression vanishes.`); zero = true; break; }
         const f = o === "a" ? k : k + 1, k2 = o === "a" ? k - 1 : k + 1;
         P *= f;
-        steps.push(`$${opS(o)}|${k}\\rangle = ${rootS(f)}|${k2}\\rangle$${i > 0 ? `. So far: $${P === 1 ? "" : sqrtF(P)}|${k2}\\rangle$` : ""}`);
+        steps.push(`Applying the next operator gives $${opS(o)}|${k}\\rangle = ${rootS(f)}|${k2}\\rangle$${i > 0 ? `, so the state so far is $${P === 1 ? "" : sqrtF(P)}|${k2}\\rangle$` : ""}.`);
         k = k2;
       }
-      return { prompt: `Simplify $${ops.map(opS).join("")}|${n0}\\rangle$. (Act from the right.)`, steps: [
-        `$a^\\dagger|n\\rangle = \\sqrt{n + 1}|n + 1\\rangle$, $\\ a|n\\rangle = \\sqrt n|n - 1\\rangle$`, ...steps,
+      return { prompt: `Simplify $${ops.map(opS).join("")}|${n0}\\rangle$ for the harmonic oscillator, applying the operators from right to left.`, steps: [
+        `The ladder rules are $a^\\dagger|n\\rangle = \\sqrt{n + 1}|n + 1\\rangle$ and $a|n\\rangle = \\sqrt n|n - 1\\rangle$.`, ...steps,
         `Answer: ${zero ? "$0$" : `$${P === 1 ? "" : sqrtF(P)}|${k}\\rangle$`}`] };
     } },
     qxmatrix: { lesson: "qm-03", name: "Matrix elements of x and x²", make() {
@@ -1305,38 +1305,38 @@
       const m = sq ? pick([n, n + 2, n + 2, Math.max(n - 2, 0), n + 1]) : pick([n + 1, n + 1, Math.max(n - 1, 0), n + 2]);
       let val, why;
       if (!sq) {
-        if (m === n + 1) { val = rootS(n + 1) || "1"; why = `only $a^\\dagger$ goes up one: $a^\\dagger|${n}\\rangle = ${rootS(n + 1)}|${n + 1}\\rangle$`; }
-        else if (m === n - 1) { val = rootS(n) || "1"; why = `only $a$ goes down one: $a|${n}\\rangle = ${rootS(n)}|${n - 1}\\rangle$`; }
-        else { val = "0"; why = `$a$ and $a^\\dagger$ change the rung by exactly one, and $|${m}\\rangle$ is ${Math.abs(m - n)} rung${Math.abs(m - n) === 1 ? "" : "s"} away`; }
-      } else if (m === n) { val = `${2 * n + 1}`; why = `$\\langle ${n}|aa^\\dagger|${n}\\rangle + \\langle ${n}|a^\\dagger a|${n}\\rangle = (${n} + 1) + ${n} = ${2 * n + 1}$`; }
-      else if (m === n + 2) { const f = (n + 1) * (n + 2); val = sqrtF(f); why = `only $(a^\\dagger)^2$: $\\ (a^\\dagger)^2|${n}\\rangle = ${rt1(n + 1)}\\cdot${rt1(n + 2)}\\,|${n + 2}\\rangle = ${sqrtF(f)}\\,|${n + 2}\\rangle$`; }
-      else if (m === n - 2) { const f = n * (n - 1); val = sqrtF(f); why = `only $a^2$: $\\ a^2|${n}\\rangle = ${rt1(n)}\\cdot${rt1(n - 1)}\\,|${n - 2}\\rangle = ${sqrtF(f)}\\,|${n - 2}\\rangle$`; }
-      else { val = "0"; why = `$(a + a^\\dagger)^2$ changes the rung by 0 or 2, and $|${m}\\rangle$ is ${Math.abs(m - n)} rung${Math.abs(m - n) === 1 ? "" : "s"} away`; }
+        if (m === n + 1) { val = rootS(n + 1) || "1"; why = `Only $a^\\dagger$ raises the level by one, and $a^\\dagger|${n}\\rangle = ${rootS(n + 1)}|${n + 1}\\rangle$.`; }
+        else if (m === n - 1) { val = rootS(n) || "1"; why = `Only $a$ lowers the level by one, and $a|${n}\\rangle = ${rootS(n)}|${n - 1}\\rangle$.`; }
+        else { val = "0"; why = `The operators $a$ and $a^\\dagger$ change the level by exactly one, but $|${m}\\rangle$ is ${Math.abs(m - n)} level${Math.abs(m - n) === 1 ? "" : "s"} away.`; }
+      } else if (m === n) { val = `${2 * n + 1}`; why = `Only the terms $aa^\\dagger$ and $a^\\dagger a$ contribute: $\\langle ${n}|aa^\\dagger|${n}\\rangle + \\langle ${n}|a^\\dagger a|${n}\\rangle = (${n} + 1) + ${n} = ${2 * n + 1}$.`; }
+      else if (m === n + 2) { const f = (n + 1) * (n + 2); val = sqrtF(f); why = `Only $(a^\\dagger)^2$ contributes: $(a^\\dagger)^2|${n}\\rangle = ${rt1(n + 1)}\\cdot${rt1(n + 2)}\\,|${n + 2}\\rangle = ${sqrtF(f)}\\,|${n + 2}\\rangle$.`; }
+      else if (m === n - 2) { const f = n * (n - 1); val = sqrtF(f); why = `Only $a^2$ contributes: $a^2|${n}\\rangle = ${rt1(n)}\\cdot${rt1(n - 1)}\\,|${n - 2}\\rangle = ${sqrtF(f)}\\,|${n - 2}\\rangle$.`; }
+      else { val = "0"; why = `The operator $(a + a^\\dagger)^2$ changes the level by 0 or 2, but $|${m}\\rangle$ is ${Math.abs(m - n)} level${Math.abs(m - n) === 1 ? "" : "s"} away.`; }
       const unit = sq ? "\\ell^2" : "\\ell";
-      return { prompt: `Oscillator: find $\\langle ${m}|x${sq ? "^2" : ""}|${n}\\rangle$ in units of $${unit}$, where $\\ell = \\sqrt{\\hbar/2m\\omega}$.`, steps: [
-        sq ? `$x^2 = \\ell^2(a + a^\\dagger)^2 = \\ell^2\\left(a^2 + aa^\\dagger + a^\\dagger a + (a^\\dagger)^2\\right)$` : `$x = \\ell(a + a^\\dagger)$`,
-        why[0] === "$" ? `In $\\langle ${m}|\\cdots|${n}\\rangle$: ${why}` : `${why[0].toUpperCase()}${why.slice(1)}`,
+      return { prompt: `For the harmonic oscillator, find the matrix element $\\langle ${m}|x${sq ? "^2" : ""}|${n}\\rangle$ in units of $${unit}$, where $\\ell = \\sqrt{\\hbar/2m\\omega}$.`, steps: [
+        sq ? `In ladder form, $x^2 = \\ell^2(a + a^\\dagger)^2 = \\ell^2\\left(a^2 + aa^\\dagger + a^\\dagger a + (a^\\dagger)^2\\right)$.` : `In ladder form, $x = \\ell(a + a^\\dagger)$.`,
+        why,
         `Answer: $\\langle ${m}|x${sq ? "^2" : ""}|${n}\\rangle = ${val === "0" ? "0" : `${val === "1" ? "" : val}${unit}`}$`] };
     } },
     qhoexp: { lesson: "qm-03", name: "⟨x⟩ in an oscillator mixture", make() {
       const n = R(0, 2); let p, q; do { p = R(1, 4); q = R(1, 4); } while (gcd(p, q) !== 1);
       const S = p * p + q * q, r = n + 1, c = fr(2 * p * q, S), A = cSq(c, r);
-      return { prompt: `$|\\psi\\rangle \\propto ${p === 1 ? "" : p}|${n}\\rangle + ${q === 1 ? "" : q}|${n + 1}\\rangle$ (oscillator). Find $\\langle x\\rangle$ at $t = 0$ in units of $\\ell = \\sqrt{\\hbar/2m\\omega}$, then $\\langle x\\rangle(t)$.`, steps: [
-        `Normalise: $${p}^2 + ${q}^2 = ${S}$, so $c_{${n}} = \\dfrac{${p}}{${rt1(S)}}$, $c_{${n + 1}} = \\dfrac{${q}}{${rt1(S)}}$`,
-        `Only the cross terms survive: $\\langle x\\rangle = 2c_{${n}}c_{${n + 1}}\\langle ${n}|x|${n + 1}\\rangle$`,
-        `$\\langle ${n}|x|${n + 1}\\rangle = ${r === 1 ? "\\ell" : `\\ell\\sqrt{${r}}`}$`,
-        `$\\langle x\\rangle = 2\\cdot\\dfrac{${p}\\cdot${q}}{${S}}${r === 1 ? "" : `\\sqrt{${r}}`}\\,\\ell = ${A}\\,\\ell$`,
-        `The cross term carries $e^{-i\\omega t}$ (neighbouring rungs differ by $\\hbar\\omega$)`,
+      return { prompt: `A harmonic oscillator is in the state $|\\psi\\rangle \\propto ${p === 1 ? "" : p}|${n}\\rangle + ${q === 1 ? "" : q}|${n + 1}\\rangle$. Find $\\langle x\\rangle$ at $t = 0$ in units of $\\ell = \\sqrt{\\hbar/2m\\omega}$, and then find $\\langle x\\rangle(t)$.`, steps: [
+        `To normalise, note that $${p}^2 + ${q}^2 = ${S}$, so $c_{${n}} = \\dfrac{${p}}{${rt1(S)}}$ and $c_{${n + 1}} = \\dfrac{${q}}{${rt1(S)}}$.`,
+        `Only the cross terms survive, so $\\langle x\\rangle = 2c_{${n}}c_{${n + 1}}\\langle ${n}|x|${n + 1}\\rangle$.`,
+        `The matrix element is $\\langle ${n}|x|${n + 1}\\rangle = ${r === 1 ? "\\ell" : `\\ell\\sqrt{${r}}`}$.`,
+        `Hence $\\langle x\\rangle = 2\\cdot\\dfrac{${p}\\cdot${q}}{${S}}${r === 1 ? "" : `\\sqrt{${r}}`}\\,\\ell = ${A}\\,\\ell$.`,
+        `The cross term carries the factor $e^{-i\\omega t}$, because neighbouring levels differ by $\\hbar\\omega$.`,
         `Answer: $\\langle x\\rangle = ${A}\\,\\ell$ at $t = 0$, and $\\langle x\\rangle(t) = ${A}\\,\\ell\\cos\\omega t$`] };
     } },
     qshift: { lesson: "qm-03", name: "Oscillator with a linear term", make() {
       const w = R(1, 3), a = R(1, 6), n = R(0, 2), sign = pick(["-", "+"]);
       const s = fr(a, w * w), dE = fr(a * a, 2 * w * w), En = fr((2 * n + 1) * w * w * w - a * a, 2 * w * w);
-      return { prompt: `Units with $m = \\hbar = 1$. $V = \\tfrac12\\omega^2x^2 ${sign} ax$ with $\\omega = ${w}$ and $a = ${a}$. Find the centre of the shifted well and $E_{${n}}$.`, steps: [
-        `Complete the square: $\\tfrac12\\omega^2x^2 ${sign} ax = \\tfrac12\\omega^2\\left(x ${sign === "-" ? "-" : "+"} \\dfrac{a}{\\omega^2}\\right)^2 - \\dfrac{a^2}{2\\omega^2}$`,
-        `Centre at $x = ${sign === "-" ? "" : "-"}\\dfrac{a}{\\omega^2} = ${sign === "-" ? "" : "-"}${frS(s)}$`,
-        `Shift: $-\\dfrac{a^2}{2\\omega^2} = -\\dfrac{${a * a}}{${2 * w * w}}${gcd(a * a, 2 * w * w) === 1 ? "" : ` = -${frS(dE)}`}$ (the same for every level, whatever the sign of $a$)`,
-        `$E_{${n}} = (${n} + \\tfrac12)\\cdot${w} - ${frS(dE)} = ${frS(fr((2 * n + 1) * w, 2))} - ${frS(dE)}$`,
+      return { prompt: `Work in units with $m = \\hbar = 1$. A particle moves in the potential $V = \\tfrac12\\omega^2x^2 ${sign} ax$ with $\\omega = ${w}$ and $a = ${a}$. Find the centre of the shifted well and $E_{${n}}$, the energy of level $n = ${n}$.`, steps: [
+        `Completing the square gives $\\tfrac12\\omega^2x^2 ${sign} ax = \\tfrac12\\omega^2\\left(x ${sign === "-" ? "-" : "+"} \\dfrac{a}{\\omega^2}\\right)^2 - \\dfrac{a^2}{2\\omega^2}$.`,
+        `The centre is therefore at $x = ${sign === "-" ? "" : "-"}\\dfrac{a}{\\omega^2} = ${sign === "-" ? "" : "-"}${frS(s)}$.`,
+        `The energy shift is $-\\dfrac{a^2}{2\\omega^2} = -\\dfrac{${a * a}}{${2 * w * w}}${gcd(a * a, 2 * w * w) === 1 ? "" : ` = -${frS(dE)}`}$, the same for every level, whatever the sign of $a$.`,
+        `Hence $E_{${n}} = (${n} + \\tfrac12)\\cdot${w} - ${frS(dE)} = ${frS(fr((2 * n + 1) * w, 2))} - ${frS(dE)}$.`,
         `Answer: centre $${sign === "-" ? "" : "-"}${frS(s)}$; $\\ E_{${n}} = ${frS(En)}$`] };
     } },
     qhodeg: { lesson: "qm-03", name: "2-D / 3-D oscillator degeneracy", make() {
@@ -1344,11 +1344,11 @@
       const types = {}; const walk = (pre, left) => { if (pre.length === d - 1) { const t = [...pre, left].sort((x, y) => y - x).join(","); types[t] = (types[t] || 0) + 1; return; } for (let v = 0; v <= left; v++) walk([...pre, v], left - v); };
       walk([], N);
       const keys = Object.keys(types).sort((x, y) => +y.split(",")[0] - +x.split(",")[0]), deg = d === 2 ? N + 1 : ((N + 1) * (N + 2)) / 2;
-      return { prompt: `An isotropic ${d}-D oscillator has energy $E = ${frS(fr(E2, 2))}\\hbar\\omega$. Which $N$ is this, and how degenerate is it?`, steps: [
-        `$E = (N + ${d === 2 ? "1" : "\\tfrac32"})\\hbar\\omega$, so $N = ${frS(fr(E2, 2))} - ${d === 2 ? "1" : "\\tfrac32"} = ${N}$`,
-        `Ways to share $N = ${N}$ among ${d} directions:`,
-        ...keys.map((k) => `$(${k})$ type: $${types[k]}$ ordering${types[k] === 1 ? "" : "s"}`),
-        `Check: ${d === 2 ? `$N + 1 = ${N + 1}$` : `$\\tfrac12(N + 1)(N + 2) = \\tfrac12\\cdot${N + 1}\\cdot${N + 2} = ${deg}$`}`,
+      return { prompt: `An isotropic ${d}-D oscillator has energy $E = ${frS(fr(E2, 2))}\\hbar\\omega$. Find the value of $N = ${d === 2 ? "n_x + n_y" : "n_x + n_y + n_z"}$ for this level, and find its degeneracy.`, steps: [
+        `The energy is $E = (N + ${d === 2 ? "1" : "\\tfrac32"})\\hbar\\omega$, so $N = ${frS(fr(E2, 2))} - ${d === 2 ? "1" : "\\tfrac32"} = ${N}$.`,
+        `Next, list the ways of sharing $N = ${N}$ among the ${d} directions.`,
+        ...keys.map((k) => `States of the $(${k})$ type: $${types[k]}$ ordering${types[k] === 1 ? "" : "s"}.`),
+        `As a check, ${d === 2 ? `$N + 1 = ${N + 1}$` : `$\\tfrac12(N + 1)(N + 2) = \\tfrac12\\cdot${N + 1}\\cdot${N + 2} = ${deg}$`}, in agreement.`,
         `Answer: $N = ${N}$, $${deg}$-fold degenerate`] };
     } },
   });
