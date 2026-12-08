@@ -32,4 +32,4 @@ Status marks as in `math-methods.md`: ✅ read from the page image, solved, chec
 | 2026 P2 | 16 | 05 | Capacitance between plates changing with time | — | 🔎 | | |
 | 2026 P2 | 17 | 04 | Disk collides and rotates about a point: change in angular quantities | — | 🔎 | | |
 
-Note: none of the ten papers has a pure friction, incline or pulley question. JEE Main is where those live (NTA publishes JEE Main papers separately).
+Note: none of the ten papers has a pure friction, incline or pulley question. JEE Main is where those live: see `jee-main.md` (20 official NTA papers, 2025–2026).
