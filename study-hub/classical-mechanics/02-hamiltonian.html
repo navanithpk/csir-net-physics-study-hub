@@ -28,344 +28,344 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>Hamiltonian mechanics &amp; phase space</h1>
-  <p class="meta">Module 2 · Lesson 02 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <h1>Hamiltonian mechanics and phase space</h1>
+  <p class="meta">Module 2 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ Same physics, a better map</h2>
-    <p>In 1833 William Rowan Hamilton, aged 28, rewrote Lagrange's mechanics. Lagrange uses position and velocity, $(q, \dot q)$. Hamilton swapped the velocity for the <b>momentum</b>, $(q, p)$.</p>
-    <p>That looks like a small change. It isn't:</p>
-    <div class="idea">• One 2nd-order equation becomes <b>two 1st-order equations</b>, one for $\dot q$ and one for $\dot p$. <br>• The state of a system becomes <b>a single point</b> in the $(q, p)$ plane, called <b>phase space</b>. <br>• Its motion becomes a curve you can draw.</div>
-    <p>🔗 Quantum mechanics is built on the Hamiltonian. $\hat H\psi = E\psi$ is Hamilton's $H$ with $p \to -i\hbar\,\partial_x$. Statistical mechanics counts points in phase space.</p>
+    <h2>The same physics, drawn on a better map</h2>
+    <p>In 1833 William Rowan Hamilton, then aged 28, reformulated Lagrange's mechanics. Lagrange describes a system by its positions and velocities, $(q, \dot q)$. Hamilton replaced the velocity by the <b>momentum</b>, using $(q, p)$.</p>
+    <p>This looks like a small change, but it has large consequences:</p>
+    <div class="idea">• One second-order equation becomes <b>two first-order equations</b>, one for $\dot q$ and one for $\dot p$. <br>• The state of a system becomes <b>a single point</b> in the $(q, p)$ plane, which is called <b>phase space</b>. <br>• The motion of the system becomes a curve that you can draw.</div>
+    <p>🔗 Quantum mechanics is built on the Hamiltonian: the equation $\hat H\psi = E\psi$ uses Hamilton's $H$ with $p$ replaced by $-i\hbar\,\partial_x$. Statistical mechanics counts points in phase space.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="Momentum, and solving for q-dot">
-    <h2>Step 2 · First job: find $p$, then solve for $\dot q$</h2>
-    <div class="idea">The momentum is $p = \dfrac{\partial L}{\partial\dot q}$ (lesson 2.01). <br>Before anything else, turn this around: write $\dot q$ in terms of $q$ and $p$.</div>
-    <div class="example"><span class="tagline">Worked example: $L = \tfrac12m\left(\dot r^2 + r^2\dot\theta^2\right) - V(r)$</span>
+    <h2>Step 2 · The first task: find $p$, then solve for $\dot q$</h2>
+    <div class="idea">The momentum is $p = \dfrac{\partial L}{\partial\dot q}$ (lesson 2.01). <br>Before doing anything else, invert this relation: write $\dot q$ in terms of $q$ and $p$.</div>
+    <div class="example"><span class="tagline">Worked example: find the momenta and invert them for $L = \tfrac12m\left(\dot r^2 + r^2\dot\theta^2\right) - V(r)$</span>
       <div class="walk">
-        <div class="ln">$p_r = \dfrac{\partial L}{\partial\dot r} = m\dot r$</div>
-        <div class="ln">So $\dot r = \dfrac{p_r}{m}$</div>
-        <div class="ln">$p_\theta = \dfrac{\partial L}{\partial\dot\theta} = mr^2\dot\theta$</div>
-        <div class="ln">So $\dot\theta = \dfrac{p_\theta}{mr^2}$</div>
+        <div class="ln">The radial momentum is $p_r = \dfrac{\partial L}{\partial\dot r} = m\dot r$.</div>
+        <div class="ln">Hence $\dot r = \dfrac{p_r}{m}$.</div>
+        <div class="ln">The angular momentum is $p_\theta = \dfrac{\partial L}{\partial\dot\theta} = mr^2\dot\theta$.</div>
+        <div class="ln">Hence $\dot\theta = \dfrac{p_\theta}{mr^2}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $L = \tfrac12m\left(1 + q^2\right)\dot q^2 - V(q)$. Find $p$ and then $\dot q$.
+      A system has the Lagrangian $L = \tfrac12m\left(1 + q^2\right)\dot q^2 - V(q)$. Find the momentum $p$, and then express $\dot q$ in terms of $q$ and $p$.
       <div class="walk">
-        <div class="ln">$p = \dfrac{\partial L}{\partial\dot q} = m(1 + q^2)\,\dot q$</div>
-        <div class="ln">$\dot q = \dfrac{p}{m(1 + q^2)}$</div>
+        <div class="ln">The momentum is $p = \dfrac{\partial L}{\partial\dot q} = m(1 + q^2)\,\dot q$.</div>
+        <div class="ln">Hence $\dot q = \dfrac{p}{m(1 + q^2)}$.</div>
       </div>
     </div>
-    <div class="remember">Before building $H$: find $p = \partial L/\partial\dot q$, then solve it for $\dot q$ in terms of $q$ and $p$.</div>
+    <div class="remember">Before building $H$, find $p = \partial L/\partial\dot q$ and solve it for $\dot q$ in terms of $q$ and $p$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="The Hamiltonian">
     <h2>Step 3 · The Hamiltonian $H = p\dot q - L$</h2>
-    <div class="idea">$$H(q, p) = \sum p\,\dot q - L$$ Then replace every $\dot q$ using step 2. <br>The final $H$ must contain <b>only</b> $q$'s and $p$'s, no $\dot q$'s. (This swap is called a <b>Legendre transform</b>.)</div>
-    <div class="example"><span class="tagline">Worked example: oscillator, $L = \tfrac12m\dot x^2 - \tfrac12kx^2$</span>
+    <div class="idea">The Hamiltonian is $$H(q, p) = \sum p\,\dot q - L,$$ in which every $\dot q$ is then replaced using step 2. <br>The final $H$ must contain <b>only</b> $q$'s and $p$'s and no $\dot q$'s. This change of variables is called a <b>Legendre transform</b>.</div>
+    <div class="example"><span class="tagline">Worked example: find the Hamiltonian of an oscillator, with $L = \tfrac12m\dot x^2 - \tfrac12kx^2$</span>
       <div class="walk">
-        <div class="ln">$p = m\dot x$, so $\dot x = \dfrac{p}{m}$</div>
-        <div class="ln">$p\dot x = p\cdot\dfrac{p}{m} = \dfrac{p^2}{m}$</div>
-        <div class="ln">$L$ in terms of $p$: $\ \tfrac12m\left(\dfrac{p}{m}\right)^2 - \tfrac12kx^2 = \dfrac{p^2}{2m} - \tfrac12kx^2$</div>
-        <div class="ln">$H = \dfrac{p^2}{m} - \dfrac{p^2}{2m} + \tfrac12kx^2$</div>
-        <div class="ln">$H = \dfrac{p^2}{2m} + \tfrac12kx^2$ <span class="why">$= T + V$</span></div>
+        <div class="ln">The momentum is $p = m\dot x$, so $\dot x = \dfrac{p}{m}$.</div>
+        <div class="ln">The first term is $p\dot x = p\cdot\dfrac{p}{m} = \dfrac{p^2}{m}$.</div>
+        <div class="ln">In terms of $p$, the Lagrangian is $\tfrac12m\left(\dfrac{p}{m}\right)^2 - \tfrac12kx^2 = \dfrac{p^2}{2m} - \tfrac12kx^2$.</div>
+        <div class="ln">Subtracting gives $H = \dfrac{p^2}{m} - \dfrac{p^2}{2m} + \tfrac12kx^2$.</div>
+        <div class="ln">Hence $H = \dfrac{p^2}{2m} + \tfrac12kx^2$. <span class="why">This equals $T + V$.</span></div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: the central potential from step 2</span>
-      Find $H$ for $L = \tfrac12m\left(\dot r^2 + r^2\dot\theta^2\right) - V(r)$.
-      <div class="hint">Two coordinates, so $\sum p\dot q = p_r\dot r + p_\theta\dot\theta$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the Hamiltonian for the central-potential Lagrangian of step 2, $L = \tfrac12m\left(\dot r^2 + r^2\dot\theta^2\right) - V(r)$.
+      <div class="hint">There are two coordinates, so $\sum p\dot q = p_r\dot r + p_\theta\dot\theta$.</div>
       <div class="walk">
-        <div class="ln">$p_r\dot r + p_\theta\dot\theta = \dfrac{p_r^2}{m} + \dfrac{p_\theta^2}{mr^2}$</div>
-        <div class="ln">$L = \tfrac12m\dfrac{p_r^2}{m^2} + \tfrac12mr^2\dfrac{p_\theta^2}{m^2r^4} - V = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} - V$</div>
-        <div class="ln">$H = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} + V(r)$</div>
+        <div class="ln">The first term is $p_r\dot r + p_\theta\dot\theta = \dfrac{p_r^2}{m} + \dfrac{p_\theta^2}{mr^2}$.</div>
+        <div class="ln">The Lagrangian becomes $L = \tfrac12m\dfrac{p_r^2}{m^2} + \tfrac12mr^2\dfrac{p_\theta^2}{m^2r^4} - V = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} - V$.</div>
+        <div class="ln">Hence $H = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} + V(r)$.</div>
       </div>
     </div>
-    <div class="remember">$H = \sum p\dot q - L$, written in $q$ and $p$ only. Oscillator: $H = \frac{p^2}{2m} + \frac12kx^2$.</div>
+    <div class="remember">The Hamiltonian is $H = \sum p\dot q - L$, written in terms of $q$ and $p$ only; for the oscillator, $H = \frac{p^2}{2m} + \frac12kx^2$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Shortcut: H = p²/2a + V">
     <h2>Step 4 · A shortcut for the most common case</h2>
-    <div class="idea">If $L = \tfrac12a(q)\,\dot q^2 - V(q)$, then $$H = \frac{p^2}{2a(q)} + V(q)$$ The "mass" $a(q)$ moves to the <b>bottom</b>, and $V$ flips sign.</div>
-    <div class="example"><span class="tagline">Why it works (one line each)</span>
+    <div class="idea">If $L = \tfrac12a(q)\,\dot q^2 - V(q)$, then $$H = \frac{p^2}{2a(q)} + V(q).$$ The effective mass $a(q)$ moves to the <b>denominator</b>, and the sign of $V$ changes.</div>
+    <div class="example"><span class="tagline">Worked derivation: show why the shortcut works</span>
       <div class="walk">
-        <div class="ln">$p = a\dot q$, so $\dot q = \dfrac{p}{a}$</div>
-        <div class="ln">$p\dot q = \dfrac{p^2}{a}$</div>
-        <div class="ln">$\tfrac12a\dot q^2 = \tfrac12a\dfrac{p^2}{a^2} = \dfrac{p^2}{2a}$</div>
-        <div class="ln">$H = \dfrac{p^2}{a} - \dfrac{p^2}{2a} + V = \dfrac{p^2}{2a} + V$</div>
-        <div class="ln">Example: $L = \tfrac12m(1 + q^2)\dot q^2 - \tfrac12kq^2$ gives $H = \dfrac{p^2}{2m(1 + q^2)} + \tfrac12kq^2$</div>
+        <div class="ln">The momentum is $p = a\dot q$, so $\dot q = \dfrac{p}{a}$.</div>
+        <div class="ln">The first term is $p\dot q = \dfrac{p^2}{a}$.</div>
+        <div class="ln">The kinetic term is $\tfrac12a\dot q^2 = \tfrac12a\dfrac{p^2}{a^2} = \dfrac{p^2}{2a}$.</div>
+        <div class="ln">Hence $H = \dfrac{p^2}{a} - \dfrac{p^2}{2a} + V = \dfrac{p^2}{2a} + V$.</div>
+        <div class="ln">For example, $L = \tfrac12m(1 + q^2)\dot q^2 - \tfrac12kq^2$ gives $H = \dfrac{p^2}{2m(1 + q^2)} + \tfrac12kq^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $L = \dfrac{\dot q^2}{q} - V(q)$. Find $H$.
-      <div class="hint">Match $\tfrac12a\dot q^2 = \dfrac{\dot q^2}{q}$. What is $a$?</div>
+      A system has the Lagrangian $L = \dfrac{\dot q^2}{q} - V(q)$. Find its Hamiltonian.
+      <div class="hint">Compare $\tfrac12a\dot q^2$ with $\dfrac{\dot q^2}{q}$ to identify $a$.</div>
       <div class="walk">
-        <div class="ln">$\tfrac12a = \dfrac1q$, so $a = \dfrac2q$</div>
-        <div class="ln">$H = \dfrac{p^2}{2\cdot(2/q)} + V = \dfrac{qp^2}{4} + V(q)$</div>
-        <div class="ln">Trap: writing $\dfrac{\dot q^2}{q} + V$ is <b>not</b> $H$. $H$ must be in terms of $p$.</div>
+        <div class="ln">Matching gives $\tfrac12a = \dfrac1q$, so $a = \dfrac2q$.</div>
+        <div class="ln">Hence $H = \dfrac{p^2}{2\cdot(2/q)} + V = \dfrac{qp^2}{4} + V(q)$.</div>
+        <div class="ln">A common trap is to write $\dfrac{\dot q^2}{q} + V$, which is <b>not</b> the Hamiltonian: $H$ must be expressed in terms of $p$.</div>
       </div>
     </div>
-    <div class="remember">$L = \tfrac12a(q)\dot q^2 - V$ gives $H = \dfrac{p^2}{2a(q)} + V$.</div>
+    <div class="remember">The Lagrangian $L = \tfrac12a(q)\dot q^2 - V$ gives the Hamiltonian $H = \dfrac{p^2}{2a(q)} + V$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Hamilton's equations">
     <h2>Step 5 · Hamilton's equations</h2>
-    <div class="idea">$$\dot q = \frac{\partial H}{\partial p},\qquad \dot p = -\frac{\partial H}{\partial q}$$ Two 1st-order equations per coordinate. The minus sign sits on $\dot p$.</div>
-    <div class="example"><span class="tagline">Worked example: $H = \dfrac{p^2}{2m} + \tfrac12kx^2$</span>
+    <div class="idea">The equations of motion are $$\dot q = \frac{\partial H}{\partial p},\qquad \dot p = -\frac{\partial H}{\partial q}.$$ There are two first-order equations for each coordinate, and the minus sign belongs to the equation for $\dot p$.</div>
+    <div class="example"><span class="tagline">Worked example: write and combine Hamilton's equations for $H = \dfrac{p^2}{2m} + \tfrac12kx^2$</span>
       <div class="walk">
-        <div class="ln">$\dot x = \dfrac{\partial H}{\partial p} = \dfrac{p}{m}$ <span class="why">the usual $p = m\dot x$, recovered</span></div>
-        <div class="ln">$\dot p = -\dfrac{\partial H}{\partial x} = -kx$ <span class="why">Hooke's law</span></div>
-        <div class="ln">Combine: $\ddot x = \dfrac{\dot p}{m} = -\dfrac{k}{m}x$ ✓</div>
+        <div class="ln">The first equation is $\dot x = \dfrac{\partial H}{\partial p} = \dfrac{p}{m}$. <span class="why">This recovers the usual relation $p = m\dot x$.</span></div>
+        <div class="ln">The second equation is $\dot p = -\dfrac{\partial H}{\partial x} = -kx$. <span class="why">This is Hooke's law.</span></div>
+        <div class="ln">Combining them gives $\ddot x = \dfrac{\dot p}{m} = -\dfrac{k}{m}x$, as expected.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $H = \dfrac{p^2}{2m} + mgx$. Write Hamilton's equations and combine them.
+      Write Hamilton's equations for $H = \dfrac{p^2}{2m} + mgx$, and combine them into a single equation of motion.
       <div class="walk">
-        <div class="ln">$\dot x = \dfrac{p}{m}$</div>
-        <div class="ln">$\dot p = -mg$</div>
-        <div class="ln">$\ddot x = \dfrac{\dot p}{m} = -g$ ✓</div>
+        <div class="ln">The first equation is $\dot x = \dfrac{p}{m}$.</div>
+        <div class="ln">The second equation is $\dot p = -mg$.</div>
+        <div class="ln">Combining them gives $\ddot x = \dfrac{\dot p}{m} = -g$, as expected.</div>
       </div>
     </div>
-    <div class="remember">Hamilton: $\dot q = \partial H/\partial p$, $\ \dot p = -\partial H/\partial q$ (minus on $\dot p$).</div>
+    <div class="remember">Hamilton's equations are $\dot q = \partial H/\partial p$ and $\dot p = -\partial H/\partial q$, with the minus sign on $\dot p$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="What is conserved?">
-    <h2>Step 6 · Reading conservation laws off $H$</h2>
-    <div class="idea">• $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t}$. So if $t$ does not appear in $H$, $H$ is constant. <br>• If a coordinate $q$ does not appear in $H$ (cyclic), its $p$ is constant, because $\dot p = -\partial H/\partial q = 0$.</div>
-    <div class="example"><span class="tagline">Why $dH/dt = \partial H/\partial t$ (chain rule)</span>
+    <h2>Step 6 · Reading conservation laws from $H$</h2>
+    <div class="idea">• Along the motion, $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t}$. So if $t$ does not appear in $H$, then $H$ is constant. <br>• If a coordinate $q$ does not appear in $H$ (a cyclic coordinate), its momentum $p$ is constant, because $\dot p = -\partial H/\partial q = 0$.</div>
+    <div class="example"><span class="tagline">Worked derivation: show that $dH/dt = \partial H/\partial t$ using the chain rule</span>
       <div class="walk">
-        <div class="ln">$\dfrac{dH}{dt} = \dfrac{\partial H}{\partial q}\dot q + \dfrac{\partial H}{\partial p}\dot p + \dfrac{\partial H}{\partial t}$</div>
-        <div class="ln">Use Hamilton: $= \dfrac{\partial H}{\partial q}\dfrac{\partial H}{\partial p} + \dfrac{\partial H}{\partial p}\left(-\dfrac{\partial H}{\partial q}\right) + \dfrac{\partial H}{\partial t}$</div>
-        <div class="ln">The first two cancel: $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t}$</div>
-        <div class="ln">Central potential: $H = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} + V(r)$ has no $\theta$ and no $t$. So $p_\theta$ and $H$ are both constant.</div>
+        <div class="ln">By the chain rule, $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial q}\dot q + \dfrac{\partial H}{\partial p}\dot p + \dfrac{\partial H}{\partial t}$.</div>
+        <div class="ln">Using Hamilton's equations, this becomes $\dfrac{\partial H}{\partial q}\dfrac{\partial H}{\partial p} + \dfrac{\partial H}{\partial p}\left(-\dfrac{\partial H}{\partial q}\right) + \dfrac{\partial H}{\partial t}$.</div>
+        <div class="ln">The first two terms cancel, so $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t}$.</div>
+        <div class="ln">For example, the central-potential Hamiltonian $H = \dfrac{p_r^2}{2m} + \dfrac{p_\theta^2}{2mr^2} + V(r)$ contains neither $\theta$ nor $t$, so both $p_\theta$ and $H$ are constant.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $H = \dfrac{p_x^2 + p_y^2}{2m} + mgy$. What is conserved? <br>(b) $H = \dfrac{p^2}{2m} + \tfrac12kx^2e^{-t}$. Is $H$ conserved?
+      (a) State which quantities are conserved for $H = \dfrac{p_x^2 + p_y^2}{2m} + mgy$. <br>(b) Determine whether $H$ is conserved for $H = \dfrac{p^2}{2m} + \tfrac12kx^2e^{-t}$.
       <div class="walk">
-        <div class="ln">(a) No $x$: $p_x$ is conserved. No $t$: $H$ is conserved. ($p_y$ is not: $\dot p_y = -mg$.)</div>
-        <div class="ln">(b) No: $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t} = -\tfrac12kx^2e^{-t} \ne 0$ (the spring weakens over time)</div>
+        <div class="ln">(a) The coordinate $x$ does not appear, so $p_x$ is conserved; $t$ does not appear, so $H$ is conserved. The momentum $p_y$ is not conserved, because $\dot p_y = -mg$.</div>
+        <div class="ln">(b) It is not conserved, because $\dfrac{dH}{dt} = \dfrac{\partial H}{\partial t} = -\tfrac12kx^2e^{-t} \ne 0$; the spring weakens with time.</div>
       </div>
     </div>
-    <div class="remember">$dH/dt = \partial H/\partial t$: no explicit $t$ means $H$ is conserved. A coordinate missing from $H$ means its $p$ is conserved.</div>
+    <div class="remember">Since $dH/dt = \partial H/\partial t$, a Hamiltonian with no explicit $t$ is conserved, and a coordinate absent from $H$ has a conserved momentum.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Charged particle Hamiltonian">
     <h2>Step 7 · The charged particle: $H = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$</h2>
-    <div class="idea">From $L = \tfrac12mv^2 + q\vec A\cdot\vec v - q\phi$ the momentum is $\vec p = m\vec v + q\vec A$. <br>So $m\vec v = \vec p - q\vec A$: the <b>kinetic</b> momentum. Every $\vec p$ in $H$ comes with $-q\vec A$.</div>
-    <div class="example"><span class="tagline">Worked example: the Legendre transform, one piece at a time</span>
+    <div class="idea">From $L = \tfrac12mv^2 + q\vec A\cdot\vec v - q\phi$, the canonical momentum is $\vec p = m\vec v + q\vec A$. <br>Hence $m\vec v = \vec p - q\vec A$, which is called the <b>kinetic</b> momentum, and every $\vec p$ in $H$ appears in the combination $\vec p - q\vec A$.</div>
+    <div class="example"><span class="tagline">Worked derivation: carry out the Legendre transform one piece at a time</span>
       <div class="walk">
-        <div class="ln">$\vec v = \dfrac{\vec p - q\vec A}{m}$. Call $\vec\pi = \vec p - q\vec A$, so $\vec v = \vec\pi/m$.</div>
-        <div class="ln">$\vec p\cdot\vec v = \dfrac{\vec p\cdot\vec\pi}{m}$</div>
-        <div class="ln">$L = \dfrac{\pi^2}{2m} + \dfrac{q\vec A\cdot\vec\pi}{m} - q\phi$</div>
-        <div class="ln">$H = \dfrac{\vec p\cdot\vec\pi - q\vec A\cdot\vec\pi}{m} - \dfrac{\pi^2}{2m} + q\phi = \dfrac{\vec\pi\cdot\vec\pi}{m} - \dfrac{\pi^2}{2m} + q\phi$</div>
-        <div class="ln">$H = \dfrac{\pi^2}{2m} + q\phi = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$ <span class="why">still "kinetic + potential"</span></div>
+        <div class="ln">The velocity is $\vec v = \dfrac{\vec p - q\vec A}{m}$. Writing $\vec\pi = \vec p - q\vec A$, we have $\vec v = \vec\pi/m$.</div>
+        <div class="ln">The first term is $\vec p\cdot\vec v = \dfrac{\vec p\cdot\vec\pi}{m}$.</div>
+        <div class="ln">The Lagrangian becomes $L = \dfrac{\pi^2}{2m} + \dfrac{q\vec A\cdot\vec\pi}{m} - q\phi$.</div>
+        <div class="ln">Subtracting gives $H = \dfrac{\vec p\cdot\vec\pi - q\vec A\cdot\vec\pi}{m} - \dfrac{\pi^2}{2m} + q\phi = \dfrac{\vec\pi\cdot\vec\pi}{m} - \dfrac{\pi^2}{2m} + q\phi$.</div>
+        <div class="ln">Hence $H = \dfrac{\pi^2}{2m} + q\phi = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$. <span class="why">It still has the form "kinetic energy plus potential energy".</span></div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: uniform $B$ along $z$, $\vec A = (0, Bx, 0)$, $\phi = 0$</span>
-      Write $H$. Which momenta are conserved? Find $\dot y$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle of charge $q$ moves in a uniform magnetic field along $z$, described by $\vec A = (0, Bx, 0)$ and $\phi = 0$. Write $H$, state which momenta are conserved, and find $\dot y$.
       <div class="walk">
-        <div class="ln">$H = \dfrac{p_x^2 + (p_y - qBx)^2 + p_z^2}{2m}$</div>
-        <div class="ln">No $y$, no $z$: $p_y$ and $p_z$ are conserved</div>
-        <div class="ln">$\dot y = \dfrac{\partial H}{\partial p_y} = \dfrac{p_y - qBx}{m}$ <span class="why">so $m\dot y = p_y - qBx$, as in lesson 2.01</span></div>
+        <div class="ln">The Hamiltonian is $H = \dfrac{p_x^2 + (p_y - qBx)^2 + p_z^2}{2m}$.</div>
+        <div class="ln">The coordinates $y$ and $z$ do not appear, so $p_y$ and $p_z$ are conserved.</div>
+        <div class="ln">The velocity is $\dot y = \dfrac{\partial H}{\partial p_y} = \dfrac{p_y - qBx}{m}$. <span class="why">So $m\dot y = p_y - qBx$, as in lesson 2.01.</span></div>
       </div>
     </div>
-    <div class="remember">Charged particle: $H = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$; the kinetic momentum is $m\vec v = \vec p - q\vec A$.</div>
+    <div class="remember">A charged particle has $H = \dfrac{(\vec p - q\vec A)^2}{2m} + q\phi$, and its kinetic momentum is $m\vec v = \vec p - q\vec A$.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Going back: H to L">
     <h2>Step 8 · Going back: from $H$ to $L$</h2>
-    <div class="idea">The same swap runs backwards: <br>① $\dot q = \dfrac{\partial H}{\partial p}$ <br>② solve it for $p$ in terms of $\dot q$ <br>③ $L = p\dot q - H$, with every $p$ replaced.</div>
-    <div class="example"><span class="tagline">Worked example: $H = \tfrac12xp^2 + V(x)$</span>
+    <div class="idea">The same transformation works in reverse: <br>① write $\dot q = \dfrac{\partial H}{\partial p}$; <br>② solve it for $p$ in terms of $\dot q$; <br>③ form $L = p\dot q - H$, with every $p$ replaced.</div>
+    <div class="example"><span class="tagline">Worked example: find the Lagrangian for $H = \tfrac12xp^2 + V(x)$</span>
       <div class="walk">
-        <div class="ln">① $\dot x = \dfrac{\partial H}{\partial p} = xp$</div>
-        <div class="ln">② $p = \dfrac{\dot x}{x}$</div>
-        <div class="ln">$p\dot x = \dfrac{\dot x^2}{x}$ and $\ \tfrac12xp^2 = \tfrac12x\dfrac{\dot x^2}{x^2} = \dfrac{\dot x^2}{2x}$</div>
-        <div class="ln">③ $L = \dfrac{\dot x^2}{x} - \dfrac{\dot x^2}{2x} - V = \dfrac{\dot x^2}{2x} - V(x)$</div>
+        <div class="ln">① The velocity is $\dot x = \dfrac{\partial H}{\partial p} = xp$.</div>
+        <div class="ln">② Solving for the momentum gives $p = \dfrac{\dot x}{x}$.</div>
+        <div class="ln">Then $p\dot x = \dfrac{\dot x^2}{x}$ and $\tfrac12xp^2 = \tfrac12x\dfrac{\dot x^2}{x^2} = \dfrac{\dot x^2}{2x}$.</div>
+        <div class="ln">③ Hence $L = \dfrac{\dot x^2}{x} - \dfrac{\dot x^2}{2x} - V = \dfrac{\dot x^2}{2x} - V(x)$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: a free relativistic particle, $H = \sqrt{p^2 + m^2}$ ($c = 1$)</span>
-      Find $L$.
-      <div class="hint">After ①, square both sides and collect the $p^2$ terms.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A free relativistic particle has the Hamiltonian $H = \sqrt{p^2 + m^2}$, in units with $c = 1$. Find its Lagrangian.
+      <div class="hint">After step ①, square both sides and collect the terms in $p^2$.</div>
       <div class="walk">
-        <div class="ln">① $\dot x = \dfrac{p}{\sqrt{p^2 + m^2}}$</div>
-        <div class="ln">Square: $\dot x^2(p^2 + m^2) = p^2$, so $p^2(1 - \dot x^2) = m^2\dot x^2$</div>
-        <div class="ln">② $p = \dfrac{m\dot x}{\sqrt{1 - \dot x^2}}$ <span class="why">that's $\gamma m v$</span></div>
-        <div class="ln">$H = \sqrt{\dfrac{m^2\dot x^2}{1 - \dot x^2} + m^2} = \sqrt{\dfrac{m^2}{1 - \dot x^2}} = \dfrac{m}{\sqrt{1 - \dot x^2}}$</div>
-        <div class="ln">③ $L = \dfrac{m\dot x^2}{\sqrt{1 - \dot x^2}} - \dfrac{m}{\sqrt{1 - \dot x^2}} = \dfrac{-m(1 - \dot x^2)}{\sqrt{1 - \dot x^2}} = -m\sqrt{1 - \dot x^2}$</div>
+        <div class="ln">① The velocity is $\dot x = \dfrac{p}{\sqrt{p^2 + m^2}}$.</div>
+        <div class="ln">Squaring gives $\dot x^2(p^2 + m^2) = p^2$, so $p^2(1 - \dot x^2) = m^2\dot x^2$.</div>
+        <div class="ln">② Hence $p = \dfrac{m\dot x}{\sqrt{1 - \dot x^2}}$. <span class="why">This is $\gamma m v$.</span></div>
+        <div class="ln">The Hamiltonian becomes $H = \sqrt{\dfrac{m^2\dot x^2}{1 - \dot x^2} + m^2} = \sqrt{\dfrac{m^2}{1 - \dot x^2}} = \dfrac{m}{\sqrt{1 - \dot x^2}}$.</div>
+        <div class="ln">③ Hence $L = \dfrac{m\dot x^2}{\sqrt{1 - \dot x^2}} - \dfrac{m}{\sqrt{1 - \dot x^2}} = \dfrac{-m(1 - \dot x^2)}{\sqrt{1 - \dot x^2}} = -m\sqrt{1 - \dot x^2}$.</div>
       </div>
     </div>
-    <div class="remember">$H \to L$: $\dot q = \partial H/\partial p$, solve for $p$, then $L = p\dot q - H$. Free relativistic: $L = -m\sqrt{1 - \dot x^2}$ ($c = 1$).</div>
+    <div class="remember">To go from $H$ to $L$, write $\dot q = \partial H/\partial p$, solve for $p$, and form $L = p\dot q - H$; a free relativistic particle has $L = -m\sqrt{1 - \dot x^2}$ (with $c = 1$).</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Phase space: the oscillator ellipse">
-    <h2>Step 9 · Phase space: draw the motion</h2>
-    <div class="idea">Plot $q$ across and $p$ up. One point = the whole state. <br>If $H$ has no $t$, the point moves along a curve $H(q, p) = E$.</div>
-    <div class="example"><span class="tagline">Worked example: oscillator, $\dfrac{p^2}{2m} + \tfrac12kx^2 = E$</span>
+    <h2>Step 9 · Phase space: drawing the motion</h2>
+    <div class="idea">Plot $q$ on the horizontal axis and $p$ on the vertical axis. A single point then represents the complete state of the system. <br>If $H$ does not depend on $t$, the point moves along a curve $H(q, p) = E$.</div>
+    <div class="example"><span class="tagline">Worked example: describe the phase-space curve of an oscillator, $\dfrac{p^2}{2m} + \tfrac12kx^2 = E$</span>
       <div class="walk">
-        <div class="ln">Divide by $E$: $\ \dfrac{x^2}{2E/k} + \dfrac{p^2}{2mE} = 1$. An <b>ellipse</b>.</div>
-        <div class="ln">Semi-axes: $x_{\max} = \sqrt{2E/k}$ and $p_{\max} = \sqrt{2mE}$</div>
-        <div class="ln">Direction: when $p &gt; 0$, $x$ increases. So the top half moves right: <b>clockwise</b>.</div>
-        <div class="ln">Area $= \pi\,x_{\max}\,p_{\max} = \pi\sqrt{\dfrac{2E}{k}\cdot2mE} = 2\pi E\sqrt{\dfrac mk} = \dfrac{2\pi E}{\omega}$</div>
-        <div class="ln">🔗 Quantum preview: setting area $= nh$ gives $E = n\hbar\omega$ (old quantum theory).</div>
+        <div class="ln">Dividing by $E$ gives $\dfrac{x^2}{2E/k} + \dfrac{p^2}{2mE} = 1$, which is an <b>ellipse</b>.</div>
+        <div class="ln">Its semi-axes are $x_{\max} = \sqrt{2E/k}$ and $p_{\max} = \sqrt{2mE}$.</div>
+        <div class="ln">When $p &gt; 0$, $x$ increases, so the upper half is traversed to the right and the motion is <b>clockwise</b>.</div>
+        <div class="ln">The area is $\pi\,x_{\max}\,p_{\max} = \pi\sqrt{\dfrac{2E}{k}\cdot2mE} = 2\pi E\sqrt{\dfrac mk} = \dfrac{2\pi E}{\omega}$.</div>
+        <div class="ln">🔗 As a preview of quantum mechanics, setting the area equal to $nh$ gives $E = n\hbar\omega$ (the old quantum theory).</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $m = 1$, $k = 4$, $E = 8$. Find $\omega$, $x_{\max}$, $p_{\max}$ and the area. Check area $= 2\pi E/\omega$.
+      An oscillator has $m = 1$, $k = 4$ and energy $E = 8$ (in consistent units). Find $\omega$, $x_{\max}$, $p_{\max}$ and the area of the phase-space ellipse, and check that the area equals $2\pi E/\omega$.
       <div class="walk">
-        <div class="ln">$\omega = \sqrt{4/1} = 2$</div>
-        <div class="ln">$x_{\max} = \sqrt{2\cdot8/4} = \sqrt4 = 2$</div>
-        <div class="ln">$p_{\max} = \sqrt{2\cdot1\cdot8} = \sqrt{16} = 4$</div>
-        <div class="ln">Area $= \pi\cdot2\cdot4 = 8\pi$. Check: $2\pi\cdot8/2 = 8\pi$ ✓</div>
+        <div class="ln">The angular frequency is $\omega = \sqrt{4/1} = 2$.</div>
+        <div class="ln">The amplitude is $x_{\max} = \sqrt{2\cdot8/4} = \sqrt4 = 2$.</div>
+        <div class="ln">The maximum momentum is $p_{\max} = \sqrt{2\cdot1\cdot8} = \sqrt{16} = 4$.</div>
+        <div class="ln">The area is $\pi\cdot2\cdot4 = 8\pi$. As a check, $2\pi\cdot8/2 = 8\pi$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Oscillator in phase space: a clockwise ellipse, semi-axes $\sqrt{2E/k}$ and $\sqrt{2mE}$, area $2\pi E/\omega$.</div>
+    <div class="remember">In phase space an oscillator traces a clockwise ellipse with semi-axes $\sqrt{2E/k}$ and $\sqrt{2mE}$ and area $2\pi E/\omega$.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Phase portraits">
     <h2>Step 10 · Phase portraits you must recognise</h2>
-    <div class="idea">• <b>Free particle</b>: horizontal lines ($p$ constant). <br>• <b>Oscillator</b>: ellipses, clockwise. <br>• <b>Damped oscillator</b>: a spiral <b>inward</b> to the origin, still clockwise. <br>• <b>Pendulum</b>: closed loops (swinging), wavy open lines (going over the top), and the <b>separatrix</b> between them.</div>
-    <div class="example"><span class="tagline">Worked example: the pendulum, $H = \dfrac{p^2}{2ml^2} - mgl\cos\theta$</span>
+    <div class="idea">• A <b>free particle</b> gives horizontal lines, because $p$ is constant. <br>• An <b>oscillator</b> gives ellipses, traversed clockwise. <br>• A <b>damped oscillator</b> gives a spiral <b>inward</b> to the origin, still clockwise. <br>• A <b>pendulum</b> gives closed loops (swinging motion), open wavy lines (motion over the top), and the <b>separatrix</b> between them.</div>
+    <div class="example"><span class="tagline">Worked example: describe the phase portrait of a pendulum, with $H = \dfrac{p^2}{2ml^2} - mgl\cos\theta$</span>
       <div class="walk">
-        <div class="ln">Lowest energy: $E = -mgl$ (hanging still at $\theta = 0$, $p = 0$): a single point</div>
-        <div class="ln">$-mgl &lt; E &lt; mgl$: it can't reach the top. Closed loops around $\theta = 0$ (swinging).</div>
-        <div class="ln">$E &gt; mgl$: $p$ never reaches 0, so it goes round and round. Open wavy lines.</div>
-        <div class="ln">$E = mgl$: just reaches the top, taking forever. This curve is the <b>separatrix</b>.</div>
+        <div class="ln">The lowest energy is $E = -mgl$, when the pendulum hangs at rest at $\theta = 0$, $p = 0$; the curve is a single point.</div>
+        <div class="ln">For $-mgl &lt; E &lt; mgl$, the pendulum cannot reach the top, so the curves are closed loops around $\theta = 0$ (swinging motion).</div>
+        <div class="ln">For $E &gt; mgl$, $p$ never reaches zero, so the pendulum goes round and round, and the curves are open wavy lines.</div>
+        <div class="ln">For $E = mgl$, the pendulum just reaches the top, taking an infinite time to do so. This curve is the <b>separatrix</b>.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Why can two phase trajectories of a time-independent $H$ never cross? <br>(b) Sketch the damped oscillator. Which way does it turn, and where does it end?
+      (a) Explain why two phase trajectories of a time-independent Hamiltonian can never cross. <br>(b) Sketch the phase portrait of a damped oscillator, and state in which direction it turns and where it ends.
       <div class="walk">
-        <div class="ln">(a) Hamilton's equations give one unique $(\dot q, \dot p)$ at each point. A crossing would mean two different futures from the same state.</div>
-        <div class="ln">(b) Energy drops each cycle, so each loop is smaller: a clockwise spiral that ends at the origin (at rest at the bottom).</div>
+        <div class="ln">(a) Hamilton's equations give a unique velocity $(\dot q, \dot p)$ at each point. A crossing would mean two different futures starting from the same state.</div>
+        <div class="ln">(b) The energy decreases in every cycle, so each loop is smaller than the last: the curve is a clockwise spiral that ends at the origin, with the oscillator at rest.</div>
       </div>
     </div>
-    <div class="remember">Phase portraits: free = horizontal lines; oscillator = clockwise ellipse; damped = inward spiral; pendulum = loops + open lines, split by the separatrix.</div>
+    <div class="remember">A free particle gives horizontal lines, an oscillator a clockwise ellipse, a damped oscillator an inward spiral, and a pendulum closed loops and open lines separated by the separatrix.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Liouville's theorem">
-    <h2>Step 11 · Liouville's theorem: phase-space area is kept</h2>
-    <div class="idea">Take a blob of starting states and let each one move. Its shape changes, but under Hamilton's equations its <b>area (volume) stays the same</b>. <br>Picture an incompressible fluid flowing in phase space.</div>
-    <div class="example"><span class="tagline">Worked example: why (the flow has zero divergence)</span>
+    <h2>Step 11 · Liouville's theorem: phase-space area is preserved</h2>
+    <div class="idea">Take a region of initial states and let each state evolve. The shape of the region changes, but under Hamilton's equations its <b>area (or volume) remains the same</b>. <br>Picture an incompressible fluid flowing through phase space.</div>
+    <div class="example"><span class="tagline">Worked derivation: show that the phase-space flow has zero divergence</span>
       <div class="walk">
-        <div class="ln">The "velocity" of a point in phase space is $(\dot q, \dot p)$</div>
-        <div class="ln">Divergence: $\dfrac{\partial\dot q}{\partial q} + \dfrac{\partial\dot p}{\partial p}$</div>
-        <div class="ln">Use Hamilton: $= \dfrac{\partial}{\partial q}\dfrac{\partial H}{\partial p} + \dfrac{\partial}{\partial p}\left(-\dfrac{\partial H}{\partial q}\right)$</div>
-        <div class="ln">$= \dfrac{\partial^2H}{\partial q\,\partial p} - \dfrac{\partial^2H}{\partial p\,\partial q} = 0$. Zero divergence: no squeezing.</div>
+        <div class="ln">The velocity of a point in phase space is $(\dot q, \dot p)$.</div>
+        <div class="ln">Its divergence is $\dfrac{\partial\dot q}{\partial q} + \dfrac{\partial\dot p}{\partial p}$.</div>
+        <div class="ln">Using Hamilton's equations, this becomes $\dfrac{\partial}{\partial q}\dfrac{\partial H}{\partial p} + \dfrac{\partial}{\partial p}\left(-\dfrac{\partial H}{\partial q}\right)$.</div>
+        <div class="ln">This equals $\dfrac{\partial^2H}{\partial q\,\partial p} - \dfrac{\partial^2H}{\partial p\,\partial q} = 0$. The divergence is zero, so the flow neither compresses nor expands.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: the damped oscillator</span>
-      $\dot q = \dfrac pm$, $\ \dot p = -kq - \gamma p$. Find the divergence. What happens to areas?
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A damped oscillator obeys $\dot q = \dfrac pm$ and $\dot p = -kq - \gamma p$. Find the divergence of the phase-space flow, and state what happens to areas.
       <div class="walk">
-        <div class="ln">$\dfrac{\partial\dot q}{\partial q} = 0$ and $\dfrac{\partial\dot p}{\partial p} = -\gamma$</div>
-        <div class="ln">Divergence $= -\gamma &lt; 0$: areas shrink (like $e^{-\gamma t}$)</div>
-        <div class="ln">So friction is <b>not</b> Hamiltonian: no $H$ can give these equations</div>
+        <div class="ln">The partial derivatives are $\dfrac{\partial\dot q}{\partial q} = 0$ and $\dfrac{\partial\dot p}{\partial p} = -\gamma$.</div>
+        <div class="ln">The divergence is $-\gamma &lt; 0$, so areas shrink, in proportion to $e^{-\gamma t}$.</div>
+        <div class="ln">Hence friction is <b>not</b> Hamiltonian: no $H$ can produce these equations.</div>
       </div>
     </div>
-    <div class="remember">Liouville: Hamiltonian flow keeps phase-space volume (divergence $= 0$). Damping shrinks it, so it isn't Hamiltonian.</div>
+    <div class="remember">Liouville's theorem states that a Hamiltonian flow preserves phase-space volume (its divergence is zero); damping shrinks the volume, so it is not Hamiltonian.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Exam lens: L ↔ H">
-    <h2>Step 12 · Exam lens: going between $L$ and $H$</h2>
-    <div class="idea">These are quick marks if you never skip step 2: <b>always solve for $\dot q$ (or $p$) first</b>. The wrong options are the ones you get by skipping it.</div>
-    <div class="try"><span class="tagline">📝 2012 · Part B · Q30</span>
-      $L = \dfrac{\dot x^2}{2x} - V(x)$. The Hamiltonian is: <br>(A) $\tfrac12xp^2 + V$ &nbsp; (B) $\dfrac{\dot x^2}{2x} + V$ &nbsp; (C) $\tfrac12\dot x^2 + V$ &nbsp; (D) $\dfrac{p^2}{2x} + V$
+    <h2>Step 12 · Exam lens: converting between $L$ and $H$</h2>
+    <div class="idea">These questions are quick marks provided you never skip step 2: <b>always solve for $\dot q$ (or $p$) first</b>. The wrong options are exactly the results of skipping it.</div>
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q30</span>
+      A system has the Lagrangian $L = \dfrac{\dot x^2}{2x} - V(x)$. Its Hamiltonian is: <br>(A) $\tfrac12xp^2 + V$ &nbsp; (B) $\dfrac{\dot x^2}{2x} + V$ &nbsp; (C) $\tfrac12\dot x^2 + V$ &nbsp; (D) $\dfrac{p^2}{2x} + V$
       <div class="walk">
-        <div class="ln">Step 4 shortcut: $\tfrac12a = \dfrac{1}{2x}$, so $a = \dfrac1x$</div>
-        <div class="ln">$H = \dfrac{p^2}{2a} + V = \dfrac{xp^2}{2} + V$. <b>(A)</b> ✓ (book: A)</div>
-        <div class="ln">Traps: (B) and (C) still contain $\dot x$; (D) puts $x$ on the wrong side.</div>
+        <div class="ln">Using the shortcut of step 4, $\tfrac12a = \dfrac{1}{2x}$, so $a = \dfrac1x$.</div>
+        <div class="ln">Hence $H = \dfrac{p^2}{2a} + V = \dfrac{xp^2}{2} + V$. The answer is <b>(A)</b>, in agreement with the book.</div>
+        <div class="ln">The traps: (B) and (C) still contain $\dot x$, and (D) puts $x$ on the wrong side of the fraction.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 June 2014 · Part C · Q33</span>
-      $L = \tfrac12m\dot q^2 - \tfrac{\lambda}{2}q\dot q^2$. The Hamiltonian is: <br>(A) $\dfrac{p^2}{2m} + \dfrac{\lambda qp^2}{2m^2}$ &nbsp; (B) $\dfrac{p^2}{2(m - \lambda q)}$ &nbsp; (C) $\dfrac{p^2}{2m} + \dfrac{\lambda qp^2}{2(m - \lambda q)^2}$ &nbsp; (D) $\dfrac{p\dot q}{2}$
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q33</span>
+      A system has the Lagrangian $L = \tfrac12m\dot q^2 - \tfrac{\lambda}{2}q\dot q^2$. Its Hamiltonian is: <br>(A) $\dfrac{p^2}{2m} + \dfrac{\lambda qp^2}{2m^2}$ &nbsp; (B) $\dfrac{p^2}{2(m - \lambda q)}$ &nbsp; (C) $\dfrac{p^2}{2m} + \dfrac{\lambda qp^2}{2(m - \lambda q)^2}$ &nbsp; (D) $\dfrac{p\dot q}{2}$
       <div class="walk">
-        <div class="ln">$L = \tfrac12(m - \lambda q)\dot q^2$, so $a = m - \lambda q$ and $V = 0$</div>
-        <div class="ln">$H = \dfrac{p^2}{2(m - \lambda q)}$. <b>(B)</b> ✓ (book: B)</div>
+        <div class="ln">The Lagrangian is $L = \tfrac12(m - \lambda q)\dot q^2$, so $a = m - \lambda q$ and $V = 0$.</div>
+        <div class="ln">Hence $H = \dfrac{p^2}{2(m - \lambda q)}$. The answer is <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013 · Part B · Q28</span>
-      $H = \sqrt{p^2 + m^2} + V(x)$ ($c = 1$). The Lagrangian is: <br>(A) $m\sqrt{1 + \dot x^2} - V$ &nbsp; (B) $-m\sqrt{1 - \dot x^2} - V$ &nbsp; (C) $\sqrt{1 + m\dot x^2} - V$ &nbsp; (D) $\tfrac12m\dot x^2 - V$
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q28</span>
+      A particle has the Hamiltonian $H = \sqrt{p^2 + m^2} + V(x)$, in units with $c = 1$. Its Lagrangian is: <br>(A) $m\sqrt{1 + \dot x^2} - V$ &nbsp; (B) $-m\sqrt{1 - \dot x^2} - V$ &nbsp; (C) $\sqrt{1 + m\dot x^2} - V$ &nbsp; (D) $\tfrac12m\dot x^2 - V$
       <div class="walk">
-        <div class="ln">$V$ doesn't involve $p$, so step 8's work is unchanged; $V$ just comes along with a minus sign</div>
-        <div class="ln">$L = -m\sqrt{1 - \dot x^2} - V(x)$. <b>(B)</b> ✓ (book: B)</div>
-        <div class="ln">Check: small $\dot x$: $-m\left(1 - \tfrac12\dot x^2\right) = -m + \tfrac12m\dot x^2$ ✓ (a constant plus the usual KE)</div>
+        <div class="ln">The potential $V$ does not involve $p$, so the work of step 8 is unchanged, and $V$ simply carries a minus sign into $L$.</div>
+        <div class="ln">Hence $L = -m\sqrt{1 - \dot x^2} - V(x)$. The answer is <b>(B)</b>, in agreement with the book.</div>
+        <div class="ln">As a check, for small $\dot x$, $-m\left(1 - \tfrac12\dot x^2\right) = -m + \tfrac12m\dot x^2$, which is a constant plus the usual kinetic energy.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2012 · Part C · Q51</span>
-      Pendulum: $H = \dfrac{p_\theta^2}{2ml^2} + mgl(1 - \cos\theta)$. Find $\dfrac{dL}{dt}$. <br>(A) $-\dfrac{2g}{l}p_\theta\sin\theta$ &nbsp; (B) $-\dfrac gl p_\theta\sin2\theta$ &nbsp; (C) $\dfrac gl p_\theta\cos\theta$ &nbsp; (D) $lp_\theta^2\cos\theta$
-      <div class="hint">$L = T - V$ and $H = T + V$, so $L = H - 2V$. And $H$ is constant.</div>
+    <div class="try"><span class="tagline">✍️ December 2012, Part C, Q51</span>
+      A pendulum has the Hamiltonian $H = \dfrac{p_\theta^2}{2ml^2} + mgl(1 - \cos\theta)$. The rate of change $\dfrac{dL}{dt}$ of its Lagrangian is: <br>(A) $-\dfrac{2g}{l}p_\theta\sin\theta$ &nbsp; (B) $-\dfrac gl p_\theta\sin2\theta$ &nbsp; (C) $\dfrac gl p_\theta\cos\theta$ &nbsp; (D) $lp_\theta^2\cos\theta$
+      <div class="hint">Since $L = T - V$ and $H = T + V$, we have $L = H - 2V$. Moreover, $H$ is constant.</div>
       <div class="walk">
-        <div class="ln">$L = H - 2V$, and $\dfrac{dH}{dt} = 0$ (no $t$). So $\dfrac{dL}{dt} = -2\dfrac{dV}{dt}$</div>
-        <div class="ln">$\dfrac{dV}{dt} = mgl\sin\theta\,\dot\theta$</div>
-        <div class="ln">$\dot\theta = \dfrac{\partial H}{\partial p_\theta} = \dfrac{p_\theta}{ml^2}$</div>
-        <div class="ln">$\dfrac{dL}{dt} = -2mgl\sin\theta\cdot\dfrac{p_\theta}{ml^2} = -\dfrac{2g}{l}p_\theta\sin\theta$. <b>(A)</b> ✓ (book: A)</div>
+        <div class="ln">We have $L = H - 2V$, and $\dfrac{dH}{dt} = 0$ because $H$ has no explicit $t$. So $\dfrac{dL}{dt} = -2\dfrac{dV}{dt}$.</div>
+        <div class="ln">The rate of change of the potential is $\dfrac{dV}{dt} = mgl\sin\theta\,\dot\theta$.</div>
+        <div class="ln">From Hamilton's equation, $\dot\theta = \dfrac{\partial H}{\partial p_\theta} = \dfrac{p_\theta}{ml^2}$.</div>
+        <div class="ln">Hence $\dfrac{dL}{dt} = -2mgl\sin\theta\cdot\dfrac{p_\theta}{ml^2} = -\dfrac{2g}{l}p_\theta\sin\theta$. The answer is <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">Fast trick: $L = H - 2V$ (when $H = T + V$). With $H$ constant, $\dfrac{dL}{dt} = -2\dfrac{dV}{dt}$.</div>
+    <div class="remember">When $H = T + V$, a fast trick is $L = H - 2V$; with $H$ constant, $\dfrac{dL}{dt} = -2\dfrac{dV}{dt}$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Exam lens: phase space">
     <h2>Step 13 · Exam lens: phase space</h2>
-    <div class="try"><span class="tagline">📝 2011 · Part B · Q27</span>
-      $H(q_1, \dots, q_n; p_1, \dots, p_n; t)$ depends explicitly on $t$. Which is correct? <br>(A) Different phase trajectories cannot intersect. <br>(B) $H$ always represents the total energy and is a constant of the motion. <br>(C) Hamilton's equations are not valid since $H$ depends on $t$. <br>(D) Any initial volume element in phase space keeps its size under time evolution.
+    <div class="try"><span class="tagline">✍️ 2011, Part B, Q27</span>
+      A Hamiltonian $H(q_1, \dots, q_n; p_1, \dots, p_n; t)$ depends explicitly on time. Which of the following statements is correct? <br>(A) Different phase trajectories cannot intersect. <br>(B) $H$ always represents the total energy and is a constant of the motion. <br>(C) Hamilton's equations are not valid, since $H$ depends on $t$. <br>(D) Any initial volume element in phase space keeps its size under time evolution.
       <div class="walk">
-        <div class="ln">(A) ✗: with explicit $t$, the same $(q, p)$ at two different times can move off in different directions, so curves can cross</div>
-        <div class="ln">(B) ✗: $dH/dt = \partial H/\partial t \ne 0$, so $H$ is not constant</div>
-        <div class="ln">(C) ✗: Hamilton's equations hold for any $H$, with or without $t$</div>
-        <div class="ln">(D) ✓: Liouville's proof (step 11) never needed $H$ to be time-independent. <b>(D)</b> (book: D)</div>
+        <div class="ln">(A) is false: with explicit time dependence, the same point $(q, p)$ reached at two different times can move off in different directions, so trajectories can cross.</div>
+        <div class="ln">(B) is false: $dH/dt = \partial H/\partial t \ne 0$, so $H$ is not constant.</div>
+        <div class="ln">(C) is false: Hamilton's equations hold for any $H$, whether or not it depends on $t$.</div>
+        <div class="ln">(D) is true: the proof of Liouville's theorem (step 11) never required $H$ to be time-independent. The answer is <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2012 · Part B · Q28</span>
-      A pendulum doing small oscillations has its bob in water. Which phase-space picture fits? The book's four figures are, in words: <br>(A) a four-pointed star shape &nbsp; (B) a spiral whose arrow sits on the outermost turn, leading outward &nbsp; (C) a closed circle &nbsp; (D) a spiral whose arrow runs into the centre
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q28</span>
+      A pendulum performing small oscillations has its bob immersed in water. Which phase-space picture describes its motion? The book's four figures are, in words: (A) a four-pointed star; (B) a spiral whose arrow lies on the outermost turn, pointing outward; (C) a closed circle; (D) a spiral whose arrow runs into the centre.
       <div class="walk">
-        <div class="ln">Small oscillations: close to an ellipse, turning clockwise</div>
-        <div class="ln">Water = damping: energy drops, each turn smaller, ending at rest at the origin</div>
-        <div class="ln">An inward spiral: <b>(D)</b> ✓ (book: D). (C) would be an undamped pendulum; an outward spiral would gain energy.</div>
+        <div class="ln">For small oscillations, the curve is close to an ellipse traversed clockwise.</div>
+        <div class="ln">The water damps the motion: the energy decreases, each turn is smaller, and the pendulum ends at rest at the origin.</div>
+        <div class="ln">This is an inward spiral, so the answer is <b>(D)</b>, in agreement with the book. Option (C) would be an undamped pendulum, and an outward spiral would be gaining energy.</div>
       </div>
     </div>
-    <div class="remember">Liouville holds even when $H$ depends on $t$; non-crossing of trajectories and $H = $ const need $H$ without $t$.</div>
+    <div class="remember">Liouville's theorem holds even when $H$ depends on $t$, whereas the non-crossing of trajectories and the constancy of $H$ both require $H$ to be independent of $t$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Practice set">
     <h2>Step 14 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $H = \dfrac{p^2}{2m} + V(x)$. What is $\dot x$? &nbsp; (2) $H = \dfrac{p^2}{2m} + \tfrac12kx^2\cos t$. Is $H$ conserved?
+      (1) For the Hamiltonian $H = \dfrac{p^2}{2m} + V(x)$, find $\dot x$. <br>(2) Determine whether the Hamiltonian $H = \dfrac{p^2}{2m} + \tfrac12kx^2\cos t$ is conserved.
       <div class="walk">
-        <div class="ln">(1) $\dot x = \partial H/\partial p = p/m$</div>
-        <div class="ln">(2) No: $H$ contains $t$ explicitly</div>
+        <div class="ln">(1) Hamilton's equation gives $\dot x = \partial H/\partial p = p/m$.</div>
+        <div class="ln">(2) It is not conserved, because $H$ contains $t$ explicitly.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) $L = \tfrac12m\dot q^2 + \lambda q\dot q - \tfrac12kq^2$. Find $H$. &nbsp; (4) Oscillator with $m = 2$, $k = 8$, $E = 16$: find $\omega$, $x_{\max}$, $p_{\max}$ and the phase-space area.
+      (3) Find the Hamiltonian for the Lagrangian $L = \tfrac12m\dot q^2 + \lambda q\dot q - \tfrac12kq^2$. <br>(4) An oscillator has $m = 2$, $k = 8$ and energy $E = 16$ (in consistent units). Find $\omega$, $x_{\max}$, $p_{\max}$ and the area of its phase-space ellipse.
       <div class="walk">
-        <div class="ln">(3) $p = m\dot q + \lambda q$, so $\dot q = \dfrac{p - \lambda q}{m}$</div>
-        <div class="ln">$p\dot q = \dfrac{p(p - \lambda q)}{m}$; $\ L = \dfrac{(p - \lambda q)^2}{2m} + \dfrac{\lambda q(p - \lambda q)}{m} - \tfrac12kq^2$</div>
-        <div class="ln">$H = \dfrac{(p - \lambda q)(p - \lambda q)}{m} - \dfrac{(p - \lambda q)^2}{2m} + \tfrac12kq^2 = \dfrac{(p - \lambda q)^2}{2m} + \tfrac12kq^2$</div>
-        <div class="ln">(4) $\omega = \sqrt{8/2} = 2$; $\ x_{\max} = \sqrt{2\cdot16/8} = 2$; $\ p_{\max} = \sqrt{2\cdot2\cdot16} = 8$; area $= \pi\cdot2\cdot8 = 16\pi$ ($= 2\pi\cdot16/2$ ✓)</div>
+        <div class="ln">(3) The momentum is $p = m\dot q + \lambda q$, so $\dot q = \dfrac{p - \lambda q}{m}$.</div>
+        <div class="ln">Then $p\dot q = \dfrac{p(p - \lambda q)}{m}$, and $L = \dfrac{(p - \lambda q)^2}{2m} + \dfrac{\lambda q(p - \lambda q)}{m} - \tfrac12kq^2$.</div>
+        <div class="ln">Subtracting gives $H = \dfrac{(p - \lambda q)(p - \lambda q)}{m} - \dfrac{(p - \lambda q)^2}{2m} + \tfrac12kq^2 = \dfrac{(p - \lambda q)^2}{2m} + \tfrac12kq^2$.</div>
+        <div class="ln">(4) The angular frequency is $\omega = \sqrt{8/2} = 2$, the amplitude is $x_{\max} = \sqrt{2\cdot16/8} = 2$, the maximum momentum is $p_{\max} = \sqrt{2\cdot2\cdot16} = 8$, and the area is $\pi\cdot2\cdot8 = 16\pi$. As a check, $2\pi\cdot16/2 = 16\pi$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) Use Hamilton's equations for the $H$ of (3) to find the equation of motion. Why doesn't $\lambda$ appear? (Lesson 2.01, step 10.)
+      (5) Use Hamilton's equations for the Hamiltonian of question (3) to find the equation of motion, and explain why $\lambda$ does not appear in it (see lesson 2.01, step 10).
       <div class="walk">
-        <div class="ln">$\dot q = \dfrac{\partial H}{\partial p} = \dfrac{p - \lambda q}{m}$</div>
-        <div class="ln">$\dot p = -\dfrac{\partial H}{\partial q} = \dfrac{\lambda(p - \lambda q)}{m} - kq$</div>
-        <div class="ln">$m\ddot q = \dot p - \lambda\dot q = \dfrac{\lambda(p - \lambda q)}{m} - kq - \dfrac{\lambda(p - \lambda q)}{m} = -kq$</div>
-        <div class="ln">$\lambda q\dot q = \frac{d}{dt}\left(\tfrac12\lambda q^2\right)$ is a total derivative: it changes $p$ and $H$, but not the motion</div>
+        <div class="ln">The first equation is $\dot q = \dfrac{\partial H}{\partial p} = \dfrac{p - \lambda q}{m}$.</div>
+        <div class="ln">The second equation is $\dot p = -\dfrac{\partial H}{\partial q} = \dfrac{\lambda(p - \lambda q)}{m} - kq$.</div>
+        <div class="ln">Then $m\ddot q = \dot p - \lambda\dot q = \dfrac{\lambda(p - \lambda q)}{m} - kq - \dfrac{\lambda(p - \lambda q)}{m} = -kq$.</div>
+        <div class="ln">The term $\lambda q\dot q = \frac{d}{dt}\left(\tfrac12\lambda q^2\right)$ is a total derivative: it changes $p$ and $H$, but not the motion.</div>
       </div>
     </div>
   </section>
@@ -373,29 +373,29 @@
   <!-- STEP 15 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 15 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>How do you get $H$ from $L$, and what must $H$ never contain?</li>
-      <li>What does one point in phase space represent, and why can't trajectories cross (for $H$ without $t$)?</li>
-      <li>What does Liouville's theorem say, and why does friction break it?</li>
+      <li>How do you obtain $H$ from $L$, and what must $H$ never contain?</li>
+      <li>What does a single point in phase space represent, and why can trajectories not cross when $H$ does not depend on $t$?</li>
+      <li>What does Liouville's theorem state, and why does friction violate it?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. Find $p = \partial L/\partial\dot q$, solve for $\dot q$, form $p\dot q - L$, and replace every $\dot q$. $H$ must contain only $q$, $p$ (and maybe $t$), never $\dot q$.</div>
-        <div class="ln">2. The complete state: every position and momentum. Hamilton's equations give one direction of motion at each point, so two curves meeting would mean two futures from one state.</div>
-        <div class="ln">3. A cloud of states keeps its phase-space volume as it moves. Friction makes the flow's divergence negative, so the cloud shrinks.</div>
+        <div class="ln">1. Find $p = \partial L/\partial\dot q$, solve for $\dot q$, form $p\dot q - L$, and replace every $\dot q$. The Hamiltonian must contain only $q$, $p$ and possibly $t$, never $\dot q$.</div>
+        <div class="ln">2. A point represents the complete state: every position and every momentum. Hamilton's equations give one direction of motion at each point, so two curves meeting would mean two futures from one state.</div>
+        <div class="ln">3. A cloud of states keeps its phase-space volume as it evolves. Friction makes the divergence of the flow negative, so the cloud shrinks.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Lagrangian to Hamiltonian, Hamilton's equations, the oscillator's phase-space ellipse).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on converting a Lagrangian into a Hamiltonian, Hamilton's equations and the phase-space ellipse of an oscillator.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 2.02 complete</h2>
-    <p>You can now build $H$ from $L$ (and back), write Hamilton's equations, read off conserved quantities and recognise phase portraits. To lock it in:</p>
+    <h2>Lesson 2.02 complete</h2>
+    <p>You can now build $H$ from $L$ and back, write Hamilton's equations, identify conserved quantities and recognise phase portraits. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 12 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the exam questions of step 12 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['mech-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

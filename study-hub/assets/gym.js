@@ -946,29 +946,29 @@
       const top = kind === "lin" ? `(${pS})^2` : "p^2", den = { const: `${2 * c}`, lin: `${2 * c}`, q2: `${2 * c}q^2`, "1q2": `${2 * c}(1 + q^2)` }[kind];
       const Hs = `\\dfrac{${top}}{${den}}${tail(sumT(Vs(V)))}`;
       const steps = [
-        `$p = \\dfrac{\\partial L}{\\partial\\dot q} = ${sumT([[fr(1), `${aS}\\dot q`], ...(kind === "lin" ? [[fr(b), "q"]] : [])])}$`,
-        aS === "" ? `$\\dot q = ${pS}$` : `$\\dot q = \\dfrac{${pS}}{${aD}}$`];
-      if (kind === "lin") steps.push(`$p\\dot q - L$: the $${sumT([[fr(b), "q\\dot q"]])}$ term is absorbed, kinetic part $= \\dfrac{(${pS})^2}{${den}}$, and $V$ flips sign <span class="why">same algebra as step 14, problem 3</span>`);
-      else steps.push(`Shortcut: $L = \\tfrac12a\\dot q^2 - V$ with $a = ${aD || "1"}$ gives $H = \\dfrac{p^2}{2a} + V$`);
+        `The momentum is $p = \\dfrac{\\partial L}{\\partial\\dot q} = ${sumT([[fr(1), `${aS}\\dot q`], ...(kind === "lin" ? [[fr(b), "q"]] : [])])}$.`,
+        aS === "" ? `Solving for the velocity gives $\\dot q = ${pS}$.` : `Solving for the velocity gives $\\dot q = \\dfrac{${pS}}{${aD}}$.`];
+      if (kind === "lin") steps.push(`In $p\\dot q - L$, the $${sumT([[fr(b), "q\\dot q"]])}$ term is absorbed, the kinetic part becomes $\\dfrac{(${pS})^2}{${den}}$, and $V$ changes sign. <span class="why">The algebra is the same as in step 14, problem 3.</span>`);
+      else steps.push(`By the shortcut, $L = \\tfrac12a\\dot q^2 - V$ with $a = ${aD || "1"}$ gives $H = \\dfrac{p^2}{2a} + V$.`);
       steps.push(`Answer: $H = ${Hs}$`);
-      return { prompt: `Find the Hamiltonian for $L = ${sumT(Lt)}$.`, steps };
+      return { prompt: `A system with one degree of freedom has the Lagrangian $L = ${sumT(Lt)}$. Find its Hamiltonian.`, steps };
     } },
     hameq: { lesson: "mech-02", name: "Hamilton's equations", make() {
       const m = R(1, 4), c = pick([0, 0, -2, -1, 1, 2, 3]), V = rV();
       const H = [[fr(1, 2 * m), "p^2"], ...(c ? [[fr(c), "qp"]] : []), ...Vs(V)];
       const dV = V.map(([a, k]) => [fr(-a * k), qp(k - 1)]);
-      return { prompt: `$H = ${sumT(H)}$. Write Hamilton's equations.`, steps: [
-        `$\\dot q = \\dfrac{\\partial H}{\\partial p} = ${sumT([[fr(1, m), "p"], [fr(c), "q"]])}$`,
-        `$\\dot p = -\\dfrac{\\partial H}{\\partial q} = -\\left(${sumT([[fr(c), "p"], ...V.map(([a, k]) => [fr(a * k), qp(k - 1)])])}\\right)$ <span class="why">minus sign on $\\dot p$</span>`,
+      return { prompt: `A system with one degree of freedom has the Hamiltonian $H = ${sumT(H)}$. Write Hamilton's equations of motion.`, steps: [
+        `The first equation is $\\dot q = \\dfrac{\\partial H}{\\partial p} = ${sumT([[fr(1, m), "p"], [fr(c), "q"]])}$.`,
+        `The second equation is $\\dot p = -\\dfrac{\\partial H}{\\partial q} = -\\left(${sumT([[fr(c), "p"], ...V.map(([a, k]) => [fr(a * k), qp(k - 1)])])}\\right)$. <span class="why">The minus sign belongs to $\\dot p$.</span>`,
         `Answer: $\\dot q = ${sumT([[fr(1, m), "p"], [fr(c), "q"]])}$, $\\ \\dot p = ${sumT([[fr(-c), "p"], ...dV])}$`] };
     } },
     phaseell: { lesson: "mech-02", name: "Oscillator's phase-space ellipse", make() {
       const m = R(1, 4), w = R(1, 3), A = R(1, 4), k = m * w * w, E2 = m * w * w * A * A, P = m * w * A, area = m * w * A * A;
-      return { prompt: `An oscillator has $H = \\dfrac{p^2}{2m} + \\tfrac12kx^2$ with $m = ${m}$, $k = ${k}$ and energy $E = ${frS(fr(E2, 2))}$. Find $\\omega$, $x_{\\max}$, $p_{\\max}$ and the area of its phase-space ellipse.`, steps: [
-        `$\\omega = \\sqrt{k/m} = \\sqrt{${k}/${m}} = \\sqrt{${w * w}} = ${w}$`,
-        `$x_{\\max} = \\sqrt{2E/k} = \\sqrt{${E2}/${k}} = \\sqrt{${A * A}} = ${A}$ <span class="why">set $p = 0$</span>`,
-        `$p_{\\max} = \\sqrt{2mE} = \\sqrt{${m}\\cdot${E2}} = \\sqrt{${m * E2}} = ${P}$ <span class="why">set $x = 0$</span>`,
-        `Area $= \\pi\\,x_{\\max}\\,p_{\\max} = \\pi\\cdot${A}\\cdot${P} = ${area}\\pi$. Check: $2\\pi E/\\omega = ${E2}\\pi/${w} = ${area}\\pi$ ✓`,
+      return { prompt: `An oscillator has the Hamiltonian $H = \\dfrac{p^2}{2m} + \\tfrac12kx^2$ with $m = ${m}$, $k = ${k}$ and energy $E = ${frS(fr(E2, 2))}$, all in consistent units. Find the angular frequency $\\omega$, the amplitude $x_{\\max}$, the maximum momentum $p_{\\max}$ and the area of the ellipse that the oscillator traces in phase space.`, steps: [
+        `The angular frequency is $\\omega = \\sqrt{k/m} = \\sqrt{${k}/${m}} = \\sqrt{${w * w}} = ${w}$.`,
+        `Setting $p = 0$ gives the amplitude $x_{\\max} = \\sqrt{2E/k} = \\sqrt{${E2}/${k}} = \\sqrt{${A * A}} = ${A}$.`,
+        `Setting $x = 0$ gives the maximum momentum $p_{\\max} = \\sqrt{2mE} = \\sqrt{${m}\\cdot${E2}} = \\sqrt{${m * E2}} = ${P}$.`,
+        `The area is $\\pi\\,x_{\\max}\\,p_{\\max} = \\pi\\cdot${A}\\cdot${P} = ${area}\\pi$. As a check, $2\\pi E/\\omega = ${E2}\\pi/${w} = ${area}\\pi$, in agreement.`,
         `Answer: $\\omega = ${w}$, $x_{\\max} = ${A}$, $p_{\\max} = ${P}$, area $= ${area}\\pi$`] };
     } },
   });
