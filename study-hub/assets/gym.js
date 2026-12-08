@@ -1625,29 +1625,29 @@
     htorque: { lesson: "hs-02", name: "Torque of a force", make() {
       const r = pick([0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5]), F = pick([10, 12, 15, 20, 25, 30, 40, 50, 60, 80]), th = pick([30, 37, 53, 90]);
       const tau = r * F * SIN[th], arm = r * SIN[th];
-      return { prompt: `A ${F} N force acts ${r} m from a pivot, at $${th}°$ to the line joining the pivot to the point of action. Find the torque and the lever arm.`, steps: [
-        `$\\tau = rF\\sin\\theta = ${r}\\cdot${F}\\cdot\\sin${th}°$, with $\\sin${th}° = ${SIN[th]}$`,
-        `$\\tau ${eqv(tau)}$ N·m`,
-        `Lever arm $= r\\sin\\theta = ${r}\\cdot${SIN[th]} ${eqv(arm)}$ m. Check: $F\\times$ arm $= ${F}\\cdot${r2(arm)} ${eqv(F * r2(arm))}$ ✓`,
+      return { prompt: `A ${F} N force acts ${r} m from a pivot, at $${th}°$ to the line joining the pivot to its point of application. Find the torque of the force about the pivot and its lever arm.`, steps: [
+        `The torque is $\\tau = rF\\sin\\theta = ${r}\\cdot${F}\\cdot\\sin${th}°$, where $\\sin${th}° = ${SIN[th]}$.`,
+        `This gives $\\tau ${eqv(tau)}$ N·m.`,
+        `The lever arm is $r\\sin\\theta = ${r}\\cdot${SIN[th]} ${eqv(arm)}$ m. As a check, $F\\times$ arm $= ${F}\\cdot${r2(arm)} ${eqv(F * r2(arm))}$ N·m ✓`,
         `Answer: $\\tau ${eqv(tau)}$ N·m, lever arm $${eqv(arm).replace(/^= /, "")}$ m`] };
     } },
     hbeam: { lesson: "hs-02", name: "Beam on two supports: the reactions", make() {
       const L = R(3, 10), W = 10 * R(5, 40), P = 50 * R(1, 16), x = R(1, L - 1);
       const RB = (W * L / 2 + P * x) / L, RA = W + P - RB, mom = W * L / 2 + P * x;
-      return { prompt: `A uniform ${L} m beam weighing ${W} N rests on supports at its two ends, A and B. A ${P} N load sits ${x} m from A. Find the reactions $R_A$ and $R_B$.`, steps: [
-        `Torques about A ($R_A$ drops out): $R_B\\cdot${L} = ${W}\\cdot${L / 2} + ${P}\\cdot${x} = ${mom}$`,
-        `$R_B = \\dfrac{${mom}}{${L}} ${eqv(RB)}$ N`,
-        `Forces: $R_A = ${W} + ${P} - R_B ${eqv(RA)}$ N`,
-        `Check about B: $R_A\\cdot${L} ${eqv(RA * L)}$ and $${W}\\cdot${L / 2} + ${P}\\cdot${L - x} = ${W * L / 2 + P * (L - x)}$ ✓`,
+      return { prompt: `A uniform ${L} m beam weighing ${W} N rests on supports at its two ends, A and B. A ${P} N load sits ${x} m from A. Find the reactions $R_A$ and $R_B$ at the supports.`, steps: [
+        `Taking torques about A, so that $R_A$ drops out: $R_B\\cdot${L} = ${W}\\cdot${L / 2} + ${P}\\cdot${x} = ${mom}$.`,
+        `Hence $R_B = \\dfrac{${mom}}{${L}} ${eqv(RB)}$ N.`,
+        `Balancing the vertical forces, $R_A = ${W} + ${P} - R_B ${eqv(RA)}$ N.`,
+        `As a check, taking torques about B gives $R_A\\cdot${L} ${eqv(RA * L)}$, which matches $${W}\\cdot${L / 2} + ${P}\\cdot${L - x} = ${W * L / 2 + P * (L - x)}$ ✓`,
         `Answer: $R_A ${eqv(RA)}$ N, $\\ R_B ${eqv(RB)}$ N`] };
     } },
     hladder: { lesson: "hs-02", name: "Ladder against a smooth wall", make() {
       const W = 50 * R(2, 12), th = pick([37, 45, 53]), t = TAN[th], f = W / (2 * t), mu = 1 / (2 * t);
-      return { prompt: `A uniform ladder weighing ${W} N leans at $${th}°$ to the floor against a smooth wall. Find the friction force at the foot, the wall's push, and the least $\\mu$ that stops it slipping. ($\\tan${th}° = ${TANS[th]}$)`, steps: [
-        `Floor: $N = W = ${W}$ N. Wall pushes sideways only, so $f = N_w$.`,
-        `Torques about the foot: $N_wL\\sin\\theta = W\\tfrac L2\\cos\\theta$, so $N_w = \\dfrac{W}{2\\tan\\theta}$`,
-        `$N_w = f = \\dfrac{${W}}{2\\cdot${TANS[th]}} ${eqv(f)}$ N`,
-        `$\\mu_{\\min} = \\dfrac fN = \\dfrac{1}{2\\tan\\theta} ${eqv(mu)}$`,
+      return { prompt: `A uniform ladder weighing ${W} N leans at $${th}°$ to the floor against a smooth wall. Find the friction force at the foot of the ladder, the normal force exerted by the wall, and the least coefficient of friction that prevents slipping. (Take $\\tan${th}° = ${TANS[th]}$.)`, steps: [
+        `The floor supports the whole weight, so $N = W = ${W}$ N. The smooth wall pushes only horizontally, so the friction must balance it: $f = N_w$.`,
+        `Taking torques about the foot, $N_wL\\sin\\theta = W\\tfrac L2\\cos\\theta$, so $N_w = \\dfrac{W}{2\\tan\\theta}$.`,
+        `Hence $N_w = f = \\dfrac{${W}}{2\\cdot${TANS[th]}} ${eqv(f)}$ N.`,
+        `The least coefficient of friction is $\\mu_{\\min} = \\dfrac fN = \\dfrac{1}{2\\tan\\theta} ${eqv(mu)}$.`,
         `Answer: $f = N_w ${eqv(f)}$ N, $\\ \\mu_{\\min} ${eqv(mu)}$`] };
     } },
     hatwood: { lesson: "hs-02", name: "Atwood machine (light or heavy pulley)", make() {
@@ -1655,12 +1655,12 @@
       const kind = pick(["light", "disc", "ring"]), M = kind === "light" ? 0 : 2 * R(1, 3), k = kind === "disc" ? M / 2 : kind === "ring" ? M : 0;
       const a = ((m1 - m2) * 10) / (m1 + m2 + k), T1 = m1 * (10 - a), T2 = m2 * (10 + a);
       const pul = kind === "light" ? "a light pulley" : `a uniform ${kind} pulley of mass ${M} kg`;
-      const steps = [kind === "light" ? "Light pulley: nothing extra to spin up, $I/R^2 = 0$" : `$I/R^2 = ${kind === "disc" ? `\\tfrac12\\cdot${M}` : `${M}`} = ${k}$ kg (extra mass to spin up)`,
-        `$a = \\dfrac{(${m1} - ${m2})\\cdot10}{${m1} + ${m2}${k ? ` + ${k}` : ""}} = \\dfrac{${(m1 - m2) * 10}}{${m1 + m2 + k}} ${eqv(a)}\\ \\text{m/s}^2$`,
-        `$T_1 = ${m1}(10 - ${r2(a)}) ${eqv(T1)}$ N (heavier side); $\\ T_2 = ${m2}(10 + ${r2(a)}) ${eqv(T2)}$ N`,
-        k ? `Check on the pulley: $T_1 - T_2 ${eqv(T1 - T2)}$ and $\\tfrac{I}{R^2}a ${eqv(k * a)}$ ✓` : `Light pulley: $T_1 = T_2$ ✓`,
+      const steps = [kind === "light" ? "The pulley is light, so there is nothing extra to set spinning: $I/R^2 = 0$." : `The pulley adds an effective mass $I/R^2 = ${kind === "disc" ? `\\tfrac12\\cdot${M}` : `${M}`} = ${k}$ kg, which must also be set in motion.`,
+        `The acceleration is $a = \\dfrac{(${m1} - ${m2})\\cdot10}{${m1} + ${m2}${k ? ` + ${k}` : ""}} = \\dfrac{${(m1 - m2) * 10}}{${m1 + m2 + k}} ${eqv(a)}\\ \\text{m/s}^2$.`,
+        `On the heavier side, $T_1 = ${m1}(10 - ${r2(a)}) ${eqv(T1)}$ N; on the lighter side, $T_2 = ${m2}(10 + ${r2(a)}) ${eqv(T2)}$ N.`,
+        k ? `As a check on the pulley, $T_1 - T_2 ${eqv(T1 - T2)}$ N, which equals $\\tfrac{I}{R^2}a ${eqv(k * a)}$ N ✓` : `For a light pulley the two tensions are equal, $T_1 = T_2$ ✓`,
         `Answer: $a ${eqv(a)}\\ \\text{m/s}^2$, $\\ T_1 ${eqv(T1)}$ N, $\\ T_2 ${eqv(T2)}$ N`];
-      return { prompt: `Masses ${m1} kg and ${m2} kg hang over ${pul}; the string doesn't slip. Find the acceleration and the tension on each side. ($g = 10\\ \\text{m/s}^2$)`, steps };
+      return { prompt: `Masses ${m1} kg and ${m2} kg hang over ${pul}, connected by a light string that does not slip on the pulley. Find the acceleration of the masses and the tension in the string on each side of the pulley. (Take $g = 10\\ \\text{m/s}^2$.)`, steps };
     } },
   });
 

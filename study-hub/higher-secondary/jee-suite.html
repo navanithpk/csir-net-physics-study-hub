@@ -28,362 +28,400 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>🏆 JEE problem suite</h1>
-  <p class="meta">Module 0 · JEE Main &amp; Advanced level · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <h1>JEE problem suite</h1>
+  <p class="meta">Module 0 · JEE Main and JEE Advanced level · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- SET 0 -->
   <section class="step" data-title="How to use this suite">
     <h2>How to use this suite</h2>
-    <div class="idea">Each set matches a Module 0 lesson, at two levels: <br>• <b>JEE Main</b>: one or two ideas, about 2–3 minutes each. <br>• <b>JEE Advanced</b>: several ideas chained together. Take your time; use the hint first.</div>
-    <p>Two kinds of problem live here: <br>• <b>Practice sets</b> (Sets 1–4): written for this hub at JEE Main and Advanced level. No year is attached, because they aren't from past papers. <br>• <b>Real past-paper sets</b> (marked 📝 with year, paper and question number): genuine questions, restated in our own words and solved line by line. Set 5 is from JEE Advanced (official IIT archive, 2022–2026); Sets 6 and 7 are from JEE Main (official NTA papers, 2025–2026). The official PDFs are in your local <code>jee-papers/</code> folder. Where no official answer key exists, the solution says so.</p>
-    <p>For each problem: write a full solution on paper, then open the steps one line at a time and compare. $g = 10\ \text{m/s}^2$ throughout.</p>
-    <p>Sets so far: friction &amp; inclines (lesson 0.01), torque, equilibrium &amp; pulleys (lesson 0.02). New sets arrive with each lesson.</p>
+    <div class="idea">Each set belongs to one lesson of Module 0 and comes at two levels. A JEE Main problem uses one or two ideas and should take about two to three minutes. A JEE Advanced problem chains several ideas together, so take your time and read the hint first if you need it.</div>
+    <p>The suite holds two kinds of problem.</p>
+    <p>Sets 1 to 4 are practice sets written for this hub at JEE Main and JEE Advanced level. They carry no year, because they are not taken from past papers.</p>
+    <p>Sets 5 to 7 contain real past-paper questions, marked 📝 with the year, paper and question number. Each one is restated in our own words and solved line by line. Set 5 comes from JEE Advanced (the official IIT archive, 2022–2026), and Sets 6 and 7 come from JEE Main (the official NTA papers, 2025–2026). The official PDFs are in your local <code>jee-papers/</code> folder. Where no official answer key exists, the solution says so.</p>
+    <p>For each problem, write a complete solution on paper first. Then open the solution one line at a time and compare it with yours. Take $g = 10\ \text{m/s}^2$ throughout unless a question says otherwise.</p>
+    <p>The sets so far cover friction and inclined planes (lesson 0.01) and torque, equilibrium and pulleys (lesson 0.02). New sets will be added with each new lesson.</p>
   </section>
 
   <!-- SET 1 -->
   <section class="step" data-title="Friction · JEE Main">
-    <h2>Set 1 · Friction &amp; inclines · JEE Main</h2>
-    <div class="try"><span class="tagline">M1 · A growing push</span>
-      A 5 kg block rests on a floor ($\mu_s = 0.4$, $\mu_k = 0.3$). A horizontal force $F = 2t$ N acts on it ($t$ in seconds). When does it start to move, and what is its acceleration 5 s later?
+    <h2>Set 1 · Friction and inclined planes · JEE Main</h2>
+    <div class="try"><span class="tagline">M1 · A force that grows with time</span>
+      A block of mass 5 kg rests on a horizontal floor. The coefficients of static and kinetic friction between the block and the floor are $\mu_s = 0.4$ and $\mu_k = 0.3$. A horizontal force $F = 2t$ N, where $t$ is the time in seconds, is applied to the block from $t = 0$. Find the time at which the block begins to move, and find its acceleration 5 s after that instant. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">$f_{s,\max} = 0.4\cdot50 = 20$ N, reached when $2t = 20$: $\ t = 10$ s</div>
-        <div class="ln">5 s later, $t = 15$ s: $F = 30$ N; kinetic friction $0.3\cdot50 = 15$ N</div>
-        <div class="ln">$a = \dfrac{30 - 15}{5} = 3\ \text{m/s}^2$</div>
+        <div class="ln">The limiting static friction is $f_{s,\max} = \mu_smg = 0.4\cdot50 = 20$ N.</div>
+        <div class="ln">The block begins to move when $2t = 20$, that is, at $t = 10$ s.</div>
+        <div class="ln">Five seconds later, at $t = 15$ s, the applied force is $F = 2\cdot15 = 30$ N.</div>
+        <div class="ln">The block is now sliding, so the friction is kinetic: $f_k = 0.3\cdot50 = 15$ N.</div>
+        <div class="ln">The acceleration is $a = \dfrac{30 - 15}{5} = 3\ \text{m/s}^2$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">M2 · Taking a flat bend</span>
-      Tyres and road have $\mu_s = 0.5$. What is the fastest a car can take a flat bend of radius 20 m?
+    <div class="try"><span class="tagline">M2 · A car on a flat curve</span>
+      A car travels round a flat (unbanked) circular curve of radius 20 m. The coefficient of static friction between the tyres and the road is 0.5. Find the maximum speed at which the car can take the curve without skidding. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">Friction supplies the centripetal force: $\dfrac{mv^2}{r} \le \mu_smg$</div>
-        <div class="ln">$v^2 \le \mu_sgr = 0.5\cdot10\cdot20 = 100$</div>
-        <div class="ln">$v_{\max} = 10$ m/s (36 km/h). The mass cancels.</div>
+        <div class="ln">Friction provides the centripetal force, so the condition is $\dfrac{mv^2}{r} \le \mu_smg$.</div>
+        <div class="ln">The mass cancels, which leaves $v^2 \le \mu_sgr = 0.5\cdot10\cdot20 = 100$.</div>
+        <div class="ln">The maximum speed is therefore $v_{\max} = 10$ m/s, which is 36 km/h.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">M3 · Steeper than the angle of repose</span>
-      A block's angle of repose on a plank is $37°$. The plank is tilted to $53°$. Taking $\mu_k = \mu_s$, find the block's acceleration.
+    <div class="try"><span class="tagline">M3 · A plank tilted beyond the angle of repose</span>
+      The angle of repose of a block on a wooden plank is $37°$. The plank is then tilted to $53°$ with the horizontal. Assuming that the coefficient of kinetic friction equals the coefficient of static friction, find the acceleration of the block down the plank. (Take $g = 10\ \text{m/s}^2$, $\sin37° = 0.6$ and $\sin53° = 0.8$.)
       <div class="walk">
-        <div class="ln">$\mu = \tan37° = 0.75$</div>
-        <div class="ln">$a = 10(\sin53° - 0.75\cos53°) = 10(0.8 - 0.45) = 3.5\ \text{m/s}^2$</div>
+        <div class="ln">At the angle of repose, $\mu = \tan37° = 0.75$.</div>
+        <div class="ln">Down the incline, $a = g(\sin53° - \mu\cos53°)$.</div>
+        <div class="ln">Substituting, $a = 10(0.8 - 0.75\cdot0.6) = 10(0.8 - 0.45) = 3.5\ \text{m/s}^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">M4 · Two blocks in contact</span>
-      Blocks A (2 kg) and B (3 kg) touch on a rough floor ($\mu_k = 0.2$ for both). A 25 N push acts on A, towards B. Find the acceleration and the force A exerts on B.
+      Two blocks A (2 kg) and B (3 kg) are placed in contact on a rough horizontal floor. The coefficient of kinetic friction between each block and the floor is 0.2. A horizontal force of 25 N is applied to A, pushing it towards B, and both blocks slide together. Find the acceleration of the blocks and the force that A exerts on B. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">Friction: $0.2\cdot20 = 4$ N on A, $0.2\cdot30 = 6$ N on B; total 10 N</div>
-        <div class="ln">$a = \dfrac{25 - 10}{5} = 3\ \text{m/s}^2$</div>
-        <div class="ln">On B alone: $P - 6 = 3\cdot3$, so $P = 15$ N</div>
+        <div class="ln">The friction on A is $0.2\cdot20 = 4$ N, and the friction on B is $0.2\cdot30 = 6$ N.</div>
+        <div class="ln">The total friction is therefore $4 + 6 = 10$ N.</div>
+        <div class="ln">For the two blocks together, $a = \dfrac{25 - 10}{5} = 3\ \text{m/s}^2$.</div>
+        <div class="ln">For B alone, the contact force $P$ satisfies $P - 6 = 3\cdot3$, so $P = 15$ N.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">M5 · A rope hanging off a table</span>
-      A uniform rope lies on a table ($\mu_s = 0.25$) with part of it hanging over the edge. What is the largest fraction that can hang without the rope sliding?
+    <div class="try"><span class="tagline">M5 · A rope hanging over the edge of a table</span>
+      A uniform rope lies on a horizontal table, with part of its length hanging over the edge. The coefficient of static friction between the rope and the table is 0.25. Find the largest fraction of the rope's length that can hang over the edge without the rope sliding.
       <div class="walk">
-        <div class="ln">Let fraction $x$ hang. Its weight $xmg$ is resisted by friction on the rest: $\mu(1 - x)mg$</div>
-        <div class="ln">Just about to slide: $x = \mu(1 - x)$, so $x = \dfrac{\mu}{1 + \mu}$</div>
-        <div class="ln">$x = \dfrac{0.25}{1.25} = \dfrac15$: 20% of the rope</div>
+        <div class="ln">Let a fraction $x$ of the rope hang over the edge.</div>
+        <div class="ln">The hanging part pulls with its weight, $xmg$.</div>
+        <div class="ln">The part on the table can resist with friction up to $\mu(1 - x)mg$.</div>
+        <div class="ln">On the point of sliding, $x = \mu(1 - x)$, which gives $x = \dfrac{\mu}{1 + \mu}$.</div>
+        <div class="ln">Substituting, $x = \dfrac{0.25}{1.25} = \dfrac15$, so 20% of the rope can hang over the edge.</div>
       </div>
     </div>
   </section>
 
   <!-- SET 2 -->
   <section class="step" data-title="Friction · JEE Advanced">
-    <h2>Set 2 · Friction &amp; inclines · JEE Advanced</h2>
-    <div class="try"><span class="tagline">A1 · Pulling the bottom block</span>
-      Block A (2 kg) sits on block B (4 kg). Between them $\mu_s = \mu_k = 0.4$; the floor is smooth. A horizontal force $F$ pulls B. (a) Largest $F$ for which they move together? (b) For $F = 36$ N, the accelerations of A and B, and A's acceleration relative to B?
-      <div class="hint">Friction from B is the only horizontal force on A.</div>
+    <h2>Set 2 · Friction and inclined planes · JEE Advanced</h2>
+    <div class="try"><span class="tagline">A1 · Pulling the lower of two stacked blocks</span>
+      A block A of mass 2 kg rests on top of a block B of mass 4 kg. The coefficients of static and kinetic friction between A and B are both 0.4, and the floor under B is smooth. A horizontal force $F$ is applied to B. (a) Find the largest value of $F$ for which the two blocks move together. (b) For $F = 36$ N, find the accelerations of A and B, and the acceleration of A relative to B. (Take $g = 10\ \text{m/s}^2$.)
+      <div class="hint">The friction from B is the only horizontal force acting on A.</div>
       <div class="walk">
-        <div class="ln">(a) A's largest acceleration: $\dfrac{0.4\cdot20}{2} = 4\ \text{m/s}^2$. Together: $F = 6\cdot4 = 24$ N</div>
-        <div class="ln">(b) $36 \gt 24$: they slip. Kinetic friction 8 N: $a_A = 8/2 = 4\ \text{m/s}^2$</div>
-        <div class="ln">On B, friction acts backwards: $a_B = \dfrac{36 - 8}{4} = 7\ \text{m/s}^2$</div>
-        <div class="ln">Relative: $4 - 7 = -3\ \text{m/s}^2$. A slides backwards on B at $3\ \text{m/s}^2$.</div>
+        <div class="ln">(a) The largest acceleration friction can give A is $\dfrac{0.4\cdot20}{2} = 4\ \text{m/s}^2$.</div>
+        <div class="ln">Moving together at this acceleration requires $F = 6\cdot4 = 24$ N, which is the largest value.</div>
+        <div class="ln">(b) Since $36 \gt 24$, the blocks slip, and the kinetic friction between them is $0.4\cdot20 = 8$ N.</div>
+        <div class="ln">The acceleration of A is $a_A = \dfrac82 = 4\ \text{m/s}^2$ forward.</div>
+        <div class="ln">On B the friction acts backwards, so $a_B = \dfrac{36 - 8}{4} = 7\ \text{m/s}^2$.</div>
+        <div class="ln">The acceleration of A relative to B is $4 - 7 = -3\ \text{m/s}^2$, so A slides backwards on B at $3\ \text{m/s}^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">A2 · A block on an accelerating wedge</span>
-      A block rests on the $37°$ face of a wedge ($\mu = 0.25$). The wedge is pushed horizontally with acceleration $a$, in the direction that presses the block into the face. For which range of $a$ does the block not slide?
-      <div class="hint">Work in the wedge's frame: add a pseudo-force $ma$ opposite to the wedge's acceleration.</div>
+      A small block rests on the inclined face of a wedge. The face makes an angle of $37°$ with the horizontal, and the coefficient of static friction between the block and the face is 0.25. The wedge is given a horizontal acceleration $a$ in the direction that presses the block against the face. Find the range of values of $a$ for which the block does not slide on the wedge. (Take $g = 10\ \text{m/s}^2$ and $\sin37° = 0.6$.)
+      <div class="hint">Work in the frame of the wedge and add a pseudo-force $ma$ opposite to the wedge's acceleration.</div>
       <div class="walk">
-        <div class="ln">Into the face: $N = m(g\cos\theta + a\sin\theta)$. Down the face: $m(g\sin\theta - a\cos\theta)$</div>
-        <div class="ln">Small $a$, about to slide down: $g\sin\theta - a\cos\theta = \mu(g\cos\theta + a\sin\theta)$, so $a_{\min} = g\dfrac{\sin\theta - \mu\cos\theta}{\cos\theta + \mu\sin\theta}$</div>
-        <div class="ln">$a_{\min} = 10\cdot\dfrac{0.6 - 0.2}{0.8 + 0.15} = \dfrac{4}{0.95} \approx 4.2\ \text{m/s}^2$</div>
-        <div class="ln">Large $a$, about to slide up: $a_{\max} = g\dfrac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\theta} = 10\cdot\dfrac{0.8}{0.65} \approx 12.3\ \text{m/s}^2$</div>
-        <div class="ln">So $4.2 \lesssim a \lesssim 12.3\ \text{m/s}^2$. (Smooth face: only $a = g\tan\theta = 7.5$ works.)</div>
+        <div class="ln">Perpendicular to the face, the normal force is $N = m(g\cos\theta + a\sin\theta)$.</div>
+        <div class="ln">Along the face, the net pull down the slope (before friction) is $m(g\sin\theta - a\cos\theta)$.</div>
+        <div class="ln">For small $a$ the block tends to slide down, and on the point of sliding $g\sin\theta - a\cos\theta = \mu(g\cos\theta + a\sin\theta)$.</div>
+        <div class="ln">Solving for $a$ gives $a_{\min} = g\dfrac{\sin\theta - \mu\cos\theta}{\cos\theta + \mu\sin\theta}$.</div>
+        <div class="ln">Substituting, $a_{\min} = 10\cdot\dfrac{0.6 - 0.2}{0.8 + 0.15} = \dfrac{4}{0.95} \approx 4.2\ \text{m/s}^2$.</div>
+        <div class="ln">For large $a$ the block tends to slide up, and the same method gives $a_{\max} = g\dfrac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\theta}$.</div>
+        <div class="ln">Substituting, $a_{\max} = 10\cdot\dfrac{0.6 + 0.2}{0.8 - 0.15} = 10\cdot\dfrac{0.8}{0.65} \approx 12.3\ \text{m/s}^2$.</div>
+        <div class="ln">The block stays at rest for $4.2 \lesssim a \lesssim 12.3\ \text{m/s}^2$.</div>
+        <div class="ln">For comparison, on a smooth face only the single value $a = g\tan\theta = 7.5\ \text{m/s}^2$ would work.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">A3 · Onto a conveyor belt</span>
-      A 1 kg parcel is dropped (at rest) onto a belt moving at 4 m/s, with $\mu_k = 0.2$. How long until it moves with the belt? How far does it slip relative to the belt? How much heat is made, and how much work does the belt's motor do?
+    <div class="try"><span class="tagline">A3 · A parcel placed on a conveyor belt</span>
+      A parcel of mass 1 kg is placed at rest on a horizontal conveyor belt that moves at a constant speed of 4 m/s. The coefficient of kinetic friction between the parcel and the belt is 0.2. Find (a) the time after which the parcel moves with the belt, (b) the distance the parcel slips relative to the belt, (c) the heat produced by friction, and (d) the work done by the motor that drives the belt. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">Friction speeds the parcel up: $a = \mu g = 2\ \text{m/s}^2$, so $t = 4/2 = 2$ s</div>
-        <div class="ln">Parcel moves $\tfrac12\cdot2\cdot2^2 = 4$ m; belt moves $4\cdot2 = 8$ m; slip $= 4$ m</div>
-        <div class="ln">Heat $=$ friction × slip $= 2\cdot4 = 8$ J; parcel's KE $= \tfrac12\cdot1\cdot16 = 8$ J</div>
-        <div class="ln">Motor's work $=$ friction × belt's distance $= 2\cdot8 = 16$ J $= 8 + 8$ ✓ (always half wasted)</div>
+        <div class="ln">(a) Friction accelerates the parcel at $a = \mu g = 0.2\cdot10 = 2\ \text{m/s}^2$, so it reaches 4 m/s after $t = \dfrac42 = 2$ s.</div>
+        <div class="ln">(b) In this time the parcel moves $\tfrac12\cdot2\cdot2^2 = 4$ m, while the belt moves $4\cdot2 = 8$ m.</div>
+        <div class="ln">The parcel therefore slips $8 - 4 = 4$ m relative to the belt.</div>
+        <div class="ln">(c) The friction force is $\mu mg = 2$ N, and the heat produced is friction times slip: $2\cdot4 = 8$ J.</div>
+        <div class="ln">The parcel gains kinetic energy $\tfrac12\cdot1\cdot4^2 = 8$ J.</div>
+        <div class="ln">(d) The motor's work is friction times the belt's distance: $2\cdot8 = 16$ J.</div>
+        <div class="ln">This equals $8 + 8$ J, as it must, and in this situation half of the motor's work is always lost as heat.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">A4 · Two blocks tied on a slope</span>
-      Two 2 kg blocks on a $37°$ slope are joined by a light string along the slope. The lower block has $\mu_A = 0.25$, the upper one $\mu_B = 0.5$. Released from rest: common acceleration and tension? What changes if the blocks swap places?
+    <div class="try"><span class="tagline">A4 · Two blocks tied together on an incline</span>
+      Two blocks, each of mass 2 kg, are placed on a plane inclined at $37°$ to the horizontal and are joined by a light string parallel to the incline. The coefficient of kinetic friction is 0.25 for the lower block A and 0.5 for the upper block B. The blocks are released from rest. Find their common acceleration and the tension in the string. Then state what happens if the two blocks exchange places. (Take $g = 10\ \text{m/s}^2$ and $\sin37° = 0.6$.)
       <div class="walk">
-        <div class="ln">Alone: $a_A = 10(0.6 - 0.2) = 4$, $\ a_B = 10(0.6 - 0.4) = 2\ \text{m/s}^2$. The lower one is faster, so the string goes taut.</div>
-        <div class="ln">Net down-slope forces: A: $12 - 4 = 8$ N; B: $12 - 8 = 4$ N. $\ a = \dfrac{8 + 4}{4} = 3\ \text{m/s}^2$</div>
-        <div class="ln">On A: $8 - T = 2\cdot3$, so $T = 2$ N</div>
-        <div class="ln">Swapped: the faster block is on top and would push, but a string can't push. It goes slack; each slides on its own (4 and 2 m/s²) until they touch.</div>
+        <div class="ln">On its own, A would accelerate at $10(0.6 - 0.25\cdot0.8) = 4\ \text{m/s}^2$.</div>
+        <div class="ln">On its own, B would accelerate at $10(0.6 - 0.5\cdot0.8) = 2\ \text{m/s}^2$.</div>
+        <div class="ln">The lower block is faster, so the string becomes taut.</div>
+        <div class="ln">The net force down the slope is $12 - 4 = 8$ N on A and $12 - 8 = 4$ N on B.</div>
+        <div class="ln">The common acceleration is $a = \dfrac{8 + 4}{4} = 3\ \text{m/s}^2$.</div>
+        <div class="ln">For A alone, $8 - T = 2\cdot3$, so the tension is $T = 2$ N.</div>
+        <div class="ln">If the blocks exchange places, the faster block is on top and would have to push, but a string cannot push.</div>
+        <div class="ln">The string goes slack, and each block slides on its own (at 4 and 2 m/s²) until they touch.</div>
       </div>
     </div>
   </section>
 
   <!-- SET 3 -->
   <section class="step" data-title="Torque & pulleys · JEE Main">
-    <h2>Set 3 · Torque, equilibrium &amp; pulleys · JEE Main</h2>
-    <div class="try"><span class="tagline">T1 · Metre-stick balance</span>
-      A metre stick balances at its 50 cm mark. A 20 g mass hangs at the 20 cm mark. Where must a 30 g mass hang to restore balance?
+    <h2>Set 3 · Torque, equilibrium and pulleys · JEE Main</h2>
+    <div class="try"><span class="tagline">T1 · Balancing a metre stick</span>
+      A uniform metre stick balances on a knife-edge placed at its 50 cm mark. A mass of 20 g is hung at the 20 cm mark. Find the position at which a mass of 30 g must be hung so that the stick balances again.
       <div class="walk">
-        <div class="ln">The stick's own weight acts at the pivot: no torque.</div>
-        <div class="ln">$20\cdot(50 - 20) = 30\cdot d$, so $d = \dfrac{600}{30} = 20$ cm</div>
-        <div class="ln">On the other side: the 70 cm mark</div>
+        <div class="ln">The stick's own weight acts at the pivot, so it produces no torque.</div>
+        <div class="ln">Balancing torques about the pivot gives $20\cdot(50 - 20) = 30\cdot d$.</div>
+        <div class="ln">Therefore $d = \dfrac{600}{30} = 20$ cm from the pivot.</div>
+        <div class="ln">The mass must hang on the other side of the pivot, at the 70 cm mark.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">T2 · A beam held by a cable</span>
-      A uniform 4 m beam (200 N) is hinged to a wall at one end. A cable from the other end to the wall makes $30°$ with the beam, keeping it level. Find the tension and the hinge force.
+    <div class="try"><span class="tagline">T2 · A beam supported by a cable</span>
+      A uniform beam of length 4 m and weight 200 N is hinged to a vertical wall at one end. A cable runs from the free end of the beam to a point on the wall and makes an angle of $30°$ with the beam, which is held horizontal. Find the tension in the cable and the magnitude of the force exerted by the hinge.
       <div class="walk">
-        <div class="ln">About the hinge: $T\sin30°\cdot4 = 200\cdot2$, so $2T = 400$ and $T = 200$ N</div>
-        <div class="ln">Hinge, horizontal: $T\cos30° = 200\cdot0.866 \approx 173$ N (away from the wall)</div>
-        <div class="ln">Hinge, vertical: $200 - T\sin30° = 200 - 100 = 100$ N (up)</div>
-        <div class="ln">Size: $\sqrt{173^2 + 100^2} = \sqrt{40000} = 200$ N</div>
+        <div class="ln">Taking torques about the hinge, $T\sin30°\cdot4 = 200\cdot2$.</div>
+        <div class="ln">This gives $2T = 400$, so $T = 200$ N.</div>
+        <div class="ln">The horizontal component of the hinge force is $T\cos30° = 200\cdot0.866 \approx 173$ N, directed away from the wall.</div>
+        <div class="ln">The vertical component is $200 - T\sin30° = 200 - 100 = 100$ N, directed upward.</div>
+        <div class="ln">The magnitude of the hinge force is $\sqrt{173^2 + 100^2} \approx \sqrt{40000} = 200$ N.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">T3 · A rod released from horizontal</span>
-      A uniform rod (2 m, 6 kg) is hinged at one end, held level and let go. Find its angular acceleration at the start. (Rod about its end: $I = \tfrac13mL^2$.)
+    <div class="try"><span class="tagline">T3 · A rod released from the horizontal</span>
+      A uniform rod of length 2 m and mass 6 kg is hinged at one end so that it can rotate in a vertical plane. It is held horizontal and then released. Find its angular acceleration at the instant of release. (The moment of inertia of a rod about one end is $I = \tfrac13mL^2$. Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">Torque from the weight at the middle: $\tau = 60\cdot1 = 60$ N·m</div>
-        <div class="ln">$I = \tfrac13\cdot6\cdot2^2 = 8\ \text{kg m}^2$</div>
-        <div class="ln">$\alpha = \dfrac{\tau}{I} = \dfrac{60}{8} = 7.5\ \text{rad/s}^2$ (the formula $\dfrac{3g}{2L}$ gives the same)</div>
+        <div class="ln">The weight acts at the midpoint, so its torque about the hinge is $\tau = 60\cdot1 = 60$ N·m.</div>
+        <div class="ln">The moment of inertia is $I = \tfrac13\cdot6\cdot2^2 = 8\ \text{kg m}^2$.</div>
+        <div class="ln">The angular acceleration is $\alpha = \dfrac{\tau}{I} = \dfrac{60}{8} = 7.5\ \text{rad/s}^2$.</div>
+        <div class="ln">The general formula $\alpha = \dfrac{3g}{2L} = \dfrac{30}{4} = 7.5\ \text{rad/s}^2$ gives the same result.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">T4 · Atwood with a heavy pulley</span>
-      3 kg and 1 kg hang over a uniform disc pulley of mass 2 kg. Find $a$ and both tensions.
+    <div class="try"><span class="tagline">T4 · An Atwood machine with a heavy pulley</span>
+      Masses of 3 kg and 1 kg hang from the ends of a light string that passes over a pulley. The pulley is a uniform disc of mass 2 kg, and the string does not slip on it. Find the acceleration of the masses and the tension in each part of the string. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">$I/R^2 = \tfrac12\cdot2 = 1$ kg; $\ a = \dfrac{30 - 10}{3 + 1 + 1} = 4\ \text{m/s}^2$</div>
-        <div class="ln">$T_1 = 3(10 - 4) = 18$ N; $\ T_2 = 1(10 + 4) = 14$ N</div>
-        <div class="ln">Check: $T_1 - T_2 = 4 = \tfrac12\cdot2\cdot4$ ✓</div>
+        <div class="ln">For a disc, $\dfrac{I}{R^2} = \tfrac12\cdot2 = 1$ kg.</div>
+        <div class="ln">The acceleration is $a = \dfrac{30 - 10}{3 + 1 + 1} = 4\ \text{m/s}^2$.</div>
+        <div class="ln">On the 3 kg side, $T_1 = 3(10 - 4) = 18$ N.</div>
+        <div class="ln">On the 1 kg side, $T_2 = 1(10 + 4) = 14$ N.</div>
+        <div class="ln">As a check, $T_1 - T_2 = 4$ N, which equals $\tfrac12\cdot2\cdot4 = 4$ N, as required.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">T5 · Table, heavy pulley, hanging mass</span>
-      A 2 kg block on a smooth table is tied over a 2 kg disc pulley to a hanging 2 kg mass. Find $a$ and the tension in each part of the string.
+    <div class="try"><span class="tagline">T5 · A block on a table, a heavy pulley and a hanging mass</span>
+      A block of mass 2 kg on a smooth horizontal table is connected by a light string, which passes over a pulley at the edge of the table, to a hanging mass of 2 kg. The pulley is a uniform disc of mass 2 kg, and the string does not slip on it. Find the acceleration of the system and the tension in each part of the string. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">$a = \dfrac{20}{2 + 2 + 1} = 4\ \text{m/s}^2$</div>
-        <div class="ln">Hanging side: $T_1 = 2(10 - 4) = 12$ N; table side: $T_2 = 2\cdot4 = 8$ N</div>
-        <div class="ln">Check: $T_1 - T_2 = 4 = \tfrac12\cdot2\cdot4$ ✓</div>
+        <div class="ln">The pulley adds $\dfrac{I}{R^2} = 1$ kg, so $a = \dfrac{20}{2 + 2 + 1} = 4\ \text{m/s}^2$.</div>
+        <div class="ln">On the hanging side, $T_1 = 2(10 - 4) = 12$ N.</div>
+        <div class="ln">On the table side, $T_2 = 2\cdot4 = 8$ N.</div>
+        <div class="ln">As a check, $T_1 - T_2 = 4$ N, which equals $\tfrac12\cdot2\cdot4 = 4$ N, as required.</div>
       </div>
     </div>
   </section>
 
   <!-- SET 4 -->
   <section class="step" data-title="Torque & pulleys · JEE Advanced">
-    <h2>Set 4 · Torque, equilibrium &amp; pulleys · JEE Advanced</h2>
-    <div class="try"><span class="tagline">TA1 · Ladder, rough wall and rough floor</span>
-      A uniform ladder leans on a wall. Both wall and floor have $\mu = 0.5$. What is the smallest angle with the floor at which it can stand?
-      <div class="hint">Lesson 0.02, step 16 (7): $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$.</div>
+    <h2>Set 4 · Torque, equilibrium and pulleys · JEE Advanced</h2>
+    <div class="try"><span class="tagline">TA1 · A ladder against a rough wall on a rough floor</span>
+      A uniform ladder leans against a vertical wall. The coefficient of static friction is 0.5 both between the ladder and the wall and between the ladder and the floor. Find the smallest angle that the ladder can make with the floor without slipping.
+      <div class="hint">Lesson 0.02, step 16, part (7), gives $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$.</div>
       <div class="walk">
-        <div class="ln">$\tan\theta = \dfrac{1 - 0.25}{2\cdot0.5} = 0.75$</div>
-        <div class="ln">$\theta = 37°$. (With a smooth wall: $\tan\theta = 1$, $45°$: the rough wall helps.)</div>
+        <div class="ln">Substituting $\mu = \mu' = 0.5$, $\tan\theta = \dfrac{1 - 0.25}{2\cdot0.5} = 0.75$.</div>
+        <div class="ln">The smallest angle is therefore $\theta = 37°$.</div>
+        <div class="ln">With a smooth wall, $\tan\theta = 1$ and the angle would be $45°$, so the rough wall lets the ladder stand at a lower angle.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">TA2 · Cube on a tilting plank</span>
-      A cube sits on a plank that is slowly tilted. (a) If it doesn't slide, at what angle does it topple? (b) With $\mu_s = 0.75$, which happens first?
+    <div class="try"><span class="tagline">TA2 · A cube on a plank that is slowly tilted</span>
+      A uniform cube rests on a plank, and the plank is slowly tilted from the horizontal. (a) Assuming that the cube does not slide, find the angle at which it topples. (b) If the coefficient of static friction between the cube and the plank is 0.75, state whether the cube first slides or first topples.
       <div class="walk">
-        <div class="ln">(a) It topples when the vertical through its centre passes the lower edge: $\tan\theta = \dfrac{a/2}{a/2} = 1$, so $45°$</div>
-        <div class="ln">(b) It slides when $\tan\theta = \mu_s = 0.75$, i.e. at $37°$. That comes first: it slides.</div>
-        <div class="ln">Rule: a cube slides first if $\mu_s \lt 1$, topples first if $\mu_s \gt 1$.</div>
+        <div class="ln">(a) The cube topples when the vertical line through its centre passes beyond its lower edge.</div>
+        <div class="ln">For a cube of side $a$ this happens when $\tan\theta = \dfrac{a/2}{a/2} = 1$, that is, at $45°$.</div>
+        <div class="ln">(b) The cube slides when $\tan\theta = \mu_s = 0.75$, that is, at $37°$.</div>
+        <div class="ln">Since $37° \lt 45°$, the cube slides first.</div>
+        <div class="ln">In general, a cube slides first if $\mu_s \lt 1$ and topples first if $\mu_s \gt 1$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">TA3 · The hinge force at release</span>
-      A uniform rod (mass $m$, length $L$), hinged at one end, is released from horizontal. Find the hinge force just after release.
+    <div class="try"><span class="tagline">TA3 · The hinge force at the instant of release</span>
+      A uniform rod of mass $m$ and length $L$ is hinged at one end so that it can rotate in a vertical plane. It is held horizontal and then released. Find the force exerted by the hinge on the rod just after release.
       <div class="walk">
-        <div class="ln">$\alpha = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L}$; centre's acceleration $a = \alpha\dfrac L2 = \dfrac{3g}{4}$ (down)</div>
-        <div class="ln">Vertical: $mg - R = m\cdot\dfrac{3g}{4}$, so $R = \dfrac{mg}{4}$</div>
-        <div class="ln">Horizontal: $\omega = 0$ at the start, so no centripetal pull: zero. Hinge force $= mg/4$, up.</div>
+        <div class="ln">The angular acceleration is $\alpha = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L}$.</div>
+        <div class="ln">The centre of mass therefore accelerates downward at $a = \alpha\dfrac L2 = \dfrac{3g}{4}$.</div>
+        <div class="ln">Vertically, $mg - R = m\cdot\dfrac{3g}{4}$, so $R = \dfrac{mg}{4}$.</div>
+        <div class="ln">Horizontally, $\omega = 0$ at the instant of release, so there is no centripetal acceleration and the horizontal force is zero.</div>
+        <div class="ln">The hinge force is therefore $\dfrac{mg}{4}$, directed upward.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">TA4 · Speed by energy</span>
-      A 1 kg mass hangs from a string wound on a 2 kg uniform disc that turns on a fixed axle. Released from rest, how fast is it moving after falling 2 m?
+    <div class="try"><span class="tagline">TA4 · Finding a speed from energy</span>
+      A mass of 1 kg hangs from a light string wound round a uniform disc of mass 2 kg, which can turn freely about a fixed horizontal axle through its centre. The system is released from rest. Find the speed of the hanging mass after it has fallen 2 m. (Take $g = 10\ \text{m/s}^2$.)
       <div class="walk">
-        <div class="ln">Energy: $mgh = \tfrac12mv^2 + \tfrac12I\omega^2$ with $\omega = v/R$ and $I = \tfrac12MR^2$</div>
-        <div class="ln">$mgh = \tfrac12\left(m + \tfrac M2\right)v^2$, so $v^2 = \dfrac{2mgh}{m + M/2} = \dfrac{2\cdot1\cdot10\cdot2}{2} = 20$</div>
-        <div class="ln">$v = \sqrt{20} \approx 4.5$ m/s. Check by forces: $a = \dfrac{10}{1 + 1} = 5$, and $v^2 = 2\cdot5\cdot2 = 20$ ✓</div>
+        <div class="ln">Energy conservation gives $mgh = \tfrac12mv^2 + \tfrac12I\omega^2$, with $\omega = \dfrac vR$ and $I = \tfrac12MR^2$.</div>
+        <div class="ln">Substituting, $mgh = \tfrac12\left(m + \tfrac M2\right)v^2$.</div>
+        <div class="ln">Therefore $v^2 = \dfrac{2mgh}{m + M/2} = \dfrac{2\cdot1\cdot10\cdot2}{2} = 20$.</div>
+        <div class="ln">The speed is $v = \sqrt{20} \approx 4.5$ m/s.</div>
+        <div class="ln">As a check by forces, $a = \dfrac{10}{1 + 1} = 5\ \text{m/s}^2$, and $v^2 = 2\cdot5\cdot2 = 20$, as before.</div>
       </div>
     </div>
   </section>
 
   <!-- SET 5 -->
   <section class="step" data-title="Real JEE Advanced · torque">
-    <h2>Set 5 · Real JEE Advanced questions · torque &amp; net acceleration</h2>
-    <div class="idea">These are real past-paper questions, restated in my own words (read the originals in your local <code>jee-papers/</code> folder). They're the true standard. Expect JEE Advanced to fold torque into rotation and rolling: pure friction and pulley questions barely appear in the 2022–2026 papers.</div>
+    <h2>Set 5 · Real JEE Advanced questions · torque and net acceleration</h2>
+    <div class="idea">These are real past-paper questions, restated in our own words. The originals are in your local <code>jee-papers/</code> folder, and they show the true standard of the exam. JEE Advanced tends to combine torque with rotation and rolling: questions on friction or pulleys alone are rare in the 2022–2026 papers.</div>
     <div class="try"><span class="tagline">📝 JEE Advanced 2025, Paper 2, Q3</span>
-      A uniform rod of length $l$ stands upright, hinged at its bottom end $O$, between two walls. Two identical springs (constant $k$) run horizontally from the walls to the rod. <br>
-      • Arrangement 1: one spring at the rod's midpoint, the other at its top end. Small angular oscillations have frequency $f_1$. <br>
-      • Arrangement 2: both springs at the midpoint. Frequency $f_2$. <br>
-      Ignore gravity. Find $f_1/f_2$. &nbsp; (A) $2$ &nbsp; (B) $\sqrt2$ &nbsp; (C) $\sqrt{5/2}$ &nbsp; (D) $\sqrt{2/5}$
-      <div class="hint">Tilt the rod by a small angle $\theta$. A spring attached at height $d$ stretches by $d\theta$, pushes back with $kd\theta$, and its lever arm about $O$ is $d$.</div>
+      A uniform rod of length $l$ stands vertically between two walls and is hinged at its lower end $O$. Two identical springs, each of spring constant $k$, connect the rod horizontally to the walls. <br>
+      In arrangement 1, one spring is attached at the midpoint of the rod and the other at its top end; small angular oscillations of the rod then have frequency $f_1$. <br>
+      In arrangement 2, both springs are attached at the midpoint; the frequency is then $f_2$. <br>
+      Neglecting gravity, find the ratio $f_1/f_2$. &nbsp; (A) $2$ &nbsp; (B) $\sqrt2$ &nbsp; (C) $\sqrt{5/2}$ &nbsp; (D) $\sqrt{2/5}$
+      <div class="hint">Turn the rod through a small angle $\theta$. A spring attached at height $d$ is stretched by $d\theta$, so it pushes back with a force $kd\theta$, and its lever arm about $O$ is $d$.</div>
       <div class="walk">
-        <div class="ln">One spring at height $d$: torque $= (kd\theta)\cdot d = kd^2\theta$, restoring</div>
-        <div class="ln">Arrangement 1: $k\left(\tfrac l2\right)^2\theta + kl^2\theta = \tfrac54kl^2\theta$</div>
-        <div class="ln">Arrangement 2: $2k\left(\tfrac l2\right)^2\theta = \tfrac12kl^2\theta$</div>
-        <div class="ln">$\tau = I\alpha$ gives $I\ddot\theta = -\kappa\theta$, so $\omega = \sqrt{\kappa/I}$. Same rod, same $I$: it cancels in the ratio.</div>
-        <div class="ln">$\dfrac{f_1}{f_2} = \sqrt{\dfrac{5/4}{1/2}} = \sqrt{\dfrac52}$. <b>(C)</b> (official answer: C ✓)</div>
+        <div class="ln">A spring at height $d$ gives a restoring torque $(kd\theta)\cdot d = kd^2\theta$.</div>
+        <div class="ln">In arrangement 1 the total restoring torque is $k\left(\tfrac l2\right)^2\theta + kl^2\theta = \tfrac54kl^2\theta$.</div>
+        <div class="ln">In arrangement 2 it is $2k\left(\tfrac l2\right)^2\theta = \tfrac12kl^2\theta$.</div>
+        <div class="ln">From $\tau = I\alpha$, $I\ddot\theta = -\kappa\theta$, so $\omega = \sqrt{\kappa/I}$; the rod and its $I$ are the same in both cases, so $I$ cancels in the ratio.</div>
+        <div class="ln">Therefore $\dfrac{f_1}{f_2} = \sqrt{\dfrac{5/4}{1/2}} = \sqrt{\dfrac52}$, which is option <b>(C)</b>, in agreement with the official answer.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Advanced 2022, Paper 1, Q6 (numerical)</span>
-      A solid sphere (1 kg, radius 1 m) rolls without slipping down a fixed $30°$ incline. Two 1 N forces act parallel to the incline, in opposite directions: the down-slope one along a line 0.5 m from the centre on the incline's side, the up-slope one along a line 0.5 m from the centre on the far side. Find the sphere's acceleration down the plane. ($g = 10\ \text{m/s}^2$; for a solid sphere $I = \tfrac25MR^2$, from lesson 0.03; rolling without slipping means $a = \alpha R$, from lesson 0.04.)
-      <div class="hint">The two forces cancel as forces but not as torques: they form a couple. Decide whether it helps or fights the rolling.</div>
+      A solid sphere of mass 1 kg and radius 1 m rolls without slipping down a fixed plane inclined at $30°$ to the horizontal. Two forces, each of magnitude 1 N, act on the sphere parallel to the incline and in opposite directions. The force directed down the slope acts along a line 0.5 m from the centre on the side nearer the incline; the force directed up the slope acts along a line 0.5 m from the centre on the far side. Find the acceleration of the sphere down the plane. (Take $g = 10\ \text{m/s}^2$. For a solid sphere $I = \tfrac25MR^2$, which is derived in lesson 0.03; rolling without slipping means $a = \alpha R$, which is derived in lesson 0.04.)
+      <div class="hint">The two forces cancel as forces, but not as torques: they form a couple. Decide whether the couple helps the rolling or opposes it.</div>
       <div class="walk">
-        <div class="ln">Net force from the pair: $1 - 1 = 0$. Couple: $1\cdot(0.5 + 0.5) = 1$ N·m.</div>
-        <div class="ln">Rolling down turns the sphere one way; both forces turn it the other way (each line is offset towards the side that spins it backwards). So the couple opposes the rolling.</div>
-        <div class="ln">Along the slope: $ma = mg\sin30° - f$, i.e. $a = 5 - f$ (friction $f$ up the slope)</div>
-        <div class="ln">About the centre: $I\alpha = fR - 1$, with $I = 0.4$, $R = 1$, $\alpha = a$: $\ 0.4a = f - 1$, so $f = 0.4a + 1$</div>
-        <div class="ln">$a = 5 - 0.4a - 1$, so $1.4a = 4$ and $a = \dfrac{20}{7} \approx 2.86\ \text{m/s}^2$</div>
-        <div class="ln">Check: without the couple $a = \dfrac{5}{1.4} \approx 3.57$; the couple slows it, as expected. (No official key in the archive file for 2022; this is my working.)</div>
+        <div class="ln">The net force of the pair is $1 - 1 = 0$, and their couple is $1\cdot(0.5 + 0.5) = 1$ N·m.</div>
+        <div class="ln">Rolling down the slope turns the sphere one way, and each force line is offset to the side that turns it the other way, so the couple opposes the rolling.</div>
+        <div class="ln">Along the slope, with friction $f$ acting up the slope, $ma = mg\sin30° - f$, which gives $a = 5 - f$.</div>
+        <div class="ln">About the centre, $I\alpha = fR - 1$ with $I = 0.4$, $R = 1$ and $\alpha = a$, so $0.4a = f - 1$ and $f = 0.4a + 1$.</div>
+        <div class="ln">Substituting, $a = 5 - 0.4a - 1$, so $1.4a = 4$ and $a = \dfrac{20}{7} \approx 2.86\ \text{m/s}^2$.</div>
+        <div class="ln">Without the couple, $a = \dfrac{5}{1.4} \approx 3.57\ \text{m/s}^2$, so the couple slows the sphere, as expected.</div>
+        <div class="ln">The archive file for 2022 contains no official key, so this answer is our own working.</div>
       </div>
     </div>
-    <p>More real questions are tagged for the coming lessons: moment of inertia (0.03), rolling (0.04), and capacitors, RC, LCR and LC circuits (0.05–0.08). See <code>question-bank/jee-advanced.md</code>. Real JEE Main questions on friction and pulleys follow in Sets 6 and 7.</p>
+    <p>More real questions are already tagged for the coming lessons: moment of inertia (0.03), rolling (0.04), and capacitors, RC, LCR and LC circuits (0.05–0.08). They are listed in <code>question-bank/jee-advanced.md</code>. Real JEE Main questions on friction and pulleys follow in Sets 6 and 7.</p>
   </section>
 
   <!-- SET 6 -->
   <section class="step" data-title="Real JEE Main · friction">
-    <h2>Set 6 · Real JEE Main questions · friction &amp; inclines</h2>
-    <div class="idea">These are questions from the official JEE Main papers of 2025 and 2026 (NTA), restated in our own words. The originals are in your local <code>jee-papers/</code> folder. NTA prints no answer key in these papers, so every answer below is our own working.</div>
+    <h2>Set 6 · Real JEE Main questions · friction and inclined planes</h2>
+    <div class="idea">These questions come from the official JEE Main papers of 2025 and 2026 (NTA) and are restated in our own words. The originals are in your local <code>jee-papers/</code> folder. NTA prints no answer key in these papers, so every answer below is our own working.</div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 4 April, Shift 1, Q28</span>
       A block of mass $m$ slides from rest from the highest point to the lowest point of a rough inclined plane. It takes 50% more time than it takes to slide the same distance down an identical smooth inclined plane. Both planes are inclined at $45°$ to the horizontal. Find the coefficient of kinetic friction between the block and the rough surface. <br>
       (A) $3/4$ &nbsp; (B) $2/3$ &nbsp; (C) $5/9$ &nbsp; (D) $4/9$
-      <div class="hint">From rest over a fixed length $L$: $L = \tfrac12at^2$. Write the ratio of the two times as a ratio of the two accelerations.</div>
+      <div class="hint">From rest over a fixed length $L$, $L = \tfrac12at^2$. Write the ratio of the two times as a ratio of the two accelerations.</div>
       <div class="walk">
-        <div class="ln">From rest: $L = \tfrac12at^2$, so $t = \sqrt{2L/a}$ and $t \propto \dfrac{1}{\sqrt a}$</div>
-        <div class="ln">$t_{\text{rough}} = 1.5\,t_{\text{smooth}}$, so $\dfrac{a_{\text{smooth}}}{a_{\text{rough}}} = 1.5^2 = 2.25 = \dfrac94$</div>
-        <div class="ln">Smooth: $a_{\text{smooth}} = g\sin45°$</div>
-        <div class="ln">Rough: $a_{\text{rough}} = g(\sin45° - \mu\cos45°) = g\sin45°\,(1 - \mu)$, because $\sin45° = \cos45°$</div>
-        <div class="ln">Ratio: $\dfrac{a_{\text{rough}}}{a_{\text{smooth}}} = 1 - \mu = \dfrac49$</div>
-        <div class="ln">$\mu = 1 - \dfrac49 = \dfrac59$. <b>(C)</b> (our working; no official key)</div>
+        <div class="ln">From rest, $L = \tfrac12at^2$, so $t = \sqrt{2L/a}$ and $t \propto \dfrac{1}{\sqrt a}$.</div>
+        <div class="ln">Since $t_{\text{rough}} = 1.5\,t_{\text{smooth}}$, the accelerations satisfy $\dfrac{a_{\text{smooth}}}{a_{\text{rough}}} = 1.5^2 = 2.25 = \dfrac94$.</div>
+        <div class="ln">On the smooth plane, $a_{\text{smooth}} = g\sin45°$.</div>
+        <div class="ln">On the rough plane, $a_{\text{rough}} = g(\sin45° - \mu\cos45°) = g\sin45°\,(1 - \mu)$, because $\sin45° = \cos45°$.</div>
+        <div class="ln">The ratio is therefore $\dfrac{a_{\text{rough}}}{a_{\text{smooth}}} = 1 - \mu = \dfrac49$.</div>
+        <div class="ln">Hence $\mu = 1 - \dfrac49 = \dfrac59$, which is option <b>(C)</b>.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 6 April, Shift 2, Q46 (numerical)</span>
       A block takes time $t$ to slide from rest down a plane inclined at $45°$ to the horizontal. When the surface is made smooth (frictionless), the block takes time $t/2$ to slide down the same plane. The coefficient of friction between the block and the rough plane is $\alpha/100$. Find the value of $\alpha$.
       <div class="walk">
-        <div class="ln">As in the previous question: $t \propto \dfrac{1}{\sqrt a}$</div>
-        <div class="ln">$\dfrac{t_{\text{rough}}}{t_{\text{smooth}}} = \dfrac{t}{t/2} = 2$, so $\dfrac{a_{\text{smooth}}}{a_{\text{rough}}} = 2^2 = 4$</div>
-        <div class="ln">At $45°$: $\dfrac{a_{\text{rough}}}{a_{\text{smooth}}} = 1 - \mu = \dfrac14$</div>
-        <div class="ln">$\mu = 1 - \dfrac14 = \dfrac34 = \dfrac{75}{100}$, so $\alpha = 75$ (our working; no official key)</div>
+        <div class="ln">As in the previous question, $t \propto \dfrac{1}{\sqrt a}$.</div>
+        <div class="ln">Here $\dfrac{t_{\text{rough}}}{t_{\text{smooth}}} = \dfrac{t}{t/2} = 2$, so $\dfrac{a_{\text{smooth}}}{a_{\text{rough}}} = 2^2 = 4$.</div>
+        <div class="ln">At $45°$, $\dfrac{a_{\text{rough}}}{a_{\text{smooth}}} = 1 - \mu = \dfrac14$.</div>
+        <div class="ln">Hence $\mu = 1 - \dfrac14 = \dfrac34 = \dfrac{75}{100}$, so $\alpha = 75$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2025, 7 April, Shift 1, Q30</span>
       A cubical block of mass $m$ slides down a plane inclined at $60°$ to the horizontal with an acceleration of $g/2$. Find the coefficient of kinetic friction between the block and the plane. <br>
       (A) $\sqrt3/2$ &nbsp; (B) $1 - \sqrt3/2$ &nbsp; (C) $\sqrt2/3$ &nbsp; (D) $\sqrt3 - 1$
       <div class="walk">
-        <div class="ln">Down the slope: $a = g(\sin60° - \mu\cos60°)$</div>
-        <div class="ln">$\dfrac g2 = g\left(\dfrac{\sqrt3}{2} - \dfrac{\mu}{2}\right)$</div>
-        <div class="ln">Multiply both sides by $\dfrac2g$: $\ 1 = \sqrt3 - \mu$</div>
-        <div class="ln">$\mu = \sqrt3 - 1 \approx 1.732 - 1 = 0.732$. <b>(D)</b> (our working; no official key)</div>
+        <div class="ln">Down the slope, $a = g(\sin60° - \mu\cos60°)$.</div>
+        <div class="ln">Substituting $a = g/2$ gives $\dfrac g2 = g\left(\dfrac{\sqrt3}{2} - \dfrac{\mu}{2}\right)$.</div>
+        <div class="ln">Multiplying both sides by $\dfrac2g$ gives $1 = \sqrt3 - \mu$.</div>
+        <div class="ln">Hence $\mu = \sqrt3 - 1 \approx 1.732 - 1 = 0.732$, which is option <b>(D)</b>.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2025, 4 April, Shift 2, Q44</span>
       A block of mass 25 kg is pulled along a horizontal surface by a force inclined at $45°$ above the horizontal. The coefficient of friction between the block and the surface is 0.25, and the block moves with uniform velocity. Find the work done by the applied force while the block is displaced by 5 m. <br>
       (A) 245 J &nbsp; (B) 490 J &nbsp; (C) 735 J &nbsp; (D) 970 J
-      <div class="hint">The paper does not state $g$. Work with $mg$ as a symbol until the end, then see which value of $g$ the options need.</div>
+      <div class="hint">The paper does not state the value of $g$. Keep $mg$ as a symbol until the end, then see which value of $g$ the options require.</div>
       <div class="walk">
-        <div class="ln">Vertical balance: $N + F\sin45° = mg$, so $N = mg - \dfrac{F}{\sqrt2}$</div>
-        <div class="ln">Uniform velocity, so horizontal balance: $F\cos45° = \mu N$, i.e. $\dfrac{F}{\sqrt2} = 0.25\left(mg - \dfrac{F}{\sqrt2}\right)$</div>
-        <div class="ln">Let $X = \dfrac{F}{\sqrt2}$: $\ X = 0.25mg - 0.25X$, so $1.25X = 0.25mg$ and $X = \dfrac{mg}{5}$</div>
-        <div class="ln">With $g = 9.8$: $mg = 25\cdot9.8 = 245$ N, so $X = \dfrac{245}{5} = 49$ N</div>
-        <div class="ln">Work: $W = F\cos45°\cdot d = X\cdot d = 49\cdot5 = 245$ J. <b>(A)</b></div>
-        <div class="ln">With $g = 10$: $X = 50$ N and $W = 250$ J, which is not an option, so the setters used $g = 9.8\ \text{m/s}^2$. (Our working; no official key.)</div>
+        <div class="ln">Vertically, $N + F\sin45° = mg$, so $N = mg - \dfrac{F}{\sqrt2}$.</div>
+        <div class="ln">The velocity is uniform, so horizontally $F\cos45° = \mu N$, that is, $\dfrac{F}{\sqrt2} = 0.25\left(mg - \dfrac{F}{\sqrt2}\right)$.</div>
+        <div class="ln">Writing $X = \dfrac{F}{\sqrt2}$ gives $X = 0.25mg - 0.25X$, so $1.25X = 0.25mg$ and $X = \dfrac{mg}{5}$.</div>
+        <div class="ln">With $g = 9.8\ \text{m/s}^2$, $mg = 25\cdot9.8 = 245$ N, so $X = \dfrac{245}{5} = 49$ N.</div>
+        <div class="ln">The work done is $W = F\cos45°\cdot d = X\cdot d = 49\cdot5 = 245$ J, which is option <b>(A)</b>.</div>
+        <div class="ln">With $g = 10\ \text{m/s}^2$ we would get $X = 50$ N and $W = 250$ J, which is not among the options, so the setters used $g = 9.8\ \text{m/s}^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 5 April, Shift 2, Q28</span>
-      A block of mass 1 kg rests on a plane inclined at $30°$ to the horizontal. The whole assembly is then moved vertically upward with a constant velocity of 4 m/s, and the block stays at rest on the plane. Find the work done by the frictional force on the block in 2 s. ($g = 10\ \text{m/s}^2$) <br>
+      A block of mass 1 kg rests on a plane inclined at $30°$ to the horizontal. The whole assembly is then moved vertically upward with a constant velocity of 4 m/s, and the block stays at rest on the plane. Find the work done by the frictional force on the block in 2 s. (Take $g = 10\ \text{m/s}^2$.) <br>
       (A) 20 J &nbsp; (B) 25 J &nbsp; (C) 30 J &nbsp; (D) 10 J
-      <div class="hint">Constant velocity means the forces on the block are the same as when the plane stood still. Then $W = \vec f\cdot\vec d$.</div>
+      <div class="hint">At constant velocity the forces on the block are the same as when the plane stood still. Then use $W = \vec f\cdot\vec d$.</div>
       <div class="walk">
-        <div class="ln">No acceleration, so the block is in equilibrium: $f = mg\sin30° = 1\cdot10\cdot0.5 = 5$ N, directed up the slope</div>
-        <div class="ln">Displacement in 2 s: $d = 4\cdot2 = 8$ m, vertically upward</div>
-        <div class="ln">The up-slope direction makes an angle of $90° - 30° = 60°$ with the vertical</div>
-        <div class="ln">$W_f = f\,d\cos60° = 5\cdot8\cdot0.5 = 20$ J. <b>(A)</b></div>
-        <div class="ln">Check with the work–energy theorem. Normal force: $N = mg\cos30° = 5\sqrt3$ N at $30°$ to the vertical, so $W_N = 5\sqrt3\cdot8\cdot\tfrac{\sqrt3}{2} = 60$ J. Gravity: $W_g = -10\cdot8 = -80$ J.</div>
-        <div class="ln">Total: $20 + 60 - 80 = 0 = \Delta K$ ✓ (our working; no official key)</div>
+        <div class="ln">There is no acceleration, so the block is in equilibrium and $f = mg\sin30° = 1\cdot10\cdot0.5 = 5$ N, directed up the slope.</div>
+        <div class="ln">In 2 s the block is displaced $d = 4\cdot2 = 8$ m vertically upward.</div>
+        <div class="ln">The up-slope direction makes an angle of $90° - 30° = 60°$ with the vertical.</div>
+        <div class="ln">The work done by friction is $W_f = f\,d\cos60° = 5\cdot8\cdot0.5 = 20$ J, which is option <b>(A)</b>.</div>
+        <div class="ln">As a check, the normal force $N = mg\cos30° = 5\sqrt3$ N makes $30°$ with the vertical, so $W_N = 5\sqrt3\cdot8\cdot\tfrac{\sqrt3}{2} = 60$ J.</div>
+        <div class="ln">Gravity does $W_g = -10\cdot8 = -80$ J, and the total $20 + 60 - 80 = 0$ equals $\Delta K$, as it must.</div>
       </div>
     </div>
   </section>
 
   <!-- SET 7 -->
   <section class="step" data-title="Real JEE Main · pulleys & torque">
-    <h2>Set 7 · Real JEE Main questions · pulleys, net acceleration &amp; torque</h2>
-    <div class="idea">Real JEE Main questions on lesson 0.02, restated in our own words. Where the original has a figure, the question below describes the arrangement in full. Every answer is our own working; the papers carry no answer key.</div>
+    <h2>Set 7 · Real JEE Main questions · pulleys, net acceleration and torque</h2>
+    <div class="idea">These are real JEE Main questions on the material of lesson 0.02, restated in our own words. Where the original has a figure, the question below describes the arrangement in full. Every answer is our own working, because the papers carry no answer key.</div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 2 April, Shift 2, Q28</span>
-      Two blocks of masses 2 kg and 1 kg are tied to the ends of a light string that passes over a light, frictionless pulley fixed to the ceiling. The blocks are held at rest at the same horizontal level and then released. Find the distance travelled by the centre of mass of the two-block system in 2 s. ($g = 10\ \text{m/s}^2$) <br>
+      Two blocks of masses 2 kg and 1 kg are tied to the ends of a light string that passes over a light, frictionless pulley fixed to the ceiling. The blocks are held at rest at the same horizontal level and then released. Find the distance travelled by the centre of mass of the two-block system in 2 s. (Take $g = 10\ \text{m/s}^2$.) <br>
       (A) 3.33 m &nbsp; (B) 3.12 m &nbsp; (C) 2.22 m &nbsp; (D) 1.42 m
       <div class="walk">
-        <div class="ln">Net acceleration: $a = \dfrac{(2 - 1)\cdot10}{2 + 1} = \dfrac{10}{3}\ \text{m/s}^2$</div>
-        <div class="ln">The 2 kg block moves down at $\tfrac{10}{3}$; the 1 kg block moves up at $\tfrac{10}{3}$</div>
-        <div class="ln">Centre of mass (down positive): $a_{\text{cm}} = \dfrac{2\cdot\tfrac{10}{3} - 1\cdot\tfrac{10}{3}}{3} = \dfrac{10/3}{3} = \dfrac{10}{9}\ \text{m/s}^2$</div>
-        <div class="ln">From rest: $s = \tfrac12a_{\text{cm}}t^2 = \tfrac12\cdot\tfrac{10}{9}\cdot4 = \dfrac{20}{9} \approx 2.22$ m. <b>(C)</b></div>
-        <div class="ln">Check with external forces. Tension: $T = \dfrac{2\cdot2\cdot1\cdot10}{3} = \dfrac{40}{3}$ N. The pulley pulls up with $2T = \dfrac{80}{3}$ N; gravity pulls down with 30 N. Net down: $30 - \dfrac{80}{3} = \dfrac{10}{3}$ N, so $a_{\text{cm}} = \dfrac{10/3}{3} = \dfrac{10}{9}$ ✓ (our working; no official key)</div>
+        <div class="ln">The acceleration of the blocks is $a = \dfrac{(2 - 1)\cdot10}{2 + 1} = \dfrac{10}{3}\ \text{m/s}^2$.</div>
+        <div class="ln">The 2 kg block moves down at $\tfrac{10}{3}\ \text{m/s}^2$, and the 1 kg block moves up at the same rate.</div>
+        <div class="ln">Taking downward as positive, $a_{\text{cm}} = \dfrac{2\cdot\tfrac{10}{3} - 1\cdot\tfrac{10}{3}}{3} = \dfrac{10/3}{3} = \dfrac{10}{9}\ \text{m/s}^2$.</div>
+        <div class="ln">Starting from rest, $s = \tfrac12a_{\text{cm}}t^2 = \tfrac12\cdot\tfrac{10}{9}\cdot4 = \dfrac{20}{9} \approx 2.22$ m, which is option <b>(C)</b>.</div>
+        <div class="ln">As a check with external forces, the tension is $T = \dfrac{2\cdot2\cdot1\cdot10}{3} = \dfrac{40}{3}$ N, so the pulley pulls up with $2T = \dfrac{80}{3}$ N.</div>
+        <div class="ln">Gravity pulls down with 30 N, so the net downward force is $30 - \dfrac{80}{3} = \dfrac{10}{3}$ N and $a_{\text{cm}} = \dfrac{10/3}{3} = \dfrac{10}{9}\ \text{m/s}^2$, as before.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 5 April, Shift 1, Q29</span>
-      A light string passes over a smooth pulley fixed to the ceiling. A mass $m_1 = 4$ kg hangs from one end. A mass $m_2 = 4$ kg hangs from the other end, and a mass $m_3 = 6$ kg hangs from $m_2$ by a second light string. The tension in the string over the pulley is $T_1$, and the tension in the string between $m_2$ and $m_3$ is $T_2$. Find $T_1/T_2$. ($g = 10\ \text{m/s}^2$) <br>
+      A light string passes over a smooth pulley fixed to the ceiling. A mass $m_1 = 4$ kg hangs from one end. A mass $m_2 = 4$ kg hangs from the other end, and a mass $m_3 = 6$ kg hangs from $m_2$ by a second light string. The tension in the string over the pulley is $T_1$, and the tension in the string between $m_2$ and $m_3$ is $T_2$. Find $T_1/T_2$. (Take $g = 10\ \text{m/s}^2$.) <br>
       (A) $5/3$ &nbsp; (B) $2/3$ &nbsp; (C) $3/5$ &nbsp; (D) $2/5$
       <div class="walk">
-        <div class="ln">The $m_2$–$m_3$ side has $4 + 6 = 10$ kg against 4 kg, so that side descends</div>
-        <div class="ln">$a = \dfrac{(10 - 4)\cdot10}{4 + 10} = \dfrac{60}{14} = \dfrac{30}{7}\ \text{m/s}^2$</div>
-        <div class="ln">$m_1$ rises: $T_1 - 40 = 4\cdot\dfrac{30}{7}$, so $T_1 = 40 + \dfrac{120}{7} = \dfrac{400}{7}$ N</div>
-        <div class="ln">$m_3$ descends: $60 - T_2 = 6\cdot\dfrac{30}{7}$, so $T_2 = 60 - \dfrac{180}{7} = \dfrac{240}{7}$ N</div>
-        <div class="ln">$\dfrac{T_1}{T_2} = \dfrac{400}{240} = \dfrac53$. <b>(A)</b></div>
-        <div class="ln">Check on $m_2$: $40 + T_2 - T_1 = 40 + \dfrac{240}{7} - \dfrac{400}{7} = 40 - \dfrac{160}{7} = \dfrac{120}{7} = 4\cdot\dfrac{30}{7}$ ✓ (our working; no official key)</div>
+        <div class="ln">The side carrying $m_2$ and $m_3$ has $4 + 6 = 10$ kg against 4 kg, so that side descends.</div>
+        <div class="ln">The acceleration is $a = \dfrac{(10 - 4)\cdot10}{4 + 10} = \dfrac{60}{14} = \dfrac{30}{7}\ \text{m/s}^2$.</div>
+        <div class="ln">For $m_1$, which rises, $T_1 - 40 = 4\cdot\dfrac{30}{7}$, so $T_1 = 40 + \dfrac{120}{7} = \dfrac{400}{7}$ N.</div>
+        <div class="ln">For $m_3$, which descends, $60 - T_2 = 6\cdot\dfrac{30}{7}$, so $T_2 = 60 - \dfrac{180}{7} = \dfrac{240}{7}$ N.</div>
+        <div class="ln">Therefore $\dfrac{T_1}{T_2} = \dfrac{400}{240} = \dfrac53$, which is option <b>(A)</b>.</div>
+        <div class="ln">As a check on $m_2$, $40 + T_2 - T_1 = 40 + \dfrac{240}{7} - \dfrac{400}{7} = \dfrac{120}{7} = 4\cdot\dfrac{30}{7}$, as required.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 6 April, Shift 2, Q44</span>
-      A light, inextensible string passes over a massless pulley fixed to the ceiling. A 6 kg block hangs from one end at a height of 6 m above the ground. A 2 kg block hangs from the other end and rests on the ground. The system is released from rest. Find the speed with which the 6 kg block strikes the ground. ($g = 10\ \text{m/s}^2$) <br>
+      A light, inextensible string passes over a massless pulley fixed to the ceiling. A 6 kg block hangs from one end at a height of 6 m above the ground. A 2 kg block hangs from the other end and rests on the ground. The system is released from rest. Find the speed with which the 6 kg block strikes the ground. (Take $g = 10\ \text{m/s}^2$.) <br>
       (A) 7.74 m/s &nbsp; (B) 7.20 m/s &nbsp; (C) 6.55 m/s &nbsp; (D) 4.50 m/s
       <div class="walk">
-        <div class="ln">$a = \dfrac{(6 - 2)\cdot10}{6 + 2} = \dfrac{40}{8} = 5\ \text{m/s}^2$</div>
-        <div class="ln">$v^2 = 2as = 2\cdot5\cdot6 = 60$</div>
-        <div class="ln">$v = \sqrt{60} \approx 7.75$ m/s. The nearest option is <b>(A) 7.74</b>.</div>
-        <div class="ln">Check with energy. Potential energy lost: $6\cdot10\cdot6 - 2\cdot10\cdot6 = 360 - 120 = 240$ J. Kinetic energy gained: $\tfrac12\cdot8\cdot v^2 = 4v^2$. So $v^2 = 60$ ✓ (our working; no official key)</div>
+        <div class="ln">The acceleration is $a = \dfrac{(6 - 2)\cdot10}{6 + 2} = \dfrac{40}{8} = 5\ \text{m/s}^2$.</div>
+        <div class="ln">Over the 6 m fall, $v^2 = 2as = 2\cdot5\cdot6 = 60$.</div>
+        <div class="ln">Hence $v = \sqrt{60} \approx 7.75$ m/s, and the nearest option is <b>(A) 7.74 m/s</b>.</div>
+        <div class="ln">As a check with energy, the potential energy lost is $6\cdot10\cdot6 - 2\cdot10\cdot6 = 360 - 120 = 240$ J.</div>
+        <div class="ln">The kinetic energy gained is $\tfrac12\cdot8\cdot v^2 = 4v^2$, so $4v^2 = 240$ and $v^2 = 60$, as before.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2026, 6 April, Shift 1, Q29</span>
-      Block $P$ (2 kg) and block $Q$ (1.5 kg) are joined by a massless thread that passes over a frictionless pulley fixed at one top edge of a cube $S$. Block $P$ lies on the smooth top face of the cube, with the thread running horizontally from $P$ to the pulley. Block $Q$ hangs from the pulley and touches the vertical side face below it; the coefficient of friction between $Q$ and that face is $\mu$. The cube moves horizontally, in the direction from $P$ towards the pulley, with an acceleration $g/2$, and both blocks stay at rest relative to the cube. Find $\mu$. ($g = 10\ \text{m/s}^2$) <br>
+      Block $P$ (2 kg) and block $Q$ (1.5 kg) are joined by a massless thread that passes over a frictionless pulley fixed at one top edge of a cube $S$. Block $P$ lies on the smooth top face of the cube, with the thread running horizontally from $P$ to the pulley. Block $Q$ hangs from the pulley and touches the vertical side face below it; the coefficient of friction between $Q$ and that face is $\mu$. The cube moves horizontally, in the direction from $P$ towards the pulley, with an acceleration $g/2$, and both blocks stay at rest relative to the cube. Find $\mu$. (Take $g = 10\ \text{m/s}^2$.) <br>
       (A) 0.33 &nbsp; (B) 0.67 &nbsp; (C) 1 &nbsp; (D) 0.5
-      <div class="hint">Work in the ground frame. Each block has the cube's acceleration, $a = 5\ \text{m/s}^2$. Find what force provides that acceleration for each block.</div>
+      <div class="hint">Work in the ground frame. Each block has the cube's acceleration, $a = 5\ \text{m/s}^2$. Find which force provides that acceleration for each block.</div>
       <div class="walk">
-        <div class="ln">$P$ (smooth top): only the thread pulls it horizontally, so $T = m_Pa = 2\cdot5 = 10$ N</div>
-        <div class="ln">$Q$, horizontal: the side face pushes it forward, so $N = m_Qa = 1.5\cdot5 = 7.5$ N</div>
-        <div class="ln">$Q$, vertical: $T + f = m_Qg$, so $f = 15 - 10 = 5$ N, directed upward</div>
-        <div class="ln">No slipping requires $f \le \mu N$: $\ 5 \le 7.5\mu$, so $\mu \ge \dfrac{5}{7.5} = \dfrac23 \approx 0.67$</div>
-        <div class="ln">The question asks for the least value that keeps $Q$ at rest: $\mu = 0.67$. <b>(B)</b> (our working; no official key)</div>
+        <div class="ln">On the smooth top face only the thread pulls $P$ horizontally, so $T = m_Pa = 2\cdot5 = 10$ N.</div>
+        <div class="ln">Horizontally, the side face pushes $Q$ forward, so $N = m_Qa = 1.5\cdot5 = 7.5$ N.</div>
+        <div class="ln">Vertically, $T + f = m_Qg$, so the friction on $Q$ is $f = 15 - 10 = 5$ N, directed upward.</div>
+        <div class="ln">No slipping requires $f \le \mu N$, that is, $5 \le 7.5\mu$, so $\mu \ge \dfrac{5}{7.5} = \dfrac23 \approx 0.67$.</div>
+        <div class="ln">The question asks for the least value that keeps $Q$ at rest, so $\mu = 0.67$, which is option <b>(B)</b>.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">📝 JEE Main 2025, 2 April, Shift 2, Q46 (numerical)</span>
       A wheel of radius 0.2 m can rotate freely about a fixed horizontal axis through its centre. A string wrapped round its rim is pulled vertically downward with a constant force of 10 N. The torque produces an angular acceleration of $2\ \text{rad/s}^2$. Find the moment of inertia of the wheel in kg m².
       <div class="walk">
-        <div class="ln">The string leaves the rim along a tangent, so the lever arm is the radius: $\tau = FR = 10\cdot0.2 = 2$ N·m</div>
-        <div class="ln">$\tau = I\alpha$, so $I = \dfrac{\tau}{\alpha} = \dfrac22 = 1\ \text{kg m}^2$</div>
-        <div class="ln">Note: here the 10 N is an applied pull, so the tension is exactly 10 N. If a 1 kg mass hung from the string instead, the tension would be less than 10 N, because the mass accelerates downward (lesson 0.02, heavy pulley). (Our working; no official key.)</div>
+        <div class="ln">The string leaves the rim along a tangent, so the lever arm is the radius and $\tau = FR = 10\cdot0.2 = 2$ N·m.</div>
+        <div class="ln">From $\tau = I\alpha$, $I = \dfrac{\tau}{\alpha} = \dfrac22 = 1\ \text{kg m}^2$.</div>
+        <div class="ln">Here the 10 N is an applied pull, so the tension is exactly 10 N.</div>
+        <div class="ln">If a 1 kg mass hung from the string instead, the tension would be less than 10 N, because the mass accelerates downward (see the heavy pulley in lesson 0.02).</div>
       </div>
     </div>
-    <p>One more question from these papers (2026, 5 April, Shift 1, Q30: a block on a smooth wedge pulled by 24 N) is left out because it is flawed. None of its options matches the correct analysis. The details and further tagged questions for lessons 0.03–0.08 are in <code>question-bank/jee-main.md</code>.</p>
+    <p>One further question from these papers (2026, 5 April, Shift 1, Q30, on a block on a smooth wedge pulled by a force of 24 N) has been left out because it is flawed: none of its options matches the correct analysis. The details, and further tagged questions for lessons 0.03–0.08, are in <code>question-bank/jee-main.md</code>.</p>
   </section>
 
   <!-- SET END -->
   <section class="step" data-title="What's next">
     <h2>What's next</h2>
-    <p>Score yourself: how many did you solve on paper before opening the steps?</p>
+    <p>Count how many problems you solved on paper before opening the solution.</p>
     <ul>
-      <li>Most of the Main sets: you're ready for the next lesson.</li>
-      <li>Stuck on an Advanced one: redo it in three days without looking. Those are the ones that build skill.</li>
+      <li>If you solved most of the JEE Main sets, you are ready for the next lesson.</li>
+      <li>If a JEE Advanced problem stopped you, attempt it again in three days without looking at the solution. Those are the problems that build skill.</li>
     </ul>
-    <p>Next sets: moment of inertia (lesson 0.03) and rolling (0.04), then capacitors and circuits. Each will include real JEE Main and JEE Advanced questions; more than 50 are already tagged in <code>question-bank/jee-main.md</code> and <code>question-bank/jee-advanced.md</code>.</p>
+    <p>The next sets will cover moment of inertia (lesson 0.03) and rolling (lesson 0.04), followed by capacitors and circuits. Each will include real JEE Main and JEE Advanced questions; more than 50 are already tagged in <code>question-bank/jee-main.md</code> and <code>question-bank/jee-advanced.md</code>.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 All current sets done</h2>
-    <p>New sets appear here as each Module 0 lesson is added.</p>
-    <p><a href="#" onclick="HUB.S.lessons['hs-jee'].at=0;HUB.save();location.reload();return false;">↺ Start the suite again from the top</a></p>
+    <h2>All current sets are done</h2>
+    <p>New sets will appear here as each Module 0 lesson is added.</p>
+    <p><a href="#" onclick="HUB.S.lessons['hs-jee'].at=0;HUB.save();location.reload();return false;">↺ Start the suite again from the beginning</a></p>
   </section>
 </main>
 </div>

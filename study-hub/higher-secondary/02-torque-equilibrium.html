@@ -29,169 +29,169 @@
 </nav>
 <main>
   <h1>Torque, moments &amp; equilibrium</h1>
-  <p class="meta">Module 0 · Lesson 02 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 0 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ "Give me a place to stand"</h2>
-    <p>Archimedes is said to have boasted: give me a lever long enough and a place to stand, and I will move the Earth.</p>
-    <p>The boast rests on one fact. A small force far from the pivot turns things as well as a big force close to it.</p>
-    <div class="idea">What turns things is <b>torque</b>: force times the perpendicular distance from the pivot. Balance the forces <i>and</i> the torques, and nothing moves. Unbalance them, and you get linear and angular acceleration.</div>
-    <p>This lesson covers torque, the two conditions for equilibrium, and the "net acceleration" formulas for strings, pulleys and inclines, including pulleys that have mass.</p>
+    <h2>"Give me a place to stand"</h2>
+    <p>Archimedes is said to have claimed that, given a lever long enough and a place to stand, he could move the Earth.</p>
+    <p>The claim rests on a single fact: a small force applied far from the pivot turns a body as effectively as a large force applied close to it.</p>
+    <div class="idea">What turns a body is <b>torque</b>, the force multiplied by its perpendicular distance from the pivot. If both the forces <i>and</i> the torques balance, the body stays at rest. If they do not, it acquires a linear acceleration, an angular acceleration, or both.</div>
+    <p>This lesson covers torque, the two conditions for equilibrium, and the formulas for the acceleration of systems connected by strings over pulleys and inclines, including pulleys that have mass.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first. Still $g = 10\ \text{m/s}^2$.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) Two children balance a seesaw. Who sits closer to the middle: the heavier or the lighter one? <br>
-      (2) Unit of torque? <br>
-      (3) $\sin90°$, $\sin30°$, $\sin0°$? <br>
-      (4) Where does the weight of a uniform rod act? <br>
-      (5) Lesson 0.01: block on a rough table pulled by a hanging mass. $a = ?$
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions. As before, take $g = 10\ \text{m/s}^2$.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Two children of different masses balance on a seesaw. Which of them sits closer to the pivot, the heavier or the lighter? <br>
+      (2) State the SI unit of torque. <br>
+      (3) Write down the values of $\sin90°$, $\sin30°$ and $\sin0°$. <br>
+      (4) At which point does the weight of a uniform rod act? <br>
+      (5) From lesson 0.01: a block of mass $m_1$ on a rough table (coefficient $\mu$) is pulled by a hanging mass $m_2$. Write down the acceleration of the system.
       <div class="walk">
-        <div class="ln">(1) The heavier one</div>
-        <div class="ln">(2) N·m (newton-metre). Not written as joules, even though the units match.</div>
-        <div class="ln">(3) $1$, $\tfrac12$, $0$</div>
-        <div class="ln">(4) At its middle (the centre of mass)</div>
-        <div class="ln">(5) $a = \dfrac{m_2g - \mu m_1g}{m_1 + m_2}$</div>
+        <div class="ln">(1) The heavier child sits closer to the pivot.</div>
+        <div class="ln">(2) The newton-metre, N·m. It is not written as joules, even though the units are dimensionally the same.</div>
+        <div class="ln">(3) $\sin90° = 1$, $\sin30° = \tfrac12$ and $\sin0° = 0$.</div>
+        <div class="ln">(4) At its midpoint, which is its centre of mass.</div>
+        <div class="ln">(5) $a = \dfrac{m_2g - \mu m_1g}{m_1 + m_2}$.</div>
       </div>
     </div>
-    <div class="remember">Torque is measured in N·m. A uniform rod's weight acts at its middle.</div>
+    <div class="remember">Torque is measured in newton-metres (N·m). The weight of a uniform rod acts at its midpoint.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Torque">
-    <h2>Step 3 · Torque = force × lever arm</h2>
-    <div class="idea">$$\tau = rF\sin\theta$$ $r$: distance from the pivot to where the force acts. $\theta$: angle between $\vec r$ and $\vec F$. <br>Same thing, two ways to read it: <br>• $F\times(r\sin\theta)$: force times the <b>lever arm</b> (perpendicular distance from the pivot to the force's line). <br>• $r\times(F\sin\theta)$: distance times the force's <b>perpendicular part</b>.</div>
-    <div class="example"><span class="tagline">Worked example: a 0.3 m wrench, 20 N</span>
+    <h2>Step 3 · Torque equals force times lever arm</h2>
+    <div class="idea">$$\tau = rF\sin\theta$$ Here $r$ is the distance from the pivot to the point where the force acts, and $\theta$ is the angle between $\vec r$ and $\vec F$. The same product can be read in two ways: <br>• as $F\times(r\sin\theta)$, the force multiplied by the <b>lever arm</b>, which is the perpendicular distance from the pivot to the line of the force; <br>• as $r\times(F\sin\theta)$, the distance multiplied by the <b>component of the force perpendicular</b> to $\vec r$.</div>
+    <div class="example"><span class="tagline">Worked example: a force of 20 N applied to the end of a spanner 0.3 m long</span>
       <div class="walk">
-        <div class="ln">Push at $90°$ to the handle: $\tau = 0.3\cdot20\cdot1 = 6$ N·m</div>
-        <div class="ln">Push at $30°$ to the handle: $\tau = 0.3\cdot20\cdot\tfrac12 = 3$ N·m</div>
-        <div class="ln">Lever arm in the second case: $0.3\cdot\tfrac12 = 0.15$ m</div>
+        <div class="ln">If the force is at $90°$ to the handle, $\tau = 0.3\cdot20\cdot1 = 6$ N·m.</div>
+        <div class="ln">If the force is at $30°$ to the handle, $\tau = 0.3\cdot20\cdot\tfrac12 = 3$ N·m.</div>
+        <div class="ln">In the second case the lever arm is $0.3\cdot\tfrac12 = 0.15$ m.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A door 0.8 m wide. You push its outer edge with 25 N at $37°$ to the door's surface. Torque about the hinges? What if you push along the door, towards the hinges?
+      A door is 0.8 m wide. A force of 25 N is applied to its outer edge at an angle of $37°$ to the plane of the door. Find the torque about the hinges. What torque results if the same force is directed along the door, towards the hinges?
       <div class="walk">
-        <div class="ln">$\tau = 0.8\cdot25\cdot\sin37° = 0.8\cdot25\cdot0.6 = 12$ N·m</div>
-        <div class="ln">Along the door: $\theta = 0$, $\sin0 = 0$, no torque. The door doesn't turn.</div>
+        <div class="ln">The torque is $\tau = 0.8\cdot25\cdot\sin37° = 0.8\cdot25\cdot0.6 = 12$ N·m.</div>
+        <div class="ln">A force along the door has $\theta = 0$ and $\sin0 = 0$, so it produces no torque, and the door does not turn.</div>
       </div>
     </div>
-    <div class="remember">$\tau = rF\sin\theta$ = force × lever arm (perpendicular distance from the pivot to the line of the force). A force through the pivot gives no torque.</div>
+    <div class="remember">Torque $\tau = rF\sin\theta$ equals the force multiplied by the lever arm, the perpendicular distance from the pivot to the line of the force. A force whose line passes through the pivot produces no torque.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Net torque & signs">
-    <h2>Step 4 · Adding torques: pick a sign</h2>
-    <div class="idea">Call anticlockwise $+$ and clockwise $-$. Add all the torques about the pivot. The net torque says which way it starts to turn.</div>
-    <div class="example"><span class="tagline">Worked example: a seesaw, pivot in the middle</span>
+    <h2>Step 4 · Adding torques with a sign convention</h2>
+    <div class="idea">Take anticlockwise torques as positive and clockwise torques as negative. Add all the torques about the pivot; the sign of the net torque tells you which way the body begins to turn.</div>
+    <div class="example"><span class="tagline">Worked example: a seesaw pivoted at its centre</span>
       <div class="walk">
-        <div class="ln">30 kg child 1.5 m left: $+300\cdot1.5 = +450$ N·m (turns anticlockwise)</div>
-        <div class="ln">20 kg child 2 m right: $-200\cdot2 = -400$ N·m</div>
-        <div class="ln">Net: $+50$ N·m. The left side goes down.</div>
+        <div class="ln">A 30 kg child sits 1.5 m to the left of the pivot, giving a torque of $+300\cdot1.5 = +450$ N·m, which is anticlockwise.</div>
+        <div class="ln">A 20 kg child sits 2 m to the right, giving $-200\cdot2 = -400$ N·m.</div>
+        <div class="ln">The net torque is $+50$ N·m, so the left side goes down.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Where must the 30 kg child sit to balance the 20 kg child at 2 m?
+      In the same arrangement, at what distance from the pivot must the 30 kg child sit to balance the 20 kg child sitting 2 m from it?
       <div class="walk">
-        <div class="ln">$300\cdot x = 200\cdot2 = 400$</div>
-        <div class="ln">$x = \dfrac{400}{300} = \dfrac43 \approx 1.33$ m from the middle</div>
+        <div class="ln">For balance, $300\cdot x = 200\cdot2 = 400$.</div>
+        <div class="ln">So $x = \dfrac{400}{300} = \dfrac43 \approx 1.33$ m from the pivot.</div>
       </div>
     </div>
-    <div class="remember">Anticlockwise $+$, clockwise $-$. Balance: $m_1d_1 = m_2d_2$ (the heavier one sits closer).</div>
+    <div class="remember">Take anticlockwise torques as positive and clockwise as negative. A seesaw balances when $m_1d_1 = m_2d_2$, so the heavier person sits closer to the pivot.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="The two conditions">
-    <h2>Step 5 · Equilibrium: two conditions</h2>
-    <div class="idea">A body stays at rest only if <br>① $\sum\vec F = 0$ (no linear acceleration), and <br>② $\sum\tau = 0$ about <b>any</b> point (no angular acceleration). <br>Trick: take torques about the point where an unknown force acts. That force then drops out.</div>
-    <div class="example"><span class="tagline">Worked example: 2 m uniform rod, 40 N, hinged to a wall, held level by a vertical string at the far end</span>
+    <h2>Step 5 · The two conditions for equilibrium</h2>
+    <div class="idea">A body remains at rest only if <br>① $\sum\vec F = 0$, so that it has no linear acceleration, and <br>② $\sum\tau = 0$ about <b>any</b> point, so that it has no angular acceleration. <br>A useful technique is to take torques about the point where an unknown force acts, because that force then drops out of the equation.</div>
+    <div class="example"><span class="tagline">Worked example: a uniform rod 2 m long and weighing 40 N is hinged to a wall and held horizontal by a vertical string attached to its far end</span>
       <div class="walk">
-        <div class="ln">Unknowns: string tension $T$, hinge force $H$ (up).</div>
-        <div class="ln">Torques about the hinge ($H$ drops out): $T\cdot2 = 40\cdot1$, so $T = 20$ N</div>
-        <div class="ln">Forces: $H + T = 40$, so $H = 20$ N</div>
+        <div class="ln">The unknowns are the tension $T$ in the string and the upward force $H$ at the hinge.</div>
+        <div class="ln">Taking torques about the hinge removes $H$: $T\cdot2 = 40\cdot1$, so $T = 20$ N.</div>
+        <div class="ln">Balancing the vertical forces, $H + T = 40$, so $H = 20$ N.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same rod, but a 60 N load hangs from the far end, and the string is tied 1.6 m from the hinge. Find $T$ and $H$.
+      The same rod now carries a load of 60 N hanging from its far end, and the vertical string is attached 1.6 m from the hinge. Find the tension $T$ and the hinge force $H$.
       <div class="walk">
-        <div class="ln">About the hinge: $T\cdot1.6 = 40\cdot1 + 60\cdot2 = 160$, so $T = 100$ N</div>
-        <div class="ln">Forces: $H + 100 = 40 + 60$, so $H = 0$: the hinge carries nothing.</div>
+        <div class="ln">Taking torques about the hinge, $T\cdot1.6 = 40\cdot1 + 60\cdot2 = 160$, so $T = 100$ N.</div>
+        <div class="ln">Balancing forces, $H + 100 = 40 + 60$, so $H = 0$: the hinge carries no force at all.</div>
       </div>
     </div>
-    <div class="remember">Equilibrium: $\sum\vec F = 0$ and $\sum\tau = 0$ about any point. Take torques about the point where an unknown force acts.</div>
+    <div class="remember">A body is in equilibrium when $\sum\vec F = 0$ and $\sum\tau = 0$ about any point. Take torques about the point where an unknown force acts, so that it drops out.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Centre of mass">
-    <h2>Step 6 · Centre of mass</h2>
-    <div class="idea">Gravity on a whole body acts as if all its weight sat at the centre of mass: $$x_{\text{cm}} = \frac{\sum m_ix_i}{\sum m_i}$$ A uniform rod, plank or beam: the middle.</div>
-    <div class="example"><span class="tagline">Worked example: 2 kg at $x = 0$, 3 kg at $x = 5$ m</span>
+    <h2>Step 6 · The centre of mass</h2>
+    <div class="idea">Gravity acts on a body as if its entire weight were concentrated at its centre of mass, $$x_{\text{cm}} = \frac{\sum m_ix_i}{\sum m_i}$$ For a uniform rod, plank or beam, the centre of mass is at the midpoint.</div>
+    <div class="example"><span class="tagline">Worked example: a 2 kg mass at $x = 0$ and a 3 kg mass at $x = 5$ m</span>
       <div class="walk">
-        <div class="ln">$x_{\text{cm}} = \dfrac{2\cdot0 + 3\cdot5}{2 + 3} = \dfrac{15}{5} = 3$ m (closer to the heavier mass)</div>
+        <div class="ln">$x_{\text{cm}} = \dfrac{2\cdot0 + 3\cdot5}{2 + 3} = \dfrac{15}{5} = 3$ m, which is closer to the heavier mass.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A 10 kg plank, 4 m long, lies from $x = 0$ to $x = 4$. A 30 kg person stands at $x = 3.5$ m. Centre of mass of the pair?
+      A uniform plank of mass 10 kg and length 4 m lies along the $x$-axis from $x = 0$ to $x = 4$ m. A person of mass 30 kg stands on it at $x = 3.5$ m. Find the centre of mass of the plank and the person together.
       <div class="walk">
-        <div class="ln">Plank's weight acts at $x = 2$</div>
-        <div class="ln">$x_{\text{cm}} = \dfrac{10\cdot2 + 30\cdot3.5}{40} = \dfrac{20 + 105}{40} = \dfrac{125}{40} = 3.125$ m</div>
+        <div class="ln">The weight of the plank acts at its midpoint, $x = 2$ m.</div>
+        <div class="ln">$x_{\text{cm}} = \dfrac{10\cdot2 + 30\cdot3.5}{40} = \dfrac{20 + 105}{40} = \dfrac{125}{40} = 3.125$ m.</div>
       </div>
     </div>
-    <div class="remember">$x_{\text{cm}} = \dfrac{\sum m_ix_i}{\sum m_i}$; the whole weight acts there. Uniform rod: the middle.</div>
+    <div class="remember">The centre of mass is at $x_{\text{cm}} = \dfrac{\sum m_ix_i}{\sum m_i}$, and the whole weight acts there. For a uniform rod it is the midpoint.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="A plank with its own weight">
-    <h2>Step 7 · A plank that weighs something</h2>
-    <div class="idea">When the pivot isn't at the middle, the plank's own weight (acting at its middle) also makes a torque. Don't forget it: that's the most common slip.</div>
-    <div class="example"><span class="tagline">Worked example: 4 m plank, 10 kg, pivot 1 m from the left end</span>
+    <h2>Step 7 · A plank with its own weight</h2>
+    <div class="idea">When the pivot is not at the middle of the plank, the plank's own weight, acting at its midpoint, also produces a torque. Leaving it out is the most common mistake in these problems.</div>
+    <div class="example"><span class="tagline">Worked example: a uniform plank 4 m long and of mass 10 kg, pivoted 1 m from its left end</span>
       <div class="walk">
-        <div class="ln">Plank's weight 100 N acts at 2 m from the left, i.e. 1 m right of the pivot (clockwise).</div>
-        <div class="ln">Mass $m$ at the left end, 1 m left of the pivot: $m\cdot10\cdot1 = 100\cdot1$</div>
-        <div class="ln">$m = 10$ kg balances it.</div>
+        <div class="ln">The plank's weight of 100 N acts 2 m from the left end, that is, 1 m to the right of the pivot, giving a clockwise torque.</div>
+        <div class="ln">A mass $m$ at the left end is 1 m to the left of the pivot, so balance requires $m\cdot10\cdot1 = 100\cdot1$.</div>
+        <div class="ln">Hence a mass of $m = 10$ kg balances the plank.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same plank, now with 25 kg at the left end. How far from the left end must the pivot be?
+      The same plank now carries a mass of 25 kg at its left end. How far from the left end must the pivot be placed for the plank to balance?
       <div class="walk">
-        <div class="ln">Pivot at $x$: load arm $x$, plank's arm $2 - x$</div>
-        <div class="ln">$250x = 100(2 - x)$, so $350x = 200$</div>
-        <div class="ln">$x = \dfrac{200}{350} = \dfrac47 \approx 0.57$ m</div>
+        <div class="ln">With the pivot at a distance $x$ from the left end, the load's lever arm is $x$ and the plank's weight has lever arm $2 - x$.</div>
+        <div class="ln">Balance gives $250x = 100(2 - x)$, so $350x = 200$.</div>
+        <div class="ln">Hence $x = \dfrac{200}{350} = \dfrac47 \approx 0.57$ m.</div>
       </div>
     </div>
-    <div class="remember">Off-centre pivot: the plank's own weight acts at its middle and adds a torque. Never forget it.</div>
+    <div class="remember">When the pivot is off-centre, the plank's own weight acts at its midpoint and contributes a torque. It must always be included.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Beam on two supports">
     <h2>Step 8 · A beam resting on two supports</h2>
-    <div class="idea">Two unknown reactions $R_A$, $R_B$. <br>① Torques about $A$ give $R_B$. <br>② Then $R_A = (\text{total weight}) - R_B$. <br>Check with torques about $B$.</div>
-    <div class="example"><span class="tagline">Worked example: 6 m beam, 300 N, supported at both ends, a 600 N load 2 m from end $A$</span>
+    <div class="idea">There are two unknown reactions, $R_A$ and $R_B$. <br>① Taking torques about $A$ gives $R_B$. <br>② Then $R_A$ equals the total weight minus $R_B$. <br>Taking torques about $B$ provides a check.</div>
+    <div class="example"><span class="tagline">Worked example: a uniform beam 6 m long and weighing 300 N rests on supports at its ends, with a load of 600 N placed 2 m from end $A$</span>
       <div class="walk">
-        <div class="ln">About $A$: $R_B\cdot6 = 300\cdot3 + 600\cdot2 = 900 + 1200 = 2100$</div>
-        <div class="ln">$R_B = \dfrac{2100}{6} = 350$ N</div>
-        <div class="ln">$R_A = 900 - 350 = 550$ N</div>
-        <div class="ln">Check about $B$: $R_A\cdot6 = 300\cdot3 + 600\cdot4 = 3300$, and $550\cdot6 = 3300$ ✓</div>
+        <div class="ln">Taking torques about $A$: $R_B\cdot6 = 300\cdot3 + 600\cdot2 = 900 + 1200 = 2100$.</div>
+        <div class="ln">So $R_B = \dfrac{2100}{6} = 350$ N.</div>
+        <div class="ln">Then $R_A = 900 - 350 = 550$ N.</div>
+        <div class="ln">As a check, taking torques about $B$: $R_A\cdot6 = 300\cdot3 + 600\cdot4 = 3300$, and indeed $550\cdot6 = 3300$ ✓.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      5 m beam, 200 N, supported at both ends, a 300 N load 1 m from end $B$. Find both reactions.
+      A uniform beam 5 m long and weighing 200 N rests on supports at its ends. A load of 300 N is placed 1 m from end $B$. Find the reactions at both supports.
       <div class="walk">
-        <div class="ln">The load is 4 m from $A$. About $A$: $R_B\cdot5 = 200\cdot2.5 + 300\cdot4 = 500 + 1200 = 1700$, so $R_B = 340$ N</div>
-        <div class="ln">$R_A = 500 - 340 = 160$ N. The support nearer the load carries more.</div>
+        <div class="ln">The load is 4 m from $A$. Taking torques about $A$: $R_B\cdot5 = 200\cdot2.5 + 300\cdot4 = 500 + 1200 = 1700$, so $R_B = 340$ N.</div>
+        <div class="ln">Then $R_A = 500 - 340 = 160$ N. The support nearer the load carries the larger share.</div>
       </div>
     </div>
-    <div class="remember">Beam on two supports: torques about one support give the other reaction; then forces give the first. The support nearer the load carries more.</div>
+    <div class="remember">For a beam on two supports, take torques about one support to find the other reaction, then balance the forces to find the first. The support nearer the load carries more of it.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="The ladder">
-    <h2>Step 9 · The ladder against a wall</h2>
-    <div class="idea">Uniform ladder, weight $W$, at angle $\theta$ to the floor. Smooth wall, rough floor. <br>• Floor: $N = W$ (up) and friction $f$ (towards the wall). <br>• Wall: only a push $N_w$, sideways. <br>Torques about the foot: $N_wL\sin\theta = W\tfrac L2\cos\theta$, so $$f = N_w = \frac{W}{2\tan\theta},\qquad \mu_{\min} = \frac{1}{2\tan\theta}$$</div>
+    <h2>Step 9 · A ladder leaning against a wall</h2>
+    <div class="idea">A uniform ladder of weight $W$ makes an angle $\theta$ with the floor. The wall is smooth and the floor is rough. <br>• The floor exerts a normal force $N = W$ upwards and a friction force $f$ directed towards the wall. <br>• The smooth wall exerts only a horizontal push $N_w$. <br>Taking torques about the foot of the ladder, $N_wL\sin\theta = W\tfrac L2\cos\theta$, which gives $$f = N_w = \frac{W}{2\tan\theta},\qquad \mu_{\min} = \frac{1}{2\tan\theta}$$</div>
     <svg viewBox="0 0 360 240" style="max-width:380px;width:100%;display:block;margin:.6rem auto" aria-label="A ladder leaning on a smooth wall: weight at its middle, the wall pushes sideways, the floor pushes up and friction at the foot points towards the wall">
       <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8a33d"/></marker></defs>
       <line x1="20" y1="220" x2="340" y2="220" stroke="currentColor" stroke-width="1.5"/>
@@ -204,195 +204,197 @@
       <line x1="180" y1="220" x2="180" y2="160" stroke="#e8a33d" stroke-width="2.2" marker-end="url(#ar3)"/><text x="158" y="160" fill="#e8a33d" font-size="14">N</text>
       <line x1="180" y1="220" x2="230" y2="220" stroke="#e8a33d" stroke-width="2.2" marker-end="url(#ar3)"/><text x="196" y="236" fill="#e8a33d" font-size="14">f</text>
     </svg>
-    <div class="example"><span class="tagline">Worked example: $W = 200$ N, $\theta = 53°$ ($\tan53° = \tfrac43$)</span>
+    <div class="example"><span class="tagline">Worked example: a ladder of weight $W = 200$ N at $\theta = 53°$ to the floor, where $\tan53° = \tfrac43$</span>
       <div class="walk">
-        <div class="ln">$f = \dfrac{200}{2\cdot\tfrac43} = \dfrac{200}{8/3} = 75$ N</div>
-        <div class="ln">$N = 200$ N, so $\mu_{\min} = \dfrac{75}{200} = 0.375$</div>
+        <div class="ln">The friction needed is $f = \dfrac{200}{2\cdot\tfrac43} = \dfrac{200}{8/3} = 75$ N.</div>
+        <div class="ln">The normal force is $N = 200$ N, so the least coefficient of friction is $\mu_{\min} = \dfrac{75}{200} = 0.375$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same ladder at $37°$ ($\tan37° = \tfrac34$). Friction needed and $\mu_{\min}$? Which angle is safer?
+      The same ladder now rests at $37°$ to the floor, where $\tan37° = \tfrac34$. Find the friction force needed at its foot and the least coefficient of friction. Which of the two angles is safer?
       <div class="walk">
-        <div class="ln">$f = \dfrac{200}{2\cdot0.75} = \dfrac{200}{1.5} \approx 133$ N; $\ \mu_{\min} = \dfrac{1}{1.5} = \dfrac23 \approx 0.67$</div>
-        <div class="ln">The steeper ladder ($53°$) needs less friction: it's safer.</div>
+        <div class="ln">The friction needed is $f = \dfrac{200}{2\cdot0.75} = \dfrac{200}{1.5} \approx 133$ N, and $\mu_{\min} = \dfrac{1}{1.5} = \dfrac23 \approx 0.67$.</div>
+        <div class="ln">The steeper ladder, at $53°$, needs less friction, so it is the safer one.</div>
       </div>
     </div>
-    <div class="remember">Ladder (smooth wall, rough floor): $f = N_w = \dfrac{W}{2\tan\theta}$, $\ \mu_{\min} = \dfrac{1}{2\tan\theta}$. Steeper is safer.</div>
+    <div class="remember">For a ladder against a smooth wall on a rough floor, $f = N_w = \dfrac{W}{2\tan\theta}$ and $\mu_{\min} = \dfrac{1}{2\tan\theta}$. A steeper ladder is safer.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Topple or slide?">
-    <h2>Step 10 · Topple or slide?</h2>
-    <div class="idea">Push a box (height $h$, base width $b$, weight $W$) sideways at height $H$. <br>• It <b>tips</b> about its front edge when $FH \gt W\tfrac b2$. <br>• It <b>slides</b> when $F \gt \mu W$. <br>Whichever threshold is smaller happens first.</div>
-    <div class="example"><span class="tagline">Worked example: box 1 m tall, 0.6 m wide, 500 N, $\mu = 0.5$, pushed at the top</span>
+    <h2>Step 10 · Will it topple or slide?</h2>
+    <div class="idea">A box of height $h$, base width $b$ and weight $W$ is pushed horizontally at a height $H$ above the floor. <br>• It <b>tips</b> about its front edge when $FH \gt W\tfrac b2$. <br>• It <b>slides</b> when $F \gt \mu W$. <br>Whichever threshold is reached at the smaller force happens first.</div>
+    <div class="example"><span class="tagline">Worked example: a box 1 m tall and 0.6 m wide, weighing 500 N, with $\mu = 0.5$, pushed at its top edge</span>
       <div class="walk">
-        <div class="ln">Tip: $F\cdot1 = 500\cdot0.3$, so $F = 150$ N</div>
-        <div class="ln">Slide: $F = 0.5\cdot500 = 250$ N</div>
-        <div class="ln">$150 \lt 250$: it tips over first.</div>
+        <div class="ln">It tips when $F\cdot1 = 500\cdot0.3$, that is, at $F = 150$ N.</div>
+        <div class="ln">It slides when $F = 0.5\cdot500 = 250$ N.</div>
+        <div class="ln">Since $150 \lt 250$, the box tips over first.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same box, pushed at 0.4 m height. Which happens first?
+      The same box is now pushed horizontally at a height of 0.4 m above the floor. Determine whether it tips or slides first.
       <div class="walk">
-        <div class="ln">Tip: $F = \dfrac{150}{0.4} = 375$ N. Slide: 250 N.</div>
-        <div class="ln">$250 \lt 375$: it slides. Push low to slide, push high to tip.</div>
+        <div class="ln">It would tip at $F = \dfrac{150}{0.4} = 375$ N, but it slides at 250 N.</div>
+        <div class="ln">Since $250 \lt 375$, it slides first. Pushing low makes a box slide; pushing high makes it tip.</div>
       </div>
     </div>
-    <div class="remember">Box pushed at height $H$: tips at $F = \dfrac{Wb}{2H}$, slides at $F = \mu W$. The smaller one wins. Push low to slide it.</div>
+    <div class="remember">A box pushed at height $H$ tips when $F = \dfrac{Wb}{2H}$ and slides when $F = \mu W$; whichever force is smaller is reached first. Pushing low makes it slide.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Torque as a vector">
     <h2>Step 11 · Torque as a vector: $\vec\tau = \vec r\times\vec F$</h2>
-    <div class="idea">In 3-D, torque is a vector along the axis of turning (right-hand rule): $$\vec\tau = \vec r\times\vec F = \big(r_yF_z - r_zF_y,\ \ r_zF_x - r_xF_z,\ \ r_xF_y - r_yF_x\big)$$ Its size is $rF\sin\theta$, as before.</div>
-    <div class="example"><span class="tagline">Worked example: $\vec r = (1, 2, 0)$ m, $\vec F = (3, 0, 4)$ N</span>
+    <div class="idea">In three dimensions, torque is a vector directed along the axis of rotation, given by the right-hand rule: $$\vec\tau = \vec r\times\vec F = \big(r_yF_z - r_zF_y,\ \ r_zF_x - r_xF_z,\ \ r_xF_y - r_yF_x\big)$$ Its magnitude is $rF\sin\theta$, as before.</div>
+    <div class="example"><span class="tagline">Worked example: $\vec r = (1, 2, 0)$ m and $\vec F = (3, 0, 4)$ N</span>
       <div class="walk">
-        <div class="ln">$\tau_x = 2\cdot4 - 0\cdot0 = 8$</div>
-        <div class="ln">$\tau_y = 0\cdot3 - 1\cdot4 = -4$</div>
-        <div class="ln">$\tau_z = 1\cdot0 - 2\cdot3 = -6$</div>
-        <div class="ln">$\vec\tau = (8, -4, -6)$ N·m</div>
+        <div class="ln">$\tau_x = 2\cdot4 - 0\cdot0 = 8$.</div>
+        <div class="ln">$\tau_y = 0\cdot3 - 1\cdot4 = -4$.</div>
+        <div class="ln">$\tau_z = 1\cdot0 - 2\cdot3 = -6$.</div>
+        <div class="ln">So $\vec\tau = (8, -4, -6)$ N·m.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\vec r = (2, 0, 1)$, $\vec F = (0, 3, 0)$. Find $\vec\tau$ and $|\vec\tau|$.
+      A force $\vec F = (0, 3, 0)$ N acts at the point $\vec r = (2, 0, 1)$ m. Find the torque $\vec\tau$ about the origin and its magnitude.
       <div class="walk">
-        <div class="ln">$\tau_x = 0\cdot0 - 1\cdot3 = -3$; $\ \tau_y = 1\cdot0 - 2\cdot0 = 0$; $\ \tau_z = 2\cdot3 - 0\cdot0 = 6$</div>
-        <div class="ln">$|\vec\tau| = \sqrt{9 + 36} = \sqrt{45} = 3\sqrt5 \approx 6.7$ N·m</div>
+        <div class="ln">$\tau_x = 0\cdot0 - 1\cdot3 = -3$, $\tau_y = 1\cdot0 - 2\cdot0 = 0$ and $\tau_z = 2\cdot3 - 0\cdot0 = 6$.</div>
+        <div class="ln">The magnitude is $|\vec\tau| = \sqrt{9 + 36} = \sqrt{45} = 3\sqrt5 \approx 6.7$ N·m.</div>
       </div>
     </div>
-    <div class="remember">$\vec\tau = \vec r\times\vec F = (r_yF_z - r_zF_y,\ r_zF_x - r_xF_z,\ r_xF_y - r_yF_x)$, along the turning axis (right-hand rule).</div>
+    <div class="remember">The torque vector is $\vec\tau = \vec r\times\vec F = (r_yF_z - r_zF_y,\ r_zF_x - r_xF_z,\ r_xF_y - r_yF_x)$, directed along the axis of rotation by the right-hand rule.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Net acceleration of a system">
-    <h2>Step 12 · Net acceleration of a connected system</h2>
-    <div class="idea">For bodies tied by a light, inextensible string, all moving with the same speed: $$a = \frac{\text{(forces pulling the system forward)} - \text{(forces holding it back)}}{\text{total mass}}$$ Tension is internal, so it cancels. Find it afterwards from <b>one</b> body.</div>
-    <div class="example"><span class="tagline">Worked example: Atwood machine (5 kg and 3 kg over a light pulley)</span>
+    <h2>Step 12 · The acceleration of a connected system</h2>
+    <div class="idea">For bodies connected by a light, inextensible string, all moving with the same speed, $$a = \frac{\text{(forces driving the system forward)} - \text{(forces holding it back)}}{\text{total mass}}$$ The tension is an internal force, so it cancels. Find it afterwards by applying Newton's second law to <b>one</b> of the bodies.</div>
+    <div class="example"><span class="tagline">Worked example: an Atwood machine with masses of 5 kg and 3 kg over a light pulley</span>
       <div class="walk">
-        <div class="ln">Forward: $5\cdot10 = 50$ N. Back: $3\cdot10 = 30$ N.</div>
-        <div class="ln">$a = \dfrac{50 - 30}{5 + 3} = \dfrac{20}{8} = 2.5\ \text{m/s}^2$</div>
-        <div class="ln">$T$ from the 3 kg (going up): $T - 30 = 3\cdot2.5$, so $T = 37.5$ N</div>
-        <div class="ln">Formula: $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$, $\ T = \dfrac{2m_1m_2g}{m_1 + m_2} = \dfrac{2\cdot5\cdot3\cdot10}{8} = 37.5$ ✓</div>
+        <div class="ln">The driving force is $5\cdot10 = 50$ N, and the opposing force is $3\cdot10 = 30$ N.</div>
+        <div class="ln">The acceleration is $a = \dfrac{50 - 30}{5 + 3} = \dfrac{20}{8} = 2.5\ \text{m/s}^2$.</div>
+        <div class="ln">For the 3 kg mass, which moves up, $T - 30 = 3\cdot2.5$, so $T = 37.5$ N.</div>
+        <div class="ln">The general formulas give the same result: $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$ and $T = \dfrac{2m_1m_2g}{m_1 + m_2} = \dfrac{2\cdot5\cdot3\cdot10}{8} = 37.5$ N ✓.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example: 5 kg on a $37°$ incline ($\mu = 0.25$), pulled up it by a hanging 5 kg</span>
+    <div class="example"><span class="tagline">Worked example: a 5 kg block on a $37°$ incline with $\mu = 0.25$, pulled up the incline by a hanging 5 kg mass</span>
       <div class="walk">
-        <div class="ln">Forward: $5\cdot10 = 50$ N</div>
-        <div class="ln">Back: $m_1g(\sin37° + \mu\cos37°) = 50(0.6 + 0.2) = 40$ N</div>
-        <div class="ln">$a = \dfrac{50 - 40}{10} = 1\ \text{m/s}^2$; $\ T = 5(10 - 1) = 45$ N</div>
-        <div class="ln">Check on the block: $45 - 40 = 5 = 5\cdot1$ ✓</div>
+        <div class="ln">The driving force is $5\cdot10 = 50$ N.</div>
+        <div class="ln">The opposing force is $m_1g(\sin37° + \mu\cos37°) = 50(0.6 + 0.2) = 40$ N.</div>
+        <div class="ln">The acceleration is $a = \dfrac{50 - 40}{10} = 1\ \text{m/s}^2$, and the tension is $T = 5(10 - 1) = 45$ N.</div>
+        <div class="ln">As a check on the block, $45 - 40 = 5 = 5\cdot1$ ✓.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Atwood with 6 kg and 4 kg: $a$ and $T$? <br>
-      (b) 10 kg on a $53°$ incline ($\mu_s = \mu_k = 0.5$), tied to a hanging 10 kg. Does it move?
-      <div class="hint">(b) First check whether the hanging mass can even beat gravity plus friction.</div>
+      (a) An Atwood machine has masses of 6 kg and 4 kg over a light pulley. Find the acceleration and the tension in the string. <br>
+      (b) A 10 kg block rests on an incline at $53°$ to the horizontal, with $\mu_s = \mu_k = 0.5$. It is connected by a string over a smooth pulley at the top of the incline to a hanging 10 kg mass. Determine whether the system moves.
+      <div class="hint">For (b), first check whether the hanging mass can overcome both gravity and friction on the block.</div>
       <div class="walk">
-        <div class="ln">(a) $a = \dfrac{60 - 40}{10} = 2\ \text{m/s}^2$; $\ T = 4(10 + 2) = 48$ N</div>
-        <div class="ln">(b) Up the slope needs $100(0.8 + 0.3) = 110$ N, but the hanging mass gives only 100 N: not up.</div>
-        <div class="ln">Down the slope: $m_1g\sin53° = 80$ N against 100 N: not down either.</div>
-        <div class="ln">The leftover $100 - 80 = 20$ N is within static friction's limit $0.5\cdot60 = 30$ N. Nothing moves.</div>
+        <div class="ln">(a) $a = \dfrac{60 - 40}{10} = 2\ \text{m/s}^2$ and $T = 4(10 + 2) = 48$ N.</div>
+        <div class="ln">(b) Moving the block up the slope would need $100(0.8 + 0.3) = 110$ N, but the hanging mass supplies only 100 N, so the block cannot move up.</div>
+        <div class="ln">For motion down the slope, the driving force $m_1g\sin53° = 80$ N is less than the 100 N pulling the other way, so it cannot move down either.</div>
+        <div class="ln">The remaining imbalance, $100 - 80 = 20$ N, is within the static friction limit of $0.5\cdot60 = 30$ N, so nothing moves.</div>
       </div>
     </div>
-    <div class="remember">Net acceleration: $a = \dfrac{\text{forward} - \text{back}}{\text{total mass}}$, tension cancels. Atwood: $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$, $T = \dfrac{2m_1m_2g}{m_1 + m_2}$. Check the direction first.</div>
+    <div class="remember">For a connected system, $a = \dfrac{\text{driving forces} - \text{opposing forces}}{\text{total mass}}$, and the tension cancels. For an Atwood machine, $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$ and $T = \dfrac{2m_1m_2g}{m_1 + m_2}$. Check the direction of motion first.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="A pulley with mass">
     <h2>Step 13 · A pulley that has mass</h2>
-    <div class="idea">A heavy pulley must be spun up, so the tensions on its two sides differ. It acts like extra mass $I/R^2$ in the denominator: $$a = \frac{(m_1 - m_2)g}{m_1 + m_2 + I/R^2}$$ Uniform disc: $I = \tfrac12MR^2$, adds $\tfrac M2$. Ring: $I = MR^2$, adds $M$. (Where these $I$'s come from: lesson 0.03.)</div>
-    <div class="example"><span class="tagline">Worked example: 5 kg and 3 kg over a 4 kg disc pulley</span>
+    <div class="idea">A pulley with mass has to be set spinning, so the tensions on its two sides are different. In effect it adds an extra mass $I/R^2$ to the denominator: $$a = \frac{(m_1 - m_2)g}{m_1 + m_2 + I/R^2}$$ A uniform disc has $I = \tfrac12MR^2$, which adds $\tfrac M2$; a ring has $I = MR^2$, which adds $M$. Lesson 0.03 shows where these moments of inertia come from.</div>
+    <div class="example"><span class="tagline">Worked example: masses of 5 kg and 3 kg over a pulley that is a uniform disc of mass 4 kg</span>
       <div class="walk">
-        <div class="ln">$I/R^2 = \tfrac12\cdot4 = 2$ kg</div>
-        <div class="ln">$a = \dfrac{50 - 30}{5 + 3 + 2} = \dfrac{20}{10} = 2\ \text{m/s}^2$</div>
-        <div class="ln">$T_1 = 5(10 - 2) = 40$ N; $\ T_2 = 3(10 + 2) = 36$ N</div>
-        <div class="ln">Check on the pulley: $(T_1 - T_2)R = I\alpha = \tfrac12MR^2\cdot\tfrac aR$, so $T_1 - T_2 = \tfrac12\cdot4\cdot2 = 4$ ✓</div>
+        <div class="ln">The pulley adds $I/R^2 = \tfrac12\cdot4 = 2$ kg.</div>
+        <div class="ln">The acceleration is $a = \dfrac{50 - 30}{5 + 3 + 2} = \dfrac{20}{10} = 2\ \text{m/s}^2$.</div>
+        <div class="ln">The tensions are $T_1 = 5(10 - 2) = 40$ N and $T_2 = 3(10 + 2) = 36$ N.</div>
+        <div class="ln">As a check on the pulley, $(T_1 - T_2)R = I\alpha = \tfrac12MR^2\cdot\tfrac aR$, so $T_1 - T_2 = \tfrac12\cdot4\cdot2 = 4$ N ✓.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      6 kg and 2 kg over a 2 kg <b>ring</b> pulley. $a$, $T_1$, $T_2$?
+      Masses of 6 kg and 2 kg hang over a pulley in the form of a <b>ring</b> of mass 2 kg. Find the acceleration and the tensions $T_1$ and $T_2$ on the two sides.
       <div class="walk">
-        <div class="ln">$I/R^2 = 2$ kg; $\ a = \dfrac{60 - 20}{6 + 2 + 2} = 4\ \text{m/s}^2$</div>
-        <div class="ln">$T_1 = 6(10 - 4) = 36$ N; $\ T_2 = 2(10 + 4) = 28$ N</div>
-        <div class="ln">Check: $T_1 - T_2 = 8 = Ma = 2\cdot4$ ✓</div>
+        <div class="ln">The ring adds $I/R^2 = 2$ kg, so $a = \dfrac{60 - 20}{6 + 2 + 2} = 4\ \text{m/s}^2$.</div>
+        <div class="ln">The tensions are $T_1 = 6(10 - 4) = 36$ N and $T_2 = 2(10 + 4) = 28$ N.</div>
+        <div class="ln">As a check, $T_1 - T_2 = 8$ N, which equals $Ma = 2\cdot4$ ✓.</div>
       </div>
     </div>
-    <div class="remember">Heavy pulley: add $I/R^2$ to the total mass ($\tfrac M2$ for a disc, $M$ for a ring). The two tensions differ: $(T_1 - T_2)R = I\alpha$, $\alpha = a/R$.</div>
+    <div class="remember">For a pulley with mass, add $I/R^2$ to the total mass: $\tfrac M2$ for a disc and $M$ for a ring. The two tensions differ, with $(T_1 - T_2)R = I\alpha$ and $\alpha = a/R$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="τ = Iα: a falling bucket">
     <h2>Step 14 · $\tau = I\alpha$: a bucket on a winch</h2>
-    <div class="idea">Rotation's version of $F = ma$ is $$\tau = I\alpha$$ A mass $m$ hangs from a string wound on a fixed drum (moment of inertia $I$, radius $R$). Mass: $mg - T = ma$. Drum: $TR = I\alpha$, $\alpha = a/R$. Together: $$a = \frac{mg}{m + I/R^2}$$</div>
-    <div class="example"><span class="tagline">Worked example: 1 kg bucket on a 2 kg disc drum</span>
+    <div class="idea">The rotational counterpart of $F = ma$ is $$\tau = I\alpha$$ Suppose a mass $m$ hangs from a string wound round a drum of moment of inertia $I$ and radius $R$, free to turn about a fixed axis. For the mass, $mg - T = ma$. For the drum, $TR = I\alpha$ with $\alpha = a/R$. Combining these, $$a = \frac{mg}{m + I/R^2}$$</div>
+    <div class="example"><span class="tagline">Worked example: a 1 kg bucket hanging from a drum that is a uniform disc of mass 2 kg</span>
       <div class="walk">
-        <div class="ln">$I/R^2 = \tfrac12\cdot2 = 1$ kg</div>
-        <div class="ln">$a = \dfrac{1\cdot10}{1 + 1} = 5\ \text{m/s}^2$ (half of $g$)</div>
-        <div class="ln">$T = m(g - a) = 1(10 - 5) = 5$ N</div>
+        <div class="ln">The drum contributes $I/R^2 = \tfrac12\cdot2 = 1$ kg.</div>
+        <div class="ln">The acceleration is $a = \dfrac{1\cdot10}{1 + 1} = 5\ \text{m/s}^2$, half of $g$.</div>
+        <div class="ln">The tension is $T = m(g - a) = 1(10 - 5) = 5$ N.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      3 kg bucket on a 4 kg disc drum. $a$ and $T$?
+      A bucket of mass 3 kg hangs from a light string wound round a drum that is a uniform disc of mass 4 kg, free to rotate about a fixed horizontal axis. Find the acceleration of the bucket and the tension in the string.
       <div class="walk">
-        <div class="ln">$I/R^2 = 2$ kg; $\ a = \dfrac{30}{3 + 2} = 6\ \text{m/s}^2$</div>
-        <div class="ln">$T = 3(10 - 6) = 12$ N. Check: $T = (I/R^2)a = 2\cdot6 = 12$ ✓</div>
+        <div class="ln">The drum contributes $I/R^2 = 2$ kg, so $a = \dfrac{30}{3 + 2} = 6\ \text{m/s}^2$.</div>
+        <div class="ln">The tension is $T = 3(10 - 6) = 12$ N. As a check, $T = (I/R^2)a = 2\cdot6 = 12$ N ✓.</div>
       </div>
     </div>
-    <div class="remember">$\tau = I\alpha$. Mass on a string round a fixed drum: $a = \dfrac{mg}{m + I/R^2}$, $T = \dfrac{I}{R^2}a$.</div>
+    <div class="remember">The rotational form of Newton's law is $\tau = I\alpha$. For a mass hanging from a string wound round a fixed drum, $a = \dfrac{mg}{m + I/R^2}$ and $T = \dfrac{I}{R^2}a$.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Exam lens">
-    <h2>Step 15 · Exam lens</h2>
+    <h2>Step 15 · How the exam asks about this</h2>
     <div class="try"><span class="tagline">📝 2012, Part A, Q12</span>
-      A uniform bar has two bobs of the same size, densities $\rho$ and $2\rho$, hung from its ends. It balances on a fulcrum, with the $\rho$ bob at distance $d'$ and the $2\rho$ bob at $d''$ (see the book's figure). Then: <br>
-      (A) $2d' = d''$ &nbsp; (B) $d' \gt 2d''$ &nbsp; (C) $d' = 2d''$ &nbsp; (D) $d' \lt 2d''$ <br><small>(Primes as best read from the scan.)</small>
+      Two bobs of the same size but of densities $\rho$ and $2\rho$ hang from the two ends of a uniform bar. The bar balances on a fulcrum, with the bob of density $\rho$ at a distance $d'$ from the fulcrum and the bob of density $2\rho$ at a distance $d''$ (see the figure in the book). Which of the following holds? <br>
+      (A) $2d' = d''$ &nbsp; (B) $d' \gt 2d''$ &nbsp; (C) $d' = 2d''$ &nbsp; (D) $d' \lt 2d''$ <br><small>(The primes are read from the scan as carefully as possible.)</small>
       <div class="walk">
-        <div class="ln">Same size, so the masses are $m$ and $2m$.</div>
-        <div class="ln">Bobs only: $m\,d' = 2m\,d''$, so $d' = 2d''$.</div>
-        <div class="ln">But the bar weighs something. Its middle lies on the longer, $d'$ side, adding torque there.</div>
-        <div class="ln">To rebalance, that side must be shorter: $d' \lt 2d''$. <b>(D)</b> (book: D ✓)</div>
+        <div class="ln">The bobs have the same volume, so their masses are $m$ and $2m$.</div>
+        <div class="ln">If only the bobs mattered, $m\,d' = 2m\,d''$, which would give $d' = 2d''$.</div>
+        <div class="ln">The bar, however, has weight. Its midpoint lies on the longer side, the $d'$ side, where its weight adds a torque.</div>
+        <div class="ln">To restore balance, that side must be shorter, so $d' \lt 2d''$. The answer is <b>(D)</b>, which agrees with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 CSIR-style (written for this lesson)</span>
-      An Atwood machine has masses $m$ and $2m$ over a uniform disc pulley of mass $2m$. The acceleration is: <br>
+    <div class="try"><span class="tagline">📝 A CSIR-style question written for this lesson</span>
+      An Atwood machine has masses $m$ and $2m$ hanging over a pulley that is a uniform disc of mass $2m$. The acceleration of the masses is <br>
       (A) $g/3$ &nbsp; (B) $g/4$ &nbsp; (C) $g/5$ &nbsp; (D) $g/2$
       <div class="walk">
-        <div class="ln">$I/R^2 = \tfrac12\cdot2m = m$</div>
-        <div class="ln">$a = \dfrac{(2m - m)g}{2m + m + m} = \dfrac g4$. <b>(B)</b> (Light pulley would give $g/3$: trap A.)</div>
+        <div class="ln">The pulley contributes $I/R^2 = \tfrac12\cdot2m = m$.</div>
+        <div class="ln">So $a = \dfrac{(2m - m)g}{2m + m + m} = \dfrac g4$, and the answer is <b>(B)</b>. A light pulley would give $g/3$, which is the trap in option (A).</div>
       </div>
     </div>
-    <div class="remember">2012 A12: a weighty bar shifts the balance: $d' \lt 2d''$ (D). Heavy pulley trap: $m$, $2m$ over a disc of $2m$ gives $g/4$, not $g/3$.</div>
+    <div class="remember">In 2012 A12, the weight of the bar shifts the balance, so $d' \lt 2d''$ (D). For the heavy-pulley trap, masses $m$ and $2m$ over a disc of mass $2m$ accelerate at $g/4$, not $g/3$.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Practice set">
-    <h2>Step 16 · Practice set (choose your level)</h2>
+    <h2>Step 16 · Practice set: choose your level</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) 50 N at the end of a 0.4 m spanner, at $90°$: torque? &nbsp; (2) 4 kg at $x = 1$, 1 kg at $x = 6$: $x_{\text{cm}}$? &nbsp; (3) Atwood with 3 kg and 2 kg: $a$?
+      (1) A force of 50 N is applied at right angles to the end of a spanner 0.4 m long. Find the torque. <br>
+      (2) A 4 kg mass is at $x = 1$ m and a 1 kg mass is at $x = 6$ m. Find their centre of mass. <br>
+      (3) An Atwood machine has masses of 3 kg and 2 kg over a light pulley. Find the acceleration.
       <div class="walk">
-        <div class="ln">(1) 20 N·m &nbsp; (2) $\dfrac{4 + 6}{5} = 2$ m &nbsp; (3) $\dfrac{10}{5} = 2\ \text{m/s}^2$</div>
+        <div class="ln">(1) $\tau = 0.4\cdot50 = 20$ N·m. (2) $x_{\text{cm}} = \dfrac{4 + 6}{5} = 2$ m. (3) $a = \dfrac{10}{5} = 2\ \text{m/s}^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (4) A 4 m beam (100 N) rests on supports at $x = 0$ and $x = 3$ m. A 200 N load sits at $x = 4$ m (the overhanging end). Reactions? <br>
-      (5) Ladder at $45°$, smooth wall, $W = 300$ N. Friction at the foot? <br>
-      (6) 4 kg and 1 kg over a 2 kg disc pulley: $a$, $T_1$, $T_2$?
+      (4) A uniform beam 4 m long and weighing 100 N rests on supports at $x = 0$ and $x = 3$ m. A load of 200 N is placed at $x = 4$ m, on the overhanging end. Find the reactions at the supports. <br>
+      (5) A uniform ladder weighing 300 N rests at $45°$ against a smooth wall. Find the friction force at its foot. <br>
+      (6) Masses of 4 kg and 1 kg hang over a pulley that is a uniform disc of mass 2 kg. Find the acceleration and the tensions $T_1$ and $T_2$.
       <div class="walk">
-        <div class="ln">(4) About $x = 0$: $R_3\cdot3 = 100\cdot2 + 200\cdot4 = 1000$, so $R_3 \approx 333$ N; $\ R_0 = 300 - 333 = -33$ N</div>
-        <div class="ln">A negative reaction means the left end would have to be <b>held down</b>: with only a resting support, the beam tips over the right support.</div>
-        <div class="ln">(5) $f = \dfrac{300}{2\cdot1} = 150$ N</div>
-        <div class="ln">(6) $a = \dfrac{40 - 10}{4 + 1 + 1} = 5\ \text{m/s}^2$; $\ T_1 = 4\cdot5 = 20$ N; $\ T_2 = 1\cdot15 = 15$ N; check $T_1 - T_2 = 5 = \tfrac12\cdot2\cdot5$ ✓</div>
+        <div class="ln">(4) Taking torques about $x = 0$: $R_3\cdot3 = 100\cdot2 + 200\cdot4 = 1000$, so $R_3 \approx 333$ N, and then $R_0 = 300 - 333 = -33$ N.</div>
+        <div class="ln">A negative reaction means the left end would have to be <b>held down</b>. With only a resting support there, the beam tips over the right-hand support.</div>
+        <div class="ln">(5) $f = \dfrac{300}{2\cdot1} = 150$ N.</div>
+        <div class="ln">(6) $a = \dfrac{40 - 10}{4 + 1 + 1} = 5\ \text{m/s}^2$, $T_1 = 4\cdot5 = 20$ N and $T_2 = 1\cdot15 = 15$ N. As a check, $T_1 - T_2 = 5 = \tfrac12\cdot2\cdot5$ ✓.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (7) Ladder, rough floor ($\mu$) <b>and</b> rough wall ($\mu'$). Show that it is just about to slip when $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$. <br>
-      (8) Why does the tension differ on the two sides of a heavy pulley, but not a light one?
+      (7) A uniform ladder rests on a rough floor (coefficient $\mu$) against a rough wall (coefficient $\mu'$). Show that it is on the point of slipping when $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$, where $\theta$ is its angle with the floor. <br>
+      (8) Explain why the tension differs on the two sides of a pulley with mass but is the same on both sides of a light pulley.
       <div class="walk">
-        <div class="ln">(7) At slipping: floor friction $\mu N$, wall friction $\mu'N_w$ (up). Horizontal: $N_w = \mu N$. Vertical: $N + \mu'N_w = W$, so $N = \dfrac{W}{1 + \mu\mu'}$.</div>
-        <div class="ln">Torques about the foot: $N_wL\sin\theta + \mu'N_wL\cos\theta = W\tfrac L2\cos\theta$. Divide by $L\cos\theta$: $N_w(\tan\theta + \mu') = \tfrac W2$.</div>
-        <div class="ln">Put $N_w = \dfrac{\mu W}{1 + \mu\mu'}$: $\ \tan\theta + \mu' = \dfrac{1 + \mu\mu'}{2\mu}$, so $\tan\theta = \dfrac{1 + \mu\mu' - 2\mu\mu'}{2\mu} = \dfrac{1 - \mu\mu'}{2\mu}$ ✓ (with $\mu' = 0$ it is step 9)</div>
-        <div class="ln">(8) $(T_1 - T_2)R = I\alpha$. If $I = 0$, then $T_1 = T_2$ whatever $\alpha$ is. A heavy pulley needs a net torque to speed up.</div>
+        <div class="ln">(7) At the point of slipping, the floor friction is $\mu N$ and the wall friction is $\mu'N_w$, acting upwards. Horizontally, $N_w = \mu N$. Vertically, $N + \mu'N_w = W$, so $N = \dfrac{W}{1 + \mu\mu'}$.</div>
+        <div class="ln">Taking torques about the foot, $N_wL\sin\theta + \mu'N_wL\cos\theta = W\tfrac L2\cos\theta$. Dividing by $L\cos\theta$ gives $N_w(\tan\theta + \mu') = \tfrac W2$.</div>
+        <div class="ln">Substituting $N_w = \dfrac{\mu W}{1 + \mu\mu'}$ gives $\tan\theta + \mu' = \dfrac{1 + \mu\mu'}{2\mu}$, so $\tan\theta = \dfrac{1 + \mu\mu' - 2\mu\mu'}{2\mu} = \dfrac{1 - \mu\mu'}{2\mu}$ ✓. With $\mu' = 0$ this reduces to the result of step 9.</div>
+        <div class="ln">(8) For the pulley, $(T_1 - T_2)R = I\alpha$. If $I = 0$, then $T_1 = T_2$ whatever the value of $\alpha$. A pulley with mass needs a net torque to speed it up, so the tensions must differ.</div>
       </div>
     </div>
   </section>
@@ -400,29 +402,29 @@
   <!-- STEP 17 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 17 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>Why does a push through the hinge not open a door?</li>
-      <li>Why take torques about the point where an unknown force acts?</li>
-      <li>Why does a heavy pulley slow down an Atwood machine?</li>
+      <li>Why does a push directed through the hinge not open a door?</li>
+      <li>Why is it useful to take torques about the point where an unknown force acts?</li>
+      <li>Why does a pulley with mass reduce the acceleration of an Atwood machine?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. Its line passes through the pivot: lever arm zero, so torque zero.</div>
-        <div class="ln">2. That force has zero lever arm about its own point, so it drops out, leaving fewer unknowns in the equation.</div>
-        <div class="ln">3. Some of the driving force goes into spinning the pulley up. It behaves like extra mass $I/R^2$ in the denominator.</div>
+        <div class="ln">1. The line of the force passes through the pivot, so its lever arm is zero and it produces no torque.</div>
+        <div class="ln">2. That force has zero lever arm about its own point of application, so it drops out of the torque equation, leaving fewer unknowns.</div>
+        <div class="ln">3. Part of the driving force is used to set the pulley spinning. The pulley behaves like an extra mass $I/R^2$ in the denominator.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a>, the <a href="../gym.html">🏋 Gym</a> (new: torque, beams on supports, ladders, Atwood and heavy pulleys) and the <a href="jee-suite.html">🏆 JEE problem suite</a>.</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a>, the <a href="../gym.html">Gym</a> and the <a href="jee-suite.html">JEE problem suite</a>. The Gym now has problems on torque, beams on two supports, ladders, Atwood machines and pulleys with mass.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 0.02 complete</h2>
-    <p>You can now compute torques, solve beams, planks and ladders in equilibrium, decide between toppling and sliding, and find the acceleration of strings-and-pulleys systems, even with a heavy pulley. To lock it in:</p>
+    <h2>Lesson 0.02 complete</h2>
+    <p>You can now calculate torques, solve equilibrium problems for beams, planks and ladders, decide whether a box topples or slides, and find the acceleration of systems of strings and pulleys, including pulleys with mass. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>, then the torque sets in the <a href="jee-suite.html">JEE suite</a>.</li>
-      <li><b>In 3 days:</b> redo the heavy-pulley example (step 13) from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>, then the torque sets in the <a href="jee-suite.html">JEE suite</a>.</li>
+      <li><b>In three days:</b> work through the heavy-pulley example (step 13) again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['hs-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
