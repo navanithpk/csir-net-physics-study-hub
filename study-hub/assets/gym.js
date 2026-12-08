@@ -1883,6 +1883,19 @@
     if (!ids.size) ids.add("math-01");
     return Object.keys(GEN).filter((k) => ids.has(GEN[k].lesson));
   };
+  // Mixed mode: first pick a lesson (each started lesson equally likely, however many problem
+  // types it has), then a type within it, avoiding the last few types shown.
+  const recent = [];
+  const pickMixed = () => {
+    const keys = started(), byLesson = {};
+    for (const k of keys) (byLesson[GEN[k].lesson] = byLesson[GEN[k].lesson] || []).push(k);
+    const lessons = Object.keys(byLesson), avoid = recent.slice(-Math.min(3, keys.length - 1));
+    let k;
+    for (let tries = 0; tries < 20; tries++) { k = pick(byLesson[pick(lessons)]); if (!avoid.includes(k)) break; }
+    recent.push(k); if (recent.length > 5) recent.shift();
+    return k;
+  };
+  window.GYM_PICK_MIXED = pickMixed; // exposed for testing
 
   window.GYM_GEN = GEN; // exposed for testing
 
@@ -1907,7 +1920,7 @@
     }
 
     function newProblem() {
-      const k = sel.value === "mixed" ? pick(started()) : sel.value;
+      const k = sel.value === "mixed" ? pickMixed() : sel.value;
       const pr = GEN[k].make(); cur = k;
       area.innerHTML = `<div class="try"><span class="tagline">✍️ ${GEN[k].name}: solve on paper first</span><div>${pr.prompt}</div>
         <div class="walk">${pr.steps.map((s) => `<div class="ln">${s}</div>`).join("")}</div>
