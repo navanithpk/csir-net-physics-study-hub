@@ -38,5 +38,13 @@ window.LESSONS = [
   { id: "cmp-06", module: 8, n: "06", title: "Semiconductors", file: "condensed-matter/06-semiconductors.html" },
   { id: "cmp-07", module: 8, n: "07", title: "Magnetism", file: "condensed-matter/07-magnetism.html" },
   { id: "cmp-08", module: 8, n: "08", title: "Superconductivity", file: "condensed-matter/08-superconductivity.html" },
+  { id: "hs-01", module: 0, n: "01", title: "Friction & inclined planes", file: "higher-secondary/01-friction-inclines.html", ready: true },
+  { id: "hs-02", module: 0, n: "02", title: "Torque, moments & equilibrium", file: "higher-secondary/02-torque-equilibrium.html" },
+  { id: "hs-03", module: 0, n: "03", title: "Moment of inertia & the axis theorems", file: "higher-secondary/03-moment-of-inertia.html" },
+  { id: "hs-04", module: 0, n: "04", title: "Rigid-body rotation & rolling", file: "higher-secondary/04-rotation-rolling.html" },
+  { id: "hs-05", module: 0, n: "05", title: "Capacitance", file: "higher-secondary/05-capacitance.html" },
+  { id: "hs-06", module: 0, n: "06", title: "Inductance, RC & RL circuits", file: "higher-secondary/06-rc-rl.html" },
+  { id: "hs-07", module: 0, n: "07", title: "AC: reactance, impedance & LCR resonance", file: "higher-secondary/07-ac-lcr.html" },
+  { id: "hs-08", module: 0, n: "08", title: "LC oscillations & damped LCR", file: "higher-secondary/08-lc-oscillations.html" },
 ];
-window.MODULES = ["", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle"];
+window.MODULES = ["Higher Secondary Foundations", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle"];

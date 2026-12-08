@@ -9,6 +9,7 @@ What's inside:
 - **Formula sheets** you can print.
 
 Lessons so far:
+- Module 0, Higher Secondary Foundations: lesson 0.01 (friction & inclined planes). Torque, moment of inertia, rolling, capacitance, RC/RL, AC & LCR resonance and LC oscillations are planned.
 - Module 1, Mathematical Methods: lessons 01–09.
 - Module 2, Classical Mechanics: lessons 2.01–2.04.
 - Module 4, Quantum Mechanics: lessons 4.01–4.06 (the wave function; stationary states & the infinite well; the harmonic oscillator; free particle, wells, barriers & tunnelling; operators, commutators & Dirac notation; angular momentum & spin).

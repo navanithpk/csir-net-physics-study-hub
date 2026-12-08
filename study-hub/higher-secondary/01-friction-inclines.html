@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Friction &amp; inclined planes · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hs-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Friction &amp; inclined planes</h1>
+  <p class="meta">Module 0 · Lesson 01 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>✨ Leonardo's bricks</h2>
+    <p>Around 1493, Leonardo da Vinci dragged wooden blocks across a table and scribbled the results in his notebooks. He found something odd.</p>
+    <p>A brick lying flat and the same brick standing on its narrow side need the <b>same</b> pull to slide. The contact area doesn't matter.</p>
+    <p>His notes stayed hidden for 200 years. Guillaume Amontons rediscovered the rule in 1699, and it now carries his name.</p>
+    <div class="idea">Friction depends on how hard the surfaces are pressed together (the normal force $N$), not on how much area touches. One law, $f = \mu N$, runs this whole lesson.</div>
+    <p>This is the start of Module 0, the Higher Secondary foundations. Rolling down inclines, torque and moment of inertia all build on these free-body skills, and CSIR does ask rolling questions (lesson 0.04).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What's still there? A 5-question check</h2>
+    <div class="idea">Answer on paper first, then open the solutions. Throughout this module, $g = 10\ \text{m/s}^2$.</div>
+    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
+      (1) $\sin30°$ and $\cos30°$? <br>
+      (2) In a 3-4-5 right triangle, the angle opposite the side 3 is about $37°$. Its $\sin$ and $\cos$? <br>
+      (3) Split a 50 N force at $37°$ above the horizontal into horizontal and vertical parts. <br>
+      (4) A net force of 20 N acts on 4 kg. Acceleration? <br>
+      (5) From rest with $a = 2\ \text{m/s}^2$: speed after 9 m?
+      <div class="walk">
+        <div class="ln">(1) $\tfrac12$ and $\tfrac{\sqrt3}{2} \approx 0.866$</div>
+        <div class="ln">(2) $\sin37° \approx \tfrac35 = 0.6$, $\ \cos37° \approx \tfrac45 = 0.8$ (and $53°$ swaps them)</div>
+        <div class="ln">(3) Horizontal $50\cdot0.8 = 40$ N, vertical $50\cdot0.6 = 30$ N</div>
+        <div class="ln">(4) $a = 20/4 = 5\ \text{m/s}^2$</div>
+        <div class="ln">(5) $v^2 = 0 + 2\cdot2\cdot9 = 36$, so $v = 6$ m/s</div>
+      </div>
+    </div>
+    <div class="remember">The 3-4-5 angles: $\sin37° = 0.6$, $\cos37° = 0.8$; $\sin53° = 0.8$, $\cos53° = 0.6$. Use $g = 10\ \text{m/s}^2$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Free-body diagrams">
+    <h2>Step 3 · Free-body diagrams</h2>
+    <div class="idea">Draw <b>one</b> body alone, with every force on it as an arrow. Then write $\sum F = ma$ along each of two perpendicular directions. Usual suspects: <br>• weight $mg$, straight down; <br>• normal force $N$, perpendicular to the surface, pushing out; <br>• friction $f$, along the surface, opposing (attempted) sliding; <br>• tension or applied pushes and pulls.</div>
+    <div class="example"><span class="tagline">Worked example: a 10 kg box pushed along the floor with 60 N</span>
+      <div class="walk">
+        <div class="ln">Forces: $mg = 100$ N down; $N$ up; 60 N push to the right; friction $f$ to the left.</div>
+        <div class="ln">Vertical: nothing accelerates up or down, so $N - 100 = 0$, giving $N = 100$ N.</div>
+        <div class="ln">Horizontal: $60 - f = 10a$. We need a friction law to finish (next steps).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A book rests on a tilted desk. List the forces on it and their directions.
+      <div class="walk">
+        <div class="ln">Weight $mg$: straight down.</div>
+        <div class="ln">Normal $N$: perpendicular to the desk top, pushing away from it.</div>
+        <div class="ln">Friction $f$: along the desk, pointing <b>up</b> the slope (the book would slide down without it).</div>
+      </div>
+    </div>
+    <div class="remember">Free-body diagram: one body, every force as an arrow ($mg$ down, $N$ perpendicular to the surface, $f$ along it), then $\sum F = ma$ along two perpendicular axes.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Static friction">
+    <h2>Step 4 · Static friction adjusts itself</h2>
+    <div class="idea">Before anything slides, friction is <b>static</b>. It takes whatever value is needed to stop motion, up to a maximum: $$f_s \le \mu_sN$$ Push gently and friction matches your push exactly. Only when the push exceeds $\mu_sN$ does the object slide.</div>
+    <div class="example"><span class="tagline">Worked example: 10 kg box, $\mu_s = 0.5$, $\mu_k = 0.4$</span>
+      <div class="walk">
+        <div class="ln">$N = mg = 100$ N, so $f_{s,\max} = 0.5\cdot100 = 50$ N</div>
+        <div class="ln">Push 30 N: $30 \lt 50$, so no sliding. Friction is <b>30 N</b> (not 50).</div>
+        <div class="ln">Push 60 N: $60 \gt 50$, so it slides. Now kinetic: $f_k = 0.4\cdot100 = 40$ N</div>
+        <div class="ln">$a = \dfrac{60 - 40}{10} = 2\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      4 kg box, $\mu_s = 0.6$, $\mu_k = 0.5$. Friction and acceleration for a push of (a) 20 N, (b) 30 N?
+      <div class="walk">
+        <div class="ln">$N = 40$ N, $\ f_{s,\max} = 0.6\cdot40 = 24$ N</div>
+        <div class="ln">(a) $20 \lt 24$: at rest, friction = 20 N, $a = 0$</div>
+        <div class="ln">(b) $30 \gt 24$: slides, $f_k = 0.5\cdot40 = 20$ N, $a = \dfrac{30 - 20}{4} = 2.5\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="remember">Static friction is "as much as needed": $f_s \le \mu_sN$. Below the limit, friction equals the applied force. Trap: don't write $f = \mu_sN$ when nothing slides.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Kinetic friction">
+    <h2>Step 5 · Kinetic friction is fixed</h2>
+    <div class="idea">Once sliding, friction is <b>kinetic</b>: $$f_k = \mu_kN$$ a fixed value, opposite to the velocity. Usually $\mu_k \lt \mu_s$, which is why a stuck box suddenly "lets go".</div>
+    <div class="example"><span class="tagline">Worked example: 5 kg block, 30 N pull, $\mu_k = 0.4$</span>
+      <div class="walk">
+        <div class="ln">$N = 5\cdot10 = 50$ N</div>
+        <div class="ln">$f_k = 0.4\cdot50 = 20$ N</div>
+        <div class="ln">$a = \dfrac{30 - 20}{5} = 2\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      8 kg, 40 N pull, $\mu_k = 0.25$. Acceleration?
+      <div class="walk">
+        <div class="ln">$N = 80$ N, $\ f_k = 0.25\cdot80 = 20$ N</div>
+        <div class="ln">$a = \dfrac{40 - 20}{8} = 2.5\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="remember">Kinetic friction $f_k = \mu_kN$: fixed size, opposite to the velocity. Usually $\mu_k \lt \mu_s$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Sliding to a stop">
+    <h2>Step 6 · Sliding to a stop</h2>
+    <div class="idea">With only friction acting: $\ \mu_kmg = ma$, so $$a = \mu_kg$$ The mass cancels. Then the stopping time and distance: $$t = \frac{v}{\mu_kg},\qquad d = \frac{v^2}{2\mu_kg}$$</div>
+    <div class="example"><span class="tagline">Worked example: $v = 10$ m/s, $\mu_k = 0.5$</span>
+      <div class="walk">
+        <div class="ln">$a = 0.5\cdot10 = 5\ \text{m/s}^2$ (slowing down)</div>
+        <div class="ln">$t = 10/5 = 2$ s</div>
+        <div class="ln">$d = \dfrac{10^2}{2\cdot5} = \dfrac{100}{10} = 10$ m</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $v = 20$ m/s, $\mu_k = 0.4$. Stopping time and distance? What happens to $d$ if the speed doubles?
+      <div class="walk">
+        <div class="ln">$a = 4\ \text{m/s}^2$, $\ t = 20/4 = 5$ s</div>
+        <div class="ln">$d = \dfrac{400}{2\cdot4} = 50$ m</div>
+        <div class="ln">$d \propto v^2$: double the speed, four times the distance.</div>
+      </div>
+    </div>
+    <div class="remember">Friction alone: $a = \mu_kg$ (mass cancels), $d = \dfrac{v^2}{2\mu_kg}$. Double the speed → four times the stopping distance.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Pulling at an angle">
+    <h2>Step 7 · The normal force isn't always $mg$</h2>
+    <div class="idea">Pull at angle $\theta$ above the horizontal: the upward part $F\sin\theta$ lifts a little, so $$N = mg - F\sin\theta$$ Push at $\theta$ <b>below</b> the horizontal and $N = mg + F\sin\theta$. Friction follows $N$.</div>
+    <div class="example"><span class="tagline">Worked example: 10 kg, pulled with 50 N at $37°$ up, $\mu_k = 0.5$</span>
+      <div class="walk">
+        <div class="ln">$F\cos37° = 50\cdot0.8 = 40$ N, $\ F\sin37° = 50\cdot0.6 = 30$ N</div>
+        <div class="ln">$N = 100 - 30 = 70$ N</div>
+        <div class="ln">$f_k = 0.5\cdot70 = 35$ N</div>
+        <div class="ln">$a = \dfrac{40 - 35}{10} = 0.5\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Same box, same 50 N, but now <b>pushed</b> at $37°$ below the horizontal. Take $\mu_s = \mu_k = 0.5$. Does it move?
+      <div class="walk">
+        <div class="ln">$N = 100 + 30 = 130$ N, so $f_{s,\max} = 0.5\cdot130 = 65$ N</div>
+        <div class="ln">Forward part $40$ N $\lt 65$ N: it doesn't move at all.</div>
+        <div class="ln">Lesson: pulling a lawn roller is easier than pushing it.</div>
+      </div>
+    </div>
+    <div class="remember">Pull at $\theta$ above horizontal: $N = mg - F\sin\theta$. Push at $\theta$ below: $N = mg + F\sin\theta$. Pulling is easier than pushing.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="The smooth incline">
+    <h2>Step 8 · The smooth incline</h2>
+    <div class="idea">Tilt the axes: one along the slope, one perpendicular to it. Weight splits into $$mg\sin\theta \text{ (down the slope)},\qquad mg\cos\theta \text{ (into the slope)}$$ Perpendicular: $N = mg\cos\theta$. Along (no friction): $a = g\sin\theta$.</div>
+    <svg viewBox="0 0 400 250" style="max-width:440px;width:100%;display:block;margin:.6rem auto" aria-label="A block on an incline of angle theta with weight, normal force and friction drawn, and the weight split into mg sin theta along the slope and mg cos theta into it">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8a33d"/></marker>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4aa3ff"/></marker></defs>
+      <path d="M40,230 L320,230 L40,20 Z" fill="#4aa3ff" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M280,230 A40,40 0 0,1 288,206" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="262" y="222" fill="currentColor" font-size="15" font-style="italic">θ</text>
+      <g transform="translate(193,107) rotate(36.87)"><rect x="-30" y="-22" width="60" height="44" fill="#4aa3ff" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/></g>
+      <line x1="193" y1="107" x2="193" y2="190" stroke="#e8a33d" stroke-width="2.2" marker-end="url(#ar)"/>
+      <text x="199" y="200" fill="#e8a33d" font-size="14">mg</text>
+      <line x1="193" y1="107" x2="235" y2="51" stroke="#e8a33d" stroke-width="2.2" marker-end="url(#ar)"/>
+      <text x="240" y="50" fill="#e8a33d" font-size="14">N</text>
+      <line x1="193" y1="107" x2="141" y2="68" stroke="#e8a33d" stroke-width="2.2" marker-end="url(#ar)"/>
+      <text x="124" y="64" fill="#e8a33d" font-size="14">f</text>
+      <line x1="193" y1="107" x2="231" y2="136" stroke="#4aa3ff" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar2)"/>
+      <text x="238" y="146" fill="#4aa3ff" font-size="13">mg sinθ</text>
+      <line x1="193" y1="107" x2="155" y2="158" stroke="#4aa3ff" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar2)"/>
+      <text x="92" y="172" fill="#4aa3ff" font-size="13">mg cosθ</text>
+    </svg>
+    <div class="example"><span class="tagline">Worked example: smooth $30°$ slope, 10 m long, from rest</span>
+      <div class="walk">
+        <div class="ln">$a = 10\sin30° = 10\cdot\tfrac12 = 5\ \text{m/s}^2$</div>
+        <div class="ln">$L = \tfrac12at^2$: $\ t = \sqrt{\dfrac{2L}{a}} = \sqrt{\dfrac{20}{5}} = \sqrt4 = 2$ s</div>
+        <div class="ln">$v = at = 5\cdot2 = 10$ m/s. Check: $v^2 = 2aL = 2\cdot5\cdot10 = 100$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Smooth $53°$ slope, 16 m long, from rest. Acceleration, time and final speed?
+      <div class="walk">
+        <div class="ln">$a = 10\cdot0.8 = 8\ \text{m/s}^2$</div>
+        <div class="ln">$t = \sqrt{\dfrac{32}{8}} = \sqrt4 = 2$ s</div>
+        <div class="ln">$v = 8\cdot2 = 16$ m/s</div>
+      </div>
+    </div>
+    <div class="remember">On an incline, tilt the axes: $mg\sin\theta$ along the slope, $mg\cos\theta$ into it, $N = mg\cos\theta$. Smooth slope: $a = g\sin\theta$ (mass cancels).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Sliding down a rough incline">
+    <h2>Step 9 · Sliding down a rough incline</h2>
+    <div class="idea">Sliding down, kinetic friction $\mu_kN = \mu_kmg\cos\theta$ points up the slope: $$ma = mg\sin\theta - \mu_kmg\cos\theta\quad\Rightarrow\quad a = g(\sin\theta - \mu_k\cos\theta)$$</div>
+    <div class="example"><span class="tagline">Worked example: $37°$ slope, $\mu_k = 0.5$</span>
+      <div class="walk">
+        <div class="ln">$\sin37° = 0.6$, $\ \mu_k\cos37° = 0.5\cdot0.8 = 0.4$</div>
+        <div class="ln">$a = 10(0.6 - 0.4) = 10\cdot0.2 = 2\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $53°$ slope, $\mu_k = 0.5$, 10 m long, from rest. Acceleration and time to the bottom?
+      <div class="walk">
+        <div class="ln">$a = 10(0.8 - 0.5\cdot0.6) = 10(0.8 - 0.3) = 5\ \text{m/s}^2$</div>
+        <div class="ln">$t = \sqrt{\dfrac{2\cdot10}{5}} = \sqrt4 = 2$ s</div>
+      </div>
+    </div>
+    <div class="remember">Sliding down a rough incline: $a = g(\sin\theta - \mu_k\cos\theta)$. Friction points up the slope, opposite to the motion.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Angle of repose">
+    <h2>Step 10 · The angle of repose</h2>
+    <div class="idea">Tilt a board slowly. The block starts to slip when $mg\sin\theta$ reaches $\mu_smg\cos\theta$: $$\tan\theta_{\max} = \mu_s$$ Below that angle the block rests, and static friction is just $mg\sin\theta$ (it balances the pull down the slope).</div>
+    <div class="example"><span class="tagline">Worked example: 2 kg block on a $30°$ slope, $\mu_s = 0.8$</span>
+      <div class="walk">
+        <div class="ln">$\tan30° = 0.577 \lt 0.8$: it stays put.</div>
+        <div class="ln">Friction $= mg\sin30° = 20\cdot\tfrac12 = 10$ N</div>
+        <div class="ln">Not $\mu_sN = 0.8\cdot20\cdot0.866 = 13.9$ N. That's only the most it <i>could</i> give.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) $\mu_s = 0.75$: the steepest slope a block can rest on? (b) 5 kg at rest on a $37°$ slope with $\mu_s = 0.9$: friction?
+      <div class="walk">
+        <div class="ln">(a) $\tan\theta = 0.75 = \tfrac34$, so $\theta = 37°$</div>
+        <div class="ln">(b) $\tan37° = 0.75 \lt 0.9$, so at rest. $f = 50\cdot0.6 = 30$ N</div>
+      </div>
+    </div>
+    <div class="remember">Angle of repose: $\tan\theta_{\max} = \mu_s$. A block at rest on a slope feels friction $mg\sin\theta$, not $\mu_sN$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Sliding up the incline">
+    <h2>Step 11 · Sliding up the incline</h2>
+    <div class="idea">Shoot a block <b>up</b> the slope. Now friction points <b>down</b> the slope, together with gravity: $$\text{deceleration} = g(\sin\theta + \mu_k\cos\theta)$$ At the top it stops. It slides back only if $\tan\theta \gt \mu_s$.</div>
+    <div class="example"><span class="tagline">Worked example: 12 m/s up a $37°$ slope, $\mu_k = \mu_s = 0.5$</span>
+      <div class="walk">
+        <div class="ln">Deceleration: $10(0.6 + 0.5\cdot0.8) = 10(0.6 + 0.4) = 10\ \text{m/s}^2$</div>
+        <div class="ln">Distance: $\dfrac{12^2}{2\cdot10} = \dfrac{144}{20} = 7.2$ m; time $12/10 = 1.2$ s</div>
+        <div class="ln">$\tan37° = 0.75 \gt 0.5$: it slides back, now with $a = 10(0.6 - 0.4) = 2\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      10 m/s up a $37°$ slope, $\mu_k = 0.25$. How far up? Acceleration on the way back?
+      <div class="walk">
+        <div class="ln">Deceleration $10(0.6 + 0.2) = 8\ \text{m/s}^2$; distance $\dfrac{100}{16} = 6.25$ m</div>
+        <div class="ln">Back down: $a = 10(0.6 - 0.2) = 4\ \text{m/s}^2$. Up is quicker than down.</div>
+      </div>
+    </div>
+    <div class="remember">Going up: deceleration $g(\sin\theta + \mu_k\cos\theta)$. Coming down: $g(\sin\theta - \mu_k\cos\theta)$. Friction always opposes the motion.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Pushing up and holding">
+    <h2>Step 12 · Pushing a block up, or holding it still</h2>
+    <div class="idea">With a force $F$ along the slope: <br>• Push it up at constant speed: $F_{\text{up}} = mg(\sin\theta + \mu\cos\theta)$ <br>• Stop it sliding down (smallest hold): $F_{\text{hold}} = mg(\sin\theta - \mu\cos\theta)$ <br>Any force between these two leaves it at rest (static friction takes up the difference).</div>
+    <div class="example"><span class="tagline">Worked example: 10 kg, $37°$, $\mu = 0.25$</span>
+      <div class="walk">
+        <div class="ln">$mg = 100$ N; $\ \sin37° = 0.6$, $\ \mu\cos37° = 0.25\cdot0.8 = 0.2$</div>
+        <div class="ln">$F_{\text{up}} = 100(0.6 + 0.2) = 80$ N</div>
+        <div class="ln">$F_{\text{hold}} = 100(0.6 - 0.2) = 40$ N</div>
+        <div class="ln">A 60 N push: between 40 and 80, so the block stays still.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      5 kg, $53°$, $\mu = 0.5$. Force to push it up steadily, and the smallest force that holds it?
+      <div class="walk">
+        <div class="ln">$mg = 50$ N; $\ \sin53° = 0.8$, $\ \mu\cos53° = 0.5\cdot0.6 = 0.3$</div>
+        <div class="ln">$F_{\text{up}} = 50(0.8 + 0.3) = 55$ N; $\ F_{\text{hold}} = 50(0.8 - 0.3) = 25$ N</div>
+      </div>
+    </div>
+    <div class="remember">Force along the slope: push up steadily $mg(\sin\theta + \mu\cos\theta)$; smallest hold $mg(\sin\theta - \mu\cos\theta)$; anything in between, it rests.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Connected bodies">
+    <h2>Step 13 · A block on a table, pulled by a hanging mass</h2>
+    <div class="idea">$m_1$ on a rough table, joined over a smooth pulley to a hanging $m_2$. Treat them as one train, moving together: $$a = \frac{m_2g - \mu_km_1g}{m_1 + m_2}$$ Then get the tension from the hanging mass alone: $T = m_2(g - a)$.</div>
+    <div class="example"><span class="tagline">Worked example: $m_1 = 3$ kg, $\mu_k = 0.5$, $m_2 = 2$ kg</span>
+      <div class="walk">
+        <div class="ln">Driving force $m_2g = 20$ N; friction $0.5\cdot30 = 15$ N</div>
+        <div class="ln">$a = \dfrac{20 - 15}{3 + 2} = \dfrac55 = 1\ \text{m/s}^2$</div>
+        <div class="ln">$T = 2(10 - 1) = 18$ N</div>
+        <div class="ln">Check on $m_1$: $T - f = 18 - 15 = 3 = 3\cdot1$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      $m_1 = 4$ kg, $\mu_k = 0.25$, $m_2 = 6$ kg. Acceleration and tension?
+      <div class="walk">
+        <div class="ln">$a = \dfrac{60 - 0.25\cdot40}{10} = \dfrac{60 - 10}{10} = 5\ \text{m/s}^2$</div>
+        <div class="ln">$T = 6(10 - 5) = 30$ N. Check: $30 - 10 = 20 = 4\cdot5$ ✓</div>
+      </div>
+    </div>
+    <div class="remember">Table + hanging mass: $a = \dfrac{m_2g - \mu_km_1g}{m_1 + m_2}$, $T = m_2(g - a)$. It moves only if $m_2 \gt \mu_sm_1$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Stacked blocks">
+    <h2>Step 14 · Stacked blocks: when does the top one slip?</h2>
+    <div class="idea">Block $m$ sits on block $M$; the floor is smooth. The only thing that drags the top block along is friction from the bottom one, at most $\mu_smg$. So the top block can accelerate at most $$a_{\max} = \mu_sg$$ Pull the <b>bottom</b> block: together up to $F_{\max} = (m + M)\mu_sg$.</div>
+    <div class="example"><span class="tagline">Worked example: $m = 2$ kg on $M = 8$ kg, $\mu_s = 0.3$, force on the bottom block</span>
+      <div class="walk">
+        <div class="ln">Top block's limit: $a_{\max} = 0.3\cdot10 = 3\ \text{m/s}^2$</div>
+        <div class="ln">Both move together at this $a$: $\ F_{\max} = (2 + 8)\cdot3 = 30$ N</div>
+        <div class="ln">Pull harder and the top block slips backwards relative to the bottom.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Same blocks, but now pull the <b>top</b> block. Largest force with no slipping?
+      <div class="hint">Now friction is the only force on the <b>bottom</b> block.</div>
+      <div class="walk">
+        <div class="ln">Friction on $M$ is at most $\mu_smg = 0.3\cdot20 = 6$ N</div>
+        <div class="ln">So the bottom block's limit: $a_{\max} = 6/8 = 0.75\ \text{m/s}^2$</div>
+        <div class="ln">$F_{\max} = (2 + 8)\cdot0.75 = 7.5$ N: far less than 30 N.</div>
+      </div>
+    </div>
+    <div class="remember">Stacked blocks: find the block that friction alone must drag; its $a_{\max} = f_{\max}/\text{(its mass)}$; then $F_{\max} = (m + M)a_{\max}$.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Energy with friction">
+    <h2>Step 15 · Energy bookkeeping with friction</h2>
+    <div class="idea">Friction turns mechanical energy into heat: $$\text{PE lost} = \text{KE gained} + \text{heat},\qquad \text{heat} = f_kL = \mu_kmg\cos\theta\cdot L$$ Same answer as the force method, and often quicker.</div>
+    <div class="example"><span class="tagline">Worked example: 2 kg slides 5 m down a $37°$ slope, $\mu_k = 0.5$, from rest</span>
+      <div class="walk">
+        <div class="ln">Drop in height: $h = 5\cdot0.6 = 3$ m; $\ $PE lost $= 2\cdot10\cdot3 = 60$ J</div>
+        <div class="ln">$N = 20\cdot0.8 = 16$ N; $\ f_k = 0.5\cdot16 = 8$ N; $\ $heat $= 8\cdot5 = 40$ J</div>
+        <div class="ln">KE $= 60 - 40 = 20$ J, so $\tfrac12\cdot2v^2 = 20$ and $v = \sqrt{20} \approx 4.47$ m/s</div>
+        <div class="ln">Check with step 9: $a = 2$, $v^2 = 2\cdot2\cdot5 = 20$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      1 kg slides 10 m down a $53°$ slope, $\mu_k = 0.5$, from rest. Heat made and final speed?
+      <div class="walk">
+        <div class="ln">$h = 10\cdot0.8 = 8$ m; PE lost $= 80$ J</div>
+        <div class="ln">$N = 10\cdot0.6 = 6$ N, $f_k = 3$ N, heat $= 3\cdot10 = 30$ J</div>
+        <div class="ln">KE $= 50$ J: $\tfrac12v^2 = 50$, so $v = 10$ m/s</div>
+      </div>
+    </div>
+    <div class="remember">With friction: PE lost = KE gained + heat, where heat = $f_k\times$ distance = $\mu_kmg\cos\theta\,L$ on a slope.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="The best angle to pull">
+    <h2>Step 16 · The best angle to pull</h2>
+    <div class="idea">Pull a box at constant speed at angle $\theta$. Step 7 says $F\cos\theta = \mu(mg - F\sin\theta)$, so $$F = \frac{\mu mg}{\cos\theta + \mu\sin\theta}$$ This is smallest when $\tan\theta = \mu$, giving $F_{\min} = \dfrac{\mu mg}{\sqrt{1 + \mu^2}}$.</div>
+    <div class="example"><span class="tagline">Worked example: why $\tan\theta = \mu$</span>
+      <div class="walk">
+        <div class="ln">Make the denominator $D = \cos\theta + \mu\sin\theta$ as large as possible.</div>
+        <div class="ln">$\dfrac{dD}{d\theta} = -\sin\theta + \mu\cos\theta = 0$, so $\tan\theta = \mu$</div>
+        <div class="ln">There $\cos\theta = \dfrac{1}{\sqrt{1 + \mu^2}}$, $\ \sin\theta = \dfrac{\mu}{\sqrt{1 + \mu^2}}$</div>
+        <div class="ln">$D_{\max} = \dfrac{1 + \mu^2}{\sqrt{1 + \mu^2}} = \sqrt{1 + \mu^2}$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      10 kg box, $\mu = 0.75$. Best angle and the smallest pull? Compare with pulling horizontally.
+      <div class="walk">
+        <div class="ln">$\tan\theta = 0.75$, so $\theta = 37°$</div>
+        <div class="ln">$F_{\min} = \dfrac{0.75\cdot100}{\sqrt{1 + 0.5625}} = \dfrac{75}{1.25} = 60$ N</div>
+        <div class="ln">Horizontal pull: $\mu mg = 75$ N. Tilting saves 15 N.</div>
+      </div>
+    </div>
+    <div class="remember">Best pulling angle: $\tan\theta = \mu$, giving $F_{\min} = \dfrac{\mu mg}{\sqrt{1 + \mu^2}}$ (less than the horizontal $\mu mg$).</div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 17 · Exam lens</h2>
+    <div class="idea">CSIR rarely asks plain friction. It uses inclines for <b>rolling</b> (Dec 2013 B29, a ring rolling down from height $h$; June 2013, a cylinder racing a sphere). Those come in lesson 0.04. These three CSIR-style questions (written for this lesson, not from the paper) test the traps.</div>
+    <div class="try"><span class="tagline">📝 Practice A</span>
+      A 2 kg block rests on a $30°$ incline with $\mu_s = 0.8$. The friction force on it is: <br>
+      (A) 13.9 N &nbsp; (B) 10 N &nbsp; (C) 16 N &nbsp; (D) 0
+      <div class="walk">
+        <div class="ln">At rest, so friction balances $mg\sin30° = 20\cdot\tfrac12 = 10$ N. <b>(B)</b></div>
+        <div class="ln">Trap (A) is $\mu_sN$, the <i>maximum</i>, not the actual value.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Practice B</span>
+      A block slides down a $45°$ incline in twice the time it takes on a smooth $45°$ incline of the same length. $\mu_k$ is: <br>
+      (A) 0.25 &nbsp; (B) 0.5 &nbsp; (C) 0.75 &nbsp; (D) 0.8
+      <div class="walk">
+        <div class="ln">$L = \tfrac12at^2$: twice the time means a quarter of the acceleration.</div>
+        <div class="ln">$g(\sin45° - \mu\cos45°) = \tfrac14g\sin45°$, and $\sin45° = \cos45°$ cancels</div>
+        <div class="ln">$1 - \mu = \tfrac14$, so $\mu = 0.75$. <b>(C)</b></div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 Practice C</span>
+      A block is shot up a rough incline and comes back down. Compared with the trip up, the trip down takes: <br>
+      (A) less time &nbsp; (B) the same time &nbsp; (C) more time &nbsp; (D) it never comes back
+      <div class="walk">
+        <div class="ln">Same distance. Up: deceleration $g(\sin\theta + \mu\cos\theta)$. Down: smaller $g(\sin\theta - \mu\cos\theta)$.</div>
+        <div class="ln">Smaller acceleration over the same distance takes longer. <b>(C)</b> (assuming it does slide back, i.e. $\tan\theta \gt \mu_s$)</div>
+      </div>
+    </div>
+    <div class="remember">Exam traps: a resting block feels $mg\sin\theta$, not $\mu_sN$; same distance with $\tfrac14$ the acceleration takes twice the time; on a rough incline, down takes longer than up.</div>
+  </section>
+
+  <!-- STEP 18 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 18 · Practice set (choose your level)</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) 6 kg, $\mu_k = 0.5$, sliding on the floor: friction? &nbsp; (2) Smooth $30°$ slope: acceleration? &nbsp; (3) $\mu_s = 1$: angle of repose?
+      <div class="walk">
+        <div class="ln">(1) $0.5\cdot60 = 30$ N &nbsp; (2) $5\ \text{m/s}^2$ &nbsp; (3) $\tan\theta = 1$, $45°$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) A car at 30 m/s brakes with $\mu_k = 0.6$. Stopping distance? <br>
+      (5) 2 kg on a rough table ($\mu_k = 0.2$) tied over a pulley to 3 kg hanging. $a$ and $T$? <br>
+      (6) 20 kg crate on a $37°$ ramp, $\mu = 0.5$. Force along the ramp to push it up steadily?
+      <div class="walk">
+        <div class="ln">(4) $a = 6$, $\ d = \dfrac{900}{12} = 75$ m</div>
+        <div class="ln">(5) $a = \dfrac{30 - 4}{5} = 5.2\ \text{m/s}^2$, $\ T = 3(10 - 5.2) = 14.4$ N. Check: $14.4 - 4 = 10.4 = 2\cdot5.2$ ✓</div>
+        <div class="ln">(6) $200(0.6 + 0.4) = 200$ N</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that a block placed on an incline steeper than its angle of repose always slides, however heavy it is. <br>
+      (8) A block on a $37°$ incline ($\mu_s = 0.5$) is pushed by a <b>horizontal</b> force $F$. What $F$ just starts it moving up? ($m = 10$ kg)
+      <div class="walk">
+        <div class="ln">(7) Sliding needs $mg\sin\theta \gt \mu_smg\cos\theta$, i.e. $\tan\theta \gt \mu_s$. Mass cancels.</div>
+        <div class="ln">(8) Along the slope: $F\cos\theta = mg\sin\theta + \mu N$; perpendicular: $N = mg\cos\theta + F\sin\theta$</div>
+        <div class="ln">$0.8F = 60 + 0.5(80 + 0.6F) = 100 + 0.3F$, so $0.5F = 100$ and $F = 200$ N</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 19 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 19 · Explain it back</h2>
+    <p>Close your notes. On paper, in your own words:</p>
+    <ol>
+      <li>Why is the friction on a resting block usually <b>not</b> $\mu_sN$?</li>
+      <li>Why does the angle of repose not depend on the mass?</li>
+      <li>On a rough slope, why does a block take longer to come down than to go up?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare with this</span>
+      <div class="walk">
+        <div class="ln">1. Static friction only supplies what's needed to prevent sliding. $\mu_sN$ is the ceiling, reached only at the moment of slipping.</div>
+        <div class="ln">2. Both the pull down the slope ($mg\sin\theta$) and the friction limit ($\mu_smg\cos\theta$) are proportional to $m$, so $m$ cancels: $\tan\theta = \mu_s$.</div>
+        <div class="ln">3. Friction always opposes motion. Going up it adds to gravity (big deceleration); coming down it subtracts (small acceleration). Same distance, smaller acceleration, longer time.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: friction on the floor, sliding to a stop, rough inclines, pushing up and holding, the table-and-pulley problem).</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 Lesson 0.01 complete</h2>
+    <p>You can now draw free-body diagrams, tell static from kinetic friction, and handle smooth and rough inclines, connected bodies, stacked blocks and energy losses. To lock it in:</p>
+    <ol>
+      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
+      <li><b>In 3 days:</b> redo the stacked-blocks problem (step 14) from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['hs-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

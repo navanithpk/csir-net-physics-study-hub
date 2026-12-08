@@ -369,7 +369,7 @@ function setupLessonNav() {
   const here = document.body.dataset.lesson;
   const done = (id) => { const L = (HUB.S.lessons || {})[id]; return !!(L && L.finished); };
   let html = "";
-  for (let m = 1; m < MODULES.length; m++) {
+  for (let m = 0; m < MODULES.length; m++) {
     const list = LESSONS.filter((l) => l.module === m);
     if (!list.length) continue;
     html += `<h4>${m} · ${MODULES[m]}</h4>`;

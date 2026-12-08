@@ -1561,6 +1561,64 @@
     } },
   });
 
+  // ---- Module 0 · lesson 01: friction & inclined planes (g = 10) ----
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const eqv = (x) => (Math.abs(r2(x) - x) < 1e-9 ? `= ${r2(x)}` : `\\approx ${r2(x)}`); // "= 2.5" or "≈ 1.67"
+  const ANG = { 37: [0.6, 0.8], 53: [0.8, 0.6] };
+  const anN = (n) => ([8, 11, 18].includes(n) ? "An" : "A");
+  const MU = [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75];
+  Object.assign(GEN, {
+    hfloor: { lesson: "hs-01", name: "Box pushed on a rough floor: static or sliding?", make() {
+      const m = R(2, 10), k = R(1, MU.length - 2), ms = MU[k + 1], mk = MU[R(0, k)], N = 10 * m, fmax = r2(ms * N);
+      let F; do F = R(Math.ceil(0.5 * fmax), Math.ceil(1.8 * fmax)); while (F === fmax);
+      const steps = [`$N = mg = ${m}\\cdot10 = ${N}$ N`, `$f_{s,\\max} = \\mu_sN = ${ms}\\cdot${N} = ${fmax}$ N`];
+      if (F < fmax) steps.push(`$${F} \\lt ${fmax}$: it doesn't slide. Static friction just balances the push: $f = ${F}$ N`, `Answer: at rest, $f = ${F}$ N, $a = 0$`);
+      else { const fk = r2(mk * N), a = (F - fk) / m;
+        steps.push(`$${F} \\gt ${fmax}$: it slides, so friction is kinetic: $f_k = ${mk}\\cdot${N} = ${fk}$ N`,
+          `$a = \\dfrac{${F} - ${fk}}{${m}} ${eqv(a)}\\ \\text{m/s}^2$`, `Answer: slides, $f = ${fk}$ N, $a ${eqv(a)}\\ \\text{m/s}^2$`); }
+      return { prompt: `${anN(m)} ${m} kg box on a floor with $\\mu_s = ${ms}$, $\\mu_k = ${mk}$ is pushed horizontally with ${F} N. Does it move? Find the friction force and the acceleration. ($g = 10\\ \\text{m/s}^2$)`, steps };
+    } },
+    hstop: { lesson: "hs-01", name: "Sliding to a stop", make() {
+      const v = pick([4, 5, 6, 8, 10, 12, 15, 20, 24, 30]), mu = pick(MU.slice(1)), a = r2(10 * mu), t = v / a, d = (v * v) / (2 * a);
+      return { prompt: `A block slides at ${v} m/s on a level floor with $\\mu_k = ${mu}$. How long and how far until it stops? ($g = 10\\ \\text{m/s}^2$)`, steps: [
+        `Only friction acts: $\\mu_kmg = ma$, so $a = \\mu_kg = ${mu}\\cdot10 = ${a}\\ \\text{m/s}^2$ (the mass cancels)`,
+        `$t = \\dfrac{v}{a} = \\dfrac{${v}}{${a}} ${eqv(t)}$ s`,
+        `$d = \\dfrac{v^2}{2a} = \\dfrac{${v * v}}{${r2(2 * a)}} ${eqv(d)}$ m`,
+        `Answer: $t ${eqv(t)}$ s, $\\ d ${eqv(d)}$ m`] };
+    } },
+    hincl: { lesson: "hs-01", name: "Released on a rough incline", make() {
+      const th = pick([37, 53]), [s, c] = ANG[th], mu = pick(MU), m = R(1, 10), L = pick([2, 4, 5, 8, 9, 10, 16, 18, 20]);
+      const mc = r2(mu * c), steps = [`$\\sin${th}° = ${s}$, $\\ \\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$`];
+      if (s <= mc) steps.push(`Pull down the slope ($\\propto ${s}$) $\\le$ friction limit ($\\propto ${mc}$), since $\\tan${th}° = ${r2(s / c)} \\le ${mu}$: it stays at rest`,
+        `Friction balances $mg\\sin\\theta = ${m}\\cdot10\\cdot${s} = ${r2(10 * m * s)}$ N`, `Answer: stays at rest; friction $= ${r2(10 * m * s)}$ N`);
+      else { const a = r2(10 * (s - mc)), t = Math.sqrt((2 * L) / a), v = Math.sqrt(2 * a * L);
+        steps.push(`$\\tan${th}° = ${r2(s / c)} \\gt ${mu}$: it slides`, `$a = g(\\sin\\theta - \\mu\\cos\\theta) = 10(${s} - ${mc}) = ${a}\\ \\text{m/s}^2$`,
+          `$t = \\sqrt{\\dfrac{2L}{a}} = \\sqrt{\\dfrac{${2 * L}}{${a}}} ${eqv(t)}$ s; $\\ v = \\sqrt{2aL} = \\sqrt{${r2(2 * a * L)}} ${eqv(v)}$ m/s`,
+          `Answer: $a = ${a}\\ \\text{m/s}^2$, $t ${eqv(t)}$ s, $v ${eqv(v)}$ m/s`); }
+      return { prompt: `${anN(m)} ${m} kg block is released from rest on a ${L} m long incline at $${th}°$, with $\\mu_s = \\mu_k = ${mu}$. Does it slide? If so, find $a$, the time to the bottom and the final speed; if not, the friction force. ($g = 10$, $\\sin37° = \\cos53° = 0.6$)`, steps };
+    } },
+    hpush: { lesson: "hs-01", name: "Pushing up an incline, or holding a block", make() {
+      const th = pick([37, 53]), [s, c] = ANG[th], mu = pick(MU), m = R(2, 20), W = 10 * m, mc = r2(mu * c);
+      const up = r2(W * (s + mc)), hold = r2(W * (s - mc));
+      return { prompt: `${anN(m)} ${m} kg crate sits on a $${th}°$ ramp with $\\mu = ${mu}$. What force along the ramp pushes it up at steady speed? What is the smallest force along the ramp that stops it sliding down? ($g = 10$, $\\sin37° = \\cos53° = 0.6$)`, steps: [
+        `$mg = ${W}$ N; $\\ \\sin${th}° = ${s}$, $\\ \\mu\\cos${th}° = ${mu}\\cdot${c} = ${mc}$`,
+        `Up at steady speed (friction points down the slope): $F = ${W}(${s} + ${mc}) = ${up}$ N`,
+        hold > 0 ? `Holding (friction points up the slope): $F = ${W}(${s} - ${mc}) = ${hold}$ N` : `Holding: $${s} - ${mc} \\le 0$, so friction alone holds it ($\\tan${th}° \\le \\mu$): no force needed`,
+        `Answer: push up with ${up} N; smallest hold ${hold > 0 ? `${hold} N` : "0 N (it rests by itself)"}`] };
+    } },
+    hpulley: { lesson: "hs-01", name: "Block on a rough table pulled by a hanging mass", make() {
+      const m1 = R(1, 8), m2 = R(1, 8), mu = pick(MU), f = r2(10 * mu * m1), D = 10 * m2;
+      const steps = [`Driving force $m_2g = ${D}$ N; friction limit $\\mu m_1g = ${mu}\\cdot${10 * m1} = ${f}$ N`];
+      if (D <= f) steps.push(`$${D} \\le ${f}$: friction can hold it. Nothing moves; $T = m_2g = ${D}$ N`, `Answer: no motion, $a = 0$, $T = ${D}$ N`);
+      else { const a = (D - f) / (m1 + m2), T = m2 * (10 - a);
+        steps.push(`$a = \\dfrac{${D} - ${f}}{${m1} + ${m2}} = \\dfrac{${r2(D - f)}}{${m1 + m2}} ${eqv(a)}\\ \\text{m/s}^2$`,
+          `$T = m_2(g - a) = ${m2}(10 - ${r2(a)}) ${eqv(T)}$ N`,
+          `Check on $m_1$: $T - f ${eqv(T - f)}$ and $m_1a ${eqv(m1 * a)}$ ✓`,
+          `Answer: $a ${eqv(a)}\\ \\text{m/s}^2$, $T ${eqv(T)}$ N`); }
+      return { prompt: `${anN(m1)} ${m1} kg block on a table ($\\mu_s = \\mu_k = ${mu}$) is tied by a string over a smooth pulley to a hanging ${m2} kg mass. Find the acceleration and the tension. ($g = 10\\ \\text{m/s}^2$)`, steps };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);
@@ -1787,7 +1845,7 @@
     const sel = document.getElementById("type"), area = document.getElementById("problem"), statEl = document.getElementById("gymstats");
     const groups = (window.LESSONS || []).filter((l) => Object.values(GEN).some((g) => g.lesson === l.id));
     sel.innerHTML = `<option value="mixed">🔀 Mixed: every lesson you've started (best for memory)</option>` +
-      groups.map((l) => `<optgroup label="Lesson ${l.module > 1 ? l.module + "." : ""}${l.n} · ${l.title}">` +
+      groups.map((l) => `<optgroup label="Lesson ${l.module !== 1 ? l.module + "." : ""}${l.n} · ${l.title}">` +
         Object.entries(GEN).filter(([, g]) => g.lesson === l.id).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join("") + `</optgroup>`).join("");
     const G = () => (HUB.S.gym = HUB.S.gym || {});
     let cur;

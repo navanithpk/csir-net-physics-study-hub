@@ -43,6 +43,7 @@ window.LIBRARY = {
   free: [
     { module: 1, title: "Essence of Linear Algebra (videos)", by: "3Blue1Brown", url: "https://www.3blue1brown.com/topics/linear-algebra", why: "Beautiful animations of what matrices, determinants and eigenvectors <i>look like</i>. Watch the eigenvector chapter alongside lesson 01." },
     { module: 1, title: "MIT 18.06 Linear Algebra (video lectures)", by: "Gilbert Strang, MIT OpenCourseWare", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", why: "The classic university course: determinants, eigenvalues, diagonalisation." },
+    { module: 0, title: "NCERT Physics textbooks, Class 11 & 12", by: "NCERT (official, free)", url: "https://ncert.nic.in/textbook.php", why: "The official Higher Secondary books, free to read and download chapter by chapter. Class 11 Part 1: \"Laws of Motion\" (friction) and \"System of Particles and Rotational Motion\". Class 12 Part 1: \"Electrostatic Potential and Capacitance\", \"Electromagnetic Induction\" and \"Alternating Current\". Module 0 follows them." },
     { module: 0, title: "Lecture notes: Dynamics, Electromagnetism, QM, Stat Phys and more", by: "David Tong (University of Cambridge)", url: "https://www.damtp.cam.ac.uk/user/tong/teaching.html", why: "Complete, free, book-quality university lecture notes on almost every CSIR topic." },
     { module: 0, title: "The Feynman Lectures on Physics (online)", by: "Caltech", url: "https://www.feynmanlectures.caltech.edu/", why: "Free to read online. Unbeatable for intuition across every area." },
     { module: 0, title: "LibreTexts Physics", by: "LibreTexts", url: "https://phys.libretexts.org/", why: "Free open textbooks covering math methods, QM, stat mech and more." },
@@ -307,6 +308,10 @@ window.LIBRARY = {
       13: [{ book: "krane", where: "§2.5 Coupling l and s into j = l ± ½", pages: [36, 37] },
            { book: "banwell", where: "§5.4 Many-electron atoms: summing angular momenta", pages: [174, 176] }],
       14: [{ book: "banwell", where: "§5.2.3–5.2.4 Total angular momentum and the fine structure of hydrogen", pages: [165, 170] }],
+    },
+    "hs-01": {
+      8: [{ book: "taylor", where: "§1.6 Example 1.1: a block sliding down an incline (tilted axes, N = mg cos θ)", pages: [24, 25] }],
+      9: [{ book: "taylor", where: "§1.6 Example 1.1: with friction, a = g(sin θ − μ cos θ) (Eq. 1.36)", pages: [24, 25] }],
     },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },

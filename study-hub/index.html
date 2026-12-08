@@ -45,8 +45,9 @@
   </div>
   <div class="stats" id="homestats"></div>
 
-  <h2>The nine modules</h2>
+  <h2>The modules</h2>
   <div class="grid">
+    <a class="card" id="c-mod0" href="higher-secondary/01-friction-inclines.html"><b>0 · Higher Secondary Foundations</b>Friction, inclines, torque, moment of inertia, rolling, capacitors, RC/RL, AC &amp; LCR, LC oscillations<div class="st" id="s-mod0">🟡 in progress</div></a>
     <a class="card" id="c-mod1" href="math-methods/01-matrices-eigenvalues.html"><b>1 · Mathematical Methods</b>Matrices, vector calculus, ODEs, special functions, Fourier, complex analysis, numerical methods<div class="st" id="s-mod1">🟡 in progress</div></a>
     <a class="card" id="c-mod2" href="classical-mechanics/01-lagrangian.html"><b>2 · Classical Mechanics</b>Lagrangian &amp; Hamiltonian, central forces, oscillations, relativity<div class="st" id="s-mod2">🟡 in progress</div></a>
     <div class="card"><b>3 · Electromagnetic Theory</b>Maxwell's equations, waves, radiation, boundary problems<div class="st">🟡 partly there</div></div>
@@ -90,10 +91,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (next) {
     const L = LS[next.id];
     cl.href = next.file;
-    const num = next.module > 1 ? `${next.module}.${next.n}` : next.n;
+    const num = next.module !== 1 ? `${next.module}.${next.n}` : next.n;
     tl.textContent = L ? `Lesson ${num} · ${next.title} · resume at step ${L.at + 1} of ${L.total}` : `Lesson ${num} · ${next.title} · start`;
   } else tl.textContent = "All written lessons done ✓ · the next one is on its way";
-  for (const m of [1, 2, 4, 8]) {
+  for (const m of [0, 1, 2, 4, 8]) {
     const ml = LESSONS.filter((l) => l.module === m), fin = ml.filter((l) => LS[l.id] && LS[l.id].finished).length;
     document.getElementById("s-mod" + m).textContent = `🟡 ${fin} of ${ml.length} lessons done · ${ml.filter((l) => l.ready).length} written`;
     const nm = ml.find((l) => l.ready && !(LS[l.id] && LS[l.id].finished));
