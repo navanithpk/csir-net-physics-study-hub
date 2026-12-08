@@ -397,83 +397,83 @@
     gammaint: { lesson: "math-04", name: "Gamma-function integrals", make() {
       if (Math.random() < 0.65) {
         const n = R(1, 5), a = n >= 4 ? R(1, 3) : R(1, 4);
-        return { prompt: `Find $\\displaystyle\\int_0^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x}\\,dx$.`, steps: [
-          `Use $\\int_0^\\infty x^ne^{-ax}dx = \\dfrac{n!}{a^{n+1}}$ with $n = ${n}$, $a = ${a}$`,
-          `$${n}! = ${fact(n)}$ and $${a}^{${n + 1}} = ${a ** (n + 1)}$`,
+        return { prompt: `Evaluate the integral $\\displaystyle\\int_0^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x}\\,dx$.`, steps: [
+          `Use the result $\\int_0^\\infty x^ne^{-ax}dx = \\dfrac{n!}{a^{n+1}}$ with $n = ${n}$ and $a = ${a}$.`,
+          `Here $${n}! = ${fact(n)}$ and $${a}^{${n + 1}} = ${a ** (n + 1)}$.`,
           `Answer: $\\dfrac{${fact(n)}}{${a ** (n + 1)}}${gcd(fact(n), a ** (n + 1)) > 1 ? ` = ${frac(fact(n), a ** (n + 1))}` : ""}$`] };
       }
       const m = R(1, 4), num = dfact(2 * m - 1), den = 2 ** m;
       const chain = Array.from({ length: m }, (_, i) => `\\tfrac{${2 * (m - i) - 1}}{2}`).join("\\cdot ");
-      return { prompt: `Find $\\Gamma\\left(\\tfrac{${2 * m + 1}}{2}\\right)$.`, steps: [
-        `Peel off with $\\Gamma(n+1) = n\\,\\Gamma(n)$ until you reach $\\Gamma(\\tfrac12) = \\sqrt\\pi$`,
-        `$\\Gamma(\\tfrac{${2 * m + 1}}{2}) = ${chain}\\cdot\\Gamma(\\tfrac12)$`,
-        `Top: $${Array.from({ length: m }, (_, i) => 2 * (m - i) - 1).join("\\cdot ")} = ${num}$; bottom: $2^{${m}} = ${den}$`,
+      return { prompt: `Find the value of the Gamma function $\\Gamma\\left(\\tfrac{${2 * m + 1}}{2}\\right)$, given that $\\Gamma(\\tfrac12) = \\sqrt\\pi$.`, steps: [
+        `Apply the rule $\\Gamma(n+1) = n\\,\\Gamma(n)$ repeatedly until you reach $\\Gamma(\\tfrac12) = \\sqrt\\pi$.`,
+        `This gives $\\Gamma(\\tfrac{${2 * m + 1}}{2}) = ${chain}\\cdot\\Gamma(\\tfrac12)$.`,
+        `The numerator is $${Array.from({ length: m }, (_, i) => 2 * (m - i) - 1).join("\\cdot ")} = ${num}$ and the denominator is $2^{${m}} = ${den}$.`,
         `Answer: $${frac(num, den)}\\sqrt\\pi$`] };
     } },
     gaussmom: { lesson: "math-04", name: "Gaussian integrals", make() {
       const a = R(1, 4), kind = pick(["even", "even", "even", "odd", "half"]);
       if (kind === "odd") {
         const n = pick([1, 3, 5]);
-        return { prompt: `Find $\\displaystyle\\int_{-\\infty}^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps: [
-          `Replace $x$ by $-x$: $(-x)^{${n}} = -x^{${n}}$, and $e^{-${a === 1 ? "" : a}x^2}$ doesn't change. The integrand is <b>odd</b>.`,
-          `An odd function over a symmetric range: the left half cancels the right half.`,
+        return { prompt: `Evaluate the integral $\\displaystyle\\int_{-\\infty}^\\infty x^{${n}}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps: [
+          `Replacing $x$ by $-x$ gives $(-x)^{${n}} = -x^{${n}}$, while $e^{-${a === 1 ? "" : a}x^2}$ is unchanged, so the integrand is <b>odd</b>.`,
+          `The integral of an odd function over a symmetric range is zero, because the left half cancels the right half.`,
           `Answer: $0$`] };
       }
       const k = kind === "half" ? 0 : R(0, 2);
-      const steps = [`Start: $I_0 = \\displaystyle\\int_{-\\infty}^\\infty e^{-ax^2}dx = \\sqrt{\\pi/a} = ${sqrtPiOver(a)}$ with $a = ${a}$`];
-      if (k >= 1) steps.push(`$-\\dfrac{d}{da}$ brings down $x^2$: $I_1 = \\dfrac{1}{2a}I_0 = \\dfrac{1}{${2 * a}}${sqrtPiOver(a)}$`);
-      if (k >= 2) steps.push(`Once more: $I_2 = \\dfrac{3}{2a}I_1 = \\dfrac{3}{${2 * a}}\\cdot\\dfrac{1}{${2 * a}}${sqrtPiOver(a)} = \\dfrac{3}{${4 * a * a}}${sqrtPiOver(a)}$`);
+      const steps = [`Start from $I_0 = \\displaystyle\\int_{-\\infty}^\\infty e^{-ax^2}dx = \\sqrt{\\pi/a}$, which for $a = ${a}$ is $${sqrtPiOver(a)}$.`];
+      if (k >= 1) steps.push(`Applying $-\\dfrac{d}{da}$ brings down a factor $x^2$, which gives $I_1 = \\dfrac{1}{2a}I_0 = \\dfrac{1}{${2 * a}}${sqrtPiOver(a)}$.`);
+      if (k >= 2) steps.push(`Applying it once more gives $I_2 = \\dfrac{3}{2a}I_1 = \\dfrac{3}{${2 * a}}\\cdot\\dfrac{1}{${2 * a}}${sqrtPiOver(a)} = \\dfrac{3}{${4 * a * a}}${sqrtPiOver(a)}$.`);
       let num = dfact(2 * k - 1), den = (2 * a) ** k;
-      if (kind === "half") { den *= 2; steps.push(`Only from $0$ to $\\infty$: half of it, $\\tfrac12${sqrtPiOver(a)}$`); }
+      if (kind === "half") { den *= 2; steps.push(`The range is only from $0$ to $\\infty$, so the integral is half of this, $\\tfrac12${sqrtPiOver(a)}$.`); }
       // tidy √(π/4) = √π/2
       let root = sqrtPiOver(a);
-      if (a === 4) { den *= 2; root = "\\sqrt{\\pi}"; steps.push(`Tidy: $\\sqrt{\\pi/4} = \\tfrac{\\sqrt\\pi}{2}$`); }
+      if (a === 4) { den *= 2; root = "\\sqrt{\\pi}"; steps.push(`Simplify using $\\sqrt{\\pi/4} = \\tfrac{\\sqrt\\pi}{2}$.`); }
       const coef = frac(num, den);
       steps.push(`Answer: $${coef === "1" ? "" : coef}${root}$`);
-      return { prompt: `Find $\\displaystyle\\int_{${kind === "half" ? "0" : "-\\infty"}}^\\infty ${k ? `x^{${2 * k}}` : ""}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps };
+      return { prompt: `Evaluate the integral $\\displaystyle\\int_{${kind === "half" ? "0" : "-\\infty"}}^\\infty ${k ? `x^{${2 * k}}` : ""}e^{-${a === 1 ? "" : a}x^2}dx$.`, steps };
     } },
     limser: { lesson: "math-04", name: "Limits by series", make() {
       const a = R(1, 4), b = R(1, 4), A = a === 1 ? "" : a, B = b === 1 ? "" : b;
       const T = [
-        () => ({ q: `\\dfrac{e^{${A}x} - 1 - ${A}x}{x^2}`, s: [`$e^{${A}x} = 1 + ${A}x + \\dfrac{${a * a}x^2}{2} + \\dots$`, `Top $= \\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: a * a, d: 2 }),
-        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{x^2}`, s: [`$\\cos ${A}x = 1 - \\dfrac{(${A}x)^2}{2} + \\dots = 1 - \\dfrac{${a * a}x^2}{2} + \\dots$`, `Top $= \\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: a * a, d: 2 }),
-        () => ({ q: `\\dfrac{\\sin ${A}x - ${A}x}{x^3}`, s: [`$\\sin ${A}x = ${A}x - \\dfrac{(${A}x)^3}{6} + \\dots = ${A}x - \\dfrac{${a ** 3}x^3}{6} + \\dots$`, `Top $= -\\dfrac{${a ** 3}}{6}x^3 + \\dots$; divide by $x^3$`], n: -(a ** 3), d: 6 }),
-        () => ({ q: `\\dfrac{\\ln(1 + ${A}x) - ${A}x}{x^2}`, s: [`$\\ln(1 + ${A}x) = ${A}x - \\dfrac{(${A}x)^2}{2} + \\dots$`, `Top $= -\\dfrac{${a * a}}{2}x^2 + \\dots$; divide by $x^2$`], n: -a * a, d: 2 }),
-        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{1 - \\cos ${B}x}`, s: [`Top $= \\dfrac{${a * a}x^2}{2} + \\dots$, bottom $= \\dfrac{${b * b}x^2}{2} + \\dots$`, `Ratio of the leading terms: $\\dfrac{${a * a}}{${b * b}}$`], n: a * a, d: b * b }),
-        () => ({ q: `\\dfrac{\\sin ${A}x}{e^{${B}x} - 1}`, s: [`Top $= ${A}x + \\dots$, bottom $= ${B}x + \\dots$`, `Ratio of the leading terms: $\\dfrac{${a}}{${b}}$`], n: a, d: b }),
+        () => ({ q: `\\dfrac{e^{${A}x} - 1 - ${A}x}{x^2}`, s: [`Expand the exponential: $e^{${A}x} = 1 + ${A}x + \\dfrac{${a * a}x^2}{2} + \\dots$.`, `The numerator is therefore $\\dfrac{${a * a}}{2}x^2 + \\dots$; divide it by $x^2$.`], n: a * a, d: 2 }),
+        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{x^2}`, s: [`Expand the cosine: $\\cos ${A}x = 1 - \\dfrac{(${A}x)^2}{2} + \\dots = 1 - \\dfrac{${a * a}x^2}{2} + \\dots$.`, `The numerator is therefore $\\dfrac{${a * a}}{2}x^2 + \\dots$; divide it by $x^2$.`], n: a * a, d: 2 }),
+        () => ({ q: `\\dfrac{\\sin ${A}x - ${A}x}{x^3}`, s: [`Expand the sine: $\\sin ${A}x = ${A}x - \\dfrac{(${A}x)^3}{6} + \\dots = ${A}x - \\dfrac{${a ** 3}x^3}{6} + \\dots$.`, `The numerator is therefore $-\\dfrac{${a ** 3}}{6}x^3 + \\dots$; divide it by $x^3$.`], n: -(a ** 3), d: 6 }),
+        () => ({ q: `\\dfrac{\\ln(1 + ${A}x) - ${A}x}{x^2}`, s: [`Expand the logarithm: $\\ln(1 + ${A}x) = ${A}x - \\dfrac{(${A}x)^2}{2} + \\dots$.`, `The numerator is therefore $-\\dfrac{${a * a}}{2}x^2 + \\dots$; divide it by $x^2$.`], n: -a * a, d: 2 }),
+        () => ({ q: `\\dfrac{1 - \\cos ${A}x}{1 - \\cos ${B}x}`, s: [`The numerator is $\\dfrac{${a * a}x^2}{2} + \\dots$ and the denominator is $\\dfrac{${b * b}x^2}{2} + \\dots$.`, `The ratio of the leading terms is $\\dfrac{${a * a}}{${b * b}}$.`], n: a * a, d: b * b }),
+        () => ({ q: `\\dfrac{\\sin ${A}x}{e^{${B}x} - 1}`, s: [`The numerator is $${A}x + \\dots$ and the denominator is $${B}x + \\dots$.`, `The ratio of the leading terms is $\\dfrac{${a}}{${b}}$.`], n: a, d: b }),
       ];
       const t = pick(T)();
-      return { prompt: `Find $\\displaystyle\\lim_{x\\to0}${t.q}$.`, steps: [...t.s, `Answer: $${frac(t.n, t.d)}$ <span class="why">let x → 0; the higher powers vanish</span>`] };
+      return { prompt: `Evaluate the limit $\\displaystyle\\lim_{x\\to0}${t.q}$.`, steps: [...t.s, `Answer: $${frac(t.n, t.d)}$ <span class="why">as x → 0, the higher powers vanish</span>`] };
     } },
     stat2: { lesson: "math-04", name: "Stationary points (2 variables)", make() {
       let a, b, c, D; do { a = pick([-2, -1, 1, 2, 3]); b = R(-3, 3); c = pick([-2, -1, 1, 2, 3]); D = 4 * a * c - b * b; } while (D === 0);
       const x0 = R(-3, 3), y0 = R(-3, 3), d = -(2 * a * x0 + b * y0), e = -(b * x0 + 2 * c * y0);
       const f = [[a, 2, 0, 0], [b, 1, 1, 0], [c, 0, 2, 0], [d, 1, 0, 0], [e, 0, 1, 0]];
       const val = a * x0 * x0 + b * x0 * y0 + c * y0 * y0 + d * x0 + e * y0;
-      const kind = D < 0 ? "a <b>saddle</b>" : a > 0 ? "a <b>minimum</b>" : "a <b>maximum</b>";
-      return { prompt: `Find and classify the stationary point of $f = ${pf(f)}$.`, steps: [
-        `$f_x = ${pf(pd(f, 0))} = 0$`, `$f_y = ${pf(pd(f, 1))} = 0$`,
-        `Solve the pair: $x = ${x0}$, $y = ${y0}$ <span class="why">check in f_x: ${2 * a}·${p(x0)} + ${p(b)}·${p(y0)} + ${p(d)} = 0 ✓</span>`,
-        `$f_{xx} = ${2 * a}$, $f_{yy} = ${2 * c}$, $f_{xy} = ${b}$: $D = ${2 * a}\\cdot${p(2 * c)} - ${p(b)}^2 = ${D}$`,
-        `${D < 0 ? "D < 0" : `D > 0 and f<sub>xx</sub> ${a > 0 ? "> 0" : "< 0"}`}: ${kind} at $(${x0}, ${y0})$, where $f = ${val}$`] };
+      const kind = D < 0 ? "a <b>saddle</b> point" : a > 0 ? "a <b>minimum</b>" : "a <b>maximum</b>";
+      return { prompt: `Find the stationary point of the following function, state whether it is a maximum, a minimum or a saddle point, and find the value of the function there: $f = ${pf(f)}$.`, steps: [
+        `The first condition is $f_x = ${pf(pd(f, 0))} = 0$.`, `The second condition is $f_y = ${pf(pd(f, 1))} = 0$.`,
+        `Solving the pair gives $x = ${x0}$, $y = ${y0}$. <span class="why">check in f_x: ${2 * a}·${p(x0)} + ${p(b)}·${p(y0)} + ${p(d)} = 0</span>`,
+        `The second derivatives are $f_{xx} = ${2 * a}$, $f_{yy} = ${2 * c}$ and $f_{xy} = ${b}$, so $D = ${2 * a}\\cdot${p(2 * c)} - ${p(b)}^2 = ${D}$.`,
+        `Since ${D < 0 ? "D < 0" : `D > 0 and f<sub>xx</sub> ${a > 0 ? "> 0" : "< 0"}`}, the point $(${x0}, ${y0})$ is ${kind}, and there $f = ${val}$`] };
     } },
     lagr: { lesson: "math-04", name: "Lagrange multipliers", make() {
       const P = R(1, 3), Q = pick([-3, -2, -1, 1, 2, 3]), k = pick([-2, -1, 1, 2]), s2 = P * P + Q * Q, r = k * s2;
       const line = pf([[P, 1, 0, 0], [Q, 0, 1, 0]]);
-      return { prompt: `Find the minimum of $x^2 + y^2$ on the line $${line} = ${r}$.`, steps: [
-        `$\\nabla f = (2x, 2y)$, $\\ \\nabla g = (${P}, ${Q})$`,
-        `$2x = ${P}\\lambda$ and $2y = ${p(Q)}\\lambda$, so $x = ${P === 1 ? "" : P}\\lambda/2$, $\\ y = ${Q === 1 ? "" : Q === -1 ? "-" : Q}\\lambda/2$`,
-        `Into the line: $\\dfrac{\\lambda}{2}(${P}^2 + ${p(Q)}^2) = ${r}$, so $\\dfrac{\\lambda}{2}\\cdot${s2} = ${r}$, $\\ \\lambda/2 = ${k}$`,
-        `Point: $x = ${P}\\cdot${p(k)} = ${P * k}$, $\\ y = ${p(Q)}\\cdot${p(k)} = ${Q * k}$`,
-        `Minimum: $${p(P * k)}^2 + ${p(Q * k)}^2 = ${k * k * s2}$ <span class="why">the squared distance from the origin to the line</span>`] };
+      return { prompt: `Using the method of Lagrange multipliers, find the minimum value of $x^2 + y^2$ for points on the line $${line} = ${r}$.`, steps: [
+        `The gradients are $\\nabla f = (2x, 2y)$ and $\\nabla g = (${P}, ${Q})$.`,
+        `The condition $\\nabla f = \\lambda\\nabla g$ gives $2x = ${P === 1 ? "" : P}\\lambda$ and $2y = ${Q === 1 ? "" : Q === -1 ? "-" : Q}\\lambda$, so $x = ${P === 1 ? "" : P}\\lambda/2$ and $y = ${Q === 1 ? "" : Q === -1 ? "-" : Q}\\lambda/2$.`,
+        `Substituting into the line gives $\\dfrac{\\lambda}{2}(${P}^2 + ${p(Q)}^2) = ${r}$, that is, $\\dfrac{\\lambda}{2}\\cdot${s2} = ${r}$, so $\\lambda/2 = ${k}$.`,
+        `The point is $x = ${P}\\cdot${p(k)} = ${P * k}$, $y = ${p(Q)}\\cdot${p(k)} = ${Q * k}$.`,
+        `The minimum value is $${p(P * k)}^2 + ${p(Q * k)}^2 = ${k * k * s2}$. <span class="why">this is the squared distance from the origin to the line</span>`] };
     } },
     jac2: { lesson: "math-04", name: "Jacobian of a change of variables", make() {
       let a, b, c, d, J; do { a = R(-3, 3); b = R(-3, 3); c = R(-3, 3); d = R(-3, 3); J = a * d - b * c; } while (J === 0);
-      const ex = (m, n) => pf([[m, 0, 0, 0], [n, 0, 0, 0]].filter(() => false).concat(m ? [[m, 1, 0, 0]] : [], n ? [[n, 0, 1, 0]] : [])).replace(/x/g, "u").replace(/y/g, "v");
-      return { prompt: `$x = ${ex(a, b)}$, $y = ${ex(c, d)}$. Find $|J|$, so that $dx\\,dy = |J|\\,du\\,dv$.`, steps: [
-        `$x_u = ${a}$, $x_v = ${b}$, $y_u = ${c}$, $y_v = ${d}$`,
-        `$J = \\det${pm([[a, b], [c, d]])} = ${a}\\cdot${p(d)} - ${p(b)}\\cdot${p(c)} = ${J}$`,
-        `$|J| = ${Math.abs(J)}$ <span class="why">a unit square in (u, v) becomes a parallelogram of area ${Math.abs(J)}</span>`] };
+      const ex = (m, n) => pf([].concat(m ? [[m, 1, 0, 0]] : [], n ? [[n, 0, 1, 0]] : [])).replace(/x/g, "u").replace(/y/g, "v");
+      return { prompt: `The variables $x$ and $y$ are changed to new variables $u$ and $v$ by $x = ${ex(a, b)}$ and $y = ${ex(c, d)}$. Find the absolute value of the Jacobian, $|J|$, such that $dx\\,dy = |J|\\,du\\,dv$.`, steps: [
+        `The partial derivatives are $x_u = ${a}$, $x_v = ${b}$, $y_u = ${c}$ and $y_v = ${d}$.`,
+        `The Jacobian is $J = \\det${pm([[a, b], [c, d]])} = ${a}\\cdot${p(d)} - ${p(b)}\\cdot${p(c)} = ${J}$.`,
+        `Answer: $|J| = ${Math.abs(J)}$ <span class="why">a unit square in the (u, v) plane becomes a parallelogram of area ${Math.abs(J)}</span>`] };
     } },
   });
 
