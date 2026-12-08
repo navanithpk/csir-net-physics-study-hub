@@ -22,7 +22,7 @@ window.LIBRARY = {
     sakurai: { module: 4, title: "Modern Quantum Mechanics", author: "J. J. Sakurai", level: "ref", why: "Advanced: angular momentum algebra, symmetries, scattering.", file: "sakurai.pdf" },
     // 5 · Thermodynamics & Statistical Physics
     schroeder: { module: 5, title: "An Introduction to Thermal Physics", author: "Daniel V. Schroeder", level: "start", why: "A warm, intuitive way back into entropy, ensembles and quantum gases.", file: "schroeder.pdf", have: true, offset: 13, edition: "Oxford University Press" },
-    pathria: { module: 5, title: "Statistical Mechanics", author: "Pathria & Beale", level: "ref", why: "The standard MSc text for ensembles, Bose and Fermi gases, and phase transitions.", file: "pathria.pdf" },
+    pathria: { module: 5, title: "Statistical Mechanics", author: "Pathria & Beale", level: "ref", why: "The standard MSc text for ensembles, Bose and Fermi gases, and phase transitions.", file: "pathria.pdf", have: true, offsets: [[1, 15], [25, 14], [115, 13], [231, 12], [275, 11], [299, 10], [345, 9], [471, 8], [539, 7], [583, 6], [637, 5], [687, 4], [707, 3]], edition: "3rd edition, with P. D. Beale (Academic Press, 2011; the scan drops one page before most chapters)" },
     reif:    { module: 5, title: "Fundamentals of Statistical and Thermal Physics", author: "F. Reif", level: "alt", why: "Careful and thorough, with excellent problems.", file: "reif.pdf" },
     // 6 · Electronics & Experimental Methods
     boylestad: { module: 6, title: "Electronic Devices and Circuit Theory", author: "Boylestad & Nashelsky", level: "start", why: "Devices, transistors, op-amps, with plenty of numericals.", file: "boylestad-11e.pdf", have: true, offset: 21, edition: "11th edition (Pearson, 2013)" },
@@ -37,7 +37,7 @@ window.LIBRARY = {
     ashcroft: { module: 8, title: "Solid State Physics", author: "Ashcroft & Mermin", level: "ref", why: "Rigorous reference for when Kittel is too brief.", file: "ashcroft.pdf" },
     // 9 · Nuclear & Particle
     krane:   { module: 9, title: "Introductory Nuclear Physics", author: "Kenneth S. Krane", level: "start", why: "Nuclear properties, models and decays, clearly written.", file: "krane.pdf", have: true, offset: 14, edition: "Wiley, 1988" },
-    griffithsPP: { module: 9, title: "Introduction to Elementary Particles", author: "David J. Griffiths", level: "start", why: "Quarks, conservation laws and symmetries, in Griffiths' clear style.", file: "griffiths-particles.pdf" },
+    griffithsPP: { module: 9, title: "Introduction to Elementary Particles", author: "David J. Griffiths", level: "start", why: "Quarks, conservation laws and symmetries, in Griffiths' clear style.", file: "griffiths-particles.pdf", have: true, offset: 15, edition: "2nd revised edition (Wiley-VCH, 2008)" },
   },
 
   // Free and legal: open textbooks, lecture notes, video courses.
