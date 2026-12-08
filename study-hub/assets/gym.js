@@ -606,55 +606,55 @@
   Object.assign(GEN, {
     legval: { lesson: "math-06", name: "Legendre values by recursion", make() {
       const n = R(2, 5), x = pick([fr(-1), fr(0), fr(1, 2), fr(-1, 2), fr(1), fr(2)]);
-      const P = [fr(1), x], st = [`Recursion: $(k+1)P_{k+1} = (2k+1)\\,x\\,P_k - k\\,P_{k-1}$, with $P_0 = 1$ and $P_1 = x = ${frS(x)}$`];
+      const P = [fr(1), x], st = [`Use the recurrence relation $(k+1)P_{k+1} = (2k+1)\\,x\\,P_k - k\\,P_{k-1}$, starting from $P_0 = 1$ and $P_1 = x = ${frS(x)}$.`];
       for (let k = 1; k < n; k++) {
         const top = Fadd(Fmul(fr(2 * k + 1), Fmul(x, P[k])), Fmul(fr(-k), P[k - 1]));
         P.push(Fmul(top, fr(1, k + 1)));
-        st.push(`$k = ${k}$: $\\ P_${k + 1} = \\dfrac{${2 * k + 1}\\cdot${pBr(x)}\\cdot${pBr(P[k])} - ${k}\\cdot${pBr(P[k - 1])}}{${k + 1}} = ${frS(P[k + 1])}$`);
+        st.push(`For $k = ${k}$: $P_${k + 1} =\\dfrac{${2 * k + 1}\\cdot${pBr(x)}\\cdot${pBr(P[k])} - ${k}\\cdot${pBr(P[k - 1])}}{${k + 1}} = ${frS(P[k + 1])}$.`);
       }
-      if (x[1] === 1 && Math.abs(x[0]) === 1) st.push(`Shortcut check: $P_\\ell(${x[0]}) = (${x[0]})^\\ell$, so $P_${n}(${x[0]}) = ${x[0] < 0 && n % 2 ? -1 : 1}$ ✓`);
+      if (x[1] === 1 && Math.abs(x[0]) === 1) st.push(`As a check, $P_\\ell(${x[0]}) = (${x[0]})^\\ell$, so $P_${n}(${x[0]}) = ${x[0] < 0 && n % 2 ? -1 : 1}$, in agreement.`);
       st.push(`Answer: $P_${n}(${frS(x)}) = ${frS(P[n])}$`);
-      return { prompt: `Find $P_${n}(${frS(x)})$ using the recursion.`, steps: st };
+      return { prompt: `Using the recurrence relation of the Legendre polynomials, find the value of $P_${n}(${frS(x)})$.`, steps: st };
     } },
     legexp: { lesson: "math-06", name: "Expand in Legendre polynomials", make() {
       let a, b, c, d; do { a = pick([0, 0, R(-3, 3)]); b = R(-3, 3); c = R(-3, 3); d = R(-3, 3); } while (!a && !b);
       const poly = [[a, 3, 0, 0], [b, 2, 0, 0], [c, 1, 0, 0], [d, 0, 0, 0]];
       const c3 = fr(2 * a, 5), c2 = fr(2 * b, 3), c1 = Fadd(fr(c), fr(3 * a, 5)), c0 = Fadd(fr(d), fr(b, 3));
       const st = [];
-      if (a) st.push(`$x^3 = \\tfrac25P_3 + \\tfrac35P_1$, so $${a === 1 ? "" : a === -1 ? "-" : a}x^3 = ${sumT([[c3, "P_3"], [fr(3 * a, 5), "P_1"]])}$`);
-      if (b) st.push(`$x^2 = \\tfrac23P_2 + \\tfrac13P_0$, so $${b === 1 ? "" : b === -1 ? "-" : b}x^2 = ${sumT([[c2, "P_2"], [fr(b, 3), "P_0"]])}$`);
-      if (c || d) st.push(`${c ? `$x = P_1$` : ""}${c && d ? " and " : ""}${d ? `$1 = P_0$` : ""}`);
-      st.push(`Collect: $${sumT([[c3, "P_3"], [c2, "P_2"], [c1, "P_1"], [c0, "P_0"]])}$`);
-      st.push(`Check at $x = 1$ (every $P = 1$): $${frS(Fadd(Fadd(c3, c2), Fadd(c1, c0)))}$ and $${a} + ${p(b)} + ${p(c)} + ${p(d)} = ${a + b + c + d}$ ✓`);
-      return { prompt: `Write $${pf(poly)}$ as a combination of Legendre polynomials.`, steps: st };
+      if (a) st.push(`Since $x^3 = \\tfrac25P_3 + \\tfrac35P_1$, the cubic term gives $${a === 1 ? "" : a === -1 ? "-" : a}x^3 = ${sumT([[c3, "P_3"], [fr(3 * a, 5), "P_1"]])}$.`);
+      if (b) st.push(`Since $x^2 = \\tfrac23P_2 + \\tfrac13P_0$, the quadratic term gives $${b === 1 ? "" : b === -1 ? "-" : b}x^2 = ${sumT([[c2, "P_2"], [fr(b, 3), "P_0"]])}$.`);
+      if (c || d) st.push(`For the remaining terms, use ${c ? `$x = P_1$` : ""}${c && d ? " and " : ""}${d ? `$1 = P_0$` : ""}.`);
+      st.push(`Collecting the terms gives $${sumT([[c3, "P_3"], [c2, "P_2"], [c1, "P_1"], [c0, "P_0"]])}$.`);
+      st.push(`As a check at $x = 1$, where every $P_\\ell = 1$, the combination gives $${frS(Fadd(Fadd(c3, c2), Fadd(c1, c0)))}$ and $${a} + ${p(b)} + ${p(c)} + ${p(d)} = ${a + b + c + d}$, in agreement.`);
+      return { prompt: `Write $${pf(poly)}$ as a linear combination of Legendre polynomials.`, steps: st };
     } },
     hermite: { lesson: "math-06", name: "Hermite polynomials", make() {
       const n = R(2, 5), H = [[[1, 0, 0, 0]], [[2, 1, 0, 0]]];
       const shift = (P) => P.map(([c, e]) => [2 * c, e + 1, 0, 0]);
       for (let k = 1; k < n; k++) H.push(pclean([...shift(H[k]), ...H[k - 1].map(([c, e]) => [-2 * k * c, e, 0, 0])]));
       const k = n - 1;
-      return { prompt: `Given $H_${k} = ${pf(H[k])}$ and $H_${k - 1} = ${pf(H[k - 1])}$, find $H_${n}$.`, steps: [
-        `Recursion with $n = ${k}$: $\\ H_${n} = 2x\\,H_${k} - 2\\cdot${k}\\,H_${k - 1}$`,
-        `$2x\\,H_${k} = ${pf(shift(H[k]))}$`,
-        `$-${2 * k}\\,H_${k - 1} = ${pf(H[k - 1].map(([c, e]) => [-2 * k * c, e, 0, 0]))}$`,
-        `Answer: $H_${n} = ${pf(H[n])}$ <span class="why">leading term is always $2^n x^n$ = ${2 ** n}x^${n} ✓</span>`] };
+      return { prompt: `The Hermite polynomials obey $H_{n+1} = 2xH_n - 2nH_{n-1}$. Given that $H_${k} = ${pf(H[k])}$ and $H_${k - 1} = ${pf(H[k - 1])}$, find $H_${n}$.`, steps: [
+        `With $n = ${k}$, the recurrence relation gives $H_${n} = 2x\\,H_${k} - 2\\cdot${k}\\,H_${k - 1}$.`,
+        `The first part is $2x\\,H_${k} = ${pf(shift(H[k]))}$.`,
+        `The second part is $-${2 * k}\\,H_${k - 1} = ${pf(H[k - 1].map(([c, e]) => [-2 * k * c, e, 0, 0]))}$.`,
+        `Answer: $H_${n} = ${pf(H[n])}$ <span class="why">the leading coefficient is always 2ⁿ, here ${2 ** n}</span>`] };
     } },
     betaint: { lesson: "math-06", name: "Beta-function integrals", make() {
       if (Math.random() < 0.5) {
         let a, b; do { a = R(0, 4); b = R(0, 4); } while (!a && !b);
         const val = fr(fact(a) * fact(b), fact(a + b + 1));
-        return { prompt: `Find $\\displaystyle\\int_0^1 x^{${a}}(1 - x)^{${b}}\\,dx$.`, steps: [
-          `This is $B(${a + 1}, ${b + 1}) = \\dfrac{${a}!\\,${b}!}{${a + b + 1}!}$`,
-          `$= \\dfrac{${fact(a)}\\cdot${fact(b)}}{${fact(a + b + 1)}}$`,
+        return { prompt: `Evaluate the integral $\\displaystyle\\int_0^1 x^{${a}}(1 - x)^{${b}}\\,dx$ using the Beta function.`, steps: [
+          `The integral is $B(${a + 1}, ${b + 1}) = \\dfrac{${a}!\\,${b}!}{${a + b + 1}!}$.`,
+          `Numerically, this is $\\dfrac{${fact(a)}\\cdot${fact(b)}}{${fact(a + b + 1)}}$.`,
           `Answer: $${frS(val)}$`] };
       }
       let m, n; do { m = R(0, 4); n = R(0, 4); } while (!m && !n);
       const [g1, e1] = gHalf(m + 1), [g2, e2] = gHalf(n + 1), [g3, e3] = gHalf(m + n + 2);
       const val = Fmul(fr(1, 2), Fmul(Fmul(g1, g2), fr(g3[1], g3[0]))), piPow = (e1 + e2 - e3) / 2;
       const valS = `${frS(val) === "1" && piPow ? "" : frS(val)}${piPow ? "\\pi" : ""}`;
-      return { prompt: `Find $\\displaystyle\\int_0^{\\pi/2}${m ? `\\sin^{${m}}\\theta` : ""}${n ? `\\cos^{${n}}\\theta` : ""}\\,d\\theta$.`, steps: [
-        `$m = ${m}$, $n = ${n}$: $\\ \\tfrac12B\\left(\\tfrac{${m + 1}}{2}, \\tfrac{${n + 1}}{2}\\right) = \\tfrac12\\cdot\\dfrac{${gS(m + 1)}\\,${gS(n + 1)}}{${gS(m + n + 2)}}$`,
-        `$${gS(m + 1)} = ${gV(m + 1)}$, $\\ ${gS(n + 1)} = ${gV(n + 1)}$, $\\ ${gS(m + n + 2)} = ${gV(m + n + 2)}$ <span class="why">Γ(½) = √π, Γ(k+1) = kΓ(k)</span>`,
+      return { prompt: `Evaluate the integral $\\displaystyle\\int_0^{\\pi/2}${m ? `\\sin^{${m}}\\theta` : ""}${n ? `\\cos^{${n}}\\theta` : ""}\\,d\\theta$ using the Beta function.`, steps: [
+        `With $m = ${m}$ and $n = ${n}$, the integral is $\\tfrac12B\\left(\\tfrac{${m + 1}}{2}, \\tfrac{${n + 1}}{2}\\right) = \\tfrac12\\cdot\\dfrac{${gS(m + 1)}\\,${gS(n + 1)}}{${gS(m + n + 2)}}$.`,
+        `The Gamma values are $${gS(m + 1)} = ${gV(m + 1)}$, $\\ ${gS(n + 1)} = ${gV(n + 1)}$, $\\ ${gS(m + n + 2)} = ${gV(m + n + 2)}$. <span class="why">Γ(½) = √π, Γ(k+1) = kΓ(k)</span>`,
         `Answer: $${valS}$`] };
     } },
   });
