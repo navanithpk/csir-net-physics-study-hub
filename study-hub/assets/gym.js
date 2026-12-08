@@ -884,46 +884,46 @@
       const mx = (b) => sumT([[fr(m), b]]), E = `e^{${kk(g)}t}`;
       const Ltex = kind === "damp" ? `${E}\\left(${sumT([T, ...mV])}\\right)` : sumT(kind === "total" ? [T, ...mV, [fr(c), "x\\dot x"]] : [T, ...mV]);
       const ans = `Answer: $${sumT([[fr(m), "\\ddot x"], ...(kind === "damp" ? [[fr(g * m), "\\dot x"]] : []), ...Vp])} = 0$`;
-      const why = `<span class="why">$-V'(x)$ with $V = ${sumT([[fr(a1), xp(k1)], [fr(a2), xp(k2)]])}$</span>`;
+      const why = `<span class="why">This is $-V'(x)$ with $V = ${sumT([[fr(a1), xp(k1)], [fr(a2), xp(k2)]])}$.</span>`;
       let steps;
       if (kind === "plain") steps = [
-        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\dot x")}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\ddot x")}$`,
-        `$\\dfrac{\\partial L}{\\partial x} = ${sumT(mVp)}$ ${why}`, ans];
+        `The momentum term is $\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\dot x")}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${mx("\\ddot x")}$.`,
+        `The other partial derivative is $\\dfrac{\\partial L}{\\partial x} = ${sumT(mVp)}$. ${why}`, ans];
       else if (kind === "damp") steps = [
-        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${E}\\,${mx("\\dot x")}$`,
-        `$\\dfrac{d}{dt}\\left(${E}\\,${mx("\\dot x")}\\right) = ${E}\\left(${sumT([[fr(g * m), "\\dot x"], [fr(m), "\\ddot x"]])}\\right)$ <span class="why">product rule: $\\frac{d}{dt}${E} = ${g === 1 ? "" : g}${E}$</span>`,
-        `$\\dfrac{\\partial L}{\\partial x} = ${E}\\left(${sumT(mVp)}\\right)$`,
-        `Put together and divide by $${E}$ (never zero)`, ans];
+        `The momentum term is $\\dfrac{\\partial L}{\\partial\\dot x} = ${E}\\,${mx("\\dot x")}$.`,
+        `By the product rule, $\\dfrac{d}{dt}\\left(${E}\\,${mx("\\dot x")}\\right) = ${E}\\left(${sumT([[fr(g * m), "\\dot x"], [fr(m), "\\ddot x"]])}\\right)$. <span class="why">Here $\\frac{d}{dt}${E} = ${g === 1 ? "" : g}${E}$.</span>`,
+        `The other partial derivative is $\\dfrac{\\partial L}{\\partial x} = ${E}\\left(${sumT(mVp)}\\right)$.`,
+        `Combine the terms and divide by $${E}$, which is never zero.`, ans];
       else steps = [
-        `$\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\dot x"], [fr(c), "x"]])}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\ddot x"], [fr(c), "\\dot x"]])}$`,
-        `$\\dfrac{\\partial L}{\\partial x} = ${sumT([...mVp, [fr(c), "\\dot x"]])}$`,
-        `The $${sumT([[fr(c), "\\dot x"]])}$ terms cancel <span class="why">$${sumT([[fr(c), "x\\dot x"]])} = \\frac{d}{dt}\\left(${sumT([[fr(c, 2), "x^2"]])}\\right)$ is a total derivative</span>`, ans];
-      return { prompt: `Find the equation of motion for $L = ${Ltex}$.`, steps };
+        `The momentum term is $\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\dot x"], [fr(c), "x"]])}$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot x} = ${sumT([[fr(m), "\\ddot x"], [fr(c), "\\dot x"]])}$.`,
+        `The other partial derivative is $\\dfrac{\\partial L}{\\partial x} = ${sumT([...mVp, [fr(c), "\\dot x"]])}$.`,
+        `The $${sumT([[fr(c), "\\dot x"]])}$ terms cancel. <span class="why">The term $${sumT([[fr(c), "x\\dot x"]])} = \\frac{d}{dt}\\left(${sumT([[fr(c, 2), "x^2"]])}\\right)$ is a total derivative.</span>`, ans];
+      return { prompt: `A particle moving along the $x$-axis is described by the Lagrangian $L = ${Ltex}$. Find its equation of motion.`, steps };
     } },
     elpolar: { lesson: "mech-01", name: "Polar Lagrangian: radial equation", make() {
       const m = R(1, 4), n = pick([-2, -1, 1, 2, 3, 4]); let k; do { k = R(-5, 5); } while (!k);
       const half = m === 2 ? "" : frS(fr(m, 2)), mS = m === 1 ? "" : `${m}`;
-      return { prompt: `A particle moves in a plane: $L = ${half ? `${half}\\left(\\dot r^2 + r^2\\dot\\theta^2\\right)` : "\\dot r^2 + r^2\\dot\\theta^2"}${tail(rsum([[-k, n]]))}$. Find the radial equation of motion and a conserved quantity.`, steps: [
-        `$\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\dot r$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\ddot r$`,
-        `$\\dfrac{\\partial L}{\\partial r} = ${mS}r\\dot\\theta^2${tail(rsum([[-n * k, n - 1]]))}$ <span class="why">$\\frac{d}{dr}\\left(${rsum([[k, n]])}\\right) = ${rsum([[n * k, n - 1]])}$</span>`,
-        `$\\theta$ never appears in $L$: it is cyclic`,
-        `Answer: $${mS}\\ddot r - ${mS}r\\dot\\theta^2${tail(rsum([[n * k, n - 1]]))} = 0$, and $p_\\theta = ${mS}r^2\\dot\\theta$ is conserved`] };
+      return { prompt: `A particle moving in a plane is described, in polar coordinates, by the Lagrangian $L = ${half ? `${half}\\left(\\dot r^2 + r^2\\dot\\theta^2\\right)` : "\\dot r^2 + r^2\\dot\\theta^2"}${tail(rsum([[-k, n]]))}$. Find the radial equation of motion and a conserved quantity.`, steps: [
+        `The momentum term is $\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\dot r$, so $\\dfrac{d}{dt}\\dfrac{\\partial L}{\\partial\\dot r} = ${mS}\\ddot r$.`,
+        `The other partial derivative is $\\dfrac{\\partial L}{\\partial r} = ${mS}r\\dot\\theta^2${tail(rsum([[-n * k, n - 1]]))}$. <span class="why">Here $\\frac{d}{dr}\\left(${rsum([[k, n]])}\\right) = ${rsum([[n * k, n - 1]])}$.</span>`,
+        `The coordinate $\\theta$ never appears in $L$, so it is cyclic.`,
+        `Answer: $${mS}\\ddot r - ${mS}r\\dot\\theta^2${tail(rsum([[n * k, n - 1]]))} = 0$, and $p_\\theta = ${mS}r^2\\dot\\theta$ is conserved.`] };
     } },
     dof: { lesson: "mech-01", name: "Counting degrees of freedom", make() {
       if (Math.random() < 0.2) {
         const d = R(2, 6), rot = (d * (d - 1)) / 2;
-        return { prompt: `How many degrees of freedom does a rigid body have in ${d} space dimensions?`, steps: [
-          `Translations: $${d}$`, `Rotations: one per plane of two axes: $\\dfrac{${d}\\cdot${d - 1}}{2} = ${rot}$`, `Answer: $${d} + ${rot} = ${d + rot}$`] };
+        return { prompt: `Find the number of degrees of freedom of a rigid body in ${d} space dimensions.`, steps: [
+          `The body has $${d}$ translations.`, `It has one rotation for each plane spanned by two axes, which gives $\\dfrac{${d}\\cdot${d - 1}}{2} = ${rot}$ rotations.`, `Answer: $${d} + ${rot} = ${d + rot}$`] };
       }
       let a, b, c; do { a = R(0, 4); b = R(0, 3); c = R(0, 3); } while (a + b + c < 2);
       const r = a >= 2 ? R(0, a - 1) : 0, parts = [], steps = [];
-      if (a) { parts.push(`${plural(a, "particle", "particles")} free in 3-D space`); steps.push(`Free particles: $${a}\\cdot3 = ${3 * a}$`); }
-      if (b) { parts.push(b === 1 ? "1 particle confined to a fixed surface" : `${b} particles each confined to a fixed surface`); steps.push(`On surfaces: $${b}\\cdot(3 - 1) = ${2 * b}$ <span class="why">a surface is one equation</span>`); }
-      if (c) { parts.push(c === 1 ? "1 bead on a fixed wire" : `${c} beads each on a fixed wire`); steps.push(`On wires: $${c}\\cdot(3 - 2) = ${c}$ <span class="why">a wire is two equations</span>`); }
-      if (r) steps.push(`Rods: $-${r}$ <span class="why">each fixes one distance</span>`);
+      if (a) { parts.push(`${plural(a, "particle", "particles")} free in 3-D space`); steps.push(`The free particles contribute $${a}\\cdot3 = ${3 * a}$.`); }
+      if (b) { parts.push(b === 1 ? "1 particle confined to a fixed surface" : `${b} particles each confined to a fixed surface`); steps.push(`The particles on surfaces contribute $${b}\\cdot(3 - 1) = ${2 * b}$. <span class="why">A surface imposes one equation.</span>`); }
+      if (c) { parts.push(c === 1 ? "1 bead on a fixed wire" : `${c} beads each on a fixed wire`); steps.push(`The beads on wires contribute $${c}\\cdot(3 - 2) = ${c}$. <span class="why">A wire imposes two equations.</span>`); }
+      if (r) steps.push(`The rods subtract $${r}$. <span class="why">Each rod fixes one distance.</span>`);
       const tot = 3 * a + 2 * b + c - r, nums = [a && 3 * a, b && 2 * b, c].filter(Boolean);
       steps.push(`Answer: $${nums.join(" + ")}${r ? ` - ${r}` : ""} = ${tot}$`);
-      return { prompt: `A system has ${parts.join(", ")}.${r === 1 ? " 1 rigid rod joins two of the free particles." : r ? ` ${r} rigid rods join the free particles in a chain (each rod links two of them).` : ""} How many degrees of freedom?`, steps };
+      return { prompt: `A mechanical system consists of ${parts.join(", ")}.${r === 1 ? " In addition, 1 rigid rod joins two of the free particles." : r ? ` In addition, ${r} rigid rods join the free particles in a chain, each rod linking two of them.` : ""} Find the number of degrees of freedom of the system.`, steps };
     } },
   });
 
