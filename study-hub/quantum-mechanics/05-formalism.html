@@ -29,419 +29,423 @@
 </nav>
 <main>
   <h1>Operators, commutators &amp; Dirac notation</h1>
-  <p class="meta">Module 4 · Lesson 05 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 4 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ A tombstone with an equation</h2>
-    <p>June 1925. Werner Heisenberg, 23 years old, is on the island of Heligoland recovering from hay fever. He decides to throw away electron orbits, which nobody can see, and keep only what experiments measure: the frequencies and brightnesses of spectral lines.</p>
-    <p>His new rules have a strange feature. When he multiplies two quantities, the order matters: $A \times B$ is not $B \times A$.</p>
-    <p>Max Born recognises the rules: they are <b>matrix multiplication</b>. Within months, Born and Pascual Jordan find the one law at the heart of it all, $pq - qp = \dfrac{h}{2\pi i}$. That equation is carved on Born's gravestone in Göttingen.</p>
-    <div class="idea">In quantum mechanics, observables are <b>operators</b> (think: matrices). Whether two of them <b>commute</b> decides whether both can be known at once. $[x, p] = i\hbar$ is the uncertainty principle in one line.</div>
-    <p>This lesson gives you the language of all the QM to come: kets, bras, Hermitian operators, commutators, and small matrices you can solve by hand.</p>
+    <h2>An equation on a gravestone</h2>
+    <p>In June 1925 Werner Heisenberg, then 23, was on the island of Heligoland recovering from hay fever. He decided to abandon electron orbits, which nobody can observe, and to keep only what experiments measure: the frequencies and intensities of spectral lines.</p>
+    <p>His new rules had a strange feature. When he multiplied two quantities, the order mattered: $A \times B$ was not equal to $B \times A$.</p>
+    <p>Max Born recognised the rules as <b>matrix multiplication</b>. Within months, Born and Pascual Jordan found the law at the centre of it all, $pq - qp = \dfrac{h}{2\pi i}$. That equation is carved on Born's gravestone in Göttingen.</p>
+    <div class="idea">In quantum mechanics, observables are <b>operators</b>, which behave like matrices. Whether two of them <b>commute</b> decides whether both can be known at once. The relation $[x, p] = i\hbar$ contains the uncertainty principle in a single line.</div>
+    <p>This lesson gives you the language of all the quantum mechanics to come: kets, bras, Hermitian operators, commutators, and small matrices you can handle by hand.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) $A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}$, $B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$. Find $AB$ and $BA$. <br>
-      (2) The conjugate transpose of $\begin{pmatrix} 1 &amp; i \\ 2 &amp; 3 - i \end{pmatrix}$? <br>
-      (3) Eigenvalues of $\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$? <br>
-      (4) $\dfrac{d}{dx}\big(xf(x)\big)$? <br>
-      (5) The squared length of the complex vector $(1, i)$?
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) For $A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}$ and $B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, find $AB$ and $BA$. <br>
+      (2) Find the conjugate transpose of $\begin{pmatrix} 1 &amp; i \\ 2 &amp; 3 - i \end{pmatrix}$. <br>
+      (3) Find the eigenvalues of $\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$. <br>
+      (4) Differentiate $xf(x)$ with respect to $x$. <br>
+      (5) Find the squared length of the complex vector $(1, i)$.
       <div class="walk">
-        <div class="ln">(1) $AB = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, $\ BA = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$. Not equal.</div>
-        <div class="ln">(2) Swap rows and columns, then conjugate: $\begin{pmatrix} 1 &amp; 2 \\ -i &amp; 3 + i \end{pmatrix}$</div>
-        <div class="ln">(3) $\lambda^2 - 1 = 0$, so $\lambda = \pm1$</div>
-        <div class="ln">(4) $f + xf'$ (product rule)</div>
-        <div class="ln">(5) $1^*\cdot1 + i^*\cdot i = 1 + (-i)(i) = 1 + 1 = 2$. (Not $1 + i^2 = 0$!)</div>
+        <div class="ln">(1) $AB = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$ and $BA = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$, which are not equal.</div>
+        <div class="ln">(2) Swapping rows and columns and then conjugating gives $\begin{pmatrix} 1 &amp; 2 \\ -i &amp; 3 + i \end{pmatrix}$.</div>
+        <div class="ln">(3) The characteristic equation is $\lambda^2 - 1 = 0$, so $\lambda = \pm1$.</div>
+        <div class="ln">(4) By the product rule, the derivative is $f + xf'$.</div>
+        <div class="ln">(5) The squared length is $1^*\cdot1 + i^*\cdot i = 1 + (-i)(i) = 1 + 1 = 2$. (It is not $1 + i^2 = 0$.)</div>
       </div>
     </div>
-    <div class="remember">Matrices don't commute in general: $AB \ne BA$. Conjugate transpose: $(A^\dagger)_{ij} = A_{ji}^*$. Complex length: $\sum|v_i|^2$, conjugating first.</div>
+    <div class="remember">Matrices do not commute in general ($AB \ne BA$); the conjugate transpose is $(A^\dagger)_{ij} = A_{ji}^*$, and the squared length of a complex vector is $\sum|v_i|^2$, conjugating first.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Kets, bras & inner products">
     <h2>Step 3 · Kets, bras and the inner product</h2>
-    <div class="idea">A state is a <b>ket</b> $|\psi\rangle$: think of a column of numbers. <br>Its <b>bra</b> $\langle\psi|$ is the row of complex conjugates. <br>Bra times ket gives a number, the <b>inner product</b>: $$\langle\phi|\psi\rangle = \sum_i\phi_i^*\psi_i\quad\text{or}\quad\int\phi^*(x)\psi(x)\,dx$$ • Swapping conjugates it: $\langle\psi|\phi\rangle = \langle\phi|\psi\rangle^*$. <br>• The probability of finding the state $|\phi\rangle$ in $|\psi\rangle$ is $|\langle\phi|\psi\rangle|^2$.</div>
-    <div class="example"><span class="tagline">Worked example: $|a\rangle = \tfrac{1}{\sqrt2}(1, i)$ and $|b\rangle = \tfrac{1}{\sqrt2}(1, 1)$</span>
+    <div class="idea">A state is a <b>ket</b> $|\psi\rangle$, which you may picture as a column of numbers. <br>Its <b>bra</b> $\langle\psi|$ is the row of complex conjugates. <br>A bra times a ket gives a number, the <b>inner product</b>: $$\langle\phi|\psi\rangle = \sum_i\phi_i^*\psi_i\quad\text{or}\quad\int\phi^*(x)\psi(x)\,dx.$$ • Swapping the two conjugates the result: $\langle\psi|\phi\rangle = \langle\phi|\psi\rangle^*$. <br>• The probability of finding the state $|\phi\rangle$ in $|\psi\rangle$ is $|\langle\phi|\psi\rangle|^2$.</div>
+    <div class="example"><span class="tagline">Worked example: compute the inner products of $|a\rangle = \tfrac{1}{\sqrt2}(1, i)$ and $|b\rangle = \tfrac{1}{\sqrt2}(1, 1)$</span>
       <div class="walk">
-        <div class="ln">$\langle b| = \tfrac{1}{\sqrt2}(1, 1)$ (conjugating real numbers changes nothing)</div>
-        <div class="ln">$\langle b|a\rangle = \tfrac12(1\cdot1 + 1\cdot i) = \tfrac12(1 + i)$</div>
-        <div class="ln">$\langle a| = \tfrac{1}{\sqrt2}(1, -i)$, so $\langle a|b\rangle = \tfrac12(1 - i)$: the conjugate ✓</div>
-        <div class="ln">$|\langle b|a\rangle|^2 = \tfrac14(1^2 + 1^2) = \tfrac12$</div>
+        <div class="ln">The bra is $\langle b| = \tfrac{1}{\sqrt2}(1, 1)$, since conjugating real numbers changes nothing.</div>
+        <div class="ln">Then $\langle b|a\rangle = \tfrac12(1\cdot1 + 1\cdot i) = \tfrac12(1 + i)$.</div>
+        <div class="ln">The other bra is $\langle a| = \tfrac{1}{\sqrt2}(1, -i)$, so $\langle a|b\rangle = \tfrac12(1 - i)$, the complex conjugate, as expected.</div>
+        <div class="ln">The probability is $|\langle b|a\rangle|^2 = \tfrac14(1^2 + 1^2) = \tfrac12$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $|\psi\rangle \propto (3, 4i)$. Normalise it. Then find the probability of finding it in $|a\rangle = \tfrac{1}{\sqrt2}(1, i)$.
-      <div class="hint">$\langle a|$ has a $-i$ in it.</div>
+      A state is given by $|\psi\rangle \propto (3, 4i)$. Normalise it, and then find the probability of finding it in the state $|a\rangle = \tfrac{1}{\sqrt2}(1, i)$.
+      <div class="hint">The bra $\langle a|$ contains $-i$.</div>
       <div class="walk">
-        <div class="ln">$\langle\psi|\psi\rangle = 3^2 + |4i|^2 = 9 + 16 = 25$, so $|\psi\rangle = \tfrac15(3, 4i)$</div>
-        <div class="ln">$\langle a|\psi\rangle = \dfrac{1}{5\sqrt2}\left(1\cdot3 + (-i)(4i)\right) = \dfrac{3 + 4}{5\sqrt2} = \dfrac{7}{5\sqrt2}$</div>
-        <div class="ln">Probability $= \dfrac{49}{50} = 0.98$</div>
+        <div class="ln">The norm is $\langle\psi|\psi\rangle = 3^2 + |4i|^2 = 9 + 16 = 25$, so $|\psi\rangle = \tfrac15(3, 4i)$.</div>
+        <div class="ln">The inner product is $\langle a|\psi\rangle = \dfrac{1}{5\sqrt2}\left(1\cdot3 + (-i)(4i)\right) = \dfrac{3 + 4}{5\sqrt2} = \dfrac{7}{5\sqrt2}$.</div>
+        <div class="ln">The probability is therefore $\dfrac{49}{50} = 0.98$.</div>
       </div>
     </div>
-    <div class="remember">Ket = column, bra = conjugated row. $\langle\phi|\psi\rangle = \sum\phi_i^*\psi_i$ and $\langle\psi|\phi\rangle = \langle\phi|\psi\rangle^*$. Probability of $|\phi\rangle$ in $|\psi\rangle$: $|\langle\phi|\psi\rangle|^2$.</div>
+    <div class="remember">A ket is a column and a bra is the conjugated row; $\langle\phi|\psi\rangle = \sum\phi_i^*\psi_i$, $\langle\psi|\phi\rangle = \langle\phi|\psi\rangle^*$, and the probability of $|\phi\rangle$ in $|\psi\rangle$ is $|\langle\phi|\psi\rangle|^2$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Operators as matrices">
     <h2>Step 4 · Operators are matrices</h2>
-    <div class="idea">Pick a basis $|1\rangle, |2\rangle, \dots$ An operator $A$ becomes the matrix $$A_{mn} = \langle m|A|n\rangle$$ <b>Column $n$ holds $A|n\rangle$</b>, written out in the basis. <br>Two more tools: <br>• Completeness: $\sum_n|n\rangle\langle n| = 1$. <br>• A ket times a bra, $|u\rangle\langle v|$, is a matrix. $|u\rangle\langle u|$ projects onto $|u\rangle$.</div>
-    <div class="example"><span class="tagline">Worked example: the matrix of $x$ for the oscillator (lesson 4.03), on $|0\rangle, |1\rangle, |2\rangle$, in units of $\ell = \sqrt{\hbar/2m\omega}$</span>
+    <div class="idea">Choose a basis $|1\rangle, |2\rangle, \dots$. An operator $A$ then becomes the matrix $$A_{mn} = \langle m|A|n\rangle,$$ and <b>column $n$ holds $A|n\rangle$</b>, written out in the basis. <br>Two further tools: <br>• Completeness: $\sum_n|n\rangle\langle n| = 1$. <br>• A ket times a bra, $|u\rangle\langle v|$, is a matrix; $|u\rangle\langle u|$ projects onto $|u\rangle$.</div>
+    <div class="example"><span class="tagline">Worked example: write the matrix of $x$ for the oscillator (lesson 4.03) on $|0\rangle, |1\rangle, |2\rangle$, in units of $\ell = \sqrt{\hbar/2m\omega}$</span>
       <div class="walk">
-        <div class="ln">$x = \ell(a + a^\dagger)$</div>
-        <div class="ln">$x|0\rangle = \ell|1\rangle$: column 0 is $(0, 1, 0)$</div>
-        <div class="ln">$x|1\rangle = \ell(|0\rangle + \sqrt2|2\rangle)$: column 1 is $(1, 0, \sqrt2)$</div>
-        <div class="ln">$x|2\rangle = \ell(\sqrt2|1\rangle + \sqrt3|3\rangle)$: keeping $|0\rangle$–$|2\rangle$, column 2 is $(0, \sqrt2, 0)$</div>
-        <div class="ln">$$x = \ell\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; \sqrt2 \\ 0 &amp; \sqrt2 &amp; 0 \end{pmatrix}$$ Symmetric, as an observable's matrix should be (step 5).</div>
+        <div class="ln">In ladder form, $x = \ell(a + a^\dagger)$.</div>
+        <div class="ln">Since $x|0\rangle = \ell|1\rangle$, column 0 is $(0, 1, 0)$.</div>
+        <div class="ln">Since $x|1\rangle = \ell(|0\rangle + \sqrt2|2\rangle)$, column 1 is $(1, 0, \sqrt2)$.</div>
+        <div class="ln">Since $x|2\rangle = \ell(\sqrt2|1\rangle + \sqrt3|3\rangle)$, keeping only $|0\rangle$ to $|2\rangle$, column 2 is $(0, \sqrt2, 0)$.</div>
+        <div class="ln">Hence $$x = \ell\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; \sqrt2 \\ 0 &amp; \sqrt2 &amp; 0 \end{pmatrix},$$ which is symmetric, as the matrix of an observable should be (step 5).</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $|u\rangle = \tfrac{1}{\sqrt2}(1, 1)$. Write $P = |u\rangle\langle u|$ as a matrix. Check $P^2 = P$. Find $P\,(1, 0)$.
+      Let $|u\rangle = \tfrac{1}{\sqrt2}(1, 1)$. Write $P = |u\rangle\langle u|$ as a matrix, verify that $P^2 = P$, and find $P\,(1, 0)$.
       <div class="walk">
-        <div class="ln">Column times row: $P = \tfrac12\begin{pmatrix} 1 \\ 1 \end{pmatrix}(1, 1) = \tfrac12\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$</div>
-        <div class="ln">$P^2 = \tfrac14\begin{pmatrix} 1 + 1 &amp; 1 + 1 \\ 1 + 1 &amp; 1 + 1 \end{pmatrix} = \tfrac14\begin{pmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{pmatrix} = P$ ✓</div>
-        <div class="ln">$P(1, 0) = \tfrac12(1, 1)$: the part of $(1, 0)$ along $|u\rangle$.</div>
+        <div class="ln">A column times a row gives $P = \tfrac12\begin{pmatrix} 1 \\ 1 \end{pmatrix}(1, 1) = \tfrac12\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$.</div>
+        <div class="ln">Then $P^2 = \tfrac14\begin{pmatrix} 1 + 1 &amp; 1 + 1 \\ 1 + 1 &amp; 1 + 1 \end{pmatrix} = \tfrac14\begin{pmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{pmatrix} = P$, as required.</div>
+        <div class="ln">Finally, $P(1, 0) = \tfrac12(1, 1)$, which is the part of $(1, 0)$ along $|u\rangle$.</div>
       </div>
     </div>
-    <div class="remember">$A_{mn} = \langle m|A|n\rangle$: column $n$ holds $A|n\rangle$. Completeness: $\sum_n|n\rangle\langle n| = 1$. $P = |u\rangle\langle u|$ projects onto $|u\rangle$, and $P^2 = P$.</div>
+    <div class="remember">The matrix element $A_{mn} = \langle m|A|n\rangle$ puts $A|n\rangle$ in column $n$; completeness reads $\sum_n|n\rangle\langle n| = 1$, and $P = |u\rangle\langle u|$ projects onto $|u\rangle$ with $P^2 = P$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Hermitian operators">
-    <h2>Step 5 · Hermitian operators = observables</h2>
-    <div class="idea">The <b>adjoint</b> $A^\dagger$ is defined by $\langle f|Ag\rangle = \langle A^\dagger f|g\rangle$. For a matrix, it's the conjugate transpose. <br>$A$ is <b>Hermitian</b> if $A^\dagger = A$. Then: <br>• its eigenvalues are real; <br>• eigenvectors with different eigenvalues are orthogonal. <br>So every observable is a Hermitian operator. Rules: $(AB)^\dagger = B^\dagger A^\dagger$ and $(cA)^\dagger = c^*A^\dagger$.</div>
-    <div class="example"><span class="tagline">Worked example: is $p = -i\hbar\,d/dx$ Hermitian?</span>
+    <h2>Step 5 · Hermitian operators are the observables</h2>
+    <div class="idea">The <b>adjoint</b> $A^\dagger$ is defined by $\langle f|Ag\rangle = \langle A^\dagger f|g\rangle$; for a matrix, it is the conjugate transpose. <br>The operator $A$ is <b>Hermitian</b> if $A^\dagger = A$. Then: <br>• its eigenvalues are real; <br>• eigenvectors with different eigenvalues are orthogonal. <br>Every observable is therefore a Hermitian operator. The rules are $(AB)^\dagger = B^\dagger A^\dagger$ and $(cA)^\dagger = c^*A^\dagger$.</div>
+    <div class="example"><span class="tagline">Worked example: show that $p = -i\hbar\,d/dx$ is Hermitian</span>
       <div class="walk">
-        <div class="ln">First $d/dx$ alone: $\langle f|g'\rangle = \displaystyle\int f^*g'\,dx$</div>
-        <div class="ln">Integrate by parts: $= \big[f^*g\big]_{-\infty}^{\infty} - \displaystyle\int f'^*g\,dx = 0 - \langle f'|g\rangle$ (normalisable functions vanish at $\pm\infty$)</div>
-        <div class="ln">So $\left(\dfrac{d}{dx}\right)^\dagger = -\dfrac{d}{dx}$: <b>anti</b>-Hermitian.</div>
-        <div class="ln">$p^\dagger = (-i\hbar)^*\left(-\dfrac{d}{dx}\right) = (i\hbar)\left(-\dfrac{d}{dx}\right) = -i\hbar\dfrac{d}{dx} = p$ ✓ The $i$ fixes the sign.</div>
+        <div class="ln">Consider $d/dx$ alone first: $\langle f|g'\rangle = \displaystyle\int f^*g'\,dx$.</div>
+        <div class="ln">Integrating by parts gives $\big[f^*g\big]_{-\infty}^{\infty} - \displaystyle\int f'^*g\,dx = 0 - \langle f'|g\rangle$, because normalisable functions vanish at $\pm\infty$.</div>
+        <div class="ln">Hence $\left(\dfrac{d}{dx}\right)^\dagger = -\dfrac{d}{dx}$: the derivative is <b>anti</b>-Hermitian.</div>
+        <div class="ln">Then $p^\dagger = (-i\hbar)^*\left(-\dfrac{d}{dx}\right) = (i\hbar)\left(-\dfrac{d}{dx}\right) = -i\hbar\dfrac{d}{dx} = p$, as required. The factor $i$ corrects the sign.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Is $xp$ Hermitian? If not, find a Hermitian version.
-      <div class="hint">$(AB)^\dagger = B^\dagger A^\dagger$, and $px = xp - [x, p]$.</div>
+      Determine whether $xp$ is Hermitian. If it is not, find a Hermitian operator built from it.
+      <div class="hint">Use $(AB)^\dagger = B^\dagger A^\dagger$ and $px = xp - [x, p]$.</div>
       <div class="walk">
-        <div class="ln">$(xp)^\dagger = p^\dagger x^\dagger = px$</div>
-        <div class="ln">$px = xp - [x, p] = xp - i\hbar \ne xp$. Not Hermitian.</div>
-        <div class="ln">Average the two orders: $\left(\tfrac12(xp + px)\right)^\dagger = \tfrac12(px + xp)$ ✓ Hermitian.</div>
+        <div class="ln">The adjoint is $(xp)^\dagger = p^\dagger x^\dagger = px$.</div>
+        <div class="ln">Since $px = xp - [x, p] = xp - i\hbar \ne xp$, the operator $xp$ is not Hermitian.</div>
+        <div class="ln">Averaging the two orders gives $\left(\tfrac12(xp + px)\right)^\dagger = \tfrac12(px + xp)$, which is Hermitian.</div>
       </div>
     </div>
-    <div class="remember">$A^\dagger$ = conjugate transpose; $(AB)^\dagger = B^\dagger A^\dagger$. Hermitian ($A^\dagger = A$): real eigenvalues, orthogonal eigenvectors. $d/dx$ is anti-Hermitian; $p = -i\hbar\,d/dx$ is Hermitian; $xp$ isn't, $\tfrac12(xp + px)$ is.</div>
+    <div class="remember">The adjoint is the conjugate transpose, with $(AB)^\dagger = B^\dagger A^\dagger$; a Hermitian operator has real eigenvalues and orthogonal eigenvectors, and while $d/dx$ is anti-Hermitian, $p = -i\hbar\,d/dx$ and $\tfrac12(xp + px)$ are Hermitian but $xp$ is not.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Measurement with matrices">
-    <h2>Step 6 · Measurement in matrix language</h2>
-    <div class="idea">Measure observable $A$ on state $|\psi\rangle$: <br>• You get one of its <b>eigenvalues</b> $a_i$. <br>• With probability $P_i = |\langle a_i|\psi\rangle|^2$ (use normalised eigenvectors). <br>• Right after, the state is $|a_i\rangle$ ("collapse"). <br>The average: $\langle A\rangle = \langle\psi|A|\psi\rangle = \sum_ia_iP_i$.</div>
-    <div class="example"><span class="tagline">Worked example: $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$, state $|\psi\rangle = (1, 0)$</span>
+    <h2>Step 6 · Measurement in the language of matrices</h2>
+    <div class="idea">When an observable $A$ is measured on the state $|\psi\rangle$: <br>• the result is one of its <b>eigenvalues</b> $a_i$; <br>• it occurs with probability $P_i = |\langle a_i|\psi\rangle|^2$, using normalised eigenvectors; <br>• immediately afterwards, the state is $|a_i\rangle$ (the "collapse"). <br>The average is $\langle A\rangle = \langle\psi|A|\psi\rangle = \sum_ia_iP_i$.</div>
+    <div class="example"><span class="tagline">Worked example: measure $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$ on the state $|\psi\rangle = (1, 0)$</span>
       <div class="walk">
-        <div class="ln">$\det(A - \lambda) = (2 - \lambda)^2 - 1 = 0$, so $2 - \lambda = \pm1$: $\ \lambda = 3$ or $1$</div>
-        <div class="ln">$\lambda = 3$: $(2 - 3)u + v = 0$, so $v = u$: $\ |3\rangle = \tfrac{1}{\sqrt2}(1, 1)$</div>
-        <div class="ln">$\lambda = 1$: $(2 - 1)u + v = 0$, so $v = -u$: $\ |1\rangle = \tfrac{1}{\sqrt2}(1, -1)$</div>
-        <div class="ln">$P(3) = \left|\tfrac{1}{\sqrt2}\cdot1\right|^2 = \tfrac12$, $\ P(1) = \tfrac12$</div>
-        <div class="ln">$\langle A\rangle = 3\cdot\tfrac12 + 1\cdot\tfrac12 = 2$. Check: $\langle\psi|A|\psi\rangle = A_{11} = 2$ ✓</div>
+        <div class="ln">The characteristic equation is $\det(A - \lambda) = (2 - \lambda)^2 - 1 = 0$, so $2 - \lambda = \pm1$ and $\lambda = 3$ or $1$.</div>
+        <div class="ln">For $\lambda = 3$, $(2 - 3)u + v = 0$ gives $v = u$, so $|3\rangle = \tfrac{1}{\sqrt2}(1, 1)$.</div>
+        <div class="ln">For $\lambda = 1$, $(2 - 1)u + v = 0$ gives $v = -u$, so $|1\rangle = \tfrac{1}{\sqrt2}(1, -1)$.</div>
+        <div class="ln">The probabilities are $P(3) = \left|\tfrac{1}{\sqrt2}\cdot1\right|^2 = \tfrac12$ and $P(1) = \tfrac12$.</div>
+        <div class="ln">The average is $\langle A\rangle = 3\cdot\tfrac12 + 1\cdot\tfrac12 = 2$. As a check, $\langle\psi|A|\psi\rangle = A_{11} = 2$, in agreement.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same $A$, but now $|\psi\rangle = \tfrac15(3, 4)$. Probabilities and $\langle A\rangle$? Check $\langle A\rangle$ directly.
+      The same observable $A$ is measured on the state $|\psi\rangle = \tfrac15(3, 4)$. Find the probabilities of the two results and $\langle A\rangle$, and check $\langle A\rangle$ directly.
       <div class="walk">
-        <div class="ln">$\langle3|\psi\rangle = \dfrac{3 + 4}{5\sqrt2} = \dfrac{7}{5\sqrt2}$, so $P(3) = \dfrac{49}{50}$</div>
-        <div class="ln">$\langle1|\psi\rangle = \dfrac{3 - 4}{5\sqrt2}$, so $P(1) = \dfrac{1}{50}$</div>
-        <div class="ln">$\langle A\rangle = 3\cdot\dfrac{49}{50} + 1\cdot\dfrac{1}{50} = \dfrac{148}{50} = \dfrac{74}{25}$</div>
-        <div class="ln">Directly: $\dfrac{1}{25}\left(2\cdot3^2 + 2\cdot1\cdot3\cdot4 + 2\cdot4^2\right) = \dfrac{18 + 24 + 32}{25} = \dfrac{74}{25}$ ✓</div>
+        <div class="ln">The first amplitude is $\langle3|\psi\rangle = \dfrac{3 + 4}{5\sqrt2} = \dfrac{7}{5\sqrt2}$, so $P(3) = \dfrac{49}{50}$.</div>
+        <div class="ln">The second is $\langle1|\psi\rangle = \dfrac{3 - 4}{5\sqrt2}$, so $P(1) = \dfrac{1}{50}$.</div>
+        <div class="ln">The average is $\langle A\rangle = 3\cdot\dfrac{49}{50} + 1\cdot\dfrac{1}{50} = \dfrac{148}{50} = \dfrac{74}{25}$.</div>
+        <div class="ln">Directly, $\langle\psi|A|\psi\rangle = \dfrac{1}{25}\left(2\cdot3^2 + 2\cdot1\cdot3\cdot4 + 2\cdot4^2\right) = \dfrac{18 + 24 + 32}{25} = \dfrac{74}{25}$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Measuring $A$ gives an eigenvalue $a_i$ with probability $|\langle a_i|\psi\rangle|^2$; the state becomes $|a_i\rangle$. $\langle A\rangle = \langle\psi|A|\psi\rangle = \sum a_iP_i$.</div>
+    <div class="remember">A measurement of $A$ gives an eigenvalue $a_i$ with probability $|\langle a_i|\psi\rangle|^2$ and leaves the state in $|a_i\rangle$; the average is $\langle A\rangle = \langle\psi|A|\psi\rangle = \sum a_iP_i$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Commutators & [x, p]">
     <h2>Step 7 · Commutators and $[x, p] = i\hbar$</h2>
-    <div class="idea">$$[A, B] = AB - BA$$ Rules you'll use constantly: <br>• $[A, B] = -[B, A]$ <br>• $[A, B + C] = [A, B] + [A, C]$ <br>• Product rule: $[A, BC] = [A, B]C + B[A, C]$ (keep the order!) <br>The basic one: $[x, p] = i\hbar$.</div>
-    <div class="example"><span class="tagline">Worked example: prove $[x, p] = i\hbar$ with a test function $f$</span>
+    <div class="idea">The commutator is $$[A, B] = AB - BA.$$ These rules are used constantly: <br>• $[A, B] = -[B, A]$; <br>• $[A, B + C] = [A, B] + [A, C]$; <br>• the product rule, $[A, BC] = [A, B]C + B[A, C]$, keeping the order. <br>The fundamental one is $[x, p] = i\hbar$.</div>
+    <div class="example"><span class="tagline">Worked example: prove $[x, p] = i\hbar$ using a test function $f$</span>
       <div class="walk">
-        <div class="ln">$[x, p]f = x(pf) - p(xf)$</div>
-        <div class="ln">$x(pf) = -i\hbar xf'$</div>
-        <div class="ln">$p(xf) = -i\hbar(xf)' = -i\hbar(f + xf')$</div>
-        <div class="ln">Subtract: $-i\hbar xf' + i\hbar f + i\hbar xf' = i\hbar f$</div>
+        <div class="ln">By definition, $[x, p]f = x(pf) - p(xf)$.</div>
+        <div class="ln">The first term is $x(pf) = -i\hbar xf'$.</div>
+        <div class="ln">The second is $p(xf) = -i\hbar(xf)' = -i\hbar(f + xf')$.</div>
+        <div class="ln">Subtracting gives $-i\hbar xf' + i\hbar f + i\hbar xf' = i\hbar f$.</div>
         <div class="ln">This holds for every $f$, so $[x, p] = i\hbar$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Use the product rule (no test function) to find $[x, p^2]$ and $[x^2, p]$.
+      Use the product rule, without a test function, to find $[x, p^2]$ and $[x^2, p]$.
       <div class="walk">
-        <div class="ln">$[x, pp] = [x, p]p + p[x, p] = i\hbar p + i\hbar p = 2i\hbar p$</div>
-        <div class="ln">$[xx, p] = x[x, p] + [x, p]x = i\hbar x + i\hbar x = 2i\hbar x$</div>
+        <div class="ln">The first is $[x, pp] = [x, p]p + p[x, p] = i\hbar p + i\hbar p = 2i\hbar p$.</div>
+        <div class="ln">The second is $[xx, p] = x[x, p] + [x, p]x = i\hbar x + i\hbar x = 2i\hbar x$.</div>
       </div>
     </div>
-    <div class="remember">$[A, BC] = [A, B]C + B[A, C]$. $\ [x, p] = i\hbar$, $\ [x, p^2] = 2i\hbar p$, $\ [x^2, p] = 2i\hbar x$.</div>
+    <div class="remember">The product rule is $[A, BC] = [A, B]C + B[A, C]$, and it gives $[x, p] = i\hbar$, $[x, p^2] = 2i\hbar p$ and $[x^2, p] = 2i\hbar x$.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="The commutator toolkit">
     <h2>Step 8 · The commutator toolkit</h2>
-    <div class="idea">Two shortcuts cover most exam questions: $$[x, f(p)] = i\hbar f'(p),\qquad [p, g(x)] = -i\hbar g'(x)$$ Inside a commutator, $x$ acts like $i\hbar\,d/dp$ on functions of $p$, and $p$ acts like $-i\hbar\,d/dx$ on functions of $x$. <br>Different directions commute: $[x, p_y] = 0$, $[y, p_x] = 0$.</div>
-    <div class="example"><span class="tagline">Worked example: $[p, V(x)]$, then $[p, x^3]$</span>
+    <div class="idea">Two shortcuts cover most exam questions: $$[x, f(p)] = i\hbar f'(p),\qquad [p, g(x)] = -i\hbar g'(x).$$ Inside a commutator, $x$ acts like $i\hbar\,d/dp$ on functions of $p$, and $p$ acts like $-i\hbar\,d/dx$ on functions of $x$. <br>Operators in different directions commute: $[x, p_y] = 0$ and $[y, p_x] = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: find $[p, V(x)]$, and then $[p, x^3]$</span>
       <div class="walk">
-        <div class="ln">$[p, V]f = -i\hbar(Vf)' + i\hbar Vf'$</div>
-        <div class="ln">$= -i\hbar(V'f + Vf') + i\hbar Vf' = -i\hbar V'f$</div>
-        <div class="ln">So $[p, V(x)] = -i\hbar V'(x)$</div>
-        <div class="ln">$[p, x^3] = -i\hbar\cdot3x^2 = -3i\hbar x^2$</div>
+        <div class="ln">Acting on a test function, $[p, V]f = -i\hbar(Vf)' + i\hbar Vf'$.</div>
+        <div class="ln">Expanding, $-i\hbar(V'f + Vf') + i\hbar Vf' = -i\hbar V'f$.</div>
+        <div class="ln">Hence $[p, V(x)] = -i\hbar V'(x)$.</div>
+        <div class="ln">In particular, $[p, x^3] = -i\hbar\cdot3x^2 = -3i\hbar x^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $[x, p^3]$ &nbsp; (b) $[p, e^{ax}]$ &nbsp; (c) $[L_z, x]$ where $L_z = xp_y - yp_x$.
+      Evaluate (a) $[x, p^3]$, (b) $[p, e^{ax}]$ and (c) $[L_z, x]$, where $L_z = xp_y - yp_x$.
       <div class="walk">
-        <div class="ln">(a) $i\hbar\cdot3p^2 = 3i\hbar p^2$</div>
-        <div class="ln">(b) $-i\hbar\cdot ae^{ax} = -i\hbar ae^{ax}$</div>
-        <div class="ln">(c) $[xp_y, x] = 0$ ($x$ commutes with $x$ and with $p_y$)</div>
-        <div class="ln">$[-yp_x, x] = -y[p_x, x] = -y(-i\hbar) = i\hbar y$. So $[L_z, x] = i\hbar y$.</div>
+        <div class="ln">(a) The shortcut gives $i\hbar\cdot3p^2 = 3i\hbar p^2$.</div>
+        <div class="ln">(b) The shortcut gives $-i\hbar\cdot ae^{ax} = -i\hbar ae^{ax}$.</div>
+        <div class="ln">(c) First, $[xp_y, x] = 0$, because $x$ commutes with $x$ and with $p_y$.</div>
+        <div class="ln">Then $[-yp_x, x] = -y[p_x, x] = -y(-i\hbar) = i\hbar y$, so $[L_z, x] = i\hbar y$.</div>
       </div>
     </div>
-    <div class="remember">$[x, f(p)] = i\hbar f'(p)$; $\ [p, g(x)] = -i\hbar g'(x)$. Different directions commute. $[L_z, x] = i\hbar y$.</div>
+    <div class="remember">The shortcuts are $[x, f(p)] = i\hbar f'(p)$ and $[p, g(x)] = -i\hbar g'(x)$; operators in different directions commute, and $[L_z, x] = i\hbar y$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Compatible observables">
     <h2>Step 9 · Compatible observables</h2>
-    <div class="idea">If $[A, B] = 0$: <br>• $A$ and $B$ share a set of eigenvectors; <br>• both can have sharp values at once; <br>• measuring one doesn't disturb the other. <br>If $[A, B] \ne 0$, measuring $A$ scrambles $B$. And if $Q$ commutes with $H$, $Q$ is conserved (step 11).</div>
-    <div class="example"><span class="tagline">Worked example: $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$ and $B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$</span>
+    <div class="idea">If $[A, B] = 0$: <br>• $A$ and $B$ share a set of eigenvectors; <br>• both can have sharp values at the same time; <br>• measuring one does not disturb the other. <br>If $[A, B] \ne 0$, measuring $A$ disturbs $B$. If $Q$ commutes with $H$, $Q$ is conserved (step 11).</div>
+    <div class="example"><span class="tagline">Worked example: test whether $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$ and $B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$ commute</span>
       <div class="walk">
-        <div class="ln">$AB = \begin{pmatrix} 2\cdot0 + 1\cdot1 &amp; 2\cdot1 + 1\cdot0 \\ 1\cdot0 + 2\cdot1 &amp; 1\cdot1 + 2\cdot0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$</div>
-        <div class="ln">$BA = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$ (same). So $[A, B] = 0$.</div>
-        <div class="ln">$B$'s eigenvectors: $\tfrac{1}{\sqrt2}(1, 1)$ ($+1$) and $\tfrac{1}{\sqrt2}(1, -1)$ ($-1$). They are exactly $A$'s, from step 6 ✓</div>
+        <div class="ln">The product is $AB = \begin{pmatrix} 2\cdot0 + 1\cdot1 &amp; 2\cdot1 + 1\cdot0 \\ 1\cdot0 + 2\cdot1 &amp; 1\cdot1 + 2\cdot0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$.</div>
+        <div class="ln">The reverse product $BA = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}$ is the same, so $[A, B] = 0$.</div>
+        <div class="ln">The eigenvectors of $B$ are $\tfrac{1}{\sqrt2}(1, 1)$, with eigenvalue $+1$, and $\tfrac{1}{\sqrt2}(1, -1)$, with eigenvalue $-1$. These are exactly the eigenvectors of $A$ found in step 6, as expected.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Does $B$ commute with $C = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$?
+      Determine whether $B$ commutes with $C = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$.
       <div class="walk">
-        <div class="ln">$BC = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$, $\ CB = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}$</div>
-        <div class="ln">$[B, C] = \begin{pmatrix} 0 &amp; -2 \\ 2 &amp; 0 \end{pmatrix} \ne 0$</div>
-        <div class="ln">No. $C$'s eigenvectors $(1, 0)$ and $(0, 1)$ are not eigenvectors of $B$.</div>
+        <div class="ln">The products are $BC = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$ and $CB = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}$.</div>
+        <div class="ln">Hence $[B, C] = \begin{pmatrix} 0 &amp; -2 \\ 2 &amp; 0 \end{pmatrix} \ne 0$.</div>
+        <div class="ln">They do not commute: the eigenvectors $(1, 0)$ and $(0, 1)$ of $C$ are not eigenvectors of $B$.</div>
       </div>
     </div>
-    <div class="remember">$[A, B] = 0$ ⇔ a common set of eigenvectors ⇔ both can be sharp at once. If $[Q, H] = 0$, $Q$ is conserved.</div>
+    <div class="remember">Two observables commute exactly when they share a set of eigenvectors, so that both can be sharp at once; if $[Q, H] = 0$, $Q$ is conserved.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="The uncertainty principle">
     <h2>Step 10 · The general uncertainty principle</h2>
-    <div class="idea">For any two observables, in any state: $$\sigma_A\sigma_B \ge \frac12\left|\langle[A, B]\rangle\right|$$ For $x$ and $p$, $[x, p] = i\hbar$ gives $\sigma_x\sigma_p \ge \hbar/2$ in every state. For other pairs, the bound can depend on the state.</div>
-    <div class="example"><span class="tagline">Worked example: $x$ and $p$</span>
+    <div class="idea">For any two observables, in any state, $$\sigma_A\sigma_B \ge \frac12\left|\langle[A, B]\rangle\right|.$$ For $x$ and $p$, $[x, p] = i\hbar$ gives $\sigma_x\sigma_p \ge \hbar/2$ in every state. For other pairs, the bound may depend on the state.</div>
+    <div class="example"><span class="tagline">Worked example: apply it to $x$ and $p$</span>
       <div class="walk">
-        <div class="ln">$\langle[x, p]\rangle = \langle i\hbar\rangle = i\hbar$ (a number, in every normalised state)</div>
-        <div class="ln">$\tfrac12|i\hbar| = \tfrac{\hbar}{2}$, so $\sigma_x\sigma_p \ge \tfrac\hbar2$</div>
-        <div class="ln">The oscillator ground state (4.03) sits exactly on the bound.</div>
+        <div class="ln">In every normalised state, $\langle[x, p]\rangle = \langle i\hbar\rangle = i\hbar$, which is a number.</div>
+        <div class="ln">Hence the bound is $\tfrac12|i\hbar| = \tfrac{\hbar}{2}$, so $\sigma_x\sigma_p \ge \tfrac\hbar2$.</div>
+        <div class="ln">The oscillator ground state (lesson 4.03) lies exactly on this bound.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Pauli matrices: $\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, $\sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$, $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$. (a) Show $[\sigma_x, \sigma_y] = 2i\sigma_z$. (b) In the state $(1, 0)$, find the bound and check it.
+      The Pauli matrices are $\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, $\sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$ and $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$. (a) Show that $[\sigma_x, \sigma_y] = 2i\sigma_z$. (b) In the state $(1, 0)$, find the uncertainty bound for $\sigma_x$ and $\sigma_y$, and check it.
       <div class="walk">
-        <div class="ln">(a) $\sigma_x\sigma_y = \begin{pmatrix} i &amp; 0 \\ 0 &amp; -i \end{pmatrix} = i\sigma_z$; $\ \sigma_y\sigma_x = \begin{pmatrix} -i &amp; 0 \\ 0 &amp; i \end{pmatrix} = -i\sigma_z$. Difference: $2i\sigma_z$ ✓</div>
-        <div class="ln">(b) Bound: $\tfrac12|2i\langle\sigma_z\rangle| = |\langle\sigma_z\rangle| = 1$ (since $\sigma_z(1, 0) = (1, 0)$)</div>
-        <div class="ln">$\sigma_x^2 = 1$, so $\langle\sigma_x^2\rangle = 1$. $\ \langle\sigma_x\rangle = $ the $(1,1)$ entry $= 0$. So $\Delta\sigma_x = 1$. The same for $\sigma_y$.</div>
-        <div class="ln">$\Delta\sigma_x\Delta\sigma_y = 1 \ge 1$ ✓ (exactly on the bound)</div>
+        <div class="ln">(a) The products are $\sigma_x\sigma_y = \begin{pmatrix} i &amp; 0 \\ 0 &amp; -i \end{pmatrix} = i\sigma_z$ and $\sigma_y\sigma_x = \begin{pmatrix} -i &amp; 0 \\ 0 &amp; i \end{pmatrix} = -i\sigma_z$, so their difference is $2i\sigma_z$, as required.</div>
+        <div class="ln">(b) Since $\sigma_z(1, 0) = (1, 0)$, the bound is $\tfrac12|2i\langle\sigma_z\rangle| = |\langle\sigma_z\rangle| = 1$.</div>
+        <div class="ln">Since $\sigma_x^2 = 1$, $\langle\sigma_x^2\rangle = 1$, and $\langle\sigma_x\rangle$ is the $(1,1)$ entry, which is 0. Hence $\Delta\sigma_x = 1$, and the same holds for $\sigma_y$.</div>
+        <div class="ln">Then $\Delta\sigma_x\Delta\sigma_y = 1 \ge 1$, so the state lies exactly on the bound.</div>
       </div>
     </div>
-    <div class="remember">$\sigma_A\sigma_B \ge \tfrac12|\langle[A, B]\rangle|$. For $x, p$: $\hbar/2$ in every state. Pauli: $[\sigma_x, \sigma_y] = 2i\sigma_z$.</div>
+    <div class="remember">The general uncertainty relation is $\sigma_A\sigma_B \ge \tfrac12|\langle[A, B]\rangle|$, which gives $\hbar/2$ for $x$ and $p$ in every state; the Pauli matrices satisfy $[\sigma_x, \sigma_y] = 2i\sigma_z$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="How averages change in time">
     <h2>Step 11 · How averages change in time</h2>
-    <div class="idea">$$\frac{d}{dt}\langle Q\rangle = \frac i\hbar\langle[H, Q]\rangle + \left\langle\frac{\partial Q}{\partial t}\right\rangle$$ If $Q$ has no explicit $t$ and commutes with $H$, $\langle Q\rangle$ never changes: <b>conserved</b>. <br>Compare lesson 2.03: classically $\dot Q = \{Q, H\}$. Quantum: replace $\{\,,\}$ by $[\,,]/i\hbar$.</div>
-    <div class="example"><span class="tagline">Worked example: Ehrenfest's theorem, with $H = p^2/2m + V(x)$</span>
+    <div class="idea">The rate of change of an average is $$\frac{d}{dt}\langle Q\rangle = \frac i\hbar\langle[H, Q]\rangle + \left\langle\frac{\partial Q}{\partial t}\right\rangle.$$ If $Q$ has no explicit dependence on $t$ and commutes with $H$, then $\langle Q\rangle$ never changes: it is <b>conserved</b>. <br>Compare lesson 2.03, where classically $\dot Q = \{Q, H\}$. The quantum rule replaces the Poisson bracket $\{\,,\}$ by $[\,,]/i\hbar$.</div>
+    <div class="example"><span class="tagline">Worked example: derive Ehrenfest's theorem for $H = p^2/2m + V(x)$</span>
       <div class="walk">
-        <div class="ln">$Q = x$: $\ [H, x] = \dfrac{1}{2m}[p^2, x] = \dfrac{1}{2m}(-2i\hbar p) = -\dfrac{i\hbar p}{m}$</div>
-        <div class="ln">$\dfrac{d\langle x\rangle}{dt} = \dfrac i\hbar\cdot\left(-\dfrac{i\hbar\langle p\rangle}{m}\right) = \dfrac{\langle p\rangle}{m}$</div>
-        <div class="ln">$Q = p$: $\ [H, p] = [V, p] = -[p, V] = i\hbar V'$</div>
-        <div class="ln">$\dfrac{d\langle p\rangle}{dt} = \dfrac i\hbar\cdot i\hbar\langle V'\rangle = -\langle V'\rangle$: Newton's law, for averages.</div>
+        <div class="ln">For $Q = x$, $[H, x] = \dfrac{1}{2m}[p^2, x] = \dfrac{1}{2m}(-2i\hbar p) = -\dfrac{i\hbar p}{m}$.</div>
+        <div class="ln">Hence $\dfrac{d\langle x\rangle}{dt} = \dfrac i\hbar\cdot\left(-\dfrac{i\hbar\langle p\rangle}{m}\right) = \dfrac{\langle p\rangle}{m}$.</div>
+        <div class="ln">For $Q = p$, $[H, p] = [V, p] = -[p, V] = i\hbar V'$.</div>
+        <div class="ln">Hence $\dfrac{d\langle p\rangle}{dt} = \dfrac i\hbar\cdot i\hbar\langle V'\rangle = -\langle V'\rangle$, which is Newton's law for the averages.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn: the virial theorem</span>
-      Take $Q = xp$. Show $\dfrac{d}{dt}\langle xp\rangle = 2\langle T\rangle - \langle xV'\rangle$. What does it give in a stationary state of the oscillator?
-      <div class="hint">$[H, xp] = [H, x]p + x[H, p]$.</div>
+      Take $Q = xp$. Show that $\dfrac{d}{dt}\langle xp\rangle = 2\langle T\rangle - \langle xV'\rangle$, and state what this gives in a stationary state of the harmonic oscillator.
+      <div class="hint">Use $[H, xp] = [H, x]p + x[H, p]$.</div>
       <div class="walk">
-        <div class="ln">$[H, x]p = -\dfrac{i\hbar}{m}p^2$; $\ x[H, p] = i\hbar xV'$</div>
-        <div class="ln">$\dfrac i\hbar\langle[H, xp]\rangle = \dfrac{\langle p^2\rangle}{m} - \langle xV'\rangle = 2\langle T\rangle - \langle xV'\rangle$</div>
-        <div class="ln">Stationary state: nothing changes, so $2\langle T\rangle = \langle xV'\rangle$</div>
-        <div class="ln">Oscillator: $xV' = x\cdot m\omega^2x = 2V$, so $\langle T\rangle = \langle V\rangle$ (matches 4.03).</div>
+        <div class="ln">The two pieces are $[H, x]p = -\dfrac{i\hbar}{m}p^2$ and $x[H, p] = i\hbar xV'$.</div>
+        <div class="ln">Hence $\dfrac i\hbar\langle[H, xp]\rangle = \dfrac{\langle p^2\rangle}{m} - \langle xV'\rangle = 2\langle T\rangle - \langle xV'\rangle$.</div>
+        <div class="ln">In a stationary state nothing changes, so $2\langle T\rangle = \langle xV'\rangle$.</div>
+        <div class="ln">For the oscillator, $xV' = x\cdot m\omega^2x = 2V$, so $\langle T\rangle = \langle V\rangle$, in agreement with lesson 4.03.</div>
       </div>
     </div>
-    <div class="remember">$\frac{d}{dt}\langle Q\rangle = \frac i\hbar\langle[H, Q]\rangle + \langle\partial_tQ\rangle$: conserved if $[Q, H] = 0$. Ehrenfest: $\frac{d\langle x\rangle}{dt} = \frac{\langle p\rangle}{m}$, $\frac{d\langle p\rangle}{dt} = -\langle V'\rangle$.</div>
+    <div class="remember">The averages obey $\frac{d}{dt}\langle Q\rangle = \frac i\hbar\langle[H, Q]\rangle + \langle\partial_tQ\rangle$, so $Q$ is conserved if $[Q, H] = 0$; Ehrenfest's theorem gives $\frac{d\langle x\rangle}{dt} = \frac{\langle p\rangle}{m}$ and $\frac{d\langle p\rangle}{dt} = -\langle V'\rangle$.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Momentum space">
     <h2>Step 12 · Momentum space</h2>
-    <div class="idea">The same state, written as a function of $p$: $$\phi(p) = \langle p|\psi\rangle = \frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$$ This is the Fourier transform (Math 07). <br>In momentum space the roles swap: $p$ just multiplies, and $x = i\hbar\,d/dp$.</div>
+    <div class="idea">The same state can be written as a function of $p$: $$\phi(p) = \langle p|\psi\rangle = \frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx.$$ This is the Fourier transform (lesson 1.07). <br>In momentum space the roles are exchanged: $p$ simply multiplies, and $x = i\hbar\,d/dp$.</div>
     <div class="example"><span class="tagline">Worked example: use $x = i\hbar\,d/dp$ to prove $[x, f(p)] = i\hbar f'(p)$</span>
       <div class="walk">
-        <div class="ln">Test function $g(p)$: $\ x(fg) = i\hbar(fg)' = i\hbar(f'g + fg')$</div>
-        <div class="ln">$f(xg) = i\hbar fg'$</div>
-        <div class="ln">Subtract: $[x, f]g = i\hbar f'g$ ✓</div>
+        <div class="ln">For a test function $g(p)$, $x(fg) = i\hbar(fg)' = i\hbar(f'g + fg')$.</div>
+        <div class="ln">The other order gives $f(xg) = i\hbar fg'$.</div>
+        <div class="ln">Subtracting gives $[x, f]g = i\hbar f'g$, as required.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn (Griffiths Example 3.4)</span>
-      Find $\phi(p)$ for the delta-well ground state $\psi = \sqrt\kappa\,e^{-\kappa|x|}$ (lesson 4.04).
-      <div class="hint">Split at 0. Write $k = p/\hbar$. Each half is $\int_0^\infty e^{-cx}dx = 1/c$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn (Griffiths, Example 3.4)</span>
+      Find the momentum-space wave function $\phi(p)$ for the delta-well ground state $\psi = \sqrt\kappa\,e^{-\kappa|x|}$ (lesson 4.04).
+      <div class="hint">Split the integral at 0 and write $k = p/\hbar$. Each half is of the form $\int_0^\infty e^{-cx}dx = 1/c$.</div>
       <div class="walk">
-        <div class="ln">$\displaystyle\int_{-\infty}^{\infty}e^{-\kappa|x|}e^{-ikx}dx = \int_0^\infty e^{-(\kappa + ik)x}dx + \int_0^\infty e^{-(\kappa - ik)x}dx$</div>
-        <div class="ln">$= \dfrac{1}{\kappa + ik} + \dfrac{1}{\kappa - ik} = \dfrac{(\kappa - ik) + (\kappa + ik)}{\kappa^2 + k^2} = \dfrac{2\kappa}{\kappa^2 + k^2}$</div>
-        <div class="ln">$\phi(p) = \dfrac{\sqrt\kappa}{\sqrt{2\pi\hbar}}\cdot\dfrac{2\kappa}{\kappa^2 + p^2/\hbar^2}$. Multiply top and bottom by $\hbar^2$ and let $p_0 = \hbar\kappa$:</div>
-        <div class="ln">$\phi(p) = \sqrt{\dfrac2\pi}\,\dfrac{p_0^{3/2}}{p^2 + p_0^2}$: a Lorentzian. The sharp cusp in $x$ gives a slow $1/p^2$ tail in $p$.</div>
+        <div class="ln">The integral splits as $\displaystyle\int_{-\infty}^{\infty}e^{-\kappa|x|}e^{-ikx}dx = \int_0^\infty e^{-(\kappa + ik)x}dx + \int_0^\infty e^{-(\kappa - ik)x}dx$.</div>
+        <div class="ln">This equals $\dfrac{1}{\kappa + ik} + \dfrac{1}{\kappa - ik} = \dfrac{(\kappa - ik) + (\kappa + ik)}{\kappa^2 + k^2} = \dfrac{2\kappa}{\kappa^2 + k^2}$.</div>
+        <div class="ln">Hence $\phi(p) = \dfrac{\sqrt\kappa}{\sqrt{2\pi\hbar}}\cdot\dfrac{2\kappa}{\kappa^2 + p^2/\hbar^2}$. Multiply the top and bottom by $\hbar^2$ and let $p_0 = \hbar\kappa$.</div>
+        <div class="ln">The result is $\phi(p) = \sqrt{\dfrac2\pi}\,\dfrac{p_0^{3/2}}{p^2 + p_0^2}$, a Lorentzian. The sharp cusp in $x$ produces a slowly decaying $1/p^2$ tail in $p$.</div>
       </div>
     </div>
-    <div class="remember">$\phi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi\,dx$ (Fourier transform). In momentum space $x = i\hbar\,d/dp$. Delta-well state ↔ Lorentzian $\sqrt{2/\pi}\,p_0^{3/2}/(p^2 + p_0^2)$.</div>
+    <div class="remember">The momentum-space wave function is the Fourier transform $\phi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi\,dx$, in which $x = i\hbar\,d/dp$; the delta-well state becomes the Lorentzian $\sqrt{2/\pi}\,p_0^{3/2}/(p^2 + p_0^2)$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="A two-state system">
     <h2>Step 13 · Matrix mechanics: a two-state system</h2>
-    <div class="idea">Many real systems have just two states that matter: the ammonia molecule's nitrogen above or below the plane, a spin, a qubit. Take $$H = \begin{pmatrix} E_0 &amp; -A \\ -A &amp; E_0 \end{pmatrix}$$ The off-diagonal $-A$ lets the system hop between $|1\rangle$ and $|2\rangle$. <br>• Energies: $E_0 - A$ and $E_0 + A$. <br>• States: $\tfrac{1}{\sqrt2}(1, 1)$ and $\tfrac{1}{\sqrt2}(1, -1)$.</div>
-    <div class="example"><span class="tagline">Worked example: find the energies and states</span>
+    <div class="idea">Many real systems have only two states that matter: the nitrogen of the ammonia molecule above or below the plane, a spin, a qubit. Take $$H = \begin{pmatrix} E_0 &amp; -A \\ -A &amp; E_0 \end{pmatrix}.$$ The off-diagonal element $-A$ lets the system hop between $|1\rangle$ and $|2\rangle$. <br>• The energies are $E_0 - A$ and $E_0 + A$. <br>• The states are $\tfrac{1}{\sqrt2}(1, 1)$ and $\tfrac{1}{\sqrt2}(1, -1)$.</div>
+    <div class="example"><span class="tagline">Worked example: find the energies and the stationary states</span>
       <div class="walk">
-        <div class="ln">$\det\begin{pmatrix} E_0 - E &amp; -A \\ -A &amp; E_0 - E \end{pmatrix} = (E_0 - E)^2 - A^2 = 0$</div>
-        <div class="ln">$E_0 - E = \pm A$, so $E = E_0 \mp A$</div>
-        <div class="ln">$E = E_0 - A$: $\ Au - Av = 0$, so $v = u$: $\ |{+}\rangle = \tfrac{1}{\sqrt2}(1, 1)$, the lower level</div>
-        <div class="ln">$E = E_0 + A$: $\ -Au - Av = 0$, so $v = -u$: $\ |{-}\rangle = \tfrac{1}{\sqrt2}(1, -1)$</div>
+        <div class="ln">The characteristic equation is $\det\begin{pmatrix} E_0 - E &amp; -A \\ -A &amp; E_0 - E \end{pmatrix} = (E_0 - E)^2 - A^2 = 0$.</div>
+        <div class="ln">Hence $E_0 - E = \pm A$, so $E = E_0 \mp A$.</div>
+        <div class="ln">For $E = E_0 - A$, the equation $Au - Av = 0$ gives $v = u$, so $|{+}\rangle = \tfrac{1}{\sqrt2}(1, 1)$, the lower level.</div>
+        <div class="ln">For $E = E_0 + A$, the equation $-Au - Av = 0$ gives $v = -u$, so $|{-}\rangle = \tfrac{1}{\sqrt2}(1, -1)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Start in $|1\rangle$. Find the probability of being in $|2\rangle$ at time $t$. When is it first 1?
-      <div class="hint">$|1\rangle = \tfrac{1}{\sqrt2}(|{+}\rangle + |{-}\rangle)$. Give each piece its own $e^{-iEt/\hbar}$.</div>
+      The system starts in $|1\rangle$. Find the probability of finding it in $|2\rangle$ at time $t$, and find the first time at which this probability equals 1.
+      <div class="hint">Write $|1\rangle = \tfrac{1}{\sqrt2}(|{+}\rangle + |{-}\rangle)$, and give each piece its own factor $e^{-iEt/\hbar}$.</div>
       <div class="walk">
-        <div class="ln">$|\psi(t)\rangle = \tfrac{1}{\sqrt2}\left(e^{-i(E_0 - A)t/\hbar}|{+}\rangle + e^{-i(E_0 + A)t/\hbar}|{-}\rangle\right)$</div>
-        <div class="ln">Component 2: $\tfrac12e^{-iE_0t/\hbar}\left(e^{iAt/\hbar} - e^{-iAt/\hbar}\right) = \tfrac12e^{-iE_0t/\hbar}\cdot2i\sin(At/\hbar)$</div>
-        <div class="ln">$P_2(t) = \sin^2(At/\hbar)$</div>
-        <div class="ln">First equal to 1 when $At/\hbar = \pi/2$: $\ t = \dfrac{\pi\hbar}{2A}$. The system sloshes back and forth (the ammonia maser runs on this).</div>
+        <div class="ln">The evolved state is $|\psi(t)\rangle = \tfrac{1}{\sqrt2}\left(e^{-i(E_0 - A)t/\hbar}|{+}\rangle + e^{-i(E_0 + A)t/\hbar}|{-}\rangle\right)$.</div>
+        <div class="ln">Its second component is $\tfrac12e^{-iE_0t/\hbar}\left(e^{iAt/\hbar} - e^{-iAt/\hbar}\right) = \tfrac12e^{-iE_0t/\hbar}\cdot2i\sin(At/\hbar)$.</div>
+        <div class="ln">Hence $P_2(t) = \sin^2(At/\hbar)$.</div>
+        <div class="ln">It first equals 1 when $At/\hbar = \pi/2$, that is, at $t = \dfrac{\pi\hbar}{2A}$. The system oscillates back and forth; the ammonia maser is based on this.</div>
       </div>
     </div>
-    <div class="remember">$H = \begin{pmatrix} E_0 &amp; -A \\ -A &amp; E_0 \end{pmatrix}$: energies $E_0 \mp A$, states $\tfrac{1}{\sqrt2}(1, \pm1)$. Start in $|1\rangle$: $P_2(t) = \sin^2(At/\hbar)$, full swap at $t = \pi\hbar/2A$.</div>
+    <div class="remember">The two-state Hamiltonian $H = \begin{pmatrix} E_0 &amp; -A \\ -A &amp; E_0 \end{pmatrix}$ has energies $E_0 \mp A$ with states $\tfrac{1}{\sqrt2}(1, \pm1)$; starting in $|1\rangle$, $P_2(t) = \sin^2(At/\hbar)$, with a full transfer at $t = \pi\hbar/2A$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Exam lens: commutators">
     <h2>Step 14 · Exam lens I: commutator algebra</h2>
-    <div class="idea">Use the product rule and the two shortcuts. Never expand with test functions in the exam unless you have to.</div>
-    <div class="try"><span class="tagline">📝 2012, Part B, Q38</span>
-      $[x^2, p^2]$ is: (A) $2i\hbar xp$ &nbsp; (B) $2i\hbar(xp + px)$ &nbsp; (C) $2i\hbar px$ &nbsp; (D) $2i\hbar(xp - px)$ <br><small>(The paper prints $h$; read it as $\hbar$.)</small>
+    <div class="idea">Use the product rule and the two shortcuts. In the exam, avoid expanding with test functions unless it is unavoidable.</div>
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q38</span>
+      The commutator $[x^2, p^2]$ is: (A) $2i\hbar xp$ &nbsp; (B) $2i\hbar(xp + px)$ &nbsp; (C) $2i\hbar px$ &nbsp; (D) $2i\hbar(xp - px)$ <br><small>(The paper prints $h$; read it as $\hbar$.)</small>
       <div class="walk">
-        <div class="ln">$[x^2, p^2] = x[x, p^2] + [x, p^2]x$</div>
-        <div class="ln">$= x(2i\hbar p) + (2i\hbar p)x = 2i\hbar(xp + px)$. <b>(B)</b> (book: B ✓)</div>
+        <div class="ln">By the product rule, $[x^2, p^2] = x[x, p^2] + [x, p^2]x$.</div>
+        <div class="ln">This equals $x(2i\hbar p) + (2i\hbar p)x = 2i\hbar(xp + px)$, which is option <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014, Part B, Q35</span>
-      With $\hbar = 1$, $[x, pe^{-p}]$ is: (A) $i(1 - p)e^{-p}$ &nbsp; (B) $i(1 - p^2)e^{-p}$ &nbsp; (C) $i(1 - e^{-p})$ &nbsp; (D) $ipe^{-p}$
+    <div class="try"><span class="tagline">✍️ December 2014, Part B, Q35</span>
+      With $\hbar = 1$, the commutator $[x, pe^{-p}]$ is: (A) $i(1 - p)e^{-p}$ &nbsp; (B) $i(1 - p^2)e^{-p}$ &nbsp; (C) $i(1 - e^{-p})$ &nbsp; (D) $ipe^{-p}$
       <div class="walk">
-        <div class="ln">$[x, f(p)] = if'(p)$ with $f = pe^{-p}$</div>
-        <div class="ln">$f' = e^{-p} - pe^{-p} = (1 - p)e^{-p}$. <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">The shortcut gives $[x, f(p)] = if'(p)$ with $f = pe^{-p}$.</div>
+        <div class="ln">The derivative is $f' = e^{-p} - pe^{-p} = (1 - p)e^{-p}$, which is option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part B, Q37</span>
-      $A = i(xp_y - yp_x)$, $B = yp_z + zp_y$. $[A, B]$ is: <br>
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q37</span>
+      Let $A = i(xp_y - yp_x)$ and $B = yp_z + zp_y$. The commutator $[A, B]$ is: <br>
       (A) $\hbar(xp_z - p_xz)$ &nbsp; (B) $-\hbar(xp_z - p_xz)$ &nbsp; (C) $\hbar(xp_z + p_xz)$ &nbsp; (D) $-\hbar(xp_z + p_xz)$
-      <div class="hint">$A = iL_z$. You need $[L_z, y]$ and $[L_z, p_y]$; $L_z$ commutes with $z$ and $p_z$.</div>
+      <div class="hint">Note that $A = iL_z$. You need $[L_z, y]$ and $[L_z, p_y]$; $L_z$ commutes with $z$ and $p_z$.</div>
       <div class="walk">
-        <div class="ln">$[L_z, y] = [xp_y, y] = x[p_y, y] = -i\hbar x$. $\ [L_z, p_y] = [-yp_x, p_y] = -[y, p_y]p_x = -i\hbar p_x$</div>
-        <div class="ln">$[L_z, yp_z] = [L_z, y]p_z = -i\hbar xp_z$. $\ [L_z, zp_y] = z[L_z, p_y] = -i\hbar zp_x$</div>
-        <div class="ln">$[L_z, B] = -i\hbar(xp_z + zp_x)$</div>
-        <div class="ln">$[A, B] = i\cdot(-i\hbar)(xp_z + p_xz) = \hbar(xp_z + p_xz)$. <b>(C)</b> (book: C ✓)</div>
+        <div class="ln">The pieces are $[L_z, y] = [xp_y, y] = x[p_y, y] = -i\hbar x$ and $[L_z, p_y] = [-yp_x, p_y] = -[y, p_y]p_x = -i\hbar p_x$.</div>
+        <div class="ln">Then $[L_z, yp_z] = [L_z, y]p_z = -i\hbar xp_z$ and $[L_z, zp_y] = z[L_z, p_y] = -i\hbar zp_x$.</div>
+        <div class="ln">Adding gives $[L_z, B] = -i\hbar(xp_z + zp_x)$.</div>
+        <div class="ln">Hence $[A, B] = i\cdot(-i\hbar)(xp_z + p_xz) = \hbar(xp_z + p_xz)$, which is option <b>(C)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">$[x^2, p^2] = 2i\hbar(xp + px)$ (2012 B38). With $L_z$: $[L_z, x] = i\hbar y$, $[L_z, y] = -i\hbar x$; the same pattern for $p_x, p_y$.</div>
+    <div class="remember">The commutator $[x^2, p^2] = 2i\hbar(xp + px)$ (2012, Part B, Q38); for $L_z$, $[L_z, x] = i\hbar y$ and $[L_z, y] = -i\hbar x$, with the same pattern for $p_x$ and $p_y$.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Exam lens: matrices & ordering">
     <h2>Step 15 · Exam lens II: matrices and operator ordering</h2>
-    <div class="idea">For matrix commutators, multiply out both orders. A shortcut: write $E_{ij}$ for the matrix with a single 1 at row $i$, column $j$. Then $E_{ij}E_{jk} = E_{ik}$, and $E_{ij}E_{lk} = 0$ if $j \ne l$.</div>
-    <div class="try"><span class="tagline">📝 June 2014, Part C, Q63</span>
-      $A = \begin{pmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$, $C = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$ satisfy: <br>
+    <div class="idea">For commutators of matrices, multiply out both orders. A shortcut: write $E_{ij}$ for the matrix with a single 1 in row $i$ and column $j$. Then $E_{ij}E_{jk} = E_{ik}$, and $E_{ij}E_{lk} = 0$ if $j \ne l$.</div>
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q63</span>
+      The matrices $A = \begin{pmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$ and $C = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$ satisfy: <br>
       (A) $[A, B] = B + C$, $[B, C] = 0$, $[C, A] = B + C$ <br>
       (B) $[A, B] = C$, $[B, C] = A$, $[C, A] = B$ <br>
       (C) $[A, B] = B$, $[B, C] = 0$, $[C, A] = A$ <br>
       (D) $[A, B] = C$, $[B, C] = 0$, $[C, A] = B$
       <div class="walk">
-        <div class="ln">$A = E_{21} - E_{12}$, $\ B = E_{13}$, $\ C = E_{23}$</div>
-        <div class="ln">$AB = E_{21}E_{13} - E_{12}E_{13} = E_{23} - 0 = C$. $\ BA = E_{13}(E_{21} - E_{12}) = 0$. So $[A, B] = C$</div>
-        <div class="ln">$BC = E_{13}E_{23} = 0$, $\ CB = E_{23}E_{13} = 0$. So $[B, C] = 0$</div>
-        <div class="ln">$CA = E_{23}(E_{21} - E_{12}) = 0$. $\ AC = (E_{21} - E_{12})E_{23} = 0 - E_{13} = -B$. So $[C, A] = 0 - (-B) = B$</div>
-        <div class="ln"><b>(D)</b> (book: D ✓)</div>
+        <div class="ln">In this notation, $A = E_{21} - E_{12}$, $B = E_{13}$ and $C = E_{23}$.</div>
+        <div class="ln">Then $AB = E_{21}E_{13} - E_{12}E_{13} = E_{23} - 0 = C$ and $BA = E_{13}(E_{21} - E_{12}) = 0$, so $[A, B] = C$.</div>
+        <div class="ln">Next, $BC = E_{13}E_{23} = 0$ and $CB = E_{23}E_{13} = 0$, so $[B, C] = 0$.</div>
+        <div class="ln">Finally, $CA = E_{23}(E_{21} - E_{12}) = 0$ and $AC = (E_{21} - E_{12})E_{23} = 0 - E_{13} = -B$, so $[C, A] = 0 - (-B) = B$.</div>
+        <div class="ln">The answer is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014, Part B, Q36</span>
-      A classical Hamiltonian is $H = \omega xp$. The quantum Hamiltonian in position space is: <br>
+    <div class="try"><span class="tagline">✍️ December 2014, Part B, Q36</span>
+      A classical Hamiltonian is $H = \omega xp$. The corresponding quantum Hamiltonian in position space is: <br>
       (A) $-i\hbar\omega\left(x\dfrac{\partial}{\partial x} - \dfrac12\right)$ &nbsp; (B) $-i\hbar\omega\left(x\dfrac{\partial}{\partial x} + \dfrac12\right)$ &nbsp; (C) $-i\hbar\omega x\dfrac{\partial}{\partial x}$ &nbsp; (D) $-\dfrac{i\hbar\omega}{2}x\dfrac{\partial}{\partial x}$
-      <div class="hint">$H$ must be Hermitian (step 5).</div>
+      <div class="hint">The Hamiltonian must be Hermitian (step 5).</div>
       <div class="walk">
-        <div class="ln">$xp$ isn't Hermitian, so use $\tfrac12\omega(xp + px)$</div>
-        <div class="ln">$px = xp - i\hbar$, so $\tfrac12(xp + px) = xp - \tfrac{i\hbar}{2}$</div>
-        <div class="ln">$H = \omega\left(-i\hbar x\dfrac{\partial}{\partial x} - \dfrac{i\hbar}{2}\right) = -i\hbar\omega\left(x\dfrac{\partial}{\partial x} + \dfrac12\right)$. <b>(B)</b> (book: B ✓)</div>
+        <div class="ln">The operator $xp$ is not Hermitian, so we use $\tfrac12\omega(xp + px)$.</div>
+        <div class="ln">Since $px = xp - i\hbar$, $\tfrac12(xp + px) = xp - \tfrac{i\hbar}{2}$.</div>
+        <div class="ln">Hence $H = \omega\left(-i\hbar x\dfrac{\partial}{\partial x} - \dfrac{i\hbar}{2}\right) = -i\hbar\omega\left(x\dfrac{\partial}{\partial x} + \dfrac12\right)$, which is option <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">$E_{ij}E_{jk} = E_{ik}$, otherwise 0: matrix commutators fast (June 2014 C63: D). Quantise $xp$ as $\tfrac12(xp + px) = -i\hbar\left(x\partial_x + \tfrac12\right)$.</div>
+    <div class="remember">With $E_{ij}E_{jk} = E_{ik}$ and all other products zero, matrix commutators are quick (June 2014, Part C, Q63 gives (D)); the classical $xp$ is quantised as $\tfrac12(xp + px) = -i\hbar\left(x\partial_x + \tfrac12\right)$.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Exam lens: operators on functions">
     <h2>Step 16 · Exam lens III: operators acting on functions</h2>
-    <div class="idea">Two more patterns: <br>• Given an eigenfunction, find $V$: $\ V = E + \dfrac{\hbar^2}{2m}\dfrac{\psi''}{\psi}$. <br>• Hermitian in curved coordinates: the inner product carries a weight (in spherical coordinates, $\sin\theta\,d\theta$). The operator must make integration by parts work with that weight.</div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part C, Q53</span>
-      $\psi = Ae^{-x^4}$ is an eigenfunction with $E = 0$. In units with $\hbar = 2m = 1$, $V(x)$ is: <br>
+    <div class="idea">Two further patterns: <br>• Given an eigenfunction, find the potential from $V = E + \dfrac{\hbar^2}{2m}\dfrac{\psi''}{\psi}$. <br>• To test Hermiticity in curved coordinates, remember that the inner product carries a weight (in spherical coordinates, $\sin\theta\,d\theta$). The operator must allow integration by parts with that weight.</div>
+    <div class="try"><span class="tagline">✍️ December 2013, Part C, Q53</span>
+      The function $\psi = Ae^{-x^4}$ is an eigenfunction with $E = 0$. In units with $\hbar = 2m = 1$, the potential $V(x)$ is: <br>
       (A) $12x^2$ &nbsp; (B) $16x^6$ &nbsp; (C) $16x^6 + 12x^2$ &nbsp; (D) $16x^6 - 12x^2$
       <div class="walk">
-        <div class="ln">With $\hbar = 2m = 1$: $\ \dfrac{\hbar^2}{2m} = 1$, so $H = -\dfrac{d^2}{dx^2} + V$</div>
-        <div class="ln">$\psi' = -4x^3\psi$</div>
-        <div class="ln">$\psi'' = -12x^2\psi + (-4x^3)^2\psi = (16x^6 - 12x^2)\psi$</div>
-        <div class="ln">$E = 0$: $\ V = \dfrac{\psi''}{\psi} = 16x^6 - 12x^2$. <b>(D)</b> (book: D ✓)</div>
+        <div class="ln">With $\hbar = 2m = 1$, $\dfrac{\hbar^2}{2m} = 1$, so $H = -\dfrac{d^2}{dx^2} + V$.</div>
+        <div class="ln">The first derivative is $\psi' = -4x^3\psi$.</div>
+        <div class="ln">The second derivative is $\psi'' = -12x^2\psi + (-4x^3)^2\psi = (16x^6 - 12x^2)\psi$.</div>
+        <div class="ln">With $E = 0$, $V = \dfrac{\psi''}{\psi} = 16x^6 - 12x^2$, which is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2012, Part C, Q56</span>
-      Which is self-adjoint in spherical polar coordinates? <br>
+    <div class="try"><span class="tagline">✍️ 2012, Part C, Q56</span>
+      Which of the following operators is self-adjoint in spherical polar coordinates? <br>
       (A) $-\dfrac{i\hbar}{\sin^2\theta}\dfrac{\partial}{\partial\theta}$ &nbsp; (B) $-i\hbar\dfrac{\partial}{\partial\theta}$ &nbsp; (C) $-\dfrac{i\hbar}{\sin\theta}\dfrac{\partial}{\partial\theta}$ &nbsp; (D) $-i\hbar\sin\theta\dfrac{\partial}{\partial\theta}$
       <div class="walk">
-        <div class="ln">The $\theta$ part of the inner product is $\displaystyle\int_0^\pi f^*g\,\sin\theta\,d\theta$</div>
-        <div class="ln">(C): $\displaystyle\int f^*\left(-\frac{i\hbar}{\sin\theta}g'\right)\sin\theta\,d\theta = -i\hbar\int f^*g'\,d\theta$. The weight cancels.</div>
-        <div class="ln">Now it's just $-i\hbar\,d/d\theta$ on a plain interval, which is Hermitian (step 5), the same as $p$.</div>
-        <div class="ln">In (B) and (D), integrating by parts puts a derivative on the $\sin\theta$ weight. That leaves an extra $\cos\theta$ term, so they fail. (A) leaves a $1/\sin\theta$ that blows up at the poles.</div>
-        <div class="ln"><b>(C)</b> (book: C ✓). To be strict, the boundary term $[f^*g]_0^\pi$ must also vanish. The question takes that for granted.</div>
+        <div class="ln">The $\theta$ part of the inner product is $\displaystyle\int_0^\pi f^*g\,\sin\theta\,d\theta$.</div>
+        <div class="ln">For (C), $\displaystyle\int f^*\left(-\frac{i\hbar}{\sin\theta}g'\right)\sin\theta\,d\theta = -i\hbar\int f^*g'\,d\theta$, so the weight cancels.</div>
+        <div class="ln">What remains is $-i\hbar\,d/d\theta$ on a plain interval, which is Hermitian, exactly like $p$ (step 5).</div>
+        <div class="ln">For (B) and (D), integrating by parts puts a derivative on the weight $\sin\theta$, which leaves an extra $\cos\theta$ term, so they fail. Option (A) leaves a factor $1/\sin\theta$ that diverges at the poles.</div>
+        <div class="ln">The answer is option <b>(C)</b>, in agreement with the book. Strictly, the boundary term $[f^*g]_0^\pi$ must also vanish; the question takes this for granted.</div>
       </div>
     </div>
-    <div class="remember">Find $V$ from $\psi$: $V = E + \frac{\hbar^2}{2m}\frac{\psi''}{\psi}$ ($e^{-x^4}$: $16x^6 - 12x^2$). In spherical coordinates, $-\frac{i\hbar}{\sin\theta}\partial_\theta$ is the self-adjoint one (2012 C56).</div>
+    <div class="remember">The potential follows from an eigenfunction as $V = E + \frac{\hbar^2}{2m}\frac{\psi''}{\psi}$ (for $e^{-x^4}$ it is $16x^6 - 12x^2$); in spherical coordinates, $-\frac{i\hbar}{\sin\theta}\partial_\theta$ is the self-adjoint operator (2012, Part C, Q56).</div>
   </section>
 
   <!-- STEP 17 -->
   <section class="step" data-title="Practice set">
     <h2>Step 17 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $[p, x]$? &nbsp; (2) Is $\begin{pmatrix} 1 &amp; i \\ -i &amp; 2 \end{pmatrix}$ Hermitian? &nbsp; (3) $\langle\psi|\psi\rangle$ for $(1, i, 1)$?
+      (1) Evaluate $[p, x]$. <br>
+      (2) Is the matrix $\begin{pmatrix} 1 &amp; i \\ -i &amp; 2 \end{pmatrix}$ Hermitian? <br>
+      (3) Find $\langle\psi|\psi\rangle$ for $|\psi\rangle = (1, i, 1)$.
       <div class="walk">
-        <div class="ln">(1) $-i\hbar$ &nbsp; (2) Yes: the conjugate of the $(1,2)$ entry $i$ is $-i$, the $(2,1)$ entry. &nbsp; (3) $1 + 1 + 1 = 3$</div>
+        <div class="ln">(1) $[p, x] = -i\hbar$.</div>
+        <div class="ln">(2) Yes: the conjugate of the $(1,2)$ entry $i$ is $-i$, which is the $(2,1)$ entry, and the diagonal entries are real.</div>
+        <div class="ln">(3) $\langle\psi|\psi\rangle = 1 + 1 + 1 = 3$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (4) $[x, H]$ for $H = p^2/2m + V(x)$? <br>
-      (5) Measure $A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$ on $(1, 0)$: outcomes, probabilities, $\langle A\rangle$? <br>
-      (6) $[x^3, p]$?
+      (4) Find $[x, H]$ for $H = p^2/2m + V(x)$. <br>
+      (5) The observable $A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$ is measured on the state $(1, 0)$. Find the possible results, their probabilities and $\langle A\rangle$. <br>
+      (6) Evaluate $[x^3, p]$.
       <div class="walk">
-        <div class="ln">(4) $\dfrac{1}{2m}[x, p^2] = \dfrac{2i\hbar p}{2m} = \dfrac{i\hbar p}{m}$</div>
-        <div class="ln">(5) $(1 - \lambda)^2 = 1$, so $\lambda = 2$ or $0$, with eigenvectors $\tfrac{1}{\sqrt2}(1, \pm1)$. $P(2) = P(0) = \tfrac12$. $\ \langle A\rangle = A_{11} = 1$.</div>
-        <div class="ln">(6) $-[p, x^3] = -(-3i\hbar x^2) = 3i\hbar x^2$</div>
+        <div class="ln">(4) $[x, H] = \dfrac{1}{2m}[x, p^2] = \dfrac{2i\hbar p}{2m} = \dfrac{i\hbar p}{m}$.</div>
+        <div class="ln">(5) The equation $(1 - \lambda)^2 = 1$ gives $\lambda = 2$ or $0$, with eigenvectors $\tfrac{1}{\sqrt2}(1, \pm1)$. Hence $P(2) = P(0) = \tfrac12$, and $\langle A\rangle = A_{11} = 1$.</div>
+        <div class="ln">(6) $[x^3, p] = -[p, x^3] = -(-3i\hbar x^2) = 3i\hbar x^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (7) Prove a Hermitian operator has real eigenvalues. <br>
-      (8) Prove $[x, p^n] = i\hbar np^{n-1}$ by induction.
+      (7) Prove that a Hermitian operator has real eigenvalues. <br>
+      (8) Prove by induction that $[x, p^n] = i\hbar np^{n-1}$.
       <div class="walk">
-        <div class="ln">(7) $A|a\rangle = a|a\rangle$. Then $\langle a|Aa\rangle = a\langle a|a\rangle$. Also $\langle a|Aa\rangle = \langle Aa|a\rangle = a^*\langle a|a\rangle$. Since $\langle a|a\rangle \ne 0$: $a = a^*$, real.</div>
-        <div class="ln">(8) True for $n = 1$. If true for $n$: $[x, p^{n+1}] = [x, p^n]p + p^n[x, p] = i\hbar np^n + i\hbar p^n = i\hbar(n + 1)p^n$ ✓</div>
+        <div class="ln">(7) Let $A|a\rangle = a|a\rangle$. Then $\langle a|Aa\rangle = a\langle a|a\rangle$, and also $\langle a|Aa\rangle = \langle Aa|a\rangle = a^*\langle a|a\rangle$. Since $\langle a|a\rangle \ne 0$, $a = a^*$, so $a$ is real.</div>
+        <div class="ln">(8) The statement holds for $n = 1$. If it holds for $n$, then $[x, p^{n+1}] = [x, p^n]p + p^n[x, p] = i\hbar np^n + i\hbar p^n = i\hbar(n + 1)p^n$, so it holds for $n + 1$.</div>
       </div>
     </div>
   </section>
@@ -449,29 +453,29 @@
   <!-- STEP 18 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 18 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
       <li>Why must observables be Hermitian?</li>
       <li>What does $[A, B] = 0$ mean physically, and what does $[x, p] = i\hbar$ forbid?</li>
       <li>How do you predict the results of measuring a $2\times2$ observable on a given state?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. Measurement results are eigenvalues, and they must be real numbers. Hermitian operators have real eigenvalues and orthogonal eigenvectors, so the outcomes are real and the probabilities add to 1.</div>
-        <div class="ln">2. Commuting observables share eigenvectors, so a state can have sharp values of both, and measuring one doesn't disturb the other. Since $[x, p] \ne 0$, no state has both sharp: $\sigma_x\sigma_p \ge \hbar/2$.</div>
-        <div class="ln">3. Find the eigenvalues ($\det(A - \lambda) = 0$) and normalised eigenvectors. Each eigenvalue is a possible result, with probability $|\langle a_i|\psi\rangle|^2$. Their weighted sum is $\langle\psi|A|\psi\rangle$.</div>
+        <div class="ln">1. Measurement results are eigenvalues, and they must be real numbers. Hermitian operators have real eigenvalues and orthogonal eigenvectors, so the results are real and the probabilities add up to 1.</div>
+        <div class="ln">2. Commuting observables share eigenvectors, so a state can have sharp values of both, and measuring one does not disturb the other. Since $[x, p] \ne 0$, no state has both sharp: $\sigma_x\sigma_p \ge \hbar/2$.</div>
+        <div class="ln">3. Find the eigenvalues from $\det(A - \lambda) = 0$ and the normalised eigenvectors. Each eigenvalue is a possible result, with probability $|\langle a_i|\psi\rangle|^2$, and the weighted sum of the results is $\langle\psi|A|\psi\rangle$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: commutators, measuring a 2×2 observable, matrix commutators, two-state oscillations).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on commutators, measuring a 2×2 observable, matrix commutators and two-state oscillations.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 4.05 complete</h2>
-    <p>You can now work with kets, bras and operator matrices, test Hermiticity, predict measurement results, use the commutator toolkit and the uncertainty principle, track averages in time, move to momentum space, and solve a two-state system. To lock it in:</p>
+    <h2>Lesson 4.05 complete</h2>
+    <p>You can now work with kets, bras and operator matrices, test whether an operator is Hermitian, predict the results of measurements, use the commutator toolkit and the uncertainty principle, follow averages in time, move to momentum space and solve a two-state system. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo Dec 2012 Q37 (step 14) from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve December 2012, Part B, Q37 (step 14) again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['qm-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

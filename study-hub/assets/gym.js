@@ -1439,9 +1439,9 @@
       if (one) { const [c, m] = D[0], cc = sg * c, a = Math.abs(cc); ans = `${cc < 0 ? "-" : ""}${a === 1 ? "" : a}i\\hbar${m === 0 ? "" : ` ${v}${m === 1 ? "" : `^${m}`}`}`; }
       else ans = `${sg < 0 ? "-" : ""}i\\hbar(${polyQ(D, v)})`;
       const lhs = onP ? `[x, ${polyQ(T, "p")}]` : `[p, ${polyQ(T, "x")}]`;
-      return { prompt: `Find $${lhs}$.`, steps: [
-        onP ? `Rule: $[x, f(p)] = i\\hbar f'(p)$` : `Rule: $[p, g(x)] = -i\\hbar g'(x)$`,
-        `Differentiate: $\\dfrac{d}{d${v}}\\left(${polyQ(T, v)}\\right) = ${polyQ(D, v)}$`,
+      return { prompt: `Evaluate the commutator $${lhs}$, using the canonical commutation relation between $x$ and $p$.`, steps: [
+        onP ? `The rule is $[x, f(p)] = i\\hbar f'(p)$.` : `The rule is $[p, g(x)] = -i\\hbar g'(x)$.`,
+        `Differentiating gives $\\dfrac{d}{d${v}}\\left(${polyQ(T, v)}\\right) = ${polyQ(D, v)}$.`,
         `Answer: $${lhs} = ${ans}$`] };
     } },
     qmeas2: { lesson: "qm-05", name: "Measuring a 2×2 observable", make() {
@@ -1451,12 +1451,12 @@
       const P1 = fr(st === 1 ? a * a : b * b, N), P2 = fr(st === 1 ? b * b : a * a, N), avg = st === 1 ? A11 : A22;
       const nrm = `\\tfrac{1}{${rt1(N)}}`, ba = fr(b, a), vS = ba[1] === 1 && Math.abs(ba[0]) === 1 ? `${ba[0] < 0 ? "-" : ""}u` : `${frS(ba)}\\,u`;
       const o = b > 0 ? [b, -a] : [-b, a], cU = A11 - l1, aA = Math.abs(A12);
-      return { prompt: `Measure $A = ${pm([[A11, A12], [A12, A22]])}$ on the state $|${st}\\rangle = ${st === 1 ? "(1, 0)" : "(0, 1)"}$. Possible results, their probabilities, and $\\langle A\\rangle$?`, steps: [
-        `$\\det(A - \\lambda) = \\lambda^2${sgnT(-tr, "\\lambda")}${sgnT(det, "")} = ${lamQ(l1)}${lamQ(l2)} = 0$: $\\ \\lambda = ${l1}$ or $${l2}$`,
-        `$\\lambda = ${l1}$: row 1 of $(A - ${l1})$ gives $${polyQ([[cU, 1]], "u")} ${A12 < 0 ? "-" : "+"} ${aA === 1 ? "" : aA}v = 0$, so $v = ${vS}$: $\\ |${l1}\\rangle = ${nrm}(${a}, ${b})$`,
-        `$\\lambda = ${l2}$: orthogonal to that, $\\ |${l2}\\rangle = ${nrm}(${o[0]}, ${o[1]})$`,
-        `$P(${l1}) = |\\langle ${l1}|${st}\\rangle|^2 = \\dfrac{${Math.abs(st === 1 ? a : b)}^2}{${N}} = ${frS(P1)}$, $\\ P(${l2}) = ${frS(P2)}$`,
-        `$\\langle A\\rangle = ${l1}\\cdot${frS(P1)} + ${l2 < 0 ? `(${l2})` : l2}\\cdot${frS(P2)} = ${avg}$. Check: it equals $A_{${st}${st}} = ${avg}$ ✓`,
+      return { prompt: `The observable $A = ${pm([[A11, A12], [A12, A22]])}$ is measured on the state $|${st}\\rangle = ${st === 1 ? "(1, 0)" : "(0, 1)"}$. Find the possible results of the measurement, their probabilities, and the expectation value $\\langle A\\rangle$.`, steps: [
+        `The characteristic equation is $\\det(A - \\lambda) = \\lambda^2${sgnT(-tr, "\\lambda")}${sgnT(det, "")} = ${lamQ(l1)}${lamQ(l2)} = 0$, so $\\lambda = ${l1}$ or $${l2}$.`,
+        `For $\\lambda = ${l1}$, row 1 of $(A - ${l1})$ gives $${polyQ([[cU, 1]], "u")} ${A12 < 0 ? "-" : "+"} ${aA === 1 ? "" : aA}v = 0$, so $v = ${vS}$ and $|${l1}\\rangle = ${nrm}(${a}, ${b})$.`,
+        `For $\\lambda = ${l2}$, the eigenvector is orthogonal to the first: $|${l2}\\rangle = ${nrm}(${o[0]}, ${o[1]})$.`,
+        `The probabilities are $P(${l1}) = |\\langle ${l1}|${st}\\rangle|^2 = \\dfrac{${Math.abs(st === 1 ? a : b)}^2}{${N}} = ${frS(P1)}$ and $P(${l2}) = ${frS(P2)}$.`,
+        `The average is $\\langle A\\rangle = ${l1}\\cdot${frS(P1)} + ${l2 < 0 ? `(${l2})` : l2}\\cdot${frS(P2)} = ${avg}$. As a check, it equals $A_{${st}${st}} = ${avg}$, as required.`,
         `Answer: $${l1}$ with probability $${frS(P1)}$; $\\ ${l2}$ with probability $${frS(P2)}$; $\\ \\langle A\\rangle = ${avg}$`] };
     } },
     qmatcomm: { lesson: "qm-05", name: "Commutator of two matrices", make() {
@@ -1465,19 +1465,19 @@
       while (A.flat().every((x) => x === 0) || B.flat().every((x) => x === 0) || B.flat().every((x, i) => x === A.flat()[i]));
       const mul = (X, Y) => X.map((r, i) => r.map((_, j) => X[i][0] * Y[0][j] + X[i][1] * Y[1][j]));
       const AB = mul(A, B), BA = mul(B, A), C = AB.map((r, i) => r.map((x, j) => x - BA[i][j])), zero = C.flat().every((x) => x === 0);
-      return { prompt: `$A = ${pm(A)}$, $B = ${pm(B)}$. Find $[A, B]$. Do they commute?`, steps: [
-        `$AB = ${pm(AB)}$`, `$BA = ${pm(BA)}$`,
-        `$[A, B] = AB - BA = ${pm(C)}$`,
-        `Answer: $[A, B] = ${zero ? "0" : pm(C)}$: ${zero ? "they commute (a common set of eigenvectors)" : "they don't commute"}`] };
+      return { prompt: `Two matrices are given by $A = ${pm(A)}$ and $B = ${pm(B)}$. Find the commutator $[A, B]$, and state whether the matrices commute.`, steps: [
+        `The first product is $AB = ${pm(AB)}$.`, `The second product is $BA = ${pm(BA)}$.`,
+        `Hence $[A, B] = AB - BA = ${pm(C)}$.`,
+        `Answer: $[A, B] = ${zero ? "0" : pm(C)}$: ${zero ? "they commute (and share a set of eigenvectors)" : "they do not commute"}`] };
     } },
     qtwostate: { lesson: "qm-05", name: "Two-state system: energies and oscillation", make() {
       const E0 = R(1, 6), A = R(1, 3), [k, d, sv, P] = pick([[1, 6, "\\tfrac{1}{2}", "\\tfrac{1}{4}"], [1, 4, "\\tfrac{1}{\\sqrt2}", "\\tfrac{1}{2}"], [1, 3, "\\tfrac{\\sqrt3}{2}", "\\tfrac{3}{4}"], [1, 2, "1", "1"], [2, 3, "\\tfrac{\\sqrt3}{2}", "\\tfrac{3}{4}"], [3, 4, "\\tfrac{1}{\\sqrt2}", "\\tfrac{1}{2}"], [5, 6, "\\tfrac{1}{2}", "\\tfrac{1}{4}"]]);
       const t = fr(k, d * A), th = fr(k, d);
-      return { prompt: `Units with $\\hbar = 1$. $H = ${pm([[E0, -A], [-A, E0]])}$. Find the energies. The system starts in $|1\\rangle = (1, 0)$: find the probability of $|2\\rangle$ at $t = ${piFr(t)}$, and the first time it reaches 1.`, steps: [
-        `$(${E0} - E)^2 = ${A}^2$, so $E = ${E0} \\mp ${A}$: $\\ ${E0 - A}$ and $${E0 + A}$, with states $\\tfrac{1}{\\sqrt2}(1, \\pm1)$`,
-        `$|1\\rangle = \\tfrac{1}{\\sqrt2}\\left(|{+}\\rangle + |{-}\\rangle\\right)$, so $P_2(t) = \\sin^2(At) = \\sin^2(${A === 1 ? "" : A}t)$`,
-        `At $t = ${piFr(t)}$: ${A === 1 ? "" : `$\\ ${A}t = ${piFr(th)}$, `}$\\ \\sin = ${sv}$, so $P_2 = ${P}$`,
-        A === 1 ? `First $P_2 = 1$ when $t = \\dfrac\\pi2$` : `First $P_2 = 1$ when $${A}t = \\dfrac\\pi2$: $\\ t = ${piFr(fr(1, 2 * A))}$`,
+      return { prompt: `Work in units with $\\hbar = 1$. A two-state system has the Hamiltonian $H = ${pm([[E0, -A], [-A, E0]])}$. Find its energies. The system starts in $|1\\rangle = (1, 0)$; find the probability of finding it in $|2\\rangle$ at $t = ${piFr(t)}$, and find the first time at which this probability equals 1.`, steps: [
+        `The characteristic equation is $(${E0} - E)^2 = ${A}^2$, so $E = ${E0} \\mp ${A}$, that is, $${E0 - A}$ and $${E0 + A}$, with states $\\tfrac{1}{\\sqrt2}(1, \\pm1)$.`,
+        `Since $|1\\rangle = \\tfrac{1}{\\sqrt2}\\left(|{+}\\rangle + |{-}\\rangle\\right)$, the probability is $P_2(t) = \\sin^2(At) = \\sin^2(${A === 1 ? "" : A}t)$.`,
+        `At $t = ${piFr(t)}$, ${A === 1 ? "" : `$${A}t = ${piFr(th)}$ and `}$\\sin = ${sv}$, so $P_2 = ${P}$.`,
+        A === 1 ? `The probability first equals 1 when $t = \\dfrac\\pi2$.` : `The probability first equals 1 when $${A}t = \\dfrac\\pi2$, that is, at $t = ${piFr(fr(1, 2 * A))}$.`,
         `Answer: $E = ${E0 - A}, ${E0 + A}$; $\\ P_2 = ${P}$; $\\ $first full swap at $t = ${piFr(fr(1, 2 * A))}$`] };
     } },
   });
