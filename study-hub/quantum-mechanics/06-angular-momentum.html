@@ -29,430 +29,432 @@
 </nav>
 <main>
   <h1>Angular momentum &amp; spin</h1>
-  <p class="meta">Module 4 · Lesson 06 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 4 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ A postcard to Niels Bohr</h2>
-    <p>Frankfurt, 1922. Otto Stern and Walther Gerlach fire a beam of silver atoms through a lopsided magnet. Each atom is a tiny compass needle. Classically, the needles point every which way, so the beam should smear into one wide band.</p>
-    <p>Instead, the glass plate shows <b>two</b> separate spots. Nothing in between. Gerlach mailed Bohr a postcard of the picture with one line: "We congratulate you on the confirmation of your theory."</p>
-    <p>(Ironically, it wasn't quite Bohr's theory. The two spots come from the electron's <b>spin</b>, which nobody had thought of yet.)</p>
-    <div class="idea">Angular momentum is quantised in direction as well as size. A component can only take values $m\hbar$ in whole steps. For spin ½, only two: $\pm\tfrac12\hbar$.</div>
-    <p>This is the most-asked QM topic in CSIR: $L^2$, $L_z$, ladder operators, Pauli matrices, spin-orbit coupling. Lesson 4.05's commutators are the main tool.</p>
+    <h2>A postcard to Niels Bohr</h2>
+    <p>In Frankfurt in 1922, Otto Stern and Walther Gerlach sent a beam of silver atoms through a deliberately non-uniform magnet. Each atom behaves like a tiny compass needle. Classically the needles point in every direction, so the beam should spread into one broad band.</p>
+    <p>Instead, the glass plate showed <b>two</b> separate spots, with nothing in between. Gerlach sent Bohr a postcard of the picture, congratulating him on the confirmation of his theory.</p>
+    <p>Ironically, it was not quite Bohr's theory. The two spots come from the electron's <b>spin</b>, which nobody had yet imagined.</p>
+    <div class="idea">Angular momentum is quantised in direction as well as in magnitude. A component can take only the values $m\hbar$, in whole steps. For spin ½ there are only two: $\pm\tfrac12\hbar$.</div>
+    <p>This is the most frequently examined quantum topic in CSIR: $L^2$, $L_z$, ladder operators, Pauli matrices and spin-orbit coupling. The commutators of lesson 4.05 are the main tool.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) Write $L_z$ in terms of $x, y, p_x, p_y$. <br>
-      (2) $[L_z, x]$? (Lesson 4.05.) <br>
-      (3) Eigenvalues of $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$? <br>
-      (4) How many integers $m$ run from $-2$ to $2$? <br>
-      (5) In spherical coordinates, $z = $?
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Write $L_z$ in terms of $x$, $y$, $p_x$ and $p_y$. <br>
+      (2) Evaluate $[L_z, x]$ (lesson 4.05). <br>
+      (3) Find the eigenvalues of $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$. <br>
+      (4) How many integers $m$ lie in the range from $-2$ to $2$? <br>
+      (5) Express $z$ in spherical coordinates.
       <div class="walk">
-        <div class="ln">(1) $L_z = xp_y - yp_x$ (the $z$-part of $\vec r\times\vec p$)</div>
-        <div class="ln">(2) $i\hbar y$</div>
-        <div class="ln">(3) $+1$ and $-1$</div>
-        <div class="ln">(4) $-2, -1, 0, 1, 2$: five, which is $2\cdot2 + 1$</div>
-        <div class="ln">(5) $r\cos\theta$</div>
+        <div class="ln">(1) $L_z = xp_y - yp_x$, the $z$-component of $\vec r\times\vec p$.</div>
+        <div class="ln">(2) $[L_z, x] = i\hbar y$.</div>
+        <div class="ln">(3) The eigenvalues are $+1$ and $-1$.</div>
+        <div class="ln">(4) The integers are $-2, -1, 0, 1, 2$: five of them, which is $2\cdot2 + 1$.</div>
+        <div class="ln">(5) $z = r\cos\theta$.</div>
       </div>
     </div>
-    <div class="remember">$\vec L = \vec r\times\vec p$: $\ L_z = xp_y - yp_x$, $\ L_x = yp_z - zp_y$, $\ L_y = zp_x - xp_z$. $\ z = r\cos\theta$.</div>
+    <div class="remember">From $\vec L = \vec r\times\vec p$, $L_z = xp_y - yp_x$, $L_x = yp_z - zp_y$ and $L_y = zp_x - xp_z$; in spherical coordinates, $z = r\cos\theta$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="The commutation relations">
     <h2>Step 3 · The commutation relations</h2>
-    <div class="idea">$$[L_x, L_y] = i\hbar L_z,\quad [L_y, L_z] = i\hbar L_x,\quad [L_z, L_x] = i\hbar L_y$$ (cyclic: $x \to y \to z \to x$). And $$[L^2, L_x] = [L^2, L_y] = [L^2, L_z] = 0$$ So we can know $L^2$ and <b>one</b> component (by convention $L_z$) at the same time, but never two components.</div>
+    <div class="idea">The components obey $$[L_x, L_y] = i\hbar L_z,\quad [L_y, L_z] = i\hbar L_x,\quad [L_z, L_x] = i\hbar L_y,$$ cyclically in $x \to y \to z \to x$. In addition, $$[L^2, L_x] = [L^2, L_y] = [L^2, L_z] = 0.$$ We can therefore know $L^2$ and <b>one</b> component (by convention $L_z$) at the same time, but never two components.</div>
     <div class="example"><span class="tagline">Worked example: prove $[L_x, L_y] = i\hbar L_z$</span>
       <div class="walk">
-        <div class="ln">$L_x = yp_z - zp_y$, $\ L_y = zp_x - xp_z$</div>
-        <div class="ln">Only pairs containing $z$ and $p_z$ fail to commute. Those are $[yp_z, zp_x]$ and $[zp_y, xp_z]$.</div>
-        <div class="ln">$[yp_z, zp_x] = yp_x[p_z, z] = yp_x(-i\hbar) = -i\hbar yp_x$</div>
-        <div class="ln">$[-zp_y, -xp_z] = xp_y[z, p_z] = i\hbar xp_y$</div>
-        <div class="ln">Sum: $i\hbar(xp_y - yp_x) = i\hbar L_z$ ✓</div>
+        <div class="ln">Write $L_x = yp_z - zp_y$ and $L_y = zp_x - xp_z$.</div>
+        <div class="ln">Only pairs containing both $z$ and $p_z$ fail to commute. These are $[yp_z, zp_x]$ and $[zp_y, xp_z]$.</div>
+        <div class="ln">The first is $[yp_z, zp_x] = yp_x[p_z, z] = yp_x(-i\hbar) = -i\hbar yp_x$.</div>
+        <div class="ln">The second is $[-zp_y, -xp_z] = xp_y[z, p_z] = i\hbar xp_y$.</div>
+        <div class="ln">Their sum is $i\hbar(xp_y - yp_x) = i\hbar L_z$, as required.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Show $[L_z, x^2 + y^2] = 0$. Why does that make sense?
-      <div class="hint">$[L_z, x] = i\hbar y$ and $[L_z, y] = -i\hbar x$. Use the product rule.</div>
+      Show that $[L_z, x^2 + y^2] = 0$, and explain why this is to be expected.
+      <div class="hint">Use $[L_z, x] = i\hbar y$, $[L_z, y] = -i\hbar x$ and the product rule.</div>
       <div class="walk">
-        <div class="ln">$[L_z, x^2] = x(i\hbar y) + (i\hbar y)x = 2i\hbar xy$</div>
-        <div class="ln">$[L_z, y^2] = y(-i\hbar x) + (-i\hbar x)y = -2i\hbar xy$</div>
-        <div class="ln">Sum: $0$ ✓. $L_z$ generates rotations about $z$, and $x^2 + y^2$ (distance from the $z$-axis) doesn't change under them.</div>
+        <div class="ln">The first part is $[L_z, x^2] = x(i\hbar y) + (i\hbar y)x = 2i\hbar xy$.</div>
+        <div class="ln">The second is $[L_z, y^2] = y(-i\hbar x) + (-i\hbar x)y = -2i\hbar xy$.</div>
+        <div class="ln">Their sum is $0$, as required. This is expected: $L_z$ generates rotations about $z$, and $x^2 + y^2$, the squared distance from the $z$-axis, does not change under them.</div>
       </div>
     </div>
-    <div class="remember">$[L_x, L_y] = i\hbar L_z$ and cyclic. $[L^2, L_i] = 0$. So $L^2$ and one component (say $L_z$) can be sharp together; two components can't.</div>
+    <div class="remember">The components obey $[L_x, L_y] = i\hbar L_z$ and its cyclic versions, and $[L^2, L_i] = 0$; hence $L^2$ and one component, say $L_z$, can be sharp together, but two components cannot.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Eigenvalues & the vector model">
     <h2>Step 4 · Eigenvalues: $l(l + 1)\hbar^2$ and $m\hbar$</h2>
-    <div class="idea">The joint eigenstates $|l\,m\rangle$ have $$L^2|l\,m\rangle = l(l + 1)\hbar^2|l\,m\rangle,\qquad L_z|l\,m\rangle = m\hbar|l\,m\rangle$$ with $m = -l, -l + 1, \dots, l$: that's $2l + 1$ values. <br>For orbital motion $l = 0, 1, 2, \dots$ Spin can also be half-integer. <br>Picture: a vector of length $\sqrt{l(l + 1)}\,\hbar$ on a cone around $z$. It can never point straight up, because $\sqrt{l(l + 1)} &gt; l$.</div>
-    <div class="example"><span class="tagline">Worked example: $l = 2$</span>
+    <div class="idea">The joint eigenstates $|l\,m\rangle$ satisfy $$L^2|l\,m\rangle = l(l + 1)\hbar^2|l\,m\rangle,\qquad L_z|l\,m\rangle = m\hbar|l\,m\rangle,$$ with $m = -l, -l + 1, \dots, l$, which is $2l + 1$ values. <br>For orbital motion, $l = 0, 1, 2, \dots$; spin may also be half-integer. <br>Picture a vector of length $\sqrt{l(l + 1)}\,\hbar$ lying on a cone about the $z$-axis. It can never point straight up, because $\sqrt{l(l + 1)} &gt; l$.</div>
+    <div class="example"><span class="tagline">Worked example: describe the states with $l = 2$</span>
       <div class="walk">
-        <div class="ln">$|\vec L| = \sqrt{2\cdot3}\,\hbar = \sqrt6\,\hbar \approx 2.45\hbar$</div>
-        <div class="ln">$m = -2, -1, 0, 1, 2$: five states</div>
-        <div class="ln">Closest approach to the $z$-axis: $m = 2$, $\ \cos\theta = \dfrac{2}{\sqrt6} = 0.816$, so $\theta = 35.3°$</div>
+        <div class="ln">The length is $|\vec L| = \sqrt{2\cdot3}\,\hbar = \sqrt6\,\hbar \approx 2.45\hbar$.</div>
+        <div class="ln">The allowed values are $m = -2, -1, 0, 1, 2$, giving five states.</div>
+        <div class="ln">The closest approach to the $z$-axis is at $m = 2$, where $\cos\theta = \dfrac{2}{\sqrt6} = 0.816$, so $\theta = 35.3°$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $l = 1$: length of $\vec L$, the allowed $L_z$ values, and the smallest angle to the $z$-axis.
+      For $l = 1$, find the length of $\vec L$, the allowed values of $L_z$ and the smallest angle between $\vec L$ and the $z$-axis.
       <div class="walk">
-        <div class="ln">$\sqrt{1\cdot2}\,\hbar = \sqrt2\,\hbar$</div>
-        <div class="ln">$L_z = -\hbar, 0, \hbar$</div>
-        <div class="ln">$\cos\theta = \dfrac{1}{\sqrt2}$, so $\theta = 45°$</div>
+        <div class="ln">The length is $\sqrt{1\cdot2}\,\hbar = \sqrt2\,\hbar$.</div>
+        <div class="ln">The allowed values are $L_z = -\hbar, 0, \hbar$.</div>
+        <div class="ln">The smallest angle has $\cos\theta = \dfrac{1}{\sqrt2}$, so $\theta = 45°$.</div>
       </div>
     </div>
-    <div class="remember">$L^2 = l(l + 1)\hbar^2$, $L_z = m\hbar$, $m = -l..l$ ($2l + 1$ values). $|\vec L| = \sqrt{l(l + 1)}\hbar &gt; l\hbar$: it can never point straight along $z$.</div>
+    <div class="remember">The eigenvalues are $L^2 = l(l + 1)\hbar^2$ and $L_z = m\hbar$ with $m = -l, \dots, l$ ($2l + 1$ values); since $|\vec L| = \sqrt{l(l + 1)}\hbar &gt; l\hbar$, the vector can never point exactly along $z$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Ladder operators L±">
-    <h2>Step 5 · Ladder operators $L_\pm$</h2>
-    <div class="idea">$$L_\pm = L_x \pm iL_y$$ $L_+$ raises $m$ by one, $L_-$ lowers it: $$L_\pm|l\,m\rangle = \hbar\sqrt{l(l + 1) - m(m \pm 1)}\;|l\,m \pm 1\rangle$$ At the top, $L_+|l\,l\rangle = 0$. At the bottom, $L_-|l\,{-l}\rangle = 0$. <br>Same idea as $a$ and $a^\dagger$ in lesson 4.03.</div>
+    <h2>Step 5 · The ladder operators $L_\pm$</h2>
+    <div class="idea">Define $$L_\pm = L_x \pm iL_y.$$ The operator $L_+$ raises $m$ by one and $L_-$ lowers it: $$L_\pm|l\,m\rangle = \hbar\sqrt{l(l + 1) - m(m \pm 1)}\;|l\,m \pm 1\rangle.$$ At the top, $L_+|l\,l\rangle = 0$; at the bottom, $L_-|l\,{-l}\rangle = 0$. <br>The idea is the same as for $a$ and $a^\dagger$ in lesson 4.03.</div>
     <div class="example"><span class="tagline">Worked example: climb the $l = 1$ ladder from $m = -1$</span>
       <div class="walk">
-        <div class="ln">$l(l + 1) = 2$</div>
-        <div class="ln">$L_+|1,-1\rangle = \hbar\sqrt{2 - (-1)(0)}\,|1, 0\rangle = \sqrt2\,\hbar|1, 0\rangle$</div>
-        <div class="ln">$L_+|1, 0\rangle = \hbar\sqrt{2 - 0\cdot1}\,|1, 1\rangle = \sqrt2\,\hbar|1, 1\rangle$</div>
-        <div class="ln">$L_+|1, 1\rangle = \hbar\sqrt{2 - 1\cdot2}\,|1, 2\rangle = 0$: the top ✓</div>
+        <div class="ln">Here $l(l + 1) = 2$.</div>
+        <div class="ln">The first step is $L_+|1,-1\rangle = \hbar\sqrt{2 - (-1)(0)}\,|1, 0\rangle = \sqrt2\,\hbar|1, 0\rangle$.</div>
+        <div class="ln">The second is $L_+|1, 0\rangle = \hbar\sqrt{2 - 0\cdot1}\,|1, 1\rangle = \sqrt2\,\hbar|1, 1\rangle$.</div>
+        <div class="ln">The third is $L_+|1, 1\rangle = \hbar\sqrt{2 - 1\cdot2}\,|1, 2\rangle = 0$, so the top has been reached, as expected.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $l = 2$. Find $L_-|2, 2\rangle$ and $L_-|2, 1\rangle$.
+      For $l = 2$, find $L_-|2, 2\rangle$ and $L_-|2, 1\rangle$.
       <div class="walk">
-        <div class="ln">$l(l + 1) = 6$</div>
-        <div class="ln">$L_-|2, 2\rangle = \hbar\sqrt{6 - 2\cdot1}\,|2, 1\rangle = \sqrt4\,\hbar|2, 1\rangle = 2\hbar|2, 1\rangle$</div>
-        <div class="ln">$L_-|2, 1\rangle = \hbar\sqrt{6 - 1\cdot0}\,|2, 0\rangle = \sqrt6\,\hbar|2, 0\rangle$</div>
+        <div class="ln">Here $l(l + 1) = 6$.</div>
+        <div class="ln">The first is $L_-|2, 2\rangle = \hbar\sqrt{6 - 2\cdot1}\,|2, 1\rangle = \sqrt4\,\hbar|2, 1\rangle = 2\hbar|2, 1\rangle$.</div>
+        <div class="ln">The second is $L_-|2, 1\rangle = \hbar\sqrt{6 - 1\cdot0}\,|2, 0\rangle = \sqrt6\,\hbar|2, 0\rangle$.</div>
       </div>
     </div>
-    <div class="remember">$L_\pm = L_x \pm iL_y$; $\ L_\pm|l\,m\rangle = \hbar\sqrt{l(l + 1) - m(m \pm 1)}\,|l\,m \pm 1\rangle$; zero at the ends of the ladder.</div>
+    <div class="remember">The ladder operators $L_\pm = L_x \pm iL_y$ act as $L_\pm|l\,m\rangle = \hbar\sqrt{l(l + 1) - m(m \pm 1)}\,|l\,m \pm 1\rangle$, giving zero at the ends of the ladder.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="⟨Lx⟩ and ⟨Lx²⟩ in |l m⟩">
-    <h2>Step 6 · $\langle L_x\rangle$ and $\langle L_x^2\rangle$ in $|l\,m\rangle$</h2>
-    <div class="idea">Write $L_x = \tfrac12(L_+ + L_-)$ and $L_y = \tfrac{1}{2i}(L_+ - L_-)$. In $|l\,m\rangle$: <br>• $\langle L_x\rangle = \langle L_y\rangle = 0$ (each $L_\pm$ moves you to a different $m$, orthogonal to the start). <br>• By symmetry $\langle L_x^2\rangle = \langle L_y^2\rangle$, so $$\langle L_x^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2$$</div>
-    <div class="example"><span class="tagline">Worked example: derive $\langle L_x^2\rangle$</span>
+    <h2>Step 6 · $\langle L_x\rangle$ and $\langle L_x^2\rangle$ in the state $|l\,m\rangle$</h2>
+    <div class="idea">Write $L_x = \tfrac12(L_+ + L_-)$ and $L_y = \tfrac{1}{2i}(L_+ - L_-)$. In the state $|l\,m\rangle$: <br>• $\langle L_x\rangle = \langle L_y\rangle = 0$, because each $L_\pm$ moves the state to a different $m$, orthogonal to the original; <br>• by symmetry $\langle L_x^2\rangle = \langle L_y^2\rangle$, so $$\langle L_x^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2.$$</div>
+    <div class="example"><span class="tagline">Worked derivation: obtain $\langle L_x^2\rangle$</span>
       <div class="walk">
-        <div class="ln">$L_x^2 + L_y^2 = L^2 - L_z^2$</div>
-        <div class="ln">In $|l\,m\rangle$: $\ \langle L_x^2\rangle + \langle L_y^2\rangle = l(l + 1)\hbar^2 - m^2\hbar^2$</div>
-        <div class="ln">The two are equal (rotate by 90° about $z$), so each is half: $\ \langle L_x^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2$</div>
-        <div class="ln">Since $\langle L_x\rangle = 0$: $\ \Delta L_x = \sqrt{\langle L_x^2\rangle}$</div>
+        <div class="ln">The sum of squares is $L_x^2 + L_y^2 = L^2 - L_z^2$.</div>
+        <div class="ln">In $|l\,m\rangle$, therefore, $\langle L_x^2\rangle + \langle L_y^2\rangle = l(l + 1)\hbar^2 - m^2\hbar^2$.</div>
+        <div class="ln">The two terms are equal (rotate by 90° about $z$), so each is half: $\langle L_x^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2$.</div>
+        <div class="ln">Since $\langle L_x\rangle = 0$, the uncertainty is $\Delta L_x = \sqrt{\langle L_x^2\rangle}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      In $|2, 1\rangle$: $\langle L_x^2\rangle$ and $\Delta L_x$? Which $m$ gives the biggest and smallest $\langle L_x^2\rangle$ for $l = 2$?
+      In the state $|2, 1\rangle$, find $\langle L_x^2\rangle$ and $\Delta L_x$. For $l = 2$, which values of $m$ give the largest and the smallest $\langle L_x^2\rangle$?
       <div class="walk">
-        <div class="ln">$\tfrac12(6 - 1)\hbar^2 = \tfrac52\hbar^2$, $\ \Delta L_x = \sqrt{5/2}\,\hbar \approx 1.58\hbar$</div>
-        <div class="ln">Biggest at $m = 0$: $\tfrac12\cdot6 = 3\hbar^2$. Smallest at $m = \pm2$: $\tfrac12(6 - 4) = 1\hbar^2$. Never zero: the vector always wobbles.</div>
+        <div class="ln">The mean square is $\tfrac12(6 - 1)\hbar^2 = \tfrac52\hbar^2$, so $\Delta L_x = \sqrt{5/2}\,\hbar \approx 1.58\hbar$.</div>
+        <div class="ln">The largest value occurs at $m = 0$: $\tfrac12\cdot6 = 3\hbar^2$. The smallest occurs at $m = \pm2$: $\tfrac12(6 - 4) = 1\hbar^2$. It is never zero: the vector always fluctuates.</div>
       </div>
     </div>
-    <div class="remember">In $|l\,m\rangle$: $\langle L_x\rangle = \langle L_y\rangle = 0$, $\ \langle L_x^2\rangle = \langle L_y^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2$. Range: from $\tfrac l2\hbar^2$ ($m = \pm l$) to $\tfrac12l(l + 1)\hbar^2$ ($m = 0$).</div>
+    <div class="remember">In the state $|l\,m\rangle$, $\langle L_x\rangle = \langle L_y\rangle = 0$ and $\langle L_x^2\rangle = \langle L_y^2\rangle = \tfrac12\left(l(l + 1) - m^2\right)\hbar^2$, ranging from $\tfrac l2\hbar^2$ at $m = \pm l$ to $\tfrac12l(l + 1)\hbar^2$ at $m = 0$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Matrices for l = 1">
-    <h2>Step 7 · The $l = 1$ matrices</h2>
-    <div class="idea">In the basis $|1, 1\rangle, |1, 0\rangle, |1, -1\rangle$: $$L_z = \hbar\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix},\qquad L_x = \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$$ $L_x$ has the same eigenvalues as $L_z$: $\hbar, 0, -\hbar$. (Nothing special about the $z$-direction.)</div>
+    <h2>Step 7 · The matrices for $l = 1$</h2>
+    <div class="idea">In the basis $|1, 1\rangle, |1, 0\rangle, |1, -1\rangle$, $$L_z = \hbar\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix},\qquad L_x = \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}.$$ The matrix $L_x$ has the same eigenvalues as $L_z$, namely $\hbar, 0, -\hbar$, since nothing singles out the $z$-direction.</div>
     <div class="example"><span class="tagline">Worked example: build $L_x$ from $L_\pm$</span>
       <div class="walk">
-        <div class="ln">From step 5: $L_+|1,-1\rangle = \sqrt2\hbar|1, 0\rangle$, $\ L_+|1, 0\rangle = \sqrt2\hbar|1, 1\rangle$</div>
-        <div class="ln">$L_+ = \sqrt2\hbar\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$ (column $n$ holds $L_+|n\rangle$). $L_-$ is its transpose.</div>
-        <div class="ln">$L_x = \tfrac12(L_+ + L_-) = \dfrac{\sqrt2\hbar}{2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$, and $\dfrac{\sqrt2}{2} = \dfrac{1}{\sqrt2}$ ✓</div>
+        <div class="ln">From step 5, $L_+|1,-1\rangle = \sqrt2\hbar|1, 0\rangle$ and $L_+|1, 0\rangle = \sqrt2\hbar|1, 1\rangle$.</div>
+        <div class="ln">Since column $n$ holds $L_+|n\rangle$, $L_+ = \sqrt2\hbar\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$, and $L_-$ is its transpose.</div>
+        <div class="ln">Then $L_x = \tfrac12(L_+ + L_-) = \dfrac{\sqrt2\hbar}{2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$, and $\dfrac{\sqrt2}{2} = \dfrac{1}{\sqrt2}$, as stated.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
       Find the eigenvector of $L_x$ with eigenvalue 0.
       <div class="walk">
-        <div class="ln">$L_x(a, b, c) = 0$: row 1 gives $b = 0$; row 2 gives $a + c = 0$</div>
-        <div class="ln">Normalised: $\tfrac{1}{\sqrt2}(1, 0, -1)$. Check row 3: $b = 0$ ✓</div>
+        <div class="ln">The condition $L_x(a, b, c) = 0$ gives $b = 0$ from row 1 and $a + c = 0$ from row 2.</div>
+        <div class="ln">Normalised, the eigenvector is $\tfrac{1}{\sqrt2}(1, 0, -1)$. Row 3 also requires $b = 0$, which holds.</div>
       </div>
     </div>
-    <div class="remember">$l = 1$ (basis $m = 1, 0, -1$): $L_z = \hbar\,\text{diag}(1, 0, -1)$, $\ L_x = \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$, eigenvalues $\hbar, 0, -\hbar$.</div>
+    <div class="remember">For $l = 1$ in the basis $m = 1, 0, -1$, $L_z = \hbar\,\text{diag}(1, 0, -1)$ and $L_x = \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$, with eigenvalues $\hbar, 0, -\hbar$.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Spherical harmonics">
     <h2>Step 8 · Spherical harmonics: reading $l$ and $m$ off a formula</h2>
-    <div class="idea">In position space, $|l\,m\rangle$ is a function of angles, $Y_l^m(\theta, \phi) \propto e^{im\phi}\times(\text{function of }\theta)$, and $L_z = -i\hbar\,\partial/\partial\phi$. <br>The first few, written with $x, y, z$: <br>• $l = 0$: a constant. <br>• $l = 1$: $z/r$ ($m = 0$); $\ (x \pm iy)/r$ ($m = \pm1$). <br>• $l = 2$: $(x \pm iy)^2/r^2$ ($m = \pm2$); $\ z(x \pm iy)/r^2$ ($m = \pm1$). <br>Parity: $Y_l^m \to (-1)^lY_l^m$ when $\vec r \to -\vec r$.</div>
-    <div class="example"><span class="tagline">Worked example: $\psi = (x + iy)\,f(r)$</span>
+    <div class="idea">In position space, $|l\,m\rangle$ is a function of the angles, $Y_l^m(\theta, \phi) \propto e^{im\phi}\times(\text{a function of }\theta)$, and $L_z = -i\hbar\,\partial/\partial\phi$. <br>The first few, written in terms of $x$, $y$ and $z$: <br>• $l = 0$: a constant. <br>• $l = 1$: $z/r$ ($m = 0$) and $(x \pm iy)/r$ ($m = \pm1$). <br>• $l = 2$: $(x \pm iy)^2/r^2$ ($m = \pm2$) and $z(x \pm iy)/r^2$ ($m = \pm1$). <br>Under parity, $\vec r \to -\vec r$, $Y_l^m \to (-1)^lY_l^m$.</div>
+    <div class="example"><span class="tagline">Worked example: find $l$ and $m$ for $\psi = (x + iy)\,f(r)$</span>
       <div class="walk">
-        <div class="ln">$x + iy = r\sin\theta(\cos\phi + i\sin\phi) = r\sin\theta\,e^{i\phi}$</div>
-        <div class="ln">$L_z\psi = -i\hbar\dfrac{\partial}{\partial\phi}\left(r\sin\theta\,e^{i\phi}f\right) = -i\hbar\cdot i\,\psi = \hbar\psi$: $\ m = 1$</div>
-        <div class="ln">One power of $x, y, z$, so $l = 1$: $\ L^2 = 2\hbar^2$</div>
+        <div class="ln">In spherical coordinates, $x + iy = r\sin\theta(\cos\phi + i\sin\phi) = r\sin\theta\,e^{i\phi}$.</div>
+        <div class="ln">Then $L_z\psi = -i\hbar\dfrac{\partial}{\partial\phi}\left(r\sin\theta\,e^{i\phi}f\right) = -i\hbar\cdot i\,\psi = \hbar\psi$, so $m = 1$.</div>
+        <div class="ln">There is one power of $x$, $y$ and $z$, so $l = 1$ and $L^2 = 2\hbar^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = xy\,f(r)$. Is it an eigenstate of $L^2$? Of $L_z$?
-      <div class="hint">Write $xy$ using $(x + iy)^2$ and $(x - iy)^2$.</div>
+      Determine whether $\psi = xy\,f(r)$ is an eigenstate of $L^2$, and whether it is an eigenstate of $L_z$.
+      <div class="hint">Express $xy$ using $(x + iy)^2$ and $(x - iy)^2$.</div>
       <div class="walk">
-        <div class="ln">$(x + iy)^2 - (x - iy)^2 = 4ixy$, so $xy = \dfrac{1}{4i}\left[(x + iy)^2 - (x - iy)^2\right]$</div>
-        <div class="ln">Both pieces have $l = 2$: an eigenstate of $L^2$ with $6\hbar^2$.</div>
-        <div class="ln">They have $m = +2$ and $m = -2$: <b>not</b> an eigenstate of $L_z$ (a 50–50 mix of $\pm2\hbar$).</div>
+        <div class="ln">Since $(x + iy)^2 - (x - iy)^2 = 4ixy$, we have $xy = \dfrac{1}{4i}\left[(x + iy)^2 - (x - iy)^2\right]$.</div>
+        <div class="ln">Both pieces have $l = 2$, so $\psi$ is an eigenstate of $L^2$ with eigenvalue $6\hbar^2$.</div>
+        <div class="ln">They have $m = +2$ and $m = -2$, so $\psi$ is <b>not</b> an eigenstate of $L_z$: it is an equal mixture of $\pm2\hbar$.</div>
       </div>
     </div>
-    <div class="remember">$Y_l^m \propto e^{im\phi}$; $L_z = -i\hbar\partial_\phi$. $z \leftrightarrow (l, m) = (1, 0)$; $x \pm iy \leftrightarrow (1, \pm1)$; $(x \pm iy)^2 \leftrightarrow (2, \pm2)$. Parity $(-1)^l$.</div>
+    <div class="remember">The spherical harmonics go as $Y_l^m \propto e^{im\phi}$ with $L_z = -i\hbar\partial_\phi$; $z$ has $(l, m) = (1, 0)$, $x \pm iy$ has $(1, \pm1)$, $(x \pm iy)^2$ has $(2, \pm2)$, and the parity is $(-1)^l$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Superpositions">
     <h2>Step 9 · Superpositions of $|l\,m\rangle$</h2>
-    <div class="idea">For $\psi = \sum c_{lm}|l\,m\rangle$ (normalised): <br>• $P(l, m) = |c_{lm}|^2$ <br>• $\langle L_z\rangle = \sum|c_{lm}|^2\,m\hbar$ <br>• $\langle L^2\rangle = \sum|c_{lm}|^2\,l(l + 1)\hbar^2$ <br>$\psi$ is an eigenstate of $L^2$ only if every term has the same $l$; of $L_z$ only if every term has the same $m$.</div>
-    <div class="example"><span class="tagline">Worked example: $\psi = \tfrac12Y_1^1 + \tfrac{\sqrt3}{2}Y_2^{-1}$</span>
+    <div class="idea">For a normalised state $\psi = \sum c_{lm}|l\,m\rangle$: <br>• $P(l, m) = |c_{lm}|^2$; <br>• $\langle L_z\rangle = \sum|c_{lm}|^2\,m\hbar$; <br>• $\langle L^2\rangle = \sum|c_{lm}|^2\,l(l + 1)\hbar^2$. <br>The state is an eigenstate of $L^2$ only if every term has the same $l$, and of $L_z$ only if every term has the same $m$.</div>
+    <div class="example"><span class="tagline">Worked example: analyse $\psi = \tfrac12Y_1^1 + \tfrac{\sqrt3}{2}Y_2^{-1}$</span>
       <div class="walk">
-        <div class="ln">Check: $\tfrac14 + \tfrac34 = 1$ ✓</div>
-        <div class="ln">$\langle L_z\rangle = \tfrac14(1) + \tfrac34(-1) = -\tfrac12\hbar$</div>
-        <div class="ln">$\langle L^2\rangle = \tfrac14(2) + \tfrac34(6) = \tfrac12 + \tfrac92 = 5\hbar^2$</div>
-        <div class="ln">Mixed $l$ and mixed $m$: an eigenstate of neither.</div>
+        <div class="ln">As a check on normalisation, $\tfrac14 + \tfrac34 = 1$.</div>
+        <div class="ln">The average is $\langle L_z\rangle = \tfrac14(1) + \tfrac34(-1) = -\tfrac12\hbar$.</div>
+        <div class="ln">The other average is $\langle L^2\rangle = \tfrac14(2) + \tfrac34(6) = \tfrac12 + \tfrac92 = 5\hbar^2$.</div>
+        <div class="ln">Both $l$ and $m$ are mixed, so $\psi$ is an eigenstate of neither.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi \propto 2Y_1^0 + Y_1^1$. Normalise; find $\langle L_z\rangle$, $\langle L^2\rangle$. Eigenstate of which?
+      A state is given by $\psi \propto 2Y_1^0 + Y_1^1$. Normalise it, find $\langle L_z\rangle$ and $\langle L^2\rangle$, and state which of the two operators it is an eigenstate of.
       <div class="walk">
-        <div class="ln">$4 + 1 = 5$: $\ \psi = \tfrac{1}{\sqrt5}(2Y_1^0 + Y_1^1)$</div>
-        <div class="ln">$\langle L_z\rangle = \tfrac45\cdot0 + \tfrac15\cdot1 = \tfrac15\hbar$</div>
-        <div class="ln">$\langle L^2\rangle = 2\hbar^2$ (both terms have $l = 1$): an eigenstate of $L^2$, not of $L_z$.</div>
+        <div class="ln">Since $4 + 1 = 5$, $\psi = \tfrac{1}{\sqrt5}(2Y_1^0 + Y_1^1)$.</div>
+        <div class="ln">The average is $\langle L_z\rangle = \tfrac45\cdot0 + \tfrac15\cdot1 = \tfrac15\hbar$.</div>
+        <div class="ln">Both terms have $l = 1$, so $\langle L^2\rangle = 2\hbar^2$; the state is an eigenstate of $L^2$ but not of $L_z$.</div>
       </div>
     </div>
-    <div class="remember">$\psi = \sum c_{lm}|l\,m\rangle$: $\langle L_z\rangle = \sum|c|^2m\hbar$, $\langle L^2\rangle = \sum|c|^2l(l + 1)\hbar^2$. Eigenstate of $L^2$ only if one $l$; of $L_z$ only if one $m$.</div>
+    <div class="remember">For $\psi = \sum c_{lm}|l\,m\rangle$, $\langle L_z\rangle = \sum|c|^2m\hbar$ and $\langle L^2\rangle = \sum|c|^2l(l + 1)\hbar^2$; it is an eigenstate of $L^2$ only if a single $l$ appears, and of $L_z$ only if a single $m$ appears.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Spin ½">
     <h2>Step 10 · Spin ½</h2>
-    <div class="idea">The electron carries its own angular momentum, spin, with $s = \tfrac12$: <br>• $S^2 = \tfrac12\cdot\tfrac32\hbar^2 = \tfrac34\hbar^2$ always. <br>• $S_z = \pm\tfrac12\hbar$: two states, $|{\uparrow}\rangle = (1, 0)$ and $|{\downarrow}\rangle = (0, 1)$. <br>• $\vec S = \tfrac\hbar2\vec\sigma$ (the Pauli matrices of lesson 4.05). <br>A general state is a <b>spinor</b> $\chi = (a, b)$: $\ P(\uparrow) = |a|^2$, $P(\downarrow) = |b|^2$.</div>
-    <div class="example"><span class="tagline">Worked example: $\chi \propto (1, 2i)$</span>
+    <div class="idea">The electron carries its own angular momentum, its spin, with $s = \tfrac12$: <br>• $S^2 = \tfrac12\cdot\tfrac32\hbar^2 = \tfrac34\hbar^2$ always; <br>• $S_z = \pm\tfrac12\hbar$, with two states $|{\uparrow}\rangle = (1, 0)$ and $|{\downarrow}\rangle = (0, 1)$; <br>• $\vec S = \tfrac\hbar2\vec\sigma$, with the Pauli matrices of lesson 4.05. <br>A general state is a <b>spinor</b> $\chi = (a, b)$, with $P(\uparrow) = |a|^2$ and $P(\downarrow) = |b|^2$.</div>
+    <div class="example"><span class="tagline">Worked example: analyse the spinor $\chi \propto (1, 2i)$</span>
       <div class="walk">
-        <div class="ln">$|1|^2 + |2i|^2 = 1 + 4 = 5$: $\ \chi = \tfrac{1}{\sqrt5}(1, 2i)$</div>
-        <div class="ln">$P(\uparrow) = \tfrac15$, $\ P(\downarrow) = \tfrac45$</div>
-        <div class="ln">$\langle S_z\rangle = \tfrac\hbar2\left(\tfrac15 - \tfrac45\right) = \tfrac\hbar2\cdot\left(-\tfrac35\right) = -\tfrac{3}{10}\hbar$</div>
+        <div class="ln">Since $|1|^2 + |2i|^2 = 1 + 4 = 5$, $\chi = \tfrac{1}{\sqrt5}(1, 2i)$.</div>
+        <div class="ln">The probabilities are $P(\uparrow) = \tfrac15$ and $P(\downarrow) = \tfrac45$.</div>
+        <div class="ln">The average is $\langle S_z\rangle = \tfrac\hbar2\left(\tfrac15 - \tfrac45\right) = \tfrac\hbar2\cdot\left(-\tfrac35\right) = -\tfrac{3}{10}\hbar$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\chi \propto (3, 4i)$. $P(\uparrow)$ and $\langle S_z\rangle$?
+      For the spinor $\chi \propto (3, 4i)$, find $P(\uparrow)$ and $\langle S_z\rangle$.
       <div class="walk">
-        <div class="ln">$9 + 16 = 25$: $\ P(\uparrow) = \tfrac{9}{25}$, $\ P(\downarrow) = \tfrac{16}{25}$</div>
-        <div class="ln">$\langle S_z\rangle = \tfrac\hbar2\cdot\dfrac{9 - 16}{25} = -\tfrac{7}{50}\hbar$</div>
+        <div class="ln">Since $9 + 16 = 25$, $P(\uparrow) = \tfrac{9}{25}$ and $P(\downarrow) = \tfrac{16}{25}$.</div>
+        <div class="ln">The average is $\langle S_z\rangle = \tfrac\hbar2\cdot\dfrac{9 - 16}{25} = -\tfrac{7}{50}\hbar$.</div>
       </div>
     </div>
-    <div class="remember">Spin ½: $S^2 = \tfrac34\hbar^2$, $S_z = \pm\tfrac12\hbar$, $\vec S = \tfrac\hbar2\vec\sigma$. Spinor $(a, b)$: $P(\uparrow) = |a|^2$, $P(\downarrow) = |b|^2$ (normalised).</div>
+    <div class="remember">For spin ½, $S^2 = \tfrac34\hbar^2$, $S_z = \pm\tfrac12\hbar$ and $\vec S = \tfrac\hbar2\vec\sigma$; a normalised spinor $(a, b)$ has $P(\uparrow) = |a|^2$ and $P(\downarrow) = |b|^2$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Spin along any direction">
     <h2>Step 11 · Spin along any direction</h2>
-    <div class="idea">Along a unit vector $\hat n$: $\ S_n = \tfrac\hbar2\,\vec\sigma\cdot\hat n$. Whatever the direction, the result is <b>always</b> $\pm\tfrac12\hbar$. <br>• Along $x$: eigenstates $\tfrac{1}{\sqrt2}(1, \pm1)$. <br>• For $\hat n$ at angle $\theta$ from $z$ (in the $xz$-plane): "up along $\hat n$" is $(\cos\tfrac\theta2, \sin\tfrac\theta2)$. <br>• So a spin-up electron is found up along $\hat n$ with probability $\cos^2\tfrac\theta2$.</div>
-    <div class="example"><span class="tagline">Worked example: check the eigenvector of $\vec\sigma\cdot\hat n$, with $\hat n = (\sin\theta, 0, \cos\theta)$</span>
+    <div class="idea">Along a unit vector $\hat n$, the spin operator is $S_n = \tfrac\hbar2\,\vec\sigma\cdot\hat n$. Whatever the direction, the result is <b>always</b> $\pm\tfrac12\hbar$. <br>• Along $x$, the eigenstates are $\tfrac{1}{\sqrt2}(1, \pm1)$. <br>• For $\hat n$ at angle $\theta$ from $z$ in the $xz$-plane, the state "up along $\hat n$" is $(\cos\tfrac\theta2, \sin\tfrac\theta2)$. <br>• A spin-up electron is therefore found up along $\hat n$ with probability $\cos^2\tfrac\theta2$.</div>
+    <div class="example"><span class="tagline">Worked example: verify the eigenvector of $\vec\sigma\cdot\hat n$ for $\hat n = (\sin\theta, 0, \cos\theta)$</span>
       <div class="walk">
-        <div class="ln">$\vec\sigma\cdot\hat n = \sin\theta\,\sigma_x + \cos\theta\,\sigma_z = \begin{pmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta \end{pmatrix}$</div>
-        <div class="ln">Trace 0, determinant $-\cos^2\theta - \sin^2\theta = -1$: eigenvalues $\pm1$ ✓</div>
-        <div class="ln">Let $h = \theta/2$. Row 1 on $(\cos h, \sin h)$: $\ \cos\theta\cos h + \sin\theta\sin h = \cos(\theta - h) = \cos h$ ✓</div>
-        <div class="ln">Row 2: $\ \sin\theta\cos h - \cos\theta\sin h = \sin(\theta - h) = \sin h$ ✓ So eigenvalue $+1$.</div>
+        <div class="ln">The operator is $\vec\sigma\cdot\hat n = \sin\theta\,\sigma_x + \cos\theta\,\sigma_z = \begin{pmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta \end{pmatrix}$.</div>
+        <div class="ln">Its trace is 0 and its determinant is $-\cos^2\theta - \sin^2\theta = -1$, so the eigenvalues are $\pm1$, as stated.</div>
+        <div class="ln">Let $h = \theta/2$. Row 1 acting on $(\cos h, \sin h)$ gives $\cos\theta\cos h + \sin\theta\sin h = \cos(\theta - h) = \cos h$, as required.</div>
+        <div class="ln">Row 2 gives $\sin\theta\cos h - \cos\theta\sin h = \sin(\theta - h) = \sin h$, as required, so the eigenvalue is $+1$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      An electron is spin-up along $z$. You measure along a direction $60°$ from $z$. Probabilities? And along $x$?
+      An electron is spin-up along $z$. Its spin is measured along a direction at $60°$ to the $z$-axis. Find the probabilities of the two results, and repeat for a measurement along $x$.
       <div class="walk">
-        <div class="ln">$60°$: $\ \cos^2 30° = \tfrac34$ up, $\tfrac14$ down</div>
-        <div class="ln">Along $x$ ($90°$): $\ \cos^2 45° = \tfrac12$ each</div>
+        <div class="ln">At $60°$, $P(\text{up}) = \cos^2 30° = \tfrac34$ and $P(\text{down}) = \tfrac14$.</div>
+        <div class="ln">Along $x$ ($90°$), $P = \cos^2 45° = \tfrac12$ for each result.</div>
       </div>
     </div>
-    <div class="remember">Spin along any $\hat n$: always $\pm\tfrac12\hbar$. Up along $\hat n$ at angle $\theta$: $(\cos\tfrac\theta2, \sin\tfrac\theta2)$, so $P = \cos^2\tfrac\theta2$ starting from $|{\uparrow}\rangle$. $S_x$ states: $\tfrac{1}{\sqrt2}(1, \pm1)$.</div>
+    <div class="remember">Spin along any $\hat n$ always gives $\pm\tfrac12\hbar$; the state up along $\hat n$ at angle $\theta$ is $(\cos\tfrac\theta2, \sin\tfrac\theta2)$, so from $|{\uparrow}\rangle$ the probability is $\cos^2\tfrac\theta2$, and the $S_x$ states are $\tfrac{1}{\sqrt2}(1, \pm1)$.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Pauli matrix algebra">
-    <h2>Step 12 · Pauli matrix algebra</h2>
-    <div class="idea">$\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, $\sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$, $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$. <br>• $\sigma_i^2 = 1$ <br>• $\sigma_x\sigma_y = i\sigma_z$ (and cyclic); $\ \sigma_y\sigma_x = -i\sigma_z$: they <b>anticommute</b>. <br>• All together: $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + i\vec\sigma\cdot(\vec a\times\vec b)$ <br>• Traceless, Hermitian, $\det = -1$.</div>
-    <div class="example"><span class="tagline">Worked example: $(\vec\sigma\cdot\hat n)^2$ and $e^{i\alpha\,\vec\sigma\cdot\hat n}$</span>
+    <h2>Step 12 · The algebra of the Pauli matrices</h2>
+    <div class="idea">The Pauli matrices are $\sigma_x = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$, $\sigma_y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}$ and $\sigma_z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$. <br>• $\sigma_i^2 = 1$. <br>• $\sigma_x\sigma_y = i\sigma_z$ (and cyclically), while $\sigma_y\sigma_x = -i\sigma_z$: different Pauli matrices <b>anticommute</b>. <br>• Combined: $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + i\vec\sigma\cdot(\vec a\times\vec b)$. <br>• Each is traceless and Hermitian, with determinant $-1$.</div>
+    <div class="example"><span class="tagline">Worked example: find $(\vec\sigma\cdot\hat n)^2$ and $e^{i\alpha\,\vec\sigma\cdot\hat n}$</span>
       <div class="walk">
-        <div class="ln">Put $\vec a = \vec b = \hat n$: $\ (\vec\sigma\cdot\hat n)^2 = \hat n\cdot\hat n + i\vec\sigma\cdot(\hat n\times\hat n) = 1 + 0 = 1$</div>
-        <div class="ln">So its eigenvalues square to 1: $\pm1$ (why spin along any axis is $\pm\tfrac12\hbar$).</div>
-        <div class="ln">Taylor series: even powers give $1$, odd powers give $\vec\sigma\cdot\hat n$:</div>
-        <div class="ln">$e^{i\alpha\vec\sigma\cdot\hat n} = \cos\alpha + i(\vec\sigma\cdot\hat n)\sin\alpha$</div>
+        <div class="ln">Setting $\vec a = \vec b = \hat n$ gives $(\vec\sigma\cdot\hat n)^2 = \hat n\cdot\hat n + i\vec\sigma\cdot(\hat n\times\hat n) = 1 + 0 = 1$.</div>
+        <div class="ln">Its eigenvalues therefore square to 1, so they are $\pm1$; this is why spin along any axis is $\pm\tfrac12\hbar$.</div>
+        <div class="ln">In the Taylor series, even powers give $1$ and odd powers give $\vec\sigma\cdot\hat n$.</div>
+        <div class="ln">Hence $e^{i\alpha\vec\sigma\cdot\hat n} = \cos\alpha + i(\vec\sigma\cdot\hat n)\sin\alpha$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\sigma_x\sigma_y\sigma_z$? (b) $\{\sigma_x, \sigma_z\} = \sigma_x\sigma_z + \sigma_z\sigma_x$?
+      Evaluate (a) $\sigma_x\sigma_y\sigma_z$ and (b) the anticommutator $\{\sigma_x, \sigma_z\} = \sigma_x\sigma_z + \sigma_z\sigma_x$.
       <div class="walk">
-        <div class="ln">(a) $(\sigma_x\sigma_y)\sigma_z = i\sigma_z\sigma_z = i$ (times the identity)</div>
-        <div class="ln">(b) $\sigma_z\sigma_x = i\sigma_y$ and $\sigma_x\sigma_z = -i\sigma_y$: the sum is $0$</div>
+        <div class="ln">(a) $(\sigma_x\sigma_y)\sigma_z = i\sigma_z\sigma_z = i$, times the identity.</div>
+        <div class="ln">(b) Since $\sigma_z\sigma_x = i\sigma_y$ and $\sigma_x\sigma_z = -i\sigma_y$, the sum is $0$.</div>
       </div>
     </div>
-    <div class="remember">$\sigma_i^2 = 1$, $\sigma_x\sigma_y = i\sigma_z$ (cyclic), different $\sigma$'s anticommute. $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + i\vec\sigma\cdot(\vec a\times\vec b)$. $\sigma_x\sigma_y\sigma_z = i$.</div>
+    <div class="remember">The Pauli matrices satisfy $\sigma_i^2 = 1$ and $\sigma_x\sigma_y = i\sigma_z$ cyclically, different ones anticommute, $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + i\vec\sigma\cdot(\vec a\times\vec b)$, and $\sigma_x\sigma_y\sigma_z = i$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Adding angular momenta">
     <h2>Step 13 · Adding angular momenta</h2>
-    <div class="idea">Combine $j_1$ and $j_2$ into $\vec J = \vec J_1 + \vec J_2$: <br>• $j$ runs from $|j_1 - j_2|$ to $j_1 + j_2$ in steps of 1. <br>• $m = m_1 + m_2$. <br>• Counting check: $(2j_1 + 1)(2j_2 + 1) = \sum_j(2j + 1)$. <br>Two spin-½'s give a <b>triplet</b> ($j = 1$) and a <b>singlet</b> ($j = 0$): $$|1,1\rangle = {\uparrow\uparrow},\quad |1,0\rangle = \tfrac{1}{\sqrt2}({\uparrow\downarrow} + {\downarrow\uparrow}),\quad |1,-1\rangle = {\downarrow\downarrow},\quad |0,0\rangle = \tfrac{1}{\sqrt2}({\uparrow\downarrow} - {\downarrow\uparrow})$$</div>
-    <div class="example"><span class="tagline">Worked example: a p electron, $l = 1$ with $s = \tfrac12$</span>
+    <div class="idea">Combine $j_1$ and $j_2$ into $\vec J = \vec J_1 + \vec J_2$: <br>• $j$ runs from $|j_1 - j_2|$ to $j_1 + j_2$ in steps of 1; <br>• $m = m_1 + m_2$; <br>• as a counting check, $(2j_1 + 1)(2j_2 + 1) = \sum_j(2j + 1)$. <br>Two spin-½ particles give a <b>triplet</b> ($j = 1$) and a <b>singlet</b> ($j = 0$): $$|1,1\rangle = {\uparrow\uparrow},\quad |1,0\rangle = \tfrac{1}{\sqrt2}({\uparrow\downarrow} + {\downarrow\uparrow}),\quad |1,-1\rangle = {\downarrow\downarrow},\quad |0,0\rangle = \tfrac{1}{\sqrt2}({\uparrow\downarrow} - {\downarrow\uparrow}).$$</div>
+    <div class="example"><span class="tagline">Worked example: combine $l = 1$ with $s = \tfrac12$ for a p electron</span>
       <div class="walk">
-        <div class="ln">$j$ from $|1 - \tfrac12| = \tfrac12$ to $1 + \tfrac12 = \tfrac32$: $\ j = \tfrac12, \tfrac32$</div>
-        <div class="ln">Count: $(2\cdot1 + 1)(2\cdot\tfrac12 + 1) = 3\cdot2 = 6$</div>
-        <div class="ln">$\sum(2j + 1) = 2 + 4 = 6$ ✓</div>
-        <div class="ln">Spectroscopy names: $^2P_{1/2}$ and $^2P_{3/2}$</div>
+        <div class="ln">The values of $j$ run from $|1 - \tfrac12| = \tfrac12$ to $1 + \tfrac12 = \tfrac32$, so $j = \tfrac12, \tfrac32$.</div>
+        <div class="ln">The number of states is $(2\cdot1 + 1)(2\cdot\tfrac12 + 1) = 3\cdot2 = 6$.</div>
+        <div class="ln">As a check, $\sum(2j + 1) = 2 + 4 = 6$, in agreement.</div>
+        <div class="ln">In spectroscopic notation, the levels are $^2P_{1/2}$ and $^2P_{3/2}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Two $l = 1$ particles: possible $j$, and the counting check. (b) $j_1 = \tfrac32$, $j_2 = 1$?
+      Find the possible values of $j$, with the counting check, for (a) two particles with $l = 1$ and (b) $j_1 = \tfrac32$ and $j_2 = 1$.
       <div class="walk">
-        <div class="ln">(a) $j = 0, 1, 2$. $\ 3\cdot3 = 9$ and $1 + 3 + 5 = 9$ ✓</div>
-        <div class="ln">(b) $j = \tfrac12, \tfrac32, \tfrac52$. $\ 4\cdot3 = 12$ and $2 + 4 + 6 = 12$ ✓</div>
+        <div class="ln">(a) $j = 0, 1, 2$. As a check, $3\cdot3 = 9$ and $1 + 3 + 5 = 9$, in agreement.</div>
+        <div class="ln">(b) $j = \tfrac12, \tfrac32, \tfrac52$. As a check, $4\cdot3 = 12$ and $2 + 4 + 6 = 12$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">$j = |j_1 - j_2|, \dots, j_1 + j_2$; $m = m_1 + m_2$; $(2j_1 + 1)(2j_2 + 1) = \sum(2j + 1)$. Two spin-½: triplet $j = 1$ (symmetric) + singlet $j = 0$ $\tfrac{1}{\sqrt2}({\uparrow\downarrow} - {\downarrow\uparrow})$.</div>
+    <div class="remember">Adding angular momenta gives $j = |j_1 - j_2|, \dots, j_1 + j_2$ with $m = m_1 + m_2$ and $(2j_1 + 1)(2j_2 + 1) = \sum(2j + 1)$; two spin-½ particles give the symmetric triplet $j = 1$ and the singlet $j = 0$, $\tfrac{1}{\sqrt2}({\uparrow\downarrow} - {\downarrow\uparrow})$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="L·S and spin-orbit splitting">
-    <h2>Step 14 · $\vec L\cdot\vec S$ and spin-orbit splitting</h2>
-    <div class="idea">From $\vec J^2 = (\vec L + \vec S)^2 = L^2 + S^2 + 2\vec L\cdot\vec S$: $$\vec L\cdot\vec S = \tfrac12\left(J^2 - L^2 - S^2\right) = \tfrac12\left[j(j + 1) - l(l + 1) - s(s + 1)\right]\hbar^2$$ With $H = a\vec L\cdot\vec S$, the levels $j = l \pm \tfrac12$ are split by $$\Delta E = a\hbar^2\left(l + \tfrac12\right)$$</div>
-    <div class="example"><span class="tagline">Worked example: a d electron ($l = 2$)</span>
+    <h2>Step 14 · $\vec L\cdot\vec S$ and the spin-orbit splitting</h2>
+    <div class="idea">From $\vec J^2 = (\vec L + \vec S)^2 = L^2 + S^2 + 2\vec L\cdot\vec S$, $$\vec L\cdot\vec S = \tfrac12\left(J^2 - L^2 - S^2\right) = \tfrac12\left[j(j + 1) - l(l + 1) - s(s + 1)\right]\hbar^2.$$ With $H = a\vec L\cdot\vec S$, the levels $j = l \pm \tfrac12$ are split by $$\Delta E = a\hbar^2\left(l + \tfrac12\right).$$</div>
+    <div class="example"><span class="tagline">Worked example: find $\vec L\cdot\vec S$ and the splitting for a d electron ($l = 2$)</span>
       <div class="walk">
-        <div class="ln">$l(l + 1) = 6$, $\ s(s + 1) = \tfrac34$</div>
-        <div class="ln">$j = \tfrac52$: $\ j(j + 1) = \tfrac{35}{4}$. $\ \vec L\cdot\vec S = \tfrac12\left(\tfrac{35}{4} - 6 - \tfrac34\right)\hbar^2 = \tfrac12\cdot2\hbar^2 = \hbar^2$</div>
-        <div class="ln">$j = \tfrac32$: $\ j(j + 1) = \tfrac{15}{4}$. $\ \vec L\cdot\vec S = \tfrac12\left(\tfrac{15}{4} - 6 - \tfrac34\right)\hbar^2 = \tfrac12(-3)\hbar^2 = -\tfrac32\hbar^2$</div>
-        <div class="ln">Splitting: $a\hbar^2\left(1 + \tfrac32\right) = \tfrac52a\hbar^2$. Check with the formula: $l + \tfrac12 = \tfrac52$ ✓</div>
+        <div class="ln">Here $l(l + 1) = 6$ and $s(s + 1) = \tfrac34$.</div>
+        <div class="ln">For $j = \tfrac52$, $j(j + 1) = \tfrac{35}{4}$, so $\vec L\cdot\vec S = \tfrac12\left(\tfrac{35}{4} - 6 - \tfrac34\right)\hbar^2 = \tfrac12\cdot2\hbar^2 = \hbar^2$.</div>
+        <div class="ln">For $j = \tfrac32$, $j(j + 1) = \tfrac{15}{4}$, so $\vec L\cdot\vec S = \tfrac12\left(\tfrac{15}{4} - 6 - \tfrac34\right)\hbar^2 = \tfrac12(-3)\hbar^2 = -\tfrac32\hbar^2$.</div>
+        <div class="ln">The splitting is $a\hbar^2\left(1 + \tfrac32\right) = \tfrac52a\hbar^2$. As a check, the formula gives $l + \tfrac12 = \tfrac52$, in agreement.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Two spin-½ particles: find $\vec S_1\cdot\vec S_2$ in the triplet and in the singlet.
-      <div class="hint">Same trick: $\vec S_1\cdot\vec S_2 = \tfrac12(S^2 - S_1^2 - S_2^2)$.</div>
+      For two spin-½ particles, find $\vec S_1\cdot\vec S_2$ in the triplet and in the singlet.
+      <div class="hint">Use the same method: $\vec S_1\cdot\vec S_2 = \tfrac12(S^2 - S_1^2 - S_2^2)$.</div>
       <div class="walk">
-        <div class="ln">$S_1^2 = S_2^2 = \tfrac34\hbar^2$</div>
-        <div class="ln">Triplet ($S = 1$, $S^2 = 2\hbar^2$): $\ \tfrac12\left(2 - \tfrac34 - \tfrac34\right)\hbar^2 = \tfrac14\hbar^2$</div>
-        <div class="ln">Singlet ($S = 0$): $\ \tfrac12\left(0 - \tfrac32\right)\hbar^2 = -\tfrac34\hbar^2$</div>
-        <div class="ln">This is the hydrogen hyperfine splitting behind the 21 cm line (Module 7).</div>
+        <div class="ln">Each particle has $S_1^2 = S_2^2 = \tfrac34\hbar^2$.</div>
+        <div class="ln">In the triplet ($S = 1$, $S^2 = 2\hbar^2$), $\vec S_1\cdot\vec S_2 = \tfrac12\left(2 - \tfrac34 - \tfrac34\right)\hbar^2 = \tfrac14\hbar^2$.</div>
+        <div class="ln">In the singlet ($S = 0$), $\vec S_1\cdot\vec S_2 = \tfrac12\left(0 - \tfrac32\right)\hbar^2 = -\tfrac34\hbar^2$.</div>
+        <div class="ln">This is the hyperfine splitting of hydrogen that produces the 21 cm line (Module 7).</div>
       </div>
     </div>
-    <div class="remember">$\vec L\cdot\vec S = \tfrac12[j(j + 1) - l(l + 1) - s(s + 1)]\hbar^2$; $j = l \pm \tfrac12$ split by $a\hbar^2(l + \tfrac12)$. $\vec S_1\cdot\vec S_2$: $+\tfrac14\hbar^2$ (triplet), $-\tfrac34\hbar^2$ (singlet).</div>
+    <div class="remember">The spin-orbit product is $\vec L\cdot\vec S = \tfrac12[j(j + 1) - l(l + 1) - s(s + 1)]\hbar^2$, so the levels $j = l \pm \tfrac12$ are split by $a\hbar^2(l + \tfrac12)$; $\vec S_1\cdot\vec S_2$ is $+\tfrac14\hbar^2$ in the triplet and $-\tfrac34\hbar^2$ in the singlet.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Exam lens: L² and Lz in a state">
     <h2>Step 15 · Exam lens I: $L^2$ and $L_z$ in a given state</h2>
-    <div class="idea">Read off $l$ and $m$ from each term. Weights are $|c|^2$. Same $l$ throughout means an $L^2$ eigenstate; same $m$ throughout means an $L_z$ eigenstate.</div>
-    <div class="try"><span class="tagline">📝 2012, Part B, Q37</span>
-      $\psi = \tfrac14\left[\psi_{210} + \sqrt5\,\psi_{211} + \sqrt{10}\,\psi_{21-1}\right]$ (labels $nlm$, spherical $V(r)$) is an eigenfunction only of: <br>
+    <div class="idea">Read off $l$ and $m$ from each term; the weights are $|c|^2$. A single $l$ throughout means an eigenstate of $L^2$, and a single $m$ throughout means an eigenstate of $L_z$.</div>
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q37</span>
+      For a particle in a spherically symmetric potential $V(r)$, the state $\psi = \tfrac14\left[\psi_{210} + \sqrt5\,\psi_{211} + \sqrt{10}\,\psi_{21-1}\right]$, with labels $nlm$, is an eigenfunction only of: <br>
       (A) $H$, $L^2$ and $L_z$ &nbsp; (B) $H$ and $L_z$ &nbsp; (C) $H$ and $L^2$ &nbsp; (D) $L^2$ and $L_z$
       <div class="walk">
-        <div class="ln">All terms have $n = 2$ (same energy) and $l = 1$ (same $L^2$)</div>
-        <div class="ln">$m = 0, 1, -1$: mixed, so not $L_z$. <b>(C)</b> (book: C ✓)</div>
+        <div class="ln">All terms have $n = 2$ (the same energy) and $l = 1$ (the same $L^2$).</div>
+        <div class="ln">The values $m = 0, 1, -1$ are mixed, so $\psi$ is not an eigenfunction of $L_z$. The answer is option <b>(C)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part B, Q36</span>
-      $\psi = \tfrac16\left[\psi_{200} + \sqrt5\,\psi_{210} + \sqrt{10}\,\psi_{21-1} + \sqrt{20}\,\psi_{211}\right]$. $\langle L_z\rangle$ is: <br>
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q36</span>
+      For the state $\psi = \tfrac16\left[\psi_{200} + \sqrt5\,\psi_{210} + \sqrt{10}\,\psi_{21-1} + \sqrt{20}\,\psi_{211}\right]$, the expectation value $\langle L_z\rangle$ is: <br>
       (A) $-\tfrac{5}{18}\hbar$ &nbsp; (B) $\tfrac56\hbar$ &nbsp; (C) $\hbar$ &nbsp; (D) $\tfrac{5}{18}\hbar$
       <div class="walk">
-        <div class="ln">Weights: $\tfrac{1}{36}, \tfrac{5}{36}, \tfrac{10}{36}, \tfrac{20}{36}$ (sum $\tfrac{36}{36} = 1$ ✓)</div>
-        <div class="ln">$\langle L_z\rangle = \dfrac{0 + 0 + 10(-1) + 20(+1)}{36}\hbar = \dfrac{10}{36}\hbar = \dfrac{5}{18}\hbar$. <b>(D)</b> (book: D ✓)</div>
+        <div class="ln">The weights are $\tfrac{1}{36}, \tfrac{5}{36}, \tfrac{10}{36}, \tfrac{20}{36}$, which sum to $\tfrac{36}{36} = 1$, as required.</div>
+        <div class="ln">Hence $\langle L_z\rangle = \dfrac{0 + 0 + 10(-1) + 20(+1)}{36}\hbar = \dfrac{10}{36}\hbar = \dfrac{5}{18}\hbar$, which is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 June 2013, Part B, Q39</span>
-      An un-normalised $\psi = z\,f(r)$ in a spherical potential. The eigenvalue of $L^2$ is: (A) $\hbar^2/4$ &nbsp; (B) $\hbar^2/2$ &nbsp; (C) $\hbar^2$ &nbsp; (D) $2\hbar^2$
+    <div class="try"><span class="tagline">✍️ June 2013, Part B, Q39</span>
+      A particle in a spherically symmetric potential is in the un-normalised state $\psi = z\,f(r)$. The eigenvalue of $L^2$ is: (A) $\hbar^2/4$ &nbsp; (B) $\hbar^2/2$ &nbsp; (C) $\hbar^2$ &nbsp; (D) $2\hbar^2$
       <div class="walk">
-        <div class="ln">$z = r\cos\theta \propto rY_1^0$: $\ l = 1$</div>
-        <div class="ln">$L^2 = 1\cdot2\hbar^2 = 2\hbar^2$. <b>(D)</b> (book: D ✓). Normalisation doesn't matter for an eigenvalue.</div>
+        <div class="ln">Since $z = r\cos\theta \propto rY_1^0$, $l = 1$.</div>
+        <div class="ln">Hence $L^2 = 1\cdot2\hbar^2 = 2\hbar^2$, which is option <b>(D)</b>, in agreement with the book. Normalisation does not affect an eigenvalue.</div>
       </div>
     </div>
-    <div class="remember">Exam pattern: weights $|c|^2$, then $\langle L_z\rangle = \sum|c|^2m\hbar$ (Dec 2013 B36: $\tfrac{5}{18}\hbar$). Same $n$ and $l$, mixed $m$: eigenstate of $H$ and $L^2$ only (2012 B37). $zf(r)$: $l = 1$, $L^2 = 2\hbar^2$.</div>
+    <div class="remember">In the exam, take the weights $|c|^2$ and form $\langle L_z\rangle = \sum|c|^2m\hbar$ (December 2013, Part B, Q36 gives $\tfrac{5}{18}\hbar$); a state with one $n$ and one $l$ but mixed $m$ is an eigenstate of $H$ and $L^2$ only (2012, Part B, Q37), and $zf(r)$ has $l = 1$, so $L^2 = 2\hbar^2$.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Exam lens: ladders & Lx">
-    <h2>Step 16 · Exam lens II: ladders and $L_x$</h2>
-    <div class="idea">Any question about $L_x$ or $L_y$: write them with $L_\pm$, and keep only the terms that connect the $m$'s actually present.</div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part C, Q55</span>
-      $\psi = \tfrac15\left[3\psi_{2,1,-1} + \sqrt5\,\psi_{2,1,0} - \sqrt{11}\,\psi_{2,1,1}\right]$. $\langle L_x\rangle$ is: <br>
+    <h2>Step 16 · Exam lens II: ladder operators and $L_x$</h2>
+    <div class="idea">For any question about $L_x$ or $L_y$, write them in terms of $L_\pm$, and keep only the terms that connect the values of $m$ actually present.</div>
+    <div class="try"><span class="tagline">✍️ December 2013, Part C, Q55</span>
+      For the state $\psi = \tfrac15\left[3\psi_{2,1,-1} + \sqrt5\,\psi_{2,1,0} - \sqrt{11}\,\psi_{2,1,1}\right]$, the expectation value $\langle L_x\rangle$ is: <br>
       (A) $-\dfrac{\sqrt{10}\hbar}{25}(\sqrt{11} - 3)$ &nbsp; (B) $0$ &nbsp; (C) $-\dfrac{\sqrt{10}\hbar}{25}(\sqrt{11} + 3)$ &nbsp; (D) $\hbar\sqrt2$
       <div class="walk">
-        <div class="ln">$c_{-1} = \tfrac35$, $c_0 = \tfrac{\sqrt5}{5}$, $c_1 = -\tfrac{\sqrt{11}}{5}$ (all real)</div>
-        <div class="ln">$l = 1$: $L_+|{-1}\rangle = \sqrt2\hbar|0\rangle$, $\ L_+|0\rangle = \sqrt2\hbar|1\rangle$</div>
-        <div class="ln">$\langle L_+\rangle = \sqrt2\hbar\left(c_0c_{-1} + c_1c_0\right) = \sqrt2\hbar\cdot\dfrac{\sqrt5}{25}\left(3 - \sqrt{11}\right)$</div>
-        <div class="ln">Real coefficients make $\langle L_-\rangle = \langle L_+\rangle$, so $\langle L_x\rangle = \tfrac12(\langle L_+\rangle + \langle L_-\rangle) = \langle L_+\rangle$</div>
-        <div class="ln">$= \dfrac{\sqrt{10}\hbar}{25}(3 - \sqrt{11}) = -\dfrac{\sqrt{10}\hbar}{25}(\sqrt{11} - 3)$. <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">The coefficients are $c_{-1} = \tfrac35$, $c_0 = \tfrac{\sqrt5}{5}$ and $c_1 = -\tfrac{\sqrt{11}}{5}$, all real.</div>
+        <div class="ln">For $l = 1$, $L_+|{-1}\rangle = \sqrt2\hbar|0\rangle$ and $L_+|0\rangle = \sqrt2\hbar|1\rangle$.</div>
+        <div class="ln">Hence $\langle L_+\rangle = \sqrt2\hbar\left(c_0c_{-1} + c_1c_0\right) = \sqrt2\hbar\cdot\dfrac{\sqrt5}{25}\left(3 - \sqrt{11}\right)$.</div>
+        <div class="ln">With real coefficients, $\langle L_-\rangle = \langle L_+\rangle$, so $\langle L_x\rangle = \tfrac12(\langle L_+\rangle + \langle L_-\rangle) = \langle L_+\rangle$.</div>
+        <div class="ln">This equals $\dfrac{\sqrt{10}\hbar}{25}(3 - \sqrt{11}) = -\dfrac{\sqrt{10}\hbar}{25}(\sqrt{11} - 3)$, which is option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part C, Q56</span>
-      In a joint eigenstate of $L^2$ and $L_z$ (values $l(l + 1)\hbar^2$, $m\hbar$), $\langle L_x^2\rangle$ satisfies: <br>
+    <div class="try"><span class="tagline">✍️ December 2013, Part C, Q56</span>
+      In a joint eigenstate of $L^2$ and $L_z$, with eigenvalues $l(l + 1)\hbar^2$ and $m\hbar$, the expectation value $\langle L_x^2\rangle$ satisfies: <br>
       (A) $\langle L_x^2\rangle = 0$ &nbsp; (B) $0 \le \langle L_x^2\rangle = l^2\hbar$ (as printed) &nbsp; (C) $0 \le \langle L_x^2\rangle \le \tfrac{l(l + 1)\hbar^2}{3}$ &nbsp; (D) $\tfrac{l\hbar^2}{2} \le \langle L_x^2\rangle \le \tfrac{l(l + 1)\hbar^2}{2}$
       <div class="walk">
-        <div class="ln">Step 6: $\langle L_x^2\rangle = \tfrac12(l(l + 1) - m^2)\hbar^2$</div>
-        <div class="ln">Smallest at $m = \pm l$: $\tfrac12(l^2 + l - l^2) = \tfrac l2\hbar^2$. Largest at $m = 0$: $\tfrac12l(l + 1)\hbar^2$. <b>(D)</b> (book: D ✓)</div>
+        <div class="ln">From step 6, $\langle L_x^2\rangle = \tfrac12(l(l + 1) - m^2)\hbar^2$.</div>
+        <div class="ln">It is smallest at $m = \pm l$, where it equals $\tfrac12(l^2 + l - l^2) = \tfrac l2\hbar^2$, and largest at $m = 0$, where it equals $\tfrac12l(l + 1)\hbar^2$. The answer is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014, Part B, Q34</span>
-      $\phi = a_1\psi_{11} + a_2\psi_{10} + a_3\psi_{1-1}$ (labels $lm$) is an eigenfunction of $L_x$ with eigenvalue $\hbar$. Then: <br>
+    <div class="try"><span class="tagline">✍️ December 2014, Part B, Q34</span>
+      The state $\phi = a_1\psi_{11} + a_2\psi_{10} + a_3\psi_{1-1}$, with labels $lm$, is an eigenfunction of $L_x$ with eigenvalue $\hbar$. Then: <br>
       (A) $a_1 = -a_3 = \tfrac12$, $a_2 = \tfrac{1}{\sqrt2}$ &nbsp; (B) $a_1 = a_3 = \tfrac12$, $a_2 = \tfrac{1}{\sqrt2}$ &nbsp; (C) $a_1 = a_3 = \tfrac12$, $a_2 = -\tfrac{1}{\sqrt2}$ &nbsp; (D) $a_1 = a_2 = a_3 = \tfrac{1}{\sqrt3}$
       <div class="walk">
-        <div class="ln">Step 7's $L_x$: row 1 gives $a_2/\sqrt2 = a_1$; row 3 gives $a_2/\sqrt2 = a_3$</div>
-        <div class="ln">Try (B): $\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} = \tfrac12$ ✓. Row 2: $\tfrac{1}{\sqrt2}(a_1 + a_3) = \tfrac{1}{\sqrt2} = a_2$ ✓. Norm: $\tfrac14 + \tfrac12 + \tfrac14 = 1$ ✓</div>
-        <div class="ln"><b>(B)</b> (book: B ✓)</div>
+        <div class="ln">With the $L_x$ of step 7, row 1 gives $a_2/\sqrt2 = a_1$ and row 3 gives $a_2/\sqrt2 = a_3$.</div>
+        <div class="ln">For option (B), $\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} = \tfrac12$, as required. Row 2 gives $\tfrac{1}{\sqrt2}(a_1 + a_3) = \tfrac{1}{\sqrt2} = a_2$, as required. The norm is $\tfrac14 + \tfrac12 + \tfrac14 = 1$.</div>
+        <div class="ln">The answer is option <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">$\langle L_x\rangle$ in a mixture: $\langle L_+\rangle$ connects neighbouring $m$'s (Dec 2013 C55: A). $\tfrac l2\hbar^2 \le \langle L_x^2\rangle \le \tfrac12l(l + 1)\hbar^2$ (C56: D). $L_x = +\hbar$ for $l = 1$: $(\tfrac12, \tfrac{1}{\sqrt2}, \tfrac12)$.</div>
+    <div class="remember">In a mixture, $\langle L_x\rangle$ comes from $\langle L_+\rangle$, which connects neighbouring $m$ (December 2013, Part C, Q55 gives (A)); in $|l\,m\rangle$, $\tfrac l2\hbar^2 \le \langle L_x^2\rangle \le \tfrac12l(l + 1)\hbar^2$ (Q56 gives (D)); and for $l = 1$ the $L_x = +\hbar$ state is $(\tfrac12, \tfrac{1}{\sqrt2}, \tfrac12)$.</div>
   </section>
 
   <!-- STEP 17 -->
   <section class="step" data-title="Exam lens: spin">
     <h2>Step 17 · Exam lens III: spin</h2>
-    <div class="try"><span class="tagline">📝 2012, Part B, Q35</span>
+    <div class="try"><span class="tagline">✍️ 2012, Part B, Q35</span>
       The spin of a spin-½ particle is measured along a direction with direction cosines $(n_x, n_y, n_z)$. The result is: <br>
       (A) $0$ &nbsp; (B) $\pm\tfrac\hbar2n_z$ &nbsp; (C) $\pm\tfrac\hbar2(n_x + n_y + n_z)$ &nbsp; (D) $\pm\tfrac\hbar2$
       <div class="walk">
-        <div class="ln">$(\vec\sigma\cdot\hat n)^2 = 1$, so the eigenvalues of $\tfrac\hbar2\vec\sigma\cdot\hat n$ are $\pm\tfrac\hbar2$ for every $\hat n$. <b>(D)</b> (book: D ✓)</div>
+        <div class="ln">Since $(\vec\sigma\cdot\hat n)^2 = 1$, the eigenvalues of $\tfrac\hbar2\vec\sigma\cdot\hat n$ are $\pm\tfrac\hbar2$ for every $\hat n$. The answer is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013, Part B, Q34</span>
-      $\chi = \tfrac{1}{\sqrt{11}}(1 + i, 3)$. Probabilities of $S_z = +\tfrac\hbar2$ and $-\tfrac\hbar2$: <br>
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q34</span>
+      A spin-½ particle is in the state $\chi = \tfrac{1}{\sqrt{11}}(1 + i, 3)$. The probabilities of finding $S_z = +\tfrac\hbar2$ and $S_z = -\tfrac\hbar2$ are: <br>
       (A) $\tfrac12$, $\tfrac12$ &nbsp; (B) $\tfrac{2}{11}$, $\tfrac{9}{11}$ &nbsp; (C) $0$, $1$ &nbsp; (D) $\tfrac{1}{11}$, $\tfrac{3}{11}$
       <div class="walk">
-        <div class="ln">$|1 + i|^2 = 1 + 1 = 2$, so $P(+) = \tfrac{2}{11}$. $\ |3|^2 = 9$, so $P(-) = \tfrac{9}{11}$. <b>(B)</b> (book: B ✓)</div>
-        <div class="ln">Trap: (D) forgets to square.</div>
+        <div class="ln">Since $|1 + i|^2 = 1 + 1 = 2$, $P(+) = \tfrac{2}{11}$; since $|3|^2 = 9$, $P(-) = \tfrac{9}{11}$. The answer is option <b>(B)</b>, in agreement with the book.</div>
+        <div class="ln">The trap is option (D), which forgets to square the moduli.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2012, Part C, Q68</span>
-      $H = a\vec L\cdot\vec S$. The splitting between $^2P_{3/2}$ and $^2P_{1/2}$ is: (A) $\tfrac32a\hbar^2$ &nbsp; (B) $\tfrac12a\hbar^2$ &nbsp; (C) $3a\hbar^2$ &nbsp; (D) $\tfrac52a\hbar^2$ <br><small>(The paper prints $h$; read it as $\hbar$.)</small>
+    <div class="try"><span class="tagline">✍️ 2012, Part C, Q68</span>
+      An electron is subject to $H = a\vec L\cdot\vec S$. The splitting between the levels $^2P_{3/2}$ and $^2P_{1/2}$ is: (A) $\tfrac32a\hbar^2$ &nbsp; (B) $\tfrac12a\hbar^2$ &nbsp; (C) $3a\hbar^2$ &nbsp; (D) $\tfrac52a\hbar^2$ <br><small>(The paper prints $h$; read it as $\hbar$.)</small>
       <div class="walk">
-        <div class="ln">$l = 1$: $\ j = \tfrac32$ gives $\tfrac12\left(\tfrac{15}{4} - 2 - \tfrac34\right) = \tfrac12$; $\ j = \tfrac12$ gives $\tfrac12\left(\tfrac34 - 2 - \tfrac34\right) = -1$</div>
-        <div class="ln">Splitting: $a\hbar^2\left(\tfrac12 + 1\right) = \tfrac32a\hbar^2$. (Shortcut: $l + \tfrac12 = \tfrac32$.) <b>(A)</b> (book: A ✓)</div>
+        <div class="ln">With $l = 1$, the level $j = \tfrac32$ has $\tfrac12\left(\tfrac{15}{4} - 2 - \tfrac34\right) = \tfrac12$, and the level $j = \tfrac12$ has $\tfrac12\left(\tfrac34 - 2 - \tfrac34\right) = -1$, in units of $\hbar^2$.</div>
+        <div class="ln">The splitting is $a\hbar^2\left(\tfrac12 + 1\right) = \tfrac32a\hbar^2$ (or directly, $l + \tfrac12 = \tfrac32$), which is option <b>(A)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">Spin along any axis: $\pm\hbar/2$ (2012 B35). $\chi = (1 + i, 3)/\sqrt{11}$: $\tfrac{2}{11}, \tfrac{9}{11}$, square the moduli. p-level spin-orbit splitting: $\tfrac32a\hbar^2$ (2012 C68).</div>
+    <div class="remember">Spin measured along any axis gives $\pm\hbar/2$ (2012, Part B, Q35); for $\chi = (1 + i, 3)/\sqrt{11}$ the probabilities are $\tfrac{2}{11}$ and $\tfrac{9}{11}$, from the squared moduli; and the spin-orbit splitting of a p level is $\tfrac32a\hbar^2$ (2012, Part C, Q68).</div>
   </section>
 
   <!-- STEP 18 -->
   <section class="step" data-title="Practice set">
     <h2>Step 18 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $L^2$ for $l = 3$? &nbsp; (2) How many $m$ values for $l = 3$? &nbsp; (3) $S^2$ for an electron?
+      (1) Find $L^2$ for $l = 3$. <br>
+      (2) How many values of $m$ are allowed for $l = 3$? <br>
+      (3) Give $S^2$ for an electron.
       <div class="walk">
-        <div class="ln">(1) $12\hbar^2$ &nbsp; (2) 7 &nbsp; (3) $\tfrac34\hbar^2$</div>
+        <div class="ln">(1) $L^2 = 3\cdot4\hbar^2 = 12\hbar^2$. (2) There are $2\cdot3 + 1 = 7$. (3) $S^2 = \tfrac34\hbar^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (4) $L_+|3, 1\rangle$? <br>
-      (5) Possible $j$ for $j_1 = 2$, $j_2 = \tfrac32$? <br>
-      (6) $\psi = \tfrac{1}{\sqrt2}(Y_1^1 + Y_1^{-1})$: $\langle L_z\rangle$, and the possible results of measuring $L_z$?
+      (4) Evaluate $L_+|3, 1\rangle$. <br>
+      (5) Find the possible values of $j$ for $j_1 = 2$ and $j_2 = \tfrac32$. <br>
+      (6) For $\psi = \tfrac{1}{\sqrt2}(Y_1^1 + Y_1^{-1})$, find $\langle L_z\rangle$ and the possible results of a measurement of $L_z$.
       <div class="walk">
-        <div class="ln">(4) $\hbar\sqrt{12 - 1\cdot2}\,|3, 2\rangle = \sqrt{10}\,\hbar|3, 2\rangle$</div>
-        <div class="ln">(5) $\tfrac12, \tfrac32, \tfrac52, \tfrac72$. Check: $5\cdot4 = 20 = 2 + 4 + 6 + 8$ ✓</div>
-        <div class="ln">(6) $\langle L_z\rangle = 0$; results $\pm\hbar$, each with probability $\tfrac12$ (never $0$)</div>
+        <div class="ln">(4) $L_+|3, 1\rangle = \hbar\sqrt{12 - 1\cdot2}\,|3, 2\rangle = \sqrt{10}\,\hbar|3, 2\rangle$.</div>
+        <div class="ln">(5) $j = \tfrac12, \tfrac32, \tfrac52, \tfrac72$. As a check, $5\cdot4 = 20 = 2 + 4 + 6 + 8$.</div>
+        <div class="ln">(6) $\langle L_z\rangle = 0$; the results are $\pm\hbar$, each with probability $\tfrac12$, and never $0$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (7) Show $L_+L_- = L^2 - L_z^2 + \hbar L_z$, and use it to derive the $L_-$ coefficient. <br>
-      (8) Find the $S_y$ eigenstates.
+      (7) Show that $L_+L_- = L^2 - L_z^2 + \hbar L_z$, and use it to derive the coefficient in $L_-|l\,m\rangle$. <br>
+      (8) Find the eigenstates of $S_y$.
       <div class="walk">
-        <div class="ln">(7) $L_+L_- = (L_x + iL_y)(L_x - iL_y) = L_x^2 + L_y^2 - i[L_x, L_y] = L^2 - L_z^2 + \hbar L_z$</div>
-        <div class="ln">$\|L_-|l\,m\rangle\|^2 = \langle l\,m|L_+L_-|l\,m\rangle = (l(l + 1) - m^2 + m)\hbar^2 = (l(l + 1) - m(m - 1))\hbar^2$ ✓</div>
-        <div class="ln">(8) $\sigma_y(a, b) = (-ib, ia)$. Eigenvalue $+1$: $-ib = a$, so $\tfrac{1}{\sqrt2}(1, i)$. Eigenvalue $-1$: $\tfrac{1}{\sqrt2}(1, -i)$.</div>
+        <div class="ln">(7) Expanding, $L_+L_- = (L_x + iL_y)(L_x - iL_y) = L_x^2 + L_y^2 - i[L_x, L_y] = L^2 - L_z^2 + \hbar L_z$.</div>
+        <div class="ln">Then $\|L_-|l\,m\rangle\|^2 = \langle l\,m|L_+L_-|l\,m\rangle = (l(l + 1) - m^2 + m)\hbar^2 = (l(l + 1) - m(m - 1))\hbar^2$, which gives the coefficient of step 5.</div>
+        <div class="ln">(8) Since $\sigma_y(a, b) = (-ib, ia)$, the eigenvalue $+1$ requires $-ib = a$, giving $\tfrac{1}{\sqrt2}(1, i)$; the eigenvalue $-1$ gives $\tfrac{1}{\sqrt2}(1, -i)$.</div>
       </div>
     </div>
   </section>
@@ -460,29 +462,29 @@
   <!-- STEP 19 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 19 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>Why can't we know $L_x$ and $L_z$ together, and why can $\vec L$ never point exactly along $z$?</li>
-      <li>How do $L_\pm$ help with any question about $L_x$ or $L_y$?</li>
-      <li>How do you find the energy shift from $a\vec L\cdot\vec S$ for each $j$?</li>
+      <li>Why can $L_x$ and $L_z$ not be known together, and why can $\vec L$ never point exactly along $z$?</li>
+      <li>How do the operators $L_\pm$ help with any question about $L_x$ or $L_y$?</li>
+      <li>How do you find the energy shift produced by $a\vec L\cdot\vec S$ for each value of $j$?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. $[L_x, L_z] = -i\hbar L_y \ne 0$, so there's no common eigenbasis. If $\vec L$ pointed along $z$, $L_x$ and $L_y$ would both be sharp (zero), which is impossible; that's why $|\vec L| = \sqrt{l(l + 1)}\hbar$ exceeds the largest $L_z = l\hbar$.</div>
-        <div class="ln">2. $L_x = \tfrac12(L_+ + L_-)$ only connects $m$ to $m \pm 1$. So in $|l\,m\rangle$ its average vanishes, and in a mixture only neighbouring-$m$ cross terms survive, with known coefficients.</div>
-        <div class="ln">3. $\vec L\cdot\vec S = \tfrac12(J^2 - L^2 - S^2)$, and each is a number in a state of definite $j, l, s$: $\tfrac12[j(j + 1) - l(l + 1) - s(s + 1)]\hbar^2$, times $a$.</div>
+        <div class="ln">1. Since $[L_x, L_z] = -i\hbar L_y \ne 0$, there is no common eigenbasis. If $\vec L$ pointed along $z$, $L_x$ and $L_y$ would both be sharp (and zero), which is impossible; this is why $|\vec L| = \sqrt{l(l + 1)}\hbar$ exceeds the largest value of $L_z$, $l\hbar$.</div>
+        <div class="ln">2. The operator $L_x = \tfrac12(L_+ + L_-)$ connects $m$ only to $m \pm 1$. In $|l\,m\rangle$ its average therefore vanishes, and in a mixture only the cross terms between neighbouring $m$ survive, with known coefficients.</div>
+        <div class="ln">3. Write $\vec L\cdot\vec S = \tfrac12(J^2 - L^2 - S^2)$. In a state of definite $j$, $l$ and $s$, each term is a number, giving $\tfrac12[j(j + 1) - l(l + 1) - s(s + 1)]\hbar^2$, which is multiplied by $a$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: $L_\pm$ coefficients, $\langle L_z\rangle$ and $\langle L^2\rangle$ in a mixture, $\langle L_x^2\rangle$, spinor probabilities, adding angular momenta and $\vec L\cdot\vec S$).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on $L_\pm$ coefficients, $\langle L_z\rangle$ and $\langle L^2\rangle$ in a mixture, $\langle L_x^2\rangle$, spinor probabilities, adding angular momenta and $\vec L\cdot\vec S$.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 4.06 complete</h2>
-    <p>You can now use the angular momentum commutators, ladder operators and $l = 1$ matrices, read $l$ and $m$ off a wave function, work with spinors and Pauli matrices, add angular momenta and evaluate $\vec L\cdot\vec S$. To lock it in:</p>
+    <h2>Lesson 4.06 complete</h2>
+    <p>You can now use the angular momentum commutators, the ladder operators and the $l = 1$ matrices, read $l$ and $m$ off a wave function, work with spinors and Pauli matrices, add angular momenta and evaluate $\vec L\cdot\vec S$. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo Dec 2013 Q55 (step 16) from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve December 2013, Part C, Q55 (step 16) again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['qm-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
