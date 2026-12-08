@@ -35,7 +35,7 @@ window.LIBRARY = {
     omar:    { module: 8, title: "Elementary Solid State Physics", author: "M. A. Omar", level: "alt", why: "Gentler than Kittel, with good explanations of band theory.", file: "omar.pdf" },
     ashcroft: { module: 8, title: "Solid State Physics", author: "Ashcroft & Mermin", level: "ref", why: "Rigorous reference for when Kittel is too brief.", file: "ashcroft.pdf" },
     // 9 · Nuclear & Particle
-    krane:   { module: 9, title: "Introductory Nuclear Physics", author: "Kenneth S. Krane", level: "start", why: "Nuclear properties, models and decays, clearly written.", file: "krane.pdf", have: true, offsets: [[1, 11], [245, -75], [496, -73], [754, -267], [819, -297]], edition: "Wiley, 1988", note: "⚠️ Your copy is missing Ch. 6 (Radioactive Decay), Ch. 7 (Detectors) and Ch. 15–18 (Accelerators, Nuclear Spin and Moments, Meson Physics, Particle Physics) and Ch. 20 (Applications). Ch. 19 and the appendices are only partly there." },
+    krane:   { module: 9, title: "Introductory Nuclear Physics", author: "Kenneth S. Krane", level: "start", why: "Nuclear properties, models and decays, clearly written.", file: "krane.pdf", have: true, offset: 14, edition: "Wiley, 1988" },
     griffithsPP: { module: 9, title: "Introduction to Elementary Particles", author: "David J. Griffiths", level: "start", why: "Quarks, conservation laws and symmetries, in Griffiths' clear style.", file: "griffiths-particles.pdf" },
   },
 
