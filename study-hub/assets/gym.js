@@ -1153,26 +1153,26 @@
       const kind = pick(["exp", "xexp", "lin", "gauss"]);
       if (kind === "exp") {
         const b = R(2, 6);
-        return { prompt: `Normalise $\\psi = Ae^{-${b === 1 ? "" : b}|x|}$ (all $x$). Find $A$ (real, positive).`, steps: [
-          `$|\\psi|^2 = A^2e^{-${2 * b}|x|}$`, `One side: $\\displaystyle\\int_0^\\infty e^{-${2 * b}x}dx = \\frac{1}{${2 * b}}$. Both sides: $2\\cdot\\dfrac{1}{${2 * b}} = ${frS(fr(1, b))}$`,
-          `$A^2\\cdot${frS(fr(1, b))} = 1$, so $A^2 = ${b}$`, `Answer: $A = ${sqrtF(b)}$`] };
+        return { prompt: `A particle is described by the wave function $\\psi = Ae^{-${b === 1 ? "" : b}|x|}$, defined for all $x$. Find the real, positive normalisation constant $A$.`, steps: [
+          `The probability density is $|\\psi|^2 = A^2e^{-${2 * b}|x|}$.`, `The integral over $x \\gt 0$ is $\\displaystyle\\int_0^\\infty e^{-${2 * b}x}dx = \\frac{1}{${2 * b}}$, so both sides together give $2\\cdot\\dfrac{1}{${2 * b}} = ${frS(fr(1, b))}$.`,
+          `Setting $A^2\\cdot${frS(fr(1, b))} = 1$ gives $A^2 = ${b}$.`, `Answer: $A = ${sqrtF(b)}$`] };
       }
       if (kind === "xexp") {
         const b = R(1, 4), I = fr(2, 8 * b ** 3);
-        return { prompt: `Normalise $\\psi = Axe^{-${b === 1 ? "" : b}x}$ for $x \\ge 0$ ($\\psi = 0$ for $x \\lt 0$). Find $A$.`, steps: [
-          `$|\\psi|^2 = A^2x^2e^{-${2 * b}x}$`, `$\\displaystyle\\int_0^\\infty x^2e^{-${2 * b}x}dx = \\frac{2!}{${2 * b}^3} = \\frac{2}{${8 * b ** 3}} = ${frS(I)}$`,
-          `$A^2 = ${4 * b ** 3}$`, `Answer: $A = ${sqrtF(4 * b ** 3)}$`] };
+        return { prompt: `A particle is described by the wave function $\\psi = Axe^{-${b === 1 ? "" : b}x}$ for $x \\ge 0$, with $\\psi = 0$ for $x \\lt 0$. Find the real, positive normalisation constant $A$.`, steps: [
+          `The probability density is $|\\psi|^2 = A^2x^2e^{-${2 * b}x}$.`, `The integral is $\\displaystyle\\int_0^\\infty x^2e^{-${2 * b}x}dx = \\frac{2!}{${2 * b}^3} = \\frac{2}{${8 * b ** 3}} = ${frS(I)}$.`,
+          `Setting $A^2\\cdot${frS(I)} = 1$ gives $A^2 = ${4 * b ** 3}$.`, `Answer: $A = ${sqrtF(4 * b ** 3)}$`] };
       }
       if (kind === "lin") {
         const L = R(2, 4), a2 = fr(3, L ** 3);
-        return { prompt: `Normalise $\\psi = Ax$ on $0 \\lt x \\lt ${L}$ (zero elsewhere). Find $A$.`, steps: [
-          `$\\displaystyle\\int_0^{${L}}x^2dx = \\frac{${L}^3}{3} = ${frS(fr(L ** 3, 3))}$`, `$A^2\\cdot${frS(fr(L ** 3, 3))} = 1$, so $A^2 = ${frS(a2)}$`,
+        return { prompt: `A particle is described by the wave function $\\psi = Ax$ on $0 \\lt x \\lt ${L}$, with $\\psi = 0$ elsewhere. Find the real, positive normalisation constant $A$.`, steps: [
+          `The integral is $\\displaystyle\\int_0^{${L}}x^2dx = \\frac{${L}^3}{3} = ${frS(fr(L ** 3, 3))}$.`, `Setting $A^2\\cdot${frS(fr(L ** 3, 3))} = 1$ gives $A^2 = ${frS(a2)}$.`,
           `Answer: $A = ${sqrtFr(a2)}$`] };
       }
       const b = R(1, 4);
-      return { prompt: `Normalise the Gaussian $\\psi = Ae^{-${b === 1 ? "" : b}x^2}$. Find $A$.`, steps: [
-        `$|\\psi|^2 = A^2e^{-${2 * b}x^2}$`, `$\\displaystyle\\int_{-\\infty}^{\\infty}e^{-${2 * b}x^2}dx = \\sqrt{\\frac{\\pi}{${2 * b}}}$`,
-        `$A^2 = \\sqrt{\\dfrac{${2 * b}}{\\pi}}$`, `Answer: $A = \\left(\\dfrac{${2 * b}}{\\pi}\\right)^{1/4}$`] };
+      return { prompt: `A particle is described by the Gaussian wave function $\\psi = Ae^{-${b === 1 ? "" : b}x^2}$, defined for all $x$. Find the real, positive normalisation constant $A$.`, steps: [
+        `The probability density is $|\\psi|^2 = A^2e^{-${2 * b}x^2}$.`, `The Gaussian integral is $\\displaystyle\\int_{-\\infty}^{\\infty}e^{-${2 * b}x^2}dx = \\sqrt{\\frac{\\pi}{${2 * b}}}$.`,
+        `Setting $A^2\\sqrt{\\pi/${2 * b}} = 1$ gives $A^2 = \\sqrt{\\dfrac{${2 * b}}{\\pi}}$.`, `Answer: $A = \\left(\\dfrac{${2 * b}}{\\pi}\\right)^{1/4}$`] };
     } },
     qexpect: { lesson: "qm-01", name: "⟨x⟩, ⟨x²⟩ and Δx", make() {
       const k = pick([0, 2]), b = R(1, 4), c = 2 * b, N = c ** (k + 1) / (k === 2 ? 2 : 1);
@@ -1180,11 +1180,11 @@
       const fS = (n) => (k === 0 ? `${N}\\cdot\\frac{${n}!}{${c}^{${n + 1}}}` : `${N}\\cdot\\frac{${n + 2}!}{${c}^{${n + 3}}}`);
       const psi = k === 0 ? `${sqrtF(c)}\\,e^{-${b === 1 ? "" : b}x}` : `${sqrtF(N)}\\,xe^{-${b === 1 ? "" : b}x}`;
       const dx = k === 0 ? `\\dfrac{1}{${c}}` : `\\dfrac{\\sqrt3}{${c}}`; // Δx = √(k + 1)/(2b)
-      return { prompt: `$\\psi = ${psi}$ for $x \\ge 0$ (normalised; zero for $x \\lt 0$). Find $\\langle x\\rangle$, $\\langle x^2\\rangle$ and $\\Delta x$. Use $\\int_0^\\infty x^ne^{-bx}dx = n!/b^{n + 1}$.`, steps: [
-        `$|\\psi|^2 = ${N}${k === 2 ? "x^2" : ""}e^{-${c}x}$`,
-        `$\\langle x\\rangle = ${N}\\displaystyle\\int_0^\\infty x^{${k + 1}}e^{-${c}x}dx = ${fS(1)} = ${frS(ex1)}$`.replace("x^{1}", "x"),
-        `$\\langle x^2\\rangle = ${N}\\displaystyle\\int_0^\\infty x^{${k + 2}}e^{-${c}x}dx = ${fS(2)} = ${frS(ex2)}$`,
-        `$(\\Delta x)^2 = ${frS(ex2)} - \\left(${frS(ex1)}\\right)^2 = ${frS(var_)}$`,
+      return { prompt: `A particle is described by the normalised wave function $\\psi = ${psi}$ for $x \\ge 0$, with $\\psi = 0$ for $x \\lt 0$. Find $\\langle x\\rangle$, $\\langle x^2\\rangle$ and the uncertainty $\\Delta x$. You may use $\\int_0^\\infty x^ne^{-bx}dx = n!/b^{n + 1}$.`, steps: [
+        `The probability density is $|\\psi|^2 = ${N}${k === 2 ? "x^2" : ""}e^{-${c}x}$.`,
+        `The mean position is $\\langle x\\rangle = ${N}\\displaystyle\\int_0^\\infty x^{${k + 1}}e^{-${c}x}dx = ${fS(1)} = ${frS(ex1)}$.`.replace("x^{1}", "x"),
+        `The mean square position is $\\langle x^2\\rangle = ${N}\\displaystyle\\int_0^\\infty x^{${k + 2}}e^{-${c}x}dx = ${fS(2)} = ${frS(ex2)}$.`,
+        `The variance is $(\\Delta x)^2 = ${frS(ex2)} - \\left(${frS(ex1)}\\right)^2 = ${frS(var_)}$.`,
         `Answer: $\\langle x\\rangle = ${frS(ex1)}$, $\\langle x^2\\rangle = ${frS(ex2)}$, $\\Delta x = ${dx}$`] };
     } },
     qmeasure: { lesson: "qm-01", name: "Measurement probabilities & ⟨E⟩", make() {
@@ -1195,21 +1195,21 @@
       const En = (j) => (well ? j * j : 2 * j + 1); // well: units of E_1; oscillator: units of ħω/2
       const num = a * a * En(m) + b * b * En(n), avg = well ? fr(num, S) : fr(num, 2 * S);
       const eS = (j) => (well ? `E_{${j}} = ${j * j === 1 ? "" : j * j}E_1` : `E_{${j}} = \\tfrac{${2 * j + 1}}{2}\\hbar\\omega`);
-      return { prompt: `${well ? "Infinite square well ($E_n = n^2E_1$)" : "Harmonic oscillator ($E_n = (n + \\tfrac12)\\hbar\\omega$)"}. The state is $\\psi = ${st}$ (not necessarily normalised). Find the probability of each energy and $\\langle E\\rangle$.`, steps: [
-        `$\\sum|c|^2 = ${a}^2 + ${imB ? `|${coefS(b, true)}|^2` : `${b}^2`} = ${a * a} + ${b * b} = ${S}$`,
-        `$P(E_{${m}}) = ${frS(fr(a * a, S))}$, $\\ P(E_{${n}}) = ${frS(fr(b * b, S))}$`,
-        well && m === 1 ? `$${eS(n)}$` : `$${eS(m)}$, $\\ ${eS(n)}$`,
-        well ? `$\\langle E\\rangle = \\dfrac{${a * a}\\cdot${En(m)} + ${b * b}\\cdot${En(n)}}{${S}}E_1 = \\dfrac{${num}}{${S}}E_1$`
-             : `$\\langle E\\rangle = \\dfrac{${a * a}\\cdot\\frac{${En(m)}}{2} + ${b * b}\\cdot\\frac{${En(n)}}{2}}{${S}}\\hbar\\omega = \\dfrac{${num}}{${2 * S}}\\hbar\\omega$`,
+      return { prompt: `A particle ${well ? "in an infinite square well, with energies $E_n = n^2E_1$," : "in a harmonic oscillator potential, with energies $E_n = (n + \\tfrac12)\\hbar\\omega$,"} is in the state $\\psi = ${st}$, which is not necessarily normalised. Find the probability of obtaining each energy in a measurement, and find the expectation value $\\langle E\\rangle$.`, steps: [
+        `The sum of the squared coefficients is $\\sum|c|^2 = ${a}^2 + ${imB ? `|${coefS(b, true)}|^2` : `${b}^2`} = ${a * a} + ${b * b} = ${S}$.`,
+        `The probabilities are therefore $P(E_{${m}}) = ${frS(fr(a * a, S))}$ and $P(E_{${n}}) = ${frS(fr(b * b, S))}$.`,
+        well && m === 1 ? `The second energy is $${eS(n)}$.` : `The two energies are $${eS(m)}$ and $${eS(n)}$.`,
+        well ? `The expectation value is $\\langle E\\rangle = \\dfrac{${a * a}\\cdot${En(m)} + ${b * b}\\cdot${En(n)}}{${S}}E_1 = \\dfrac{${num}}{${S}}E_1$.`
+             : `The expectation value is $\\langle E\\rangle = \\dfrac{${a * a}\\cdot\\frac{${En(m)}}{2} + ${b * b}\\cdot\\frac{${En(n)}}{2}}{${S}}\\hbar\\omega = \\dfrac{${num}}{${2 * S}}\\hbar\\omega$.`,
         `Answer: $\\langle E\\rangle = ${frS(avg) === "1" ? "" : frS(avg)}${well ? "E_1" : "\\hbar\\omega"}$`] };
     } },
     qcurrent: { lesson: "qm-01", name: "Probability current", make() {
       let A, B; do { A = R(1, 5); B = R(0, 4); } while (B >= A);
       const j = A * A - B * B;
-      return { prompt: `To the left of a barrier, $\\psi = ${A === 1 ? "" : A}e^{ikx}${B ? ` + ${B === 1 ? "" : B}e^{-ikx}` : ""}$. Find the probability current $j$ in units of $\\hbar k/m$, and the fraction of the incoming current that is reflected.`, steps: [
-        `For $Ae^{ikx} + Be^{-ikx}$ (real $A$, $B$): $\\ j = \\dfrac{\\hbar k}{m}(A^2 - B^2)$`,
-        `$j = ${A * A} - ${B * B} = ${j}$ (in units of $\\hbar k/m$)`,
-        `Reflected fraction: $\\dfrac{B^2}{A^2} = \\dfrac{${B * B}}{${A * A}}${B === 0 || gcd(B, A) === 1 ? "" : ` = ${frS(fr(B * B, A * A))}`}$`,
+      return { prompt: `To the left of a potential barrier, a particle is described by the wave function $\\psi = ${A === 1 ? "" : A}e^{ikx}${B ? ` + ${B === 1 ? "" : B}e^{-ikx}` : ""}$. Find the probability current $j$ in units of $\\hbar k/m$, and find the fraction of the incident current that is reflected.`, steps: [
+        `For $\\psi = Ae^{ikx} + Be^{-ikx}$ with real $A$ and $B$, the current is $j = \\dfrac{\\hbar k}{m}(A^2 - B^2)$.`,
+        `Here $j = ${A * A} - ${B * B} = ${j}$, in units of $\\hbar k/m$.`,
+        `The reflected fraction is $\\dfrac{B^2}{A^2} = \\dfrac{${B * B}}{${A * A}}${B === 0 || gcd(B, A) === 1 ? "" : ` = ${frS(fr(B * B, A * A))}`}$.`,
         `Answer: $j = ${j}\\,\\hbar k/m$; reflected fraction $${frS(fr(B * B, A * A))}$`] };
     } },
   });

@@ -29,357 +29,357 @@
 </nav>
 <main>
   <h1>The wave function</h1>
-  <p class="meta">Module 4 · Lesson 01 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 4 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ One electron at a time</h2>
-    <p>Fire electrons at two slits, <b>one at a time</b>. Each one lands as a single dot on the screen.</p>
-    <p>But after thousands of dots, the screen shows interference stripes, as if each electron went through both slits.</p>
-    <p>In 1926 Max Born said what the wave is: a <b>wave of probability</b>. Where the wave is big, the electron is likely to land.</p>
-    <p>Fun fact: Born first wrote the rule wrongly, and fixed it in a footnote. He won the 1954 Nobel Prize for it.</p>
-    <div class="idea">A particle is described by a wave function $\Psi(x, t)$. It doesn't tell you where the particle <i>is</i>. It tells you the <b>odds</b> of finding it at each place.</div>
-    <p>This lesson is the toolkit you'll use in every later QM lesson: probabilities, averages, and the uncertainty principle.</p>
+    <h2>One electron at a time</h2>
+    <p>Suppose electrons are fired at a pair of slits <b>one at a time</b>. Each electron arrives at the screen as a single dot.</p>
+    <p>After many thousands of dots, however, the screen shows interference fringes, as though each electron had passed through both slits.</p>
+    <p>In 1926 Max Born proposed what the wave represents: it is a <b>wave of probability</b>. Where the wave is large, the electron is likely to be found.</p>
+    <p>Born first stated the rule incorrectly in his paper and corrected it in a footnote. He received the Nobel Prize for it in 1954.</p>
+    <div class="idea">A particle is described by a wave function $\Psi(x, t)$. The wave function does not tell you where the particle <i>is</i>. It tells you the <b>probability</b> of finding it at each place.</div>
+    <p>This lesson builds the tools that every later quantum lesson uses: probabilities, expectation values and the uncertainty principle.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) $|3 + 4i|^2$? <br>
-      (2) $\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}\,dx$? <br>
-      (3) $\displaystyle\int_{-\infty}^{\infty}x\,e^{-x^2}\,dx$? <br>
-      (4) $\dfrac{d}{dx}e^{ikx}$? <br>
-      (5) de Broglie wavelength of a particle with momentum $p$?
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer these on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Evaluate $|3 + 4i|^2$. <br>
+      (2) Evaluate $\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}\,dx$ for $a \gt 0$. <br>
+      (3) Evaluate $\displaystyle\int_{-\infty}^{\infty}x\,e^{-x^2}\,dx$. <br>
+      (4) Find $\dfrac{d}{dx}e^{ikx}$. <br>
+      (5) State the de Broglie wavelength of a particle of momentum $p$.
       <div class="walk">
-        <div class="ln">(1) $(3 + 4i)(3 - 4i) = 9 + 16 = 25$</div>
-        <div class="ln">(2) $\sqrt{\pi/a}$</div>
-        <div class="ln">(3) 0: an odd function over a symmetric range</div>
-        <div class="ln">(4) $ik\,e^{ikx}$</div>
-        <div class="ln">(5) $\lambda = h/p$, or $p = \hbar k$ with $k = 2\pi/\lambda$</div>
-        <div class="ln">Two more integrals you'll use a lot: $\displaystyle\int_0^\infty x^ne^{-bx}\,dx = \frac{n!}{b^{n + 1}}$ and $\displaystyle\int_{-\infty}^{\infty}x^2e^{-ax^2}\,dx = \frac{1}{2a}\sqrt{\frac\pi a}$</div>
+        <div class="ln">(1) $|3 + 4i|^2 = (3 + 4i)(3 - 4i) = 9 + 16 = 25$.</div>
+        <div class="ln">(2) The Gaussian integral is $\sqrt{\pi/a}$.</div>
+        <div class="ln">(3) The integral is 0, because the integrand is an odd function integrated over a symmetric range.</div>
+        <div class="ln">(4) The derivative is $ik\,e^{ikx}$.</div>
+        <div class="ln">(5) The wavelength is $\lambda = h/p$; equivalently $p = \hbar k$ with $k = 2\pi/\lambda$.</div>
+        <div class="ln">Two more integrals will be used often: $\displaystyle\int_0^\infty x^ne^{-bx}\,dx = \frac{n!}{b^{n + 1}}$ and $\displaystyle\int_{-\infty}^{\infty}x^2e^{-ax^2}\,dx = \frac{1}{2a}\sqrt{\frac\pi a}$.</div>
       </div>
     </div>
-    <div class="remember">$\int_{-\infty}^{\infty}e^{-ax^2}dx = \sqrt{\pi/a}$; $\ \int_0^\infty x^ne^{-bx}dx = n!/b^{n + 1}$; $\ |z|^2 = zz^*$.</div>
+    <div class="remember">The three standard results are $\int_{-\infty}^{\infty}e^{-ax^2}dx = \sqrt{\pi/a}$, $\int_0^\infty x^ne^{-bx}dx = n!/b^{n + 1}$ and $|z|^2 = zz^*$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Born's rule: |ψ|² is a probability">
     <h2>Step 3 · Born's rule: $|\psi|^2$ is a probability density</h2>
-    <div class="idea">The probability of finding the particle between $a$ and $b$ is $$P(a &lt; x &lt; b) = \int_a^b|\Psi(x, t)|^2\,dx$$ $|\Psi|^2 = \Psi^*\Psi$ is a probability <b>per unit length</b>.</div>
-    <div class="example"><span class="tagline">Worked example: $\psi = \sqrt{2/L}\,\sin(\pi x/L)$ on $0 &lt; x &lt; L$. Probability in the first quarter, $0 &lt; x &lt; L/4$?</span>
+    <div class="idea">The probability of finding the particle between $a$ and $b$ is $$P(a &lt; x &lt; b) = \int_a^b|\Psi(x, t)|^2\,dx.$$ The quantity $|\Psi|^2 = \Psi^*\Psi$ is a probability <b>per unit length</b>.</div>
+    <div class="example"><span class="tagline">Worked example: for $\psi = \sqrt{2/L}\,\sin(\pi x/L)$ on $0 &lt; x &lt; L$, find the probability of finding the particle in the first quarter, $0 &lt; x &lt; L/4$</span>
       <div class="walk">
-        <div class="ln">$P = \dfrac2L\displaystyle\int_0^{L/4}\sin^2\frac{\pi x}{L}\,dx$</div>
-        <div class="ln">Use $\sin^2\theta = \tfrac12(1 - \cos2\theta)$: $\ \displaystyle\int\sin^2\frac{\pi x}{L}dx = \frac x2 - \frac{L}{4\pi}\sin\frac{2\pi x}{L}$</div>
-        <div class="ln">At $x = L/4$: $\ \dfrac L8 - \dfrac{L}{4\pi}\sin\dfrac\pi2 = \dfrac L8 - \dfrac{L}{4\pi}$. At $x = 0$: $0$.</div>
-        <div class="ln">$P = \dfrac2L\left(\dfrac L8 - \dfrac{L}{4\pi}\right) = \dfrac14 - \dfrac{1}{2\pi}$</div>
-        <div class="ln">$= 0.250 - 0.159 = 0.091$: about 9%</div>
+        <div class="ln">The probability is $P = \dfrac2L\displaystyle\int_0^{L/4}\sin^2\frac{\pi x}{L}\,dx$.</div>
+        <div class="ln">Using $\sin^2\theta = \tfrac12(1 - \cos2\theta)$, the antiderivative is $\displaystyle\int\sin^2\frac{\pi x}{L}dx = \frac x2 - \frac{L}{4\pi}\sin\frac{2\pi x}{L}$.</div>
+        <div class="ln">At $x = L/4$ it equals $\dfrac L8 - \dfrac{L}{4\pi}\sin\dfrac\pi2 = \dfrac L8 - \dfrac{L}{4\pi}$, and at $x = 0$ it equals $0$.</div>
+        <div class="ln">Hence $P = \dfrac2L\left(\dfrac L8 - \dfrac{L}{4\pi}\right) = \dfrac14 - \dfrac{1}{2\pi}$.</div>
+        <div class="ln">Numerically, $P = 0.250 - 0.159 = 0.091$, which is about 9%.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same $\psi$. Probability of finding the particle in the middle half, $L/4 &lt; x &lt; 3L/4$?
-      <div class="hint">The curve is symmetric about $L/2$. The last quarter has the same probability as the first.</div>
+      For the same wave function, find the probability of finding the particle in the middle half of the well, $L/4 &lt; x &lt; 3L/4$.
+      <div class="hint">The curve is symmetric about $L/2$, so the last quarter has the same probability as the first.</div>
       <div class="walk">
-        <div class="ln">First quarter: $0.091$. Last quarter: also $0.091$.</div>
-        <div class="ln">Total probability is 1. So the middle half: $1 - 2\cdot0.091 = 1 - 0.182 = 0.818$</div>
-        <div class="ln">Exact: $1 - 2\left(\tfrac14 - \tfrac1{2\pi}\right) = \tfrac12 + \tfrac1\pi \approx 0.818$ ✓</div>
+        <div class="ln">The first quarter has probability $0.091$, and by symmetry so does the last quarter.</div>
+        <div class="ln">The total probability is 1, so the middle half has probability $1 - 2\cdot0.091 = 1 - 0.182 = 0.818$.</div>
+        <div class="ln">As a check, the exact value is $1 - 2\left(\tfrac14 - \tfrac1{2\pi}\right) = \tfrac12 + \tfrac1\pi \approx 0.818$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Born's rule: $P(a &lt; x &lt; b) = \int_a^b|\Psi|^2dx$. $|\Psi|^2 = \Psi^*\Psi$ is a probability per unit length.</div>
+    <div class="remember">Born's rule states that $P(a &lt; x &lt; b) = \int_a^b|\Psi|^2dx$, where $|\Psi|^2 = \Psi^*\Psi$ is a probability per unit length.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Normalisation">
     <h2>Step 4 · Normalisation: the particle is somewhere</h2>
-    <div class="idea">The particle must be found <i>somewhere</i>, so $$\int_{-\infty}^{\infty}|\Psi|^2\,dx = 1$$ Given $\psi = A\,f(x)$, choose $A$ to make this true: $|A|^2\displaystyle\int|f|^2dx = 1$.</div>
-    <div class="example"><span class="tagline">Worked example: $\psi = A(a^2 - x^2)$ for $|x| &lt; a$, zero outside</span>
+    <div class="idea">The particle must be found <i>somewhere</i>, so $$\int_{-\infty}^{\infty}|\Psi|^2\,dx = 1.$$ Given $\psi = A\,f(x)$, choose $A$ so that $|A|^2\displaystyle\int|f|^2dx = 1$.</div>
+    <div class="example"><span class="tagline">Worked example: normalise $\psi = A(a^2 - x^2)$ for $|x| &lt; a$, with $\psi = 0$ outside</span>
       <div class="walk">
-        <div class="ln">$(a^2 - x^2)^2 = a^4 - 2a^2x^2 + x^4$</div>
-        <div class="ln">$\displaystyle\int_{-a}^{a}a^4\,dx = 2a^5$</div>
-        <div class="ln">$\displaystyle\int_{-a}^{a}2a^2x^2\,dx = 2a^2\cdot\frac{2a^3}{3} = \frac{4a^5}{3}$</div>
-        <div class="ln">$\displaystyle\int_{-a}^{a}x^4\,dx = \frac{2a^5}{5}$</div>
-        <div class="ln">Total: $2a^5 - \dfrac43a^5 + \dfrac25a^5 = \dfrac{30 - 20 + 6}{15}a^5 = \dfrac{16a^5}{15}$</div>
-        <div class="ln">$A^2\cdot\dfrac{16a^5}{15} = 1$, so $A = \sqrt{\dfrac{15}{16a^5}} = \dfrac{\sqrt{15}}{4a^{5/2}}$</div>
+        <div class="ln">Expanding the square gives $(a^2 - x^2)^2 = a^4 - 2a^2x^2 + x^4$.</div>
+        <div class="ln">The first term gives $\displaystyle\int_{-a}^{a}a^4\,dx = 2a^5$.</div>
+        <div class="ln">The second term gives $\displaystyle\int_{-a}^{a}2a^2x^2\,dx = 2a^2\cdot\frac{2a^3}{3} = \frac{4a^5}{3}$.</div>
+        <div class="ln">The third term gives $\displaystyle\int_{-a}^{a}x^4\,dx = \frac{2a^5}{5}$.</div>
+        <div class="ln">The total is $2a^5 - \dfrac43a^5 + \dfrac25a^5 = \dfrac{30 - 20 + 6}{15}a^5 = \dfrac{16a^5}{15}$.</div>
+        <div class="ln">Setting $A^2\cdot\dfrac{16a^5}{15} = 1$ gives $A = \sqrt{\dfrac{15}{16a^5}} = \dfrac{\sqrt{15}}{4a^{5/2}}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Normalise (a) $\psi = Ae^{-|x|/a}$ for all $x$; (b) $\psi = Axe^{-x}$ for $x \ge 0$ (zero for $x &lt; 0$).
-      <div class="hint">(a) Do $x &gt; 0$ and double it. (b) Use $\int_0^\infty x^ne^{-bx}dx = n!/b^{n + 1}$.</div>
+      Normalise (a) $\psi = Ae^{-|x|/a}$, defined for all $x$, and (b) $\psi = Axe^{-x}$ for $x \ge 0$, with $\psi = 0$ for $x &lt; 0$.
+      <div class="hint">For (a), integrate over $x &gt; 0$ and double the result. For (b), use $\int_0^\infty x^ne^{-bx}dx = n!/b^{n + 1}$.</div>
       <div class="walk">
-        <div class="ln">(a) $\displaystyle\int_0^\infty e^{-2x/a}dx = \frac a2$. Both sides: $2\cdot\dfrac a2 = a$</div>
-        <div class="ln">(a) $A^2a = 1$, so $A = 1/\sqrt a$</div>
-        <div class="ln">(b) $\displaystyle\int_0^\infty x^2e^{-2x}dx = \frac{2!}{2^3} = \frac28 = \frac14$</div>
-        <div class="ln">(b) $A^2\cdot\dfrac14 = 1$, so $A = 2$</div>
+        <div class="ln">(a) The integral over $x &gt; 0$ is $\displaystyle\int_0^\infty e^{-2x/a}dx = \frac a2$, so both sides together give $2\cdot\dfrac a2 = a$.</div>
+        <div class="ln">(a) Setting $A^2a = 1$ gives $A = 1/\sqrt a$.</div>
+        <div class="ln">(b) The integral is $\displaystyle\int_0^\infty x^2e^{-2x}dx = \frac{2!}{2^3} = \frac28 = \frac14$.</div>
+        <div class="ln">(b) Setting $A^2\cdot\dfrac14 = 1$ gives $A = 2$.</div>
       </div>
     </div>
-    <div class="remember">Normalise: $|A|^2\int|f|^2dx = 1$. Example: $A(a^2 - x^2)$ on $|x| &lt; a$ gives $A = \sqrt{15}/(4a^{5/2})$.</div>
+    <div class="remember">To normalise $\psi = Af$, set $|A|^2\int|f|^2dx = 1$; for example, $A(a^2 - x^2)$ on $|x| &lt; a$ gives $A = \sqrt{15}/(4a^{5/2})$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="The Schrödinger equation">
     <h2>Step 5 · How $\Psi$ changes in time: the Schrödinger equation</h2>
-    <div class="idea">$$i\hbar\frac{\partial\Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + V(x)\Psi$$ It plays the role of $F = ma$. A nice bonus: once $\Psi$ is normalised, it stays normalised for all time.</div>
-    <div class="example"><span class="tagline">Worked example: a free particle ($V = 0$), $\Psi = Ae^{i(kx - \omega t)}$</span>
+    <div class="idea">The wave function evolves according to $$i\hbar\frac{\partial\Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + V(x)\Psi.$$ This equation plays the role that $F = ma$ plays in classical mechanics. A useful consequence is that a wave function normalised at one time stays normalised at all times.</div>
+    <div class="example"><span class="tagline">Worked example: check that $\Psi = Ae^{i(kx - \omega t)}$ solves the equation for a free particle ($V = 0$), and find the condition on $\omega$</span>
       <div class="walk">
-        <div class="ln">Left side: $i\hbar\cdot(-i\omega)\Psi = \hbar\omega\Psi$ <span class="why">$i\cdot(-i) = 1$</span></div>
-        <div class="ln">Right side: $-\dfrac{\hbar^2}{2m}(ik)^2\Psi = -\dfrac{\hbar^2}{2m}(-k^2)\Psi = \dfrac{\hbar^2k^2}{2m}\Psi$</div>
-        <div class="ln">Equal when $\hbar\omega = \dfrac{\hbar^2k^2}{2m}$</div>
-        <div class="ln">With $E = \hbar\omega$ and $p = \hbar k$: $\ E = \dfrac{p^2}{2m}$. Ordinary kinetic energy ✓</div>
+        <div class="ln">The left side is $i\hbar\cdot(-i\omega)\Psi = \hbar\omega\Psi$. <span class="why">This uses $i\cdot(-i) = 1$.</span></div>
+        <div class="ln">The right side is $-\dfrac{\hbar^2}{2m}(ik)^2\Psi = -\dfrac{\hbar^2}{2m}(-k^2)\Psi = \dfrac{\hbar^2k^2}{2m}\Psi$.</div>
+        <div class="ln">The two sides are equal when $\hbar\omega = \dfrac{\hbar^2k^2}{2m}$.</div>
+        <div class="ln">With $E = \hbar\omega$ and $p = \hbar k$, this reads $E = \dfrac{p^2}{2m}$, which is the ordinary kinetic energy, as required.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      For the free particle: (a) $k$ is doubled. What happens to $\omega$? <br>
-      (b) Find the wave speed $\omega/k$ and compare it with the particle speed $v = p/m$.
+      For the free particle above, (a) find by what factor $\omega$ changes when $k$ is doubled, and (b) find the phase speed $\omega/k$ and compare it with the particle speed $v = p/m$.
       <div class="walk">
-        <div class="ln">(a) $\omega = \dfrac{\hbar k^2}{2m} \propto k^2$: $\ 2^2 = 4$, so $\omega$ ×4</div>
-        <div class="ln">(b) $\dfrac\omega k = \dfrac{\hbar k}{2m} = \dfrac{p}{2m} = \dfrac v2$</div>
-        <div class="ln">(b) The wave crests move at half the particle speed. (The <i>group</i> speed $d\omega/dk = \hbar k/m = v$ matches the particle.)</div>
+        <div class="ln">(a) Since $\omega = \dfrac{\hbar k^2}{2m} \propto k^2$, doubling $k$ multiplies $\omega$ by $2^2 = 4$.</div>
+        <div class="ln">(b) The phase speed is $\dfrac\omega k = \dfrac{\hbar k}{2m} = \dfrac{p}{2m} = \dfrac v2$.</div>
+        <div class="ln">(b) The wave crests therefore move at half the particle speed. The <i>group</i> speed $d\omega/dk = \hbar k/m = v$ does match the particle speed.</div>
       </div>
     </div>
-    <div class="remember">$i\hbar\,\partial_t\Psi = -\dfrac{\hbar^2}{2m}\partial_x^2\Psi + V\Psi$. Free particle: $\Psi = Ae^{i(kx - \omega t)}$ with $\hbar\omega = \hbar^2k^2/2m$.</div>
+    <div class="remember">The Schrödinger equation is $i\hbar\,\partial_t\Psi = -\dfrac{\hbar^2}{2m}\partial_x^2\Psi + V\Psi$, and for a free particle $\Psi = Ae^{i(kx - \omega t)}$ with $\hbar\omega = \hbar^2k^2/2m$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Probability current">
     <h2>Step 6 · Probability flows: the probability current</h2>
-    <div class="idea">Probability can't vanish from one place and appear elsewhere. It flows, with current $$j = \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right)$$ and $\dfrac{\partial|\Psi|^2}{\partial t} + \dfrac{\partial j}{\partial x} = 0$, just like charge.</div>
-    <div class="example"><span class="tagline">Worked example: a plane wave $\psi = Ae^{ikx}$</span>
+    <div class="idea">Probability cannot vanish from one place and reappear elsewhere; it flows. The probability current is $$j = \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right),$$ and it satisfies the continuity equation $\dfrac{\partial|\Psi|^2}{\partial t} + \dfrac{\partial j}{\partial x} = 0$, exactly as electric charge does.</div>
+    <div class="example"><span class="tagline">Worked example: find the probability current of the plane wave $\psi = Ae^{ikx}$</span>
       <div class="walk">
-        <div class="ln">$\psi' = ikAe^{ikx}$</div>
-        <div class="ln">$\psi^*\psi' = A^*e^{-ikx}\cdot ikAe^{ikx} = ik|A|^2$</div>
-        <div class="ln">$\text{Im}(ik|A|^2) = k|A|^2$</div>
-        <div class="ln">$j = \dfrac{\hbar k}{m}|A|^2 = v|A|^2$ <span class="why">speed × density, like a current of cars</span></div>
+        <div class="ln">The derivative is $\psi' = ikAe^{ikx}$.</div>
+        <div class="ln">The product is $\psi^*\psi' = A^*e^{-ikx}\cdot ikAe^{ikx} = ik|A|^2$.</div>
+        <div class="ln">Its imaginary part is $\text{Im}(ik|A|^2) = k|A|^2$.</div>
+        <div class="ln">Hence $j = \dfrac{\hbar k}{m}|A|^2 = v|A|^2$. <span class="why">This is speed times density, like a current of cars on a road.</span></div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\psi = Ae^{ikx} + Be^{-ikx}$ with $A$, $B$ real. Find $j$. <br>
-      (b) What is $j$ for any <b>real</b> $\psi$?
-      <div class="hint">(a) Multiply out $\psi^*\psi'$. The cross terms combine into $\sin2kx$, which is real.</div>
+      (a) Find the probability current for $\psi = Ae^{ikx} + Be^{-ikx}$, where $A$ and $B$ are real. <br>
+      (b) Find the probability current for any <b>real</b> wave function $\psi$.
+      <div class="hint">For (a), multiply out $\psi^*\psi'$. The cross terms combine into a multiple of $\sin2kx$, which is real.</div>
       <div class="walk">
-        <div class="ln">(a) $\psi' = ik(Ae^{ikx} - Be^{-ikx})$ and $\psi^* = Ae^{-ikx} + Be^{ikx}$</div>
-        <div class="ln">(a) $\psi^*\psi' = ik\left(A^2 - B^2 + AB(e^{2ikx} - e^{-2ikx})\right)$</div>
-        <div class="ln">(a) $e^{2ikx} - e^{-2ikx} = 2i\sin2kx$, so the cross term is $ik\cdot2iAB\sin2kx = -2kAB\sin2kx$: real</div>
-        <div class="ln">(a) $\text{Im} = k(A^2 - B^2)$, so $j = \dfrac{\hbar k}{m}(A^2 - B^2)$: right-movers minus left-movers</div>
-        <div class="ln">(b) $\psi^*\psi' = \psi\psi'$ is real, so $j = 0$. A real wave function carries no current (bound states).</div>
+        <div class="ln">(a) The derivative is $\psi' = ik(Ae^{ikx} - Be^{-ikx})$, and the conjugate is $\psi^* = Ae^{-ikx} + Be^{ikx}$.</div>
+        <div class="ln">(a) Their product is $\psi^*\psi' = ik\left(A^2 - B^2 + AB(e^{2ikx} - e^{-2ikx})\right)$.</div>
+        <div class="ln">(a) Since $e^{2ikx} - e^{-2ikx} = 2i\sin2kx$, the cross term is $ik\cdot2iAB\sin2kx = -2kAB\sin2kx$, which is real.</div>
+        <div class="ln">(a) The imaginary part is therefore $k(A^2 - B^2)$, so $j = \dfrac{\hbar k}{m}(A^2 - B^2)$: the right-moving flux minus the left-moving flux.</div>
+        <div class="ln">(b) For real $\psi$, the product $\psi^*\psi' = \psi\psi'$ is real, so $j = 0$. A real wave function, such as a bound state, carries no current.</div>
       </div>
     </div>
-    <div class="remember">$j = \dfrac\hbar m\text{Im}(\Psi^*\Psi')$. Plane wave $Ae^{ikx}$: $j = \dfrac{\hbar k}{m}|A|^2$. Real $\psi$: $j = 0$.</div>
+    <div class="remember">The probability current is $j = \dfrac\hbar m\text{Im}(\Psi^*\Psi')$; a plane wave $Ae^{ikx}$ gives $j = \dfrac{\hbar k}{m}|A|^2$, and a real $\psi$ gives $j = 0$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Average position ⟨x⟩">
-    <h2>Step 7 · Averages: $\langle x\rangle$ and $\langle x^2\rangle$</h2>
-    <div class="idea">The <b>expectation value</b> is the average over many identical measurements: $$\langle x\rangle = \int x\,|\psi|^2\,dx, \qquad \langle x^2\rangle = \int x^2|\psi|^2\,dx$$</div>
-    <p>A shortcut: if $|\psi|^2$ is symmetric about some point, $\langle x\rangle$ is that point.</p>
-    <div class="example"><span class="tagline">Worked example: $\psi = 2xe^{-x}$ for $x \ge 0$ (normalised in step 4)</span>
+    <h2>Step 7 · Expectation values: $\langle x\rangle$ and $\langle x^2\rangle$</h2>
+    <div class="idea">The <b>expectation value</b> is the average over many measurements on identically prepared systems: $$\langle x\rangle = \int x\,|\psi|^2\,dx, \qquad \langle x^2\rangle = \int x^2|\psi|^2\,dx.$$</div>
+    <p>A useful shortcut: if $|\psi|^2$ is symmetric about some point, then $\langle x\rangle$ equals that point.</p>
+    <div class="example"><span class="tagline">Worked example: find $\langle x\rangle$ and $\langle x^2\rangle$ for $\psi = 2xe^{-x}$, $x \ge 0$ (normalised in step 4)</span>
       <div class="walk">
-        <div class="ln">$|\psi|^2 = 4x^2e^{-2x}$</div>
-        <div class="ln">$\langle x\rangle = 4\displaystyle\int_0^\infty x^3e^{-2x}dx = 4\cdot\frac{3!}{2^4} = 4\cdot\frac{6}{16} = \frac32$</div>
-        <div class="ln">$\langle x^2\rangle = 4\displaystyle\int_0^\infty x^4e^{-2x}dx = 4\cdot\frac{4!}{2^5} = 4\cdot\frac{24}{32} = 3$</div>
+        <div class="ln">The probability density is $|\psi|^2 = 4x^2e^{-2x}$.</div>
+        <div class="ln">The mean position is $\langle x\rangle = 4\displaystyle\int_0^\infty x^3e^{-2x}dx = 4\cdot\frac{3!}{2^4} = 4\cdot\frac{6}{16} = \frac32$.</div>
+        <div class="ln">The mean square position is $\langle x^2\rangle = 4\displaystyle\int_0^\infty x^4e^{-2x}dx = 4\cdot\frac{4!}{2^5} = 4\cdot\frac{24}{32} = 3$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = \sqrt2\,e^{-x}$ for $x \ge 0$. Check it's normalised. Then find $\langle x\rangle$ and $\langle x^2\rangle$.
+      For $\psi = \sqrt2\,e^{-x}$ with $x \ge 0$, check that $\psi$ is normalised, and then find $\langle x\rangle$ and $\langle x^2\rangle$.
       <div class="walk">
-        <div class="ln">$\displaystyle\int_0^\infty2e^{-2x}dx = 2\cdot\frac{0!}{2^1} = 1$ ✓</div>
-        <div class="ln">$\langle x\rangle = 2\cdot\dfrac{1!}{2^2} = \dfrac24 = \dfrac12$</div>
-        <div class="ln">$\langle x^2\rangle = 2\cdot\dfrac{2!}{2^3} = \dfrac48 = \dfrac12$</div>
+        <div class="ln">The normalisation integral is $\displaystyle\int_0^\infty2e^{-2x}dx = 2\cdot\frac{0!}{2^1} = 1$, as required.</div>
+        <div class="ln">The mean position is $\langle x\rangle = 2\cdot\dfrac{1!}{2^2} = \dfrac24 = \dfrac12$.</div>
+        <div class="ln">The mean square position is $\langle x^2\rangle = 2\cdot\dfrac{2!}{2^3} = \dfrac48 = \dfrac12$.</div>
       </div>
     </div>
-    <div class="remember">$\langle x\rangle = \int x|\psi|^2dx$, $\ \langle x^2\rangle = \int x^2|\psi|^2dx$. Symmetric $|\psi|^2$: $\langle x\rangle$ is the centre.</div>
+    <div class="remember">The expectation values are $\langle x\rangle = \int x|\psi|^2dx$ and $\langle x^2\rangle = \int x^2|\psi|^2dx$, and if $|\psi|^2$ is symmetric about a point, $\langle x\rangle$ is that point.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Momentum operator & ⟨p⟩">
     <h2>Step 8 · Momentum is an operator: $\hat p = -i\hbar\,\dfrac{d}{dx}$</h2>
-    <div class="idea">To average momentum, sandwich the operator: $$\langle p\rangle = \int\psi^*\left(-i\hbar\frac{d\psi}{dx}\right)dx$$ For a plane wave, $\hat p\,e^{ikx} = \hbar k\,e^{ikx}$: momentum exactly $\hbar k$.</div>
-    <div class="example"><span class="tagline">Worked example: any real, normalisable $\psi$</span>
+    <div class="idea">To find the average momentum, place the operator between $\psi^*$ and $\psi$: $$\langle p\rangle = \int\psi^*\left(-i\hbar\frac{d\psi}{dx}\right)dx.$$ For a plane wave, $\hat p\,e^{ikx} = \hbar k\,e^{ikx}$, so its momentum is exactly $\hbar k$.</div>
+    <div class="example"><span class="tagline">Worked example: show that $\langle p\rangle = 0$ for any real, normalisable $\psi$</span>
       <div class="walk">
-        <div class="ln">$\psi^* = \psi$, so $\langle p\rangle = -i\hbar\displaystyle\int\psi\psi'\,dx$</div>
-        <div class="ln">$\psi\psi' = \dfrac{d}{dx}\left(\dfrac{\psi^2}{2}\right)$</div>
-        <div class="ln">So $\langle p\rangle = -i\hbar\left[\dfrac{\psi^2}{2}\right]_{-\infty}^{\infty} = 0$ <span class="why">$\psi \to 0$ at both ends</span></div>
-        <div class="ln">Every real bound state has $\langle p\rangle = 0$. It sits still on average.</div>
+        <div class="ln">Since $\psi^* = \psi$, the mean momentum is $\langle p\rangle = -i\hbar\displaystyle\int\psi\psi'\,dx$.</div>
+        <div class="ln">The integrand is a total derivative: $\psi\psi' = \dfrac{d}{dx}\left(\dfrac{\psi^2}{2}\right)$.</div>
+        <div class="ln">Hence $\langle p\rangle = -i\hbar\left[\dfrac{\psi^2}{2}\right]_{-\infty}^{\infty} = 0$, <span class="why">because $\psi \to 0$ at both ends.</span></div>
+        <div class="ln">Every real bound state therefore has $\langle p\rangle = 0$; on average the particle does not move.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = f(x)\,e^{ik_0x}$, with $f$ real and normalised. Find $\langle p\rangle$.
+      Find $\langle p\rangle$ for $\psi = f(x)\,e^{ik_0x}$, where $f$ is real and normalised.
       <div class="walk">
-        <div class="ln">$\psi' = (f' + ik_0f)e^{ik_0x}$ <span class="why">product rule</span></div>
-        <div class="ln">$\psi^*\psi' = fe^{-ik_0x}(f' + ik_0f)e^{ik_0x} = ff' + ik_0f^2$</div>
-        <div class="ln">$\displaystyle\int ff'\,dx = 0$ (as above) and $\displaystyle\int f^2dx = 1$</div>
-        <div class="ln">$\langle p\rangle = -i\hbar(0 + ik_0) = \hbar k_0$: the factor $e^{ik_0x}$ gives the packet momentum $\hbar k_0$</div>
+        <div class="ln">By the product rule, $\psi' = (f' + ik_0f)e^{ik_0x}$.</div>
+        <div class="ln">The product is $\psi^*\psi' = fe^{-ik_0x}(f' + ik_0f)e^{ik_0x} = ff' + ik_0f^2$.</div>
+        <div class="ln">As above, $\displaystyle\int ff'\,dx = 0$, and $\displaystyle\int f^2dx = 1$.</div>
+        <div class="ln">Hence $\langle p\rangle = -i\hbar(0 + ik_0) = \hbar k_0$: the factor $e^{ik_0x}$ gives the packet the momentum $\hbar k_0$.</div>
       </div>
     </div>
-    <div class="remember">$\hat p = -i\hbar\,d/dx$; $\ \langle p\rangle = \int\psi^*(-i\hbar\psi')dx$. Real bound $\psi$: $\langle p\rangle = 0$. A factor $e^{ik_0x}$ adds $\hbar k_0$.</div>
+    <div class="remember">The momentum operator is $\hat p = -i\hbar\,d/dx$ and $\langle p\rangle = \int\psi^*(-i\hbar\psi')dx$; a real bound $\psi$ has $\langle p\rangle = 0$, and a factor $e^{ik_0x}$ adds $\hbar k_0$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="⟨p²⟩ the easy way">
-    <h2>Step 9 · $\langle p^2\rangle$ the easy way</h2>
-    <div class="idea">If $\psi$ goes to zero at the edges: $$\langle p^2\rangle = \hbar^2\int\left|\frac{d\psi}{dx}\right|^2dx$$ One derivative instead of two, and the answer is clearly positive.</div>
-    <div class="example"><span class="tagline">Where it comes from</span>
+    <h2>Step 9 · A shorter route to $\langle p^2\rangle$</h2>
+    <div class="idea">If $\psi$ vanishes at the boundaries, then $$\langle p^2\rangle = \hbar^2\int\left|\frac{d\psi}{dx}\right|^2dx.$$ This needs only one derivative instead of two, and the result is clearly positive.</div>
+    <div class="example"><span class="tagline">Worked derivation: the origin of the formula</span>
       <div class="walk">
-        <div class="ln">$\langle p^2\rangle = \displaystyle\int\psi^*(-i\hbar)^2\psi''\,dx = -\hbar^2\int\psi^*\psi''\,dx$</div>
-        <div class="ln">Integrate by parts: $-\hbar^2\left[\psi^*\psi'\right] + \hbar^2\displaystyle\int\psi^{*\prime}\psi'\,dx$</div>
-        <div class="ln">The bracket vanishes at the edges, leaving $\hbar^2\displaystyle\int|\psi'|^2dx$</div>
+        <div class="ln">By definition, $\langle p^2\rangle = \displaystyle\int\psi^*(-i\hbar)^2\psi''\,dx = -\hbar^2\int\psi^*\psi''\,dx$.</div>
+        <div class="ln">Integrating by parts gives $-\hbar^2\left[\psi^*\psi'\right] + \hbar^2\displaystyle\int\psi^{*\prime}\psi'\,dx$.</div>
+        <div class="ln">The boundary term vanishes, which leaves $\hbar^2\displaystyle\int|\psi'|^2dx$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example: $\psi = \sqrt{2/L}\,\sin(\pi x/L)$</span>
+    <div class="example"><span class="tagline">Worked example: find $\langle p^2\rangle$ for $\psi = \sqrt{2/L}\,\sin(\pi x/L)$ on $0 &lt; x &lt; L$</span>
       <div class="walk">
-        <div class="ln">$\psi' = \sqrt{\dfrac2L}\cdot\dfrac\pi L\cos\dfrac{\pi x}{L}$</div>
-        <div class="ln">$|\psi'|^2 = \dfrac2L\cdot\dfrac{\pi^2}{L^2}\cos^2\dfrac{\pi x}{L}$</div>
-        <div class="ln">$\displaystyle\int_0^L\cos^2\frac{\pi x}{L}dx = \frac L2$</div>
-        <div class="ln">$\langle p^2\rangle = \hbar^2\cdot\dfrac2L\cdot\dfrac{\pi^2}{L^2}\cdot\dfrac L2 = \dfrac{\pi^2\hbar^2}{L^2}$</div>
+        <div class="ln">The derivative is $\psi' = \sqrt{\dfrac2L}\cdot\dfrac\pi L\cos\dfrac{\pi x}{L}$.</div>
+        <div class="ln">Its square is $|\psi'|^2 = \dfrac2L\cdot\dfrac{\pi^2}{L^2}\cos^2\dfrac{\pi x}{L}$.</div>
+        <div class="ln">The integral of the cosine squared is $\displaystyle\int_0^L\cos^2\frac{\pi x}{L}dx = \frac L2$.</div>
+        <div class="ln">Hence $\langle p^2\rangle = \hbar^2\cdot\dfrac2L\cdot\dfrac{\pi^2}{L^2}\cdot\dfrac L2 = \dfrac{\pi^2\hbar^2}{L^2}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = \sqrt{30/L^5}\;x(L - x)$ on $0 &lt; x &lt; L$. Find $\langle p^2\rangle$ and compare with the sine above.
-      <div class="hint">$\psi' = \sqrt{30/L^5}\,(L - 2x)$. For $\int_0^L(L - 2x)^2dx$, substitute $u = L - 2x$.</div>
+      Find $\langle p^2\rangle$ for $\psi = \sqrt{30/L^5}\;x(L - x)$ on $0 &lt; x &lt; L$, and compare it with the result for the sine function above.
+      <div class="hint">The derivative is $\psi' = \sqrt{30/L^5}\,(L - 2x)$. For $\int_0^L(L - 2x)^2dx$, substitute $u = L - 2x$.</div>
       <div class="walk">
-        <div class="ln">$|\psi'|^2 = \dfrac{30}{L^5}(L - 2x)^2$</div>
-        <div class="ln">$u = L - 2x$ runs from $L$ to $-L$, $dx = -du/2$: $\ \displaystyle\int_0^L(L - 2x)^2dx = \frac12\int_{-L}^{L}u^2du = \frac12\cdot\frac{2L^3}{3} = \frac{L^3}{3}$</div>
-        <div class="ln">$\langle p^2\rangle = \hbar^2\cdot\dfrac{30}{L^5}\cdot\dfrac{L^3}{3} = \dfrac{10\hbar^2}{L^2}$</div>
-        <div class="ln">The sine gave $\pi^2 \approx 9.87$; the parabola gives $10$. The parabola is a very good imitation of the sine.</div>
+        <div class="ln">The square of the derivative is $|\psi'|^2 = \dfrac{30}{L^5}(L - 2x)^2$.</div>
+        <div class="ln">With $u = L - 2x$, $u$ runs from $L$ to $-L$ and $dx = -du/2$, so $\displaystyle\int_0^L(L - 2x)^2dx = \frac12\int_{-L}^{L}u^2du = \frac12\cdot\frac{2L^3}{3} = \frac{L^3}{3}$.</div>
+        <div class="ln">Hence $\langle p^2\rangle = \hbar^2\cdot\dfrac{30}{L^5}\cdot\dfrac{L^3}{3} = \dfrac{10\hbar^2}{L^2}$.</div>
+        <div class="ln">The sine function gave the coefficient $\pi^2 \approx 9.87$, and the parabola gives $10$, so the parabola is a very good imitation of the sine.</div>
       </div>
     </div>
-    <div class="remember">$\langle p^2\rangle = \hbar^2\int|\psi'|^2dx$ (when $\psi \to 0$ at the edges). Well ground state: $\pi^2\hbar^2/L^2$.</div>
+    <div class="remember">When $\psi \to 0$ at the boundaries, $\langle p^2\rangle = \hbar^2\int|\psi'|^2dx$; for the ground state of the infinite well this gives $\pi^2\hbar^2/L^2$.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="The uncertainty principle">
-    <h2>Step 10 · Spread and the uncertainty principle</h2>
-    <div class="idea">The spread (standard deviation) of a quantity: $$\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2}, \qquad \Delta p = \sqrt{\langle p^2\rangle - \langle p\rangle^2}$$ Heisenberg: for every state, $\ \Delta x\,\Delta p \ge \dfrac\hbar2$.</div>
-    <div class="example"><span class="tagline">Worked example: the Gaussian $\psi = (\pi\sigma^2)^{-1/4}e^{-x^2/2\sigma^2}$</span>
+    <h2>Step 10 · Spreads and the uncertainty principle</h2>
+    <div class="idea">The spread (standard deviation) of a quantity is $$\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2}, \qquad \Delta p = \sqrt{\langle p^2\rangle - \langle p\rangle^2}.$$ Heisenberg's uncertainty principle states that every state satisfies $\Delta x\,\Delta p \ge \dfrac\hbar2$.</div>
+    <div class="example"><span class="tagline">Worked example: find $\Delta x\,\Delta p$ for the Gaussian $\psi = (\pi\sigma^2)^{-1/4}e^{-x^2/2\sigma^2}$</span>
       <div class="walk">
-        <div class="ln">$|\psi|^2 = \dfrac{1}{\sqrt\pi\,\sigma}e^{-x^2/\sigma^2}$. It's symmetric, so $\langle x\rangle = 0$; real, so $\langle p\rangle = 0$</div>
-        <div class="ln">$\displaystyle\int x^2e^{-x^2/\sigma^2}dx = \frac{\sigma^2}{2}\sqrt\pi\,\sigma$ <span class="why">step-2 formula with $a = 1/\sigma^2$</span></div>
-        <div class="ln">$\langle x^2\rangle = \dfrac{1}{\sqrt\pi\,\sigma}\cdot\dfrac{\sqrt\pi\,\sigma^3}{2} = \dfrac{\sigma^2}{2}$, so $\Delta x = \dfrac{\sigma}{\sqrt2}$</div>
-        <div class="ln">$\psi' = -\dfrac{x}{\sigma^2}\psi$, so $|\psi'|^2 = \dfrac{x^2}{\sigma^4}|\psi|^2$</div>
-        <div class="ln">$\langle p^2\rangle = \hbar^2\cdot\dfrac{\langle x^2\rangle}{\sigma^4} = \hbar^2\cdot\dfrac{\sigma^2/2}{\sigma^4} = \dfrac{\hbar^2}{2\sigma^2}$, so $\Delta p = \dfrac{\hbar}{\sqrt2\,\sigma}$</div>
-        <div class="ln">$\Delta x\,\Delta p = \dfrac{\sigma}{\sqrt2}\cdot\dfrac{\hbar}{\sqrt2\,\sigma} = \dfrac\hbar2$: the minimum possible. Gaussians are the "best" states.</div>
+        <div class="ln">The density is $|\psi|^2 = \dfrac{1}{\sqrt\pi\,\sigma}e^{-x^2/\sigma^2}$. It is symmetric, so $\langle x\rangle = 0$, and $\psi$ is real, so $\langle p\rangle = 0$.</div>
+        <div class="ln">The needed integral is $\displaystyle\int x^2e^{-x^2/\sigma^2}dx = \frac{\sigma^2}{2}\sqrt\pi\,\sigma$, <span class="why">from the formula of step 2 with $a = 1/\sigma^2$.</span></div>
+        <div class="ln">Hence $\langle x^2\rangle = \dfrac{1}{\sqrt\pi\,\sigma}\cdot\dfrac{\sqrt\pi\,\sigma^3}{2} = \dfrac{\sigma^2}{2}$, so $\Delta x = \dfrac{\sigma}{\sqrt2}$.</div>
+        <div class="ln">The derivative is $\psi' = -\dfrac{x}{\sigma^2}\psi$, so $|\psi'|^2 = \dfrac{x^2}{\sigma^4}|\psi|^2$.</div>
+        <div class="ln">Hence $\langle p^2\rangle = \hbar^2\cdot\dfrac{\langle x^2\rangle}{\sigma^4} = \hbar^2\cdot\dfrac{\sigma^2/2}{\sigma^4} = \dfrac{\hbar^2}{2\sigma^2}$, so $\Delta p = \dfrac{\hbar}{\sqrt2\,\sigma}$.</div>
+        <div class="ln">The product is $\Delta x\,\Delta p = \dfrac{\sigma}{\sqrt2}\cdot\dfrac{\hbar}{\sqrt2\,\sigma} = \dfrac\hbar2$, which is the smallest value allowed. Gaussians are the minimum-uncertainty states.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = \sqrt{30/L^5}\;x(L - x)$ (step 9). Find $\Delta x$, then $\Delta x\,\Delta p$. Does it obey Heisenberg?
-      <div class="hint">$\langle x\rangle = L/2$ by symmetry. For $\langle x^2\rangle$ you need $\int_0^Lx^4(L - x)^2dx = L^7/105$.</div>
+      For $\psi = \sqrt{30/L^5}\;x(L - x)$ from step 9, find $\Delta x$ and then $\Delta x\,\Delta p$, and check whether the result obeys the uncertainty principle.
+      <div class="hint">By symmetry $\langle x\rangle = L/2$. For $\langle x^2\rangle$ you need $\int_0^Lx^4(L - x)^2dx = L^7/105$.</div>
       <div class="walk">
-        <div class="ln">$\langle x^2\rangle = \dfrac{30}{L^5}\cdot\dfrac{L^7}{105} = \dfrac{30}{105}L^2 = \dfrac27L^2$</div>
-        <div class="ln">$(\Delta x)^2 = \dfrac27L^2 - \dfrac14L^2 = \dfrac{8 - 7}{28}L^2 = \dfrac{L^2}{28}$</div>
-        <div class="ln">$(\Delta p)^2 = \dfrac{10\hbar^2}{L^2}$ (step 9, with $\langle p\rangle = 0$)</div>
-        <div class="ln">$(\Delta x\,\Delta p)^2 = \dfrac{L^2}{28}\cdot\dfrac{10\hbar^2}{L^2} = \dfrac{10}{28}\hbar^2 = \dfrac{5}{14}\hbar^2$</div>
-        <div class="ln">$\Delta x\,\Delta p = \sqrt{5/14}\,\hbar \approx 0.60\hbar \ge 0.5\hbar$ ✓</div>
+        <div class="ln">The mean square position is $\langle x^2\rangle = \dfrac{30}{L^5}\cdot\dfrac{L^7}{105} = \dfrac{30}{105}L^2 = \dfrac27L^2$.</div>
+        <div class="ln">The variance is $(\Delta x)^2 = \dfrac27L^2 - \dfrac14L^2 = \dfrac{8 - 7}{28}L^2 = \dfrac{L^2}{28}$.</div>
+        <div class="ln">From step 9, with $\langle p\rangle = 0$, the momentum variance is $(\Delta p)^2 = \dfrac{10\hbar^2}{L^2}$.</div>
+        <div class="ln">The product of the variances is $(\Delta x\,\Delta p)^2 = \dfrac{L^2}{28}\cdot\dfrac{10\hbar^2}{L^2} = \dfrac{10}{28}\hbar^2 = \dfrac{5}{14}\hbar^2$.</div>
+        <div class="ln">Hence $\Delta x\,\Delta p = \sqrt{5/14}\,\hbar \approx 0.60\hbar$, which is greater than $0.5\hbar$, as required.</div>
       </div>
     </div>
-    <div class="remember">$\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2}$. Heisenberg: $\Delta x\,\Delta p \ge \hbar/2$, with equality for a Gaussian.</div>
+    <div class="remember">The spread is $\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2}$, and Heisenberg's principle $\Delta x\,\Delta p \ge \hbar/2$ holds with equality for a Gaussian.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Estimating with Heisenberg">
     <h2>Step 11 · Estimating energies with the uncertainty principle</h2>
-    <div class="idea">Squeezing a particle into a small space $\Delta x$ forces a momentum of at least about $\hbar/\Delta x$. That costs kinetic energy. A quick way to estimate sizes and energies.</div>
-    <div class="example"><span class="tagline">Worked example: could an electron live inside a nucleus ($\Delta x \approx 10$ fm)?</span>
+    <div class="idea">Confining a particle to a region of size $\Delta x$ forces its momentum to be at least about $\hbar/\Delta x$, and this costs kinetic energy. The argument gives quick estimates of sizes and energies.</div>
+    <div class="example"><span class="tagline">Worked example: decide whether an electron could be confined inside a nucleus of size $\Delta x \approx 10$ fm</span>
       <div class="walk">
-        <div class="ln">$p \approx \dfrac{\hbar}{\Delta x}$, so $pc \approx \dfrac{\hbar c}{\Delta x}$</div>
-        <div class="ln">$\hbar c = 197$ MeV·fm, so $pc \approx \dfrac{197}{10} \approx 20$ MeV</div>
-        <div class="ln">That's far above the electron's $mc^2 = 0.511$ MeV, so its energy is $\approx pc \approx 20$ MeV</div>
-        <div class="ln">But electrons from β-decay come out with about 1 MeV. So they can't have been sitting inside the nucleus; they are created in the decay.</div>
+        <div class="ln">The momentum is at least $p \approx \dfrac{\hbar}{\Delta x}$, so $pc \approx \dfrac{\hbar c}{\Delta x}$.</div>
+        <div class="ln">With $\hbar c = 197$ MeV·fm, $pc \approx \dfrac{197}{10} \approx 20$ MeV.</div>
+        <div class="ln">This is far above the electron's rest energy $mc^2 = 0.511$ MeV, so its energy would be $\approx pc \approx 20$ MeV.</div>
+        <div class="ln">Electrons emitted in beta decay, however, have energies of about 1 MeV. They therefore cannot have been confined inside the nucleus; they are created in the decay.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Harmonic oscillator, $E = \dfrac{p^2}{2m} + \tfrac12m\omega^2x^2$. Take $p = \dfrac{\hbar}{2\Delta x}$ and $x = \Delta x$. Minimise $E$ over $\Delta x$.
+      For the harmonic oscillator, $E = \dfrac{p^2}{2m} + \tfrac12m\omega^2x^2$. Take $p = \dfrac{\hbar}{2\Delta x}$ and $x = \Delta x$, and minimise $E$ with respect to $\Delta x$ to estimate the ground-state energy.
       <div class="walk">
-        <div class="ln">$E = \dfrac{\hbar^2}{8m\,\Delta x^2} + \tfrac12m\omega^2\Delta x^2$</div>
-        <div class="ln">$\dfrac{dE}{d\Delta x} = -\dfrac{\hbar^2}{4m\,\Delta x^3} + m\omega^2\Delta x = 0$</div>
-        <div class="ln">Multiply by $\Delta x^3$: $\ m\omega^2\Delta x^4 = \dfrac{\hbar^2}{4m}$, so $\Delta x^2 = \dfrac{\hbar}{2m\omega}$</div>
-        <div class="ln">Kinetic: $\dfrac{\hbar^2}{8m}\cdot\dfrac{2m\omega}{\hbar} = \dfrac{\hbar\omega}{4}$. Potential: $\tfrac12m\omega^2\cdot\dfrac{\hbar}{2m\omega} = \dfrac{\hbar\omega}{4}$</div>
-        <div class="ln">$E_{\min} = \dfrac{\hbar\omega}{4} + \dfrac{\hbar\omega}{4} = \dfrac{\hbar\omega}{2}$: exactly the true ground-state energy (lesson 4.03)</div>
+        <div class="ln">The energy becomes $E = \dfrac{\hbar^2}{8m\,\Delta x^2} + \tfrac12m\omega^2\Delta x^2$.</div>
+        <div class="ln">Setting the derivative to zero gives $\dfrac{dE}{d\Delta x} = -\dfrac{\hbar^2}{4m\,\Delta x^3} + m\omega^2\Delta x = 0$.</div>
+        <div class="ln">Multiplying by $\Delta x^3$ gives $m\omega^2\Delta x^4 = \dfrac{\hbar^2}{4m}$, so $\Delta x^2 = \dfrac{\hbar}{2m\omega}$.</div>
+        <div class="ln">The kinetic term is then $\dfrac{\hbar^2}{8m}\cdot\dfrac{2m\omega}{\hbar} = \dfrac{\hbar\omega}{4}$, and the potential term is $\tfrac12m\omega^2\cdot\dfrac{\hbar}{2m\omega} = \dfrac{\hbar\omega}{4}$.</div>
+        <div class="ln">Hence $E_{\min} = \dfrac{\hbar\omega}{4} + \dfrac{\hbar\omega}{4} = \dfrac{\hbar\omega}{2}$, which is exactly the true ground-state energy (lesson 4.03).</div>
       </div>
     </div>
-    <div class="remember">Confinement costs energy: $p \gtrsim \hbar/\Delta x$. $\ \hbar c = 197$ MeV·fm. Minimising $E(\Delta x)$ for an oscillator gives $\hbar\omega/2$.</div>
+    <div class="remember">Confinement costs energy because $p \gtrsim \hbar/\Delta x$; with $\hbar c = 197$ MeV·fm, minimising $E(\Delta x)$ for an oscillator gives $\hbar\omega/2$.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Superposition & measurement">
     <h2>Step 12 · Superpositions and measurement</h2>
-    <div class="idea">Write the state as a mix of energy states: $\psi = \sum_nc_n\phi_n$ (the $\phi_n$ normalised and orthogonal). <br>• Measuring the energy gives $E_n$ with probability $|c_n|^2$. <br>• So $\langle E\rangle = \sum_n|c_n|^2E_n$. <br>• This needs $\sum|c_n|^2 = 1$. If not, divide by $\sum|c_n|^2$ first.</div>
-    <p>We'll use the infinite well, where $E_n = n^2E_1$ (lesson 4.02).</p>
-    <div class="example"><span class="tagline">Worked example: $\psi = \tfrac15(3\phi_1 + 4i\phi_2)$</span>
+    <div class="idea">Write the state as a combination of energy eigenstates, $\psi = \sum_nc_n\phi_n$, where the $\phi_n$ are normalised and orthogonal. <br>• A measurement of the energy gives $E_n$ with probability $|c_n|^2$. <br>• Hence the expectation value is $\langle E\rangle = \sum_n|c_n|^2E_n$. <br>• This requires $\sum|c_n|^2 = 1$; if the sum is not 1, divide by it first.</div>
+    <p>The examples use the infinite well, for which $E_n = n^2E_1$ (lesson 4.02).</p>
+    <div class="example"><span class="tagline">Worked example: find the measurement probabilities and $\langle E\rangle$ for $\psi = \tfrac15(3\phi_1 + 4i\phi_2)$</span>
       <div class="walk">
-        <div class="ln">$|c_1|^2 = \left(\tfrac35\right)^2 = \tfrac{9}{25}$</div>
-        <div class="ln">$|c_2|^2 = \left|\tfrac{4i}{5}\right|^2 = \tfrac{16}{25}$ <span class="why">$|i|^2 = 1$: the phase doesn't matter</span></div>
-        <div class="ln">Check: $\tfrac{9}{25} + \tfrac{16}{25} = 1$ ✓</div>
-        <div class="ln">$\langle E\rangle = \tfrac{9}{25}E_1 + \tfrac{16}{25}\cdot4E_1 = \dfrac{9 + 64}{25}E_1 = \dfrac{73}{25}E_1 = 2.92E_1$</div>
+        <div class="ln">The first probability is $|c_1|^2 = \left(\tfrac35\right)^2 = \tfrac{9}{25}$.</div>
+        <div class="ln">The second is $|c_2|^2 = \left|\tfrac{4i}{5}\right|^2 = \tfrac{16}{25}$. <span class="why">Since $|i|^2 = 1$, the phase does not affect the probability.</span></div>
+        <div class="ln">As a check, $\tfrac{9}{25} + \tfrac{16}{25} = 1$, as required.</div>
+        <div class="ln">The expectation value is $\langle E\rangle = \tfrac{9}{25}E_1 + \tfrac{16}{25}\cdot4E_1 = \dfrac{9 + 64}{25}E_1 = \dfrac{73}{25}E_1 = 2.92E_1$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $\psi = \phi_1 + 2\phi_3$ (not normalised). Probabilities of $E_1$ and $E_3$? $\langle E\rangle$?
+      A particle in an infinite well is in the state $\psi = \phi_1 + 2\phi_3$, which is not normalised. Find the probabilities of measuring $E_1$ and $E_3$, and find $\langle E\rangle$.
       <div class="walk">
-        <div class="ln">$\sum|c_n|^2 = 1^2 + 2^2 = 5$</div>
-        <div class="ln">$P(E_1) = \tfrac15$, $\ P(E_3) = \tfrac45$</div>
-        <div class="ln">$E_3 = 9E_1$: $\ \langle E\rangle = \tfrac15E_1 + \tfrac45\cdot9E_1 = \dfrac{1 + 36}{5}E_1 = \dfrac{37}{5}E_1 = 7.4E_1$</div>
+        <div class="ln">The sum of the squared coefficients is $\sum|c_n|^2 = 1^2 + 2^2 = 5$.</div>
+        <div class="ln">The probabilities are therefore $P(E_1) = \tfrac15$ and $P(E_3) = \tfrac45$.</div>
+        <div class="ln">Since $E_3 = 9E_1$, the expectation value is $\langle E\rangle = \tfrac15E_1 + \tfrac45\cdot9E_1 = \dfrac{1 + 36}{5}E_1 = \dfrac{37}{5}E_1 = 7.4E_1$.</div>
       </div>
     </div>
-    <div class="remember">$\psi = \sum c_n\phi_n$: measuring gives $E_n$ with probability $|c_n|^2/\sum|c_m|^2$; $\ \langle E\rangle = \sum|c_n|^2E_n/\sum|c_m|^2$.</div>
+    <div class="remember">For $\psi = \sum c_n\phi_n$, a measurement gives $E_n$ with probability $|c_n|^2/\sum|c_m|^2$, and $\langle E\rangle = \sum|c_n|^2E_n/\sum|c_m|^2$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Exam lens">
     <h2>Step 13 · Exam lens: real CSIR questions</h2>
-    <div class="idea">The two classic traps: forgetting to normalise, and doing two derivatives when one will do (step 9).</div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part B, Q36</span>
-      A particle has the normalised wave function $\psi = \dfrac{\sqrt{15}(a^2 - x^2)}{4a^{5/2}}$ for $-a &lt; x &lt; a$, zero outside. The uncertainty $\Delta p$ is: <br>
-      (A) $\dfrac{2\hbar}{5a}$ &nbsp; (B) $\dfrac{5\hbar}{2a}$ &nbsp; (C) $\dfrac{\sqrt{10}\hbar}{a}$ &nbsp; (D) $\dfrac{\sqrt5\hbar}{\sqrt2a}$ &nbsp; (the paper prints $h$ for $\hbar$)
-      <div class="hint">$\psi$ is real. What is $\langle p\rangle$? Then use step 9.</div>
+    <div class="idea">The two classic traps are forgetting to normalise and taking two derivatives when one is enough (step 9).</div>
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q36</span>
+      A particle has the normalised wave function $\psi = \dfrac{\sqrt{15}(a^2 - x^2)}{4a^{5/2}}$ for $-a &lt; x &lt; a$, and $\psi = 0$ outside. The uncertainty $\Delta p$ in its momentum is: <br>
+      (A) $\dfrac{2\hbar}{5a}$ &nbsp; (B) $\dfrac{5\hbar}{2a}$ &nbsp; (C) $\dfrac{\sqrt{10}\hbar}{a}$ &nbsp; (D) $\dfrac{\sqrt5\hbar}{\sqrt2a}$ &nbsp; (the paper prints $h$ for $\hbar$).
+      <div class="hint">The wave function is real. What does that tell you about $\langle p\rangle$? Then use step 9.</div>
       <div class="walk">
-        <div class="ln">Real $\psi$: $\langle p\rangle = 0$, so $(\Delta p)^2 = \langle p^2\rangle$</div>
-        <div class="ln">$\psi' = \dfrac{\sqrt{15}\cdot(-2x)}{4a^{5/2}}$</div>
-        <div class="ln">$|\psi'|^2 = \dfrac{15\cdot4x^2}{16a^5} = \dfrac{15x^2}{4a^5}$</div>
-        <div class="ln">$\displaystyle\int_{-a}^{a}x^2dx = \frac{2a^3}{3}$</div>
-        <div class="ln">$\langle p^2\rangle = \hbar^2\cdot\dfrac{15}{4a^5}\cdot\dfrac{2a^3}{3} = \dfrac{30}{12}\cdot\dfrac{\hbar^2}{a^2} = \dfrac{5\hbar^2}{2a^2}$</div>
-        <div class="ln">$\Delta p = \sqrt{\dfrac52}\,\dfrac\hbar a = \dfrac{\sqrt5\,\hbar}{\sqrt2\,a}$. <b>(D)</b> ✓ (book: D)</div>
+        <div class="ln">Since $\psi$ is real, $\langle p\rangle = 0$, so $(\Delta p)^2 = \langle p^2\rangle$.</div>
+        <div class="ln">The derivative is $\psi' = \dfrac{\sqrt{15}\cdot(-2x)}{4a^{5/2}}$.</div>
+        <div class="ln">Its square is $|\psi'|^2 = \dfrac{15\cdot4x^2}{16a^5} = \dfrac{15x^2}{4a^5}$.</div>
+        <div class="ln">The integral needed is $\displaystyle\int_{-a}^{a}x^2dx = \frac{2a^3}{3}$.</div>
+        <div class="ln">Hence $\langle p^2\rangle = \hbar^2\cdot\dfrac{15}{4a^5}\cdot\dfrac{2a^3}{3} = \dfrac{30}{12}\cdot\dfrac{\hbar^2}{a^2} = \dfrac{5\hbar^2}{2a^2}$.</div>
+        <div class="ln">Therefore $\Delta p = \sqrt{\dfrac52}\,\dfrac\hbar a = \dfrac{\sqrt5\,\hbar}{\sqrt2\,a}$, which is option <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2011, Part B, Q35</span>
-      $\Psi = \dfrac{1}{\sqrt2}\phi_0 + i\phi_1$, where $\phi_0$, $\phi_1$ are normalised energy states with energies $E_0$, $E_1$. $\langle H\rangle$ is: <br>
+    <div class="try"><span class="tagline">✍️ 2011, Part B, Q35</span>
+      A system is in the state $\Psi = \dfrac{1}{\sqrt2}\phi_0 + i\phi_1$, where $\phi_0$ and $\phi_1$ are normalised energy eigenstates with energies $E_0$ and $E_1$. The expectation value $\langle H\rangle$ is: <br>
       (A) $\dfrac{E_0}{2} + E_1$ &nbsp; (B) $\dfrac{E_0}{2} - E_1$ &nbsp; (C) $\dfrac{E_0 - 2E_1}{3}$ &nbsp; (D) $\dfrac{E_0 + 2E_1}{3}$
-      <div class="hint">Is $\Psi$ normalised? Add up the $|c|^2$.</div>
+      <div class="hint">Is $\Psi$ normalised? Add up the values of $|c|^2$.</div>
       <div class="walk">
-        <div class="ln">$\sum|c|^2 = \left(\tfrac{1}{\sqrt2}\right)^2 + |i|^2 = \tfrac12 + 1 = \tfrac32$. Not normalised!</div>
-        <div class="ln">$\langle H\rangle = \dfrac{\tfrac12E_0 + 1\cdot E_1}{3/2} = \dfrac{E_0 + 2E_1}{3}$. <b>(D)</b> ✓ (book: D)</div>
-        <div class="ln">Trap: skipping the normalisation gives (A), which is also on the list.</div>
+        <div class="ln">The sum of the squared coefficients is $\sum|c|^2 = \left(\tfrac{1}{\sqrt2}\right)^2 + |i|^2 = \tfrac12 + 1 = \tfrac32$, so $\Psi$ is not normalised.</div>
+        <div class="ln">Dividing by this sum gives $\langle H\rangle = \dfrac{\tfrac12E_0 + 1\cdot E_1}{3/2} = \dfrac{E_0 + 2E_1}{3}$, which is option <b>(D)</b>, in agreement with the book.</div>
+        <div class="ln">The trap is that skipping the normalisation gives option (A), which is also offered.</div>
       </div>
     </div>
-    <div class="remember">Before any expectation value: is $\psi$ normalised? If $\sum|c_n|^2 \ne 1$, divide by it.</div>
+    <div class="remember">Before computing any expectation value, check whether $\psi$ is normalised; if $\sum|c_n|^2 \ne 1$, divide by it.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Practice set">
     <h2>Step 14 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) Normalise $\psi = Ae^{-2|x|}$. &nbsp; (2) $\psi$ is real and bound. $\langle p\rangle$?
+      (1) Normalise the wave function $\psi = Ae^{-2|x|}$, defined for all $x$. <br>
+      (2) A bound-state wave function $\psi$ is real. State the value of $\langle p\rangle$.
       <div class="walk">
-        <div class="ln">(1) $\displaystyle\int e^{-4|x|}dx = 2\cdot\frac14 = \frac12$, so $A^2\cdot\tfrac12 = 1$ and $A = \sqrt2$</div>
-        <div class="ln">(2) 0</div>
+        <div class="ln">(1) The integral is $\displaystyle\int e^{-4|x|}dx = 2\cdot\frac14 = \frac12$, so $A^2\cdot\tfrac12 = 1$ and $A = \sqrt2$.</div>
+        <div class="ln">(2) The mean momentum is $\langle p\rangle = 0$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) $\psi = \sqrt2\,e^{-x}$ ($x \ge 0$). Find $\Delta x$. <br>
-      (4) Infinite well, $\psi = \tfrac{1}{\sqrt2}(\phi_1 + \phi_2)$. Find $\langle E\rangle$ in units of $E_1$.
+      (3) For $\psi = \sqrt2\,e^{-x}$ with $x \ge 0$, find $\Delta x$. <br>
+      (4) A particle in an infinite well is in the state $\psi = \tfrac{1}{\sqrt2}(\phi_1 + \phi_2)$. Find $\langle E\rangle$ in units of $E_1$.
       <div class="walk">
-        <div class="ln">(3) Step 7: $\langle x\rangle = \tfrac12$, $\langle x^2\rangle = \tfrac12$. $\ (\Delta x)^2 = \tfrac12 - \tfrac14 = \tfrac14$, so $\Delta x = \tfrac12$</div>
-        <div class="ln">(4) $\tfrac12\cdot1 + \tfrac12\cdot4 = 2.5$, so $\langle E\rangle = 2.5E_1$</div>
+        <div class="ln">(3) From step 7, $\langle x\rangle = \tfrac12$ and $\langle x^2\rangle = \tfrac12$, so $(\Delta x)^2 = \tfrac12 - \tfrac14 = \tfrac14$ and $\Delta x = \tfrac12$.</div>
+        <div class="ln">(4) The expectation value is $\tfrac12\cdot1 + \tfrac12\cdot4 = 2.5$, so $\langle E\rangle = 2.5E_1$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) Show that $\dfrac{d\langle x\rangle}{dt} = \dfrac{\langle p\rangle}{m}$ (part of Ehrenfest's theorem).
-      <div class="hint">Use the continuity equation from step 6, then integrate by parts.</div>
+      (5) Show that $\dfrac{d\langle x\rangle}{dt} = \dfrac{\langle p\rangle}{m}$; this is part of Ehrenfest's theorem.
+      <div class="hint">Use the continuity equation of step 6, and then integrate by parts.</div>
       <div class="walk">
-        <div class="ln">$\dfrac{d\langle x\rangle}{dt} = \displaystyle\int x\frac{\partial|\Psi|^2}{\partial t}dx = -\int x\frac{\partial j}{\partial x}dx$</div>
-        <div class="ln">By parts (the boundary term vanishes): $= \displaystyle\int j\,dx = \frac\hbar m\int\text{Im}(\Psi^*\Psi')\,dx$</div>
-        <div class="ln">$\langle p\rangle = -i\hbar\displaystyle\int\Psi^*\Psi'dx$ is real, so $\displaystyle\int\Psi^*\Psi'dx$ is purely imaginary: $\ \langle p\rangle = \hbar\int\text{Im}(\Psi^*\Psi')\,dx$</div>
-        <div class="ln">So $\dfrac{d\langle x\rangle}{dt} = \dfrac{\langle p\rangle}{m}$: on average, the classical rule $v = p/m$ holds.</div>
+        <div class="ln">By the continuity equation, $\dfrac{d\langle x\rangle}{dt} = \displaystyle\int x\frac{\partial|\Psi|^2}{\partial t}dx = -\int x\frac{\partial j}{\partial x}dx$.</div>
+        <div class="ln">Integrating by parts, with a vanishing boundary term, gives $\displaystyle\int j\,dx = \frac\hbar m\int\text{Im}(\Psi^*\Psi')\,dx$.</div>
+        <div class="ln">Since $\langle p\rangle = -i\hbar\displaystyle\int\Psi^*\Psi'dx$ is real, the integral $\displaystyle\int\Psi^*\Psi'dx$ is purely imaginary, so $\langle p\rangle = \hbar\int\text{Im}(\Psi^*\Psi')\,dx$.</div>
+        <div class="ln">Therefore $\dfrac{d\langle x\rangle}{dt} = \dfrac{\langle p\rangle}{m}$: on average, the classical rule $v = p/m$ holds.</div>
       </div>
     </div>
   </section>
@@ -387,29 +387,29 @@
   <!-- STEP 15 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 15 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>What does $|\psi(x)|^2$ mean, and why must its integral be 1?</li>
-      <li>How do you get $\langle p\rangle$ and $\langle p^2\rangle$ from $\psi$?</li>
-      <li>Why can't a particle have both a sharp position and a sharp momentum?</li>
+      <li>What does $|\psi(x)|^2$ mean, and why must its integral equal 1?</li>
+      <li>How do you obtain $\langle p\rangle$ and $\langle p^2\rangle$ from $\psi$?</li>
+      <li>Why can a particle not have both a sharp position and a sharp momentum?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. It's the probability per unit length of finding the particle at $x$. The particle is certainly somewhere, so the total probability is 1.</div>
-        <div class="ln">2. $\langle p\rangle = \int\psi^*(-i\hbar\psi')dx$; $\ \langle p^2\rangle = \hbar^2\int|\psi'|^2dx$ when $\psi$ vanishes at the edges.</div>
-        <div class="ln">3. A sharp position needs a narrow $\psi$, which bends steeply, so $|\psi'|$ and hence $\langle p^2\rangle$ are large. Heisenberg puts a floor under the product: $\Delta x\,\Delta p \ge \hbar/2$.</div>
+        <div class="ln">1. It is the probability per unit length of finding the particle at $x$. The particle is certainly somewhere, so the total probability is 1.</div>
+        <div class="ln">2. The mean momentum is $\langle p\rangle = \int\psi^*(-i\hbar\psi')dx$, and $\langle p^2\rangle = \hbar^2\int|\psi'|^2dx$ when $\psi$ vanishes at the boundaries.</div>
+        <div class="ln">3. A sharp position requires a narrow $\psi$, which bends steeply, so $|\psi'|$ and hence $\langle p^2\rangle$ are large. The uncertainty principle sets a lower limit on the product: $\Delta x\,\Delta p \ge \hbar/2$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: normalisation, expectation values, measurement probabilities, probability current).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on normalisation, expectation values, measurement probabilities and the probability current.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 4.01 complete</h2>
-    <p>Your first quantum lesson is done. You can now normalise a wave function, find probabilities, averages and spreads, use $\hat p = -i\hbar\,d/dx$, check Heisenberg, and handle superpositions. To lock it in:</p>
+    <h2>Lesson 4.01 complete</h2>
+    <p>Your first quantum lesson is done. You can now normalise a wave function, find probabilities, expectation values and spreads, use $\hat p = -i\hbar\,d/dx$, check the uncertainty principle and handle superpositions. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo the Dec 2012 question in step 13 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the December 2012 question of step 13 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['qm-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
