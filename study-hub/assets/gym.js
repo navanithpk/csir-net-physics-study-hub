@@ -836,32 +836,32 @@
       let a, b; do { a = pick([0, R(-3, 3)]); b = pick([0, R(-3, 3)]); } while (!a && !b);
       const b1 = `\\sin ${kk(n)}x\\cos ${kk(n * c)}t`, b2 = `\\sin ${kk(m)}x\\sin ${kk(m * c)}t`;
       const shape = a ? sumT([[fr(a), `\\sin ${kk(n)}x`]]) : "0", vel = b ? sumT([[fr(b), `\\sin ${kk(m)}x`]]) : "0";
-      const st = [`$c^2 = ${c * c}$, so $c = ${c}$. Modes: $\\sin nx$ with $\\omega_n = nc = ${c === 1 ? "n" : `${c}n`}$`];
-      st.push(a ? `Shape: only $A_${n} = ${a}$. $\\ \\omega_${n} = ${n}\\cdot${c} = ${n * c}$, giving $${sumT([[fr(a), b1]])}$` : `Shape is 0: every $A_n = 0$`);
-      st.push(b ? `Velocity: $\\omega_${m}B_${m} = ${b}$ with $\\omega_${m} = ${m}\\cdot${c} = ${m * c}$, so $B_${m} = ${frS(fr(b, m * c))}$, giving $${sumT([[fr(b, m * c), b2]])}$` : `Velocity is 0: every $B_n = 0$`);
-      st.push(`Answer: $u = ${sumT([[fr(a), b1], [fr(b, m * c), b2]])}$`);
-      return { prompt: `Solve $u_{tt} = ${c === 1 ? "" : c * c}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends, $u(x, 0) = ${shape}$ and $u_t(x, 0) = ${vel}$.`, steps: st };
+      const st = [`Here $c^2 = ${c * c}$, so $c = ${c}$. The modes are $\\sin nx$, with $\\omega_n = nc = ${c === 1 ? "n" : `${c}n`}$.`];
+      st.push(a ? `The initial shape contains only $A_${n} = ${a}$. With $\\omega_${n} = ${n}\\cdot${c} = ${n * c}$, this gives the term $${sumT([[fr(a), b1]])}$.` : `The initial shape is 0, so every $A_n = 0$.`);
+      st.push(b ? `The initial velocity requires $\\omega_${m}B_${m} = ${b}$ with $\\omega_${m} = ${m}\\cdot${c} = ${m * c}$, so $B_${m} = ${frS(fr(b, m * c))}$. This gives the term $${sumT([[fr(b, m * c), b2]])}$.` : `The initial velocity is 0, so every $B_n = 0$.`);
+      st.push(`Answer: $u = ${sumT([[fr(a), b1], [fr(b, m * c), b2]])}$.`);
+      return { prompt: `The displacement $u(x, t)$ of a string satisfies the wave equation $u_{tt} = ${c === 1 ? "" : c * c}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends. The initial conditions are $u(x, 0) = ${shape}$ and $u_t(x, 0) = ${vel}$. Find $u(x, t)$.`, steps: st };
     } },
     heatmode: { lesson: "math-09", name: "Heat equation modes", make() {
       const D = R(1, 3); let n, m; do { n = R(1, 4); m = R(1, 4); } while (n >= m);
       const a = pick([-3, -2, -1, 1, 2, 3, 4, 5]), b = pick([-3, -2, -1, 1, 2, 3]);
       const body = (k) => `\\sin ${kk(k)}x\\,e^{-${kk(D * k * k)}t}`;
-      return { prompt: `Solve $u_t = ${D === 1 ? "" : D}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends and $u(x, 0) = ${sumT([[fr(a), `\\sin ${kk(n)}x`], [fr(b), `\\sin ${kk(m)}x`]])}$.`, steps: [
-        `Each mode decays on its own: $\\sin kx \\to \\sin kx\\,e^{-Dk^2t}$`,
-        `$k = ${n}$: $\\ Dk^2 = ${D}\\cdot${n * n} = ${D * n * n}$`,
-        `$k = ${m}$: $\\ Dk^2 = ${D}\\cdot${m * m} = ${D * m * m}$`,
-        `Answer: $u = ${sumT([[fr(a), body(n)], [fr(b), body(m)]])}$ <span class="why">the $\\sin ${kk(m)}x$ part dies $${m * m}/${n * n}$ times as fast</span>`] };
+      return { prompt: `The temperature $u(x, t)$ in a rod satisfies the heat equation $u_t = ${D === 1 ? "" : D}u_{xx}$ on $0 \\le x \\le \\pi$, with $u = 0$ at both ends. The initial temperature is $u(x, 0) = ${sumT([[fr(a), `\\sin ${kk(n)}x`], [fr(b), `\\sin ${kk(m)}x`]])}$. Find $u(x, t)$.`, steps: [
+        `Each mode decays independently: $\\sin kx$ becomes $\\sin kx\\,e^{-Dk^2t}$.`,
+        `For $k = ${n}$, the decay rate is $Dk^2 = ${D}\\cdot${n * n} = ${D * n * n}$.`,
+        `For $k = ${m}$, the decay rate is $Dk^2 = ${D}\\cdot${m * m} = ${D * m * m}$.`,
+        `Answer: $u = ${sumT([[fr(a), body(n)], [fr(b), body(m)]])}$. <span class="why">The $\\sin ${kk(m)}x$ part decays $${m * m}/${n * n}$ times as fast.</span>`] };
     } },
     laplsph: { lesson: "math-09", name: "Laplace's equation in a sphere", make() {
       let a, b, c; do { a = R(-3, 3); b = R(-3, 3); c = pick([0, -3, -2, -1, 1, 2, 3]); } while (!b && !c);
       const inside = Math.random() < 0.5, l0 = Fadd(fr(a), fr(c, 3)), l1 = fr(b), l2 = fr(2 * c, 3);
       const B = inside ? ["", "\\dfrac{r}{R}\\cos\\theta", "\\dfrac{r^2}{R^2}P_2(\\cos\\theta)"] : ["\\dfrac{R}{r}", "\\dfrac{R^2}{r^2}\\cos\\theta", "\\dfrac{R^3}{r^3}P_2(\\cos\\theta)"];
       const st = [];
-      if (c) st.push(`Lesson 06: $\\cos^2\\theta = \\tfrac13 + \\tfrac23P_2(\\cos\\theta)$, and $\\cos\\theta = P_1(\\cos\\theta)$`);
-      st.push(`Surface potential in Legendre form: $${sumT([[l0, ""], [l1, "\\cos\\theta"], [l2, "P_2(\\cos\\theta)"]])}$${c ? ` <span class="why">constant: $${a} + ${frS(fr(c, 3)).replace(/^-/, "(-") + (c < 0 ? ")" : "")} = ${frS(l0)}$</span>` : ""}`);
-      st.push(inside ? `Inside: each $P_\\ell$ gets the factor $(r/R)^\\ell$ (finite at the centre)` : `Outside: each $P_\\ell$ gets the factor $(R/r)^{\\ell+1}$ (dies at infinity)`);
-      st.push(`Answer: $V = ${sumT([[l0, B[0]], [l1, B[1]], [l2, B[2]]])}$`);
-      return { prompt: `A sphere of radius $R$ has surface potential $V(R, \\theta) = ${sumT([[fr(a), ""], [fr(b), "\\cos\\theta"], [fr(c), "\\cos^2\\theta"]])}$. Find $V(r, \\theta)$ ${inside ? "inside" : "outside"} the sphere (no charge there).`, steps: st };
+      if (c) st.push(`From lesson 1.06, $\\cos^2\\theta = \\tfrac13 + \\tfrac23P_2(\\cos\\theta)$ and $\\cos\\theta = P_1(\\cos\\theta)$.`);
+      st.push(`In Legendre form, the surface potential is $${sumT([[l0, ""], [l1, "\\cos\\theta"], [l2, "P_2(\\cos\\theta)"]])}$.${c ? ` <span class="why">The constant term is $${a} + ${frS(fr(c, 3)).replace(/^-/, "(-") + (c < 0 ? ")" : "")} = ${frS(l0)}$.</span>` : ""}`);
+      st.push(inside ? `Inside the sphere, each $P_\\ell$ is multiplied by $(r/R)^\\ell$, which is finite at the centre.` : `Outside the sphere, each $P_\\ell$ is multiplied by $(R/r)^{\\ell+1}$, which vanishes at infinity.`);
+      st.push(`Answer: $V = ${sumT([[l0, B[0]], [l1, B[1]], [l2, B[2]]])}$.`);
+      return { prompt: `A sphere of radius $R$ carries the surface potential $V(R, \\theta) = ${sumT([[fr(a), ""], [fr(b), "\\cos\\theta"], [fr(c), "\\cos^2\\theta"]])}$. There is no charge ${inside ? "within" : "beyond"} the surface. Find the potential $V(r, \\theta)$ ${inside ? "inside" : "outside"} the sphere.`, steps: st };
     } },
   });
 
