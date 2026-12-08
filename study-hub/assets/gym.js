@@ -668,7 +668,7 @@
     const top = P * r + Q, bot = r - o, val = top / bot;
     const Ps = !P ? "" : P === 1 || P === -1 ? (r === 0 || (P === 1 && Q === 0) ? `${P * r}` : `${P === 1 ? "" : "-"}${p(r)}`) : `${P}\\cdot${p(r)}`;
     const topS = [Ps, Q ? (Ps ? `${Q > 0 ? "+" : "-"} ${Math.abs(Q)}` : `${Q}`) : ""].filter(Boolean).join(" ");
-    return { val, line: `$${L}$: cover up $${fsp(r)}$, put $s = ${r}$ in the rest. Top: $${topS === `${top}` ? topS : `${topS} = ${top}`}$. Bottom: $${r} - ${p(o)} = ${bot}$. So $${L} = \\dfrac{${top}}{${bot}} = ${val}$` };
+    return { val, line: `For $${L}$, cover up $${fsp(r)}$ and put $s = ${r}$ in the rest. The numerator is $${topS === `${top}` ? topS : `${topS} = ${top}`}$ and the denominator is $${r} - ${p(o)} = ${bot}$, so $${L} = \\dfrac{${top}}{${bot}} = ${val}$.` };
   };
   const pfrac = (A, r1, B, r2) => `${A < 0 ? "-" : ""}\\dfrac{${Math.abs(A)}}{${fsb(r1)}} ${B < 0 ? "-" : "+"} \\dfrac{${Math.abs(B)}}{${fsb(r2)}}`;
   const shK = (x0) => (x0 === 0 ? "" : x0 > 0 ? `e^{-${x0 === 1 ? "" : x0}ik}` : `e^{${x0 === -1 ? "" : -x0}ik}`);
@@ -681,70 +681,70 @@
         let n; do { n = R(0, 3); } while (n === 0 && a === 0);
         const fT = `${c === 1 ? "" : c}${n === 0 ? "" : n === 1 ? "t" : `t^${n}`}${expT(a)}`;
         const den = a === 0 ? (n === 0 ? "s" : `s^{${n + 1}}`) : n === 0 ? fsb(a) : `(${fsb(a)})^{${n + 1}}`;
-        const st = [`Table: $\\mathcal L\\{${n === 0 ? "1" : n === 1 ? "t" : `t^${n}`}\\} = \\dfrac{${n}!}{s^{${n + 1}}} = \\dfrac{${fact(n)}}{s^{${n + 1}}}$`];
-        if (a !== 0) st.push(`The factor $${expT(a)}$ shifts $s \\to ${fsb(a)}$ <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
-        if (c !== 1) st.push(`Multiply by ${c}: $\\ ${c}\\cdot${fact(n)} = ${c * fact(n)}$`);
+        const st = [`From the table, $\\mathcal L\\{${n === 0 ? "1" : n === 1 ? "t" : `t^${n}`}\\} = \\dfrac{${n}!}{s^{${n + 1}}} = \\dfrac{${fact(n)}}{s^{${n + 1}}}$.`];
+        if (a !== 0) st.push(`The factor $${expT(a)}$ replaces $s$ by $${fsb(a)}$. <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
+        if (c !== 1) st.push(`Multiplying by ${c} gives the numerator $${c}\\cdot${fact(n)} = ${c * fact(n)}$.`);
         st.push(`Answer: $\\dfrac{${c * fact(n)}}{${den}}$`);
-        return { prompt: `Find $\\mathcal L\\{${fT}\\}$.`, steps: st };
+        return { prompt: `Find the Laplace transform $\\mathcal L\\{${fT}\\}$.`, steps: st };
       }
       const b = R(1, 4), fn = pick(["sin", "cos"]);
       const fT = `${c === 1 ? "" : c}${expT(a)}\\${fn} ${b === 1 ? "" : b}t`;
       const base = fn === "sin" ? `\\dfrac{${b}}{s^2 + ${b * b}}` : `\\dfrac{s}{s^2 + ${b * b}}`;
       const num = fn === "sin" ? `${c * b}` : c === 1 ? fsb(a) : a === 0 ? `${c}s` : `${c}(${fsb(a)})`;
       const den = a === 0 ? `s^2 + ${b * b}` : `(${fsb(a)})^2 + ${b * b}`;
-      const st = [`Table: $\\mathcal L\\{\\${fn} ${b === 1 ? "" : b}t\\} = ${base}$`];
-      if (a !== 0) st.push(`The factor $${expT(a)}$ shifts $s \\to ${fsb(a)}$ (every $s$, top and bottom) <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
-      if (c !== 1) st.push(`Multiply by ${c}`);
+      const st = [`From the table, $\\mathcal L\\{\\${fn} ${b === 1 ? "" : b}t\\} = ${base}$.`];
+      if (a !== 0) st.push(`The factor $${expT(a)}$ replaces every $s$, in the numerator and the denominator, by $${fsb(a)}$. <span class="why">$\\mathcal L\\{e^{at}f\\} = F(s - a)$ with $a = ${a}$</span>`);
+      if (c !== 1) st.push(`Multiply the result by ${c}.`);
       st.push(`Answer: $\\dfrac{${num}}{${den}}$`);
-      return { prompt: `Find $\\mathcal L\\{${fT}\\}$.`, steps: st };
+      return { prompt: `Find the Laplace transform $\\mathcal L\\{${fT}\\}$.`, steps: st };
     } },
     invlap: { lesson: "math-07", name: "Inverse Laplace (partial fractions)", make() {
       const { r1, r2, A, B } = ptlPair(), P = A + B, Q = -(A * r2 + B * r1);
       const den = r2 === 0 ? `s${fsp(r1)}` : `${fsp(r1)}${fsp(r2)}`;
       const c1 = cvr(P, Q, r1, r2, "A"), c2 = cvr(P, Q, r2, r1, "B");
       return { prompt: `Find the inverse Laplace transform of $\\dfrac{${linS(P, Q)}}{${den}}$.`, steps: [
-        `Split: $\\dfrac{${linS(P, Q)}}{${den}} = \\dfrac{A}{${fsb(r1)}} + \\dfrac{B}{${fsb(r2)}}$`,
+        `Split the function into partial fractions: $\\dfrac{${linS(P, Q)}}{${den}} = \\dfrac{A}{${fsb(r1)}} + \\dfrac{B}{${fsb(r2)}}$.`,
         c1.line, c2.line,
-        `So $F = ${pfrac(A, r1, B, r2)}$, and $\\dfrac{1}{s - r} \\to e^{rt}$`,
-        `Check: $f(0) = ${A} + ${p(B)} = ${P}$, the coefficient of $s$ on top ✓`,
+        `Hence $F = ${pfrac(A, r1, B, r2)}$, and each term $\\dfrac{1}{s - r}$ is the transform of $e^{rt}$.`,
+        `As a check, $f(0) = ${A} + ${p(B)} = ${P}$, which equals the coefficient of $s$ in the numerator, as it should.`,
         `Answer: $f(t) = ${sumT([[fr(A), expT(r1)], [fr(B), expT(r2)]])}$`] };
     } },
     lapode: { lesson: "math-07", name: "Solve an ODE by Laplace", make() {
       const { r1, r2, A, B } = ptlPair(), b = -(r1 + r2), c = r1 * r2, y0 = A + B, v0 = A * r1 + B * r2, Q = v0 + b * y0;
       const den = r2 === 0 ? `s${fsp(r1)}` : `${fsp(r1)}${fsp(r2)}`;
       const c1 = cvr(y0, Q, r1, r2, "A"), c2 = cvr(y0, Q, r2, r1, "B");
-      return { prompt: `Solve $${odeL(b, c)} = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$ using the Laplace transform.`, steps: [
-        `Transform: $y'' \\to s^2Y - s\\,y(0) - y'(0)$, $\\ y' \\to sY - y(0)$, $\\ y \\to Y$`,
-        `Collect $Y$: $\\ Y\\,(${charP(b, c).replace(/m/g, "s")}) = ${linS(y0, Q)}$ <span class="why">the initial values move right: $${[y0 ? sumT([[fr(y0), "s"]]) : "", v0 ? `${p(v0)}` : "", b && y0 ? `${p(b)}\\cdot${p(y0)}` : ""].filter(Boolean).join(" + ")}$</span>`,
-        `Factor: $\\ Y = \\dfrac{${linS(y0, Q)}}{${den}}$ <span class="why">roots ${r1} and ${r2}: sum ${r1 + r2}, product ${c}</span>`,
+      return { prompt: `Using the Laplace transform, solve $${odeL(b, c)} = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`, steps: [
+        `Transform each term: $y''$ becomes $s^2Y - s\\,y(0) - y'(0)$, $y'$ becomes $sY - y(0)$, and $y$ becomes $Y$.`,
+        `Collecting the terms in $Y$ gives $Y\\,(${charP(b, c).replace(/m/g, "s")}) = ${linS(y0, Q)}$. <span class="why">the initial values move to the right: $${[y0 ? sumT([[fr(y0), "s"]]) : "", v0 ? `${p(v0)}` : "", b && y0 ? `${p(b)}\\cdot${p(y0)}` : ""].filter(Boolean).join(" + ")}$</span>`,
+        `Factorising the denominator gives $Y = \\dfrac{${linS(y0, Q)}}{${den}}$. <span class="why">roots ${r1} and ${r2}: sum ${r1 + r2}, product ${c}</span>`,
         c1.line, c2.line,
-        `Check: $y(0) = ${A} + ${p(B)} = ${y0}$ ✓`,
+        `As a check, $y(0) = ${A} + ${p(B)} = ${y0}$, as required.`,
         `Answer: $y = ${sumT([[fr(A), expT(r1)], [fr(B), expT(r2)]])}$`] };
     } },
     fourier: { lesson: "math-07", name: "Fourier transforms", make() {
       const kind = pick(["gauss", "lor", "delta"]), x0 = pick([0, 0, R(-3, 3)]), c = pick([1, 1, 2, 3]), sh = shK(x0);
-      const shiftLn = x0 ? [`Shift rule: $f(x - x_0) \\to e^{-ikx_0}F$ with $x_0 = ${x0}$: multiply by $${sh}$`] : [];
+      const shiftLn = x0 ? [`By the shift rule, $f(x - x_0)$ transforms to $e^{-ikx_0}F$; with $x_0 = ${x0}$, multiply by $${sh}$.`] : [];
       const ask = (fx) => `Find the Fourier transform $F(k) = \\displaystyle\\int f(x)\\,e^{-ikx}dx$ of $f(x) = ${fx}$.`;
       const X = x0 ? `(${xSh(x0)})` : "x";
       if (kind === "delta") {
         const n = R(0, 3), ikn = ["1", "ik", "-k^2", "-ik^3"][n];
         return { prompt: ask(`\\delta${"'".repeat(n)}(${xSh(x0)})`), steps: [
-          `$\\delta(x) \\to 1$, and each derivative multiplies by $ik$: $\\ (ik)^${n} = ${ikn}$`, ...shiftLn,
+          `The delta function $\\delta(x)$ transforms to 1, and each derivative multiplies the transform by $ik$, giving $(ik)^${n} = ${ikn}$.`, ...shiftLn,
           `Answer: $F(k) = ${n === 0 && x0 ? "" : ikn}${sh}$`] };
       }
       if (kind === "lor") {
         const a = R(1, 4);
         return { prompt: ask(`${c === 1 ? "" : c}e^{-${a === 1 ? "" : a}|${xSh(x0)}|}`), steps: [
-          `Rule: $e^{-a|x|} \\to \\dfrac{2a}{a^2 + k^2}$ with $a = ${a}$: $\\ \\dfrac{${2 * a}}{${a * a} + k^2}$`,
-          ...(c !== 1 ? [`Times ${c}: top $${c}\\cdot${2 * a} = ${2 * a * c}$`] : []), ...shiftLn,
+          `The rule $e^{-a|x|} \\to \\dfrac{2a}{a^2 + k^2}$ with $a = ${a}$ gives $\\dfrac{${2 * a}}{${a * a} + k^2}$.`,
+          ...(c !== 1 ? [`Multiplying by ${c} gives the numerator $${c}\\cdot${2 * a} = ${2 * a * c}$.`] : []), ...shiftLn,
           `Answer: $F(k) = \\dfrac{${2 * a * c}}{${a * a} + k^2}${sh}$`] };
       }
       const a = R(1, 4);
       const sq = a === 1 ? "\\sqrt\\pi" : a === 4 ? "\\tfrac{\\sqrt\\pi}{2}" : `\\sqrt{\\pi/${a}}`;
       const coef = a === 4 ? (c === 2 ? "\\sqrt\\pi" : `\\tfrac{${c === 1 ? "" : c}\\sqrt\\pi}{2}`) : `${c === 1 ? "" : c}${sq}`;
       return { prompt: ask(`${c === 1 ? "" : c}e^{-${a === 1 ? "" : a}${X}^2}`), steps: [
-        `Rule: $e^{-ax^2} \\to \\sqrt{\\pi/a}\\;e^{-k^2/4a}$ with $a = ${a}$: $\\ ${sq}\\,e^{-k^2/${4 * a}}$ <span class="why">4a = 4·${a} = ${4 * a}</span>`,
-        ...(c !== 1 ? [`Times ${c}`] : []), ...shiftLn,
+        `The rule $e^{-ax^2} \\to \\sqrt{\\pi/a}\\;e^{-k^2/4a}$ with $a = ${a}$ gives $${sq}\\,e^{-k^2/${4 * a}}$. <span class="why">4a = 4·${a} = ${4 * a}</span>`,
+        ...(c !== 1 ? [`Multiply the result by ${c}.`] : []), ...shiftLn,
         `Answer: $F(k) = ${coef}\\,e^{-k^2/${4 * a}}${sh}$`] };
     } },
   });
