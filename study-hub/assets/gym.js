@@ -499,10 +499,10 @@
     const al = R(-3, 2), be = R(1, 4); return { kind, al, be, b: -2 * al, c: al * al + be * be };
   };
   const rootSteps = (k) => {
-    const st = [`Try $y = e^{mx}$: $\\ ${charP(k.b, k.c)} = 0$`];
-    if (k.kind === "dist") st.push(`$m = ${k.r1}$ or $m = ${k.r2}$ <span class="why">check: sum ${k.r1 + k.r2} = ${-k.b}, product ${k.r1 * k.r2} = ${k.c}</span>`);
-    else if (k.kind === "rep") st.push(`$(m ${k.r > 0 ? "-" : "+"} ${Math.abs(k.r)})^2 = 0$: repeated root $m = ${k.r}$`);
-    else st.push(`$m = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b} - ${4 * k.c}}}{2} = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b - 4 * k.c}}}{2} = ${k.al === 0 ? "" : k.al} \\pm ${k.be === 1 ? "" : k.be}i$`);
+    const st = [`Trying $y = e^{mx}$ gives the characteristic equation $${charP(k.b, k.c)} = 0$.`];
+    if (k.kind === "dist") st.push(`Its roots are $m = ${k.r1}$ and $m = ${k.r2}$. <span class="why">check: sum ${k.r1 + k.r2} = ${-k.b}, product ${k.r1 * k.r2} = ${k.c}</span>`);
+    else if (k.kind === "rep") st.push(`It factorises as $(m ${k.r > 0 ? "-" : "+"} ${Math.abs(k.r)})^2 = 0$, so $m = ${k.r}$ is a repeated root.`);
+    else st.push(`Its roots are $m = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b} - ${4 * k.c}}}{2} = \\dfrac{${-k.b} \\pm \\sqrt{${k.b * k.b - 4 * k.c}}}{2} = ${k.al === 0 ? "" : k.al} \\pm ${k.be === 1 ? "" : k.be}i$.`);
     return st;
   };
   Object.assign(GEN, {
@@ -511,7 +511,7 @@
       const ans = k.kind === "dist" ? `Ae^{${k.r1 === 1 ? "" : k.r1 === -1 ? "-" : k.r1}x} + Be^{${k.r2 === 1 ? "" : k.r2 === -1 ? "-" : k.r2}x}`.replace("Ae^{0x}", "A").replace("Be^{0x}", "B")
         : k.kind === "rep" ? `(A + Bx)${ex(k.r)}` : `${ex(k.al)}\\big(A${trig("cos", k.be)} + B${trig("sin", k.be)}\\big)`;
       const why = { dist: "two different real roots", rep: "a repeated root: the second solution is x times the first", cx: "complex roots α ± iβ: e^{αx} times cos and sin of βx" }[k.kind];
-      return { prompt: `Find the general solution of $${odeL(k.b, k.c)} = 0$.`, steps: [...rootSteps(k), `Answer: $y = ${ans}$ <span class="why">${why}</span>`] };
+      return { prompt: `Find the general solution of the differential equation $${odeL(k.b, k.c)} = 0$.`, steps: [...rootSteps(k), `Answer: $y = ${ans}$ <span class="why">${why}</span>`] };
     } },
     ivp2: { lesson: "math-05", name: "Initial-value problem", make() {
       const k = rootCase(), y0 = R(-3, 3), v0 = R(-4, 4);
@@ -520,77 +520,77 @@
       let ans;
       if (k.kind === "dist") {
         const A = fr(v0 - k.r2 * y0, k.r1 - k.r2), B = fr(k.r1 * y0 - v0, k.r1 - k.r2);
-        st.push(`$y = A${ex(k.r1)} + B${ex(k.r2)}$`, `$y(0)$: $A + B = ${y0}$; $\\ y'(0)$: $${k.r1}A + ${p(k.r2)}B = ${v0}$`,
-          `Solve: $A = ${frS(A)}$, $B = ${frS(B)}$ <span class="why">A = (${v0} − (${k.r2})(${y0}))/(${k.r1} − (${k.r2}))</span>`);
+        st.push(`The general solution is $y = A${ex(k.r1)} + B${ex(k.r2)}$.`, `The condition on $y(0)$ gives $A + B = ${y0}$, and the condition on $y'(0)$ gives $${k.r1}A + ${p(k.r2)}B = ${v0}$.`,
+          `Solving these gives $A = ${frS(A)}$ and $B = ${frS(B)}$. <span class="why">A = (${v0} − (${k.r2})(${y0}))/(${k.r1} − (${k.r2}))</span>`);
         ans = sumT([[A, ex(k.r1)], [B, ex(k.r2)]]);
       } else if (k.kind === "rep") {
         const A = fr(y0), B = fr(v0 - k.r * y0);
-        st.push(`$y = (A + Bx)${ex(k.r)}$`, `$y(0) = A = ${y0}$`, `$y' = B${ex(k.r)} ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}(A + Bx)${ex(k.r)}$, so $y'(0) = B ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}A = ${v0}$, $B = ${frS(B)}$`);
+        st.push(`The general solution is $y = (A + Bx)${ex(k.r)}$.`, `At $x = 0$, $y(0) = A = ${y0}$.`, `The derivative is $y' = B${ex(k.r)} ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}(A + Bx)${ex(k.r)}$, so $y'(0) = B ${k.r < 0 ? "-" : "+"} ${Math.abs(k.r) === 1 ? "" : Math.abs(k.r)}A = ${v0}$, which gives $B = ${frS(B)}$.`);
         ans = sumT([[A, ex(k.r)], [B, `x${ex(k.r)}`]]);
       } else {
         const A = fr(y0), B = fr(v0 - k.al * y0, k.be);
-        st.push(`$y = ${ex(k.al)}(A${trig("cos", k.be)} + B${trig("sin", k.be)})$`, `$y(0) = A = ${y0}$`,
-          `$y'(0) = ${k.al === 0 ? "" : `${k.al === 1 ? "" : k.al === -1 ? "-" : k.al}A + `}${k.be === 1 ? "" : k.be}B = ${v0}$, so $B = ${frS(B)}$`);
+        st.push(`The general solution is $y = ${ex(k.al)}(A${trig("cos", k.be)} + B${trig("sin", k.be)})$.`, `At $x = 0$, $y(0) = A = ${y0}$.`,
+          `Differentiating and setting $x = 0$ gives $y'(0) = ${k.al === 0 ? "" : `${k.al === 1 ? "" : k.al === -1 ? "-" : k.al}A + `}${k.be === 1 ? "" : k.be}B = ${v0}$, so $B = ${frS(B)}$.`);
         const inner = sumT([[A, trig("cos", k.be)], [B, trig("sin", k.be)]]);
         ans = k.al === 0 ? inner : `${ex(k.al)}\\big(${inner}\\big)`;
       }
       st.push(`Answer: $y = ${ans}$`);
-      return { prompt: `Solve $${odeL(k.b, k.c)} = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`, steps: st };
+      return { prompt: `Solve the differential equation $${odeL(k.b, k.c)} = 0$ subject to the initial conditions $y(0) = ${y0}$, $y'(0) = ${v0}$.`, steps: st };
     } },
     partsol: { lesson: "math-05", name: "Particular solution", make() {
       const b = R(-4, 4); let c; do { c = R(-6, 6); } while (!c);
       const P = (m) => m * m + b * m + c, kind = pick(["const", "exp", "exp", "poly"]);
       if (kind === "const") {
         const K = c * R(-3, 3) || c;
-        return { prompt: `Find a particular solution of $${odeL(b, c)} = ${K}$.`, steps: [
-          `Right side is a constant, so guess $y_p = A$ (then $y_p' = y_p'' = 0$)`, `$${c}A = ${K}$`, `Answer: $y_p = ${frS(fr(K, c))}$`] };
+        return { prompt: `Find a particular solution of the differential equation $${odeL(b, c)} = ${K}$.`, steps: [
+          `The right-hand side is a constant, so guess $y_p = A$, for which $y_p' = y_p'' = 0$.`, `Substituting gives $${c}A = ${K}$.`, `Answer: $y_p = ${frS(fr(K, c))}$`] };
       }
       if (kind === "poly") {
         const pp = pick([-3, -2, -1, 1, 2, 3]), q = R(-3, 3), a1 = c * pp, a0 = c * q + b * pp;
-        return { prompt: `Find a particular solution of $${odeL(b, c)} = ${sumT([[fr(a1), "x"], [fr(a0), ""]])}$.`, steps: [
-          `Guess $y_p = px + q$: $\\ y_p' = p$, $y_p'' = 0$`,
-          `Left side: $${b ? `${b}p + ` : ""}${c}(px + q) = ${c}p\\,x + (${c}q${b ? ` + ${p(b)}p` : ""})$`,
-          `Match $x$: $${c}p = ${a1}$, so $p = ${pp}$`, `Match constants: $${c}q${b ? ` + ${p(b)}\\cdot${p(pp)}` : ""} = ${a0}$, so $q = ${q}$`,
+        return { prompt: `Find a particular solution of the differential equation $${odeL(b, c)} = ${sumT([[fr(a1), "x"], [fr(a0), ""]])}$.`, steps: [
+          `The right-hand side is a linear polynomial, so guess $y_p = px + q$, for which $y_p' = p$ and $y_p'' = 0$.`,
+          `The left side becomes $${b ? `${b}p + ` : ""}${c}(px + q) = ${c}p\\,x + (${c}q${b ? ` + ${p(b)}p` : ""})$.`,
+          `Matching the coefficients of $x$ gives $${c}p = ${a1}$, so $p = ${pp}$.`, `Matching the constant terms gives $${c}q${b ? ` + ${p(b)}\\cdot${p(pp)}` : ""} = ${a0}$, so $q = ${q}$.`,
           `Answer: $y_p = ${sumT([[fr(pp), "x"], [fr(q), ""]])}$`] };
       }
       let k; do { k = pick([-3, -2, -1, 1, 2, 3]); } while (P(k) === 0);
       const K = pick([P(k) * pick([1, 2, -1]), R(1, 6)]);
-      return { prompt: `Find a particular solution of $${odeL(b, c)} = ${K === 1 ? "" : K}${ex(k)}$.`, steps: [
-        `Guess $y_p = Ae^{${k}x}$. Each derivative brings down ${k}.`,
-        `$A\\big(${p(k)}^2 ${b ? `+ ${p(b)}\\cdot${p(k)}` : ""} + ${p(c)}\\big) = ${K}$, i.e. $${P(k)}A = ${K}$ <span class="why">${k} is not a root, so no resonance</span>`,
+      return { prompt: `Find a particular solution of the differential equation $${odeL(b, c)} = ${K === 1 ? "" : K}${ex(k)}$.`, steps: [
+        `Guess $y_p = Ae^{${k}x}$; each derivative brings down a factor ${k}.`,
+        `Substituting gives $A\\big(${p(k)}^2 ${b ? `+ ${p(b)}\\cdot${p(k)}` : ""} + ${p(c)}\\big) = ${K}$, that is, $${P(k)}A = ${K}$. <span class="why">${k} is not a root of the characteristic equation, so there is no resonance</span>`,
         `Answer: $y_p = ${sumT([[fr(K, P(k)), ex(k)]])}$`] };
     } },
     damptype: { lesson: "math-05", name: "Damping type", make() {
       const g = R(1, 4), w2 = pick([g * g, R(1, 30), R(1, 30)]), b = 2 * g;
-      const st = [`Match $\\ddot x + 2\\gamma\\dot x + \\omega_0^2x$: $\\ 2\\gamma = ${b}$, so $\\gamma = ${g}$; $\\ \\omega_0^2 = ${w2}$`, `Compare $\\gamma^2 = ${g * g}$ with $\\omega_0^2 = ${w2}$`];
-      if (g * g < w2) st.push(`$\\gamma^2 &lt; \\omega_0^2$: <b>underdamped</b>. It oscillates at $\\omega = \\sqrt{${w2} - ${g * g}} = ${sqrtF(w2 - g * g)}$ while decaying like $e^{-${g === 1 ? "" : g}t}$`);
-      else if (g * g === w2) st.push(`Equal: <b>critically damped</b>. $x = (A + Bt)e^{-${g === 1 ? "" : g}t}$`);
-      else st.push(`$\\gamma^2 &gt; \\omega_0^2$: <b>overdamped</b>. Roots $m = -${g} \\pm \\sqrt{${g * g} - ${w2}} = -${g} \\pm ${sqrtF(g * g - w2)}$, both negative`);
-      return { prompt: `Is $\\ddot x + ${b}\\dot x + ${w2 === 1 ? "" : w2}x = 0$ under-, critically or overdamped?`, steps: st };
+      const st = [`Comparing with $\\ddot x + 2\\gamma\\dot x + \\omega_0^2x = 0$ gives $2\\gamma = ${b}$, so $\\gamma = ${g}$, and $\\omega_0^2 = ${w2}$.`, `Compare $\\gamma^2 = ${g * g}$ with $\\omega_0^2 = ${w2}$.`];
+      if (g * g < w2) st.push(`Since $\\gamma^2 &lt; \\omega_0^2$, the motion is <b>underdamped</b>. It oscillates at $\\omega = \\sqrt{${w2} - ${g * g}} = ${sqrtF(w2 - g * g)}$ while decaying like $e^{-${g === 1 ? "" : g}t}$.`);
+      else if (g * g === w2) st.push(`Since the two are equal, the motion is <b>critically damped</b>, with $x = (A + Bt)e^{-${g === 1 ? "" : g}t}$.`);
+      else st.push(`Since $\\gamma^2 &gt; \\omega_0^2$, the motion is <b>overdamped</b>. The roots $m = -${g} \\pm \\sqrt{${g * g} - ${w2}} = -${g} \\pm ${sqrtF(g * g - w2)}$ are both negative.`);
+      return { prompt: `An oscillator obeys the equation $\\ddot x + ${b}\\dot x + ${w2 === 1 ? "" : w2}x = 0$. State whether its motion is underdamped, critically damped or overdamped.`, steps: st };
     } },
     euler2: { lesson: "math-05", name: "Euler–Cauchy equation", make() {
       let m1, m2; do { m1 = R(-3, 3); m2 = R(-3, 3); } while (m1 <= m2);
       const a = 1 - (m1 + m2), bb = m1 * m2;
       const lhs = `x^2y''${a ? ` ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}xy'` : ""}${bb ? ` ${bb > 0 ? "+" : "-"} ${Math.abs(bb) === 1 ? "" : Math.abs(bb)}y` : ""}`;
       const xp = (m, L) => (m === 0 ? L : `${L}x${m === 1 ? "" : `^{${m}}`}`);
-      return { prompt: `Solve $${lhs} = 0$ (for $x &gt; 0$).`, steps: [
-        `Try $y = x^m$: $\\ x^2y'' = m(m-1)x^m$, $\\ xy' = mx^m$`,
-        `$m(m - 1)${a ? ` ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}m` : ""}${bb ? ` ${bb > 0 ? "+" : "-"} ${Math.abs(bb)}` : ""} = 0$, i.e. $${charP(a - 1, bb)} = 0$`,
-        `$m = ${m1}$ or $m = ${m2}$ <span class="why">check: sum ${m1 + m2}, product ${m1 * m2}</span>`,
+      return { prompt: `Solve $${lhs} = 0$ for $x &gt; 0$, giving the general solution.`, steps: [
+        `Try $y = x^m$, for which $x^2y'' = m(m-1)x^m$ and $xy' = mx^m$.`,
+        `Substituting gives $m(m - 1)${a ? ` ${a > 0 ? "+" : "-"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}m` : ""}${bb ? ` ${bb > 0 ? "+" : "-"} ${Math.abs(bb)}` : ""} = 0$, that is, $${charP(a - 1, bb)} = 0$.`,
+        `The roots are $m = ${m1}$ and $m = ${m2}$. <span class="why">check: sum ${m1 + m2}, product ${m1 * m2}</span>`,
         `Answer: $y = ${xp(m1, "A")} + ${xp(m2, "B")}$`] };
     } },
     sepode: { lesson: "math-05", name: "Separable equations", make() {
       if (Math.random() < 0.5) {
         const k = pick([-3, -2, -1, 1, 2, 3]), y0 = R(1, 5);
-        return { prompt: `Solve $\\dfrac{dy}{dx} = ${k === 1 ? "" : k === -1 ? "-" : k}y$ with $y(0) = ${y0}$.`, steps: [
-          `Separate: $\\dfrac{dy}{y} = ${k === 1 ? "" : k === -1 ? "-" : k}\\,dx$`, `Integrate: $\\ln y = ${k === 1 ? "" : k === -1 ? "-" : k}x + C$, so $y = A${ex(k)}$`, `$y(0) = A = ${y0}$`,
+        return { prompt: `Solve the differential equation $\\dfrac{dy}{dx} = ${k === 1 ? "" : k === -1 ? "-" : k}y$ with the initial condition $y(0) = ${y0}$.`, steps: [
+          `Separating the variables gives $\\dfrac{dy}{y} = ${k === 1 ? "" : k === -1 ? "-" : k}\\,dx$.`, `Integrating gives $\\ln y = ${k === 1 ? "" : k === -1 ? "-" : k}x + C$, so $y = A${ex(k)}$.`, `The initial condition gives $y(0) = A = ${y0}$.`,
           `Answer: $y = ${sumT([[fr(y0), ex(k)]])}$`] };
       }
       const a = R(1, 3), x0 = R(1, 4), inv = x0 === 1 ? "1" : `\\dfrac{1}{${x0}}`;
-      return { prompt: `$\\dfrac{dx}{dt} = ${a === 1 ? "" : a}x^2$ with $x(0) = ${x0}$. At what time $t$ does $x$ blow up?`, steps: [
-        `Separate: $\\dfrac{dx}{x^2} = ${a}\\,dt$, so $-\\dfrac1x = ${a === 1 ? "" : a}t + C$`,
-        `$t = 0$: $-${inv} = C$`,
-        `$\\dfrac1x = ${inv} - ${a === 1 ? "" : a}t$, which reaches 0 (so $x \\to \\infty$) when $${a === 1 ? "" : a}t = ${inv}$`,
+      return { prompt: `A quantity $x(t)$ obeys $\\dfrac{dx}{dt} = ${a === 1 ? "" : a}x^2$ with the initial condition $x(0) = ${x0}$. At what time $t$ does the solution blow up, that is, become infinite?`, steps: [
+        `Separating the variables gives $\\dfrac{dx}{x^2} = ${a}\\,dt$, so $-\\dfrac1x = ${a === 1 ? "" : a}t + C$.`,
+        `At $t = 0$, this gives $-${inv} = C$.`,
+        `Hence $\\dfrac1x = ${inv} - ${a === 1 ? "" : a}t$, which reaches 0, so that $x \\to \\infty$, when $${a === 1 ? "" : a}t = ${inv}$.`,
         `Answer: $t = ${frS(fr(1, a * x0))}$`] };
     } },
   });
