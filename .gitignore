@@ -2,6 +2,9 @@
 study-hub/library/*.pdf
 study-hub/library/pages/
 
+# Official exam papers (free to download, but not ours to republish)
+jee-papers/
+
 # Personal study records and the private tutor brief
 progress-data.json
 progress.md

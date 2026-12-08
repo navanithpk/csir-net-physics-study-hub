@@ -36,7 +36,7 @@
   <section class="step" data-title="How to use this suite">
     <h2>How to use this suite</h2>
     <div class="idea">Each set matches a Module 0 lesson, at two levels: <br>• <b>JEE Main</b>: one or two ideas, about 2–3 minutes each. <br>• <b>JEE Advanced</b>: several ideas chained together. Take your time; use the hint first.</div>
-    <p>These problems are written for this hub in the style and at the level of JEE Main and Advanced. They are <b>not</b> copied from past papers, so no year is attached to them. Official past papers with answer keys are free on the JEE Advanced website (jeeadv.ac.in); if you add some to the project, they can be tagged and solved like the CSIR bank.</p>
+    <p>Two kinds of problem live here: <br>• <b>Practice sets</b> (Sets 1–4): written for this hub at JEE Main and Advanced level. No year is attached, because they aren't from past papers. <br>• <b>Real past-paper sets</b> (marked 📝 with year, paper and question number): genuine JEE Advanced questions from the official IIT archive (2022–2026), restated in my own words and solved line by line. The official PDFs are in your local <code>jee-papers/</code> folder.</p>
     <p>For each problem: write a full solution on paper, then open the steps one line at a time and compare. $g = 10\ \text{m/s}^2$ throughout.</p>
     <p>Sets so far: friction &amp; inclines (lesson 0.01), torque, equilibrium &amp; pulleys (lesson 0.02). New sets arrive with each lesson.</p>
   </section>
@@ -210,6 +210,39 @@
         <div class="ln">$v = \sqrt{20} \approx 4.5$ m/s. Check by forces: $a = \dfrac{10}{1 + 1} = 5$, and $v^2 = 2\cdot5\cdot2 = 20$ ✓</div>
       </div>
     </div>
+  </section>
+
+  <!-- SET 5 -->
+  <section class="step" data-title="Real JEE Advanced · torque">
+    <h2>Set 5 · Real JEE Advanced questions · torque &amp; net acceleration</h2>
+    <div class="idea">These are real past-paper questions, restated in my own words (read the originals in your local <code>jee-papers/</code> folder). They're the true standard. Expect JEE Advanced to fold torque into rotation and rolling: pure friction and pulley questions barely appear in the 2022–2026 papers.</div>
+    <div class="try"><span class="tagline">📝 JEE Advanced 2025, Paper 2, Q3</span>
+      A uniform rod of length $l$ stands upright, hinged at its bottom end $O$, between two walls. Two identical springs (constant $k$) run horizontally from the walls to the rod. <br>
+      • Arrangement 1: one spring at the rod's midpoint, the other at its top end. Small angular oscillations have frequency $f_1$. <br>
+      • Arrangement 2: both springs at the midpoint. Frequency $f_2$. <br>
+      Ignore gravity. Find $f_1/f_2$. &nbsp; (A) $2$ &nbsp; (B) $\sqrt2$ &nbsp; (C) $\sqrt{5/2}$ &nbsp; (D) $\sqrt{2/5}$
+      <div class="hint">Tilt the rod by a small angle $\theta$. A spring attached at height $d$ stretches by $d\theta$, pushes back with $kd\theta$, and its lever arm about $O$ is $d$.</div>
+      <div class="walk">
+        <div class="ln">One spring at height $d$: torque $= (kd\theta)\cdot d = kd^2\theta$, restoring</div>
+        <div class="ln">Arrangement 1: $k\left(\tfrac l2\right)^2\theta + kl^2\theta = \tfrac54kl^2\theta$</div>
+        <div class="ln">Arrangement 2: $2k\left(\tfrac l2\right)^2\theta = \tfrac12kl^2\theta$</div>
+        <div class="ln">$\tau = I\alpha$ gives $I\ddot\theta = -\kappa\theta$, so $\omega = \sqrt{\kappa/I}$. Same rod, same $I$: it cancels in the ratio.</div>
+        <div class="ln">$\dfrac{f_1}{f_2} = \sqrt{\dfrac{5/4}{1/2}} = \sqrt{\dfrac52}$. <b>(C)</b> (official answer: C ✓)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 JEE Advanced 2022, Paper 1, Q6 (numerical)</span>
+      A solid sphere (1 kg, radius 1 m) rolls without slipping down a fixed $30°$ incline. Two 1 N forces act parallel to the incline, in opposite directions: the down-slope one along a line 0.5 m from the centre on the incline's side, the up-slope one along a line 0.5 m from the centre on the far side. Find the sphere's acceleration down the plane. ($g = 10\ \text{m/s}^2$; for a solid sphere $I = \tfrac25MR^2$, from lesson 0.03; rolling without slipping means $a = \alpha R$, from lesson 0.04.)
+      <div class="hint">The two forces cancel as forces but not as torques: they form a couple. Decide whether it helps or fights the rolling.</div>
+      <div class="walk">
+        <div class="ln">Net force from the pair: $1 - 1 = 0$. Couple: $1\cdot(0.5 + 0.5) = 1$ N·m.</div>
+        <div class="ln">Rolling down turns the sphere one way; both forces turn it the other way (each line is offset towards the side that spins it backwards). So the couple opposes the rolling.</div>
+        <div class="ln">Along the slope: $ma = mg\sin30° - f$, i.e. $a = 5 - f$ (friction $f$ up the slope)</div>
+        <div class="ln">About the centre: $I\alpha = fR - 1$, with $I = 0.4$, $R = 1$, $\alpha = a$: $\ 0.4a = f - 1$, so $f = 0.4a + 1$</div>
+        <div class="ln">$a = 5 - 0.4a - 1$, so $1.4a = 4$ and $a = \dfrac{20}{7} \approx 2.86\ \text{m/s}^2$</div>
+        <div class="ln">Check: without the couple $a = \dfrac{5}{1.4} \approx 3.57$; the couple slows it, as expected. (No official key in the archive file for 2022; this is my working.)</div>
+      </div>
+    </div>
+    <p>More real questions are tagged for the coming lessons: moment of inertia (0.03), rolling (0.04), and capacitors, RC, LCR and LC circuits (0.05–0.08). See <code>question-bank/jee-advanced.md</code>.</p>
   </section>
 
   <!-- SET END -->
