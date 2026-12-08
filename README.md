@@ -1,4 +1,4 @@
-# CSIR-NET Physics Study Hub
+# Physics Study Hub
 
 An offline, self-paced study app for the **CSIR-UGC NET/JRF exam in Physical Sciences**. It's plain HTML, CSS and JavaScript, so it needs no install, no server and no internet.
 
