@@ -29,371 +29,371 @@
 </nav>
 <main>
   <h1>Complex analysis</h1>
-  <p class="meta">Module 1 · Lesson 08 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 1 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ A real integral, solved by walking around a point</h2>
-    <p>Try $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1 + x^4}$ with ordinary calculus. It's painful. With complex analysis it takes four lines: you find one number (a <b>residue</b>) at each of two points and multiply by $2\pi i$.</p>
-    <div class="idea">• Functions of $z = x + iy$ that are "smooth" (<b>analytic</b>) are incredibly rigid. <br>• Their integrals around closed loops depend only on the bad points (<b>singularities</b>) inside. <br>• That turns hard real integrals into simple algebra.</div>
-    <p>🔗 Used in physics for: Green's functions, dispersion relations (Kramers–Kronig), scattering, 2D electrostatics and fluid flow. CSIR asks 1–2 questions on it almost every paper.</p>
+    <h2>A real integral, solved by walking around a point</h2>
+    <p>Try to evaluate $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1 + x^4}$ with ordinary calculus, and it is painful. With complex analysis it takes four lines: you find one number, called a <b>residue</b>, at each of two points, add them, and multiply by $2\pi i$.</p>
+    <div class="idea">• Functions of $z = x + iy$ that are smooth in the complex sense, called <b>analytic</b> functions, are remarkably rigid. <br>• Their integrals around closed loops depend only on the bad points, called <b>singularities</b>, inside the loop. <br>• This turns difficult real integrals into simple algebra.</div>
+    <p>🔗 In physics, complex analysis is used for Green's functions, dispersion relations (Kramers–Kronig), scattering, two-dimensional electrostatics and fluid flow. Almost every CSIR paper contains one or two questions on it.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="Polar form & roots">
     <h2>Step 2 · Complex numbers in polar form</h2>
-    <div class="idea">$$z = x + iy = re^{i\theta},\qquad r = \sqrt{x^2 + y^2},\quad \tan\theta = \frac yx$$ $e^{i\theta} = \cos\theta + i\sin\theta$ (Euler). Multiplying: multiply the $r$'s, add the angles.</div>
-    <div class="example"><span class="tagline">Worked example: $(1 + i)^8$</span>
+    <div class="idea">A complex number can be written as $$z = x + iy = re^{i\theta},\qquad r = \sqrt{x^2 + y^2},\quad \tan\theta = \frac yx,$$ where $e^{i\theta} = \cos\theta + i\sin\theta$ by Euler's formula. To multiply two complex numbers, multiply their moduli $r$ and add their angles.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $(1 + i)^8$</span>
       <div class="walk">
-        <div class="ln">$r = \sqrt{1 + 1} = \sqrt2$, $\ \theta = \pi/4$. So $1 + i = \sqrt2\,e^{i\pi/4}$</div>
-        <div class="ln">$(1 + i)^8 = (\sqrt2)^8\,e^{i\cdot8\pi/4} = 16\,e^{2\pi i}$</div>
-        <div class="ln">$e^{2\pi i} = 1$, so $(1 + i)^8 = 16$</div>
+        <div class="ln">Here $r = \sqrt{1 + 1} = \sqrt2$ and $\theta = \pi/4$, so $1 + i = \sqrt2\,e^{i\pi/4}$.</div>
+        <div class="ln">Hence $(1 + i)^8 = (\sqrt2)^8\,e^{i\cdot8\pi/4} = 16\,e^{2\pi i}$.</div>
+        <div class="ln">Since $e^{2\pi i} = 1$, $(1 + i)^8 = 16$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Roots: the $n$ solutions of $z^n = w$</span>
+    <div class="example"><span class="tagline">Worked example: the $n$ solutions of $z^n = w$</span>
       <div class="walk">
-        <div class="ln">Write $w = Re^{i\phi}$. Then $z = R^{1/n}e^{i(\phi + 2\pi k)/n}$, $\ k = 0, 1, \dots, n-1$</div>
-        <div class="ln">They sit evenly round a circle of radius $R^{1/n}$, spaced by $2\pi/n$</div>
+        <div class="ln">Write $w = Re^{i\phi}$. Then $z = R^{1/n}e^{i(\phi + 2\pi k)/n}$ for $k = 0, 1, \dots, n-1$.</div>
+        <div class="ln">The roots lie evenly spaced on a circle of radius $R^{1/n}$, separated by angles of $2\pi/n$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
       Find the three cube roots of 8.
       <div class="walk">
-        <div class="ln">$8 = 8e^{i0}$, so $z = 2e^{2\pi ik/3}$, $k = 0, 1, 2$</div>
-        <div class="ln">$k = 0$: $2$. $\ k = 1$: $2(\cos120° + i\sin120°) = -1 + i\sqrt3$. $\ k = 2$: $-1 - i\sqrt3$</div>
-        <div class="ln">Check: the three roots add to 0 ✓ (always true for $n \ge 2$)</div>
+        <div class="ln">Since $8 = 8e^{i0}$, the roots are $z = 2e^{2\pi ik/3}$ for $k = 0, 1, 2$.</div>
+        <div class="ln">For $k = 0$ the root is $2$. For $k = 1$ it is $2(\cos120° + i\sin120°) = -1 + i\sqrt3$. For $k = 2$ it is $-1 - i\sqrt3$.</div>
+        <div class="ln">As a check, the three roots add to 0; this is always true of the $n$ roots for $n \ge 2$.</div>
       </div>
     </div>
-    <div class="remember">$z = re^{i\theta}$; multiply → multiply $r$, add $\theta$. $z^n = w$ has $n$ roots, spaced $2\pi/n$ round a circle.</div>
+    <div class="remember">In polar form $z = re^{i\theta}$; multiplication multiplies the moduli and adds the angles. The equation $z^n = w$ has $n$ roots, spaced by $2\pi/n$ around a circle.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Cauchy–Riemann">
-    <h2>Step 3 · Analytic functions: the Cauchy–Riemann equations</h2>
-    <div class="idea">Write $f(z) = u(x, y) + i\,v(x, y)$. $f$ has a derivative (is <b>analytic</b>) exactly when $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$ Then $f'(z) = u_x + i\,v_x$.</div>
-    <p class="meta">Why: $f'$ must come out the same whether you step in the $x$ direction or the $y$ direction. Matching the two gives these two equations.</p>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <h2>Step 3 · Analytic functions and the Cauchy–Riemann equations</h2>
+    <div class="idea">Write $f(z) = u(x, y) + i\,v(x, y)$. The function $f$ has a derivative, that is, it is <b>analytic</b>, exactly when $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}.$$ The derivative is then $f'(z) = u_x + i\,v_x$.</div>
+    <p class="meta">The reason: $f'$ must come out the same whether the small step is taken in the $x$ direction or in the $y$ direction. Matching the two results gives these two equations.</p>
+    <div class="example"><span class="tagline">Worked example: test $f = z^2$ and $f = \bar z$</span>
       <div class="walk">
-        <div class="ln">$f = z^2 = (x + iy)^2 = x^2 - y^2 + 2ixy$. So $u = x^2 - y^2$, $v = 2xy$</div>
-        <div class="ln">$u_x = 2x$, $v_y = 2x$ ✓. $\ u_y = -2y$, $-v_x = -2y$ ✓. Analytic.</div>
-        <div class="ln">$f' = u_x + iv_x = 2x + 2iy = 2z$ ✓</div>
-        <div class="ln">$f = \bar z = x - iy$: $u_x = 1$ but $v_y = -1$ ✗. Not analytic anywhere.</div>
+        <div class="ln">For $f = z^2 = (x + iy)^2 = x^2 - y^2 + 2ixy$, the parts are $u = x^2 - y^2$ and $v = 2xy$.</div>
+        <div class="ln">Then $u_x = 2x = v_y$, and $u_y = -2y = -v_x$, so both equations hold and $f$ is analytic.</div>
+        <div class="ln">Its derivative is $f' = u_x + iv_x = 2x + 2iy = 2z$, as expected.</div>
+        <div class="ln">For $f = \bar z = x - iy$, $u_x = 1$ but $v_y = -1$, so the first equation fails and $f$ is not analytic anywhere.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Where is $f = |z|^2 = x^2 + y^2$ differentiable?
+      At which points is the function $f = |z|^2 = x^2 + y^2$ differentiable, and is it analytic anywhere?
       <div class="walk">
-        <div class="ln">$u = x^2 + y^2$, $v = 0$</div>
-        <div class="ln">$u_x = v_y$: $2x = 0$, so $x = 0$. $\ u_y = -v_x$: $2y = 0$, so $y = 0$</div>
-        <div class="ln">Only at $z = 0$. Being differentiable at a single point isn't enough to be analytic, so $|z|^2$ is analytic <b>nowhere</b>.</div>
+        <div class="ln">The parts are $u = x^2 + y^2$ and $v = 0$.</div>
+        <div class="ln">The equation $u_x = v_y$ gives $2x = 0$, so $x = 0$, and $u_y = -v_x$ gives $2y = 0$, so $y = 0$.</div>
+        <div class="ln">The function is differentiable only at $z = 0$. Being differentiable at a single point is not enough to be analytic, so $|z|^2$ is analytic <b>nowhere</b>.</div>
       </div>
     </div>
-    <div class="remember">Cauchy–Riemann: $u_x = v_y$, $\ u_y = -v_x$. Then $f' = u_x + iv_x$.</div>
+    <div class="remember">The Cauchy–Riemann equations are $u_x = v_y$ and $u_y = -v_x$. When they hold, $f' = u_x + iv_x$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Harmonic functions">
     <h2>Step 4 · Harmonic functions, and finding $v$ from $u$</h2>
-    <div class="idea">If $f = u + iv$ is analytic, both $u$ and $v$ solve Laplace's equation: $$u_{xx} + u_{yy} = 0$$ So a function that is <b>not</b> harmonic cannot be the real part of an analytic function. If $u$ is harmonic, Cauchy–Riemann rebuilds $v$.</div>
-    <div class="example"><span class="tagline">Worked example: $u = x^3 - 3xy^2$</span>
+    <div class="idea">If $f = u + iv$ is analytic, both $u$ and $v$ satisfy Laplace's equation: $$u_{xx} + u_{yy} = 0.$$ A function that is <b>not</b> harmonic therefore cannot be the real part of an analytic function. If $u$ is harmonic, the Cauchy–Riemann equations rebuild $v$.</div>
+    <div class="example"><span class="tagline">Worked example: find the analytic function whose real part is $u = x^3 - 3xy^2$</span>
       <div class="walk">
-        <div class="ln">Harmonic? $u_{xx} = 6x$, $u_{yy} = -6x$. Sum 0 ✓</div>
-        <div class="ln">$v_y = u_x = 3x^2 - 3y^2$. Integrate in $y$: $v = 3x^2y - y^3 + g(x)$</div>
-        <div class="ln">$v_x = 6xy + g'(x)$ must equal $-u_y = -(-6xy) = 6xy$. So $g' = 0$</div>
-        <div class="ln">$v = 3x^2y - y^3$ (plus a constant). Together: $f = z^3$</div>
+        <div class="ln">To check that $u$ is harmonic: $u_{xx} = 6x$ and $u_{yy} = -6x$, whose sum is 0.</div>
+        <div class="ln">The first equation gives $v_y = u_x = 3x^2 - 3y^2$. Integrating with respect to $y$ gives $v = 3x^2y - y^3 + g(x)$.</div>
+        <div class="ln">Then $v_x = 6xy + g'(x)$ must equal $-u_y = -(-6xy) = 6xy$, so $g' = 0$.</div>
+        <div class="ln">Hence $v = 3x^2y - y^3$, up to a constant, and together $f = z^3$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $u = e^x\cos y$. Check it's harmonic and find $v$.
+      Show that $u = e^x\cos y$ is harmonic, and find the corresponding imaginary part $v$ and the analytic function $f$.
       <div class="walk">
-        <div class="ln">$u_{xx} = e^x\cos y$, $u_{yy} = -e^x\cos y$. Sum 0 ✓</div>
-        <div class="ln">$v_y = u_x = e^x\cos y$, so $v = e^x\sin y + g(x)$</div>
-        <div class="ln">$v_x = e^x\sin y + g'$ must equal $-u_y = e^x\sin y$. So $g' = 0$</div>
-        <div class="ln">$v = e^x\sin y$; $\ f = e^x(\cos y + i\sin y) = e^z$</div>
+        <div class="ln">Here $u_{xx} = e^x\cos y$ and $u_{yy} = -e^x\cos y$, whose sum is 0, so $u$ is harmonic.</div>
+        <div class="ln">The first equation gives $v_y = u_x = e^x\cos y$, so $v = e^x\sin y + g(x)$.</div>
+        <div class="ln">Then $v_x = e^x\sin y + g'$ must equal $-u_y = e^x\sin y$, so $g' = 0$.</div>
+        <div class="ln">Hence $v = e^x\sin y$ and $f = e^x(\cos y + i\sin y) = e^z$.</div>
       </div>
     </div>
-    <div class="remember">Real and imaginary parts of an analytic $f$ are harmonic. Find $v$: integrate $v_y = u_x$ in $y$, fix $g(x)$ with $v_x = -u_y$.</div>
+    <div class="remember">The real and imaginary parts of an analytic function are harmonic. To find $v$, integrate $v_y = u_x$ with respect to $y$, then fix $g(x)$ using $v_x = -u_y$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="The z̄ test">
     <h2>Step 5 · A fast test: no $\bar z$ allowed</h2>
-    <div class="idea">Rewrite $f$ using $x = \dfrac{z + \bar z}{2}$ and $y = \dfrac{z - \bar z}{2i}$. <br>$f$ is analytic exactly when $\bar z$ drops out completely (it depends on $z$ alone).</div>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">Rewrite $f$ using $x = \dfrac{z + \bar z}{2}$ and $y = \dfrac{z - \bar z}{2i}$. <br>The function $f$ is analytic exactly when $\bar z$ drops out completely, so that $f$ depends on $z$ alone.</div>
+    <div class="example"><span class="tagline">Worked example: test $x^2 + y^2$ and $e^{-y}(\cos x + i\sin x)$</span>
       <div class="walk">
-        <div class="ln">$x^2 + y^2 = z\bar z$: contains $\bar z$ ✗ (matches step 3)</div>
-        <div class="ln">$e^{-y}(\cos x + i\sin x) = e^{-y}e^{ix} = e^{i(x + iy)} = e^{iz}$ ✓ analytic</div>
+        <div class="ln">The first function is $x^2 + y^2 = z\bar z$, which contains $\bar z$, so it is not analytic, in agreement with step 3.</div>
+        <div class="ln">The second is $e^{-y}(\cos x + i\sin x) = e^{-y}e^{ix} = e^{i(x + iy)} = e^{iz}$, which depends on $z$ alone, so it is analytic.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Is $f = 2xy + i(y^2 - x^2)$ analytic? If so, write it in $z$.
-      <div class="hint">Compare with $z^2 = x^2 - y^2 + 2ixy$, and multiply that by $-i$.</div>
+      Is the function $f = 2xy + i(y^2 - x^2)$ analytic? If it is, write it in terms of $z$.
+      <div class="hint">Compare it with $z^2 = x^2 - y^2 + 2ixy$, multiplied by $-i$.</div>
       <div class="walk">
-        <div class="ln">$-iz^2 = -i(x^2 - y^2) - i\cdot2ixy = -i(x^2 - y^2) + 2xy$</div>
-        <div class="ln">$= 2xy + i(y^2 - x^2)$ ✓. So $f = -iz^2$, analytic.</div>
-        <div class="ln">Double-check with Cauchy–Riemann: $u_x = 2y$, $v_y = 2y$ ✓; $u_y = 2x$, $-v_x = -(-2x) = 2x$ ✓</div>
+        <div class="ln">Multiplying gives $-iz^2 = -i(x^2 - y^2) - i\cdot2ixy = -i(x^2 - y^2) + 2xy$.</div>
+        <div class="ln">This equals $2xy + i(y^2 - x^2)$, so $f = -iz^2$, which is analytic.</div>
+        <div class="ln">As a check with the Cauchy–Riemann equations: $u_x = 2y = v_y$, and $u_y = 2x = -v_x$, since $-v_x = -(-2x) = 2x$.</div>
       </div>
     </div>
-    <div class="remember">Analytic ⇔ $f$ can be written with $z$ alone, no $\bar z$ (so $|z|$, $\bar z$, $\mathrm{Re}\,z$ alone are not analytic).</div>
+    <div class="remember">A function is analytic exactly when it can be written in terms of $z$ alone, without $\bar z$. For this reason $|z|$, $\bar z$ and $\mathrm{Re}\,z$ on their own are not analytic.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Contour integrals">
-    <h2>Step 6 · Loop integrals: the one that isn't zero</h2>
-    <div class="idea">Around a circle centred at $a$: $$\oint (z - a)^n\,dz = \begin{cases}2\pi i & n = -1\\ 0 & \text{any other integer } n\end{cases}$$ <b>Cauchy's theorem</b>: if $f$ is analytic everywhere inside and on a loop, $\oint f\,dz = 0$.</div>
-    <div class="example"><span class="tagline">Worked derivation</span>
+    <h2>Step 6 · Loop integrals: the one power that does not give zero</h2>
+    <div class="idea">Around a circle centred at $a$, $$\oint (z - a)^n\,dz = \begin{cases}2\pi i & \text{if } n = -1,\\ 0 & \text{for any other integer } n.\end{cases}$$ <b>Cauchy's theorem</b>: if $f$ is analytic everywhere inside and on a closed loop, then $\oint f\,dz = 0$.</div>
+    <div class="example"><span class="tagline">Worked derivation of the loop integral</span>
       <div class="walk">
-        <div class="ln">On the circle: $z = a + Re^{i\theta}$, $\ dz = iRe^{i\theta}d\theta$</div>
-        <div class="ln">$\oint(z - a)^ndz = \displaystyle\int_0^{2\pi}R^ne^{in\theta}\cdot iRe^{i\theta}d\theta = iR^{n+1}\int_0^{2\pi}e^{i(n+1)\theta}d\theta$</div>
-        <div class="ln">If $n + 1 \ne 0$: $e^{i(n+1)\theta}$ goes round whole circles and integrates to 0</div>
-        <div class="ln">If $n = -1$: $iR^0\displaystyle\int_0^{2\pi}1\,d\theta = 2\pi i$ ✓</div>
+        <div class="ln">On the circle, $z = a + Re^{i\theta}$ and $dz = iRe^{i\theta}d\theta$.</div>
+        <div class="ln">Hence $\oint(z - a)^ndz = \displaystyle\int_0^{2\pi}R^ne^{in\theta}\cdot iRe^{i\theta}d\theta = iR^{n+1}\int_0^{2\pi}e^{i(n+1)\theta}d\theta$.</div>
+        <div class="ln">If $n + 1 \ne 0$, the factor $e^{i(n+1)\theta}$ goes round a whole number of circles and integrates to 0.</div>
+        <div class="ln">If $n = -1$, the integral is $iR^0\displaystyle\int_0^{2\pi}1\,d\theta = 2\pi i$, as stated.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\oint_{|z| = 1}\left(z^2 + 3z + \dfrac1z + \dfrac{2}{z^2}\right)dz$ &nbsp; (b) $\oint_{|z| = 2}e^z\,dz$
+      Evaluate (a) $\oint_{|z| = 1}\left(z^2 + 3z + \dfrac1z + \dfrac{2}{z^2}\right)dz$ and (b) $\oint_{|z| = 2}e^z\,dz$, with both circles traversed anticlockwise.
       <div class="walk">
-        <div class="ln">(a) Only the $1/z$ term survives: $2\pi i\cdot1 = 2\pi i$</div>
-        <div class="ln">(b) $e^z$ is analytic everywhere: 0</div>
+        <div class="ln">(a) Only the term $1/z$ survives, so the integral is $2\pi i\cdot1 = 2\pi i$.</div>
+        <div class="ln">(b) Since $e^z$ is analytic everywhere, the integral is 0.</div>
       </div>
     </div>
-    <div class="remember">$\oint(z - a)^n dz = 2\pi i$ only for $n = -1$, else 0. Analytic inside the loop → $\oint f = 0$.</div>
+    <div class="remember">$\oint(z - a)^n dz = 2\pi i$ for $n = -1$ and 0 for every other integer $n$. If $f$ is analytic inside the loop, $\oint f\,dz = 0$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Cauchy's integral formula">
     <h2>Step 7 · Cauchy's integral formula</h2>
-    <div class="idea">If $f$ is analytic inside the loop and $a$ is inside: $$\oint\frac{f(z)}{z - a}dz = 2\pi i\,f(a),\qquad \oint\frac{f(z)}{(z - a)^{n+1}}dz = \frac{2\pi i}{n!}f^{(n)}(a)$$</div>
-    <p class="meta">Why: Taylor-expand $f$ about $a$. Dividing by $(z - a)^{n+1}$, only the $f^{(n)}(a)(z - a)^n/n!$ term becomes a $1/(z - a)$, and step 6 says only that term survives.</p>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">If $f$ is analytic inside the loop and the point $a$ lies inside it, then $$\oint\frac{f(z)}{z - a}dz = 2\pi i\,f(a),\qquad \oint\frac{f(z)}{(z - a)^{n+1}}dz = \frac{2\pi i}{n!}f^{(n)}(a).$$</div>
+    <p class="meta">The reason: expand $f$ as a Taylor series about $a$. After dividing by $(z - a)^{n+1}$, only the term $f^{(n)}(a)(z - a)^n/n!$ becomes a multiple of $1/(z - a)$, and by step 6 only that term survives.</p>
+    <div class="example"><span class="tagline">Worked example: evaluate $\oint_{|z| = 2}\dfrac{e^z}{z - 1}dz$ and $\oint_{|z| = 1}\dfrac{\cos z}{z^3}dz$</span>
       <div class="walk">
-        <div class="ln">$\oint_{|z| = 2}\dfrac{e^z}{z - 1}dz$: $a = 1$ is inside, $f = e^z$. Answer $2\pi i\,e$</div>
-        <div class="ln">$\oint_{|z| = 1}\dfrac{\cos z}{z^3}dz$: $n = 2$, $a = 0$, $f'' = -\cos z$, so $f''(0) = -1$</div>
-        <div class="ln">$\dfrac{2\pi i}{2!}\cdot(-1) = -\pi i$</div>
+        <div class="ln">In the first integral, $a = 1$ lies inside the circle and $f = e^z$, so the integral is $2\pi i\,e$.</div>
+        <div class="ln">In the second, $n = 2$ and $a = 0$. Since $f'' = -\cos z$, $f''(0) = -1$.</div>
+        <div class="ln">The integral is therefore $\dfrac{2\pi i}{2!}\cdot(-1) = -\pi i$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\oint_{|z| = 3}\dfrac{z^2}{z - 2}dz$ &nbsp; (b) $\oint_{|z| = 1}\dfrac{e^{2z}}{z^2}dz$ &nbsp; (c) $\oint_{|z| = 1}\dfrac{z^2}{z - 2}dz$
+      Evaluate the following integrals around anticlockwise circles: (a) $\oint_{|z| = 3}\dfrac{z^2}{z - 2}dz$, (b) $\oint_{|z| = 1}\dfrac{e^{2z}}{z^2}dz$ and (c) $\oint_{|z| = 1}\dfrac{z^2}{z - 2}dz$.
       <div class="walk">
-        <div class="ln">(a) $2\pi i\cdot2^2 = 8\pi i$</div>
-        <div class="ln">(b) $n = 1$: $\dfrac{2\pi i}{1!}f'(0)$ with $f' = 2e^{2z}$, so $2\pi i\cdot2 = 4\pi i$</div>
-        <div class="ln">(c) $z = 2$ is <b>outside</b> $|z| = 1$: the integrand is analytic inside, so 0</div>
+        <div class="ln">(a) The point 2 lies inside, so the integral is $2\pi i\cdot2^2 = 8\pi i$.</div>
+        <div class="ln">(b) Here $n = 1$, so the integral is $\dfrac{2\pi i}{1!}f'(0)$ with $f' = 2e^{2z}$, giving $2\pi i\cdot2 = 4\pi i$.</div>
+        <div class="ln">(c) The point $z = 2$ lies <b>outside</b> $|z| = 1$, so the integrand is analytic inside and the integral is 0.</div>
       </div>
     </div>
-    <div class="remember">$\oint\frac{f}{(z-a)^{n+1}}dz = \frac{2\pi i}{n!}f^{(n)}(a)$ if $a$ is inside; 0 if $a$ is outside.</div>
+    <div class="remember">$\oint\frac{f}{(z-a)^{n+1}}dz = \frac{2\pi i}{n!}f^{(n)}(a)$ if $a$ lies inside the loop, and 0 if $a$ lies outside.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Laurent series & singularities">
     <h2>Step 8 · Laurent series and the three kinds of singularity</h2>
-    <div class="idea">Near a bad point $a$, expand with negative powers too: $$f(z) = \dots + \frac{a_{-2}}{(z - a)^2} + \frac{a_{-1}}{z - a} + a_0 + a_1(z - a) + \dots$$ The coefficient $a_{-1}$ is the <b>residue</b>. <br>• No negative powers: <b>removable</b>. <br>• Lowest power $(z - a)^{-m}$: <b>pole of order $m$</b>. <br>• Infinitely many negative powers: <b>essential</b>.</div>
-    <div class="example"><span class="tagline">Worked example: $\dfrac{\sin z}{z^4}$ at $z = 0$</span>
+    <div class="idea">Near a singular point $a$, expand the function including negative powers: $$f(z) = \dots + \frac{a_{-2}}{(z - a)^2} + \frac{a_{-1}}{z - a} + a_0 + a_1(z - a) + \dots$$ The coefficient $a_{-1}$ is the <b>residue</b>. <br>• If there are no negative powers, the singularity is <b>removable</b>. <br>• If the lowest power is $(z - a)^{-m}$, it is a <b>pole of order $m$</b>. <br>• If there are infinitely many negative powers, it is an <b>essential singularity</b>.</div>
+    <div class="example"><span class="tagline">Worked example: classify the singularity of $\dfrac{\sin z}{z^4}$ at $z = 0$, and find its residue</span>
       <div class="walk">
-        <div class="ln">$\sin z = z - \dfrac{z^3}{6} + \dfrac{z^5}{120} - \dots$</div>
-        <div class="ln">Divide by $z^4$: $\ \dfrac{1}{z^3} - \dfrac{1}{6z} + \dfrac{z}{120} - \dots$</div>
-        <div class="ln">Lowest power $z^{-3}$: pole of order 3. Coefficient of $1/z$: residue $= -\tfrac16$</div>
+        <div class="ln">The series is $\sin z = z - \dfrac{z^3}{6} + \dfrac{z^5}{120} - \dots$.</div>
+        <div class="ln">Dividing by $z^4$ gives $\dfrac{1}{z^3} - \dfrac{1}{6z} + \dfrac{z}{120} - \dots$.</div>
+        <div class="ln">The lowest power is $z^{-3}$, so the point is a pole of order 3. The coefficient of $1/z$ gives the residue, $-\tfrac16$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: type and residue at $z = 0$</span>
-      (a) $\dfrac{e^z}{z^2}$ &nbsp; (b) $\dfrac{1 - \cos z}{z^2}$ &nbsp; (c) $e^{1/z}$
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For each function, state the type of singularity at $z = 0$ and find the residue there: (a) $\dfrac{e^z}{z^2}$, (b) $\dfrac{1 - \cos z}{z^2}$ and (c) $e^{1/z}$.
       <div class="walk">
-        <div class="ln">(a) $\dfrac{1 + z + z^2/2 + \dots}{z^2} = \dfrac{1}{z^2} + \dfrac1z + \dfrac12 + \dots$: pole of order 2, residue 1</div>
-        <div class="ln">(b) $\dfrac{z^2/2 - z^4/24 + \dots}{z^2} = \dfrac12 - \dfrac{z^2}{24} + \dots$: removable, residue 0</div>
-        <div class="ln">(c) $1 + \dfrac1z + \dfrac{1}{2z^2} + \dfrac{1}{6z^3} + \dots$: essential, residue 1</div>
+        <div class="ln">(a) $\dfrac{1 + z + z^2/2 + \dots}{z^2} = \dfrac{1}{z^2} + \dfrac1z + \dfrac12 + \dots$, so it is a pole of order 2 with residue 1.</div>
+        <div class="ln">(b) $\dfrac{z^2/2 - z^4/24 + \dots}{z^2} = \dfrac12 - \dfrac{z^2}{24} + \dots$, so the singularity is removable and the residue is 0.</div>
+        <div class="ln">(c) $e^{1/z} = 1 + \dfrac1z + \dfrac{1}{2z^2} + \dfrac{1}{6z^3} + \dots$, so it is an essential singularity with residue 1.</div>
       </div>
     </div>
-    <div class="remember">Residue = coefficient of $1/(z - a)$ in the Laurent series. Lowest power $-m$ → pole of order $m$; endless negative powers → essential.</div>
+    <div class="remember">The residue is the coefficient of $1/(z - a)$ in the Laurent series. If the lowest power is $-m$, the point is a pole of order $m$; infinitely many negative powers mean an essential singularity.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Laurent series in a ring">
     <h2>Step 9 · Laurent series in a ring: which way to expand</h2>
-    <div class="idea">Everything comes from one series: $\dfrac{1}{1 - w} = 1 + w + w^2 + \dots$, valid only when $|w| &lt; 1$. <br>For each factor, pick $w$ so that $|w| &lt; 1$ in the region you're told.</div>
-    <div class="example"><span class="tagline">Worked example: $\dfrac{1}{(z - 1)(z - 2)}$ in the ring $1 &lt; |z| &lt; 2$</span>
+    <div class="idea">Everything comes from one series, $\dfrac{1}{1 - w} = 1 + w + w^2 + \dots$, which is valid only when $|w| &lt; 1$. <br>For each factor, choose $w$ so that $|w| &lt; 1$ in the region you are given.</div>
+    <div class="example"><span class="tagline">Worked example: expand $\dfrac{1}{(z - 1)(z - 2)}$ in the ring $1 &lt; |z| &lt; 2$</span>
       <div class="walk">
-        <div class="ln">Partial fractions: $\dfrac{1}{z - 2} - \dfrac{1}{z - 1}$ <span class="why">check: $\frac{(z-1) - (z-2)}{(z-1)(z-2)} = \frac{1}{(z-1)(z-2)}$</span></div>
-        <div class="ln">$|z| &lt; 2$, so use $w = z/2$: $\ \dfrac{1}{z - 2} = -\dfrac12\cdot\dfrac{1}{1 - z/2} = -\dfrac12 - \dfrac z4 - \dfrac{z^2}{8} - \dots$</div>
-        <div class="ln">$|z| &gt; 1$, so use $w = 1/z$: $\ -\dfrac{1}{z - 1} = -\dfrac1z\cdot\dfrac{1}{1 - 1/z} = -\dfrac1z - \dfrac{1}{z^2} - \dfrac{1}{z^3} - \dots$</div>
-        <div class="ln">Together: $\ \dots - \dfrac{1}{z^2} - \dfrac1z - \dfrac12 - \dfrac z4 - \dfrac{z^2}{8} - \dots$</div>
-        <div class="ln">📝 This is 2012 Part B Q23. The book's printed options are garbled, so practise the method, not the options.</div>
+        <div class="ln">Partial fractions give $\dfrac{1}{z - 2} - \dfrac{1}{z - 1}$. <span class="why">check: $\frac{(z-1) - (z-2)}{(z-1)(z-2)} = \frac{1}{(z-1)(z-2)}$</span></div>
+        <div class="ln">Since $|z| &lt; 2$, use $w = z/2$: $\dfrac{1}{z - 2} = -\dfrac12\cdot\dfrac{1}{1 - z/2} = -\dfrac12 - \dfrac z4 - \dfrac{z^2}{8} - \dots$.</div>
+        <div class="ln">Since $|z| &gt; 1$, use $w = 1/z$: $-\dfrac{1}{z - 1} = -\dfrac1z\cdot\dfrac{1}{1 - 1/z} = -\dfrac1z - \dfrac{1}{z^2} - \dfrac{1}{z^3} - \dots$.</div>
+        <div class="ln">Together, the series is $\dots - \dfrac{1}{z^2} - \dfrac1z - \dfrac12 - \dfrac z4 - \dfrac{z^2}{8} - \dots$.</div>
+        <div class="ln">📝 This is 2012, Part B, Q23. The book's printed options are garbled, so practise the method rather than the options.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Same function, but in the disc $|z| &lt; 1$. Give the first three terms.
+      Expand the same function in the disc $|z| &lt; 1$, giving the first three terms.
       <div class="walk">
-        <div class="ln">Now $|z| &lt; 1$ too, so $-\dfrac{1}{z - 1} = \dfrac{1}{1 - z} = 1 + z + z^2 + \dots$</div>
-        <div class="ln">Add $-\dfrac12 - \dfrac z4 - \dfrac{z^2}{8}$: $\ \dfrac12 + \dfrac34z + \dfrac78z^2 + \dots$</div>
-        <div class="ln">Check: $f(0) = \dfrac{1}{(-1)(-2)} = \dfrac12$ ✓. No negative powers: inside $|z| &lt; 1$ there's no singularity.</div>
+        <div class="ln">Now $|z| &lt; 1$ as well, so $-\dfrac{1}{z - 1} = \dfrac{1}{1 - z} = 1 + z + z^2 + \dots$.</div>
+        <div class="ln">Adding $-\dfrac12 - \dfrac z4 - \dfrac{z^2}{8}$ gives $\dfrac12 + \dfrac34z + \dfrac78z^2 + \dots$.</div>
+        <div class="ln">As a check, $f(0) = \dfrac{1}{(-1)(-2)} = \dfrac12$. There are no negative powers, because the function has no singularity inside $|z| &lt; 1$.</div>
       </div>
     </div>
-    <div class="remember">Laurent in a region: use $\frac{1}{1-w}$ with $w = z/a$ where $|z| &lt; |a|$ and $w = a/z$ where $|z| &gt; |a|$.</div>
+    <div class="remember">To expand in a given region, use $\frac{1}{1-w}$ with $w = z/a$ where $|z| &lt; |a|$, and with $w = a/z$ where $|z| &gt; |a|$.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Finding residues">
     <h2>Step 10 · Finding residues without the whole series</h2>
     <div class="box key"><span class="label">Three formulas</span>
-      Simple pole: $\ \mathrm{Res}_{a} = \lim_{z\to a}(z - a)f(z)$ (the cover-up rule from lesson 07) <br>
-      $f = \dfrac{g}{h}$ with $h(a) = 0$, $h'(a) \ne 0$: $\ \mathrm{Res}_a = \dfrac{g(a)}{h'(a)}$ <br>
-      Pole of order $m$: $\ \mathrm{Res}_a = \dfrac{1}{(m-1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\big[(z - a)^mf(z)\big]$
+      At a simple pole: $\mathrm{Res}_{a} = \lim_{z\to a}(z - a)f(z)$, which is the cover-up rule of lesson 1.07. <br>
+      For $f = \dfrac{g}{h}$ with $h(a) = 0$ and $h'(a) \ne 0$: $\mathrm{Res}_a = \dfrac{g(a)}{h'(a)}$. <br>
+      At a pole of order $m$: $\mathrm{Res}_a = \dfrac{1}{(m-1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\big[(z - a)^mf(z)\big]$.
     </div>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="example"><span class="tagline">Worked example: the residues of $\dfrac{1}{z^2 + 1}$ at $z = i$ and of $\dfrac{e^z}{(z - 1)^2}$ at $z = 1$</span>
       <div class="walk">
-        <div class="ln">$\dfrac{1}{z^2 + 1}$ at $z = i$: $g = 1$, $h' = 2z$. $\ \mathrm{Res} = \dfrac{1}{2i} = -\dfrac i2$</div>
-        <div class="ln">$\dfrac{e^z}{(z - 1)^2}$ at $z = 1$ (order 2): $(z - 1)^2f = e^z$; one derivative: $e^z$; at $z = 1$: $\mathrm{Res} = e$</div>
+        <div class="ln">For $\dfrac{1}{z^2 + 1}$ at $z = i$: $g = 1$ and $h' = 2z$, so $\mathrm{Res} = \dfrac{1}{2i} = -\dfrac i2$.</div>
+        <div class="ln">For $\dfrac{e^z}{(z - 1)^2}$, the pole at $z = 1$ has order 2. Then $(z - 1)^2f = e^z$, its first derivative is $e^z$, and at $z = 1$ this gives $\mathrm{Res} = e$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\dfrac{z}{z^2 - 4}$ at $z = 2$. &nbsp; (b) $\dfrac{1}{z^2(z - 1)}$ at $z = 0$ and at $z = 1$.
+      Find (a) the residue of $\dfrac{z}{z^2 - 4}$ at $z = 2$, and (b) the residues of $\dfrac{1}{z^2(z - 1)}$ at $z = 0$ and at $z = 1$.
       <div class="walk">
-        <div class="ln">(a) $\dfrac{g}{h'} = \dfrac{2}{2\cdot2} = \dfrac12$</div>
-        <div class="ln">(b) $z = 0$, order 2: $z^2f = \dfrac{1}{z - 1}$; derivative $-\dfrac{1}{(z - 1)^2}$; at 0: $-1$</div>
-        <div class="ln">(b) $z = 1$, simple: cover up $(z - 1)$: $\dfrac{1}{1^2} = 1$</div>
-        <div class="ln">The two residues add to 0. (A big circle around both gives 0, because $f \sim 1/z^3$ far away.)</div>
+        <div class="ln">(a) The formula $g/h'$ gives $\dfrac{2}{2\cdot2} = \dfrac12$.</div>
+        <div class="ln">(b) At $z = 0$ the pole has order 2. Then $z^2f = \dfrac{1}{z - 1}$, whose derivative is $-\dfrac{1}{(z - 1)^2}$; at $z = 0$ this is $-1$.</div>
+        <div class="ln">(b) At $z = 1$ the pole is simple. Covering up $(z - 1)$ gives $\dfrac{1}{1^2} = 1$.</div>
+        <div class="ln">The two residues add to 0. This is expected: a large circle around both poles gives 0, because $f$ behaves like $1/z^3$ far away.</div>
       </div>
     </div>
-    <div class="remember">Residue at a simple pole of $g/h$: $g(a)/h'(a)$. Order $m$: $\frac{1}{(m-1)!}\frac{d^{m-1}}{dz^{m-1}}[(z-a)^mf]$ at $a$.</div>
+    <div class="remember">At a simple pole of $g/h$, the residue is $g(a)/h'(a)$. At a pole of order $m$, it is $\frac{1}{(m-1)!}\frac{d^{m-1}}{dz^{m-1}}[(z-a)^mf]$ evaluated at $a$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Residue theorem">
     <h2>Step 11 · The residue theorem</h2>
-    <div class="idea">$$\oint_C f\,dz = 2\pi i\sum\big(\text{residues of the poles inside } C\big)$$ Anticlockwise. Poles outside $C$ don't count. Step 1 is always: <b>which poles are inside?</b></div>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">For a closed contour $C$ traversed anticlockwise, $$\oint_C f\,dz = 2\pi i\sum\big(\text{residues of the poles inside } C\big).$$ Poles outside $C$ do not count, so the first step is always to decide <b>which poles lie inside</b>.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\oint_{|z| = 2}\dfrac{dz}{z(z - 3)}$ and $\oint_{|z| = 2}\dfrac{e^z}{z^2 + 1}dz$</span>
       <div class="walk">
-        <div class="ln">$\oint_{|z| = 2}\dfrac{dz}{z(z - 3)}$: poles 0 (inside) and 3 (outside)</div>
-        <div class="ln">Residue at 0: cover up $z$: $\dfrac{1}{0 - 3} = -\dfrac13$. Answer $-\dfrac{2\pi i}{3}$</div>
-        <div class="ln">$\oint_{|z| = 2}\dfrac{e^z}{z^2 + 1}dz$: poles $\pm i$, both inside ($|\pm i| = 1 &lt; 2$)</div>
-        <div class="ln">$\mathrm{Res}_{i} = \dfrac{e^i}{2i}$, $\ \mathrm{Res}_{-i} = \dfrac{e^{-i}}{-2i}$. Sum $= \dfrac{e^i - e^{-i}}{2i} = \sin1$</div>
-        <div class="ln">Answer $2\pi i\sin1$</div>
+        <div class="ln">In the first integral, the poles are at 0, which lies inside, and at 3, which lies outside.</div>
+        <div class="ln">The residue at 0 is found by covering up $z$: $\dfrac{1}{0 - 3} = -\dfrac13$. The integral is therefore $-\dfrac{2\pi i}{3}$.</div>
+        <div class="ln">In the second integral, the poles are at $\pm i$, and both lie inside, since $|\pm i| = 1 &lt; 2$.</div>
+        <div class="ln">The residues are $\mathrm{Res}_{i} = \dfrac{e^i}{2i}$ and $\mathrm{Res}_{-i} = \dfrac{e^{-i}}{-2i}$, whose sum is $\dfrac{e^i - e^{-i}}{2i} = \sin1$.</div>
+        <div class="ln">The integral is therefore $2\pi i\sin1$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\oint_{|z| = 2}\dfrac{dz}{z^2 + 1}$ &nbsp; (b) $\oint_{|z| = 1/2}\dfrac{dz}{z^2 + 1}$
+      Evaluate (a) $\oint_{|z| = 2}\dfrac{dz}{z^2 + 1}$ and (b) $\oint_{|z| = 1/2}\dfrac{dz}{z^2 + 1}$, with both circles traversed anticlockwise.
       <div class="walk">
-        <div class="ln">(a) Both $\pm i$ inside: $\dfrac{1}{2i} + \dfrac{1}{-2i} = 0$. Answer 0</div>
-        <div class="ln">(b) Neither pole inside $|z| = \tfrac12$: answer 0 (by Cauchy's theorem)</div>
+        <div class="ln">(a) Both poles $\pm i$ lie inside, and their residues add to $\dfrac{1}{2i} + \dfrac{1}{-2i} = 0$, so the integral is 0.</div>
+        <div class="ln">(b) Neither pole lies inside $|z| = \tfrac12$, so the integral is 0 by Cauchy's theorem.</div>
       </div>
     </div>
-    <div class="remember">$\oint f\,dz = 2\pi i\,\Sigma$ (residues inside). First mark which poles lie inside the contour.</div>
+    <div class="remember">The residue theorem states $\oint f\,dz = 2\pi i\times$(the sum of the residues inside). First decide which poles lie inside the contour.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Real integrals by residues">
     <h2>Step 12 · Real integrals from $-\infty$ to $\infty$</h2>
-    <div class="idea">Close the real line with a big semicircle in the <b>upper</b> half plane. If the bottom's degree is at least the top's + 2, the arc gives 0, so $$\int_{-\infty}^{\infty}f(x)\,dx = 2\pi i\sum\big(\text{residues in the upper half plane}\big)$$ For $\cos kx$ ($k &gt; 0$): use $e^{ikz}$ and take the real part.</div>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">Close the real line with a large semicircle in the <b>upper</b> half plane. If the degree of the denominator exceeds that of the numerator by at least 2, the arc contributes 0, so $$\int_{-\infty}^{\infty}f(x)\,dx = 2\pi i\sum\big(\text{residues in the upper half plane}\big).$$ For an integrand containing $\cos kx$ with $k &gt; 0$, use $e^{ikz}$ and take the real part.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1 + x^2}$ and $\displaystyle\int_{-\infty}^{\infty}\frac{\cos kx}{x^2 + a^2}dx$</span>
       <div class="walk">
-        <div class="ln">$\displaystyle\int\frac{dx}{1 + x^2}$: upper pole $i$, residue $\dfrac{1}{2i}$. Answer $2\pi i\cdot\dfrac{1}{2i} = \pi$ ✓ (matches $[\tan^{-1}x]_{-\infty}^{\infty}$)</div>
-        <div class="ln">$\displaystyle\int\frac{\cos kx}{x^2 + a^2}dx$: use $\dfrac{e^{ikz}}{z^2 + a^2}$, upper pole $ia$</div>
-        <div class="ln">Residue: $\dfrac{e^{ik(ia)}}{2ia} = \dfrac{e^{-ka}}{2ia}$. Times $2\pi i$: $\ \dfrac{\pi e^{-ka}}{a}$ (already real)</div>
+        <div class="ln">For the first integral, the pole in the upper half plane is $i$, with residue $\dfrac{1}{2i}$. The integral is $2\pi i\cdot\dfrac{1}{2i} = \pi$, which agrees with $[\tan^{-1}x]_{-\infty}^{\infty}$.</div>
+        <div class="ln">For the second integral, use $\dfrac{e^{ikz}}{z^2 + a^2}$, whose pole in the upper half plane is $ia$.</div>
+        <div class="ln">The residue is $\dfrac{e^{ik(ia)}}{2ia} = \dfrac{e^{-ka}}{2ia}$. Multiplying by $2\pi i$ gives $\dfrac{\pi e^{-ka}}{a}$, which is already real.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2 + 4}$ &nbsp; (b) $\displaystyle\int_{-\infty}^{\infty}\frac{\cos x}{x^2 + 1}dx$ &nbsp; (c) $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{(x^2 + 1)^2}$
+      Evaluate (a) $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2 + 4}$, (b) $\displaystyle\int_{-\infty}^{\infty}\frac{\cos x}{x^2 + 1}dx$ and (c) $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{(x^2 + 1)^2}$.
       <div class="walk">
-        <div class="ln">(a) Pole $2i$: residue $\dfrac{1}{2\cdot2i} = \dfrac{1}{4i}$. $\ 2\pi i\cdot\dfrac{1}{4i} = \dfrac\pi2$</div>
-        <div class="ln">(b) $k = 1$, $a = 1$: $\dfrac{\pi}{e}$</div>
-        <div class="ln">(c) Order-2 pole at $i$: $(z - i)^2f = (z + i)^{-2}$; derivative $-2(z + i)^{-3}$; at $i$: $\dfrac{-2}{(2i)^3} = \dfrac{-2}{-8i} = \dfrac{1}{4i}$</div>
-        <div class="ln">(c) $2\pi i\cdot\dfrac{1}{4i} = \dfrac\pi2$</div>
+        <div class="ln">(a) The pole at $2i$ has residue $\dfrac{1}{2\cdot2i} = \dfrac{1}{4i}$, so the integral is $2\pi i\cdot\dfrac{1}{4i} = \dfrac\pi2$.</div>
+        <div class="ln">(b) With $k = 1$ and $a = 1$, the integral is $\dfrac{\pi}{e}$.</div>
+        <div class="ln">(c) The pole at $i$ has order 2. Then $(z - i)^2f = (z + i)^{-2}$, whose derivative is $-2(z + i)^{-3}$; at $z = i$ this is $\dfrac{-2}{(2i)^3} = \dfrac{-2}{-8i} = \dfrac{1}{4i}$.</div>
+        <div class="ln">(c) The integral is therefore $2\pi i\cdot\dfrac{1}{4i} = \dfrac\pi2$.</div>
       </div>
     </div>
-    <div class="remember">$\int_{-\infty}^{\infty}f\,dx = 2\pi i\,\Sigma$ (upper-half-plane residues). $\int\frac{\cos kx}{x^2+a^2} = \frac{\pi e^{-ka}}{a}$.</div>
+    <div class="remember">$\int_{-\infty}^{\infty}f\,dx = 2\pi i\times$(the sum of the residues in the upper half plane), and $\int_{-\infty}^{\infty}\frac{\cos kx}{x^2+a^2}dx = \frac{\pi e^{-ka}}{a}$.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Trig integrals">
     <h2>Step 13 · Integrals over $0 \le \theta \le 2\pi$</h2>
-    <div class="idea">Put $z = e^{i\theta}$: the interval becomes the unit circle. $$\cos\theta = \frac12\left(z + \frac1z\right),\quad \sin\theta = \frac{1}{2i}\left(z - \frac1z\right),\quad d\theta = \frac{dz}{iz}$$ Result worth memorising: $\displaystyle\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$ $(a &gt; |b|)$.</div>
-    <div class="example"><span class="tagline">Worked example: $\displaystyle\int_0^{2\pi}\frac{d\theta}{5 + 4\cos\theta}$</span>
+    <div class="idea">Put $z = e^{i\theta}$, so that the interval becomes the unit circle, with $$\cos\theta = \frac12\left(z + \frac1z\right),\quad \sin\theta = \frac{1}{2i}\left(z - \frac1z\right),\quad d\theta = \frac{dz}{iz}.$$ A result worth memorising: $\displaystyle\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$ for $a &gt; |b|$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\displaystyle\int_0^{2\pi}\frac{d\theta}{5 + 4\cos\theta}$</span>
       <div class="walk">
-        <div class="ln">$5 + 4\cos\theta = 5 + 2\left(z + \dfrac1z\right) = \dfrac{2z^2 + 5z + 2}{z}$</div>
-        <div class="ln">Integrand: $\dfrac{z}{2z^2 + 5z + 2}\cdot\dfrac{dz}{iz} = \dfrac{1}{i}\cdot\dfrac{dz}{(2z + 1)(z + 2)}$</div>
-        <div class="ln">Poles $z = -\tfrac12$ (inside the unit circle) and $z = -2$ (outside)</div>
-        <div class="ln">Residue at $-\tfrac12$: $\dfrac{1}{2(z + 2)}$ at $z = -\tfrac12$: $\dfrac{1}{2\cdot1.5} = \dfrac13$</div>
-        <div class="ln">$2\pi i\cdot\dfrac1i\cdot\dfrac13 = \dfrac{2\pi}{3}$. Formula: $\dfrac{2\pi}{\sqrt{25 - 16}} = \dfrac{2\pi}{3}$ ✓</div>
+        <div class="ln">The denominator becomes $5 + 4\cos\theta = 5 + 2\left(z + \dfrac1z\right) = \dfrac{2z^2 + 5z + 2}{z}$.</div>
+        <div class="ln">The integrand becomes $\dfrac{z}{2z^2 + 5z + 2}\cdot\dfrac{dz}{iz} = \dfrac{1}{i}\cdot\dfrac{dz}{(2z + 1)(z + 2)}$.</div>
+        <div class="ln">The poles are at $z = -\tfrac12$, inside the unit circle, and $z = -2$, outside it.</div>
+        <div class="ln">The residue of $\dfrac{1}{(2z + 1)(z + 2)}$ at $z = -\tfrac12$ is $\dfrac{1}{2(z + 2)}$ evaluated there, which is $\dfrac{1}{2\cdot1.5} = \dfrac13$.</div>
+        <div class="ln">The integral is $2\pi i\cdot\dfrac1i\cdot\dfrac13 = \dfrac{2\pi}{3}$, in agreement with the formula $\dfrac{2\pi}{\sqrt{25 - 16}} = \dfrac{2\pi}{3}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $\displaystyle\int_0^{2\pi}\frac{d\theta}{2 + \cos\theta}$ by the formula. &nbsp; (b) $\displaystyle\int_0^{2\pi}\frac{d\theta}{5 - 3\cos\theta}$.
+      Evaluate (a) $\displaystyle\int_0^{2\pi}\frac{d\theta}{2 + \cos\theta}$ and (b) $\displaystyle\int_0^{2\pi}\frac{d\theta}{5 - 3\cos\theta}$ using the formula.
       <div class="walk">
-        <div class="ln">(a) $\dfrac{2\pi}{\sqrt{4 - 1}} = \dfrac{2\pi}{\sqrt3}$</div>
-        <div class="ln">(b) $b = -3$, $b^2 = 9$: $\dfrac{2\pi}{\sqrt{25 - 9}} = \dfrac{2\pi}{4} = \dfrac\pi2$ (the sign of $b$ doesn't matter)</div>
+        <div class="ln">(a) The integral is $\dfrac{2\pi}{\sqrt{4 - 1}} = \dfrac{2\pi}{\sqrt3}$.</div>
+        <div class="ln">(b) Here $b = -3$, so $b^2 = 9$ and the integral is $\dfrac{2\pi}{\sqrt{25 - 9}} = \dfrac{2\pi}{4} = \dfrac\pi2$. The sign of $b$ does not matter.</div>
       </div>
     </div>
-    <div class="remember">$z = e^{i\theta}$: $\cos\theta = \frac12(z + 1/z)$, $d\theta = dz/iz$. $\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$.</div>
+    <div class="remember">With $z = e^{i\theta}$, $\cos\theta = \frac12(z + 1/z)$ and $d\theta = dz/iz$. In particular, $\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Real exam questions">
     <h2>Step 14 · Four real CSIR questions</h2>
-    <p class="meta">From the Upkar solved papers. The book's answers agree with the ones below.</p>
+    <p class="meta">These are taken from the Upkar solved papers. The book's answers agree with the solutions below.</p>
 
     <div class="try"><span class="tagline">✍️ 2012, Part B, Q25</span>
-      $u(x, y) = x + \tfrac12(x^2 - y^2)$ is the real part of an analytic $f(z)$. The imaginary part is: (A) $y + xy$ (B) $xy$ (C) $y$ (D) $y^2 - x^2$
+      The function $u(x, y) = x + \tfrac12(x^2 - y^2)$ is the real part of an analytic function $f(z)$ of $z = x + iy$. The imaginary part of $f(z)$ is: (A) $y + xy$ (B) $xy$ (C) $y$ (D) $y^2 - x^2$
       <div class="walk">
-        <div class="ln">$v_y = u_x = 1 + x$, so $v = y + xy + g(x)$</div>
-        <div class="ln">$v_x = y + g'$ must equal $-u_y = -(-y) = y$, so $g' = 0$</div>
-        <div class="ln">$v = y + xy$. <b>(A).</b> Check: $f = z + \tfrac12z^2$, and $\mathrm{Im}\,\tfrac12z^2 = \tfrac12\cdot2xy = xy$ ✓</div>
+        <div class="ln">The first Cauchy–Riemann equation gives $v_y = u_x = 1 + x$, so $v = y + xy + g(x)$.</div>
+        <div class="ln">Then $v_x = y + g'$ must equal $-u_y = -(-y) = y$, so $g' = 0$.</div>
+        <div class="ln">Hence $v = y + xy$, and the answer is <b>(A)</b>. As a check, $f = z + \tfrac12z^2$, and $\mathrm{Im}\,\tfrac12z^2 = \tfrac12\cdot2xy = xy$.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ December 2013, Part B, Q25</span>
-      Which <b>cannot</b> be the real part of an analytic function of $z = x + iy$? (A) $x^2y$ (B) $x^2 - y^2$ (C) $x^3 - 3xy^2$ (D) $3x^2y - y - y^3$
+      Which of the following <b>cannot</b> be the real part of an analytic function of $z = x + iy$? (A) $x^2y$ (B) $x^2 - y^2$ (C) $x^3 - 3xy^2$ (D) $3x^2y - y - y^3$
       <div class="walk">
-        <div class="ln">Test each with the Laplacian $u_{xx} + u_{yy}$ (step 4)</div>
-        <div class="ln">(A) $2y + 0 = 2y \ne 0$ ✗. (B) $2 - 2 = 0$. (C) $6x - 6x = 0$. (D) $6y - 6y = 0$.</div>
-        <div class="ln">Only (A) fails. <b>(A).</b></div>
+        <div class="ln">Test each function with the Laplacian $u_{xx} + u_{yy}$, as in step 4.</div>
+        <div class="ln">(A) gives $2y + 0 = 2y \ne 0$. (B) gives $2 - 2 = 0$. (C) gives $6x - 6x = 0$. (D) gives $6y - 6y = 0$.</div>
+        <div class="ln">Only (A) is not harmonic, so the answer is <b>(A)</b>.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ December 2012, Part C, Q48</span>
-      $\displaystyle\oint_C\frac{z^3\,dz}{z^2 - 5z + 6}$, where $C$ is $2|z| - 5 = 0$, anticlockwise: (A) $-16\pi i$ (B) $16\pi i$ (C) $8\pi i$ (D) $2\pi i$
+      The value of the integral $\displaystyle\oint_C\frac{z^3\,dz}{z^2 - 5z + 6}$, where $C$ is the closed contour defined by $2|z| - 5 = 0$, traversed anticlockwise, is: (A) $-16\pi i$ (B) $16\pi i$ (C) $8\pi i$ (D) $2\pi i$
       <div class="walk">
-        <div class="ln">$C$: $|z| = \tfrac52$. Bottom: $(z - 2)(z - 3)$. Pole 2 is inside; pole 3 is outside.</div>
-        <div class="ln">Residue at 2: cover up $(z - 2)$: $\dfrac{2^3}{2 - 3} = \dfrac{8}{-1} = -8$</div>
-        <div class="ln">$2\pi i\cdot(-8) = -16\pi i$. <b>(A).</b></div>
+        <div class="ln">The contour is the circle $|z| = \tfrac52$. The denominator is $(z - 2)(z - 3)$, so the pole at 2 lies inside and the pole at 3 lies outside.</div>
+        <div class="ln">Covering up $(z - 2)$ gives the residue at 2: $\dfrac{2^3}{2 - 3} = \dfrac{8}{-1} = -8$.</div>
+        <div class="ln">The integral is $2\pi i\cdot(-8) = -16\pi i$, so the answer is <b>(A)</b>.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ June 2014, Part C, Q40</span>
-      $C$ is $|z| = \tfrac12$. $\displaystyle\oint_C\frac{dz}{\sin^2z}$ is: (A) $\infty$ (B) $2\pi i$ (C) 0 (D) $\pi i$
+      Let $C$ be the circle $|z| = \tfrac12$, traversed anticlockwise. The value of the integral $\displaystyle\oint_C\frac{dz}{\sin^2z}$ is: (A) $\infty$ (B) $2\pi i$ (C) 0 (D) $\pi i$
       <div class="walk">
-        <div class="ln">Zeros of $\sin z$: $0, \pm\pi, \dots$ Only $z = 0$ is inside $|z| = \tfrac12$.</div>
-        <div class="ln">$\sin z = z\left(1 - \dfrac{z^2}{6} + \dots\right)$, so $\sin^2z = z^2\left(1 - \dfrac{z^2}{3} + \dots\right)$</div>
-        <div class="ln">$\dfrac{1}{\sin^2z} = \dfrac{1}{z^2}\left(1 + \dfrac{z^2}{3} + \dots\right) = \dfrac{1}{z^2} + \dfrac13 + \dots$: no $1/z$ term</div>
-        <div class="ln">Residue 0, so the integral is 0. <b>(C).</b></div>
-        <div class="ln">Shortcut: $1/\sin^2z$ is even, so its Laurent series has only even powers, never $1/z$.</div>
+        <div class="ln">The zeros of $\sin z$ are $0, \pm\pi, \dots$, and only $z = 0$ lies inside $|z| = \tfrac12$.</div>
+        <div class="ln">Since $\sin z = z\left(1 - \dfrac{z^2}{6} + \dots\right)$, $\sin^2z = z^2\left(1 - \dfrac{z^2}{3} + \dots\right)$.</div>
+        <div class="ln">Hence $\dfrac{1}{\sin^2z} = \dfrac{1}{z^2}\left(1 + \dfrac{z^2}{3} + \dots\right) = \dfrac{1}{z^2} + \dfrac13 + \dots$, which has no $1/z$ term.</div>
+        <div class="ln">The residue is 0, so the integral is 0 and the answer is <b>(C)</b>.</div>
+        <div class="ln">A shortcut: $1/\sin^2z$ is an even function, so its Laurent series contains only even powers and never a $1/z$ term.</div>
       </div>
     </div>
-    <div class="remember">Exam reflex: "real part of analytic?" → Laplacian test. Contour integral → poles inside, residues, $\times2\pi i$. Even function → residue 0 at the origin.</div>
+    <div class="remember">Exam reflexes: to test whether a function can be the real part of an analytic function, apply the Laplacian. For a contour integral, find the poles inside, their residues, and multiply the sum by $2\pi i$. An even function has residue 0 at the origin.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Practice set">
     <h2>Step 15 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) Is $f = x - iy$ analytic? &nbsp; (2) Residue of $\dfrac{1}{z - 3}$ at $z = 3$?
+      (1) Is the function $f = x - iy$ analytic? (2) What is the residue of $\dfrac{1}{z - 3}$ at $z = 3$?
       <div class="walk">
-        <div class="ln">(1) No: it's $\bar z$ ($u_x = 1 \ne v_y = -1$)</div>
-        <div class="ln">(2) 1</div>
+        <div class="ln">(1) No. The function is $\bar z$, and $u_x = 1 \ne v_y = -1$.</div>
+        <div class="ln">(2) The residue is 1.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) $\oint_{|z| = 1}\dfrac{dz}{z(z - 2)}$ &nbsp; (4) $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2 + 9}$ &nbsp; (5) Residue of $\dfrac{ze^z}{(z - 1)^2}$ at $z = 1$
+      (3) Evaluate $\oint_{|z| = 1}\dfrac{dz}{z(z - 2)}$ anticlockwise. (4) Evaluate $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2 + 9}$. (5) Find the residue of $\dfrac{ze^z}{(z - 1)^2}$ at $z = 1$.
       <div class="walk">
-        <div class="ln">(3) Only 0 inside. Residue $\dfrac{1}{0 - 2} = -\dfrac12$. Answer $-\pi i$</div>
-        <div class="ln">(4) Pole $3i$: residue $\dfrac{1}{6i}$. $\ 2\pi i\cdot\dfrac{1}{6i} = \dfrac\pi3$</div>
-        <div class="ln">(5) Order 2: $\dfrac{d}{dz}(ze^z) = (1 + z)e^z$; at 1: $2e$</div>
+        <div class="ln">(3) Only the pole at 0 lies inside, with residue $\dfrac{1}{0 - 2} = -\dfrac12$, so the integral is $-\pi i$.</div>
+        <div class="ln">(4) The pole at $3i$ has residue $\dfrac{1}{6i}$, so the integral is $2\pi i\cdot\dfrac{1}{6i} = \dfrac\pi3$.</div>
+        <div class="ln">(5) The pole has order 2, so the residue is $\dfrac{d}{dz}(ze^z) = (1 + z)e^z$ at $z = 1$, which is $2e$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (6) Show $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1 + x^4} = \frac{\pi}{\sqrt2}$ (the puzzle from step 1).
+      (6) Show that $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1 + x^4} = \frac{\pi}{\sqrt2}$; this is the puzzle of step 1.
       <div class="walk">
-        <div class="ln">Poles: $z^4 = -1$, so $z = e^{i\pi/4}, e^{3i\pi/4}, \dots$ Upper half: $e^{i\pi/4}$ and $e^{3i\pi/4}$</div>
-        <div class="ln">Residue $\dfrac{g}{h'} = \dfrac{1}{4z^3}$. Since $z^4 = -1$: $\dfrac{1}{4z^3} = \dfrac{z}{4z^4} = -\dfrac z4$</div>
-        <div class="ln">$e^{i\pi/4} + e^{3i\pi/4} = \left(\tfrac{1}{\sqrt2} + \tfrac{i}{\sqrt2}\right) + \left(-\tfrac{1}{\sqrt2} + \tfrac{i}{\sqrt2}\right) = i\sqrt2$</div>
-        <div class="ln">Sum of residues: $-\dfrac{i\sqrt2}{4}$. Times $2\pi i$: $\dfrac{2\pi\sqrt2}{4} = \dfrac{\pi}{\sqrt2}$ ✓</div>
+        <div class="ln">The poles satisfy $z^4 = -1$, so they are $z = e^{i\pi/4}, e^{3i\pi/4}, \dots$. Those in the upper half plane are $e^{i\pi/4}$ and $e^{3i\pi/4}$.</div>
+        <div class="ln">The residue is $\dfrac{g}{h'} = \dfrac{1}{4z^3}$. Since $z^4 = -1$, $\dfrac{1}{4z^3} = \dfrac{z}{4z^4} = -\dfrac z4$.</div>
+        <div class="ln">The sum of the two poles is $e^{i\pi/4} + e^{3i\pi/4} = \left(\tfrac{1}{\sqrt2} + \tfrac{i}{\sqrt2}\right) + \left(-\tfrac{1}{\sqrt2} + \tfrac{i}{\sqrt2}\right) = i\sqrt2$.</div>
+        <div class="ln">The sum of the residues is therefore $-\dfrac{i\sqrt2}{4}$, and multiplying by $2\pi i$ gives $\dfrac{2\pi\sqrt2}{4} = \dfrac{\pi}{\sqrt2}$, as required.</div>
       </div>
     </div>
   </section>
@@ -401,29 +401,29 @@
   <!-- STEP 16 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 16 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>What does "analytic" mean, and how can you test it in two different ways?</li>
+      <li>What does "analytic" mean, and what are two different ways to test for it?</li>
       <li>Why does only the $1/(z - a)$ term survive a loop integral?</li>
-      <li>Walk through the recipe for $\int_{-\infty}^{\infty}f(x)\,dx$ by residues.</li>
+      <li>Describe, step by step, the method for evaluating $\int_{-\infty}^{\infty}f(x)\,dx$ by residues.</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. $f$ has a derivative in a whole region. Test: Cauchy–Riemann ($u_x = v_y$, $u_y = -v_x$), or check that $f$ needs no $\bar z$.</div>
-        <div class="ln">2. Round a circle, $(z - a)^n$ gives $\int e^{i(n+1)\theta}d\theta$, which is 0 unless $n = -1$. For $n = -1$ it gives $2\pi i$.</div>
-        <div class="ln">3. Close in the upper half plane; check the arc dies (degree gap ≥ 2, or $e^{ikz}$ with $k &gt; 0$); add the upper residues; multiply by $2\pi i$.</div>
+        <div class="ln">1. An analytic function has a derivative throughout a region. You can test with the Cauchy–Riemann equations ($u_x = v_y$ and $u_y = -v_x$), or check that the function can be written without $\bar z$.</div>
+        <div class="ln">2. Around a circle, $(z - a)^n$ gives $\int e^{i(n+1)\theta}d\theta$, which is 0 unless $n = -1$. For $n = -1$ it gives $2\pi i$.</div>
+        <div class="ln">3. Close the contour in the upper half plane, check that the arc contributes nothing (a degree gap of at least 2, or a factor $e^{ikz}$ with $k &gt; 0$), add the residues in the upper half plane, and multiply by $2\pi i$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Cauchy–Riemann, contour integrals, real integrals by residues, trig integrals).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on the Cauchy–Riemann equations, contour integrals, real integrals by residues and trigonometric integrals.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 08 complete</h2>
-    <p>You can now test analyticity, find residues, and turn real integrals into a few lines of algebra. To lock it in:</p>
+    <h2>Lesson 1.08 complete</h2>
+    <p>You can now test whether a function is analytic, find residues, and turn real integrals into a few lines of algebra. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 14 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the exam questions of step 14 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['math-08'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

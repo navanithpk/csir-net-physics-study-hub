@@ -764,67 +764,67 @@
       const u = pclean([[a, 3, 0, 0], [-3 * a, 1, 2, 0], [b, 2, 0, 0], [-b, 0, 2, 0], [c, 1, 0, 0]]);
       const v = pclean([[3 * a, 2, 1, 0], [-a, 0, 3, 0], [2 * b, 1, 1, 0], [c, 0, 1, 0]]);
       const ux = pd(u, 0), uy = pd(u, 1), vy0 = pint(ux, 1);
-      return { prompt: `$u(x, y) = ${pf(u)}$ is the real part of an analytic $f(z)$. Find the imaginary part $v$ (with $v(0, 0) = 0$).`, steps: [
-        `Harmonic check: $u_{xx} = ${pf(pd(ux, 0))}$, $\\ u_{yy} = ${pf(pd(uy, 1))}$, sum 0 ✓`,
-        `$v_y = u_x = ${pf(ux)}$`,
-        `Integrate in $y$: $\\ v = ${pf(vy0)} + g(x)$`,
-        `$v_x = ${pf(pd(vy0, 0))} + g'(x)$ must equal $-u_y = ${pf(pneg(uy))}$, so $g'(x) = 0$`,
-        `Answer: $v = ${pf(v)}$ <span class="why">so $f = ${sumT([[fr(a), "z^3"], [fr(b), "z^2"], [fr(c), "z"]])}$</span>`] };
+      return { prompt: `The function $u(x, y) = ${pf(u)}$ is the real part of an analytic function $f(z)$, where $z = x + iy$. Find the imaginary part $v(x, y)$, given that $v(0, 0) = 0$.`, steps: [
+        `First check that $u$ is harmonic. We have $u_{xx} = ${pf(pd(ux, 0))}$ and $u_{yy} = ${pf(pd(uy, 1))}$, whose sum is 0, as required.`,
+        `The first Cauchy–Riemann equation gives $v_y = u_x = ${pf(ux)}$.`,
+        `Integrating with respect to $y$ gives $v = ${pf(vy0)} + g(x)$, where $g$ is a function of $x$ alone.`,
+        `Then $v_x = ${pf(pd(vy0, 0))} + g'(x)$, and the second equation requires this to equal $-u_y = ${pf(pneg(uy))}$. Hence $g'(x) = 0$, and the condition $v(0, 0) = 0$ makes $g = 0$.`,
+        `Answer: $v = ${pf(v)}$. <span class="why">The function is therefore $f = ${sumT([[fr(a), "z^3"], [fr(b), "z^2"], [fr(c), "z"]])}$.</span>`] };
     } },
     contour: { lesson: "math-08", name: "Contour integrals by residues", make() {
       const { r1, r2, A, B } = ptlPair(), P = A + B, Q = -(A * r2 + B * r1);
       const Rr = pick([1, 3, 3, 5, 5, 7]), RS = `\\tfrac{${Rr}}{2}`, inside = (r) => 2 * Math.abs(r) < Rr;
       const den = r2 === 0 ? `z${fzp(r1)}` : `${fzp(r1)}${fzp(r2)}`, num = sumT([[fr(P), "z"], [fr(Q), ""]]);
-      const st = [`Poles: $z = ${r1}$ ${inside(r1) ? "(inside" : "(outside"} $|z| = ${RS}$) and $z = ${r2}$ ${inside(r2) ? "(inside)" : "(outside)"}`];
+      const st = [`The integrand has simple poles at $z = ${r1}$, which lies ${inside(r1) ? "inside" : "outside"} the circle $|z| = ${RS}$, and at $z = ${r2}$, which lies ${inside(r2) ? "inside" : "outside"} it.`];
       let S = 0;
       for (const [r, o, val] of [[r1, r2, A], [r2, r1, B]]) {
         if (!inside(r)) continue;
         const top = P * r + Q, at = arith(P, Q, r);
-        st.push(`Residue at $z = ${r}$: cover up $${fzp(r)}$, put $z = ${r}$ in the rest: $\\dfrac{${at === `${top}` ? at : `${at}`}}{${r} - ${p(o)}} = \\dfrac{${top}}{${r - o}} = ${val}$`);
+        st.push(`For the residue at $z = ${r}$, cover up the factor $${fzp(r)}$ and put $z = ${r}$ in the rest. This gives $\\dfrac{${at}}{${r} - ${p(o)}} = \\dfrac{${top}}{${r - o}} = ${val}$.`);
         S += val;
       }
-      if (!inside(r1) && !inside(r2)) st.push(`No poles inside: the integrand is analytic there, so the integral is 0 (Cauchy's theorem)`);
-      else st.push(`$2\\pi i \\times ${p(S)} = ${S ? `${2 * S}\\pi i` : "0"}$`);
-      st.push(`Answer: $${S ? `${2 * S}\\pi i` : "0"}$`);
-      return { prompt: `Evaluate $\\displaystyle\\oint_{|z| = ${RS}}\\frac{${num}}{${den}}\\,dz$ (anticlockwise).`, steps: st };
+      if (!inside(r1) && !inside(r2)) st.push(`No pole lies inside the contour, so the integrand is analytic there and the integral is 0 by Cauchy's theorem.`);
+      else st.push(`By the residue theorem, the integral is $2\\pi i \\times ${p(S)} = ${S ? `${2 * S}\\pi i` : "0"}$.`);
+      st.push(`Answer: $${S ? `${2 * S}\\pi i` : "0"}$.`);
+      return { prompt: `Evaluate the contour integral $\\displaystyle\\oint_{|z| = ${RS}}\\frac{${num}}{${den}}\\,dz$, where the circle is traversed anticlockwise.`, steps: st };
     } },
     realres: { lesson: "math-08", name: "Real integrals by residues", make() {
       const kind = pick(["one", "two", "cos"]);
       if (kind === "one") {
         const a = R(1, 4), c = pick([1, 1, 2, 3]);
-        return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{${c === 1 ? "" : `${c}\\,`}dx}{x^2 + ${a * a}}$.`, steps: [
-          `Upper-half-plane pole: $z = ${a === 1 ? "" : a}i$`,
-          `Residue: $\\dfrac{g}{h'} = \\dfrac{${c}}{2z} = \\dfrac{${c}}{${2 * a}i}$`,
-          `$2\\pi i\\cdot\\dfrac{${c}}{${2 * a}i} = \\dfrac{${2 * c}\\pi}{${2 * a}}$`,
-          `Answer: $${piFr(fr(c, a))}$`] };
+        return { prompt: `Using contour integration, evaluate the integral $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{${c === 1 ? "" : `${c}\\,`}dx}{x^2 + ${a * a}}$.`, steps: [
+          `Close the contour in the upper half plane. The only pole there is $z = ${a === 1 ? "" : a}i$.`,
+          `The residue is $\\dfrac{g}{h'} = \\dfrac{${c}}{2z} = \\dfrac{${c}}{${2 * a}i}$.`,
+          `The integral is $2\\pi i\\cdot\\dfrac{${c}}{${2 * a}i} = \\dfrac{${2 * c}\\pi}{${2 * a}}$.`,
+          `Answer: $${piFr(fr(c, a))}$.`] };
       }
       if (kind === "two") {
         let a, b; do { a = R(1, 3); b = R(1, 3); } while (a >= b);
         const d = b * b - a * a;
-        return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2 + ${a * a})(x^2 + ${b * b})}$.`, steps: [
-          `Upper poles: $z = ${a === 1 ? "" : a}i$ and $z = ${b}i$`,
-          `Residue at $${a === 1 ? "" : a}i$: $\\dfrac{1}{2(${a === 1 ? "" : a}i)\\big((${a === 1 ? "" : a}i)^2 + ${b * b}\\big)} = \\dfrac{1}{${2 * a}i\\cdot${d}} = \\dfrac{1}{${2 * a * d}i}$`,
-          `Residue at $${b}i$: $\\dfrac{1}{2(${b}i)\\big((${b}i)^2 + ${a * a}\\big)} = \\dfrac{1}{${2 * b}i\\cdot(${-d})} = -\\dfrac{1}{${2 * b * d}i}$`,
-          `$2\\pi i\\left(\\dfrac{1}{${2 * a * d}i} - \\dfrac{1}{${2 * b * d}i}\\right) = \\dfrac{\\pi}{${a * d}} - \\dfrac{\\pi}{${b * d}}$`,
-          `Answer: $${piFr(fr(1, a * b * (a + b)))}$ <span class="why">shortcut: $\\frac{\\pi}{ab(a+b)}$ with $a = ${a}$, $b = ${b}$</span>`] };
+        return { prompt: `Using contour integration, evaluate the integral $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2 + ${a * a})(x^2 + ${b * b})}$.`, steps: [
+          `Close the contour in the upper half plane. The poles there are $z = ${a === 1 ? "" : a}i$ and $z = ${b}i$.`,
+          `The residue at $z = ${a === 1 ? "" : a}i$ is $\\dfrac{1}{2(${a === 1 ? "" : a}i)\\big((${a === 1 ? "" : a}i)^2 + ${b * b}\\big)} = \\dfrac{1}{${2 * a}i\\cdot${d}} = \\dfrac{1}{${2 * a * d}i}$.`,
+          `The residue at $z = ${b}i$ is $\\dfrac{1}{2(${b}i)\\big((${b}i)^2 + ${a * a}\\big)} = \\dfrac{1}{${2 * b}i\\cdot(${-d})} = -\\dfrac{1}{${2 * b * d}i}$.`,
+          `The integral is $2\\pi i\\left(\\dfrac{1}{${2 * a * d}i} - \\dfrac{1}{${2 * b * d}i}\\right) = \\dfrac{\\pi}{${a * d}} - \\dfrac{\\pi}{${b * d}}$.`,
+          `Answer: $${piFr(fr(1, a * b * (a + b)))}$. <span class="why">As a check, the shortcut $\\frac{\\pi}{ab(a+b)}$ with $a = ${a}$ and $b = ${b}$ gives the same value.</span>`] };
       }
       const a = R(1, 3), k = R(1, 3), ka = k * a, aiS = a === 1 ? "i" : `${a}i`;
       const ans = `${a === 1 ? "\\pi " : `\\dfrac{\\pi}{${a}}`}e^{-${ka}}`;
-      return { prompt: `Evaluate $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{\\cos ${k === 1 ? "" : k}x}{x^2 + ${a * a}}\\,dx$.`, steps: [
-        `Use $\\dfrac{e^{${k === 1 ? "" : k}iz}}{z^2 + ${a * a}}$ and take the real part. Upper pole: $z = ${aiS}$`,
-        `Residue: $\\dfrac{e^{${k === 1 ? "" : k}i\\cdot ${aiS}}}{2\\cdot ${aiS}} = \\dfrac{e^{-${ka}}}{${2 * a}i}$ <span class="why">$i\\cdot i = -1$</span>`,
-        `$2\\pi i\\cdot\\dfrac{e^{-${ka}}}{${2 * a}i} = ${ans}$, already real`,
-        `Answer: $${ans}$ <span class="why">formula: $\\frac{\\pi e^{-ka}}{a}$</span>`] };
+      return { prompt: `Using contour integration, evaluate the integral $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{\\cos ${k === 1 ? "" : k}x}{x^2 + ${a * a}}\\,dx$.`, steps: [
+        `Integrate $\\dfrac{e^{${k === 1 ? "" : k}iz}}{z^2 + ${a * a}}$ instead and take the real part at the end. The only pole in the upper half plane is $z = ${aiS}$.`,
+        `The residue is $\\dfrac{e^{${k === 1 ? "" : k}i\\cdot ${aiS}}}{2\\cdot ${aiS}} = \\dfrac{e^{-${ka}}}{${2 * a}i}$. <span class="why">Here $i\\cdot i = -1$.</span>`,
+        `The integral is $2\\pi i\\cdot\\dfrac{e^{-${ka}}}{${2 * a}i} = ${ans}$, which is already real.`,
+        `Answer: $${ans}$. <span class="why">This agrees with the formula $\\frac{\\pi e^{-ka}}{a}$.</span>`] };
     } },
     trigres: { lesson: "math-08", name: "Integrals over 0 to 2π", make() {
       const [a, bb] = pick([[2, 1], [3, 1], [3, 2], [5, 3], [5, 4], [5, 1], [4, 2], [10, 6], [10, 8], [13, 5], [13, 12], [7, 5]]);
       const b = pick([1, -1]) * bb, fn = pick(["cos", "sin"]), n = a * a - bb * bb, [o, m] = sqrtS(n);
       const f2 = fr(2, o), ans = m === 1 ? piFr(f2) : `\\dfrac{${f2[0] === 1 ? "" : f2[0]}\\pi}{${f2[1] === 1 ? "" : f2[1]}\\sqrt{${m}}}`;
-      return { prompt: `Evaluate $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{${a} ${b > 0 ? "+" : "-"} ${bb === 1 ? "" : bb}\\${fn}\\theta}$.`, steps: [
-        `Formula: $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{a + b\\${fn}\\theta} = \\frac{2\\pi}{\\sqrt{a^2 - b^2}}$ (needs $a &gt; |b|$; the sign of $b$ doesn't matter)`,
-        `$a = ${a}$, $b = ${b}$: $\\ a^2 - b^2 = ${a * a} - ${bb * bb} = ${n}$`,
-        ...(o === 1 ? [] : [`$\\sqrt{${n}} = ${sqrtF(n)}$`]),
-        `Answer: $${ans}$`] };
+      return { prompt: `Evaluate the integral $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{${a} ${b > 0 ? "+" : "-"} ${bb === 1 ? "" : bb}\\${fn}\\theta}$.`, steps: [
+        `Use the formula $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{a + b\\${fn}\\theta} = \\frac{2\\pi}{\\sqrt{a^2 - b^2}}$, which holds for $a &gt; |b|$ whatever the sign of $b$.`,
+        `Here $a = ${a}$ and $b = ${b}$, so $a^2 - b^2 = ${a * a} - ${bb * bb} = ${n}$.`,
+        ...(o === 1 ? [] : [`Simplifying the root gives $\\sqrt{${n}} = ${sqrtF(n)}$.`]),
+        `Answer: $${ans}$.`] };
     } },
   });
 
