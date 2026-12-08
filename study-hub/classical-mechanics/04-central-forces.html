@@ -28,142 +28,142 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>Central forces, orbits &amp; scattering</h1>
-  <p class="meta">Module 2 · Lesson 04 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <h1>Central forces, orbits and scattering</h1>
+  <p class="meta">Module 2 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ "An ellipse. I have calculated it."</h2>
+    <h2>"An ellipse. I have calculated it."</h2>
     <p>In 1684 Edmond Halley visited Isaac Newton in Cambridge.</p>
-    <p>He asked: if the Sun pulls with a force that falls off as $1/r^2$, what path does a planet follow?</p>
-    <p>Newton answered at once: an ellipse. He had worked it out years before, but couldn't find his notes.</p>
-    <p>Halley pushed him to write it up again. That write-up grew into the <i>Principia</i>.</p>
-    <div class="idea">A <b>central force</b> points along the line to a fixed centre, and its size depends only on the distance $r$. <br>Such a force turns a 3-D problem into a 1-D problem in $r$.</div>
-    <p>The same maths explains:</p>
+    <p>He asked what path a planet would follow if the Sun attracted it with a force that falls off as $1/r^2$.</p>
+    <p>Newton answered at once that it would be an ellipse. He had worked it out years before, but could not find his notes.</p>
+    <p>Halley persuaded him to write the calculation out again, and that write-up grew into the <i>Principia</i>.</p>
+    <div class="idea">A <b>central force</b> points along the line joining the particle to a fixed centre, and its magnitude depends only on the distance $r$. <br>Such a force reduces a three-dimensional problem to a one-dimensional problem in $r$.</div>
+    <p>The same mathematics explains:</p>
     <ul>
-      <li>planets and satellites;</li>
+      <li>the motion of planets and satellites;</li>
       <li>Rutherford's discovery of the nucleus (1911);</li>
       <li>the radial equation of the hydrogen atom (Module 4).</li>
     </ul>
-    <p>You met this in Mechanics-I and again in Classical Mechanics (Sem 7). Pieces of it will come back.</p>
+    <p>You met this material in Mechanics I and again in Classical Mechanics (semester 7), so parts of it will come back to you.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="What's still there? (diagnostic)">
-    <h2>Step 2 · What's still there? A 5-question check</h2>
-    <div class="idea">Answer on paper first, then open the solutions. Count your score.</div>
-    <div class="try"><span class="tagline">✍️ Five quick ones (no notes)</span>
-      (1) The torque $\vec r \times \vec F$ when $\vec F$ points along $\vec r$? <br>
-      (2) Kinetic energy in plane polar coordinates $(r, \theta)$? <br>
-      (3) Acceleration needed to move in a circle of radius $r$ at speed $v$? <br>
-      (4) Gravitational potential energy of $m$ at distance $r$ from $M$? <br>
-      (5) An ellipse has semi-axes $a$ and $b$. Its eccentricity $e$?
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Write your answers on paper first, then open the solutions and count your score.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions (without notes)</span>
+      (1) What is the torque $\vec r \times \vec F$ when $\vec F$ points along $\vec r$? <br>
+      (2) Write the kinetic energy of a particle of mass $m$ in plane polar coordinates $(r, \theta)$. <br>
+      (3) What acceleration is needed for a particle to move in a circle of radius $r$ at speed $v$? <br>
+      (4) Write the gravitational potential energy of a mass $m$ at a distance $r$ from a mass $M$. <br>
+      (5) An ellipse has semi-axes $a$ and $b$, with $a \ge b$. Write its eccentricity $e$.
       <div class="walk">
-        <div class="ln">(1) Zero. The cross product of two parallel vectors vanishes.</div>
-        <div class="ln">(2) $T = \tfrac12m(\dot r^2 + r^2\dot\theta^2)$</div>
-        <div class="ln">(3) $v^2/r$, pointing to the centre</div>
-        <div class="ln">(4) $V = -\dfrac{GMm}{r}$</div>
-        <div class="ln">(5) $e = \sqrt{1 - b^2/a^2}$</div>
-        <div class="ln">Score 4–5: go at your pace. Score 0–3: no problem. Each of these is used below.</div>
+        <div class="ln">(1) The torque is zero, because the cross product of two parallel vectors vanishes.</div>
+        <div class="ln">(2) The kinetic energy is $T = \tfrac12m(\dot r^2 + r^2\dot\theta^2)$.</div>
+        <div class="ln">(3) The acceleration is $v^2/r$, directed towards the centre.</div>
+        <div class="ln">(4) The potential energy is $V = -\dfrac{GMm}{r}$.</div>
+        <div class="ln">(5) The eccentricity is $e = \sqrt{1 - b^2/a^2}$.</div>
+        <div class="ln">If you scored 4 or 5, go at your own pace. If you scored 0 to 3, that is fine: each of these facts is used again below.</div>
       </div>
     </div>
-    <div class="remember">Polar kinetic energy: $T = \tfrac12m(\dot r^2 + r^2\dot\theta^2)$.</div>
+    <div class="remember">In plane polar coordinates the kinetic energy is $T = \tfrac12m(\dot r^2 + r^2\dot\theta^2)$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Two bodies → one (reduced mass)">
     <h2>Step 3 · Two bodies become one: the reduced mass</h2>
-    <div class="idea">Two bodies pull on each other. Sit in the frame where their centre of mass (CM) is at rest. <br>Then the separation $\vec r = \vec r_1 - \vec r_2$ moves like <b>one</b> particle of mass $$\mu = \frac{m_1m_2}{m_1 + m_2}$$ in the potential $V(r)$.</div>
-    <p>Each body's distance from the CM: $$r_1 = \frac{m_2}{m_1 + m_2}\,r, \qquad r_2 = \frac{m_1}{m_1 + m_2}\,r$$</p>
-    <p>So $m_1r_1 = m_2r_2$. The heavier body sits closer to the CM.</p>
-    <p>If $m_2 \gg m_1$ (Sun and planet): $\mu \approx m_1$, and the heavy body barely moves.</p>
-    <div class="example"><span class="tagline">Worked example: $m_1 = 3$ kg, $m_2 = 6$ kg, 9 m apart</span>
+    <div class="idea">Consider two bodies that attract each other, and work in the frame in which their centre of mass (CM) is at rest. <br>Then the separation $\vec r = \vec r_1 - \vec r_2$ moves like <b>one</b> particle of mass $$\mu = \frac{m_1m_2}{m_1 + m_2}$$ in the potential $V(r)$.</div>
+    <p>The distances of the two bodies from the CM are $$r_1 = \frac{m_2}{m_1 + m_2}\,r, \qquad r_2 = \frac{m_1}{m_1 + m_2}\,r.$$</p>
+    <p>Hence $m_1r_1 = m_2r_2$: the heavier body lies closer to the CM.</p>
+    <p>If $m_2 \gg m_1$, as for the Sun and a planet, then $\mu \approx m_1$, and the heavy body barely moves.</p>
+    <div class="example"><span class="tagline">Worked example: two bodies of masses $m_1 = 3$ kg and $m_2 = 6$ kg are 9 m apart; find the reduced mass and each body's distance from the CM</span>
       <div class="walk">
-        <div class="ln">$m_1m_2 = 3\cdot6 = 18$</div>
-        <div class="ln">$m_1 + m_2 = 3 + 6 = 9$</div>
-        <div class="ln">$\mu = 18/9 = 2$ kg <span class="why">smaller than both masses: always true</span></div>
-        <div class="ln">$r_1 = \dfrac{6}{9}\cdot9 = 6$ m</div>
-        <div class="ln">$r_2 = \dfrac{3}{9}\cdot9 = 3$ m</div>
-        <div class="ln">Check: $m_1r_1 = 3\cdot6 = 18$ and $m_2r_2 = 6\cdot3 = 18$ ✓</div>
+        <div class="ln">The product of the masses is $m_1m_2 = 3\cdot6 = 18$ kg².</div>
+        <div class="ln">The total mass is $m_1 + m_2 = 3 + 6 = 9$ kg.</div>
+        <div class="ln">The reduced mass is $\mu = 18/9 = 2$ kg. <span class="why">It is smaller than both masses, which is always true.</span></div>
+        <div class="ln">The first body is at $r_1 = \dfrac{6}{9}\cdot9 = 6$ m from the CM.</div>
+        <div class="ln">The second body is at $r_2 = \dfrac{3}{9}\cdot9 = 3$ m from the CM.</div>
+        <div class="ln">As a check, $m_1r_1 = 3\cdot6 = 18$ and $m_2r_2 = 6\cdot3 = 18$, in agreement.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $m_1 = 2$ kg, $m_2 = 8$ kg, 10 m apart. Find $\mu$, $r_1$ and $r_2$.
+      Two bodies of masses $m_1 = 2$ kg and $m_2 = 8$ kg are 10 m apart. Find the reduced mass $\mu$ and the distances $r_1$ and $r_2$ of the bodies from their centre of mass.
       <div class="walk">
-        <div class="ln">$\mu = \dfrac{2\cdot8}{2 + 8} = \dfrac{16}{10} = 1.6$ kg</div>
-        <div class="ln">$r_1 = \dfrac{8}{10}\cdot10 = 8$ m</div>
-        <div class="ln">$r_2 = \dfrac{2}{10}\cdot10 = 2$ m</div>
-        <div class="ln">Check: $2\cdot8 = 16 = 8\cdot2$ ✓</div>
+        <div class="ln">The reduced mass is $\mu = \dfrac{2\cdot8}{2 + 8} = \dfrac{16}{10} = 1.6$ kg.</div>
+        <div class="ln">The first distance is $r_1 = \dfrac{8}{10}\cdot10 = 8$ m.</div>
+        <div class="ln">The second distance is $r_2 = \dfrac{2}{10}\cdot10 = 2$ m.</div>
+        <div class="ln">As a check, $2\cdot8 = 16 = 8\cdot2$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">$\mu = \dfrac{m_1m_2}{m_1 + m_2}$. Each body's distance from the CM is proportional to the <i>other</i> mass: $m_1r_1 = m_2r_2$.</div>
+    <div class="remember">The reduced mass is $\mu = \dfrac{m_1m_2}{m_1 + m_2}$, and each body's distance from the CM is proportional to the <i>other</i> mass, so $m_1r_1 = m_2r_2$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Angular momentum & equal areas">
-    <h2>Step 4 · Angular momentum is conserved: equal areas</h2>
-    <div class="idea">A central force has no torque: $\vec r \times \vec F = 0$. So $\vec L$ is constant. <br>• Constant direction of $\vec L$: the motion stays in one plane. <br>• Constant size: $L = \mu r^2\dot\theta$.</div>
-    <p>In time $dt$ the line to the particle sweeps a thin triangle of area $dA = \tfrac12r^2\,d\theta$.</p>
-    <p>Divide by $dt$: $$\frac{dA}{dt} = \frac12r^2\dot\theta = \frac{L}{2\mu} = \text{constant}$$</p>
-    <p>This is Kepler's second law. It holds for <b>every</b> central force, not only gravity.</p>
-    <p>At the nearest and farthest points (the <b>apsides</b>) the velocity is perpendicular to $\vec r$, so $L = \mu rv$ there.</p>
-    <div class="example"><span class="tagline">Worked example: nearest point $r = 1$, speed 4. Farthest point $r = 4$. Speed there?</span>
+    <h2>Step 4 · Angular momentum is conserved: equal areas in equal times</h2>
+    <div class="idea">A central force exerts no torque, because $\vec r \times \vec F = 0$, so $\vec L$ is constant. <br>• Since the direction of $\vec L$ is constant, the motion stays in one plane. <br>• Since its magnitude is constant, $L = \mu r^2\dot\theta$ is constant.</div>
+    <p>In a time $dt$, the line from the centre to the particle sweeps out a thin triangle of area $dA = \tfrac12r^2\,d\theta$.</p>
+    <p>Dividing by $dt$ gives $$\frac{dA}{dt} = \frac12r^2\dot\theta = \frac{L}{2\mu} = \text{constant}.$$</p>
+    <p>This is Kepler's second law, and it holds for <b>every</b> central force, not only for gravity.</p>
+    <p>At the nearest and farthest points of the orbit (the <b>apsides</b>), the velocity is perpendicular to $\vec r$, so $L = \mu rv$ there.</p>
+    <div class="example"><span class="tagline">Worked example: a particle moves with speed 4 at its nearest point, $r = 1$; its farthest point is at $r = 4$; find its speed there</span>
       <div class="walk">
-        <div class="ln">Same $L$ at both apsides: $\mu r_1v_1 = \mu r_2v_2$</div>
-        <div class="ln">Cancel $\mu$: $1\cdot4 = 4\cdot v$</div>
-        <div class="ln">$v = 4/4 = 1$ <span class="why">four times farther, four times slower</span></div>
+        <div class="ln">The angular momentum is the same at both apsides, so $\mu r_1v_1 = \mu r_2v_2$.</div>
+        <div class="ln">Cancelling $\mu$ gives $1\cdot4 = 4\cdot v$.</div>
+        <div class="ln">Hence $v = 4/4 = 1$. <span class="why">Four times farther away, the particle moves four times more slowly.</span></div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A comet passes the Sun at $0.5$ AU moving at $60$ km/s. Its farthest point is $30$ AU. How fast is it there?
+      A comet passes the Sun at a distance of $0.5$ AU with a speed of $60$ km/s. Its farthest point from the Sun is at $30$ AU. Find its speed at that point.
       <div class="walk">
-        <div class="ln">$r_1v_1 = r_2v_2$</div>
-        <div class="ln">$0.5\cdot60 = 30$</div>
-        <div class="ln">$v_2 = 30/30 = 1$ km/s</div>
+        <div class="ln">Conservation of angular momentum at the apsides gives $r_1v_1 = r_2v_2$.</div>
+        <div class="ln">The left side is $0.5\cdot60 = 30$ AU·km/s.</div>
+        <div class="ln">Hence $v_2 = 30/30 = 1$ km/s.</div>
       </div>
     </div>
-    <div class="remember">Central force: $\vec L$ conserved, motion in a plane. $L = \mu r^2\dot\theta$; $dA/dt = L/2\mu$ (Kepler II, any central force). At the apsides $rv$ is the same.</div>
+    <div class="remember">Under a central force $\vec L$ is conserved and the motion is planar; $L = \mu r^2\dot\theta$ and $dA/dt = L/2\mu$ (Kepler's second law, for any central force), and $rv$ is the same at both apsides.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="The effective potential">
     <h2>Step 5 · The effective potential</h2>
-    <div class="idea">Use $L$ to remove $\dot\theta$ from the energy. What is left is a 1-D problem in $r$: $$E = \tfrac12\mu\dot r^2 + U_{\text{eff}}(r), \qquad U_{\text{eff}}(r) = \frac{L^2}{2\mu r^2} + V(r)$$</div>
+    <div class="idea">Use $L$ to eliminate $\dot\theta$ from the energy. What remains is a one-dimensional problem in $r$: $$E = \tfrac12\mu\dot r^2 + U_{\text{eff}}(r), \qquad U_{\text{eff}}(r) = \frac{L^2}{2\mu r^2} + V(r).$$</div>
     <p>The extra term $\dfrac{L^2}{2\mu r^2}$ is the <b>centrifugal barrier</b>. It keeps a particle with $L \ne 0$ away from $r = 0$.</p>
-    <div class="example"><span class="tagline">Where it comes from</span>
+    <div class="example"><span class="tagline">Worked derivation: show where the effective potential comes from</span>
       <div class="walk">
-        <div class="ln">$E = \tfrac12\mu\dot r^2 + \tfrac12\mu r^2\dot\theta^2 + V(r)$</div>
-        <div class="ln">From $L = \mu r^2\dot\theta$: $\ \dot\theta = \dfrac{L}{\mu r^2}$</div>
-        <div class="ln">$\tfrac12\mu r^2\dot\theta^2 = \tfrac12\mu r^2\cdot\dfrac{L^2}{\mu^2r^4}$</div>
-        <div class="ln">$= \dfrac{L^2}{2\mu r^2}$ <span class="why">one $\mu$ and two $r$'s cancel</span></div>
-        <div class="ln">So $E = \tfrac12\mu\dot r^2 + \underbrace{\dfrac{L^2}{2\mu r^2} + V(r)}_{U_{\text{eff}}}$</div>
+        <div class="ln">The energy is $E = \tfrac12\mu\dot r^2 + \tfrac12\mu r^2\dot\theta^2 + V(r)$.</div>
+        <div class="ln">From $L = \mu r^2\dot\theta$, we have $\dot\theta = \dfrac{L}{\mu r^2}$.</div>
+        <div class="ln">The angular kinetic energy is then $\tfrac12\mu r^2\dot\theta^2 = \tfrac12\mu r^2\cdot\dfrac{L^2}{\mu^2r^4}$.</div>
+        <div class="ln">This simplifies to $\dfrac{L^2}{2\mu r^2}$, <span class="why">because one factor of $\mu$ and two factors of $r$ cancel.</span></div>
+        <div class="ln">Hence $E = \tfrac12\mu\dot r^2 + \underbrace{\dfrac{L^2}{2\mu r^2} + V(r)}_{U_{\text{eff}}}$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example: $V = -k/r$ with $L^2/\mu = 2$ and $k = 2$</span>
+    <div class="example"><span class="tagline">Worked example: evaluate $U_{\text{eff}}$ for $V = -k/r$ with $L^2/\mu = 2$ and $k = 2$ at $r = \tfrac12$, 1 and 2</span>
       <div class="walk">
-        <div class="ln">$U_{\text{eff}} = \dfrac{2}{2r^2} - \dfrac{2}{r} = \dfrac{1}{r^2} - \dfrac{2}{r}$</div>
-        <div class="ln">$r = \tfrac12$: $\ 4 - 4 = 0$</div>
-        <div class="ln">$r = 1$: $\ 1 - 2 = -1$</div>
-        <div class="ln">$r = 2$: $\ \tfrac14 - 1 = -\tfrac34$</div>
+        <div class="ln">The effective potential is $U_{\text{eff}} = \dfrac{2}{2r^2} - \dfrac{2}{r} = \dfrac{1}{r^2} - \dfrac{2}{r}$.</div>
+        <div class="ln">At $r = \tfrac12$, $U_{\text{eff}} = 4 - 4 = 0$.</div>
+        <div class="ln">At $r = 1$, $U_{\text{eff}} = 1 - 2 = -1$.</div>
+        <div class="ln">At $r = 2$, $U_{\text{eff}} = \tfrac14 - 1 = -\tfrac34$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A 3-D spring, $V = \tfrac12\kappa r^2$, with $L^2/\mu = 8$ and $\kappa = 2$. Write $U_{\text{eff}}$ and find it at $r = 1$, $\sqrt2$, $2$.
+      A particle moves in the three-dimensional spring potential $V = \tfrac12\kappa r^2$, with $L^2/\mu = 8$ and $\kappa = 2$ (in consistent units). Write $U_{\text{eff}}$ and evaluate it at $r = 1$, $\sqrt2$ and $2$.
       <div class="walk">
-        <div class="ln">$U_{\text{eff}} = \dfrac{8}{2r^2} + \tfrac12\cdot2r^2 = \dfrac{4}{r^2} + r^2$</div>
-        <div class="ln">$r = 1$: $\ 4 + 1 = 5$</div>
-        <div class="ln">$r = \sqrt2$: $\ \dfrac42 + 2 = 4$</div>
-        <div class="ln">$r = 2$: $\ \dfrac44 + 4 = 5$</div>
+        <div class="ln">The effective potential is $U_{\text{eff}} = \dfrac{8}{2r^2} + \tfrac12\cdot2r^2 = \dfrac{4}{r^2} + r^2$.</div>
+        <div class="ln">At $r = 1$, $U_{\text{eff}} = 4 + 1 = 5$.</div>
+        <div class="ln">At $r = \sqrt2$, $U_{\text{eff}} = \dfrac42 + 2 = 4$.</div>
+        <div class="ln">At $r = 2$, $U_{\text{eff}} = \dfrac44 + 4 = 5$.</div>
       </div>
     </div>
-    <div class="remember">$U_{\text{eff}}(r) = \dfrac{L^2}{2\mu r^2} + V(r)$, and $E = \tfrac12\mu\dot r^2 + U_{\text{eff}}$.</div>
+    <div class="remember">The effective potential is $U_{\text{eff}}(r) = \dfrac{L^2}{2\mu r^2} + V(r)$, and the energy is $E = \tfrac12\mu\dot r^2 + U_{\text{eff}}$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Reading the U_eff graph">
     <h2>Step 6 · Reading the graph of $U_{\text{eff}}$</h2>
-    <div class="idea">Draw $U_{\text{eff}}(r)$ and a flat line at height $E$. The particle can only be where $E \ge U_{\text{eff}}$. <br>• Turning points (apsides): where $E = U_{\text{eff}}$. <br>• Circular orbit: at the bottom, $dU_{\text{eff}}/dr = 0$.</div>
+    <div class="idea">Draw $U_{\text{eff}}(r)$ together with a horizontal line at height $E$. The particle can only be where $E \ge U_{\text{eff}}$. <br>• The turning points (apsides) are where $E = U_{\text{eff}}$. <br>• A circular orbit sits at the bottom of the curve, where $dU_{\text{eff}}/dr = 0$.</div>
     <svg viewBox="0 0 520 260" width="100%" style="max-width:520px" role="img" aria-label="Effective potential 1/r² − 2/r with an energy line between two turning points">
       <line x1="40" y1="98" x2="500" y2="98" stroke="currentColor" stroke-opacity="0.5"/>
       <line x1="40" y1="10" x2="40" y2="250" stroke="currentColor" stroke-opacity="0.5"/>
@@ -177,407 +177,407 @@
       <circle cx="97" cy="228" r="4" fill="#3aa76d"/>
       <text x="105" y="246" font-size="15" fill="currentColor">bottom: circular orbit</text>
     </svg>
-    <p>• $E &lt; 0$ (for an attractive $-k/r$): bound. The particle swings between $r_{\min}$ and $r_{\max}$.</p>
-    <p>• $E \ge 0$: unbound. It comes in from far away and leaves again.</p>
-    <div class="example"><span class="tagline">Worked example: $U_{\text{eff}} = \dfrac{1}{r^2} - \dfrac{2}{r}$ (the curve above)</span>
+    <p>• If $E &lt; 0$ (for an attractive potential $-k/r$), the motion is bound: the particle swings between $r_{\min}$ and $r_{\max}$.</p>
+    <p>• If $E \ge 0$, the motion is unbound: the particle comes in from far away and leaves again.</p>
+    <div class="example"><span class="tagline">Worked example: for $U_{\text{eff}} = \dfrac{1}{r^2} - \dfrac{2}{r}$ (the curve above), find the circular orbit and the turning points for $E = -\tfrac34$</span>
       <div class="walk">
-        <div class="ln">$\dfrac{dU_{\text{eff}}}{dr} = -\dfrac{2}{r^3} + \dfrac{2}{r^2}$</div>
-        <div class="ln">Set to 0, multiply by $r^3$: $-2 + 2r = 0$, so $r = 1$</div>
-        <div class="ln">Circular orbit at $r = 1$ with $E = U_{\text{eff}}(1) = 1 - 2 = -1$</div>
-        <div class="ln">Turning points for $E = -\tfrac34$: $\ \dfrac{1}{r^2} - \dfrac2r = -\dfrac34$</div>
-        <div class="ln">Multiply by $4r^2$: $\ 4 - 8r = -3r^2$, so $3r^2 - 8r + 4 = 0$</div>
-        <div class="ln">$r = \dfrac{8 \pm \sqrt{64 - 48}}{6} = \dfrac{8 \pm 4}{6}$</div>
-        <div class="ln">$r_{\max} = \dfrac{12}{6} = 2$, $\ r_{\min} = \dfrac46 = \dfrac23$</div>
+        <div class="ln">The derivative is $\dfrac{dU_{\text{eff}}}{dr} = -\dfrac{2}{r^3} + \dfrac{2}{r^2}$.</div>
+        <div class="ln">Setting it to zero and multiplying by $r^3$ gives $-2 + 2r = 0$, so $r = 1$.</div>
+        <div class="ln">The circular orbit is at $r = 1$, with energy $E = U_{\text{eff}}(1) = 1 - 2 = -1$.</div>
+        <div class="ln">For $E = -\tfrac34$, the turning points satisfy $\dfrac{1}{r^2} - \dfrac2r = -\dfrac34$.</div>
+        <div class="ln">Multiplying by $4r^2$ gives $4 - 8r = -3r^2$, that is, $3r^2 - 8r + 4 = 0$.</div>
+        <div class="ln">The roots are $r = \dfrac{8 \pm \sqrt{64 - 48}}{6} = \dfrac{8 \pm 4}{6}$.</div>
+        <div class="ln">Hence $r_{\max} = \dfrac{12}{6} = 2$ and $r_{\min} = \dfrac46 = \dfrac23$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $U_{\text{eff}} = \dfrac{4}{r^2} + r^2$ (the spring from step 5). Find the circular orbit and its energy. Then find the turning points for $E = 5$.
-      <div class="hint">For the turning points, multiply by $r^2$. You get a quadratic in $r^2$.</div>
+      For the spring of step 5, $U_{\text{eff}} = \dfrac{4}{r^2} + r^2$. Find the radius and energy of the circular orbit, and then the turning points for $E = 5$.
+      <div class="hint">For the turning points, multiply by $r^2$; this gives a quadratic equation in $r^2$.</div>
       <div class="walk">
-        <div class="ln">$\dfrac{dU}{dr} = -\dfrac{8}{r^3} + 2r = 0$</div>
-        <div class="ln">Multiply by $r^3$: $2r^4 = 8$, so $r^4 = 4$ and $r = \sqrt2$</div>
-        <div class="ln">$E = \dfrac42 + 2 = 4$</div>
-        <div class="ln">$E = 5$: $\ \dfrac4{r^2} + r^2 = 5$. Multiply by $r^2$: $r^4 - 5r^2 + 4 = 0$</div>
-        <div class="ln">$(r^2 - 1)(r^2 - 4) = 0$, so $r^2 = 1$ or $4$</div>
-        <div class="ln">$r_{\min} = 1$, $r_{\max} = 2$</div>
+        <div class="ln">The circular orbit requires $\dfrac{dU}{dr} = -\dfrac{8}{r^3} + 2r = 0$.</div>
+        <div class="ln">Multiplying by $r^3$ gives $2r^4 = 8$, so $r^4 = 4$ and $r = \sqrt2$.</div>
+        <div class="ln">Its energy is $E = \dfrac42 + 2 = 4$.</div>
+        <div class="ln">For $E = 5$, the turning points satisfy $\dfrac4{r^2} + r^2 = 5$; multiplying by $r^2$ gives $r^4 - 5r^2 + 4 = 0$.</div>
+        <div class="ln">This factorises as $(r^2 - 1)(r^2 - 4) = 0$, so $r^2 = 1$ or $4$.</div>
+        <div class="ln">Hence $r_{\min} = 1$ and $r_{\max} = 2$.</div>
       </div>
     </div>
-    <div class="remember">Turning points: $U_{\text{eff}}(r) = E$. Circular orbit: $dU_{\text{eff}}/dr = 0$ (stable at a minimum). For $V = -k/r$: $r_c = L^2/\mu k$.</div>
+    <div class="remember">The turning points satisfy $U_{\text{eff}}(r) = E$, and a circular orbit satisfies $dU_{\text{eff}}/dr = 0$ (stable at a minimum); for $V = -k/r$ its radius is $r_c = L^2/\mu k$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Circular orbits & Kepler III">
     <h2>Step 7 · Circular orbits and Kepler's third law</h2>
-    <div class="idea">In a circular orbit the force supplies exactly the centripetal pull: $$\frac{\mu v^2}{r} = |F(r)|$$</div>
-    <p>Gravity, with the Sun much heavier ($\mu \approx m$, $|F| = GMm/r^2$):</p>
-    <p>$v^2 = \dfrac{GM}{r}$, so $v = \sqrt{\dfrac{GM}{r}}$.</p>
-    <p>Period: $T = \dfrac{2\pi r}{v}$. Square it: $T^2 = \dfrac{4\pi^2r^2}{GM/r} = \dfrac{4\pi^2}{GM}\,r^3$.</p>
-    <p>That is Kepler's third law, $T^2 \propto r^3$. For an ellipse, replace $r$ by the semi-major axis $a$.</p>
-    <div class="example"><span class="tagline">Worked example: a satellite moves to an orbit 4 times larger</span>
+    <div class="idea">In a circular orbit, the force supplies exactly the centripetal force: $$\frac{\mu v^2}{r} = |F(r)|.$$</div>
+    <p>For gravity, with the Sun much heavier than the planet ($\mu \approx m$ and $|F| = GMm/r^2$):</p>
+    <p>The speed satisfies $v^2 = \dfrac{GM}{r}$, so $v = \sqrt{\dfrac{GM}{r}}$.</p>
+    <p>The period is $T = \dfrac{2\pi r}{v}$, and squaring gives $T^2 = \dfrac{4\pi^2r^2}{GM/r} = \dfrac{4\pi^2}{GM}\,r^3$.</p>
+    <p>This is Kepler's third law, $T^2 \propto r^3$. For an elliptical orbit, $r$ is replaced by the semi-major axis $a$.</p>
+    <div class="example"><span class="tagline">Worked example: a satellite moves to a circular orbit of four times the radius; find how its speed and period change</span>
       <div class="walk">
-        <div class="ln">$v \propto r^{-1/2}$: $\ 4^{-1/2} = \dfrac{1}{\sqrt4} = \dfrac12$. Speed halves.</div>
-        <div class="ln">$T \propto r^{3/2}$: $\ 4^{3/2} = (\sqrt4)^3 = 2^3 = 8$. Period ×8.</div>
+        <div class="ln">Since $v \propto r^{-1/2}$, the speed changes by a factor $4^{-1/2} = \dfrac{1}{\sqrt4} = \dfrac12$: it halves.</div>
+        <div class="ln">Since $T \propto r^{3/2}$, the period changes by a factor $4^{3/2} = (\sqrt4)^3 = 2^3 = 8$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Orbit radius ×9: speed? period? <br>
-      (b) A 3-D spring, $|F| = \kappa r$. Find the period of a circular orbit.
+      (a) The radius of a circular gravitational orbit is multiplied by 9. Find the factors by which the speed and the period change. <br>
+      (b) A particle of mass $\mu$ moves in a circular orbit under the three-dimensional spring force $|F| = \kappa r$. Find the period of the orbit.
       <div class="walk">
-        <div class="ln">(a) $9^{-1/2} = \dfrac13$: speed ÷3</div>
-        <div class="ln">(a) $9^{3/2} = 3^3 = 27$: period ×27</div>
-        <div class="ln">(b) $\dfrac{\mu v^2}{r} = \kappa r$, so $v^2 = \dfrac{\kappa r^2}{\mu}$ and $v = r\sqrt{\kappa/\mu}$</div>
-        <div class="ln">(b) $T = \dfrac{2\pi r}{v} = \dfrac{2\pi r}{r\sqrt{\kappa/\mu}} = 2\pi\sqrt{\dfrac{\mu}{\kappa}}$. Same for every radius.</div>
+        <div class="ln">(a) The speed changes by a factor $9^{-1/2} = \dfrac13$, so it is divided by 3.</div>
+        <div class="ln">(a) The period changes by a factor $9^{3/2} = 3^3 = 27$.</div>
+        <div class="ln">(b) The orbit condition is $\dfrac{\mu v^2}{r} = \kappa r$, so $v^2 = \dfrac{\kappa r^2}{\mu}$ and $v = r\sqrt{\kappa/\mu}$.</div>
+        <div class="ln">(b) The period is $T = \dfrac{2\pi r}{v} = \dfrac{2\pi r}{r\sqrt{\kappa/\mu}} = 2\pi\sqrt{\dfrac{\mu}{\kappa}}$, which is the same for every radius.</div>
       </div>
     </div>
-    <div class="remember">Circular orbit: $\mu v^2/r = |F(r)|$. Gravity: $v = \sqrt{GM/r}$, $\ T^2 = \dfrac{4\pi^2}{GM}a^3$ (Kepler III).</div>
+    <div class="remember">A circular orbit satisfies $\mu v^2/r = |F(r)|$; for gravity $v = \sqrt{GM/r}$ and $T^2 = \dfrac{4\pi^2}{GM}a^3$ (Kepler's third law).</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Nudging a circular orbit">
-    <h2>Step 8 · Nudge a circular orbit: radial oscillations</h2>
-    <div class="idea">Push a circular orbit slightly. $r$ now rocks back and forth in the bottom of the $U_{\text{eff}}$ well, like a mass on a spring with stiffness $U_{\text{eff}}''(r_c)$: $$\omega_r^2 = \frac{U_{\text{eff}}''(r_c)}{\mu}$$</div>
-    <div class="example"><span class="tagline">Worked example: $V = -k/r$</span>
+    <h2>Step 8 · A perturbed circular orbit: radial oscillations</h2>
+    <div class="idea">Give a circular orbit a small radial push. The radius $r$ then oscillates about the bottom of the $U_{\text{eff}}$ well, like a mass on a spring of stiffness $U_{\text{eff}}''(r_c)$: $$\omega_r^2 = \frac{U_{\text{eff}}''(r_c)}{\mu}.$$</div>
+    <div class="example"><span class="tagline">Worked example: find the radial oscillation frequency for $V = -k/r$, and compare it with the orbital frequency</span>
       <div class="walk">
-        <div class="ln">$U_{\text{eff}}' = -\dfrac{L^2}{\mu r^3} + \dfrac{k}{r^2}$</div>
-        <div class="ln">$U_{\text{eff}}'' = \dfrac{3L^2}{\mu r^4} - \dfrac{2k}{r^3}$</div>
-        <div class="ln">Circular orbit ($U' = 0$): $\ L^2 = \mu kr_c$</div>
-        <div class="ln">So $\dfrac{3L^2}{\mu r_c^4} = \dfrac{3\mu kr_c}{\mu r_c^4} = \dfrac{3k}{r_c^3}$</div>
-        <div class="ln">$U_{\text{eff}}''(r_c) = \dfrac{3k}{r_c^3} - \dfrac{2k}{r_c^3} = \dfrac{k}{r_c^3}$</div>
-        <div class="ln">$\omega_r^2 = \dfrac{k}{\mu r_c^3}$</div>
-        <div class="ln">Orbital rate: $\dot\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{\mu kr_c}{\mu^2r_c^4} = \dfrac{k}{\mu r_c^3}$. The same!</div>
-        <div class="ln">$\omega_r = \omega_\theta$: one in-and-out wobble per turn. The orbit closes: an ellipse.</div>
-        <div class="ln">In terms of $L$: $r_c = \dfrac{L^2}{\mu k}$, so $r_c^3 = \dfrac{L^6}{\mu^3k^3}$</div>
-        <div class="ln">$\omega_r^2 = \dfrac{k\cdot\mu^3k^3}{\mu L^6} = \dfrac{\mu^2k^4}{L^6}$, so $\omega_r = \dfrac{\mu k^2}{L^3}$</div>
+        <div class="ln">The first derivative is $U_{\text{eff}}' = -\dfrac{L^2}{\mu r^3} + \dfrac{k}{r^2}$.</div>
+        <div class="ln">The second derivative is $U_{\text{eff}}'' = \dfrac{3L^2}{\mu r^4} - \dfrac{2k}{r^3}$.</div>
+        <div class="ln">For the circular orbit, $U' = 0$ gives $L^2 = \mu kr_c$.</div>
+        <div class="ln">Therefore $\dfrac{3L^2}{\mu r_c^4} = \dfrac{3\mu kr_c}{\mu r_c^4} = \dfrac{3k}{r_c^3}$.</div>
+        <div class="ln">Hence $U_{\text{eff}}''(r_c) = \dfrac{3k}{r_c^3} - \dfrac{2k}{r_c^3} = \dfrac{k}{r_c^3}$.</div>
+        <div class="ln">So the radial frequency satisfies $\omega_r^2 = \dfrac{k}{\mu r_c^3}$.</div>
+        <div class="ln">The orbital rate satisfies $\dot\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{\mu kr_c}{\mu^2r_c^4} = \dfrac{k}{\mu r_c^3}$, which is the same.</div>
+        <div class="ln">Since $\omega_r = \omega_\theta$, there is one radial oscillation per revolution, so the orbit closes: it is an ellipse.</div>
+        <div class="ln">In terms of $L$, $r_c = \dfrac{L^2}{\mu k}$, so $r_c^3 = \dfrac{L^6}{\mu^3k^3}$.</div>
+        <div class="ln">Hence $\omega_r^2 = \dfrac{k\cdot\mu^3k^3}{\mu L^6} = \dfrac{\mu^2k^4}{L^6}$, and $\omega_r = \dfrac{\mu k^2}{L^3}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $V = \tfrac12\kappa r^2$. Find $\omega_r$ and compare it with $\omega_\theta$.
+      For the potential $V = \tfrac12\kappa r^2$, find the radial oscillation frequency $\omega_r$ of a slightly perturbed circular orbit, and compare it with the orbital frequency $\omega_\theta$.
       <div class="hint">At the circular orbit, $U' = 0$ gives $L^2 = \mu\kappa r_c^4$.</div>
       <div class="walk">
-        <div class="ln">$U' = -\dfrac{L^2}{\mu r^3} + \kappa r$</div>
-        <div class="ln">$U'' = \dfrac{3L^2}{\mu r^4} + \kappa$</div>
-        <div class="ln">$\dfrac{3L^2}{\mu r_c^4} = \dfrac{3\mu\kappa r_c^4}{\mu r_c^4} = 3\kappa$</div>
-        <div class="ln">$U'' = 3\kappa + \kappa = 4\kappa$, so $\omega_r = \sqrt{4\kappa/\mu} = 2\sqrt{\kappa/\mu}$</div>
-        <div class="ln">$\dot\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{\kappa}{\mu}$, so $\omega_\theta = \sqrt{\kappa/\mu}$</div>
-        <div class="ln">$\omega_r = 2\omega_\theta$: two wobbles per turn. An ellipse centred on the origin.</div>
+        <div class="ln">The first derivative is $U' = -\dfrac{L^2}{\mu r^3} + \kappa r$.</div>
+        <div class="ln">The second derivative is $U'' = \dfrac{3L^2}{\mu r^4} + \kappa$.</div>
+        <div class="ln">At the circular orbit, $\dfrac{3L^2}{\mu r_c^4} = \dfrac{3\mu\kappa r_c^4}{\mu r_c^4} = 3\kappa$.</div>
+        <div class="ln">Hence $U'' = 3\kappa + \kappa = 4\kappa$, so $\omega_r = \sqrt{4\kappa/\mu} = 2\sqrt{\kappa/\mu}$.</div>
+        <div class="ln">The orbital rate satisfies $\dot\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{\kappa}{\mu}$, so $\omega_\theta = \sqrt{\kappa/\mu}$.</div>
+        <div class="ln">Therefore $\omega_r = 2\omega_\theta$: there are two radial oscillations per revolution, and the orbit is an ellipse centred on the origin.</div>
       </div>
     </div>
-    <div class="remember">$\omega_r^2 = U_{\text{eff}}''(r_c)/\mu$. Kepler ($-k/r$): $\omega_r = \omega_\theta = \mu k^2/L^3$.</div>
+    <div class="remember">The radial oscillation frequency is given by $\omega_r^2 = U_{\text{eff}}''(r_c)/\mu$; for the Kepler potential $-k/r$, $\omega_r = \omega_\theta = \mu k^2/L^3$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Power laws: stable? closed?">
-    <h2>Step 9 · Power-law forces: stable? closed?</h2>
-    <div class="idea">For an attractive force $F = -c\,r^n$, repeating step 8 gives $$\frac{\omega_r}{\omega_\theta} = \sqrt{n + 3}$$</div>
-    <p>Three consequences:</p>
-    <p>• A stable circular orbit needs $n + 3 &gt; 0$, so $n &gt; -3$.</p>
-    <p>• From nearest to farthest point the particle turns by $\pi/\sqrt{n + 3}$ (the <b>apsidal angle</b>).</p>
-    <p>• Bertrand's theorem: <b>every</b> bound orbit closes only for $n = -2$ (gravity, ratio 1) and $n = 1$ (spring, ratio 2).</p>
-    <p>Trap: $n$ is the power of the <b>force</b>. If $V \propto r^m$, then $F \propto r^{m - 1}$, so $n = m - 1$.</p>
-    <div class="example"><span class="tagline">Where $\sqrt{n + 3}$ comes from</span>
+    <h2>Step 9 · Power-law forces: are the orbits stable, and do they close?</h2>
+    <div class="idea">For an attractive force $F = -c\,r^n$, repeating the calculation of step 8 gives $$\frac{\omega_r}{\omega_\theta} = \sqrt{n + 3}.$$</div>
+    <p>This has three consequences:</p>
+    <p>• A stable circular orbit requires $n + 3 &gt; 0$, that is, $n &gt; -3$.</p>
+    <p>• Between the nearest and the farthest point, the particle turns through the angle $\pi/\sqrt{n + 3}$, called the <b>apsidal angle</b>.</p>
+    <p>• By Bertrand's theorem, <b>every</b> bound orbit closes only for $n = -2$ (gravity, ratio 1) and $n = 1$ (the spring, ratio 2).</p>
+    <p>A common trap: $n$ is the power of the <b>force</b>. If $V \propto r^m$, then $F \propto r^{m - 1}$, so $n = m - 1$.</p>
+    <div class="example"><span class="tagline">Worked derivation: show where the factor $\sqrt{n + 3}$ comes from</span>
       <div class="walk">
-        <div class="ln">$V' = cr^n$, so $U' = -\dfrac{L^2}{\mu r^3} + cr^n$</div>
-        <div class="ln">$U'' = \dfrac{3L^2}{\mu r^4} + ncr^{n - 1}$</div>
-        <div class="ln">Circular: $\dfrac{L^2}{\mu r_c^3} = cr_c^n$. Divide by $r_c$: $\ \dfrac{L^2}{\mu r_c^4} = cr_c^{n - 1}$</div>
-        <div class="ln">$U'' = 3cr_c^{n - 1} + ncr_c^{n - 1} = (n + 3)\,cr_c^{n - 1}$</div>
-        <div class="ln">$\omega_\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{cr_c^{n - 1}}{\mu}$</div>
-        <div class="ln">$\dfrac{\omega_r^2}{\omega_\theta^2} = \dfrac{(n + 3)cr_c^{n - 1}/\mu}{cr_c^{n - 1}/\mu} = n + 3$</div>
+        <div class="ln">Since $V' = cr^n$, the first derivative is $U' = -\dfrac{L^2}{\mu r^3} + cr^n$.</div>
+        <div class="ln">The second derivative is $U'' = \dfrac{3L^2}{\mu r^4} + ncr^{n - 1}$.</div>
+        <div class="ln">The circular orbit requires $\dfrac{L^2}{\mu r_c^3} = cr_c^n$, and dividing by $r_c$ gives $\dfrac{L^2}{\mu r_c^4} = cr_c^{n - 1}$.</div>
+        <div class="ln">Hence $U'' = 3cr_c^{n - 1} + ncr_c^{n - 1} = (n + 3)\,cr_c^{n - 1}$.</div>
+        <div class="ln">The orbital rate satisfies $\omega_\theta^2 = \dfrac{L^2}{\mu^2r_c^4} = \dfrac{cr_c^{n - 1}}{\mu}$.</div>
+        <div class="ln">Therefore $\dfrac{\omega_r^2}{\omega_\theta^2} = \dfrac{(n + 3)cr_c^{n - 1}/\mu}{cr_c^{n - 1}/\mu} = n + 3$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $V = kr^4$. Find $\omega_r/\omega_\theta$. <br>
-      (b) $V = -k/r^2$. Is a circular orbit stable?
+      (a) For the potential $V = kr^4$, find $\omega_r/\omega_\theta$. <br>
+      (b) For the potential $V = -k/r^2$, determine whether a circular orbit is stable.
       <div class="walk">
-        <div class="ln">(a) $F = -\dfrac{dV}{dr} = -4kr^3$, so $n = 3$</div>
-        <div class="ln">(a) $\sqrt{3 + 3} = \sqrt6 \approx 2.45$. Not a whole number, so the orbit doesn't close.</div>
-        <div class="ln">(b) $F = -\dfrac{dV}{dr} = -\dfrac{2k}{r^3}$, so $n = -3$</div>
-        <div class="ln">(b) $n + 3 = 0$: no restoring force. Not stable (the particle spirals in or out).</div>
+        <div class="ln">(a) The force is $F = -\dfrac{dV}{dr} = -4kr^3$, so $n = 3$.</div>
+        <div class="ln">(a) The ratio is $\sqrt{3 + 3} = \sqrt6 \approx 2.45$. It is not a whole number, so the orbit does not close.</div>
+        <div class="ln">(b) The force is $F = -\dfrac{dV}{dr} = -\dfrac{2k}{r^3}$, so $n = -3$.</div>
+        <div class="ln">(b) Since $n + 3 = 0$, there is no restoring force, and the orbit is not stable: the particle spirals in or out.</div>
       </div>
     </div>
-    <div class="remember">$F \propto -r^n$: $\omega_r/\omega_\theta = \sqrt{n + 3}$. Stable circle only if $n &gt; -3$. All orbits close only for $n = -2$ and $n = 1$ (Bertrand).</div>
+    <div class="remember">For a force $F \propto -r^n$, $\omega_r/\omega_\theta = \sqrt{n + 3}$; a circular orbit is stable only if $n &gt; -3$, and all orbits close only for $n = -2$ and $n = 1$ (Bertrand's theorem).</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="The orbit equation">
-    <h2>Step 10 · The shape of the orbit: $u = 1/r$</h2>
-    <div class="idea">To get the path $r(\theta)$ instead of $r(t)$, use $u = 1/r$ and $\theta$ as the variable. Newton's law becomes $$\frac{d^2u}{d\theta^2} + u = -\frac{\mu F}{L^2u^2}$$ (the Binet equation).</div>
-    <div class="example"><span class="tagline">Where it comes from</span>
+    <h2>Step 10 · The shape of the orbit: the variable $u = 1/r$</h2>
+    <div class="idea">To obtain the path $r(\theta)$ instead of $r(t)$, use $u = 1/r$ as the dependent variable and $\theta$ as the independent variable. Newton's law then becomes the Binet equation, $$\frac{d^2u}{d\theta^2} + u = -\frac{\mu F}{L^2u^2}.$$</div>
+    <div class="example"><span class="tagline">Worked derivation: derive the Binet equation</span>
       <div class="walk">
-        <div class="ln">$\dot\theta = \dfrac{L}{\mu r^2} = \dfrac{Lu^2}{\mu}$</div>
-        <div class="ln">$\dot r = \dfrac{dr}{d\theta}\dot\theta = \left(-\dfrac{1}{u^2}\dfrac{du}{d\theta}\right)\dfrac{Lu^2}{\mu} = -\dfrac{L}{\mu}\dfrac{du}{d\theta}$</div>
-        <div class="ln">$\ddot r = -\dfrac{L}{\mu}\dfrac{d^2u}{d\theta^2}\dot\theta = -\dfrac{L^2u^2}{\mu^2}u''$</div>
-        <div class="ln">$r\dot\theta^2 = \dfrac1u\cdot\dfrac{L^2u^4}{\mu^2} = \dfrac{L^2u^3}{\mu^2}$</div>
-        <div class="ln">Radial law: $\mu(\ddot r - r\dot\theta^2) = F$</div>
-        <div class="ln">$-\dfrac{L^2u^2}{\mu}(u'' + u) = F$. Rearrange to get the box above.</div>
+        <div class="ln">The angular velocity is $\dot\theta = \dfrac{L}{\mu r^2} = \dfrac{Lu^2}{\mu}$.</div>
+        <div class="ln">The radial velocity is $\dot r = \dfrac{dr}{d\theta}\dot\theta = \left(-\dfrac{1}{u^2}\dfrac{du}{d\theta}\right)\dfrac{Lu^2}{\mu} = -\dfrac{L}{\mu}\dfrac{du}{d\theta}$.</div>
+        <div class="ln">The radial acceleration is $\ddot r = -\dfrac{L}{\mu}\dfrac{d^2u}{d\theta^2}\dot\theta = -\dfrac{L^2u^2}{\mu^2}u''$.</div>
+        <div class="ln">The centripetal term is $r\dot\theta^2 = \dfrac1u\cdot\dfrac{L^2u^4}{\mu^2} = \dfrac{L^2u^3}{\mu^2}$.</div>
+        <div class="ln">The radial equation of motion is $\mu(\ddot r - r\dot\theta^2) = F$.</div>
+        <div class="ln">Substituting gives $-\dfrac{L^2u^2}{\mu}(u'' + u) = F$, which rearranges to the Binet equation above.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example: gravity, $F = -ku^2$</span>
+    <div class="example"><span class="tagline">Worked example: find the orbit for gravity, $F = -ku^2$</span>
       <div class="walk">
-        <div class="ln">$u'' + u = -\dfrac{\mu(-ku^2)}{L^2u^2} = \dfrac{\mu k}{L^2}$ (a constant)</div>
-        <div class="ln">Solution: $u = \dfrac{\mu k}{L^2}(1 + e\cos\theta)$ <span class="why">constant part + free oscillation</span></div>
-        <div class="ln">So $r = \dfrac{p}{1 + e\cos\theta}$ with $p = \dfrac{L^2}{\mu k}$: a conic section</div>
-        <div class="ln">$e &lt; 1$ ellipse, $e = 1$ parabola, $e &gt; 1$ hyperbola</div>
+        <div class="ln">The Binet equation becomes $u'' + u = -\dfrac{\mu(-ku^2)}{L^2u^2} = \dfrac{\mu k}{L^2}$, a constant.</div>
+        <div class="ln">Its solution is $u = \dfrac{\mu k}{L^2}(1 + e\cos\theta)$. <span class="why">This is the constant particular solution plus a free oscillation.</span></div>
+        <div class="ln">Hence $r = \dfrac{p}{1 + e\cos\theta}$ with $p = \dfrac{L^2}{\mu k}$, which is a conic section.</div>
+        <div class="ln">The orbit is an ellipse if $e &lt; 1$, a parabola if $e = 1$, and a hyperbola if $e &gt; 1$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A particle moves on the spiral $r = r_0e^{\theta}$. What force law makes this happen?
-      <div class="hint">$u = e^{-\theta}/r_0$. Differentiate twice.</div>
+      A particle moves under a central force along the spiral $r = r_0e^{\theta}$. Find the force law.
+      <div class="hint">Here $u = e^{-\theta}/r_0$; differentiate it twice.</div>
       <div class="walk">
-        <div class="ln">$u = \dfrac{e^{-\theta}}{r_0}$, $\ u' = -u$, $\ u'' = u$</div>
-        <div class="ln">$u'' + u = 2u$</div>
-        <div class="ln">$2u = -\dfrac{\mu F}{L^2u^2}$, so $F = -\dfrac{2L^2u^3}{\mu}$</div>
-        <div class="ln">$F = -\dfrac{2L^2}{\mu r^3}$: an attractive inverse-<b>cube</b> force</div>
+        <div class="ln">The variable is $u = \dfrac{e^{-\theta}}{r_0}$, so $u' = -u$ and $u'' = u$.</div>
+        <div class="ln">Hence $u'' + u = 2u$.</div>
+        <div class="ln">The Binet equation gives $2u = -\dfrac{\mu F}{L^2u^2}$, so $F = -\dfrac{2L^2u^3}{\mu}$.</div>
+        <div class="ln">In terms of $r$, $F = -\dfrac{2L^2}{\mu r^3}$, which is an attractive inverse-<b>cube</b> force.</div>
       </div>
     </div>
-    <div class="remember">Binet: $u'' + u = -\mu F/(L^2u^2)$, $u = 1/r$. Gravity gives $r = p/(1 + e\cos\theta)$ with $p = L^2/\mu k$.</div>
+    <div class="remember">The Binet equation is $u'' + u = -\mu F/(L^2u^2)$ with $u = 1/r$; for gravity it gives $r = p/(1 + e\cos\theta)$ with $p = L^2/\mu k$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Ellipse geometry">
     <h2>Step 11 · Reading an ellipse</h2>
-    <div class="idea">From $r = \dfrac{p}{1 + e\cos\theta}$: <br>• nearest point $r_{\min} = a(1 - e)$, farthest $r_{\max} = a(1 + e)$; <br>• semi-latus rectum $p = a(1 - e^2) = \dfrac{b^2}{a}$; <br>• also $p = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$.</div>
-    <p>Angular momentum from $p = L^2/\mu k$: $\ L^2 = \mu kp$.</p>
-    <p>Planet ($\mu \approx m$, $k = GMm$): $\ L^2 = GMm^2p$.</p>
-    <div class="example"><span class="tagline">Worked example: $r_{\min} = 1$, $r_{\max} = 3$</span>
+    <div class="idea">From $r = \dfrac{p}{1 + e\cos\theta}$: <br>• the nearest distance is $r_{\min} = a(1 - e)$ and the farthest is $r_{\max} = a(1 + e)$; <br>• the semi-latus rectum is $p = a(1 - e^2) = \dfrac{b^2}{a}$; <br>• it can also be written $p = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$.</div>
+    <p>The angular momentum follows from $p = L^2/\mu k$: $L^2 = \mu kp$.</p>
+    <p>For a planet ($\mu \approx m$ and $k = GMm$), $L^2 = GMm^2p$.</p>
+    <div class="example"><span class="tagline">Worked example: an elliptical orbit has $r_{\min} = 1$ and $r_{\max} = 3$; find $a$, $e$, $p$ and $b$</span>
       <div class="walk">
-        <div class="ln">$a = \dfrac{1 + 3}{2} = 2$</div>
-        <div class="ln">$e = \dfrac{r_{\max} - r_{\min}}{r_{\max} + r_{\min}} = \dfrac{3 - 1}{3 + 1} = \dfrac12$</div>
-        <div class="ln">$p = \dfrac{2\cdot1\cdot3}{1 + 3} = \dfrac64 = \dfrac32$</div>
-        <div class="ln">Check: $a(1 - e^2) = 2\left(1 - \tfrac14\right) = 2\cdot\tfrac34 = \tfrac32$ ✓</div>
-        <div class="ln">$b = a\sqrt{1 - e^2} = 2\cdot\dfrac{\sqrt3}{2} = \sqrt3$</div>
-        <div class="ln">Check: $\dfrac{b^2}{a} = \dfrac32$ ✓</div>
+        <div class="ln">The semi-major axis is $a = \dfrac{1 + 3}{2} = 2$.</div>
+        <div class="ln">The eccentricity is $e = \dfrac{r_{\max} - r_{\min}}{r_{\max} + r_{\min}} = \dfrac{3 - 1}{3 + 1} = \dfrac12$.</div>
+        <div class="ln">The semi-latus rectum is $p = \dfrac{2\cdot1\cdot3}{1 + 3} = \dfrac64 = \dfrac32$.</div>
+        <div class="ln">As a check, $a(1 - e^2) = 2\left(1 - \tfrac14\right) = 2\cdot\tfrac34 = \tfrac32$, in agreement.</div>
+        <div class="ln">The semi-minor axis is $b = a\sqrt{1 - e^2} = 2\cdot\dfrac{\sqrt3}{2} = \sqrt3$.</div>
+        <div class="ln">As a further check, $\dfrac{b^2}{a} = \dfrac32$, in agreement.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $r_{\min} = 2$, $r_{\max} = 8$. Find $a$, $e$, $p$ and $b$. Check $p = b^2/a$.
+      An elliptical orbit has $r_{\min} = 2$ and $r_{\max} = 8$. Find $a$, $e$, $p$ and $b$, and check that $p = b^2/a$.
       <div class="walk">
-        <div class="ln">$a = \dfrac{2 + 8}{2} = 5$</div>
-        <div class="ln">$e = \dfrac{8 - 2}{8 + 2} = \dfrac{6}{10} = \dfrac35$</div>
-        <div class="ln">$p = \dfrac{2\cdot2\cdot8}{10} = \dfrac{32}{10} = 3.2$</div>
-        <div class="ln">$b = 5\sqrt{1 - \tfrac{9}{25}} = 5\cdot\dfrac45 = 4$</div>
-        <div class="ln">$\dfrac{b^2}{a} = \dfrac{16}{5} = 3.2$ ✓</div>
+        <div class="ln">The semi-major axis is $a = \dfrac{2 + 8}{2} = 5$.</div>
+        <div class="ln">The eccentricity is $e = \dfrac{8 - 2}{8 + 2} = \dfrac{6}{10} = \dfrac35$.</div>
+        <div class="ln">The semi-latus rectum is $p = \dfrac{2\cdot2\cdot8}{10} = \dfrac{32}{10} = 3.2$.</div>
+        <div class="ln">The semi-minor axis is $b = 5\sqrt{1 - \tfrac{9}{25}} = 5\cdot\dfrac45 = 4$.</div>
+        <div class="ln">As a check, $\dfrac{b^2}{a} = \dfrac{16}{5} = 3.2$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">$r_{\min, \max} = a(1 \mp e)$. $\ p = a(1 - e^2) = b^2/a = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$. Planet: $L^2 = GMm^2p$.</div>
+    <div class="remember">For an ellipse $r_{\min, \max} = a(1 \mp e)$ and $p = a(1 - e^2) = b^2/a = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$; for a planet $L^2 = GMm^2p$.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Energy & the vis-viva law">
-    <h2>Step 12 · Energy depends only on $a$: the vis-viva law</h2>
-    <div class="idea">For $V = -k/r$: $$E = -\frac{k}{2a}$$ Combine it with $E = \tfrac12\mu v^2 - k/r$. For a planet this gives the <b>vis-viva</b> law: $$v^2 = GM\left(\frac2r - \frac1a\right)$$</div>
-    <div class="example"><span class="tagline">Why $E = -k/2a$</span>
+    <h2>Step 12 · The energy depends only on $a$: the vis-viva law</h2>
+    <div class="idea">For $V = -k/r$, the energy of a bound orbit is $$E = -\frac{k}{2a}.$$ Combining this with $E = \tfrac12\mu v^2 - k/r$ gives, for a planet, the <b>vis-viva</b> law: $$v^2 = GM\left(\frac2r - \frac1a\right).$$</div>
+    <div class="example"><span class="tagline">Worked derivation: show that $E = -k/2a$</span>
       <div class="walk">
-        <div class="ln">At both apsides $\dot r = 0$, so $E = \dfrac{L^2}{2\mu r^2} - \dfrac{k}{r}$</div>
-        <div class="ln">Multiply by $r^2$: $\ Er^2 + kr - \dfrac{L^2}{2\mu} = 0$</div>
-        <div class="ln">Its two roots are $r_{\min}$ and $r_{\max}$. Sum of roots $= -\dfrac{k}{E}$</div>
-        <div class="ln">$r_{\min} + r_{\max} = 2a$, so $2a = -\dfrac kE$ and $E = -\dfrac{k}{2a}$</div>
+        <div class="ln">At both apsides $\dot r = 0$, so $E = \dfrac{L^2}{2\mu r^2} - \dfrac{k}{r}$.</div>
+        <div class="ln">Multiplying by $r^2$ gives $Er^2 + kr - \dfrac{L^2}{2\mu} = 0$.</div>
+        <div class="ln">The two roots of this quadratic are $r_{\min}$ and $r_{\max}$, and their sum is $-\dfrac{k}{E}$.</div>
+        <div class="ln">Since $r_{\min} + r_{\max} = 2a$, we have $2a = -\dfrac kE$, so $E = -\dfrac{k}{2a}$.</div>
       </div>
     </div>
-    <p>Special cases:</p>
-    <p>• Circle ($r = a$): $v^2 = GM/r$ ✓ (step 7).</p>
-    <p>• Escape ($E = 0$, so $1/a \to 0$): $v^2 = 2GM/r$. So $v_{\text{esc}} = \sqrt2\,v_{\text{circ}}$.</p>
-    <div class="example"><span class="tagline">Worked example: units with $GM = 1$. Circle at $r = 1$; transfer ellipse out to $r = 3$</span>
+    <p>Two special cases:</p>
+    <p>• For a circle ($r = a$), $v^2 = GM/r$, in agreement with step 7.</p>
+    <p>• For escape ($E = 0$, so $1/a \to 0$), $v^2 = 2GM/r$. Hence $v_{\text{esc}} = \sqrt2\,v_{\text{circ}}$.</p>
+    <div class="example"><span class="tagline">Worked example: in units with $GM = 1$, a spacecraft in a circular orbit at $r = 1$ transfers to an ellipse reaching out to $r = 3$; find the speeds involved</span>
       <div class="walk">
-        <div class="ln">Circular speed at $r = 1$: $v = \sqrt{1/1} = 1$</div>
-        <div class="ln">Transfer ellipse: $a = \dfrac{1 + 3}{2} = 2$</div>
-        <div class="ln">At $r = 1$: $v^2 = \dfrac21 - \dfrac12 = \dfrac32$, $\ v \approx 1.22$ (a 22% boost)</div>
-        <div class="ln">At $r = 3$: $v^2 = \dfrac23 - \dfrac12 = \dfrac16$, $\ v \approx 0.41$</div>
+        <div class="ln">The circular speed at $r = 1$ is $v = \sqrt{1/1} = 1$.</div>
+        <div class="ln">The transfer ellipse has $a = \dfrac{1 + 3}{2} = 2$.</div>
+        <div class="ln">At $r = 1$ on the ellipse, $v^2 = \dfrac21 - \dfrac12 = \dfrac32$, so $v \approx 1.22$: a boost of 22%.</div>
+        <div class="ln">At $r = 3$ on the ellipse, $v^2 = \dfrac23 - \dfrac12 = \dfrac16$, so $v \approx 0.41$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Low Earth orbit speed is 7.9 km/s. What is the escape speed from there? <br>
-      (b) $GM = 1$, $a = 4$. Speed at $r = 2$?
+      (a) The orbital speed in a low Earth orbit is 7.9 km/s. Find the escape speed from that height. <br>
+      (b) In units with $GM = 1$, an orbit has semi-major axis $a = 4$. Find the speed at $r = 2$.
       <div class="walk">
-        <div class="ln">(a) $7.9\cdot\sqrt2 = 7.9\cdot1.414 \approx 11.2$ km/s</div>
-        <div class="ln">(b) $v^2 = \dfrac22 - \dfrac14 = 1 - \dfrac14 = \dfrac34$</div>
-        <div class="ln">(b) $v = \dfrac{\sqrt3}{2} \approx 0.87$</div>
+        <div class="ln">(a) The escape speed is $7.9\cdot\sqrt2 = 7.9\cdot1.414 \approx 11.2$ km/s.</div>
+        <div class="ln">(b) The vis-viva law gives $v^2 = \dfrac22 - \dfrac14 = 1 - \dfrac14 = \dfrac34$.</div>
+        <div class="ln">(b) Hence $v = \dfrac{\sqrt3}{2} \approx 0.87$.</div>
       </div>
     </div>
-    <div class="remember">Kepler orbit: $E = -k/2a$. Vis-viva: $v^2 = GM(2/r - 1/a)$. Escape speed $= \sqrt2\times$ circular speed.</div>
+    <div class="remember">A Kepler orbit has energy $E = -k/2a$; the vis-viva law is $v^2 = GM(2/r - 1/a)$, and the escape speed is $\sqrt2$ times the circular speed.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Scattering & cross-section">
     <h2>Step 13 · Scattering: impact parameter and cross-section</h2>
-    <div class="idea">Fire a beam at a target. A particle aimed a sideways distance $b$ off centre (the <b>impact parameter</b>) is deflected by angle $\theta$. <br>The <b>differential cross-section</b> tells you how many land in each direction: $$\frac{d\sigma}{d\Omega} = \frac{b}{\sin\theta}\left|\frac{db}{d\theta}\right|$$</div>
-    <p>Why: particles through the ring of area $2\pi b\,db$ land in the cone of solid angle $2\pi\sin\theta\,d\theta$. Divide the two.</p>
-    <p>Total cross-section $\sigma = \displaystyle\int\frac{d\sigma}{d\Omega}\,d\Omega$: the effective area the target blocks.</p>
-    <div class="example"><span class="tagline">Worked example: a hard sphere of radius $R$</span>
+    <div class="idea">Fire a beam of particles at a target. A particle aimed a sideways distance $b$ from the centre (the <b>impact parameter</b>) is deflected through an angle $\theta$. <br>The <b>differential cross-section</b> describes how many particles go in each direction: $$\frac{d\sigma}{d\Omega} = \frac{b}{\sin\theta}\left|\frac{db}{d\theta}\right|.$$</div>
+    <p>The reason: particles passing through the ring of area $2\pi b\,db$ end up in the cone of solid angle $2\pi\sin\theta\,d\theta$, and the cross-section is the ratio of the two.</p>
+    <p>The total cross-section, $\sigma = \displaystyle\int\frac{d\sigma}{d\Omega}\,d\Omega$, is the effective area that the target blocks.</p>
+    <div class="example"><span class="tagline">Worked example: find the differential and total cross-sections for scattering from a hard sphere of radius $R$</span>
       <div class="walk">
-        <div class="ln">The particle bounces like light off a mirror. Geometry gives $b = R\cos(\theta/2)$</div>
-        <div class="ln">$\left|\dfrac{db}{d\theta}\right| = \dfrac R2\sin(\theta/2)$</div>
-        <div class="ln">$\sin\theta = 2\sin(\theta/2)\cos(\theta/2)$</div>
-        <div class="ln">$\dfrac{d\sigma}{d\Omega} = \dfrac{R\cos(\theta/2)\cdot\frac R2\sin(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \dfrac{R^2}{4}$</div>
-        <div class="ln">Same in every direction. $\ \sigma = 4\pi\cdot\dfrac{R^2}{4} = \pi R^2$: the sphere's shadow ✓</div>
+        <div class="ln">The particle bounces off the sphere like light off a mirror, and the geometry gives $b = R\cos(\theta/2)$.</div>
+        <div class="ln">Differentiating, $\left|\dfrac{db}{d\theta}\right| = \dfrac R2\sin(\theta/2)$.</div>
+        <div class="ln">Also, $\sin\theta = 2\sin(\theta/2)\cos(\theta/2)$.</div>
+        <div class="ln">Hence $\dfrac{d\sigma}{d\Omega} = \dfrac{R\cos(\theta/2)\cdot\frac R2\sin(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \dfrac{R^2}{4}$.</div>
+        <div class="ln">This is the same in every direction, and the total is $\sigma = 4\pi\cdot\dfrac{R^2}{4} = \pi R^2$, which is the area of the sphere's shadow, as expected.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Hard sphere. (a) A particle comes in with $b = R/2$. Deflection angle? <br>
-      (b) $R = 2$ fm. Find $d\sigma/d\Omega$ and $\sigma$.
+      Particles scatter from a hard sphere of radius $R$. (a) A particle arrives with impact parameter $b = R/2$. Find its deflection angle. <br>
+      (b) For $R = 2$ fm, find $d\sigma/d\Omega$ and $\sigma$.
       <div class="walk">
-        <div class="ln">(a) $\cos(\theta/2) = \dfrac12$, so $\theta/2 = 60°$ and $\theta = 120°$</div>
-        <div class="ln">(b) $\dfrac{d\sigma}{d\Omega} = \dfrac{2^2}{4} = 1$ fm²</div>
-        <div class="ln">(b) $\sigma = \pi\cdot2^2 = 4\pi \approx 12.6$ fm²</div>
+        <div class="ln">(a) The relation gives $\cos(\theta/2) = \dfrac12$, so $\theta/2 = 60°$ and $\theta = 120°$.</div>
+        <div class="ln">(b) The differential cross-section is $\dfrac{d\sigma}{d\Omega} = \dfrac{2^2}{4} = 1$ fm².</div>
+        <div class="ln">(b) The total cross-section is $\sigma = \pi\cdot2^2 = 4\pi \approx 12.6$ fm².</div>
       </div>
     </div>
-    <div class="remember">$\dfrac{d\sigma}{d\Omega} = \dfrac{b}{\sin\theta}\left|\dfrac{db}{d\theta}\right|$. Hard sphere: $b = R\cos(\theta/2)$, $\ d\sigma/d\Omega = R^2/4$, $\ \sigma = \pi R^2$.</div>
+    <div class="remember">The differential cross-section is $\dfrac{d\sigma}{d\Omega} = \dfrac{b}{\sin\theta}\left|\dfrac{db}{d\theta}\right|$; for a hard sphere $b = R\cos(\theta/2)$, $d\sigma/d\Omega = R^2/4$ and $\sigma = \pi R^2$.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Rutherford: b(θ)">
     <h2>Step 14 · Rutherford scattering (1): which $b$ gives which $\theta$</h2>
-    <div class="idea">For a repulsive $V = k/r$ (two charges, $k = \dfrac{Z_1Z_2e^2}{4\pi\varepsilon_0}$) at energy $E$: $$b = \frac{k}{2E}\cot\frac\theta2$$</div>
-    <div class="example"><span class="tagline">Where it comes from (Binet, step 10)</span>
+    <div class="idea">For a repulsive potential $V = k/r$ between two charges, with $k = \dfrac{Z_1Z_2e^2}{4\pi\varepsilon_0}$, at energy $E$, $$b = \frac{k}{2E}\cot\frac\theta2.$$</div>
+    <div class="example"><span class="tagline">Worked derivation: obtain $b(\theta)$ from the Binet equation of step 10</span>
       <div class="walk">
-        <div class="ln">Repulsive: $F = +ku^2$, so $u'' + u = -\dfrac{\mu k}{L^2} \equiv -\kappa$</div>
-        <div class="ln">Solution: $u = A\cos\phi - \kappa$, with $\phi = 0$ at the closest approach</div>
-        <div class="ln">Far away, $u = 0$: $\ \cos\phi_0 = \kappa/A$</div>
-        <div class="ln">Far away the path is a straight line at distance $b$, so $|du/d\phi| = 1/b$ there: $\ A\sin\phi_0 = 1/b$</div>
-        <div class="ln">Divide: $\tan\phi_0 = \dfrac{1/b}{\kappa} = \dfrac{1}{b\kappa}$</div>
-        <div class="ln">$L = \mu v_\infty b$ and $E = \tfrac12\mu v_\infty^2$, so $L^2 = 2\mu Eb^2$ and $\kappa = \dfrac{k}{2Eb^2}$</div>
-        <div class="ln">$\tan\phi_0 = \dfrac{2Eb^2}{kb} = \dfrac{2Eb}{k}$</div>
-        <div class="ln">The path is symmetric: $\theta = \pi - 2\phi_0$, so $\tan\phi_0 = \cot(\theta/2)$</div>
-        <div class="ln">$\dfrac{2Eb}{k} = \cot\dfrac\theta2$, so $b = \dfrac{k}{2E}\cot\dfrac\theta2$</div>
+        <div class="ln">For a repulsive force $F = +ku^2$, the Binet equation is $u'' + u = -\dfrac{\mu k}{L^2} \equiv -\kappa$.</div>
+        <div class="ln">Its solution is $u = A\cos\phi - \kappa$, with $\phi = 0$ at the point of closest approach.</div>
+        <div class="ln">Far away $u = 0$, so the asymptotic angle satisfies $\cos\phi_0 = \kappa/A$.</div>
+        <div class="ln">Far away the path is a straight line at distance $b$ from the centre, so $|du/d\phi| = 1/b$ there, which gives $A\sin\phi_0 = 1/b$.</div>
+        <div class="ln">Dividing the two relations gives $\tan\phi_0 = \dfrac{1/b}{\kappa} = \dfrac{1}{b\kappa}$.</div>
+        <div class="ln">Since $L = \mu v_\infty b$ and $E = \tfrac12\mu v_\infty^2$, we have $L^2 = 2\mu Eb^2$ and $\kappa = \dfrac{k}{2Eb^2}$.</div>
+        <div class="ln">Hence $\tan\phi_0 = \dfrac{2Eb^2}{kb} = \dfrac{2Eb}{k}$.</div>
+        <div class="ln">The path is symmetric, so $\theta = \pi - 2\phi_0$ and $\tan\phi_0 = \cot(\theta/2)$.</div>
+        <div class="ln">Therefore $\dfrac{2Eb}{k} = \cot\dfrac\theta2$, that is, $b = \dfrac{k}{2E}\cot\dfrac\theta2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find $\theta$ for (a) $b = \dfrac{k}{2E}$, (b) $b = \dfrac{k}{2\sqrt3E}$, (c) $b = 0$.
+      Find the deflection angle $\theta$ for the impact parameters (a) $b = \dfrac{k}{2E}$, (b) $b = \dfrac{k}{2\sqrt3E}$ and (c) $b = 0$.
       <div class="walk">
-        <div class="ln">(a) $\cot(\theta/2) = 1$, so $\theta/2 = 45°$ and $\theta = 90°$</div>
-        <div class="ln">(b) $\cot(\theta/2) = \dfrac{1}{\sqrt3}$, so $\theta/2 = 60°$ and $\theta = 120°$</div>
-        <div class="ln">(c) $\cot(\theta/2) = 0$, so $\theta/2 = 90°$ and $\theta = 180°$: straight back</div>
+        <div class="ln">(a) Here $\cot(\theta/2) = 1$, so $\theta/2 = 45°$ and $\theta = 90°$.</div>
+        <div class="ln">(b) Here $\cot(\theta/2) = \dfrac{1}{\sqrt3}$, so $\theta/2 = 60°$ and $\theta = 120°$.</div>
+        <div class="ln">(c) Here $\cot(\theta/2) = 0$, so $\theta/2 = 90°$ and $\theta = 180°$: the particle comes straight back.</div>
       </div>
     </div>
-    <div class="remember">Rutherford: $b = \dfrac{k}{2E}\cot\dfrac\theta2$, with $k = Z_1Z_2e^2/4\pi\varepsilon_0$. Smaller $b$, bigger deflection.</div>
+    <div class="remember">In Rutherford scattering $b = \dfrac{k}{2E}\cot\dfrac\theta2$, with $k = Z_1Z_2e^2/4\pi\varepsilon_0$; a smaller impact parameter gives a larger deflection.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Rutherford: cross-section">
     <h2>Step 15 · Rutherford scattering (2): the cross-section</h2>
-    <div class="idea">Put $b(\theta)$ into the step-13 formula: $$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\theta/2)}$$ Head-on, the particle stops at the <b>distance of closest approach</b> $d = k/E$.</div>
-    <div class="example"><span class="tagline">Where it comes from</span>
+    <div class="idea">Substituting $b(\theta)$ into the formula of step 13 gives $$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\theta/2)}.$$ In a head-on collision the particle stops at the <b>distance of closest approach</b>, $d = k/E$.</div>
+    <div class="example"><span class="tagline">Worked derivation: derive the Rutherford cross-section</span>
       <div class="walk">
-        <div class="ln">$\left|\dfrac{db}{d\theta}\right| = \dfrac{k}{2E}\cdot\dfrac12\cdot\dfrac{1}{\sin^2(\theta/2)} = \dfrac{k}{4E\sin^2(\theta/2)}$</div>
-        <div class="ln">$\dfrac{b}{\sin\theta} = \dfrac{k}{2E}\cdot\dfrac{\cos(\theta/2)}{\sin(\theta/2)}\cdot\dfrac{1}{2\sin(\theta/2)\cos(\theta/2)} = \dfrac{k}{4E\sin^2(\theta/2)}$</div>
-        <div class="ln">Multiply: $\left(\dfrac{k}{4E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$</div>
-        <div class="ln">Closest approach, head-on: all the kinetic energy becomes potential energy, $E = k/d$</div>
+        <div class="ln">The derivative is $\left|\dfrac{db}{d\theta}\right| = \dfrac{k}{2E}\cdot\dfrac12\cdot\dfrac{1}{\sin^2(\theta/2)} = \dfrac{k}{4E\sin^2(\theta/2)}$.</div>
+        <div class="ln">The other factor is $\dfrac{b}{\sin\theta} = \dfrac{k}{2E}\cdot\dfrac{\cos(\theta/2)}{\sin(\theta/2)}\cdot\dfrac{1}{2\sin(\theta/2)\cos(\theta/2)} = \dfrac{k}{4E\sin^2(\theta/2)}$.</div>
+        <div class="ln">Multiplying the two gives $\left(\dfrac{k}{4E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$.</div>
+        <div class="ln">In a head-on collision all the kinetic energy becomes potential energy at the closest approach, so $E = k/d$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example: Geiger and Marsden's numbers</span>
+    <div class="example"><span class="tagline">Worked example: compare the counts at 60° and 90°, and find the closest approach of a 5 MeV α particle to a gold nucleus</span>
       <div class="walk">
-        <div class="ln">Counts at 60° vs 90°: ratio $= \dfrac{\sin^4 45°}{\sin^4 30°}$</div>
-        <div class="ln">$\sin^4 45° = \left(\tfrac{1}{\sqrt2}\right)^4 = \tfrac14$ and $\sin^4 30° = \left(\tfrac12\right)^4 = \tfrac1{16}$</div>
-        <div class="ln">Ratio $= \dfrac{1/4}{1/16} = 4$: four times as many at 60°</div>
-        <div class="ln">A 5 MeV α ($Z = 2$) at gold ($Z = 79$). Use $\dfrac{e^2}{4\pi\varepsilon_0} = 1.44$ MeV·fm</div>
-        <div class="ln">$k = 2\cdot79\cdot1.44 = 158\cdot1.44 \approx 228$ MeV·fm</div>
-        <div class="ln">$d = \dfrac{228}{5} \approx 46$ fm. The gold nucleus is about 7 fm across, so the α never touches it.</div>
+        <div class="ln">The ratio of the counts at 60° and 90° is $\dfrac{\sin^4 45°}{\sin^4 30°}$.</div>
+        <div class="ln">Here $\sin^4 45° = \left(\tfrac{1}{\sqrt2}\right)^4 = \tfrac14$ and $\sin^4 30° = \left(\tfrac12\right)^4 = \tfrac1{16}$.</div>
+        <div class="ln">So the ratio is $\dfrac{1/4}{1/16} = 4$: there are four times as many particles at 60°.</div>
+        <div class="ln">For a 5 MeV α particle ($Z = 2$) incident on gold ($Z = 79$), use $\dfrac{e^2}{4\pi\varepsilon_0} = 1.44$ MeV·fm.</div>
+        <div class="ln">Then $k = 2\cdot79\cdot1.44 = 158\cdot1.44 \approx 228$ MeV·fm.</div>
+        <div class="ln">The closest approach is $d = \dfrac{228}{5} \approx 46$ fm. The gold nucleus is about 7 fm across, so the α particle never touches it.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) Counts at 90° vs 180°? <br>
-      (b) The beam energy is doubled. What happens to the count at a fixed angle?
+      (a) In a Rutherford experiment, find the ratio of the counts at 90° and at 180°. <br>
+      (b) The beam energy is doubled. State how the count at a fixed angle changes.
       <div class="walk">
-        <div class="ln">(a) $\dfrac{\sin^4 90°}{\sin^4 45°} = \dfrac{1}{1/4} = 4$: four times as many at 90°</div>
-        <div class="ln">(b) $d\sigma/d\Omega \propto 1/E^2$: $\ 2^2 = 4$, so the count drops to a quarter</div>
+        <div class="ln">(a) The ratio is $\dfrac{\sin^4 90°}{\sin^4 45°} = \dfrac{1}{1/4} = 4$, so there are four times as many particles at 90°.</div>
+        <div class="ln">(b) Since $d\sigma/d\Omega \propto 1/E^2$ and $2^2 = 4$, the count falls to a quarter.</div>
       </div>
     </div>
-    <div class="remember">Rutherford: $\dfrac{d\sigma}{d\Omega} = \left(\dfrac{k}{4E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$. Head-on closest approach $d = k/E$; $e^2/4\pi\varepsilon_0 = 1.44$ MeV·fm.</div>
+    <div class="remember">The Rutherford cross-section is $\dfrac{d\sigma}{d\Omega} = \left(\dfrac{k}{4E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$, the head-on closest approach is $d = k/E$, and $e^2/4\pi\varepsilon_0 = 1.44$ MeV·fm.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Exam lens (1)">
     <h2>Step 16 · Exam lens (1): real CSIR questions</h2>
-    <div class="idea">Most central-force questions test one of three things: $U_{\text{eff}}$, the CM split, or ellipse geometry. Name which one first.</div>
-    <div class="try"><span class="tagline">📝 June 2013, Part B, Q43</span>
-      A planet of mass $m$ and angular momentum $L$ moves in a circular orbit in $V(r) = -k/r$. It is slightly perturbed radially. The angular frequency of radial oscillations is: <br>
+    <div class="idea">Most central-force questions test one of three things: the effective potential, the division of motion about the CM, or the geometry of the ellipse. Identify which one first.</div>
+    <div class="try"><span class="tagline">✍️ June 2013, Part B, Q43</span>
+      A planet of mass $m$ and angular momentum $L$ moves in a circular orbit in the potential $V(r) = -k/r$. It is given a small radial perturbation. The angular frequency of the resulting radial oscillations is: <br>
       (A) $mk^2/\sqrt2L^3$ &nbsp; (B) $mk^2/L^3$ &nbsp; (C) $\sqrt2mk^2/L^3$ &nbsp; (D) $\sqrt3mk^2/L^3$
       <div class="walk">
-        <div class="ln">This is step 8 exactly, with $\mu = m$</div>
-        <div class="ln">$\omega_r = \omega_\theta = \dfrac{mk^2}{L^3}$. <b>(B)</b> ✓ (book: B)</div>
+        <div class="ln">This is exactly the calculation of step 8, with $\mu = m$.</div>
+        <div class="ln">Hence $\omega_r = \omega_\theta = \dfrac{mk^2}{L^3}$. The answer is <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part B, Q28</span>
-      A binary star: $S_1$ (mass $m$) and $S_2$ (mass $2m$), distance $r$ apart, each on a circular orbit about the CM. Speeds $v_1$, $v_2$. Find $v_1/v_2$. <br>
+    <div class="try"><span class="tagline">✍️ December 2012, Part B, Q28</span>
+      A binary star system consists of $S_1$, of mass $m$, and $S_2$, of mass $2m$, a distance $r$ apart. Each moves in a circular orbit about their centre of mass, with speeds $v_1$ and $v_2$. The ratio $v_1/v_2$ is: <br>
       (A) $\sqrt2$ &nbsp; (B) 1 &nbsp; (C) 1/2 &nbsp; (D) 2
       <div class="walk">
-        <div class="ln">Step 3: $m_1r_1 = m_2r_2$, so $\dfrac{r_1}{r_2} = \dfrac{m_2}{m_1} = \dfrac{2m}{m} = 2$</div>
-        <div class="ln">The stars stay on opposite sides of the CM, so they share the same $\omega$</div>
-        <div class="ln">$\dfrac{v_1}{v_2} = \dfrac{\omega r_1}{\omega r_2} = 2$. <b>(D)</b> ✓ (book: D)</div>
+        <div class="ln">From step 3, $m_1r_1 = m_2r_2$, so $\dfrac{r_1}{r_2} = \dfrac{m_2}{m_1} = \dfrac{2m}{m} = 2$.</div>
+        <div class="ln">The stars stay on opposite sides of the CM, so they share the same angular velocity $\omega$.</div>
+        <div class="ln">Hence $\dfrac{v_1}{v_2} = \dfrac{\omega r_1}{\omega r_2} = 2$. The answer is <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2012, Part C, Q50</span>
-      A planet (mass $m$) orbits the Sun (mass $M$). The "semi-major and semi-minor axes" are $a$ and $b$. Its angular momentum is: <br>
+    <div class="try"><span class="tagline">✍️ December 2012, Part C, Q50</span>
+      A planet of mass $m$ moves round the Sun, of mass $M$, in an orbit whose "semi-major and semi-minor axes" are $a$ and $b$. Its angular momentum is: <br>
       (A) $\sqrt{2GMm^2(a + b)}$ &nbsp; (B) $\sqrt{2GMm^2(a - b)}$ &nbsp; (C) $\sqrt{\dfrac{2GMm^2ab}{a - b}}$ &nbsp; (D) $\sqrt{\dfrac{2GMm^2ab}{a + b}}$
       <div class="hint">Step 11 gives two formulas for $p$. Which one matches an option?</div>
       <div class="walk">
-        <div class="ln">$L^2 = GMm^2p$ (step 11)</div>
-        <div class="ln">With true semi-axes: $p = b^2/a$, so $L = mb\sqrt{GM/a}$. That is not among the options!</div>
-        <div class="ln">Try $p = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$ with $a, b$ as the nearest and farthest distances: $L^2 = \dfrac{2GMm^2ab}{a + b}$</div>
-        <div class="ln"><b>(D)</b> (book: D). The setters meant $a$ and $b$ as the nearest and farthest distances, not the semi-axes.</div>
-        <div class="ln">Lesson: if no option fits, check whether the question has mislabelled a quantity.</div>
+        <div class="ln">From step 11, $L^2 = GMm^2p$.</div>
+        <div class="ln">If $a$ and $b$ are the true semi-axes, then $p = b^2/a$ and $L = mb\sqrt{GM/a}$, which is not among the options.</div>
+        <div class="ln">If instead $a$ and $b$ are the nearest and farthest distances, then $p = \dfrac{2r_{\min}r_{\max}}{r_{\min} + r_{\max}}$ gives $L^2 = \dfrac{2GMm^2ab}{a + b}$.</div>
+        <div class="ln">The answer is <b>(D)</b>, in agreement with the book. The setters meant $a$ and $b$ to be the nearest and farthest distances, not the semi-axes.</div>
+        <div class="ln">The lesson: if no option fits, check whether the question has mislabelled a quantity.</div>
       </div>
     </div>
-    <div class="remember">Binary stars share one $\omega$, so speeds and orbit radii are $\propto 1/\text{mass}$: $v_1/v_2 = m_2/m_1$.</div>
+    <div class="remember">The stars of a binary share one angular velocity, so their speeds and orbital radii are inversely proportional to their masses: $v_1/v_2 = m_2/m_1$.</div>
   </section>
 
   <!-- STEP 17 -->
   <section class="step" data-title="Exam lens (2)">
     <h2>Step 17 · Exam lens (2): orbits that change</h2>
-    <div class="try"><span class="tagline">📝 Dec 2014, Part C, Q55 (Mangalyaan)</span>
-      The probe goes from Earth (circular orbit $R_E$) to Mars ($R_M$) on a half-ellipse with the Sun at a focus. Its speed at distance $r$ from the Sun: <br>
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q55 (Mangalyaan)</span>
+      A space probe travels from the Earth, in a circular orbit of radius $R_E$ about the Sun, to Mars, of orbital radius $R_M$, along half of an ellipse with the Sun at one focus. Its speed at a distance $r$ from the Sun is: <br>
       (A) $\sqrt{2GM\dfrac{R_E + R_M}{r(R_E + R_M - r)}}$ &nbsp; (B) $\sqrt{2GM\dfrac{R_E + R_M - r}{r(R_E + R_M)}}$ &nbsp; (C) $\sqrt{2GM\dfrac{R_E}{rR_M}}$ &nbsp; (D) $\sqrt{\dfrac{2GM}{r}}$
       <div class="walk">
-        <div class="ln">Nearest point $R_E$, farthest $R_M$: $\ 2a = R_E + R_M$</div>
-        <div class="ln">Vis-viva (step 12): $v^2 = GM\left(\dfrac2r - \dfrac{2}{R_E + R_M}\right)$</div>
-        <div class="ln">$= 2GM\cdot\dfrac{(R_E + R_M) - r}{r(R_E + R_M)}$ <span class="why">common denominator</span></div>
-        <div class="ln"><b>(B)</b> ✓ (book: B)</div>
-        <div class="ln">Trap: (D) is the escape speed ($a \to \infty$). The probe isn't escaping the Sun.</div>
+        <div class="ln">The nearest point is at $R_E$ and the farthest at $R_M$, so $2a = R_E + R_M$.</div>
+        <div class="ln">The vis-viva law (step 12) gives $v^2 = GM\left(\dfrac2r - \dfrac{2}{R_E + R_M}\right)$.</div>
+        <div class="ln">Over a common denominator, this is $2GM\cdot\dfrac{(R_E + R_M) - r}{r(R_E + R_M)}$.</div>
+        <div class="ln">The answer is <b>(B)</b>, in agreement with the book.</div>
+        <div class="ln">The trap: (D) is the escape speed ($a \to \infty$), but the probe is not escaping from the Sun.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 2011, Part C, Q62</span>
-      Bodies A and B ($m_B \gg m_A$) move in circular orbits. A slowly loses mass ("adiabatically"). Its orbit radius $R_A$ is proportional to: <br>
+    <div class="try"><span class="tagline">✍️ 2011, Part C, Q62</span>
+      Two bodies A and B, with $m_B \gg m_A$, move in circular orbits about each other. Body A slowly ("adiabatically") loses mass. Its orbital radius $R_A$ is proportional to: <br>
       (A) $1/m_A$ &nbsp; (B) $1/m_A^2$ &nbsp; (C) $m_A$ &nbsp; (D) $m_A^2$
-      <div class="hint">"Adiabatically" is a signal: something stays fixed during slow change. For orbital motion that's the angular momentum.</div>
+      <div class="hint">The word "adiabatically" signals that some quantity stays fixed during the slow change. For orbital motion it is the angular momentum.</div>
       <div class="walk">
-        <div class="ln">Slow change keeps the adiabatic invariant $\oint p_\theta\,d\theta = 2\pi L$ fixed. So $L$ is constant.</div>
-        <div class="ln">Circular orbit: $\dfrac{m_Av^2}{R} = \dfrac{Gm_Bm_A}{R^2}$, so $v = \sqrt{Gm_B/R}$</div>
-        <div class="ln">$L = m_AvR = m_A\sqrt{Gm_BR}$</div>
-        <div class="ln">$L$ constant: $m_A^2R = $ constant, so $R \propto 1/m_A^2$. <b>(B)</b></div>
-        <div class="ln">⚠️ The book prints (C), with a solution about a spherical shell that belongs to a different problem. Nothing gives $R \propto m_A$, so (C) is wrong.</div>
-        <div class="ln">Honest footnote: if A just shed mass gently with no push, its speed wouldn't change and $R$ would stay the same. The examiners clearly intended the adiabatic-invariant argument.</div>
+        <div class="ln">A slow change keeps the adiabatic invariant $\oint p_\theta\,d\theta = 2\pi L$ fixed, so $L$ is constant.</div>
+        <div class="ln">For a circular orbit, $\dfrac{m_Av^2}{R} = \dfrac{Gm_Bm_A}{R^2}$, so $v = \sqrt{Gm_B/R}$.</div>
+        <div class="ln">The angular momentum is then $L = m_AvR = m_A\sqrt{Gm_BR}$.</div>
+        <div class="ln">Since $L$ is constant, $m_A^2R$ is constant, so $R \propto 1/m_A^2$. The answer is <b>(B)</b>.</div>
+        <div class="ln">⚠️ The book prints (C), with a solution about a spherical shell that belongs to a different problem. No argument gives $R \propto m_A$, so (C) is wrong.</div>
+        <div class="ln">An honest footnote: if A simply shed mass gently without any push, its speed would not change and $R$ would stay the same. The examiners clearly intended the adiabatic-invariant argument.</div>
       </div>
     </div>
-    <div class="remember">"Slowly" or "adiabatically" means the action $\oint p\,dq$ stays fixed. For an orbit that is $L$; for a circular gravity orbit, $L = m\sqrt{GMR}$.</div>
+    <div class="remember">"Slowly" or "adiabatically" means that the action $\oint p\,dq$ stays fixed; for an orbit this is $L$, and for a circular gravitational orbit $L = m\sqrt{GMR}$.</div>
   </section>
 
   <!-- STEP 18 -->
   <section class="step" data-title="Practice set">
     <h2>Step 18 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $\mu$ for $m_1 = 4$, $m_2 = 12$? &nbsp; (2) Orbit radius ×4: period?
+      (1) Find the reduced mass of two bodies of masses $m_1 = 4$ kg and $m_2 = 12$ kg. <br>(2) The radius of a circular gravitational orbit is multiplied by 4. Find the factor by which the period changes.
       <div class="walk">
-        <div class="ln">(1) $\dfrac{4\cdot12}{4 + 12} = \dfrac{48}{16} = 3$</div>
-        <div class="ln">(2) $4^{3/2} = 8$: period ×8</div>
+        <div class="ln">(1) The reduced mass is $\dfrac{4\cdot12}{4 + 12} = \dfrac{48}{16} = 3$ kg.</div>
+        <div class="ln">(2) The period changes by a factor $4^{3/2} = 8$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) $V = -k/r$. $L$ is doubled. What happens to the circular-orbit radius and to $\omega_r$? <br>
-      (4) A Rutherford detector counts 400 per minute at 60°. How many at 90°?
+      (3) A particle moves in the potential $V = -k/r$, and its angular momentum $L$ is doubled. State how the radius of the circular orbit and the radial oscillation frequency $\omega_r$ change. <br>
+      (4) In a Rutherford experiment, a detector records 400 counts per minute at 60°. Find the count rate at 90°.
       <div class="walk">
-        <div class="ln">(3) $r_c = L^2/\mu k \propto L^2$: $\ 2^2 = 4$, radius ×4</div>
-        <div class="ln">(3) $\omega_r = \mu k^2/L^3 \propto L^{-3}$: $\ 2^3 = 8$, so $\omega_r$ ÷8</div>
-        <div class="ln">(4) From step 15, 90° gets a quarter of the 60° count: $400/4 = 100$ per minute</div>
+        <div class="ln">(3) Since $r_c = L^2/\mu k \propto L^2$ and $2^2 = 4$, the radius is multiplied by 4.</div>
+        <div class="ln">(3) Since $\omega_r = \mu k^2/L^3 \propto L^{-3}$ and $2^3 = 8$, $\omega_r$ is divided by 8.</div>
+        <div class="ln">(4) From step 15, the count at 90° is a quarter of the count at 60°, so it is $400/4 = 100$ per minute.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) A particle moves on a circle that passes through the force centre: $r = 2R\cos\theta$. Find the force law.
-      <div class="hint">$u = \dfrac{\sec\theta}{2R}$. You'll need $\dfrac{d}{d\theta}\sec\theta = \sec\theta\tan\theta$ and $1 + \tan^2\theta = \sec^2\theta$.</div>
+      (5) A particle moves under a central force along a circle that passes through the force centre, $r = 2R\cos\theta$. Find the force law.
+      <div class="hint">Here $u = \dfrac{\sec\theta}{2R}$. You will need $\dfrac{d}{d\theta}\sec\theta = \sec\theta\tan\theta$ and $1 + \tan^2\theta = \sec^2\theta$.</div>
       <div class="walk">
-        <div class="ln">$u' = \dfrac{\sec\theta\tan\theta}{2R}$</div>
-        <div class="ln">$u'' = \dfrac{\sec\theta\tan^2\theta + \sec^3\theta}{2R}$</div>
-        <div class="ln">$u'' + u = \dfrac{\sec\theta(\tan^2\theta + 1) + \sec^3\theta}{2R} = \dfrac{2\sec^3\theta}{2R} = \dfrac{\sec^3\theta}{R}$</div>
-        <div class="ln">$\sec\theta = 2Ru$, so $\sec^3\theta = 8R^3u^3$ and $u'' + u = 8R^2u^3$</div>
-        <div class="ln">$F = -\dfrac{L^2u^2}{\mu}(u'' + u) = -\dfrac{8R^2L^2}{\mu}u^5 \propto -\dfrac{1}{r^5}$</div>
+        <div class="ln">The first derivative is $u' = \dfrac{\sec\theta\tan\theta}{2R}$.</div>
+        <div class="ln">The second derivative is $u'' = \dfrac{\sec\theta\tan^2\theta + \sec^3\theta}{2R}$.</div>
+        <div class="ln">Hence $u'' + u = \dfrac{\sec\theta(\tan^2\theta + 1) + \sec^3\theta}{2R} = \dfrac{2\sec^3\theta}{2R} = \dfrac{\sec^3\theta}{R}$.</div>
+        <div class="ln">Since $\sec\theta = 2Ru$, $\sec^3\theta = 8R^3u^3$, and so $u'' + u = 8R^2u^3$.</div>
+        <div class="ln">The Binet equation then gives $F = -\dfrac{L^2u^2}{\mu}(u'' + u) = -\dfrac{8R^2L^2}{\mu}u^5$, which is proportional to $-\dfrac{1}{r^5}$.</div>
       </div>
     </div>
   </section>
@@ -585,29 +585,29 @@
   <!-- STEP 19 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 19 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
       <li>Why does a central force keep the motion in one plane?</li>
-      <li>What is the effective potential, and where on its graph is a circular orbit?</li>
-      <li>Why does a planet's orbit close on itself, while most power-law orbits don't?</li>
+      <li>What is the effective potential, and where on its graph does a circular orbit lie?</li>
+      <li>Why does a planet's orbit close on itself, while most power-law orbits do not?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. The force is along $\vec r$, so there's no torque. $\vec L$ keeps its direction, and the motion stays in the plane perpendicular to it.</div>
-        <div class="ln">2. $U_{\text{eff}} = L^2/2\mu r^2 + V(r)$: the real potential plus a centrifugal barrier. The radial motion is a 1-D problem in it. A circular orbit sits at its minimum.</div>
-        <div class="ln">3. For $1/r^2$ the radial wobble has the same frequency as the orbit ($\omega_r = \omega_\theta$), so after one turn $r$ is back where it started. For a general power, $\omega_r/\omega_\theta = \sqrt{n + 3}$ isn't 1 or 2, so the orbit precesses.</div>
+        <div class="ln">1. The force acts along $\vec r$, so it exerts no torque. The vector $\vec L$ keeps its direction, and the motion stays in the plane perpendicular to it.</div>
+        <div class="ln">2. The effective potential $U_{\text{eff}} = L^2/2\mu r^2 + V(r)$ is the real potential plus a centrifugal barrier, and the radial motion is a one-dimensional problem in it. A circular orbit lies at its minimum.</div>
+        <div class="ln">3. For a $1/r^2$ force the radial oscillation has the same frequency as the orbit ($\omega_r = \omega_\theta$), so after one revolution $r$ returns to its starting value. For a general power, $\omega_r/\omega_\theta = \sqrt{n + 3}$ is neither 1 nor 2, so the orbit precesses.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: reduced mass, orbit scaling, power-law orbits, ellipses and vis-viva, Rutherford ratios).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on the reduced mass, the scaling of orbits, power-law orbits, ellipses and the vis-viva law, and Rutherford count ratios.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 2.04 complete</h2>
-    <p>You can now reduce two bodies to one, use the effective potential, find circular orbits and their stability, read Kepler ellipses, use vis-viva, and work out scattering cross-sections. To lock it in:</p>
+    <h2>Lesson 2.04 complete</h2>
+    <p>You can now reduce a two-body problem to one body, use the effective potential, find circular orbits and test their stability, read Kepler ellipses, use the vis-viva law, and work out scattering cross-sections. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 8 (radial oscillations) from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> work through step 8 (radial oscillations) again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['mech-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
