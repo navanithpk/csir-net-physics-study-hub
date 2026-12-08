@@ -313,6 +313,11 @@ window.LIBRARY = {
       8: [{ book: "taylor", where: "§1.6 Example 1.1: a block sliding down an incline (tilted axes, N = mg cos θ)", pages: [24, 25] }],
       9: [{ book: "taylor", where: "§1.6 Example 1.1: with friction, a = g(sin θ − μ cos θ) (Eq. 1.36)", pages: [24, 25] }],
     },
+    "hs-02": {
+      11: [{ book: "taylor", where: "§3.4 Torque Γ = r × F as the rate of change of angular momentum", pages: [90, 90] }],
+      13: [{ book: "taylor", where: "§10.2 Rotation about a fixed axis: L_z = Iω, I = Σ m ρ²", pages: [372, 373] }],
+      14: [{ book: "taylor", where: "§10.2 Rotation about a fixed axis: L_z = Iω, I = Σ m ρ²", pages: [372, 373] }],
+    },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },
            { book: "goldstein", where: "§3.1 Reduction to the equivalent one-body problem", pages: [70, 72] }],

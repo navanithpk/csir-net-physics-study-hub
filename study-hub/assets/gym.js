@@ -1619,6 +1619,51 @@
     } },
   });
 
+  // ---- Module 0 · lesson 02: torque, equilibrium & net acceleration (g = 10) ----
+  const SIN = { 30: 0.5, 37: 0.6, 53: 0.8, 90: 1 }, TAN = { 37: 0.75, 45: 1, 53: 4 / 3 }, TANS = { 37: "\\tfrac{3}{4}", 45: "1", 53: "\\tfrac{4}{3}" };
+  Object.assign(GEN, {
+    htorque: { lesson: "hs-02", name: "Torque of a force", make() {
+      const r = pick([0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5]), F = pick([10, 12, 15, 20, 25, 30, 40, 50, 60, 80]), th = pick([30, 37, 53, 90]);
+      const tau = r * F * SIN[th], arm = r * SIN[th];
+      return { prompt: `A ${F} N force acts ${r} m from a pivot, at $${th}°$ to the line joining the pivot to the point of action. Find the torque and the lever arm.`, steps: [
+        `$\\tau = rF\\sin\\theta = ${r}\\cdot${F}\\cdot\\sin${th}°$, with $\\sin${th}° = ${SIN[th]}$`,
+        `$\\tau ${eqv(tau)}$ N·m`,
+        `Lever arm $= r\\sin\\theta = ${r}\\cdot${SIN[th]} ${eqv(arm)}$ m. Check: $F\\times$ arm $= ${F}\\cdot${r2(arm)} ${eqv(F * r2(arm))}$ ✓`,
+        `Answer: $\\tau ${eqv(tau)}$ N·m, lever arm $${eqv(arm).replace(/^= /, "")}$ m`] };
+    } },
+    hbeam: { lesson: "hs-02", name: "Beam on two supports: the reactions", make() {
+      const L = R(3, 10), W = 10 * R(5, 40), P = 50 * R(1, 16), x = R(1, L - 1);
+      const RB = (W * L / 2 + P * x) / L, RA = W + P - RB, mom = W * L / 2 + P * x;
+      return { prompt: `A uniform ${L} m beam weighing ${W} N rests on supports at its two ends, A and B. A ${P} N load sits ${x} m from A. Find the reactions $R_A$ and $R_B$.`, steps: [
+        `Torques about A ($R_A$ drops out): $R_B\\cdot${L} = ${W}\\cdot${L / 2} + ${P}\\cdot${x} = ${mom}$`,
+        `$R_B = \\dfrac{${mom}}{${L}} ${eqv(RB)}$ N`,
+        `Forces: $R_A = ${W} + ${P} - R_B ${eqv(RA)}$ N`,
+        `Check about B: $R_A\\cdot${L} ${eqv(RA * L)}$ and $${W}\\cdot${L / 2} + ${P}\\cdot${L - x} = ${W * L / 2 + P * (L - x)}$ ✓`,
+        `Answer: $R_A ${eqv(RA)}$ N, $\\ R_B ${eqv(RB)}$ N`] };
+    } },
+    hladder: { lesson: "hs-02", name: "Ladder against a smooth wall", make() {
+      const W = 50 * R(2, 12), th = pick([37, 45, 53]), t = TAN[th], f = W / (2 * t), mu = 1 / (2 * t);
+      return { prompt: `A uniform ladder weighing ${W} N leans at $${th}°$ to the floor against a smooth wall. Find the friction force at the foot, the wall's push, and the least $\\mu$ that stops it slipping. ($\\tan${th}° = ${TANS[th]}$)`, steps: [
+        `Floor: $N = W = ${W}$ N. Wall pushes sideways only, so $f = N_w$.`,
+        `Torques about the foot: $N_wL\\sin\\theta = W\\tfrac L2\\cos\\theta$, so $N_w = \\dfrac{W}{2\\tan\\theta}$`,
+        `$N_w = f = \\dfrac{${W}}{2\\cdot${TANS[th]}} ${eqv(f)}$ N`,
+        `$\\mu_{\\min} = \\dfrac fN = \\dfrac{1}{2\\tan\\theta} ${eqv(mu)}$`,
+        `Answer: $f = N_w ${eqv(f)}$ N, $\\ \\mu_{\\min} ${eqv(mu)}$`] };
+    } },
+    hatwood: { lesson: "hs-02", name: "Atwood machine (light or heavy pulley)", make() {
+      let m1, m2; do { m1 = R(2, 10); m2 = R(1, 9); } while (m2 >= m1);
+      const kind = pick(["light", "disc", "ring"]), M = kind === "light" ? 0 : 2 * R(1, 3), k = kind === "disc" ? M / 2 : kind === "ring" ? M : 0;
+      const a = ((m1 - m2) * 10) / (m1 + m2 + k), T1 = m1 * (10 - a), T2 = m2 * (10 + a);
+      const pul = kind === "light" ? "a light pulley" : `a uniform ${kind} pulley of mass ${M} kg`;
+      const steps = [kind === "light" ? "Light pulley: nothing extra to spin up, $I/R^2 = 0$" : `$I/R^2 = ${kind === "disc" ? `\\tfrac12\\cdot${M}` : `${M}`} = ${k}$ kg (extra mass to spin up)`,
+        `$a = \\dfrac{(${m1} - ${m2})\\cdot10}{${m1} + ${m2}${k ? ` + ${k}` : ""}} = \\dfrac{${(m1 - m2) * 10}}{${m1 + m2 + k}} ${eqv(a)}\\ \\text{m/s}^2$`,
+        `$T_1 = ${m1}(10 - ${r2(a)}) ${eqv(T1)}$ N (heavier side); $\\ T_2 = ${m2}(10 + ${r2(a)}) ${eqv(T2)}$ N`,
+        k ? `Check on the pulley: $T_1 - T_2 ${eqv(T1 - T2)}$ and $\\tfrac{I}{R^2}a ${eqv(k * a)}$ ✓` : `Light pulley: $T_1 = T_2$ ✓`,
+        `Answer: $a ${eqv(a)}\\ \\text{m/s}^2$, $\\ T_1 ${eqv(T1)}$ N, $\\ T_2 ${eqv(T2)}$ N`];
+      return { prompt: `Masses ${m1} kg and ${m2} kg hang over ${pul}; the string doesn't slip. Find the acceleration and the tension on each side. ($g = 10\\ \\text{m/s}^2$)`, steps };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEE problem suite · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hs-jee" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Problem sets</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>🏆 JEE problem suite</h1>
+  <p class="meta">Module 0 · JEE Main &amp; Advanced level · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- SET 0 -->
+  <section class="step" data-title="How to use this suite">
+    <h2>How to use this suite</h2>
+    <div class="idea">Each set matches a Module 0 lesson, at two levels: <br>• <b>JEE Main</b>: one or two ideas, about 2–3 minutes each. <br>• <b>JEE Advanced</b>: several ideas chained together. Take your time; use the hint first.</div>
+    <p>These problems are written for this hub in the style and at the level of JEE Main and Advanced. They are <b>not</b> copied from past papers, so no year is attached to them. Official past papers with answer keys are free on the JEE Advanced website (jeeadv.ac.in); if you add some to the project, they can be tagged and solved like the CSIR bank.</p>
+    <p>For each problem: write a full solution on paper, then open the steps one line at a time and compare. $g = 10\ \text{m/s}^2$ throughout.</p>
+    <p>Sets so far: friction &amp; inclines (lesson 0.01), torque, equilibrium &amp; pulleys (lesson 0.02). New sets arrive with each lesson.</p>
+  </section>
+
+  <!-- SET 1 -->
+  <section class="step" data-title="Friction · JEE Main">
+    <h2>Set 1 · Friction &amp; inclines · JEE Main</h2>
+    <div class="try"><span class="tagline">M1 · A growing push</span>
+      A 5 kg block rests on a floor ($\mu_s = 0.4$, $\mu_k = 0.3$). A horizontal force $F = 2t$ N acts on it ($t$ in seconds). When does it start to move, and what is its acceleration 5 s later?
+      <div class="walk">
+        <div class="ln">$f_{s,\max} = 0.4\cdot50 = 20$ N, reached when $2t = 20$: $\ t = 10$ s</div>
+        <div class="ln">5 s later, $t = 15$ s: $F = 30$ N; kinetic friction $0.3\cdot50 = 15$ N</div>
+        <div class="ln">$a = \dfrac{30 - 15}{5} = 3\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">M2 · Taking a flat bend</span>
+      Tyres and road have $\mu_s = 0.5$. What is the fastest a car can take a flat bend of radius 20 m?
+      <div class="walk">
+        <div class="ln">Friction supplies the centripetal force: $\dfrac{mv^2}{r} \le \mu_smg$</div>
+        <div class="ln">$v^2 \le \mu_sgr = 0.5\cdot10\cdot20 = 100$</div>
+        <div class="ln">$v_{\max} = 10$ m/s (36 km/h). The mass cancels.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">M3 · Steeper than the angle of repose</span>
+      A block's angle of repose on a plank is $37°$. The plank is tilted to $53°$. Taking $\mu_k = \mu_s$, find the block's acceleration.
+      <div class="walk">
+        <div class="ln">$\mu = \tan37° = 0.75$</div>
+        <div class="ln">$a = 10(\sin53° - 0.75\cos53°) = 10(0.8 - 0.45) = 3.5\ \text{m/s}^2$</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">M4 · Two blocks in contact</span>
+      Blocks A (2 kg) and B (3 kg) touch on a rough floor ($\mu_k = 0.2$ for both). A 25 N push acts on A, towards B. Find the acceleration and the force A exerts on B.
+      <div class="walk">
+        <div class="ln">Friction: $0.2\cdot20 = 4$ N on A, $0.2\cdot30 = 6$ N on B; total 10 N</div>
+        <div class="ln">$a = \dfrac{25 - 10}{5} = 3\ \text{m/s}^2$</div>
+        <div class="ln">On B alone: $P - 6 = 3\cdot3$, so $P = 15$ N</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">M5 · A rope hanging off a table</span>
+      A uniform rope lies on a table ($\mu_s = 0.25$) with part of it hanging over the edge. What is the largest fraction that can hang without the rope sliding?
+      <div class="walk">
+        <div class="ln">Let fraction $x$ hang. Its weight $xmg$ is resisted by friction on the rest: $\mu(1 - x)mg$</div>
+        <div class="ln">Just about to slide: $x = \mu(1 - x)$, so $x = \dfrac{\mu}{1 + \mu}$</div>
+        <div class="ln">$x = \dfrac{0.25}{1.25} = \dfrac15$: 20% of the rope</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SET 2 -->
+  <section class="step" data-title="Friction · JEE Advanced">
+    <h2>Set 2 · Friction &amp; inclines · JEE Advanced</h2>
+    <div class="try"><span class="tagline">A1 · Pulling the bottom block</span>
+      Block A (2 kg) sits on block B (4 kg). Between them $\mu_s = \mu_k = 0.4$; the floor is smooth. A horizontal force $F$ pulls B. (a) Largest $F$ for which they move together? (b) For $F = 36$ N, the accelerations of A and B, and A's acceleration relative to B?
+      <div class="hint">Friction from B is the only horizontal force on A.</div>
+      <div class="walk">
+        <div class="ln">(a) A's largest acceleration: $\dfrac{0.4\cdot20}{2} = 4\ \text{m/s}^2$. Together: $F = 6\cdot4 = 24$ N</div>
+        <div class="ln">(b) $36 \gt 24$: they slip. Kinetic friction 8 N: $a_A = 8/2 = 4\ \text{m/s}^2$</div>
+        <div class="ln">On B, friction acts backwards: $a_B = \dfrac{36 - 8}{4} = 7\ \text{m/s}^2$</div>
+        <div class="ln">Relative: $4 - 7 = -3\ \text{m/s}^2$. A slides backwards on B at $3\ \text{m/s}^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">A2 · A block on an accelerating wedge</span>
+      A block rests on the $37°$ face of a wedge ($\mu = 0.25$). The wedge is pushed horizontally with acceleration $a$, in the direction that presses the block into the face. For which range of $a$ does the block not slide?
+      <div class="hint">Work in the wedge's frame: add a pseudo-force $ma$ opposite to the wedge's acceleration.</div>
+      <div class="walk">
+        <div class="ln">Into the face: $N = m(g\cos\theta + a\sin\theta)$. Down the face: $m(g\sin\theta - a\cos\theta)$</div>
+        <div class="ln">Small $a$, about to slide down: $g\sin\theta - a\cos\theta = \mu(g\cos\theta + a\sin\theta)$, so $a_{\min} = g\dfrac{\sin\theta - \mu\cos\theta}{\cos\theta + \mu\sin\theta}$</div>
+        <div class="ln">$a_{\min} = 10\cdot\dfrac{0.6 - 0.2}{0.8 + 0.15} = \dfrac{4}{0.95} \approx 4.2\ \text{m/s}^2$</div>
+        <div class="ln">Large $a$, about to slide up: $a_{\max} = g\dfrac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\theta} = 10\cdot\dfrac{0.8}{0.65} \approx 12.3\ \text{m/s}^2$</div>
+        <div class="ln">So $4.2 \lesssim a \lesssim 12.3\ \text{m/s}^2$. (Smooth face: only $a = g\tan\theta = 7.5$ works.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">A3 · Onto a conveyor belt</span>
+      A 1 kg parcel is dropped (at rest) onto a belt moving at 4 m/s, with $\mu_k = 0.2$. How long until it moves with the belt? How far does it slip relative to the belt? How much heat is made, and how much work does the belt's motor do?
+      <div class="walk">
+        <div class="ln">Friction speeds the parcel up: $a = \mu g = 2\ \text{m/s}^2$, so $t = 4/2 = 2$ s</div>
+        <div class="ln">Parcel moves $\tfrac12\cdot2\cdot2^2 = 4$ m; belt moves $4\cdot2 = 8$ m; slip $= 4$ m</div>
+        <div class="ln">Heat $=$ friction × slip $= 2\cdot4 = 8$ J; parcel's KE $= \tfrac12\cdot1\cdot16 = 8$ J</div>
+        <div class="ln">Motor's work $=$ friction × belt's distance $= 2\cdot8 = 16$ J $= 8 + 8$ ✓ (always half wasted)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">A4 · Two blocks tied on a slope</span>
+      Two 2 kg blocks on a $37°$ slope are joined by a light string along the slope. The lower block has $\mu_A = 0.25$, the upper one $\mu_B = 0.5$. Released from rest: common acceleration and tension? What changes if the blocks swap places?
+      <div class="walk">
+        <div class="ln">Alone: $a_A = 10(0.6 - 0.2) = 4$, $\ a_B = 10(0.6 - 0.4) = 2\ \text{m/s}^2$. The lower one is faster, so the string goes taut.</div>
+        <div class="ln">Net down-slope forces: A: $12 - 4 = 8$ N; B: $12 - 8 = 4$ N. $\ a = \dfrac{8 + 4}{4} = 3\ \text{m/s}^2$</div>
+        <div class="ln">On A: $8 - T = 2\cdot3$, so $T = 2$ N</div>
+        <div class="ln">Swapped: the faster block is on top and would push, but a string can't push. It goes slack; each slides on its own (4 and 2 m/s²) until they touch.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SET 3 -->
+  <section class="step" data-title="Torque & pulleys · JEE Main">
+    <h2>Set 3 · Torque, equilibrium &amp; pulleys · JEE Main</h2>
+    <div class="try"><span class="tagline">T1 · Metre-stick balance</span>
+      A metre stick balances at its 50 cm mark. A 20 g mass hangs at the 20 cm mark. Where must a 30 g mass hang to restore balance?
+      <div class="walk">
+        <div class="ln">The stick's own weight acts at the pivot: no torque.</div>
+        <div class="ln">$20\cdot(50 - 20) = 30\cdot d$, so $d = \dfrac{600}{30} = 20$ cm</div>
+        <div class="ln">On the other side: the 70 cm mark</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">T2 · A beam held by a cable</span>
+      A uniform 4 m beam (200 N) is hinged to a wall at one end. A cable from the other end to the wall makes $30°$ with the beam, keeping it level. Find the tension and the hinge force.
+      <div class="walk">
+        <div class="ln">About the hinge: $T\sin30°\cdot4 = 200\cdot2$, so $2T = 400$ and $T = 200$ N</div>
+        <div class="ln">Hinge, horizontal: $T\cos30° = 200\cdot0.866 \approx 173$ N (away from the wall)</div>
+        <div class="ln">Hinge, vertical: $200 - T\sin30° = 200 - 100 = 100$ N (up)</div>
+        <div class="ln">Size: $\sqrt{173^2 + 100^2} = \sqrt{40000} = 200$ N</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">T3 · A rod released from horizontal</span>
+      A uniform rod (2 m, 6 kg) is hinged at one end, held level and let go. Find its angular acceleration at the start. (Rod about its end: $I = \tfrac13mL^2$.)
+      <div class="walk">
+        <div class="ln">Torque from the weight at the middle: $\tau = 60\cdot1 = 60$ N·m</div>
+        <div class="ln">$I = \tfrac13\cdot6\cdot2^2 = 8\ \text{kg m}^2$</div>
+        <div class="ln">$\alpha = \dfrac{\tau}{I} = \dfrac{60}{8} = 7.5\ \text{rad/s}^2$ (the formula $\dfrac{3g}{2L}$ gives the same)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">T4 · Atwood with a heavy pulley</span>
+      3 kg and 1 kg hang over a uniform disc pulley of mass 2 kg. Find $a$ and both tensions.
+      <div class="walk">
+        <div class="ln">$I/R^2 = \tfrac12\cdot2 = 1$ kg; $\ a = \dfrac{30 - 10}{3 + 1 + 1} = 4\ \text{m/s}^2$</div>
+        <div class="ln">$T_1 = 3(10 - 4) = 18$ N; $\ T_2 = 1(10 + 4) = 14$ N</div>
+        <div class="ln">Check: $T_1 - T_2 = 4 = \tfrac12\cdot2\cdot4$ ✓</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">T5 · Table, heavy pulley, hanging mass</span>
+      A 2 kg block on a smooth table is tied over a 2 kg disc pulley to a hanging 2 kg mass. Find $a$ and the tension in each part of the string.
+      <div class="walk">
+        <div class="ln">$a = \dfrac{20}{2 + 2 + 1} = 4\ \text{m/s}^2$</div>
+        <div class="ln">Hanging side: $T_1 = 2(10 - 4) = 12$ N; table side: $T_2 = 2\cdot4 = 8$ N</div>
+        <div class="ln">Check: $T_1 - T_2 = 4 = \tfrac12\cdot2\cdot4$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SET 4 -->
+  <section class="step" data-title="Torque & pulleys · JEE Advanced">
+    <h2>Set 4 · Torque, equilibrium &amp; pulleys · JEE Advanced</h2>
+    <div class="try"><span class="tagline">TA1 · Ladder, rough wall and rough floor</span>
+      A uniform ladder leans on a wall. Both wall and floor have $\mu = 0.5$. What is the smallest angle with the floor at which it can stand?
+      <div class="hint">Lesson 0.02, step 16 (7): $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$.</div>
+      <div class="walk">
+        <div class="ln">$\tan\theta = \dfrac{1 - 0.25}{2\cdot0.5} = 0.75$</div>
+        <div class="ln">$\theta = 37°$. (With a smooth wall: $\tan\theta = 1$, $45°$: the rough wall helps.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">TA2 · Cube on a tilting plank</span>
+      A cube sits on a plank that is slowly tilted. (a) If it doesn't slide, at what angle does it topple? (b) With $\mu_s = 0.75$, which happens first?
+      <div class="walk">
+        <div class="ln">(a) It topples when the vertical through its centre passes the lower edge: $\tan\theta = \dfrac{a/2}{a/2} = 1$, so $45°$</div>
+        <div class="ln">(b) It slides when $\tan\theta = \mu_s = 0.75$, i.e. at $37°$. That comes first: it slides.</div>
+        <div class="ln">Rule: a cube slides first if $\mu_s \lt 1$, topples first if $\mu_s \gt 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">TA3 · The hinge force at release</span>
+      A uniform rod (mass $m$, length $L$), hinged at one end, is released from horizontal. Find the hinge force just after release.
+      <div class="walk">
+        <div class="ln">$\alpha = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L}$; centre's acceleration $a = \alpha\dfrac L2 = \dfrac{3g}{4}$ (down)</div>
+        <div class="ln">Vertical: $mg - R = m\cdot\dfrac{3g}{4}$, so $R = \dfrac{mg}{4}$</div>
+        <div class="ln">Horizontal: $\omega = 0$ at the start, so no centripetal pull: zero. Hinge force $= mg/4$, up.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">TA4 · Speed by energy</span>
+      A 1 kg mass hangs from a string wound on a 2 kg uniform disc that turns on a fixed axle. Released from rest, how fast is it moving after falling 2 m?
+      <div class="walk">
+        <div class="ln">Energy: $mgh = \tfrac12mv^2 + \tfrac12I\omega^2$ with $\omega = v/R$ and $I = \tfrac12MR^2$</div>
+        <div class="ln">$mgh = \tfrac12\left(m + \tfrac M2\right)v^2$, so $v^2 = \dfrac{2mgh}{m + M/2} = \dfrac{2\cdot1\cdot10\cdot2}{2} = 20$</div>
+        <div class="ln">$v = \sqrt{20} \approx 4.5$ m/s. Check by forces: $a = \dfrac{10}{1 + 1} = 5$, and $v^2 = 2\cdot5\cdot2 = 20$ ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SET END -->
+  <section class="step" data-title="What's next">
+    <h2>What's next</h2>
+    <p>Score yourself: how many did you solve on paper before opening the steps?</p>
+    <ul>
+      <li>Most of the Main sets: you're ready for the next lesson.</li>
+      <li>Stuck on an Advanced one: redo it in three days without looking. Those are the ones that build skill.</li>
+    </ul>
+    <p>Next sets: moment of inertia (lesson 0.03) and rolling (0.04), then capacitors and circuits.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>🎉 All current sets done</h2>
+    <p>New sets appear here as each Module 0 lesson is added.</p>
+    <p><a href="#" onclick="HUB.S.lessons['hs-jee'].at=0;HUB.save();location.reload();return false;">↺ Start the suite again from the top</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

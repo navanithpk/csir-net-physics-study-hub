@@ -31,6 +31,7 @@
   <a class="on" href="formulas.html">📄 Formula sheets</a>
   <div id="lessonnav"></div>
   <h4>On this page</h4>
+  <a href="#hs-mech">0 · Friction, torque &amp; net acceleration</a>
   <a href="#diff">Differential calculus</a>
   <a href="#int">Integral calculus &amp; ILATE</a>
   <a href="#lap">Laplace &amp; inverse Laplace</a>
@@ -40,7 +41,49 @@
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs).</p>
+
+  <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
+  <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
+  <table>
+    <tr><th>Friction &amp; inclines</th><th>Formula</th></tr>
+    <tr><td>Static friction</td><td>$f_s \le \mu_sN$ (equals the applied force until slipping)</td></tr>
+    <tr><td>Kinetic friction</td><td>$f_k = \mu_kN$, opposite to the velocity</td></tr>
+    <tr><td>Sliding to a stop</td><td>$a = \mu_kg$, $\ d = \dfrac{v^2}{2\mu_kg}$, $\ t = \dfrac{v}{\mu_kg}$</td></tr>
+    <tr><td>Pull / push at $\theta$</td><td>$N = mg \mp F\sin\theta$ (pull above: $-$; push below: $+$)</td></tr>
+    <tr><td>Best pulling angle</td><td>$\tan\theta = \mu$, $\ F_{\min} = \dfrac{\mu mg}{\sqrt{1 + \mu^2}}$</td></tr>
+    <tr><td>Smooth incline</td><td>$N = mg\cos\theta$, $\ a = g\sin\theta$</td></tr>
+    <tr><td>Rough incline, sliding down</td><td>$a = g(\sin\theta - \mu_k\cos\theta)$</td></tr>
+    <tr><td>Rough incline, sliding up</td><td>deceleration $g(\sin\theta + \mu_k\cos\theta)$</td></tr>
+    <tr><td>Angle of repose</td><td>$\tan\theta_{\max} = \mu_s$; at rest, $f = mg\sin\theta$</td></tr>
+    <tr><td>Force along slope</td><td>push up steadily: $mg(\sin\theta + \mu\cos\theta)$; least hold: $mg(\sin\theta - \mu\cos\theta)$</td></tr>
+    <tr><td>Energy with friction</td><td>PE lost = KE gained + heat; heat $= f_k\times$ distance</td></tr>
+    <tr><td>Flat bend</td><td>$v_{\max} = \sqrt{\mu_sgr}$</td></tr>
+    <tr><td>Rope hanging off a table</td><td>largest hanging fraction $\dfrac{\mu}{1 + \mu}$</td></tr>
+  </table>
+  <table>
+    <tr><th>Net acceleration (light, inextensible strings)</th><th>Formula</th></tr>
+    <tr><td>General rule</td><td>$a = \dfrac{\text{forces forward} - \text{forces back}}{\text{total mass}}$; then $T$ from one body</td></tr>
+    <tr><td>Atwood (light pulley)</td><td>$a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$, $\ T = \dfrac{2m_1m_2g}{m_1 + m_2}$</td></tr>
+    <tr><td>Table ($\mu$) + hanging $m_2$</td><td>$a = \dfrac{(m_2 - \mu m_1)g}{m_1 + m_2}$, $\ T = m_2(g - a)$</td></tr>
+    <tr><td>Incline ($m_1$) pulled up by hanging $m_2$</td><td>$a = \dfrac{[m_2 - m_1(\sin\theta + \mu\cos\theta)]g}{m_1 + m_2}$ (check the direction first)</td></tr>
+    <tr><td>Two blocks pushed in contact</td><td>$a = \dfrac{F - \text{total friction}}{m_1 + m_2}$; contact force from the rear block's equation</td></tr>
+    <tr><td>Stacked blocks</td><td>$a_{\max}$ = (friction limit) ÷ (mass friction must drag); $F_{\max} = (m + M)a_{\max}$</td></tr>
+    <tr><td>Heavy pulley ($I$, $R$)</td><td>add $I/R^2$ to the total mass: disc $+\tfrac M2$, ring $+M$; $(T_1 - T_2)R = I\alpha$</td></tr>
+    <tr><td>Mass on a string round a fixed drum</td><td>$a = \dfrac{mg}{m + I/R^2}$, $\ T = \dfrac{I}{R^2}a$</td></tr>
+  </table>
+  <table>
+    <tr><th>Torque &amp; equilibrium</th><th>Formula</th></tr>
+    <tr><td>Torque</td><td>$\tau = rF\sin\theta$ = force × lever arm; $\ \vec\tau = \vec r\times\vec F$</td></tr>
+    <tr><td>Rotation's $F = ma$</td><td>$\tau = I\alpha$</td></tr>
+    <tr><td>Equilibrium</td><td>$\sum\vec F = 0$ and $\sum\tau = 0$ about any point</td></tr>
+    <tr><td>Centre of mass</td><td>$x_{\text{cm}} = \dfrac{\sum m_ix_i}{\sum m_i}$</td></tr>
+    <tr><td>Seesaw</td><td>$m_1d_1 = m_2d_2$</td></tr>
+    <tr><td>Ladder, smooth wall</td><td>$f = \dfrac{W}{2\tan\theta}$, $\ \mu_{\min} = \dfrac{1}{2\tan\theta}$</td></tr>
+    <tr><td>Ladder, both rough</td><td>slips at $\tan\theta = \dfrac{1 - \mu\mu'}{2\mu}$</td></tr>
+    <tr><td>Topple or slide (push at height $H$)</td><td>tips at $F = \dfrac{Wb}{2H}$, slides at $F = \mu W$; cube on a tilting plank slides first if $\mu \lt 1$</td></tr>
+    <tr><td>Rod hinged at one end, released level</td><td>$\alpha = \dfrac{3g}{2L}$, hinge force $\dfrac{mg}{4}$</td></tr>
+  </table>
 
   <h2 id="diff">1 · Differential calculus</h2>
   <table>
