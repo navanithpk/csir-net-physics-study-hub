@@ -29,431 +29,432 @@
 </nav>
 <main>
   <h1>Vector calculus</h1>
-  <p class="meta">Module 1 · Lesson 03 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <p class="meta">Module 1 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ Four equations run the world</h2>
-    <p>Every radio, every motor, every ray of light obeys four short equations: Maxwell's equations.</p>
+    <h2>Four equations behind all of electromagnetism</h2>
+    <p>Every radio, every electric motor and every ray of light obeys four short equations, Maxwell's equations:</p>
     $$\nabla\cdot\mathbf E = \frac{\rho}{\varepsilon_0} \qquad \nabla\cdot\mathbf B = 0 \qquad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t} \qquad \nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}$$
-    <p>They're written in the language of this lesson: <b>divergence</b> ($\nabla\cdot$) and <b>curl</b> ($\nabla\times$).</p>
-    <div class="idea">Three operations, three pictures: <br>• <b>gradient</b> $\nabla f$: which way is uphill, and how steep; <br>• <b>divergence</b> $\nabla\cdot\mathbf F$: how much the field spreads out from a point (a source); <br>• <b>curl</b> $\nabla\times\mathbf F$: how much the field swirls around a point.</div>
-    <p>Plus two big theorems that turn hard integrals into easy ones: <b>Gauss</b> (divergence theorem) and <b>Stokes</b>.</p>
+    <p>They are written in the language of this lesson, using the <b>divergence</b> ($\nabla\cdot$) and the <b>curl</b> ($\nabla\times$).</p>
+    <div class="idea">There are three operations, each with its own picture: <br>• the <b>gradient</b> $\nabla f$ tells you which way is uphill and how steep the slope is; <br>• the <b>divergence</b> $\nabla\cdot\mathbf F$ measures how much a field spreads out from a point, as from a source; <br>• the <b>curl</b> $\nabla\times\mathbf F$ measures how much a field swirls around a point.</div>
+    <p>The lesson also covers two major theorems that turn difficult integrals into easy ones: the divergence theorem of <b>Gauss</b> and the theorem of <b>Stokes</b>.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="Dot and cross product">
-    <h2>Step 2 · Dot and cross product (refresh)</h2>
-    <div class="idea">Dot: multiply matching components and add, giving a <b>number</b>. <br>Cross: a <b>vector</b> perpendicular to both: $$\mathbf a\times\mathbf b = (a_yb_z - a_zb_y,\ \ a_zb_x - a_xb_z,\ \ a_xb_y - a_yb_x)$$</div>
-    <p class="meta">Memory trick for the cross product: each component uses the <i>other two</i> letters in cyclic order: x uses (y, z), y uses (z, x), z uses (x, y).</p>
-    <div class="example"><span class="tagline">Worked example: $\mathbf a = (1, 2, 3)$, $\mathbf b = (4, 0, -1)$</span>
+    <h2>Step 2 · The dot and cross products (a refresher)</h2>
+    <div class="idea">The dot product multiplies matching components and adds them, giving a <b>number</b>. <br>The cross product gives a <b>vector</b> perpendicular to both of the original vectors: $$\mathbf a\times\mathbf b = (a_yb_z - a_zb_y,\ \ a_zb_x - a_xb_z,\ \ a_xb_y - a_yb_x)$$</div>
+    <p class="meta">A memory aid for the cross product: each component uses the <i>other two</i> letters in cyclic order, so the x-component uses (y, z), the y-component uses (z, x) and the z-component uses (x, y).</p>
+    <div class="example"><span class="tagline">Worked example: the products of $\mathbf a = (1, 2, 3)$ and $\mathbf b = (4, 0, -1)$</span>
       <div class="walk">
-        <div class="ln">$\mathbf a\cdot\mathbf b = 1\cdot4 + 2\cdot0 + 3\cdot(-1) = 4 + 0 - 3 = 1$</div>
-        <div class="ln">x: $a_yb_z - a_zb_y = 2\cdot(-1) - 3\cdot0 = -2$</div>
-        <div class="ln">y: $a_zb_x - a_xb_z = 3\cdot4 - 1\cdot(-1) = 13$</div>
-        <div class="ln">z: $a_xb_y - a_yb_x = 1\cdot0 - 2\cdot4 = -8$</div>
-        <div class="ln">$\mathbf a\times\mathbf b = (-2,\ 13,\ -8)$</div>
-        <div class="ln">Check it's perpendicular to $\mathbf a$: $1\cdot(-2) + 2\cdot13 + 3\cdot(-8) = -2 + 26 - 24 = 0$ ✓</div>
+        <div class="ln">The dot product is $\mathbf a\cdot\mathbf b = 1\cdot4 + 2\cdot0 + 3\cdot(-1) = 4 + 0 - 3 = 1$.</div>
+        <div class="ln">The x-component of the cross product is $a_yb_z - a_zb_y = 2\cdot(-1) - 3\cdot0 = -2$.</div>
+        <div class="ln">The y-component is $a_zb_x - a_xb_z = 3\cdot4 - 1\cdot(-1) = 13$.</div>
+        <div class="ln">The z-component is $a_xb_y - a_yb_x = 1\cdot0 - 2\cdot4 = -8$.</div>
+        <div class="ln">Hence $\mathbf a\times\mathbf b = (-2,\ 13,\ -8)$.</div>
+        <div class="ln">As a check that it is perpendicular to $\mathbf a$: $1\cdot(-2) + 2\cdot13 + 3\cdot(-8) = -2 + 26 - 24 = 0$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf u = (2, -1, 1)$, $\mathbf v = (1, 3, -2)$. Find $\mathbf u\cdot\mathbf v$ and $\mathbf u\times\mathbf v$. Check perpendicularity.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the vectors $\mathbf u = (2, -1, 1)$ and $\mathbf v = (1, 3, -2)$, find $\mathbf u\cdot\mathbf v$ and $\mathbf u\times\mathbf v$, and check that the cross product is perpendicular to both vectors.
       <div class="walk">
-        <div class="ln">$\mathbf u\cdot\mathbf v = 2 - 3 - 2 = -3$</div>
-        <div class="ln">x: $(-1)(-2) - 1\cdot3 = 2 - 3 = -1$</div>
-        <div class="ln">y: $1\cdot1 - 2\cdot(-2) = 1 + 4 = 5$</div>
-        <div class="ln">z: $2\cdot3 - (-1)\cdot1 = 6 + 1 = 7$</div>
-        <div class="ln">$\mathbf u\times\mathbf v = (-1, 5, 7)$. Check with $\mathbf u$: $-2 - 5 + 7 = 0$ ✓. With $\mathbf v$: $-1 + 15 - 14 = 0$ ✓</div>
+        <div class="ln">The dot product is $\mathbf u\cdot\mathbf v = 2 - 3 - 2 = -3$.</div>
+        <div class="ln">The x-component of the cross product is $(-1)(-2) - 1\cdot3 = 2 - 3 = -1$.</div>
+        <div class="ln">The y-component is $1\cdot1 - 2\cdot(-2) = 1 + 4 = 5$.</div>
+        <div class="ln">The z-component is $2\cdot3 - (-1)\cdot1 = 6 + 1 = 7$.</div>
+        <div class="ln">Hence $\mathbf u\times\mathbf v = (-1, 5, 7)$; its dot product with $\mathbf u$ is $-2 - 5 + 7 = 0$, and with $\mathbf v$ it is $-1 + 15 - 14 = 0$, as required.</div>
       </div>
     </div>
-    <div class="remember">$\mathbf a\times\mathbf b$: x from (y, z), y from (z, x), z from (x, y). Always check it's ⊥ to both.</div>
+    <div class="remember">In $\mathbf a\times\mathbf b$, the x-component comes from (y, z), the y-component from (z, x) and the z-component from (x, y). Always check that the result is perpendicular to both vectors.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Parallel & perpendicular parts">
-    <h2>Step 3 · Splitting a vector: along $\mathbf a$ and perpendicular to $\mathbf a$</h2>
-    <div class="idea">Part of $\mathbf b$ along $\mathbf a$: $\ \mathbf b_\parallel = \dfrac{\mathbf a\cdot\mathbf b}{a^2}\,\mathbf a$. <br>The rest is perpendicular: $\ \mathbf b_\perp = \mathbf b - \mathbf b_\parallel$.</div>
-    <div class="example"><span class="tagline">Worked example: $\mathbf a = (1, 1, 0)$, $\mathbf b = (2, 0, 1)$</span>
+    <h2>Step 3 · Splitting a vector into parts along and perpendicular to $\mathbf a$</h2>
+    <div class="idea">The part of $\mathbf b$ along $\mathbf a$ is $\ \mathbf b_\parallel = \dfrac{\mathbf a\cdot\mathbf b}{a^2}\,\mathbf a$. <br>The remainder, $\ \mathbf b_\perp = \mathbf b - \mathbf b_\parallel$, is perpendicular to $\mathbf a$.</div>
+    <div class="example"><span class="tagline">Worked example: $\mathbf a = (1, 1, 0)$ and $\mathbf b = (2, 0, 1)$</span>
       <div class="walk">
-        <div class="ln">$\mathbf a\cdot\mathbf b = 2 + 0 + 0 = 2$ and $a^2 = 1 + 1 + 0 = 2$</div>
-        <div class="ln">$\mathbf b_\parallel = \tfrac22(1, 1, 0) = (1, 1, 0)$</div>
-        <div class="ln">$\mathbf b_\perp = (2, 0, 1) - (1, 1, 0) = (1, -1, 1)$</div>
-        <div class="ln">Check: $\mathbf b_\perp\cdot\mathbf a = 1 - 1 + 0 = 0$ ✓</div>
+        <div class="ln">The dot product is $\mathbf a\cdot\mathbf b = 2 + 0 + 0 = 2$, and $a^2 = 1 + 1 + 0 = 2$.</div>
+        <div class="ln">The parallel part is $\mathbf b_\parallel = \tfrac22(1, 1, 0) = (1, 1, 0)$.</div>
+        <div class="ln">The perpendicular part is $\mathbf b_\perp = (2, 0, 1) - (1, 1, 0) = (1, -1, 1)$.</div>
+        <div class="ln">As a check, $\mathbf b_\perp\cdot\mathbf a = 1 - 1 + 0 = 0$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf a = (0, 0, 2)$, $\mathbf b = (3, 4, 5)$. Find $\mathbf b_\parallel$ and $\mathbf b_\perp$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $\mathbf a = (0, 0, 2)$ and $\mathbf b = (3, 4, 5)$, find the parts $\mathbf b_\parallel$ and $\mathbf b_\perp$.
       <div class="walk">
-        <div class="ln">$\mathbf a\cdot\mathbf b = 10$, $a^2 = 4$</div>
-        <div class="ln">$\mathbf b_\parallel = \tfrac{10}{4}(0, 0, 2) = (0, 0, 5)$</div>
-        <div class="ln">$\mathbf b_\perp = (3, 4, 0)$. It makes sense: $\mathbf a$ points along z, so "perpendicular" just drops the z part.</div>
+        <div class="ln">Here $\mathbf a\cdot\mathbf b = 10$ and $a^2 = 4$.</div>
+        <div class="ln">The parallel part is $\mathbf b_\parallel = \tfrac{10}{4}(0, 0, 2) = (0, 0, 5)$.</div>
+        <div class="ln">The perpendicular part is $\mathbf b_\perp = (3, 4, 0)$, which makes sense: $\mathbf a$ points along z, so removing the parallel part simply drops the z-component.</div>
       </div>
     </div>
-    <p class="meta">The same thing in cross-product form (it's an exam favourite): by the "BAC − CAB" rule, $\mathbf a\times(\mathbf b\times\mathbf a) = \mathbf b\,(\mathbf a\cdot\mathbf a) - \mathbf a\,(\mathbf a\cdot\mathbf b)$. Divide by $a^2$ and you get exactly $\mathbf b - \mathbf b_\parallel = \mathbf b_\perp$.</p>
-    <div class="remember">$\mathbf b_\parallel = \frac{\mathbf a\cdot\mathbf b}{a^2}\mathbf a$; $\ \mathbf b_\perp = \mathbf b - \mathbf b_\parallel = \frac{\mathbf a\times(\mathbf b\times\mathbf a)}{a^2}$.</div>
+    <p class="meta">The same result in cross-product form is an exam favourite. By the "BAC − CAB" rule, $\mathbf a\times(\mathbf b\times\mathbf a) = \mathbf b\,(\mathbf a\cdot\mathbf a) - \mathbf a\,(\mathbf a\cdot\mathbf b)$, and dividing by $a^2$ gives exactly $\mathbf b - \mathbf b_\parallel = \mathbf b_\perp$.</p>
+    <div class="remember">The part of $\mathbf b$ along $\mathbf a$ is $\mathbf b_\parallel = \frac{\mathbf a\cdot\mathbf b}{a^2}\mathbf a$, and the perpendicular part is $\mathbf b_\perp = \mathbf b - \mathbf b_\parallel = \frac{\mathbf a\times(\mathbf b\times\mathbf a)}{a^2}$.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Gradient">
     <h2>Step 4 · The gradient $\nabla f$</h2>
-    <div class="idea">$$\nabla f = \left(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y},\ \frac{\partial f}{\partial z}\right)$$ It points in the direction $f$ increases fastest. Its length is that fastest rate.</div>
-    <p class="meta">Partial derivative reminder: $\partial f/\partial x$ means differentiate in $x$, treating $y$ and $z$ as constants.</p>
-    <div class="example"><span class="tagline">Worked example: $f = x^2y + z$ at $(1, 2, 0)$</span>
+    <div class="idea">$$\nabla f = \left(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y},\ \frac{\partial f}{\partial z}\right)$$ The gradient points in the direction in which $f$ increases fastest, and its length is that greatest rate of increase.</div>
+    <p class="meta">A reminder about partial derivatives: $\partial f/\partial x$ means differentiating with respect to $x$ while treating $y$ and $z$ as constants.</p>
+    <div class="example"><span class="tagline">Worked example: the gradient of $f = x^2y + z$ at the point $(1, 2, 0)$</span>
       <div class="walk">
-        <div class="ln">$\partial f/\partial x = 2xy$ <span class="why">($y$ is a constant here)</span></div>
-        <div class="ln">$\partial f/\partial y = x^2$</div>
-        <div class="ln">$\partial f/\partial z = 1$</div>
-        <div class="ln">$\nabla f = (2xy,\ x^2,\ 1)$. At $(1, 2, 0)$: $(2\cdot1\cdot2,\ 1,\ 1) = (4, 1, 1)$</div>
+        <div class="ln">The x-derivative is $\partial f/\partial x = 2xy$. <span class="why">($y$ is held constant here)</span></div>
+        <div class="ln">The y-derivative is $\partial f/\partial y = x^2$.</div>
+        <div class="ln">The z-derivative is $\partial f/\partial z = 1$.</div>
+        <div class="ln">Hence $\nabla f = (2xy,\ x^2,\ 1)$, which at $(1, 2, 0)$ equals $(2\cdot1\cdot2,\ 1,\ 1) = (4, 1, 1)$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $f = xy^2 + yz$. Find $\nabla f$, then evaluate it at $(1, 1, 2)$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the gradient of $f = xy^2 + yz$, and evaluate it at the point $(1, 1, 2)$.
       <div class="walk">
-        <div class="ln">$\partial_x f = y^2$, $\ \partial_y f = 2xy + z$, $\ \partial_z f = y$</div>
-        <div class="ln">At $(1, 1, 2)$: $(1,\ 2 + 2,\ 1) = (1, 4, 1)$</div>
+        <div class="ln">The partial derivatives are $\partial_x f = y^2$, $\ \partial_y f = 2xy + z$ and $\ \partial_z f = y$.</div>
+        <div class="ln">At $(1, 1, 2)$ the gradient is $(1,\ 2 + 2,\ 1) = (1, 4, 1)$.</div>
       </div>
     </div>
-    <p class="meta">Worth memorising: $\nabla r = \hat{\mathbf r}$ (distance grows fastest straight outward), and more generally $\nabla f(r) = f'(r)\,\hat{\mathbf r}$.</p>
-    <div class="remember">$\nabla f$ = vector of partial derivatives. Points uphill; its length is the steepest slope.</div>
+    <p class="meta">Two results worth memorising: $\nabla r = \hat{\mathbf r}$, because distance from the origin grows fastest straight outward, and more generally $\nabla f(r) = f'(r)\,\hat{\mathbf r}$.</p>
+    <div class="remember">The gradient $\nabla f$ is the vector of partial derivatives. It points uphill, and its length is the steepest slope.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Normal to a surface">
     <h2>Step 5 · The normal to a surface</h2>
-    <div class="idea">On a surface $f(x, y, z) = \text{const}$, the gradient $\nabla f$ is <b>perpendicular to the surface</b>. Divide by its length for the unit normal.</div>
-    <p class="meta">Why: moving <i>along</i> the surface doesn't change $f$, so that direction has zero slope. The gradient must be at right angles to it.</p>
+    <div class="idea">On a surface $f(x, y, z) = \text{constant}$, the gradient $\nabla f$ is <b>perpendicular to the surface</b>. Dividing it by its length gives the unit normal.</div>
+    <p class="meta">The reason: moving <i>along</i> the surface does not change $f$, so the slope in any such direction is zero, and the gradient must therefore be at right angles to the surface.</p>
     <div class="example"><span class="tagline">Worked example 1: the plane $x + y + z = 5$</span>
       <div class="walk">
-        <div class="ln">$f = x + y + z$, so $\nabla f = (1, 1, 1)$ everywhere.</div>
-        <div class="ln">Unit normal: $\tfrac{1}{\sqrt3}(1, 1, 1)$. Any vector lying in the plane is ⊥ to this.</div>
+        <div class="ln">With $f = x + y + z$, the gradient is $\nabla f = (1, 1, 1)$ at every point.</div>
+        <div class="ln">The unit normal is $\tfrac{1}{\sqrt3}(1, 1, 1)$, and every vector lying in the plane is perpendicular to it.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example 2: the sphere $x^2 + y^2 + z^2 = 9$ at $(1, 2, 2)$</span>
+    <div class="example"><span class="tagline">Worked example 2: the sphere $x^2 + y^2 + z^2 = 9$ at the point $(1, 2, 2)$</span>
       <div class="walk">
-        <div class="ln">$\nabla f = (2x, 2y, 2z) = (2, 4, 4)$</div>
-        <div class="ln">Length: $\sqrt{4 + 16 + 16} = 6$</div>
-        <div class="ln">Unit normal $= \tfrac16(2, 4, 4) = \tfrac13(1, 2, 2)$. Straight outward from the centre, as expected.</div>
+        <div class="ln">The gradient is $\nabla f = (2x, 2y, 2z) = (2, 4, 4)$.</div>
+        <div class="ln">Its length is $\sqrt{4 + 16 + 16} = 6$.</div>
+        <div class="ln">The unit normal is $\tfrac16(2, 4, 4) = \tfrac13(1, 2, 2)$, which points straight outward from the centre, as expected.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      Find the unit normal to $x^2 + 2y^2 + 3z^2 = 6$ at the point $(1, 1, 1)$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the unit normal to the surface $x^2 + 2y^2 + 3z^2 = 6$ at the point $(1, 1, 1)$.
       <div class="walk">
-        <div class="ln">Check the point is on the surface: $1 + 2 + 3 = 6$ ✓</div>
-        <div class="ln">$\nabla f = (2x, 4y, 6z) = (2, 4, 6)$</div>
-        <div class="ln">Simplify the direction to $(1, 2, 3)$. Its length is $\sqrt{1 + 4 + 9} = \sqrt{14}$</div>
-        <div class="ln">Unit normal $= \tfrac{1}{\sqrt{14}}(1, 2, 3)$</div>
+        <div class="ln">First check that the point lies on the surface: $1 + 2 + 3 = 6$.</div>
+        <div class="ln">The gradient is $\nabla f = (2x, 4y, 6z) = (2, 4, 6)$.</div>
+        <div class="ln">The direction simplifies to $(1, 2, 3)$, whose length is $\sqrt{1 + 4 + 9} = \sqrt{14}$.</div>
+        <div class="ln">The unit normal is therefore $\tfrac{1}{\sqrt{14}}(1, 2, 3)$.</div>
       </div>
     </div>
-    <div class="remember">Normal to the surface $f = $ const is $\nabla f$. Unit normal $= \nabla f/|\nabla f|$.</div>
+    <div class="remember">The normal to the surface $f = $ constant is $\nabla f$, and the unit normal is $\nabla f/|\nabla f|$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Directional derivative">
-    <h2>Step 6 · Slope in any direction</h2>
-    <div class="idea">The rate of change of $f$ in the direction of a <b>unit</b> vector $\hat{\mathbf u}$ is $\ \nabla f\cdot\hat{\mathbf u}$. <br>The biggest possible rate is $|\nabla f|$ (straight along $\nabla f$).</div>
-    <div class="example"><span class="tagline">Worked example: $f = x^2y + z$ at $(1, 2, 0)$, in the direction $(3, 4, 0)$</span>
+    <h2>Step 6 · The rate of change in any direction</h2>
+    <div class="idea">The rate of change of $f$ in the direction of a <b>unit</b> vector $\hat{\mathbf u}$ is $\ \nabla f\cdot\hat{\mathbf u}$, called the directional derivative. <br>The greatest possible rate is $|\nabla f|$, reached in the direction of $\nabla f$ itself.</div>
+    <div class="example"><span class="tagline">Worked example: $f = x^2y + z$ at $(1, 2, 0)$, in the direction of $(3, 4, 0)$</span>
       <div class="walk">
-        <div class="ln">$\nabla f = (4, 1, 1)$ there (step 4)</div>
-        <div class="ln">Make the direction a unit vector: $|(3,4,0)| = 5$, so $\hat{\mathbf u} = (\tfrac35, \tfrac45, 0)$</div>
-        <div class="ln">$\nabla f\cdot\hat{\mathbf u} = 4\cdot\tfrac35 + 1\cdot\tfrac45 + 0 = \tfrac{16}{5}$</div>
-        <div class="ln">Steepest possible: $|\nabla f| = \sqrt{16 + 1 + 1} = \sqrt{18} = 3\sqrt2$</div>
+        <div class="ln">From step 4, the gradient at this point is $\nabla f = (4, 1, 1)$.</div>
+        <div class="ln">The direction must be a unit vector: $|(3,4,0)| = 5$, so $\hat{\mathbf u} = (\tfrac35, \tfrac45, 0)$.</div>
+        <div class="ln">The directional derivative is $\nabla f\cdot\hat{\mathbf u} = 4\cdot\tfrac35 + 1\cdot\tfrac45 + 0 = \tfrac{16}{5}$.</div>
+        <div class="ln">The greatest possible rate is $|\nabla f| = \sqrt{16 + 1 + 1} = \sqrt{18} = 3\sqrt2$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $f = xy^2 + yz$ at $(1, 1, 2)$ (gradient from step 4: $(1, 4, 1)$). Find the rate of change in the direction $(2, 1, 2)$.
-      <div class="hint">Don't forget to divide by the length: $|(2, 1, 2)| = 3$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The function $f = xy^2 + yz$ has the gradient $(1, 4, 1)$ at the point $(1, 1, 2)$ (step 4). Find the rate of change of $f$ at this point in the direction of the vector $(2, 1, 2)$.
+      <div class="hint">Remember to divide by the length of the direction vector: $|(2, 1, 2)| = 3$.</div>
       <div class="walk">
-        <div class="ln">$\hat{\mathbf u} = \tfrac13(2, 1, 2)$</div>
-        <div class="ln">$\nabla f\cdot\hat{\mathbf u} = \tfrac13(1\cdot2 + 4\cdot1 + 1\cdot2) = \tfrac83$</div>
+        <div class="ln">The unit vector is $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.</div>
+        <div class="ln">The directional derivative is $\nabla f\cdot\hat{\mathbf u} = \tfrac13(1\cdot2 + 4\cdot1 + 1\cdot2) = \tfrac83$.</div>
       </div>
     </div>
-    <div class="remember">Directional derivative $= \nabla f\cdot\hat{\mathbf u}$ (unit vector!). Maximum $= |\nabla f|$.</div>
+    <div class="remember">The directional derivative is $\nabla f\cdot\hat{\mathbf u}$, where $\hat{\mathbf u}$ must be a unit vector; its maximum value is $|\nabla f|$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Divergence">
-    <h2>Step 7 · Divergence $\nabla\cdot\mathbf F$</h2>
-    <div class="idea">$$\nabla\cdot\mathbf F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$ A number at each point. Positive means the field <b>spreads out</b> (a source); negative means it <b>converges</b> (a sink).</div>
-    <p class="meta">Pairing rule: $x$-derivative of the $x$-part, $y$ of $y$, $z$ of $z$. Nothing else.</p>
-    <div class="example"><span class="tagline">Worked example: $\mathbf F = (x^2,\ yz,\ xz)$</span>
+    <h2>Step 7 · The divergence $\nabla\cdot\mathbf F$</h2>
+    <div class="idea">$$\nabla\cdot\mathbf F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$ The divergence is a number at each point. A positive value means that the field <b>spreads out</b> there, as from a source; a negative value means that it <b>converges</b>, as into a sink.</div>
+    <p class="meta">The pairing rule: take the x-derivative of the x-component, the y-derivative of the y-component and the z-derivative of the z-component, and nothing else.</p>
+    <div class="example"><span class="tagline">Worked example: the divergence of $\mathbf F = (x^2,\ yz,\ xz)$</span>
       <div class="walk">
-        <div class="ln">$\partial_x(x^2) = 2x$</div>
-        <div class="ln">$\partial_y(yz) = z$</div>
-        <div class="ln">$\partial_z(xz) = x$</div>
-        <div class="ln">$\nabla\cdot\mathbf F = 2x + z + x = 3x + z$</div>
+        <div class="ln">The first term is $\partial_x(x^2) = 2x$.</div>
+        <div class="ln">The second term is $\partial_y(yz) = z$.</div>
+        <div class="ln">The third term is $\partial_z(xz) = x$.</div>
+        <div class="ln">Hence $\nabla\cdot\mathbf F = 2x + z + x = 3x + z$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">The one to remember: $\mathbf r = (x, y, z)$</span>
+    <div class="example"><span class="tagline">The result to remember: the position vector $\mathbf r = (x, y, z)$</span>
       <div class="walk">
-        <div class="ln">$\nabla\cdot\mathbf r = 1 + 1 + 1 = 3$ (it spreads out evenly everywhere)</div>
+        <div class="ln">Its divergence is $\nabla\cdot\mathbf r = 1 + 1 + 1 = 3$, so it spreads out evenly everywhere.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
       Find the divergence of (a) $\mathbf F = (xy,\ y^2,\ -yz)$ and (b) $\mathbf G = (y,\ -x,\ 0)$.
       <div class="walk">
-        <div class="ln">(a) $\partial_x(xy) + \partial_y(y^2) + \partial_z(-yz) = y + 2y - y = 2y$</div>
-        <div class="ln">(b) $\partial_x(y) + \partial_y(-x) + 0 = 0 + 0 = 0$. A pure swirl doesn't spread out.</div>
+        <div class="ln">(a) $\nabla\cdot\mathbf F = \partial_x(xy) + \partial_y(y^2) + \partial_z(-yz) = y + 2y - y = 2y$.</div>
+        <div class="ln">(b) $\nabla\cdot\mathbf G = \partial_x(y) + \partial_y(-x) + 0 = 0 + 0 = 0$; a pure swirl does not spread out.</div>
       </div>
     </div>
-    <div class="remember">$\nabla\cdot\mathbf F = \partial_xF_x + \partial_yF_y + \partial_zF_z$ (a number). $\nabla\cdot\mathbf r = 3$.</div>
+    <div class="remember">The divergence $\nabla\cdot\mathbf F = \partial_xF_x + \partial_yF_y + \partial_zF_z$ is a number at each point, and $\nabla\cdot\mathbf r = 3$.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Curl">
-    <h2>Step 8 · Curl $\nabla\times\mathbf F$</h2>
-    <div class="idea">The curl is a <b>vector</b>. Same pattern as the cross product (step 2), with $\partial$ in place of the first vector: $$\nabla\times\mathbf F = \left(\partial_yF_z - \partial_zF_y,\ \ \partial_zF_x - \partial_xF_z,\ \ \partial_xF_y - \partial_yF_x\right)$$ It measures swirl; its direction is the axis of the swirl.</div>
+    <h2>Step 8 · The curl $\nabla\times\mathbf F$</h2>
+    <div class="idea">The curl is a <b>vector</b>. It follows the same pattern as the cross product of step 2, with the derivative $\partial$ taking the place of the first vector: $$\nabla\times\mathbf F = \left(\partial_yF_z - \partial_zF_y,\ \ \partial_zF_x - \partial_xF_z,\ \ \partial_xF_y - \partial_yF_x\right)$$ It measures the swirl of the field, and its direction is the axis of the swirl.</div>
     <div class="example"><span class="tagline">Worked example 1: a whirlpool, $\mathbf F = (-y,\ x,\ 0)$</span>
       <div class="walk">
-        <div class="ln">x: $\partial_y(0) - \partial_z(x) = 0 - 0 = 0$</div>
-        <div class="ln">y: $\partial_z(-y) - \partial_x(0) = 0 - 0 = 0$</div>
-        <div class="ln">z: $\partial_x(x) - \partial_y(-y) = 1 - (-1) = 2$</div>
-        <div class="ln">$\nabla\times\mathbf F = (0, 0, 2)$: swirling about the z-axis ✓</div>
+        <div class="ln">The x-component is $\partial_y(0) - \partial_z(x) = 0 - 0 = 0$.</div>
+        <div class="ln">The y-component is $\partial_z(-y) - \partial_x(0) = 0 - 0 = 0$.</div>
+        <div class="ln">The z-component is $\partial_x(x) - \partial_y(-y) = 1 - (-1) = 2$.</div>
+        <div class="ln">Hence $\nabla\times\mathbf F = (0, 0, 2)$, a swirl about the z-axis, as the picture suggests.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example 2: $\mathbf r = (x, y, z)$</span>
+    <div class="example"><span class="tagline">Worked example 2: the position vector $\mathbf r = (x, y, z)$</span>
       <div class="walk">
-        <div class="ln">x: $\partial_y z - \partial_z y = 0 - 0 = 0$, and the same for the others.</div>
-        <div class="ln">$\nabla\times\mathbf r = 0$. Pointing straight outward has no swirl.</div>
+        <div class="ln">The x-component is $\partial_y z - \partial_z y = 0 - 0 = 0$, and the other two components vanish in the same way.</div>
+        <div class="ln">Hence $\nabla\times\mathbf r = 0$: a field pointing straight outward has no swirl.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
       Find the curl of (a) $\mathbf A = (yz,\ xz,\ xy)$ and (b) $\mathbf B = (z,\ x,\ y)$.
       <div class="walk">
-        <div class="ln">(a) x: $\partial_y(xy) - \partial_z(xz) = x - x = 0$</div>
-        <div class="ln">(a) y: $\partial_z(yz) - \partial_x(xy) = y - y = 0$</div>
-        <div class="ln">(a) z: $\partial_x(xz) - \partial_y(yz) = z - z = 0$. So $\nabla\times\mathbf A = 0$ (keep this one for step 15!)</div>
-        <div class="ln">(b) x: $\partial_y(y) - \partial_z(x) = 1 - 0 = 1$. y: $\partial_z(z) - \partial_x(y) = 1 - 0 = 1$. z: $\partial_x(x) - \partial_y(z) = 1 - 0 = 1$</div>
-        <div class="ln">(b) $\nabla\times\mathbf B = (1, 1, 1)$</div>
+        <div class="ln">(a) The x-component is $\partial_y(xy) - \partial_z(xz) = x - x = 0$.</div>
+        <div class="ln">(a) The y-component is $\partial_z(yz) - \partial_x(xy) = y - y = 0$.</div>
+        <div class="ln">(a) The z-component is $\partial_x(xz) - \partial_y(yz) = z - z = 0$, so $\nabla\times\mathbf A = 0$; keep this field in mind for step 15.</div>
+        <div class="ln">(b) The components are $\partial_y(y) - \partial_z(x) = 1 - 0 = 1$, $\ \partial_z(z) - \partial_x(y) = 1 - 0 = 1$ and $\ \partial_x(x) - \partial_y(z) = 1 - 0 = 1$.</div>
+        <div class="ln">(b) Hence $\nabla\times\mathbf B = (1, 1, 1)$.</div>
       </div>
     </div>
-    <div class="remember">Curl = cross-product pattern with ∂: x from (y, z), y from (z, x), z from (x, y). $\nabla\times\mathbf r = 0$.</div>
+    <div class="remember">The curl follows the cross-product pattern with $\partial$: the x-component from (y, z), the y-component from (z, x) and the z-component from (x, y). The position vector has $\nabla\times\mathbf r = 0$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="Laplacian">
     <h2>Step 9 · The Laplacian $\nabla^2 f$</h2>
-    <div class="idea">$$\nabla^2 f = \nabla\cdot(\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}$$ Differentiate twice in each variable, then add.</div>
-    <p class="meta">It appears in Laplace's equation $\nabla^2 V = 0$, the wave equation, the heat equation and the Schrödinger equation. Functions with $\nabla^2 f = 0$ are called <b>harmonic</b>.</p>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">$$\nabla^2 f = \nabla\cdot(\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}$$ Differentiate twice with respect to each variable, then add the results.</div>
+    <p class="meta">The Laplacian appears in Laplace's equation $\nabla^2 V = 0$, the wave equation, the heat equation and the Schrödinger equation. A function with $\nabla^2 f = 0$ is called <b>harmonic</b>.</p>
+    <div class="example"><span class="tagline">Worked example: two Laplacians</span>
       <div class="walk">
-        <div class="ln">$f = x^2y$: $\ \partial_x^2 f = 2y$, $\ \partial_y^2 f = 0$, $\ \partial_z^2 f = 0$, so $\nabla^2 f = 2y$</div>
-        <div class="ln">$f = r^2 = x^2 + y^2 + z^2$: $\ 2 + 2 + 2 = 6$</div>
+        <div class="ln">For $f = x^2y$, the second derivatives are $\partial_x^2 f = 2y$, $\ \partial_y^2 f = 0$ and $\ \partial_z^2 f = 0$, so $\nabla^2 f = 2y$.</div>
+        <div class="ln">For $f = r^2 = x^2 + y^2 + z^2$, the Laplacian is $2 + 2 + 2 = 6$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn: which are harmonic?</span>
-      (a) $x^2 - y^2$ &nbsp; (b) $xyz$ &nbsp; (c) $e^x\sin y$ &nbsp; (d) $x^2 + y^2$
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Determine which of the following functions are harmonic: (a) $x^2 - y^2$, (b) $xyz$, (c) $e^x\sin y$, (d) $x^2 + y^2$.
       <div class="walk">
-        <div class="ln">(a) $2 + (-2) + 0 = 0$ ✓ harmonic</div>
-        <div class="ln">(b) every second derivative is 0 ✓ harmonic</div>
-        <div class="ln">(c) $\partial_x^2 = e^x\sin y$, $\partial_y^2 = -e^x\sin y$, sum $= 0$ ✓ harmonic</div>
-        <div class="ln">(d) $2 + 2 = 4 \ne 0$ ✗ not harmonic</div>
+        <div class="ln">(a) The Laplacian is $2 + (-2) + 0 = 0$, so the function is harmonic.</div>
+        <div class="ln">(b) Every second derivative is zero, so the function is harmonic.</div>
+        <div class="ln">(c) Here $\partial_x^2 f = e^x\sin y$ and $\partial_y^2 f = -e^x\sin y$, whose sum is $0$, so the function is harmonic.</div>
+        <div class="ln">(d) The Laplacian is $2 + 2 = 4 \ne 0$, so the function is not harmonic.</div>
       </div>
     </div>
-    <div class="remember">$\nabla^2 f = \partial_x^2 f + \partial_y^2 f + \partial_z^2 f$. $\nabla^2 r^2 = 6$.</div>
+    <div class="remember">The Laplacian is $\nabla^2 f = \partial_x^2 f + \partial_y^2 f + \partial_z^2 f$, and $\nabla^2 r^2 = 6$.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Two zero identities">
     <h2>Step 10 · Two identities that are always zero</h2>
-    <div class="idea">$$\nabla\times(\nabla f) = 0 \qquad\qquad \nabla\cdot(\nabla\times\mathbf F) = 0$$ "Curl of a gradient is zero." "Divergence of a curl is zero."</div>
-    <p>Read backwards, they're the useful part:</p>
+    <div class="idea">$$\nabla\times(\nabla f) = 0 \qquad\qquad \nabla\cdot(\nabla\times\mathbf F) = 0$$ In words, the curl of a gradient is zero, and the divergence of a curl is zero.</div>
+    <p>Read in reverse, these identities become useful tools:</p>
     <ul>
-      <li>If $\nabla\times\mathbf F = 0$, then $\mathbf F = \nabla\phi$ for some $\phi$. The field is <b>conservative</b>. (Electrostatics: $\mathbf E = -\nabla V$.)</li>
-      <li>If $\nabla\cdot\mathbf B = 0$, then $\mathbf B = \nabla\times\mathbf A$. (Magnetism: the vector potential.)</li>
+      <li>If $\nabla\times\mathbf F = 0$, then $\mathbf F = \nabla\phi$ for some function $\phi$, and the field is called <b>conservative</b>. In electrostatics this gives $\mathbf E = -\nabla V$.</li>
+      <li>If $\nabla\cdot\mathbf B = 0$, then $\mathbf B = \nabla\times\mathbf A$ for some vector field $\mathbf A$. In magnetism this is the vector potential.</li>
     </ul>
-    <div class="example"><span class="tagline">Worked example: find $\phi$ for $\mathbf F = (yz,\ xz,\ xy)$ (curl 0, from step 8)</span>
+    <div class="example"><span class="tagline">Worked example: finding $\phi$ for $\mathbf F = (yz,\ xz,\ xy)$, whose curl is zero (step 8)</span>
       <div class="walk">
-        <div class="ln">Need $\partial_x\phi = yz$. Integrate in $x$: $\phi = xyz + g(y, z)$</div>
-        <div class="ln">Need $\partial_y\phi = xz$: we get $xz + \partial_y g = xz$, so $g$ doesn't depend on $y$.</div>
-        <div class="ln">Same for $z$. So $\phi = xyz$ (plus a constant).</div>
-        <div class="ln">Check: $\nabla(xyz) = (yz, xz, xy)$ ✓</div>
+        <div class="ln">We need $\partial_x\phi = yz$; integrating with respect to $x$ gives $\phi = xyz + g(y, z)$.</div>
+        <div class="ln">We also need $\partial_y\phi = xz$, which gives $xz + \partial_y g = xz$, so $g$ does not depend on $y$.</div>
+        <div class="ln">The same argument for $z$ shows that $g$ is a constant, so $\phi = xyz$ plus a constant.</div>
+        <div class="ln">As a check, $\nabla(xyz) = (yz, xz, xy)$, as required.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf F = (2xy,\ x^2 + 2y,\ 0)$. Show $\nabla\times\mathbf F = 0$, then find $\phi$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that the field $\mathbf F = (2xy,\ x^2 + 2y,\ 0)$ has zero curl, and find a potential $\phi$ with $\mathbf F = \nabla\phi$.
       <div class="walk">
-        <div class="ln">z-component: $\partial_x(x^2 + 2y) - \partial_y(2xy) = 2x - 2x = 0$. The x and y components are 0 (no $z$ anywhere, and $F_z = 0$).</div>
-        <div class="ln">$\partial_x\phi = 2xy \Rightarrow \phi = x^2y + g(y)$</div>
-        <div class="ln">$\partial_y\phi = x^2 + g'(y) = x^2 + 2y \Rightarrow g' = 2y \Rightarrow g = y^2$</div>
-        <div class="ln">$\phi = x^2y + y^2$</div>
+        <div class="ln">The z-component of the curl is $\partial_x(x^2 + 2y) - \partial_y(2xy) = 2x - 2x = 0$; the x- and y-components vanish because nothing depends on $z$ and $F_z = 0$.</div>
+        <div class="ln">From $\partial_x\phi = 2xy$, we get $\phi = x^2y + g(y)$.</div>
+        <div class="ln">Then $\partial_y\phi = x^2 + g'(y)$ must equal $x^2 + 2y$, so $g' = 2y$ and $g = y^2$.</div>
+        <div class="ln">The potential is therefore $\phi = x^2y + y^2$.</div>
       </div>
     </div>
-    <div class="remember">curl grad = 0, div curl = 0. Curl-free ⇔ $\mathbf F = \nabla\phi$ (conservative).</div>
+    <div class="remember">The curl of a gradient is zero and the divergence of a curl is zero. A field with zero curl is conservative: $\mathbf F = \nabla\phi$.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Line integrals">
     <h2>Step 11 · Line integrals $\int \mathbf F\cdot d\mathbf l$</h2>
-    <div class="idea">Recipe: describe the path with one parameter $t$, write $d\mathbf l = (dx, dy, dz)$ in terms of $dt$, substitute, and do an ordinary integral. <br>Shortcut: if $\mathbf F = \nabla\phi$, then $\int_A^B \mathbf F\cdot d\mathbf l = \phi(B) - \phi(A)$, whatever the path. Round a closed loop, that gives 0.</div>
+    <div class="idea">The procedure: describe the path with a single parameter $t$, express $d\mathbf l = (dx, dy, dz)$ in terms of $dt$, substitute, and evaluate an ordinary integral. <br>A shortcut: if $\mathbf F = \nabla\phi$, then $\int_A^B \mathbf F\cdot d\mathbf l = \phi(B) - \phi(A)$, whatever the path, and so the integral round any closed loop is 0.</div>
     <div class="example"><span class="tagline">Worked example 1: $\mathbf F = (y, x, 0)$ along the straight line from $(0, 0)$ to $(1, 1)$</span>
       <div class="walk">
-        <div class="ln">Path: $x = t$, $y = t$, with $t$ from 0 to 1. So $dx = dt$, $dy = dt$.</div>
-        <div class="ln">$\mathbf F\cdot d\mathbf l = y\,dx + x\,dy = t\,dt + t\,dt = 2t\,dt$</div>
-        <div class="ln">$\int_0^1 2t\,dt = 1$</div>
-        <div class="ln">Shortcut check: $\mathbf F = \nabla(xy)$, so the answer is $\phi(1, 1) - \phi(0, 0) = 1 - 0 = 1$ ✓</div>
+        <div class="ln">The path is $x = t$, $y = t$, with $t$ running from 0 to 1, so $dx = dt$ and $dy = dt$.</div>
+        <div class="ln">The integrand is $\mathbf F\cdot d\mathbf l = y\,dx + x\,dy = t\,dt + t\,dt = 2t\,dt$.</div>
+        <div class="ln">The integral is $\int_0^1 2t\,dt = 1$.</div>
+        <div class="ln">As a check with the shortcut, $\mathbf F = \nabla(xy)$, so the answer is $\phi(1, 1) - \phi(0, 0) = 1 - 0 = 1$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked example 2: the whirlpool $\mathbf F = (-y, x, 0)$ once round the unit circle (anticlockwise)</span>
+    <div class="example"><span class="tagline">Worked example 2: the whirlpool $\mathbf F = (-y, x, 0)$ once round the unit circle, anticlockwise</span>
       <div class="walk">
-        <div class="ln">Path: $x = \cos t$, $y = \sin t$, $t$ from 0 to $2\pi$. So $dx = -\sin t\,dt$, $dy = \cos t\,dt$.</div>
-        <div class="ln">$\mathbf F\cdot d\mathbf l = (-\sin t)(-\sin t\,dt) + (\cos t)(\cos t\,dt) = (\sin^2 t + \cos^2 t)\,dt = dt$</div>
-        <div class="ln">$\oint = \int_0^{2\pi} dt = 2\pi$. Not zero, so this field is <b>not</b> conservative (its curl is $(0, 0, 2)$).</div>
+        <div class="ln">The path is $x = \cos t$, $y = \sin t$, with $t$ from 0 to $2\pi$, so $dx = -\sin t\,dt$ and $dy = \cos t\,dt$.</div>
+        <div class="ln">The integrand is $(-\sin t)(-\sin t\,dt) + (\cos t)(\cos t\,dt) = (\sin^2 t + \cos^2 t)\,dt = dt$.</div>
+        <div class="ln">The integral is $\oint = \int_0^{2\pi} dt = 2\pi$; since this is not zero, the field is <b>not</b> conservative, in agreement with its curl $(0, 0, 2)$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf F = (2xy,\ x^2 + 2y,\ 0)$ from $(0, 0)$ to $(1, 2)$. Use the shortcut ($\phi$ from step 10). Then check with the straight path $x = t$, $y = 2t$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate the line integral of $\mathbf F = (2xy,\ x^2 + 2y,\ 0)$ from $(0, 0)$ to $(1, 2)$ using the potential $\phi$ found in step 10. Then check the result by integrating along the straight path $x = t$, $y = 2t$.
       <div class="walk">
-        <div class="ln">Shortcut: $\phi = x^2y + y^2$, so $\phi(1, 2) - \phi(0, 0) = (2 + 4) - 0 = 6$</div>
-        <div class="ln">Direct: $dx = dt$, $dy = 2\,dt$. $F_x\,dx = 2(t)(2t)\,dt = 4t^2\,dt$. $F_y\,dy = (t^2 + 4t)(2\,dt) = (2t^2 + 8t)\,dt$</div>
-        <div class="ln">Total: $\int_0^1 (6t^2 + 8t)\,dt = 2 + 4 = 6$ ✓</div>
+        <div class="ln">With $\phi = x^2y + y^2$, the integral is $\phi(1, 2) - \phi(0, 0) = (2 + 4) - 0 = 6$.</div>
+        <div class="ln">Along the straight path, $dx = dt$ and $dy = 2\,dt$, so $F_x\,dx = 2(t)(2t)\,dt = 4t^2\,dt$ and $F_y\,dy = (t^2 + 4t)(2\,dt) = (2t^2 + 8t)\,dt$.</div>
+        <div class="ln">The total is $\int_0^1 (6t^2 + 8t)\,dt = 2 + 4 = 6$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Parametrise, substitute, integrate. If $\mathbf F = \nabla\phi$: answer $= \phi(\text{end}) - \phi(\text{start})$, and 0 round any closed loop.</div>
+    <div class="remember">To evaluate a line integral, parametrise the path, substitute and integrate. If $\mathbf F = \nabla\phi$, the answer is $\phi(\text{end}) - \phi(\text{start})$, and it is 0 round any closed loop.</div>
   </section>
 
   <!-- STEP 12 -->
   <section class="step" data-title="Stokes' theorem">
     <h2>Step 12 · Stokes' theorem</h2>
-    <div class="idea">$$\oint_{\text{loop}} \mathbf F\cdot d\mathbf l = \iint_{\text{surface}} (\nabla\times\mathbf F)\cdot d\mathbf A$$ The total swirl inside a loop equals the circulation round its edge.</div>
-    <p class="meta">Direction rule (right hand): curl your fingers along the loop; your thumb gives the direction of $d\mathbf A$.</p>
-    <div class="example"><span class="tagline">Worked example: the whirlpool again, round the unit circle</span>
+    <div class="idea">$$\oint_{\text{loop}} \mathbf F\cdot d\mathbf l = \iint_{\text{surface}} (\nabla\times\mathbf F)\cdot d\mathbf A$$ The total curl through a surface equals the circulation round its boundary.</div>
+    <p class="meta">The direction rule (right hand): curl your fingers along the direction of the loop, and your thumb gives the direction of $d\mathbf A$.</p>
+    <div class="example"><span class="tagline">Worked example: the whirlpool field again, round the unit circle</span>
       <div class="walk">
-        <div class="ln">$\nabla\times\mathbf F = (0, 0, 2)$, constant (step 8)</div>
-        <div class="ln">The disc's area vector points along $+z$ (anticlockwise loop), with area $\pi$.</div>
-        <div class="ln">$\iint (\nabla\times\mathbf F)\cdot d\mathbf A = 2\times\pi = 2\pi$</div>
-        <div class="ln">Same as the direct line integral in step 11 ✓</div>
+        <div class="ln">From step 8, the curl is constant: $\nabla\times\mathbf F = (0, 0, 2)$.</div>
+        <div class="ln">For an anticlockwise loop, the area vector of the disc points along $+z$, and its area is $\pi$.</div>
+        <div class="ln">The surface integral is $\iint (\nabla\times\mathbf F)\cdot d\mathbf A = 2\times\pi = 2\pi$.</div>
+        <div class="ln">This agrees with the direct line integral of step 11.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf F = (0, x, 0)$ round the unit square with corners $(0,0), (1,0), (1,1), (0,1)$, anticlockwise. Use Stokes. Then check edge by edge.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use Stokes' theorem to find the circulation of $\mathbf F = (0, x, 0)$ anticlockwise round the unit square with corners $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$. Then check the result edge by edge.
       <div class="walk">
-        <div class="ln">Curl: z-component $= \partial_x(x) - \partial_y(0) = 1$. Area $= 1$. So $\oint = 1$.</div>
-        <div class="ln">Edges: only $F_y\,dy = x\,dy$ contributes, so only the vertical edges matter.</div>
-        <div class="ln">Right edge ($x = 1$, going up): $\int_0^1 1\,dy = 1$. Left edge ($x = 0$, going down): $0$.</div>
-        <div class="ln">Total $= 1$ ✓</div>
+        <div class="ln">The z-component of the curl is $\partial_x(x) - \partial_y(0) = 1$, and the area is $1$, so the circulation is $1$.</div>
+        <div class="ln">Along the edges, only $F_y\,dy = x\,dy$ contributes, so only the vertical edges matter.</div>
+        <div class="ln">The right edge ($x = 1$, upward) gives $\int_0^1 1\,dy = 1$, and the left edge ($x = 0$, downward) gives $0$.</div>
+        <div class="ln">The total is $1$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Stokes: $\oint\mathbf F\cdot d\mathbf l = \iint(\nabla\times\mathbf F)\cdot d\mathbf A$. Curl-free ⇒ every closed loop gives 0.</div>
+    <div class="remember">Stokes' theorem states that $\oint\mathbf F\cdot d\mathbf l = \iint(\nabla\times\mathbf F)\cdot d\mathbf A$. For a field with zero curl, every closed loop gives 0.</div>
   </section>
 
   <!-- STEP 13 -->
   <section class="step" data-title="Divergence theorem">
-    <h2>Step 13 · The divergence (Gauss) theorem</h2>
-    <div class="idea">$$\oiint_{\text{closed surface}} \mathbf F\cdot d\mathbf A = \iiint_{\text{volume}} (\nabla\cdot\mathbf F)\,dV$$ What flows out through the skin = the total of the sources inside.</div>
-    <p class="meta">This is how $\nabla\cdot\mathbf E = \rho/\varepsilon_0$ becomes Gauss's law: flux out = (charge inside)/$\varepsilon_0$.</p>
-    <div class="example"><span class="tagline">Worked example: $\mathbf F = \mathbf r$ out of a sphere of radius $R$</span>
+    <h2>Step 13 · The divergence theorem of Gauss</h2>
+    <div class="idea">$$\oiint_{\text{closed surface}} \mathbf F\cdot d\mathbf A = \iiint_{\text{volume}} (\nabla\cdot\mathbf F)\,dV$$ The flux out through a closed surface equals the total of the sources inside it.</div>
+    <p class="meta">This is how $\nabla\cdot\mathbf E = \rho/\varepsilon_0$ becomes Gauss's law: the flux out of a closed surface equals the enclosed charge divided by $\varepsilon_0$.</p>
+    <div class="example"><span class="tagline">Worked example: the flux of $\mathbf F = \mathbf r$ out of a sphere of radius $R$</span>
       <div class="walk">
-        <div class="ln">Volume side: $\nabla\cdot\mathbf r = 3$, so the total is $3\times\tfrac43\pi R^3 = 4\pi R^3$</div>
-        <div class="ln">Surface side: on the sphere, $\mathbf r$ points straight out with length $R$, so $\mathbf r\cdot\hat{\mathbf n} = R$</div>
-        <div class="ln">Flux $= R\times(\text{area } 4\pi R^2) = 4\pi R^3$ ✓</div>
+        <div class="ln">On the volume side, $\nabla\cdot\mathbf r = 3$, so the integral is $3\times\tfrac43\pi R^3 = 4\pi R^3$.</div>
+        <div class="ln">On the surface side, $\mathbf r$ points straight out with length $R$, so $\mathbf r\cdot\hat{\mathbf n} = R$ at every point of the sphere.</div>
+        <div class="ln">The flux is therefore $R\times 4\pi R^2 = 4\pi R^3$, in agreement.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      $\mathbf F = (x, y, 0)$. Find the flux out of the unit cube $0 \le x, y, z \le 1$ with the theorem, then face by face.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the flux of $\mathbf F = (x, y, 0)$ out of the unit cube $0 \le x, y, z \le 1$, first with the divergence theorem and then face by face.
       <div class="walk">
-        <div class="ln">$\nabla\cdot\mathbf F = 1 + 1 + 0 = 2$. Volume 1. Flux $= 2$.</div>
-        <div class="ln">Face $x = 1$ (normal $+\hat{\mathbf x}$): $F_x = 1$, area 1, so it gives 1. Face $x = 0$: $F_x = 0$, so it gives 0.</div>
-        <div class="ln">Faces $y = 1$ and $y = 0$: 1 and 0, the same way. Faces $z = 0, 1$: $F_z = 0$, so they give 0.</div>
-        <div class="ln">Total $= 2$ ✓</div>
+        <div class="ln">The divergence is $\nabla\cdot\mathbf F = 1 + 1 + 0 = 2$ and the volume is 1, so the flux is $2$.</div>
+        <div class="ln">On the face $x = 1$, with normal $+\hat{\mathbf x}$, $F_x = 1$ over an area of 1, giving 1; on the face $x = 0$, $F_x = 0$, giving 0.</div>
+        <div class="ln">The faces $y = 1$ and $y = 0$ give 1 and 0 in the same way, and the faces $z = 0$ and $z = 1$ give 0 because $F_z = 0$.</div>
+        <div class="ln">The total is $2$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Divergence theorem: flux out of a closed surface $= \iiint \nabla\cdot\mathbf F\,dV$.</div>
+    <div class="remember">By the divergence theorem, the flux out of a closed surface equals $\iiint \nabla\cdot\mathbf F\,dV$ over the enclosed volume.</div>
   </section>
 
   <!-- STEP 14 -->
   <section class="step" data-title="Radial fields: the r² trick">
     <h2>Step 14 · Radial fields in spherical coordinates</h2>
-    <div class="idea">For a field pointing straight out, $\mathbf F = f(r)\,\hat{\mathbf r}$: $$\nabla\cdot\mathbf F = \frac{1}{r^2}\frac{d}{dr}\left(r^2 f\right)$$ For $\mathbf F = r^n\hat{\mathbf r}$ this gives $(n + 2)\,r^{n-1}$.</div>
-    <div class="example"><span class="tagline">Worked examples</span>
+    <div class="idea">For a field that points straight outward, $\mathbf F = f(r)\,\hat{\mathbf r}$, the divergence is $$\nabla\cdot\mathbf F = \frac{1}{r^2}\frac{d}{dr}\left(r^2 f\right).$$ For $\mathbf F = r^n\hat{\mathbf r}$ this gives $(n + 2)\,r^{n-1}$.</div>
+    <div class="example"><span class="tagline">Worked example: two radial fields</span>
       <div class="walk">
-        <div class="ln">$\mathbf F = \mathbf r = r\,\hat{\mathbf r}$ ($n = 1$): $\ \frac{1}{r^2}\frac{d}{dr}(r^3) = \frac{3r^2}{r^2} = 3$ ✓ (matches step 7)</div>
-        <div class="ln">$\mathbf F = \hat{\mathbf r}/r^2$ ($n = -2$, the Coulomb field): $\ \frac{1}{r^2}\frac{d}{dr}(1) = 0$ for $r \ne 0$</div>
-        <div class="ln">But its flux through any sphere round the origin is $\frac{1}{R^2}\cdot4\pi R^2 = 4\pi \ne 0$. All the "source" sits at the single point $r = 0$: $\nabla\cdot(\hat{\mathbf r}/r^2) = 4\pi\,\delta^3(\mathbf r)$. That's a point charge.</div>
+        <div class="ln">For $\mathbf F = \mathbf r = r\,\hat{\mathbf r}$ ($n = 1$), $\ \frac{1}{r^2}\frac{d}{dr}(r^3) = \frac{3r^2}{r^2} = 3$, which matches step 7.</div>
+        <div class="ln">For the Coulomb field $\mathbf F = \hat{\mathbf r}/r^2$ ($n = -2$), $\ \frac{1}{r^2}\frac{d}{dr}(1) = 0$ for $r \ne 0$.</div>
+        <div class="ln">Yet its flux through any sphere round the origin is $\frac{1}{R^2}\cdot4\pi R^2 = 4\pi \ne 0$, so the entire source sits at the single point $r = 0$: $\nabla\cdot(\hat{\mathbf r}/r^2) = 4\pi\,\delta^3(\mathbf r)$, which describes a point charge.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Your turn, on paper</span>
-      Find $\nabla\cdot\mathbf F$ for (a) $\mathbf F = \hat{\mathbf r}/r$ and (b) $\mathbf F = r^2\hat{\mathbf r}$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the divergence of (a) $\mathbf F = \hat{\mathbf r}/r$ and (b) $\mathbf F = r^2\hat{\mathbf r}$.
       <div class="walk">
-        <div class="ln">(a) $\frac{1}{r^2}\frac{d}{dr}(r^2\cdot r^{-1}) = \frac{1}{r^2}\frac{d}{dr}(r) = \frac{1}{r^2}$</div>
-        <div class="ln">(b) $\frac{1}{r^2}\frac{d}{dr}(r^4) = \frac{4r^3}{r^2} = 4r$. Check with $(n+2)r^{n-1}$, $n = 2$: $4r$ ✓</div>
+        <div class="ln">(a) $\nabla\cdot\mathbf F = \frac{1}{r^2}\frac{d}{dr}(r^2\cdot r^{-1}) = \frac{1}{r^2}\frac{d}{dr}(r) = \frac{1}{r^2}$.</div>
+        <div class="ln">(b) $\nabla\cdot\mathbf F = \frac{1}{r^2}\frac{d}{dr}(r^4) = \frac{4r^3}{r^2} = 4r$, which agrees with $(n+2)r^{n-1}$ for $n = 2$.</div>
       </div>
     </div>
-    <div class="remember">$\nabla\cdot(f\hat{\mathbf r}) = \frac{1}{r^2}(r^2 f)'$. So $\nabla\cdot(r^n\hat{\mathbf r}) = (n+2)r^{n-1}$; it's zero for $\hat{\mathbf r}/r^2$ (except at $r = 0$).</div>
+    <div class="remember">For a radial field, $\nabla\cdot(f\hat{\mathbf r}) = \frac{1}{r^2}(r^2 f)'$, so $\nabla\cdot(r^n\hat{\mathbf r}) = (n+2)r^{n-1}$; this is zero for $\hat{\mathbf r}/r^2$, except at $r = 0$.</div>
   </section>
 
   <!-- STEP 15 -->
   <section class="step" data-title="Real exam questions">
     <h2>Step 15 · Five real CSIR questions</h2>
-    <p class="meta">From the Upkar solved papers. Each takes under a minute once you know this lesson.</p>
+    <p class="meta">These come from the Upkar solved papers. Each takes less than a minute once you know this lesson.</p>
 
     <div class="try"><span class="tagline">✍️ December 2014, Part B, Q24</span>
-      $\mathbf r$ is the position vector, $r = |\mathbf r|$. Then: (A) $\nabla\cdot\mathbf r = 0$ and $\nabla\times\mathbf r = \mathbf r/r$ (B) $\nabla\cdot\mathbf r = 0$ and $\nabla^2 r = 0$ (C) $\nabla\cdot\mathbf r = 3$ and $\nabla^2\mathbf r = \mathbf r/r^2$ (D) $\nabla\cdot\mathbf r = 3$ and $\nabla\times\mathbf r = 0$
+      Let $\mathbf r$ be the position vector and $r = |\mathbf r|$. Which one of the following is correct? <br>(A) $\nabla\cdot\mathbf r = 0$ and $\nabla\times\mathbf r = \mathbf r/r$ &nbsp; (B) $\nabla\cdot\mathbf r = 0$ and $\nabla^2 r = 0$ &nbsp; (C) $\nabla\cdot\mathbf r = 3$ and $\nabla^2\mathbf r = \mathbf r/r^2$ &nbsp; (D) $\nabla\cdot\mathbf r = 3$ and $\nabla\times\mathbf r = 0$
       <div class="walk">
-        <div class="ln">$\nabla\cdot\mathbf r = 3$ (step 7) and $\nabla\times\mathbf r = 0$ (step 8). <b>(D).</b></div>
+        <div class="ln">From step 7, $\nabla\cdot\mathbf r = 3$, and from step 8, $\nabla\times\mathbf r = 0$, so the answer is <b>(D)</b>.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ 2012, Part B, Q21</span>
-      A vector perpendicular to every vector lying in the plane $x + y + z = 5$ is: (A) $\hat i + \hat j$ (B) $\hat j + \hat k$ (C) $\hat i + \hat j + \hat k$ (D) $2\hat i + 3\hat j + 5\hat k$
+      Which one of the following vectors is perpendicular to every vector lying in the plane $x + y + z = 5$? <br>(A) $\hat i + \hat j$ &nbsp; (B) $\hat j + \hat k$ &nbsp; (C) $\hat i + \hat j + \hat k$ &nbsp; (D) $2\hat i + 3\hat j + 5\hat k$
       <div class="walk">
-        <div class="ln">That's the normal: $\nabla(x + y + z) = (1, 1, 1)$ (step 5). <b>(C).</b></div>
+        <div class="ln">Such a vector is the normal to the plane, which by step 5 is $\nabla(x + y + z) = (1, 1, 1)$, so the answer is <b>(C)</b>.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ 2011, Part B, Q24</span>
-      The component of $\mathbf b$ perpendicular to $\mathbf a$ is: (A) $\dfrac{\mathbf a\times(\mathbf b\times\mathbf a)}{a^2}$ (B) $\dfrac{\mathbf b\times(\mathbf a\times\mathbf b)}{b^2}$ (C) $\dfrac{(\mathbf a\cdot\mathbf b)\,\mathbf b}{b^2}$ (D) $\dfrac{(\mathbf b\cdot\mathbf a)\,\mathbf a}{a^2}$
+      The component of the vector $\mathbf b$ perpendicular to the vector $\mathbf a$ is <br>(A) $\dfrac{\mathbf a\times(\mathbf b\times\mathbf a)}{a^2}$ &nbsp; (B) $\dfrac{\mathbf b\times(\mathbf a\times\mathbf b)}{b^2}$ &nbsp; (C) $\dfrac{(\mathbf a\cdot\mathbf b)\,\mathbf b}{b^2}$ &nbsp; (D) $\dfrac{(\mathbf b\cdot\mathbf a)\,\mathbf a}{a^2}$
       <div class="walk">
-        <div class="ln">(D) is the <i>parallel</i> part, a trap (step 3).</div>
-        <div class="ln">BAC − CAB: $\mathbf a\times(\mathbf b\times\mathbf a) = \mathbf b\,a^2 - \mathbf a\,(\mathbf a\cdot\mathbf b)$. Divided by $a^2$: $\mathbf b - \frac{\mathbf a\cdot\mathbf b}{a^2}\mathbf a = \mathbf b_\perp$. <b>(A).</b></div>
+        <div class="ln">Option (D) is the <i>parallel</i> part (step 3), which is the trap.</div>
+        <div class="ln">By the BAC − CAB rule, $\mathbf a\times(\mathbf b\times\mathbf a) = \mathbf b\,a^2 - \mathbf a\,(\mathbf a\cdot\mathbf b)$, and dividing by $a^2$ gives $\mathbf b - \frac{\mathbf a\cdot\mathbf b}{a^2}\mathbf a = \mathbf b_\perp$, so the answer is <b>(A)</b>.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ December 2013, Part C, Q48</span>
-      $\mathbf A = \hat i\,yz + \hat j\,xz + \hat k\,xy$. $\oint_C \mathbf A\cdot d\mathbf l$, round the rectangle $x = 0$, $x = a$, $y = 0$, $y = b$, is: (A) $\tfrac12(a^3 + b^3)$ (B) $\pi(ab^2 + a^2b)$ (C) $\pi(a^3 + b^3)$ (D) 0
-      <div class="hint">You met this exact field in step 8 (a). What was its curl?</div>
+      Let $\mathbf A = \hat i\,yz + \hat j\,xz + \hat k\,xy$, and let $C$ be the rectangle bounded by the lines $x = 0$, $x = a$, $y = 0$ and $y = b$. The value of $\oint_C \mathbf A\cdot d\mathbf l$ is <br>(A) $\tfrac12(a^3 + b^3)$ &nbsp; (B) $\pi(ab^2 + a^2b)$ &nbsp; (C) $\pi(a^3 + b^3)$ &nbsp; (D) 0
+      <div class="hint">You met exactly this field in step 8 (a). What was its curl?</div>
       <div class="walk">
-        <div class="ln">$\nabla\times\mathbf A = 0$ (step 8), and in fact $\mathbf A = \nabla(xyz)$ (step 10).</div>
-        <div class="ln">By Stokes (or the closed-loop shortcut), $\oint = 0$. <b>(D).</b> No integral needed.</div>
+        <div class="ln">From step 8, $\nabla\times\mathbf A = 0$, and by step 10, $\mathbf A = \nabla(xyz)$.</div>
+        <div class="ln">By Stokes' theorem, or by the closed-loop shortcut, $\oint = 0$, so the answer is <b>(D)</b>, and no integration is needed.</div>
       </div>
     </div>
 
     <div class="try"><span class="tagline">✍️ December 2012, Part B, Q24</span>
-      The unit normal to the ellipsoid $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ at $\left(\frac{a}{\sqrt3}, \frac{b}{\sqrt3}, \frac{c}{\sqrt3}\right)$ is: (A) $\frac{bc\,\hat i + ca\,\hat j + ab\,\hat k}{\sqrt{a^2+b^2+c^2}}$ (B) $\frac{a\hat i + b\hat j + c\hat k}{\sqrt{a^2+b^2+c^2}}$ (C) $\frac{b\hat i + c\hat j + a\hat k}{\sqrt{a^2+b^2+c^2}}$ (D) $\frac{\hat i + \hat j + \hat k}{\sqrt3}$
+      The unit normal to the ellipsoid $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ at the point $\left(\frac{a}{\sqrt3}, \frac{b}{\sqrt3}, \frac{c}{\sqrt3}\right)$ is <br>(A) $\frac{bc\,\hat i + ca\,\hat j + ab\,\hat k}{\sqrt{a^2+b^2+c^2}}$ &nbsp; (B) $\frac{a\hat i + b\hat j + c\hat k}{\sqrt{a^2+b^2+c^2}}$ &nbsp; (C) $\frac{b\hat i + c\hat j + a\hat k}{\sqrt{a^2+b^2+c^2}}$ &nbsp; (D) $\frac{\hat i + \hat j + \hat k}{\sqrt3}$
       <div class="walk">
-        <div class="ln">$\nabla f = \left(\frac{2x}{a^2}, \frac{2y}{b^2}, \frac{2z}{c^2}\right) = \frac{2}{\sqrt3}\left(\frac1a, \frac1b, \frac1c\right)$ at the point</div>
-        <div class="ln">Multiply the direction by $abc$: $(bc,\ ca,\ ab)$. Only (A) points this way. <b>(A)</b>, which is also the book's answer.</div>
-        <div class="ln">⚠️ Honest note: the true length of $(bc, ca, ab)$ is $\sqrt{a^2b^2 + b^2c^2 + c^2a^2}$, not $\sqrt{a^2+b^2+c^2}$. Try $a = b = 1$, $c = 2$: option (A) has length $3/\sqrt6 \approx 1.22$, so it isn't really a unit vector. The paper misprinted the normalisation. In the exam, pick the option with the <b>right direction</b>.</div>
+        <div class="ln">At the given point, $\nabla f = \left(\frac{2x}{a^2}, \frac{2y}{b^2}, \frac{2z}{c^2}\right) = \frac{2}{\sqrt3}\left(\frac1a, \frac1b, \frac1c\right)$.</div>
+        <div class="ln">Multiplying the direction by $abc$ gives $(bc,\ ca,\ ab)$, and only option (A) points this way, so the answer is <b>(A)</b>, which is also the book's answer.</div>
+        <div class="ln">⚠️ A note on accuracy: the true length of $(bc, ca, ab)$ is $\sqrt{a^2b^2 + b^2c^2 + c^2a^2}$, not $\sqrt{a^2+b^2+c^2}$. For $a = b = 1$ and $c = 2$, option (A) has length $3/\sqrt6 \approx 1.22$, so it is not really a unit vector; the paper misprinted the normalisation. In the exam, choose the option with the <b>correct direction</b>.</div>
       </div>
     </div>
-    <div class="remember">Exam reflex: closed loop + curl-free field ⇒ $\oint = 0$, no integration.</div>
+    <div class="remember">In the exam, a closed loop together with a field of zero curl means that $\oint = 0$, with no integration needed.</div>
   </section>
 
   <!-- STEP 16 -->
   <section class="step" data-title="Practice set">
-    <h2>Step 16 · Practice set (choose your level)</h2>
+    <h2>Step 16 · Practice set</h2>
+    <p>Choose the level that suits your energy today. Work on paper first; each solution stays hidden until you have written your own.</p>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $\mathbf a = (1, 0, 1)$, $\mathbf b = (0, 1, 1)$: find $\mathbf a\cdot\mathbf b$ and $\mathbf a\times\mathbf b$. &nbsp; (2) $\nabla\cdot(x^3, y^3, z^3) = ?$
+      (1) For $\mathbf a = (1, 0, 1)$ and $\mathbf b = (0, 1, 1)$, find $\mathbf a\cdot\mathbf b$ and $\mathbf a\times\mathbf b$. <br>(2) Find the divergence of the field $(x^3, y^3, z^3)$.
       <div class="walk">
-        <div class="ln">(1) $\mathbf a\cdot\mathbf b = 0 + 0 + 1 = 1$</div>
-        <div class="ln">(1) $\mathbf a\times\mathbf b = (0\cdot1 - 1\cdot1,\ 1\cdot0 - 1\cdot1,\ 1\cdot1 - 0\cdot0) = (-1, -1, 1)$</div>
-        <div class="ln">(2) $3x^2 + 3y^2 + 3z^2 = 3r^2$</div>
+        <div class="ln">(1) The dot product is $\mathbf a\cdot\mathbf b = 0 + 0 + 1 = 1$.</div>
+        <div class="ln">(1) The cross product is $\mathbf a\times\mathbf b = (0\cdot1 - 1\cdot1,\ 1\cdot0 - 1\cdot1,\ 1\cdot1 - 0\cdot0) = (-1, -1, 1)$.</div>
+        <div class="ln">(2) The divergence is $3x^2 + 3y^2 + 3z^2 = 3r^2$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) Which is conservative: $\mathbf F_1 = (y, -x, 0)$ or $\mathbf F_2 = (y^2, 2xy, 0)$? Find its potential. &nbsp; (4) Flux of $\mathbf r$ out of a cylinder of radius 1 and height 2.
+      (3) Determine which of the fields $\mathbf F_1 = (y, -x, 0)$ and $\mathbf F_2 = (y^2, 2xy, 0)$ is conservative, and find its potential. <br>(4) Find the flux of $\mathbf r$ out of a closed cylinder of radius 1 and height 2.
       <div class="walk">
-        <div class="ln">(3) $\mathbf F_1$: z-curl $= \partial_x(-x) - \partial_y(y) = -2 \ne 0$, so not conservative.</div>
-        <div class="ln">(3) $\mathbf F_2$: z-curl $= \partial_x(2xy) - \partial_y(y^2) = 2y - 2y = 0$ ✓. Potential $\phi = xy^2$.</div>
-        <div class="ln">(4) $\nabla\cdot\mathbf r = 3$; volume $= \pi\cdot1^2\cdot2 = 2\pi$; flux $= 6\pi$.</div>
+        <div class="ln">(3) For $\mathbf F_1$, the z-component of the curl is $\partial_x(-x) - \partial_y(y) = -2 \ne 0$, so it is not conservative.</div>
+        <div class="ln">(3) For $\mathbf F_2$, it is $\partial_x(2xy) - \partial_y(y^2) = 2y - 2y = 0$, so $\mathbf F_2$ is conservative, with potential $\phi = xy^2$.</div>
+        <div class="ln">(4) Since $\nabla\cdot\mathbf r = 3$ and the volume is $\pi\cdot1^2\cdot2 = 2\pi$, the flux is $6\pi$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) Show the x-component of $\nabla\times(\nabla f)$ is zero. &nbsp; (6) Show that $\nabla^2(1/r) = 0$ for $r \ne 0$, using $\nabla(1/r) = -\hat{\mathbf r}/r^2$ and step 14.
+      (5) Show that the x-component of $\nabla\times(\nabla f)$ is zero. <br>(6) Using $\nabla(1/r) = -\hat{\mathbf r}/r^2$ and step 14, show that $\nabla^2(1/r) = 0$ for $r \ne 0$.
       <div class="walk">
-        <div class="ln">(5) $\partial_y(\partial_z f) - \partial_z(\partial_y f) = 0$, because mixed partial derivatives are equal (for smooth $f$).</div>
-        <div class="ln">(6) $\nabla^2(1/r) = \nabla\cdot\nabla(1/r) = \nabla\cdot(-\hat{\mathbf r}/r^2) = -\frac{1}{r^2}\frac{d}{dr}(r^2\cdot r^{-2}) = -\frac{1}{r^2}\frac{d}{dr}(1) = 0$ ✓</div>
-        <div class="ln">(6) This is why the potential $V \propto 1/r$ of a point charge solves Laplace's equation everywhere except at the charge.</div>
+        <div class="ln">(5) The x-component is $\partial_y(\partial_z f) - \partial_z(\partial_y f) = 0$, because the mixed partial derivatives of a smooth function are equal.</div>
+        <div class="ln">(6) $\nabla^2(1/r) = \nabla\cdot\nabla(1/r) = \nabla\cdot(-\hat{\mathbf r}/r^2) = -\frac{1}{r^2}\frac{d}{dr}(r^2\cdot r^{-2}) = -\frac{1}{r^2}\frac{d}{dr}(1) = 0$.</div>
+        <div class="ln">(6) This is why the potential $V \propto 1/r$ of a point charge satisfies Laplace's equation everywhere except at the charge itself.</div>
       </div>
     </div>
   </section>
@@ -461,61 +462,61 @@
   <!-- STEP 17 -->
   <section class="step" data-title="Bonus: Green's theorem">
     <h2>Step 17 · Bonus: Green's theorem in the plane</h2>
-    <div class="idea">Green's theorem is Stokes' theorem (step 12) laid flat in the $xy$-plane: $$\oint_C(P\,dx + Q\,dy) = \iint_R\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy$$ $C$ goes round the region $R$ <b>anticlockwise</b>.</div>
-    <p class="meta">Where it comes from: take $\mathbf F = (P, Q, 0)$. The $z$-part of the curl is $\partial_xQ - \partial_yP$, and the flat surface's normal is $\hat{\mathbf z}$. Put both into Stokes.</p>
-    <div class="example"><span class="tagline">Worked example: $P = -y$, $Q = x$, circle of radius $a$</span>
+    <div class="idea">Green's theorem is Stokes' theorem (step 12) laid flat in the $xy$-plane: $$\oint_C(P\,dx + Q\,dy) = \iint_R\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy,$$ where the curve $C$ goes round the region $R$ <b>anticlockwise</b>.</div>
+    <p class="meta">Where it comes from: take $\mathbf F = (P, Q, 0)$. The z-component of its curl is $\partial_xQ - \partial_yP$, and the normal to the flat surface is $\hat{\mathbf z}$. Substituting both into Stokes' theorem gives Green's theorem.</p>
+    <div class="example"><span class="tagline">Worked example: $P = -y$ and $Q = x$ round a circle of radius $a$</span>
       <div class="walk">
-        <div class="ln">$\dfrac{\partial Q}{\partial x} = 1$, $\ \dfrac{\partial P}{\partial y} = -1$</div>
-        <div class="ln">Integrand: $1 - (-1) = 2$</div>
-        <div class="ln">$\iint 2\,dA = 2\times(\text{area}) = 2\pi a^2$</div>
-        <div class="ln">Check the line integral directly: $x = a\cos t$, $y = a\sin t$, so $dx = -a\sin t\,dt$, $dy = a\cos t\,dt$</div>
-        <div class="ln">$-y\,dx + x\,dy = a^2\sin^2t\,dt + a^2\cos^2t\,dt = a^2\,dt$</div>
-        <div class="ln">$\displaystyle\int_0^{2\pi}a^2\,dt = 2\pi a^2$ ✓</div>
-        <div class="ln">Bonus: this gives the <b>area formula</b> $\ A = \tfrac12\oint(x\,dy - y\,dx)$</div>
+        <div class="ln">The derivatives are $\dfrac{\partial Q}{\partial x} = 1$ and $\dfrac{\partial P}{\partial y} = -1$.</div>
+        <div class="ln">The integrand is therefore $1 - (-1) = 2$.</div>
+        <div class="ln">The double integral is $\iint 2\,dA = 2\times\text{area} = 2\pi a^2$.</div>
+        <div class="ln">To check with the line integral, take $x = a\cos t$ and $y = a\sin t$, so that $dx = -a\sin t\,dt$ and $dy = a\cos t\,dt$.</div>
+        <div class="ln">Then $-y\,dx + x\,dy = a^2\sin^2t\,dt + a^2\cos^2t\,dt = a^2\,dt$.</div>
+        <div class="ln">Integrating gives $\displaystyle\int_0^{2\pi}a^2\,dt = 2\pi a^2$, in agreement.</div>
+        <div class="ln">As a bonus, this gives the <b>area formula</b> $\ A = \tfrac12\oint(x\,dy - y\,dx)$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $P = xy$, $Q = x^2$, around the unit square $0 \le x \le 1$, $0 \le y \le 1$. Use Green's theorem, then check by walking the four sides.
-      <div class="hint">Integrand: $\partial_x(x^2) - \partial_y(xy)$. For the check, on each side either $dx = 0$ or $dy = 0$.</div>
+      Use Green's theorem to evaluate $\oint(P\,dx + Q\,dy)$ with $P = xy$ and $Q = x^2$ anticlockwise round the unit square $0 \le x \le 1$, $0 \le y \le 1$. Then check the result by integrating along the four sides.
+      <div class="hint">The integrand is $\partial_x(x^2) - \partial_y(xy)$. For the check, on each side either $dx = 0$ or $dy = 0$.</div>
       <div class="walk">
-        <div class="ln">$\partial_xQ = 2x$, $\ \partial_yP = x$, so the integrand is $2x - x = x$</div>
-        <div class="ln">$\displaystyle\int_0^1\int_0^1x\,dx\,dy = \frac12\cdot1 = \frac12$</div>
-        <div class="ln">Bottom ($y = 0$, $x$: 0 → 1): $P = 0$, so 0</div>
-        <div class="ln">Right ($x = 1$, $y$: 0 → 1): $Q\,dy = 1\,dy$, gives 1</div>
-        <div class="ln">Top ($y = 1$, $x$: 1 → 0): $P\,dx = x\,dx$, gives $\displaystyle\int_1^0x\,dx = -\frac12$</div>
-        <div class="ln">Left ($x = 0$, $y$: 1 → 0): $Q = 0$, so 0</div>
-        <div class="ln">Total: $0 + 1 - \tfrac12 + 0 = \tfrac12$ ✓</div>
+        <div class="ln">Here $\partial_xQ = 2x$ and $\partial_yP = x$, so the integrand is $2x - x = x$.</div>
+        <div class="ln">The double integral is $\displaystyle\int_0^1\int_0^1x\,dx\,dy = \frac12\cdot1 = \frac12$.</div>
+        <div class="ln">On the bottom side ($y = 0$, $x$ from 0 to 1), $P = 0$, so the contribution is 0.</div>
+        <div class="ln">On the right side ($x = 1$, $y$ from 0 to 1), $Q\,dy = 1\,dy$, which gives 1.</div>
+        <div class="ln">On the top side ($y = 1$, $x$ from 1 to 0), $P\,dx = x\,dx$, which gives $\displaystyle\int_1^0x\,dx = -\frac12$.</div>
+        <div class="ln">On the left side ($x = 0$, $y$ from 1 to 0), $Q = 0$, so the contribution is 0.</div>
+        <div class="ln">The total is $0 + 1 - \tfrac12 + 0 = \tfrac12$, in agreement.</div>
       </div>
     </div>
-    <div class="remember">Green: $\oint(P\,dx + Q\,dy) = \iint(\partial_xQ - \partial_yP)\,dA$, anticlockwise. Area $= \frac12\oint(x\,dy - y\,dx)$.</div>
+    <div class="remember">Green's theorem states that $\oint(P\,dx + Q\,dy) = \iint(\partial_xQ - \partial_yP)\,dA$ for an anticlockwise boundary; it also gives the area formula $A = \frac12\oint(x\,dy - y\,dx)$.</div>
   </section>
 
   <!-- STEP 18 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 18 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
-      <li>What does each of $\nabla f$, $\nabla\cdot\mathbf F$, $\nabla\times\mathbf F$ measure? Which give vectors and which give numbers?</li>
-      <li>What do Stokes' theorem and the divergence theorem each say, in one sentence?</li>
+      <li>What does each of $\nabla f$, $\nabla\cdot\mathbf F$ and $\nabla\times\mathbf F$ measure, and which of them are vectors and which are numbers?</li>
+      <li>State Stokes' theorem and the divergence theorem, each in one sentence.</li>
       <li>How can you tell, without integrating, that $\oint\mathbf F\cdot d\mathbf l = 0$?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. Gradient: direction and size of the steepest increase (a vector). Divergence: spreading out from a point (a number). Curl: swirl, with its axis (a vector).</div>
-        <div class="ln">2. Stokes: circulation round a loop = total curl through any surface it bounds. Divergence: flux out of a closed surface = total divergence inside.</div>
-        <div class="ln">3. If $\nabla\times\mathbf F = 0$ (equivalently, $\mathbf F = \nabla\phi$), every closed loop gives 0.</div>
+        <div class="ln">1. The gradient gives the direction and size of the steepest increase and is a vector. The divergence measures how much a field spreads out from a point and is a number. The curl measures the swirl of a field, with its axis, and is a vector.</div>
+        <div class="ln">2. Stokes' theorem: the circulation round a loop equals the total curl through any surface bounded by the loop. The divergence theorem: the flux out of a closed surface equals the total divergence inside it.</div>
+        <div class="ln">3. If $\nabla\times\mathbf F = 0$, or equivalently $\mathbf F = \nabla\phi$, the integral round every closed loop is 0.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: gradient, divergence, curl, dot and cross products, normals, radial divergence).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on gradients, divergence, curl, dot and cross products, normals to surfaces and the divergence of radial fields.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 03 complete</h2>
-    <p>You now speak the language of Maxwell's equations. To lock it in:</p>
+    <h2>Lesson 1.03 complete</h2>
+    <p>You can now read and use the language of Maxwell's equations. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 15 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the exam questions of step 15 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['math-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

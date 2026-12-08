@@ -315,27 +315,27 @@
   Object.assign(GEN, {
     cross3: { lesson: "math-03", name: "Cross product", make() {
       let a, b, c; do { a = [R(-3, 3), R(-3, 3), R(-3, 3)]; b = [R(-3, 3), R(-3, 3), R(-3, 3)]; c = cross(a, b); } while (c.every((x) => !x));
-      return { prompt: `Find $\\mathbf a\\times\\mathbf b$ for $\\mathbf a = ${vec(a)}$ and $\\mathbf b = ${vec(b)}$.`, steps: [
-        `x: $a_yb_z - a_zb_y = ${p(a[1])}\\cdot${p(b[2])} - ${p(a[2])}\\cdot${p(b[1])} = ${a[1] * b[2]} - ${p(a[2] * b[1])} = ${c[0]}$`,
-        `y: $a_zb_x - a_xb_z = ${p(a[2])}\\cdot${p(b[0])} - ${p(a[0])}\\cdot${p(b[2])} = ${a[2] * b[0]} - ${p(a[0] * b[2])} = ${c[1]}$`,
-        `z: $a_xb_y - a_yb_x = ${p(a[0])}\\cdot${p(b[1])} - ${p(a[1])}\\cdot${p(b[0])} = ${a[0] * b[1]} - ${p(a[1] * b[0])} = ${c[2]}$`,
-        `$\\mathbf a\\times\\mathbf b = ${vec(c)}$`,
-        `Check: $(\\mathbf a\\times\\mathbf b)\\cdot\\mathbf a = ${c.map((x, i) => `${p(x)}\\cdot${p(a[i])}`).join(" + ")} = ${dot(c, a)}$ ✓ <span class="why">the cross product is perpendicular to both</span>`] };
+      return { prompt: `Find the cross product $\\mathbf a\\times\\mathbf b$ of the vectors $\\mathbf a = ${vec(a)}$ and $\\mathbf b = ${vec(b)}$.`, steps: [
+        `The x-component is $a_yb_z - a_zb_y = ${p(a[1])}\\cdot${p(b[2])} - ${p(a[2])}\\cdot${p(b[1])} = ${a[1] * b[2]} - ${p(a[2] * b[1])} = ${c[0]}$.`,
+        `The y-component is $a_zb_x - a_xb_z = ${p(a[2])}\\cdot${p(b[0])} - ${p(a[0])}\\cdot${p(b[2])} = ${a[2] * b[0]} - ${p(a[0] * b[2])} = ${c[1]}$.`,
+        `The z-component is $a_xb_y - a_yb_x = ${p(a[0])}\\cdot${p(b[1])} - ${p(a[1])}\\cdot${p(b[0])} = ${a[0] * b[1]} - ${p(a[1] * b[0])} = ${c[2]}$.`,
+        `Answer: $\\mathbf a\\times\\mathbf b = ${vec(c)}$`,
+        `As a check, $(\\mathbf a\\times\\mathbf b)\\cdot\\mathbf a = ${c.map((x, i) => `${p(x)}\\cdot${p(a[i])}`).join(" + ")} = ${dot(c, a)}$, since the cross product is perpendicular to both vectors.`] };
     } },
     grad3: { lesson: "math-03", name: "Gradient at a point", make() {
       let f, pt, g; do { f = rpoly(3, 1, 3); pt = rpt(); g = [0, 1, 2].map((i) => pev(pd(f, i), pt)); } while (g.every((x) => !x) || g.some((x) => Math.abs(x) > 60));
-      return { prompt: `$f = ${pf(f)}$. Find $\\nabla f$ at $${vec(pt)}$.`, steps: [0, 1, 2].map((i) =>
-        `$\\partial f/\\partial ${VARS[i]} = ${pf(pd(f, i))}$ → $${sub(pd(f, i), pt)} = ${g[i]}$`).concat([
-        `$\\nabla f = ${vec(g)}$`,
-        `<span class="why">Holding the other two letters fixed is the whole trick.</span>`]) };
+      return { prompt: `For the function $f = ${pf(f)}$, find the gradient $\\nabla f$ at the point $${vec(pt)}$.`, steps: [0, 1, 2].map((i) =>
+        `The partial derivative is $\\partial f/\\partial ${VARS[i]} = ${pf(pd(f, i))}$, which at the point equals $${sub(pd(f, i), pt)} = ${g[i]}$.`).concat([
+        `Answer: $\\nabla f = ${vec(g)}$`,
+        `<span class="why">In each partial derivative, the other two variables are held fixed.</span>`]) };
     } },
     div3: { lesson: "math-03", name: "Divergence", make() {
       let F, pt, parts; do { F = [rpoly(2, 1, 3), rpoly(2, 1, 3), rpoly(2, 1, 3)]; pt = rpt(); parts = [0, 1, 2].map((i) => pd(F[i], i)); } while (parts.every((P) => !P.length) || Math.abs(parts.reduce((s, P) => s + pev(P, pt), 0)) > 60);
       const vals = parts.map((P) => pev(P, pt)), tot = vals.reduce((a, b) => a + b, 0);
-      return { prompt: `$\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$. Find $\\nabla\\cdot\\mathbf F$, then its value at $${vec(pt)}$.`, steps: [
-        ...[0, 1, 2].map((i) => `$\\partial F_${VARS[i]}/\\partial ${VARS[i]} = ${pf(parts[i])}$ <span class="why">${VARS[i]}-component, ${VARS[i]}-derivative only</span>`),
-        `$\\nabla\\cdot\\mathbf F = ${pf([].concat(...parts))}$`,
-        `At $${vec(pt)}$: $${vals.map(p).join(" + ")} = ${tot}$`] };
+      return { prompt: `For the vector field $\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$, find the divergence $\\nabla\\cdot\\mathbf F$ and its value at $${vec(pt)}$.`, steps: [
+        ...[0, 1, 2].map((i) => `The ${VARS[i]}-derivative of the ${VARS[i]}-component is $\\partial F_${VARS[i]}/\\partial ${VARS[i]} = ${pf(parts[i])}$.`),
+        `Adding the three terms gives $\\nabla\\cdot\\mathbf F = ${pf([].concat(...parts))}$.`,
+        `Answer: at the point $${vec(pt)}$, $\\nabla\\cdot\\mathbf F = ${vals.map(p).join(" + ")} = ${tot}$`] };
     } },
     curl3: { lesson: "math-03", name: "Curl", make() {
       let F, c, pt; do {
@@ -343,22 +343,22 @@
         c = [pclean([...pd(F[2], 1), ...pneg(pd(F[1], 2))]), pclean([...pd(F[0], 2), ...pneg(pd(F[2], 0))]), pclean([...pd(F[1], 0), ...pneg(pd(F[0], 1))])];
       } while (c.every((P) => !P.length) || c.some((P) => Math.abs(pev(P, pt)) > 40));
       const L = [["y", "z", 2, 1], ["z", "x", 0, 2], ["x", "y", 1, 0]]; // component i: ∂_a F_b − ∂_b F_a
-      return { prompt: `$\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$. Find $\\nabla\\times\\mathbf F$, then its value at $${vec(pt)}$.`, steps: [
-        ...L.map(([a, b, i, j], k) => `${VARS[k]}: $\\partial_${a}F_${b === "z" ? "z" : b} - \\partial_${b}F_${a} = (${pf(pd(F[i], VARS.indexOf(a)))}) - (${pf(pd(F[j], VARS.indexOf(b)))}) = ${pf(c[k])}$`),
-        `$\\nabla\\times\\mathbf F = \\big(${c.map(pf).join(",\\ ")}\\big)$`,
-        `At $${vec(pt)}$: $${vec(c.map((P) => pev(P, pt)))}$`] };
+      return { prompt: `For the vector field $\\mathbf F = \\big(${pf(F[0])},\\ ${pf(F[1])},\\ ${pf(F[2])}\\big)$, find the curl $\\nabla\\times\\mathbf F$ and its value at $${vec(pt)}$.`, steps: [
+        ...L.map(([a, b, i, j], k) => `The ${VARS[k]}-component is $\\partial_${a}F_${b === "z" ? "z" : b} - \\partial_${b}F_${a} = (${pf(pd(F[i], VARS.indexOf(a)))}) - (${pf(pd(F[j], VARS.indexOf(b)))}) = ${pf(c[k])}$.`),
+        `Hence $\\nabla\\times\\mathbf F = \\big(${c.map(pf).join(",\\ ")}\\big)$.`,
+        `Answer: at the point $${vec(pt)}$, $\\nabla\\times\\mathbf F = ${vec(c.map((P) => pev(P, pt)))}$`] };
     } },
     dirder: { lesson: "math-03", name: "Directional derivative", make() {
       const DIRS = [[1, 2, 2, 3], [2, 1, 2, 3], [2, 2, 1, 3], [3, 4, 0, 5], [0, 3, 4, 5], [4, 0, 3, 5], [2, 3, 6, 7], [6, 2, 3, 7], [1, 0, 0, 1], [0, 0, 1, 1]];
       let f, pt, g; do { f = rpoly(3, 1, 3); pt = rpt(); g = [0, 1, 2].map((i) => pev(pd(f, i), pt)); } while (g.every((x) => !x) || g.some((x) => Math.abs(x) > 40));
       const d = pick(DIRS), s = [pick([1, -1]), pick([1, -1]), pick([1, -1])], u = d.slice(0, 3).map((x, i) => x * s[i]), L = d[3];
       const num = dot(g, u);
-      return { prompt: `$f = ${pf(f)}$. Find the rate of change of $f$ at $${vec(pt)}$ in the direction of $${vec(u)}$.`, steps: [
-        `$\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$`,
-        `At the point: $\\nabla f = ${vec(g)}$`,
-        `Length of the direction: $\\sqrt{${u.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${L * L}} = ${L}$, so $\\hat{\\mathbf u} = \\tfrac{1}{${L}}${vec(u)}$`,
-        `$\\nabla f\\cdot\\hat{\\mathbf u} = \\tfrac{1}{${L}}\\big(${g.map((x, i) => `${p(x)}\\cdot${p(u[i])}`).join(" + ")}\\big) = \\tfrac{${num}}{${L}}$`,
-        `Answer: $${frac(num, L)}$ <span class="why">forgetting to divide by the length is the classic trap</span>`] };
+      return { prompt: `For the function $f = ${pf(f)}$, find the rate of change of $f$ at the point $${vec(pt)}$ in the direction of the vector $${vec(u)}$.`, steps: [
+        `The gradient is $\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$.`,
+        `At the point, $\\nabla f = ${vec(g)}$.`,
+        `The length of the direction vector is $\\sqrt{${u.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${L * L}} = ${L}$, so the unit vector is $\\hat{\\mathbf u} = \\tfrac{1}{${L}}${vec(u)}$.`,
+        `The directional derivative is $\\nabla f\\cdot\\hat{\\mathbf u} = \\tfrac{1}{${L}}\\big(${g.map((x, i) => `${p(x)}\\cdot${p(u[i])}`).join(" + ")}\\big) = \\tfrac{${num}}{${L}}$.`,
+        `Answer: $${frac(num, L)}$ <span class="why">Forgetting to divide by the length is the classic error.</span>`] };
     } },
     normal3: { lesson: "math-03", name: "Normal to a surface", make() {
       let f, pt, g, c; do {
@@ -368,24 +368,24 @@
       } while (g.every((x) => !x) || c <= 0);
       const n2 = dot(g, g), k = g.reduce((a, b) => gcd(a, b), 0) || 1, gs = g.map((x) => x / k), m2 = dot(gs, gs);
       return { prompt: `Find the unit normal to the surface $${pf(f)} = ${c}$ at the point $${vec(pt)}$.`, steps: [
-        `Check the point is on it: $${sub(f, pt)} = ${c}$ ✓`,
-        `$\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$`,
-        `At the point: $\\nabla f = ${vec(g)}$${k > 1 ? ` $= ${k}${vec(gs)}$` : ""}`,
-        `Length: $|${vec(gs)}| = \\sqrt{${gs.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${m2}}${sqrtF(m2) !== `\\sqrt{${m2}}` ? ` = ${sqrtF(m2)}` : ""}$`,
-        `$\\hat{\\mathbf n} = \\pm\\dfrac{${vec(gs)}}{${sqrtF(m2)}}$ <span class="why">(either sign is a normal; $|\\nabla f| = ${sqrtF(n2)}$)</span>`] };
+        `First check that the point lies on the surface: $${sub(f, pt)} = ${c}$.`,
+        `The gradient is $\\nabla f = \\big(${[0, 1, 2].map((i) => pf(pd(f, i))).join(",\\ ")}\\big)$.`,
+        `At the point, $\\nabla f = ${vec(g)}$${k > 1 ? `, which equals $${k}${vec(gs)}$` : ""}.`,
+        `The length of the direction is $|${vec(gs)}| = \\sqrt{${gs.map((x) => `${p(x)}^2`).join(" + ")}} = \\sqrt{${m2}}${sqrtF(m2) !== `\\sqrt{${m2}}` ? ` = ${sqrtF(m2)}` : ""}$.`,
+        `Answer: $\\hat{\\mathbf n} = \\pm\\dfrac{${vec(gs)}}{${sqrtF(m2)}}$ <span class="why">Either sign gives a normal; $|\\nabla f| = ${sqrtF(n2)}$.</span>`] };
     } },
     radial: { lesson: "math-03", name: "Divergence of rⁿ r̂", make() {
       const n = pick([-3, -2, -1, 0, 1, 2, 3]), r = R(1, 3), val = (n + 2) * r ** (n - 1);
       const pw = n + 2, rp = n - 1;
       const cr = (c, e) => (e === 0 ? `${c}` : `${c === 1 ? "" : c === -1 ? "-" : c}r^{${e}}`);
       const valS = rp >= 0 ? `${val}` : frac(n + 2, r ** (1 - n));
-      return { prompt: `Find $\\nabla\\cdot(r^{${n}}\\,\\hat{\\mathbf r})$ (for $r \\neq 0$) and its value at $r = ${r}$.`, steps: [
-        `Spherical formula: $\\nabla\\cdot(F_r\\hat{\\mathbf r}) = \\dfrac{1}{r^2}\\dfrac{d}{dr}(r^2F_r)$`,
-        `$r^2\\cdot r^{${n}} = r^{${pw}}$`,
-        `$\\dfrac{d}{dr}r^{${pw}} = ${pw === 0 ? "0" : cr(pw, pw - 1)}$`,
-        pw === 0 ? `So the divergence is <b>0</b> everywhere except $r = 0$ <span class="why">this is the Coulomb field: all its "source" sits at the origin</span>`
-          : `Divide by $r^2$: $${cr(pw, rp)}$ <span class="why">matches $(n+2)r^{n-1}$ with $n = ${n}$</span>`,
-        pw === 0 ? `Value at $r = ${r}$: $0$` : `At $r = ${r}$: $${pw}\\cdot${r}^{${rp}} = ${valS}$`] };
+      return { prompt: `Find the divergence $\\nabla\\cdot(r^{${n}}\\,\\hat{\\mathbf r})$ for $r \\neq 0$, and its value at $r = ${r}$.`, steps: [
+        `In spherical coordinates, a radial field has $\\nabla\\cdot(F_r\\hat{\\mathbf r}) = \\dfrac{1}{r^2}\\dfrac{d}{dr}(r^2F_r)$.`,
+        `Here $r^2\\cdot r^{${n}} = r^{${pw}}$.`,
+        `Its derivative is $\\dfrac{d}{dr}r^{${pw}} = ${pw === 0 ? "0" : cr(pw, pw - 1)}$.`,
+        pw === 0 ? `The divergence is therefore <b>0</b> everywhere except at $r = 0$. <span class="why">This is the Coulomb field: its entire source sits at the origin.</span>`
+          : `Dividing by $r^2$ gives $${cr(pw, rp)}$, which agrees with $(n+2)r^{n-1}$ for $n = ${n}$.`,
+        pw === 0 ? `Answer: at $r = ${r}$, the value is $0$` : `Answer: at $r = ${r}$, the value is $${pw}\\cdot${r}^{${rp}} = ${valS}$`] };
     } },
   });
 
