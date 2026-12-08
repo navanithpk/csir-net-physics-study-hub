@@ -28,274 +28,274 @@
   <div id="stepnav"></div>
 </nav>
 <main>
-  <h1>Poisson brackets &amp; canonical transformations</h1>
-  <p class="meta">Module 2 · Lesson 03 · Pen and paper ready ✍️ · <span id="steplabel"></span> · ← → keys also work</p>
+  <h1>Poisson brackets and canonical transformations</h1>
+  <p class="meta">Module 2 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>✨ The Sunday walk that built quantum mechanics</h2>
-    <p>In 1925, 23-year-old Paul Dirac read Heisenberg's new paper. Heisenberg's quantities didn't commute: $xp - px \ne 0$. On a Sunday walk Dirac half-remembered something from classical mechanics with the same structure. The library was closed, so he had to wait until Monday morning to look it up: the <b>Poisson bracket</b>.</p>
-    <div class="idea">The rule Dirac found: $$\text{classical } \{f, g\} \quad\longrightarrow\quad \text{quantum } \frac{1}{i\hbar}[\hat f, \hat g]$$ So $\{x, p\} = 1$ becomes $[\hat x, \hat p] = i\hbar$.</div>
-    <p>This lesson gives you the classical side: brackets, how they track change in time, and which changes of variables keep Hamilton's equations intact.</p>
+    <h2>The Sunday walk that built quantum mechanics</h2>
+    <p>In 1925 the 23-year-old Paul Dirac read Heisenberg's new paper, in which the physical quantities did not commute: $xp - px \ne 0$. On a Sunday walk Dirac half-remembered something from classical mechanics with the same structure. The library was closed, so he had to wait until Monday morning to look it up. It was the <b>Poisson bracket</b>.</p>
+    <div class="idea">The rule Dirac found is $$\text{classical } \{f, g\} \quad\longrightarrow\quad \text{quantum } \frac{1}{i\hbar}[\hat f, \hat g].$$ So the classical bracket $\{x, p\} = 1$ becomes the commutator $[\hat x, \hat p] = i\hbar$.</div>
+    <p>This lesson covers the classical side: brackets, how they describe change in time, and which changes of variables leave Hamilton's equations intact.</p>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" data-title="The Poisson bracket">
     <h2>Step 2 · The Poisson bracket</h2>
-    <div class="idea">For two functions $f(q, p)$ and $g(q, p)$: $$\{f, g\} = \frac{\partial f}{\partial q}\frac{\partial g}{\partial p} - \frac{\partial f}{\partial p}\frac{\partial g}{\partial q}$$ With several coordinates, add this up for each pair $(q_i, p_i)$. <br>Memory aid: "$q$ then $p$, minus the swap".</div>
-    <div class="example"><span class="tagline">Worked example: the basic brackets, and $\{q^2, p\}$</span>
+    <div class="idea">For two functions $f(q, p)$ and $g(q, p)$, the Poisson bracket is $$\{f, g\} = \frac{\partial f}{\partial q}\frac{\partial g}{\partial p} - \frac{\partial f}{\partial p}\frac{\partial g}{\partial q}.$$ With several coordinates, add this expression over every pair $(q_i, p_i)$. <br>A memory aid: "$q$ then $p$, minus the swap".</div>
+    <div class="example"><span class="tagline">Worked example: evaluate the basic brackets and $\{q^2, p\}$</span>
       <div class="walk">
-        <div class="ln">$\{q, p\} = 1\cdot1 - 0\cdot0 = 1$</div>
-        <div class="ln">$\{q, q\} = 1\cdot0 - 0\cdot1 = 0$ and $\{p, p\} = 0\cdot1 - 1\cdot0 = 0$</div>
-        <div class="ln">$\{p, q\} = 0\cdot0 - 1\cdot1 = -1$ <span class="why">swapping the order flips the sign</span></div>
-        <div class="ln">$\{q^2, p\} = 2q\cdot1 - 0\cdot0 = 2q$</div>
+        <div class="ln">The fundamental bracket is $\{q, p\} = 1\cdot1 - 0\cdot0 = 1$.</div>
+        <div class="ln">Similarly, $\{q, q\} = 1\cdot0 - 0\cdot1 = 0$ and $\{p, p\} = 0\cdot1 - 1\cdot0 = 0$.</div>
+        <div class="ln">Reversing the order gives $\{p, q\} = 0\cdot0 - 1\cdot1 = -1$. <span class="why">Swapping the order changes the sign.</span></div>
+        <div class="ln">Finally, $\{q^2, p\} = 2q\cdot1 - 0\cdot0 = 2q$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find (a) $\{qp, p\}$, (b) $\{q, p^2\}$, (c) $\{qp, q\}$.
+      Evaluate the Poisson brackets (a) $\{qp, p\}$, (b) $\{q, p^2\}$ and (c) $\{qp, q\}$.
       <div class="walk">
-        <div class="ln">(a) $\partial_q(qp) = p$, $\ \partial_pp = 1$; $\ \partial_p(qp) = q$, $\ \partial_qp = 0$. So $p\cdot1 - q\cdot0 = p$</div>
-        <div class="ln">(b) $1\cdot2p - 0\cdot0 = 2p$</div>
-        <div class="ln">(c) $p\cdot0 - q\cdot1 = -q$</div>
+        <div class="ln">(a) The derivatives are $\partial_q(qp) = p$, $\partial_pp = 1$, $\partial_p(qp) = q$ and $\partial_qp = 0$, so the bracket is $p\cdot1 - q\cdot0 = p$.</div>
+        <div class="ln">(b) The bracket is $1\cdot2p - 0\cdot0 = 2p$.</div>
+        <div class="ln">(c) The bracket is $p\cdot0 - q\cdot1 = -q$.</div>
       </div>
     </div>
-    <div class="remember">$\{f, g\} = \partial_qf\,\partial_pg - \partial_pf\,\partial_qg$ (summed over pairs). $\{q, p\} = 1$, $\{q, q\} = \{p, p\} = 0$.</div>
+    <div class="remember">The Poisson bracket is $\{f, g\} = \partial_qf\,\partial_pg - \partial_pf\,\partial_qg$, summed over pairs, and $\{q, p\} = 1$ while $\{q, q\} = \{p, p\} = 0$.</div>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-title="Bracket rules">
     <h2>Step 3 · Rules that save time</h2>
-    <div class="idea">• Antisymmetric: $\{g, f\} = -\{f, g\}$, so $\{f, f\} = 0$. <br>• Linear: $\{af + bg, h\} = a\{f, h\} + b\{g, h\}$. <br>• Product rule: $\{fg, h\} = f\{g, h\} + \{f, h\}g$. <br>• Jacobi identity: $\{f, \{g, h\}\} + \{g, \{h, f\}\} + \{h, \{f, g\}\} = 0$ (cycle $f \to g \to h$).</div>
-    <div class="example"><span class="tagline">Worked example: $\{q^2, p^2\}$ two ways</span>
+    <div class="idea">• The bracket is antisymmetric: $\{g, f\} = -\{f, g\}$, so $\{f, f\} = 0$. <br>• It is linear: $\{af + bg, h\} = a\{f, h\} + b\{g, h\}$. <br>• It obeys a product rule: $\{fg, h\} = f\{g, h\} + \{f, h\}g$. <br>• It satisfies the Jacobi identity: $\{f, \{g, h\}\} + \{g, \{h, f\}\} + \{h, \{f, g\}\} = 0$, cycling $f \to g \to h$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\{q^2, p^2\}$ in two ways</span>
       <div class="walk">
-        <div class="ln">Product rule on the left: $\{q\cdot q, p^2\} = q\{q, p^2\} + \{q, p^2\}q$</div>
-        <div class="ln">$\{q, p^2\} = 2p$ (step 2), so $= q\cdot2p + 2p\cdot q = 4qp$</div>
-        <div class="ln">Directly: $\partial_q(q^2)\,\partial_p(p^2) - 0 = 2q\cdot2p = 4qp$ ✓</div>
+        <div class="ln">Applying the product rule to the first entry gives $\{q\cdot q, p^2\} = q\{q, p^2\} + \{q, p^2\}q$.</div>
+        <div class="ln">Since $\{q, p^2\} = 2p$ (step 2), this equals $q\cdot2p + 2p\cdot q = 4qp$.</div>
+        <div class="ln">Directly, $\partial_q(q^2)\,\partial_p(p^2) - 0 = 2q\cdot2p = 4qp$, in agreement.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Use the rules: (a) $\{q^3, p\}$ (b) $\{p, qp\}$ (c) $\{q + p, q - p\}$.
+      Using these rules, evaluate (a) $\{q^3, p\}$, (b) $\{p, qp\}$ and (c) $\{q + p, q - p\}$.
       <div class="walk">
-        <div class="ln">(a) Directly: $3q^2\cdot1 - 0 = 3q^2$</div>
-        <div class="ln">(b) $\{p, qp\} = -\{qp, p\} = -p$ <span class="why">antisymmetry + step 2</span></div>
-        <div class="ln">(c) Linear: $\{q, q\} - \{q, p\} + \{p, q\} - \{p, p\} = 0 - 1 - 1 - 0 = -2$</div>
+        <div class="ln">(a) Directly, the bracket is $3q^2\cdot1 - 0 = 3q^2$.</div>
+        <div class="ln">(b) By antisymmetry and step 2, $\{p, qp\} = -\{qp, p\} = -p$.</div>
+        <div class="ln">(c) By linearity, the bracket is $\{q, q\} - \{q, p\} + \{p, q\} - \{p, p\} = 0 - 1 - 1 - 0 = -2$.</div>
       </div>
     </div>
-    <div class="remember">Brackets are antisymmetric and linear, obey the product rule $\{fg, h\} = f\{g, h\} + \{f, h\}g$, and the Jacobi identity.</div>
+    <div class="remember">Poisson brackets are antisymmetric and linear, obey the product rule $\{fg, h\} = f\{g, h\} + \{f, h\}g$, and satisfy the Jacobi identity.</div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step" data-title="Time evolution: df/dt = {f, H}">
-    <h2>Step 4 · How anything changes in time</h2>
-    <div class="idea">For any quantity $f(q, p, t)$: $$\frac{df}{dt} = \{f, H\} + \frac{\partial f}{\partial t}$$ Hamilton's equations are just the cases $f = q$ and $f = p$.</div>
-    <div class="example"><span class="tagline">Worked example: why it works, and the two special cases</span>
+    <h2>Step 4 · How any quantity changes in time</h2>
+    <div class="idea">For any quantity $f(q, p, t)$, $$\frac{df}{dt} = \{f, H\} + \frac{\partial f}{\partial t}.$$ Hamilton's equations are simply the special cases $f = q$ and $f = p$.</div>
+    <div class="example"><span class="tagline">Worked derivation: show why the formula holds, and check the two special cases</span>
       <div class="walk">
-        <div class="ln">Chain rule: $\dfrac{df}{dt} = \dfrac{\partial f}{\partial q}\dot q + \dfrac{\partial f}{\partial p}\dot p + \dfrac{\partial f}{\partial t}$</div>
-        <div class="ln">Put in $\dot q = \partial_pH$, $\dot p = -\partial_qH$: $\ = \partial_qf\,\partial_pH - \partial_pf\,\partial_qH + \partial_tf = \{f, H\} + \partial_tf$</div>
-        <div class="ln">$f = q$: $\ \dot q = \{q, H\} = \partial_pH$ ✓</div>
-        <div class="ln">$f = p$: $\ \dot p = \{p, H\} = -\partial_qH$ ✓</div>
+        <div class="ln">By the chain rule, $\dfrac{df}{dt} = \dfrac{\partial f}{\partial q}\dot q + \dfrac{\partial f}{\partial p}\dot p + \dfrac{\partial f}{\partial t}$.</div>
+        <div class="ln">Substituting $\dot q = \partial_pH$ and $\dot p = -\partial_qH$ gives $\partial_qf\,\partial_pH - \partial_pf\,\partial_qH + \partial_tf = \{f, H\} + \partial_tf$.</div>
+        <div class="ln">For $f = q$, this gives $\dot q = \{q, H\} = \partial_pH$, as required.</div>
+        <div class="ln">For $f = p$, this gives $\dot p = \{p, H\} = -\partial_qH$, as required.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $H = \dfrac{p^2}{2m} + \tfrac12kq^2$. Find $\dfrac{d}{dt}(qp)$.
-      <div class="hint">Product rule: $\{qp, H\} = q\{p, H\} + \{q, H\}p$.</div>
+      For the Hamiltonian $H = \dfrac{p^2}{2m} + \tfrac12kq^2$, find $\dfrac{d}{dt}(qp)$.
+      <div class="hint">Use the product rule: $\{qp, H\} = q\{p, H\} + \{q, H\}p$.</div>
       <div class="walk">
-        <div class="ln">$\{q, H\} = \partial_pH = \dfrac pm$</div>
-        <div class="ln">$\{p, H\} = -\partial_qH = -kq$</div>
-        <div class="ln">$\dfrac{d}{dt}(qp) = q(-kq) + \dfrac pm\,p = \dfrac{p^2}{m} - kq^2$</div>
+        <div class="ln">The first bracket is $\{q, H\} = \partial_pH = \dfrac pm$.</div>
+        <div class="ln">The second bracket is $\{p, H\} = -\partial_qH = -kq$.</div>
+        <div class="ln">Hence $\dfrac{d}{dt}(qp) = q(-kq) + \dfrac pm\,p = \dfrac{p^2}{m} - kq^2$.</div>
       </div>
     </div>
-    <div class="remember">$\dfrac{df}{dt} = \{f, H\} + \dfrac{\partial f}{\partial t}$. Quantum version: $\dfrac{d\hat A}{dt} = \dfrac{1}{i\hbar}[\hat A, \hat H]$.</div>
+    <div class="remember">Any quantity evolves as $\dfrac{df}{dt} = \{f, H\} + \dfrac{\partial f}{\partial t}$, and the quantum version is $\dfrac{d\hat A}{dt} = \dfrac{1}{i\hbar}[\hat A, \hat H]$.</div>
   </section>
 
   <!-- STEP 5 -->
   <section class="step" data-title="Constants of motion">
     <h2>Step 5 · Constants of motion: $\{f, H\} = 0$</h2>
-    <div class="idea">If $f$ has no explicit $t$, then $f$ is conserved exactly when $\{f, H\} = 0$. <br><b>Poisson's theorem:</b> if $f$ and $g$ are both conserved, so is $\{f, g\}$ (it follows from Jacobi).</div>
-    <div class="example"><span class="tagline">Worked example: $L_z = xp_y - yp_x$ for $H = \dfrac{p_x^2 + p_y^2}{2m} + V(r)$</span>
+    <div class="idea">If $f$ does not depend explicitly on $t$, then $f$ is conserved exactly when $\{f, H\} = 0$. <br><b>Poisson's theorem:</b> if $f$ and $g$ are both conserved, then so is $\{f, g\}$. This follows from the Jacobi identity.</div>
+    <div class="example"><span class="tagline">Worked example: show that $L_z = xp_y - yp_x$ is conserved for $H = \dfrac{p_x^2 + p_y^2}{2m} + V(r)$</span>
       <div class="walk">
-        <div class="ln">Kinetic part: $\{xp_y - yp_x,\ p_x^2 + p_y^2\} = p_y\{x, p_x^2\} - p_x\{y, p_y^2\}$</div>
-        <div class="ln">$= p_y\cdot2p_x - p_x\cdot2p_y = 0$</div>
-        <div class="ln">Potential part: only $-\partial_pL_z\,\partial_qV$ terms survive: $\ -\left(\dfrac{\partial L_z}{\partial p_x}\dfrac{\partial V}{\partial x} + \dfrac{\partial L_z}{\partial p_y}\dfrac{\partial V}{\partial y}\right)$</div>
-        <div class="ln">$\dfrac{\partial V}{\partial x} = V'\dfrac xr$, $\ \dfrac{\partial V}{\partial y} = V'\dfrac yr$, $\ \dfrac{\partial L_z}{\partial p_x} = -y$, $\ \dfrac{\partial L_z}{\partial p_y} = x$</div>
-        <div class="ln">$-\left(-y\cdot V'\dfrac xr + x\cdot V'\dfrac yr\right) = 0$. So $\{L_z, H\} = 0$: conserved ✓</div>
+        <div class="ln">For the kinetic part, $\{xp_y - yp_x,\ p_x^2 + p_y^2\} = p_y\{x, p_x^2\} - p_x\{y, p_y^2\}$.</div>
+        <div class="ln">This equals $p_y\cdot2p_x - p_x\cdot2p_y = 0$.</div>
+        <div class="ln">For the potential part, only the terms $-\partial_pL_z\,\partial_qV$ survive, giving $-\left(\dfrac{\partial L_z}{\partial p_x}\dfrac{\partial V}{\partial x} + \dfrac{\partial L_z}{\partial p_y}\dfrac{\partial V}{\partial y}\right)$.</div>
+        <div class="ln">Here $\dfrac{\partial V}{\partial x} = V'\dfrac xr$, $\dfrac{\partial V}{\partial y} = V'\dfrac yr$, $\dfrac{\partial L_z}{\partial p_x} = -y$ and $\dfrac{\partial L_z}{\partial p_y} = x$.</div>
+        <div class="ln">So the potential part is $-\left(-y\cdot V'\dfrac xr + x\cdot V'\dfrac yr\right) = 0$. Hence $\{L_z, H\} = 0$, and $L_z$ is conserved.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $H = \dfrac{p_x^2 + p_y^2}{2m} + mgy$. Is $p_x$ conserved? Is $L_z$?
+      A projectile has the Hamiltonian $H = \dfrac{p_x^2 + p_y^2}{2m} + mgy$. Determine whether $p_x$ is conserved and whether $L_z$ is conserved.
       <div class="walk">
-        <div class="ln">$\{p_x, H\} = -\partial_xH = 0$: $p_x$ is conserved</div>
-        <div class="ln">$\{L_z, H\}$: the kinetic part gives 0 (as above). Gravity part: $-\dfrac{\partial L_z}{\partial p_y}\cdot\dfrac{\partial(mgy)}{\partial y} = -x\cdot mg$</div>
-        <div class="ln">$\{L_z, H\} = -mgx \ne 0$: $L_z$ is <b>not</b> conserved (gravity exerts a torque about the origin)</div>
+        <div class="ln">The bracket $\{p_x, H\} = -\partial_xH = 0$, so $p_x$ is conserved.</div>
+        <div class="ln">For $\{L_z, H\}$, the kinetic part gives 0, as above. The gravitational part gives $-\dfrac{\partial L_z}{\partial p_y}\cdot\dfrac{\partial(mgy)}{\partial y} = -x\cdot mg$.</div>
+        <div class="ln">Hence $\{L_z, H\} = -mgx \ne 0$, and $L_z$ is <b>not</b> conserved: gravity exerts a torque about the origin.</div>
       </div>
     </div>
-    <div class="remember">$f$ (no explicit $t$) is conserved iff $\{f, H\} = 0$. Poisson's theorem: two conserved quantities give a third, $\{f, g\}$.</div>
+    <div class="remember">A quantity $f$ with no explicit $t$ is conserved if and only if $\{f, H\} = 0$, and by Poisson's theorem two conserved quantities give a third, $\{f, g\}$.</div>
   </section>
 
   <!-- STEP 6 -->
   <section class="step" data-title="Angular momentum brackets">
     <h2>Step 6 · Angular momentum brackets</h2>
-    <div class="idea">In 3-D: $\{x_i, p_j\} = \delta_{ij}$ (1 if same axis, else 0). <br>Angular momentum: $$\{L_x, L_y\} = L_z,\quad \{L_y, L_z\} = L_x,\quad \{L_z, L_x\} = L_y$$ Cyclic order $x \to y \to z$. Quantum: $[\hat L_x, \hat L_y] = i\hbar\hat L_z$.</div>
-    <div class="example"><span class="tagline">Worked example: $\{L_x, L_y\}$ with $L_x = yp_z - zp_y$, $\ L_y = zp_x - xp_z$</span>
+    <div class="idea">In three dimensions, $\{x_i, p_j\} = \delta_{ij}$, which is 1 for the same axis and 0 otherwise. <br>The components of angular momentum satisfy $$\{L_x, L_y\} = L_z,\quad \{L_y, L_z\} = L_x,\quad \{L_z, L_x\} = L_y,$$ in the cyclic order $x \to y \to z$. The quantum version is $[\hat L_x, \hat L_y] = i\hbar\hat L_z$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate $\{L_x, L_y\}$ with $L_x = yp_z - zp_y$ and $L_y = zp_x - xp_z$</span>
       <div class="walk">
-        <div class="ln">Split into four brackets. Only pairs containing a matching $(z, p_z)$ survive.</div>
-        <div class="ln">$\{yp_z, zp_x\} = yp_x\{p_z, z\} = yp_x(-1) = -yp_x$</div>
-        <div class="ln">$\{yp_z, -xp_z\} = 0$ and $\{-zp_y, zp_x\} = 0$ <span class="why">no conjugate pair</span></div>
-        <div class="ln">$\{-zp_y, -xp_z\} = xp_y\{z, p_z\} = xp_y$</div>
-        <div class="ln">Total: $xp_y - yp_x = L_z$ ✓</div>
+        <div class="ln">Split the bracket into four brackets. Only those containing the conjugate pair $(z, p_z)$ survive.</div>
+        <div class="ln">The first is $\{yp_z, zp_x\} = yp_x\{p_z, z\} = yp_x(-1) = -yp_x$.</div>
+        <div class="ln">The brackets $\{yp_z, -xp_z\}$ and $\{-zp_y, zp_x\}$ are both 0, <span class="why">because they contain no conjugate pair.</span></div>
+        <div class="ln">The last is $\{-zp_y, -xp_z\} = xp_y\{z, p_z\} = xp_y$.</div>
+        <div class="ln">The total is $xp_y - yp_x = L_z$, as stated.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      With $L_z = xp_y - yp_x$, find $\{L_z, x\}$ and $\{L_z, y\}$.
+      With $L_z = xp_y - yp_x$, evaluate $\{L_z, x\}$ and $\{L_z, y\}$.
       <div class="walk">
-        <div class="ln">$\{L_z, x\} = \{-yp_x, x\} = -y\{p_x, x\} = -y(-1) = y$</div>
-        <div class="ln">$\{L_z, y\} = \{xp_y, y\} = x\{p_y, y\} = -x$</div>
-        <div class="ln">Rotating about $z$ turns $x$ into $y$ and $y$ into $-x$. $L_z$ generates rotations.</div>
+        <div class="ln">The first bracket is $\{L_z, x\} = \{-yp_x, x\} = -y\{p_x, x\} = -y(-1) = y$.</div>
+        <div class="ln">The second bracket is $\{L_z, y\} = \{xp_y, y\} = x\{p_y, y\} = -x$.</div>
+        <div class="ln">An infinitesimal rotation about $z$ turns $x$ into $y$ and $y$ into $-x$, so $L_z$ generates rotations.</div>
       </div>
     </div>
-    <div class="remember">$\{x_i, p_j\} = \delta_{ij}$; $\ \{L_x, L_y\} = L_z$ and cyclic. Quantum: $[\hat L_x, \hat L_y] = i\hbar\hat L_z$.</div>
+    <div class="remember">The basic brackets are $\{x_i, p_j\} = \delta_{ij}$ and $\{L_x, L_y\} = L_z$ with its cyclic permutations; the quantum version is $[\hat L_x, \hat L_y] = i\hbar\hat L_z$.</div>
   </section>
 
   <!-- STEP 7 -->
   <section class="step" data-title="Canonical transformations">
-    <h2>Step 7 · Canonical transformations: the $\{Q, P\} = 1$ test</h2>
-    <div class="idea">A change of variables $(q, p) \to (Q, P)$ is <b>canonical</b> if Hamilton's equations keep their form in the new variables. <br>Test (one degree of freedom): $$\{Q, P\}_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 1$$</div>
-    <div class="example"><span class="tagline">Worked example: swap position and momentum, $Q = p$, $P = -q$</span>
+    <h2>Step 7 · Canonical transformations: the test $\{Q, P\} = 1$</h2>
+    <div class="idea">A change of variables $(q, p) \to (Q, P)$ is <b>canonical</b> if Hamilton's equations keep their form in the new variables. <br>For one degree of freedom, the test is $$\{Q, P\}_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 1.$$</div>
+    <div class="example"><span class="tagline">Worked example: test whether exchanging position and momentum, $Q = p$ and $P = -q$, is canonical</span>
       <div class="walk">
-        <div class="ln">$\dfrac{\partial Q}{\partial q} = 0$, $\ \dfrac{\partial P}{\partial p} = 0$</div>
-        <div class="ln">$\dfrac{\partial Q}{\partial p} = 1$, $\ \dfrac{\partial P}{\partial q} = -1$</div>
-        <div class="ln">$\{Q, P\} = 0\cdot0 - 1\cdot(-1) = 1$: canonical ✓</div>
-        <div class="ln">So "position" and "momentum" are only labels. (Without the minus, $P = q$, you'd get $-1$: not canonical.)</div>
+        <div class="ln">Two of the derivatives are $\dfrac{\partial Q}{\partial q} = 0$ and $\dfrac{\partial P}{\partial p} = 0$.</div>
+        <div class="ln">The other two are $\dfrac{\partial Q}{\partial p} = 1$ and $\dfrac{\partial P}{\partial q} = -1$.</div>
+        <div class="ln">Hence $\{Q, P\} = 0\cdot0 - 1\cdot(-1) = 1$, so the transformation is canonical.</div>
+        <div class="ln">So "position" and "momentum" are only labels. Without the minus sign, $P = q$ would give $-1$, which is not canonical.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      (a) $Q = q^2$, $P = \dfrac{p}{2q}$. Canonical? &nbsp; (b) $Q = 2q$, $P = 2p$. Canonical?
+      Determine whether each transformation is canonical: (a) $Q = q^2$, $P = \dfrac{p}{2q}$; (b) $Q = 2q$, $P = 2p$.
       <div class="walk">
-        <div class="ln">(a) $\dfrac{\partial Q}{\partial q} = 2q$, $\ \dfrac{\partial P}{\partial p} = \dfrac{1}{2q}$, $\ \dfrac{\partial Q}{\partial p} = 0$</div>
-        <div class="ln">$\{Q, P\} = 2q\cdot\dfrac{1}{2q} - 0 = 1$: canonical ✓</div>
-        <div class="ln">(b) $\{Q, P\} = 2\cdot2 - 0 = 4 \ne 1$: not canonical (it stretches phase-space area by 4)</div>
+        <div class="ln">(a) The derivatives are $\dfrac{\partial Q}{\partial q} = 2q$, $\dfrac{\partial P}{\partial p} = \dfrac{1}{2q}$ and $\dfrac{\partial Q}{\partial p} = 0$.</div>
+        <div class="ln">Hence $\{Q, P\} = 2q\cdot\dfrac{1}{2q} - 0 = 1$, so the transformation is canonical.</div>
+        <div class="ln">(b) Here $\{Q, P\} = 2\cdot2 - 0 = 4 \ne 1$, so it is not canonical: it stretches phase-space areas by a factor of 4.</div>
       </div>
     </div>
-    <div class="remember">Canonical test: $\{Q, P\}_{q,p} = 1$. Then $(Q, P)$ obey Hamilton's equations, and phase-space area is unchanged.</div>
+    <div class="remember">A transformation is canonical when $\{Q, P\}_{q,p} = 1$; the new variables then obey Hamilton's equations, and phase-space area is unchanged.</div>
   </section>
 
   <!-- STEP 8 -->
   <section class="step" data-title="Generating functions">
     <h2>Step 8 · Generating functions</h2>
-    <div class="idea">A whole canonical transformation can be packed into one function $F$ of one old and one new variable. The two you need: <br>• $F_1(q, Q)$: $\ p = \dfrac{\partial F_1}{\partial q}$, $\ P = -\dfrac{\partial F_1}{\partial Q}$ <br>• $F_2(q, P)$: $\ p = \dfrac{\partial F_2}{\partial q}$, $\ Q = \dfrac{\partial F_2}{\partial P}$ <br>Old momentum $p$ always comes from $\partial/\partial q$ with a plus sign.</div>
-    <div class="example"><span class="tagline">Worked example: $F_1 = qQ$</span>
+    <div class="idea">A whole canonical transformation can be packed into one function $F$ of one old and one new variable. The two types you need are: <br>• $F_1(q, Q)$, with $p = \dfrac{\partial F_1}{\partial q}$ and $P = -\dfrac{\partial F_1}{\partial Q}$; <br>• $F_2(q, P)$, with $p = \dfrac{\partial F_2}{\partial q}$ and $Q = \dfrac{\partial F_2}{\partial P}$. <br>The old momentum $p$ always comes from $\partial/\partial q$ with a plus sign.</div>
+    <div class="example"><span class="tagline">Worked example: find the transformation generated by $F_1 = qQ$</span>
       <div class="walk">
-        <div class="ln">$p = \dfrac{\partial F_1}{\partial q} = Q$, so $Q = p$</div>
-        <div class="ln">$P = -\dfrac{\partial F_1}{\partial Q} = -q$</div>
-        <div class="ln">That's the swap from step 7 ✓. (And $F_2 = qP$ gives $p = P$, $Q = q$: the identity.)</div>
+        <div class="ln">The first rule gives $p = \dfrac{\partial F_1}{\partial q} = Q$, so $Q = p$.</div>
+        <div class="ln">The second rule gives $P = -\dfrac{\partial F_1}{\partial Q} = -q$.</div>
+        <div class="ln">This is the exchange of step 7. Similarly, $F_2 = qP$ gives $p = P$ and $Q = q$, which is the identity transformation.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      $F_2 = q^2P$. Find $Q$ and $P$ in terms of $q$ and $p$.
+      Find $Q$ and $P$ in terms of $q$ and $p$ for the generating function $F_2 = q^2P$.
       <div class="walk">
-        <div class="ln">$p = \dfrac{\partial F_2}{\partial q} = 2qP$, so $P = \dfrac{p}{2q}$</div>
-        <div class="ln">$Q = \dfrac{\partial F_2}{\partial P} = q^2$</div>
-        <div class="ln">The transformation of step 7(a) ✓</div>
+        <div class="ln">The first rule gives $p = \dfrac{\partial F_2}{\partial q} = 2qP$, so $P = \dfrac{p}{2q}$.</div>
+        <div class="ln">The second rule gives $Q = \dfrac{\partial F_2}{\partial P} = q^2$.</div>
+        <div class="ln">This is the transformation of step 7(a).</div>
       </div>
     </div>
-    <div class="remember">$F_1(q, Q)$: $p = \partial_qF_1$, $P = -\partial_QF_1$. $\ F_2(q, P)$: $p = \partial_qF_2$, $Q = \partial_PF_2$.</div>
+    <div class="remember">For $F_1(q, Q)$, $p = \partial_qF_1$ and $P = -\partial_QF_1$; for $F_2(q, P)$, $p = \partial_qF_2$ and $Q = \partial_PF_2$.</div>
   </section>
 
   <!-- STEP 9 -->
   <section class="step" data-title="The new Hamiltonian">
-    <h2>Step 9 · The new Hamiltonian, and why bother</h2>
-    <div class="idea">If $F$ has no explicit $t$, the new Hamiltonian is the old one rewritten: $K(Q, P) = H\big(q(Q, P),\, p(Q, P)\big)$. <br>The point: pick $(Q, P)$ so that $K$ is simple, ideally with $Q$ cyclic.</div>
-    <div class="example"><span class="tagline">Worked example: oscillator $H = \tfrac12(p^2 + q^2)$ with $q = \sqrt{2P}\sin Q$, $\ p = \sqrt{2P}\cos Q$</span>
+    <h2>Step 9 · The new Hamiltonian, and why it is useful</h2>
+    <div class="idea">If $F$ does not depend explicitly on $t$, the new Hamiltonian is the old one rewritten: $K(Q, P) = H\big(q(Q, P),\, p(Q, P)\big)$. <br>The aim is to choose $(Q, P)$ so that $K$ is simple, ideally with $Q$ cyclic.</div>
+    <div class="example"><span class="tagline">Worked example: transform the oscillator $H = \tfrac12(p^2 + q^2)$ with $q = \sqrt{2P}\sin Q$ and $p = \sqrt{2P}\cos Q$</span>
       <div class="walk">
-        <div class="ln">Canonical? Check $\{q, p\}_{Q,P} = \dfrac{\partial q}{\partial Q}\dfrac{\partial p}{\partial P} - \dfrac{\partial q}{\partial P}\dfrac{\partial p}{\partial Q}$</div>
-        <div class="ln">$= \sqrt{2P}\cos Q\cdot\dfrac{\cos Q}{\sqrt{2P}} - \dfrac{\sin Q}{\sqrt{2P}}\cdot\left(-\sqrt{2P}\sin Q\right) = \cos^2Q + \sin^2Q = 1$ ✓</div>
-        <div class="ln">$K = \tfrac12\left(2P\cos^2Q + 2P\sin^2Q\right) = P$</div>
-        <div class="ln">$\dot Q = \dfrac{\partial K}{\partial P} = 1$, so $Q = t + \text{const}$. $\ \dot P = -\dfrac{\partial K}{\partial Q} = 0$, so $P = E$.</div>
-        <div class="ln">Back: $q = \sqrt{2E}\sin(t + \text{const})$. The oscillator, solved with no ODE at all. ($P$ is the "action", $Q$ the "angle".)</div>
+        <div class="ln">To check that the transformation is canonical, compute $\{q, p\}_{Q,P} = \dfrac{\partial q}{\partial Q}\dfrac{\partial p}{\partial P} - \dfrac{\partial q}{\partial P}\dfrac{\partial p}{\partial Q}$.</div>
+        <div class="ln">This equals $\sqrt{2P}\cos Q\cdot\dfrac{\cos Q}{\sqrt{2P}} - \dfrac{\sin Q}{\sqrt{2P}}\cdot\left(-\sqrt{2P}\sin Q\right) = \cos^2Q + \sin^2Q = 1$, as required.</div>
+        <div class="ln">The new Hamiltonian is $K = \tfrac12\left(2P\cos^2Q + 2P\sin^2Q\right) = P$.</div>
+        <div class="ln">Hamilton's equations give $\dot Q = \dfrac{\partial K}{\partial P} = 1$, so $Q = t + \text{const}$, and $\dot P = -\dfrac{\partial K}{\partial Q} = 0$, so $P = E$.</div>
+        <div class="ln">Transforming back, $q = \sqrt{2E}\sin(t + \text{const})$. The oscillator is solved without solving any differential equation; $P$ is called the action variable and $Q$ the angle variable.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Use the swap $Q = p$, $P = -q$ on $H = \dfrac{p^2}{2m} + \tfrac12kq^2$. What is $K(Q, P)$?
+      Apply the exchange $Q = p$, $P = -q$ to the Hamiltonian $H = \dfrac{p^2}{2m} + \tfrac12kq^2$, and find the new Hamiltonian $K(Q, P)$.
       <div class="walk">
-        <div class="ln">$p = Q$ and $q = -P$</div>
-        <div class="ln">$K = \dfrac{Q^2}{2m} + \tfrac12kP^2$ <span class="why">same shape, with the roles of $Q$ and $P$ swapped</span></div>
+        <div class="ln">The inverse relations are $p = Q$ and $q = -P$.</div>
+        <div class="ln">Hence $K = \dfrac{Q^2}{2m} + \tfrac12kP^2$. <span class="why">It has the same form, with the roles of $Q$ and $P$ exchanged.</span></div>
       </div>
     </div>
-    <div class="remember">Time-independent $F$: $K(Q, P) = H$ written in $Q, P$. Choose variables that make a coordinate cyclic.</div>
+    <div class="remember">For a time-independent generating function, the new Hamiltonian $K(Q, P)$ is $H$ written in terms of $Q$ and $P$; choose variables that make a coordinate cyclic.</div>
   </section>
 
   <!-- STEP 10 -->
   <section class="step" data-title="Exam lens: real CSIR questions">
     <h2>Step 10 · Exam lens: real CSIR questions</h2>
-    <div class="try"><span class="tagline">📝 2012 · Part C · Q50</span>
-      $\{|\vec r|, |\vec p|\} = ?$ &nbsp; (A) $|\vec r||\vec p|$ &nbsp; (B) $\bar r\cdot\bar p$ &nbsp; (C) $3$ &nbsp; (D) $1$
+    <div class="try"><span class="tagline">✍️ 2012, Part C, Q50</span>
+      The Poisson bracket $\{|\vec r|, |\vec p|\}$ equals: (A) $|\vec r||\vec p|$, (B) $\bar r\cdot\bar p$, (C) $3$, (D) $1$.
       <div class="walk">
-        <div class="ln">Sum over $i = x, y, z$: $\ \{r, p\} = \sum_i\dfrac{\partial r}{\partial x_i}\dfrac{\partial p}{\partial p_i}$ <span class="why">$r$ has no $p_i$, $p$ has no $x_i$</span></div>
-        <div class="ln">$\dfrac{\partial r}{\partial x_i} = \dfrac{x_i}{r}$ and $\dfrac{\partial p}{\partial p_i} = \dfrac{p_i}{p}$</div>
-        <div class="ln">$\{r, p\} = \dfrac{\vec r\cdot\vec p}{rp} = \hat r\cdot\hat p$</div>
-        <div class="ln">The book's (B) prints $\bar r\cdot\bar p$: read the bars as unit vectors. <b>(B)</b> (book: B). Note: plain $\vec r\cdot\vec p$ would be wrong by a factor $rp$.</div>
+        <div class="ln">Summing over $i = x, y, z$ gives $\{r, p\} = \sum_i\dfrac{\partial r}{\partial x_i}\dfrac{\partial p}{\partial p_i}$, <span class="why">because $r$ contains no $p_i$ and $p$ contains no $x_i$.</span></div>
+        <div class="ln">The derivatives are $\dfrac{\partial r}{\partial x_i} = \dfrac{x_i}{r}$ and $\dfrac{\partial p}{\partial p_i} = \dfrac{p_i}{p}$.</div>
+        <div class="ln">Hence $\{r, p\} = \dfrac{\vec r\cdot\vec p}{rp} = \hat r\cdot\hat p$.</div>
+        <div class="ln">Option (B) prints $\bar r\cdot\bar p$, which must be read as the product of unit vectors. The answer is <b>(B)</b>, in agreement with the book. Note that the plain product $\vec r\cdot\vec p$ would be wrong by a factor $rp$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2013 · Part B · Q27</span>
-      $\{A, \{B, C\}\} - \{\{A, B\}, C\} = ?$ &nbsp; (A) $0$ &nbsp; (B) $\{B, \{C, A\}\}$ &nbsp; (C) $\{A, \{C, B\}\}$ &nbsp; (D) $\{\{C, A\}, B\}$
+    <div class="try"><span class="tagline">✍️ December 2013, Part B, Q27</span>
+      For any three functions, the expression $\{A, \{B, C\}\} - \{\{A, B\}, C\}$ equals: (A) $0$, (B) $\{B, \{C, A\}\}$, (C) $\{A, \{C, B\}\}$, (D) $\{\{C, A\}, B\}$.
       <div class="walk">
-        <div class="ln">Antisymmetry: $-\{\{A, B\}, C\} = +\{C, \{A, B\}\}$</div>
-        <div class="ln">So the expression is $\{A, \{B, C\}\} + \{C, \{A, B\}\}$</div>
-        <div class="ln">Jacobi: that equals $-\{B, \{C, A\}\} = +\{\{C, A\}, B\}$. <b>(D)</b> ✓ (book: D)</div>
+        <div class="ln">By antisymmetry, $-\{\{A, B\}, C\} = +\{C, \{A, B\}\}$.</div>
+        <div class="ln">So the expression is $\{A, \{B, C\}\} + \{C, \{A, B\}\}$.</div>
+        <div class="ln">By the Jacobi identity, this equals $-\{B, \{C, A\}\} = +\{\{C, A\}, B\}$. The answer is <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 June 2014 · Part C · Q66</span>
-      $Q = q^2$, $P = \dfrac{p}{2q}$. The time-independent generating function is: &nbsp; (A) $P/q^2$ &nbsp; (B) $q^2P$ &nbsp; (C) $q^2/P$ &nbsp; (D) $qP^2$
+    <div class="try"><span class="tagline">✍️ June 2014, Part C, Q66</span>
+      The transformation $Q = q^2$, $P = \dfrac{p}{2q}$ is canonical. Its time-independent generating function is: (A) $P/q^2$, (B) $q^2P$, (C) $q^2/P$, (D) $qP^2$.
       <div class="walk">
-        <div class="ln">Step 8 exactly: $F_2 = q^2P$ gives $p = 2qP$ and $Q = q^2$ ✓. <b>(B)</b> (book: B)</div>
-        <div class="ln">Fast method: test each option with $Q = \partial F/\partial P$. Only (B) gives $q^2$.</div>
+        <div class="ln">This is exactly step 8: $F_2 = q^2P$ gives $p = 2qP$ and $Q = q^2$, as required. The answer is <b>(B)</b>, in agreement with the book.</div>
+        <div class="ln">A fast method is to test each option with $Q = \partial F/\partial P$; only (B) gives $q^2$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014 · Part C · Q50</span>
-      $\displaystyle\sum_{i,j,k}\epsilon_{ijk}\{x_i, \{p_j, L_k\}\} = ?$ &nbsp; (A) $0$ &nbsp; (B) $6$ &nbsp; (C) $\vec x\cdot(\vec p\times\vec L)$ &nbsp; (D) $\vec x\times\vec p$
-      <div class="hint">$L_k = \epsilon_{kab}x_ap_b$. Work out the inner bracket first.</div>
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q50</span>
+      The sum $\displaystyle\sum_{i,j,k}\epsilon_{ijk}\{x_i, \{p_j, L_k\}\}$ equals: (A) $0$, (B) $6$, (C) $\vec x\cdot(\vec p\times\vec L)$, (D) $\vec x\times\vec p$.
+      <div class="hint">Write $L_k = \epsilon_{kab}x_ap_b$, and evaluate the inner bracket first.</div>
       <div class="walk">
-        <div class="ln">$\{p_j, L_k\} = \epsilon_{kab}\{p_j, x_a\}p_b = \epsilon_{kab}(-\delta_{ja})p_b = -\epsilon_{kjb}p_b$</div>
-        <div class="ln">$\{x_i, -\epsilon_{kjb}p_b\} = -\epsilon_{kjb}\delta_{ib} = -\epsilon_{kji} = +\epsilon_{ijk}$ <span class="why">swapping $i \leftrightarrow k$ flips the sign</span></div>
-        <div class="ln">$\sum\epsilon_{ijk}\epsilon_{ijk}$ = number of nonzero $\epsilon$'s $= 3! = 6$. <b>(B)</b> ✓ (book: B)</div>
+        <div class="ln">The inner bracket is $\{p_j, L_k\} = \epsilon_{kab}\{p_j, x_a\}p_b = \epsilon_{kab}(-\delta_{ja})p_b = -\epsilon_{kjb}p_b$.</div>
+        <div class="ln">The outer bracket is $\{x_i, -\epsilon_{kjb}p_b\} = -\epsilon_{kjb}\delta_{ib} = -\epsilon_{kji} = +\epsilon_{ijk}$. <span class="why">Exchanging $i$ and $k$ changes the sign.</span></div>
+        <div class="ln">Hence the sum is $\sum\epsilon_{ijk}\epsilon_{ijk}$, which equals the number of nonzero components of $\epsilon$, namely $3! = 6$. The answer is <b>(B)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">📝 Dec 2014 · Part C · Q51</span>
-      $H = \dfrac{p^2}{2m} + \tfrac12m\omega^2q^2$, transformed with $F(q, Q) = -\dfrac Qq$. The new $K(Q, P)$ is: <br>(A) $\frac{1}{2m}Q^2P^2 + \frac{m\omega^2}{2}Q^2$ &nbsp; (B) $\frac{1}{2m}Q^2P^2 + \frac{m\omega^2}{2}P^2$ &nbsp; (C) $\frac{1}{2m}P^2 + \frac{m\omega^2}{2}Q^2$ &nbsp; (D) $\frac{1}{2m}Q^2P^4 + \frac{m\omega^2}{2}P^{-2}$
+    <div class="try"><span class="tagline">✍️ December 2014, Part C, Q51</span>
+      The Hamiltonian $H = \dfrac{p^2}{2m} + \tfrac12m\omega^2q^2$ is transformed using the generating function $F(q, Q) = -\dfrac Qq$. The new Hamiltonian $K(Q, P)$ is: <br>(A) $\frac{1}{2m}Q^2P^2 + \frac{m\omega^2}{2}Q^2$ &nbsp; (B) $\frac{1}{2m}Q^2P^2 + \frac{m\omega^2}{2}P^2$ &nbsp; (C) $\frac{1}{2m}P^2 + \frac{m\omega^2}{2}Q^2$ &nbsp; (D) $\frac{1}{2m}Q^2P^4 + \frac{m\omega^2}{2}P^{-2}$
       <div class="walk">
-        <div class="ln">It's an $F_1(q, Q)$. $\ p = \dfrac{\partial F}{\partial q} = \dfrac{Q}{q^2}$</div>
-        <div class="ln">$P = -\dfrac{\partial F}{\partial Q} = \dfrac1q$, so $q = \dfrac1P$</div>
-        <div class="ln">Then $p = Q\cdot P^2 = QP^2$</div>
-        <div class="ln">$K = \dfrac{Q^2P^4}{2m} + \dfrac{m\omega^2}{2}\cdot\dfrac{1}{P^2}$. <b>(D)</b> ✓ (book: D)</div>
+        <div class="ln">This is a generating function of type $F_1(q, Q)$, so $p = \dfrac{\partial F}{\partial q} = \dfrac{Q}{q^2}$.</div>
+        <div class="ln">The second rule gives $P = -\dfrac{\partial F}{\partial Q} = \dfrac1q$, so $q = \dfrac1P$.</div>
+        <div class="ln">Then $p = Q\cdot P^2 = QP^2$.</div>
+        <div class="ln">Hence $K = \dfrac{Q^2P^4}{2m} + \dfrac{m\omega^2}{2}\cdot\dfrac{1}{P^2}$. The answer is <b>(D)</b>, in agreement with the book.</div>
       </div>
     </div>
-    <div class="remember">Generating-function questions: identify the type from its variables ($F_1$: $q, Q$; $F_2$: $q, P$), then apply the two derivative rules.</div>
+    <div class="remember">For a generating-function question, identify the type from its variables ($F_1$ uses $q$ and $Q$; $F_2$ uses $q$ and $P$), then apply its two derivative rules.</div>
   </section>
 
   <!-- STEP 11 -->
   <section class="step" data-title="Practice set">
     <h2>Step 11 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
-      (1) $\{p, q^2\}$? &nbsp; (2) Is $Q = q + p$, $P = p$ canonical?
+      (1) Evaluate the Poisson bracket $\{p, q^2\}$. <br>(2) Determine whether the transformation $Q = q + p$, $P = p$ is canonical.
       <div class="walk">
-        <div class="ln">(1) $0\cdot0 - 1\cdot2q = -2q$</div>
-        <div class="ln">(2) $1\cdot1 - 1\cdot0 = 1$: yes</div>
+        <div class="ln">(1) The bracket is $0\cdot0 - 1\cdot2q = -2q$.</div>
+        <div class="ln">(2) The bracket is $\{Q, P\} = 1\cdot1 - 1\cdot0 = 1$, so it is canonical.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🟡 Exam level</span>
-      (3) For which $\alpha$ is $Q = \alpha q^3$, $P = \dfrac{p}{q^2}$ canonical? &nbsp; (4) $H = \dfrac{p^2}{2} + q^4$. Find $\dfrac{d}{dt}(qp)$ using brackets.
+      (3) Find the value of $\alpha$ for which the transformation $Q = \alpha q^3$, $P = \dfrac{p}{q^2}$ is canonical. <br>(4) For the Hamiltonian $H = \dfrac{p^2}{2} + q^4$, find $\dfrac{d}{dt}(qp)$ using Poisson brackets.
       <div class="walk">
-        <div class="ln">(3) $\{Q, P\} = 3\alpha q^2\cdot\dfrac{1}{q^2} - 0 = 3\alpha = 1$, so $\alpha = \dfrac13$</div>
-        <div class="ln">(4) $\{q, H\} = p$ and $\{p, H\} = -4q^3$. $\ \dfrac{d}{dt}(qp) = q(-4q^3) + p\cdot p = p^2 - 4q^4$</div>
+        <div class="ln">(3) The bracket is $\{Q, P\} = 3\alpha q^2\cdot\dfrac{1}{q^2} - 0 = 3\alpha$, which must equal 1, so $\alpha = \dfrac13$.</div>
+        <div class="ln">(4) The brackets are $\{q, H\} = p$ and $\{p, H\} = -4q^3$, so $\dfrac{d}{dt}(qp) = q(-4q^3) + p\cdot p = p^2 - 4q^4$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">🔴 Deep dive</span>
-      (5) $L_x$ and $L_y$ are both conserved in some system. Show that $L_z$ must be conserved too.
+      (5) In a certain system, $L_x$ and $L_y$ are both conserved. Show that $L_z$ must also be conserved.
       <div class="walk">
-        <div class="ln">Poisson's theorem: if $f$, $g$ are conserved, so is $\{f, g\}$</div>
-        <div class="ln">$\{L_x, L_y\} = L_z$ (step 6). So $L_z$ is conserved.</div>
-        <div class="ln">Proof sketch: Jacobi gives $\{\{f, g\}, H\} = \{f, \{g, H\}\} - \{g, \{f, H\}\} = \{f, 0\} - \{g, 0\} = 0$</div>
+        <div class="ln">By Poisson's theorem, if $f$ and $g$ are conserved, then so is $\{f, g\}$.</div>
+        <div class="ln">Since $\{L_x, L_y\} = L_z$ (step 6), $L_z$ is conserved.</div>
+        <div class="ln">To prove the theorem, the Jacobi identity gives $\{\{f, g\}, H\} = \{f, \{g, H\}\} - \{g, \{f, H\}\} = \{f, 0\} - \{g, 0\} = 0$.</div>
       </div>
     </div>
   </section>
@@ -303,29 +303,29 @@
   <!-- STEP 12 -->
   <section class="step" data-title="Explain it back">
     <h2>Step 12 · Explain it back</h2>
-    <p>Close your notes. On paper, in your own words:</p>
+    <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
       <li>What does $\{f, H\}$ tell you about $f$?</li>
-      <li>How do you test whether $(Q, P)$ is canonical?</li>
+      <li>How do you test whether a transformation to $(Q, P)$ is canonical?</li>
       <li>Why would anyone want a canonical transformation?</li>
     </ol>
-    <div class="try"><span class="tagline">✍️ Compare with this</span>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       <div class="walk">
-        <div class="ln">1. It's the rate of change of $f$ (plus $\partial f/\partial t$ if $f$ has explicit time). Zero means $f$ is conserved.</div>
-        <div class="ln">2. Compute $\{Q, P\}$ in the old variables. It must equal 1.</div>
-        <div class="ln">3. To make the new Hamiltonian simpler, ideally with a cyclic coordinate, so the motion can be read off (like the oscillator's $K = P$).</div>
+        <div class="ln">1. It is the rate of change of $f$, to which $\partial f/\partial t$ is added if $f$ depends explicitly on time. If it is zero, $f$ is conserved.</div>
+        <div class="ln">2. Compute $\{Q, P\}$ in the old variables; it must equal 1.</div>
+        <div class="ln">3. To make the new Hamiltonian simpler, ideally with a cyclic coordinate, so that the motion can be read off directly, as with the oscillator's $K = P$.</div>
       </div>
     </div>
-    <p>Press <b>Finish lesson</b>. Then <a href="../review.html">🧠 Review cards</a> and the <a href="../gym.html">🏋 Gym</a> (new: Poisson brackets, the canonical test, generating functions).</p>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>, which now offers problems on Poisson brackets, the canonical test and generating functions.</p>
   </section>
 
   <section id="finished" style="display:none">
-    <h2>🎉 Lesson 2.03 complete</h2>
-    <p>You can now compute Poisson brackets, use them for time evolution and conservation, test canonical transformations and use generating functions. To lock it in:</p>
+    <h2>Lesson 2.03 complete</h2>
+    <p>You can now compute Poisson brackets, use them for time evolution and conservation laws, test canonical transformations and use generating functions. To consolidate what you have learnt:</p>
     <ol>
-      <li><b>Today:</b> 5 problems in the <a href="../gym.html">Gym</a>.</li>
-      <li><b>Tomorrow:</b> <a href="../review.html">Review cards</a>.</li>
-      <li><b>In 3 days:</b> redo step 10 from memory.</li>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the exam questions of step 10 again from memory.</li>
     </ol>
     <p><a href="#" onclick="HUB.S.lessons['mech-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>

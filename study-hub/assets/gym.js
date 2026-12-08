@@ -996,11 +996,11 @@
       } while (!br.length || bS(br).length > 60);
       const z = (P) => (P.length ? P : []), A = bDq(f), B = bDp(g), C = bDp(f), D = bDq(g);
       const sh = (P) => (z(P).length ? bPar(P) : "0");
-      return { prompt: asH ? `$H = ${bS(g)}$. Use a Poisson bracket to find $\\dfrac{d}{dt}\\left(${bS(f)}\\right)$.` : `Find $\\left\\{${bS(f)},\\ ${bS(g)}\\right\\}$.`, steps: [
-        ...(asH ? [`$\\dfrac{df}{dt} = \\{f, H\\}$ with $f = ${bS(f)}$ <span class="why">no explicit $t$</span>`] : []),
-        `$\\partial_qf = ${A.length ? bS(A) : "0"}$, $\\ \\partial_p${asH ? "H" : "g"} = ${B.length ? bS(B) : "0"}$`,
-        `$\\partial_pf = ${C.length ? bS(C) : "0"}$, $\\ \\partial_q${asH ? "H" : "g"} = ${D.length ? bS(D) : "0"}$`,
-        `$${sh(A)}\\cdot ${sh(B)} - ${sh(C)}\\cdot ${sh(D)}$ <span class="why">$\\partial_qf\\,\\partial_pg - \\partial_pf\\,\\partial_qg$</span>`,
+      return { prompt: asH ? `A system with one degree of freedom has the Hamiltonian $H = ${bS(g)}$. Use a Poisson bracket to find $\\dfrac{d}{dt}\\left(${bS(f)}\\right)$.` : `Using the definition of the Poisson bracket for one degree of freedom, find $\\left\\{${bS(f)},\\ ${bS(g)}\\right\\}$.`, steps: [
+        ...(asH ? [`Since $f = ${bS(f)}$ has no explicit time dependence, $\\dfrac{df}{dt} = \\{f, H\\}$.`] : []),
+        `The first pair of derivatives is $\\partial_qf = ${A.length ? bS(A) : "0"}$ and $\\partial_p${asH ? "H" : "g"} = ${B.length ? bS(B) : "0"}$.`,
+        `The second pair is $\\partial_pf = ${C.length ? bS(C) : "0"}$ and $\\partial_q${asH ? "H" : "g"} = ${D.length ? bS(D) : "0"}$.`,
+        `The bracket is $${sh(A)}\\cdot ${sh(B)} - ${sh(C)}\\cdot ${sh(D)}$. <span class="why">This is $\\partial_qf\\,\\partial_pg - \\partial_pf\\,\\partial_qg$.</span>`,
         `Answer: $${bS(br)}$`] };
     } },
     canon: { lesson: "mech-03", name: "Is it canonical?", make() {
@@ -1012,49 +1012,49 @@
         const bq = (b) => (n === 1 ? sumT([[b, "p"]]) : fracS(`${b[0] === 1 ? "" : b[0]}p`, `${b[1] === 1 ? "" : b[1]}${qp(n - 1)}`));
         Qs = sumT([[fr(a), qp(n)]]); Ps = kind === "find" ? (n === 1 ? "\\beta p" : `\\dfrac{\\beta p}{${qp(n - 1)}}`) : bq(beta);
         const dQ = sumT([[fr(a * n), qp(n - 1)]]), dP = kind === "find" ? (n === 1 ? "\\beta" : `\\dfrac{\\beta}{${qp(n - 1)}}`) : (n === 1 ? frS(beta) : fracS(`${beta[0]}`, `${beta[1] === 1 ? "" : beta[1]}${qp(n - 1)}`));
-        d = [`$\\dfrac{\\partial Q}{\\partial q} = ${dQ}$, $\\ \\dfrac{\\partial P}{\\partial p} = ${dP}$`, `$\\dfrac{\\partial Q}{\\partial p} = 0$, so the second term vanishes`];
-        if (kind === "find") return { prompt: `For which $\\beta$ is $Q = ${Qs}$, $P = ${Ps}$ canonical?`, steps: [...d,
-          `$\\{Q, P\\} = ${a * n === 1 ? "" : a * n}\\beta$ <span class="why">the powers of $q$ cancel</span>`, `Answer: $\\beta = ${frS(good)}$`] };
+        d = [`The derivatives are $\\dfrac{\\partial Q}{\\partial q} = ${dQ}$ and $\\dfrac{\\partial P}{\\partial p} = ${dP}$.`, `Since $\\dfrac{\\partial Q}{\\partial p} = 0$, the second term of the bracket vanishes.`];
+        if (kind === "find") return { prompt: `Find the value of the constant $\\beta$ for which the transformation $Q = ${Qs}$, $P = ${Ps}$ is canonical.`, steps: [...d,
+          `Hence $\\{Q, P\\} = ${a * n === 1 ? "" : a * n}\\beta$, which must equal 1. <span class="why">The powers of $q$ cancel.</span>`, `Answer: $\\beta = ${frS(good)}$`] };
         v = Fmul(fr(a * n), beta);
-        d.push(`$\\{Q, P\\} = ${a * n}\\cdot${frS(beta)} = ${frS(v)}$ <span class="why">the powers of $q$ cancel</span>`);
+        d.push(`Hence $\\{Q, P\\} = ${a * n}\\cdot${frS(beta)} = ${frS(v)}$. <span class="why">The powers of $q$ cancel.</span>`);
       } else if (kind === "swap") {
         const a = pick([-3, -2, -1, 1, 2, 3]), b = pick([fr(-1, a), fr(-1, a), fr(1, a), fr(a), fr(-a)]);
         Qs = sumT([[fr(a), "p"]]); Ps = sumT([[b, "q"]]); v = Fmul(fr(-a), b);
-        d = [`$\\dfrac{\\partial Q}{\\partial q} = 0$, $\\ \\dfrac{\\partial P}{\\partial p} = 0$`, `$\\dfrac{\\partial Q}{\\partial p} = ${a}$, $\\ \\dfrac{\\partial P}{\\partial q} = ${frS(b)}$`,
-          `$\\{Q, P\\} = 0 - ${p(a)}\\cdot${b[0] < 0 || b[1] !== 1 ? `\\left(${frS(b)}\\right)` : frS(b)} = ${frS(v)}$`];
+        d = [`Two of the derivatives are $\\dfrac{\\partial Q}{\\partial q} = 0$ and $\\dfrac{\\partial P}{\\partial p} = 0$.`, `The other two are $\\dfrac{\\partial Q}{\\partial p} = ${a}$ and $\\dfrac{\\partial P}{\\partial q} = ${frS(b)}$.`,
+          `Hence $\\{Q, P\\} = 0 - ${p(a)}\\cdot${b[0] < 0 || b[1] !== 1 ? `\\left(${frS(b)}\\right)` : frS(b)} = ${frS(v)}$.`];
       } else {
         const c = pick([0, -2, -1, 1, 2]), e = c ? pick([0, 0, -1, 1, 2]) : pick([-1, 1, 2]);
         Qs = sumT([[fr(1), "q"], [fr(c), "p"]]); Ps = sumT([[fr(1), "p"], [fr(e), "q"]]); v = fr(1 - c * e);
-        d = [`$\\dfrac{\\partial Q}{\\partial q} = 1$, $\\ \\dfrac{\\partial P}{\\partial p} = 1$`, `$\\dfrac{\\partial Q}{\\partial p} = ${c}$, $\\ \\dfrac{\\partial P}{\\partial q} = ${e}$`,
-          `$\\{Q, P\\} = 1\\cdot1 - ${p(c)}\\cdot${p(e)} = ${frS(v)}$`];
+        d = [`Two of the derivatives are $\\dfrac{\\partial Q}{\\partial q} = 1$ and $\\dfrac{\\partial P}{\\partial p} = 1$.`, `The other two are $\\dfrac{\\partial Q}{\\partial p} = ${c}$ and $\\dfrac{\\partial P}{\\partial q} = ${e}$.`,
+          `Hence $\\{Q, P\\} = 1\\cdot1 - ${p(c)}\\cdot${p(e)} = ${frS(v)}$.`];
       }
       const ok = v[0] === 1 && v[1] === 1;
-      return { prompt: `Is the transformation $Q = ${Qs}$, $P = ${Ps}$ canonical?`, steps: [...d, `Answer: $\\{Q, P\\} = ${frS(v)}$, so it is ${ok ? "<b>canonical</b>" : "<b>not canonical</b> (it needs exactly 1)"}`] };
+      return { prompt: `Determine whether the transformation $Q = ${Qs}$, $P = ${Ps}$ of a system with one degree of freedom is canonical.`, steps: [...d, `Answer: $\\{Q, P\\} = ${frS(v)}$, so the transformation is ${ok ? "<b>canonical</b>." : "<b>not canonical</b>, because the bracket must equal exactly 1."}`] };
     } },
     genfun: { lesson: "mech-03", name: "Generating functions", make() {
       const kind = pick(["F2pow", "F2shift", "F1lin", "F1inv"]);
       if (kind === "F2pow") {
         const c = R(1, 3), a = R(1, 3), ca = c * a, Fs = sumT([[fr(c), `${qp(a)}P`]]);
         const pS = sumT([[fr(ca), `${qp(a - 1)}P`]]), Pans = fracS("p", `${ca === 1 ? "" : ca}${qp(a - 1)}`), Qans = sumT([[fr(c), qp(a)]]);
-        return { prompt: `The generating function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
-          `$p = \\dfrac{\\partial F_2}{\\partial q} = ${pS}$, so $P = ${Pans}$`, `$Q = \\dfrac{\\partial F_2}{\\partial P} = ${Qans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+        return { prompt: `A canonical transformation is generated by the function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `The first rule gives $p = \\dfrac{\\partial F_2}{\\partial q} = ${pS}$, so $P = ${Pans}$.`, `The second rule gives $Q = \\dfrac{\\partial F_2}{\\partial P} = ${Qans}$.`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
       }
       if (kind === "F2shift") {
         const c = pick([-3, -2, -1, 1, 2, 3]), Fs = sumT([[fr(1), "qP"], [fr(c), "q^2"]]), Pans = sumT([[fr(1), "p"], [fr(-2 * c), "q"]]);
-        return { prompt: `The generating function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
-          `$p = \\dfrac{\\partial F_2}{\\partial q} = ${sumT([[fr(1), "P"], [fr(2 * c), "q"]])}$, so $P = ${Pans}$`, `$Q = \\dfrac{\\partial F_2}{\\partial P} = q$`, `Answer: $Q = q$, $P = ${Pans}$`] };
+        return { prompt: `A canonical transformation is generated by the function $F_2(q, P) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `The first rule gives $p = \\dfrac{\\partial F_2}{\\partial q} = ${sumT([[fr(1), "P"], [fr(2 * c), "q"]])}$, so $P = ${Pans}$.`, `The second rule gives $Q = \\dfrac{\\partial F_2}{\\partial P} = q$.`, `Answer: $Q = q$, $P = ${Pans}$`] };
       }
       if (kind === "F1lin") {
         const c = pick([-3, -2, -1, 2, 3]), Fs = sumT([[fr(c), "qQ"]]);
         const Qans = Math.abs(c) === 1 ? sumT([[fr(c), "p"]]) : `${c < 0 ? "-" : ""}\\dfrac{p}{${Math.abs(c)}}`, Pans = sumT([[fr(-c), "q"]]);
-        return { prompt: `The generating function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
-          `$p = \\dfrac{\\partial F_1}{\\partial q} = ${sumT([[fr(c), "Q"]])}$, so $Q = ${Qans}$`, `$P = -\\dfrac{\\partial F_1}{\\partial Q} = ${Pans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+        return { prompt: `A canonical transformation is generated by the function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+          `The first rule gives $p = \\dfrac{\\partial F_1}{\\partial q} = ${sumT([[fr(c), "Q"]])}$, so $Q = ${Qans}$.`, `The second rule gives $P = -\\dfrac{\\partial F_1}{\\partial Q} = ${Pans}$.`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
       }
       const c = R(1, 3), Fs = `\\dfrac{${c === 1 ? "" : c}q^2}{Q}`, Qans = `\\dfrac{${2 * c}q}{p}`, Pans = `\\dfrac{p^2}{${4 * c}}`;
-      return { prompt: `The generating function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
-        `$p = \\dfrac{\\partial F_1}{\\partial q} = \\dfrac{${2 * c}q}{Q}$, so $Q = ${Qans}$`,
-        `$P = -\\dfrac{\\partial F_1}{\\partial Q} = \\dfrac{${c === 1 ? "" : c}q^2}{Q^2}$`,
-        `Put in $Q$: $\\ P = \\dfrac{${c === 1 ? "" : c}q^2\\,p^2}{${4 * c * c}q^2} = ${Pans}$`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
+      return { prompt: `A canonical transformation is generated by the function $F_1(q, Q) = ${Fs}$. Find $Q$ and $P$ in terms of $q$ and $p$.`, steps: [
+        `The first rule gives $p = \\dfrac{\\partial F_1}{\\partial q} = \\dfrac{${2 * c}q}{Q}$, so $Q = ${Qans}$.`,
+        `The second rule gives $P = -\\dfrac{\\partial F_1}{\\partial Q} = \\dfrac{${c === 1 ? "" : c}q^2}{Q^2}$.`,
+        `Substituting for $Q$ gives $P = \\dfrac{${c === 1 ? "" : c}q^2\\,p^2}{${4 * c * c}q^2} = ${Pans}$.`, `Answer: $Q = ${Qans}$, $P = ${Pans}$`] };
     } },
   });
 
