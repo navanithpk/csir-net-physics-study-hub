@@ -297,6 +297,17 @@ window.LIBRARY = {
       12: [{ book: "griffithsQM", where: "§3.4 The momentum-space wave function, and Example 3.4 (the delta well)", pages: [108, 109] }],
       13: [{ book: "griffithsQM", where: "§3.6 Example 3.8: a two-level system", pages: [120, 122] }],
     },
+    "qm-06": {
+      3:  [{ book: "krane", where: "§2.5 Quantum theory of angular momentum (a review in the nuclear book)", pages: [34, 35] }],
+      4:  [{ book: "krane", where: "§2.5 l(l + 1)ħ², the m values and the vector picture", pages: [35, 36] },
+           { book: "banwell", where: "§5.2.1 Orbital angular momentum and the vector model", pages: [163, 165] }],
+      8:  [{ book: "krane", where: "§2.6 Parity: Y_lm picks up (−1)^l", pages: [37, 38] }],
+      10: [{ book: "banwell", where: "§5.2.2 Electron spin", pages: [165, 165] },
+           { book: "krane", where: "§2.5 Spin s = ½", pages: [36, 36] }],
+      13: [{ book: "krane", where: "§2.5 Coupling l and s into j = l ± ½", pages: [36, 37] },
+           { book: "banwell", where: "§5.4 Many-electron atoms: summing angular momenta", pages: [174, 176] }],
+      14: [{ book: "banwell", where: "§5.2.3–5.2.4 Total angular momentum and the fine structure of hydrogen", pages: [165, 170] }],
+    },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },
            { book: "goldstein", where: "§3.1 Reduction to the equivalent one-body problem", pages: [70, 72] }],

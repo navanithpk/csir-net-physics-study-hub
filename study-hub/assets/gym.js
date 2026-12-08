@@ -1482,6 +1482,85 @@
     } },
   });
 
+  // ---- Module 4 · lesson 06: angular momentum & spin ----
+  const pn = (x) => (x < 0 ? `(${x})` : `${x}`);
+  const cf = (f, sym) => (f[0] === 0 ? "0" : f[1] === 1 && Math.abs(f[0]) === 1 ? `${f[0] < 0 ? "-" : ""}${sym}` : `${frS(f)}${sym}`); // (3/2, "\\hbar") → "\tfrac{3}{2}\hbar"
+  const sqH = (n) => (n === 1 ? "\\hbar" : isSq(n) ? `${Math.sqrt(n)}\\hbar` : `${sqrtF(n)}\\,\\hbar`); // √n ħ
+  const hf = (t) => (t % 2 === 0 ? `${t / 2}` : `\\tfrac{${t}}{2}`); // twice-value → j
+  const cx = (p, q) => { // p + qi
+    const im = q === 0 ? "" : `${Math.abs(q) === 1 ? "" : Math.abs(q)}i`;
+    if (p === 0) return q === 0 ? "0" : `${q < 0 ? "-" : ""}${im}`;
+    return q === 0 ? `${p}` : `${p} ${q < 0 ? "-" : "+"} ${im}`; };
+  Object.assign(GEN, {
+    qlpm: { lesson: "qm-06", name: "Ladder operators L± on |l m⟩", make() {
+      const l = R(1, 4), up = Math.random() < 0.5, d = up ? 1 : -1, ll = l * (l + 1);
+      const end = Math.random() < 0.15, m = end ? d * l : up ? R(-l, l - 1) : R(-l + 1, l);
+      const m2 = m + d, prod = m * m2, val = ll - prod, op = `L_${up ? "+" : "-"}`;
+      const steps = [`$l(l + 1) = ${l}\\cdot${l + 1} = ${ll}$`,
+        `$m(m ${up ? "+" : "-"} 1) = ${pn(m)}\\cdot${pn(m2)} = ${prod}$`,
+        `$${ll} ${prod < 0 ? `+ ${-prod}` : `- ${prod}`} = ${val}$`];
+      if (end) steps.push(`It's zero: $m = ${m}$ is the ${up ? "top" : "bottom"} of the ladder (there is no $m = ${m2}$ for $l = ${l}$)`, `Answer: $${op}|${l}, ${m}\\rangle = 0$`);
+      else steps.push(isSq(val) ? `$${val} = ${Math.sqrt(val)}^2$, so the coefficient is $${sqH(val)}$` : `Coefficient: $\\hbar\\sqrt{${val}}${sqrtS(val)[0] > 1 ? ` = ${sqH(val)}` : ""}$`,`Answer: $${op}|${l}, ${m}\\rangle = ${sqH(val)}\\,|${l}, ${m2}\\rangle$`);
+      return { prompt: `Find $${op}|${l}, ${m}\\rangle$ (states $|l, m\\rangle$).`, steps };
+    } },
+    qlmix: { lesson: "qm-06", name: "⟨Lz⟩ and ⟨L²⟩ in a superposition of Y_l^m", make() {
+      let l1, m1, l2, m2; do { l1 = R(0, 3); m1 = R(-l1, l1); l2 = R(0, 3); m2 = R(-l2, l2); } while (l1 === l2 && m1 === m2);
+      const w1 = R(1, 4), w2 = R(1, 4), N = w1 + w2, neg = Math.random() < 0.3;
+      const Lz = fr(w1 * m1 + w2 * m2, N), L2 = fr(w1 * l1 * (l1 + 1) + w2 * l2 * (l2 + 1), N);
+      const eL = l1 === l2, eM = m1 === m2;
+      const which = eL && eM ? "both" : eL ? "$L^2$ only" : eM ? "$L_z$ only" : "neither";
+      return { prompt: `$\\psi \\propto ${rootS(w1)}Y_{${l1}}^{${m1}} ${neg ? "-" : "+"} ${rootS(w2)}Y_{${l2}}^{${m2}}$. Find $\\langle L_z\\rangle$ and $\\langle L^2\\rangle$. Is $\\psi$ an eigenstate of $L^2$, of $L_z$?`, steps: [
+        `Weights $|c|^2$: $\\ ${w1}$ and $${w2}$; total $${N}$, so probabilities $${frS(fr(w1, N))}$ and $${frS(fr(w2, N))}$${neg ? " (the minus sign doesn't change them)" : ""}`,
+        `$\\langle L_z\\rangle = \\dfrac{${w1}\\cdot${pn(m1)} + ${w2}\\cdot${pn(m2)}}{${N}}\\hbar = ${cf(Lz, "\\hbar")}$`,
+        `$\\langle L^2\\rangle = \\dfrac{${w1}\\cdot${l1 * (l1 + 1)} + ${w2}\\cdot${l2 * (l2 + 1)}}{${N}}\\hbar^2 = ${cf(L2, "\\hbar^2")}$`,
+        `$l$: ${eL ? `both ${l1}` : `${l1} and ${l2} (mixed)`}. $\\ m$: ${eM ? `both ${m1}` : `${m1} and ${m2} (mixed)`}.`,
+        `Answer: $\\langle L_z\\rangle = ${cf(Lz, "\\hbar")}$, $\\ \\langle L^2\\rangle = ${cf(L2, "\\hbar^2")}$; eigenstate of ${which}`] };
+    } },
+    qlx2: { lesson: "qm-06", name: "⟨Lx²⟩ and ΔLx in |l m⟩", make() {
+      const l = R(1, 4), m = R(-l, l), ll = l * (l + 1), c = pick(["x", "y"]), v = fr(ll - m * m, 2);
+      const dl = v[1] === 1 ? sqH(v[0]) : `\\sqrt{\\tfrac{${v[0]}}{2}}\\,\\hbar`;
+      return { prompt: `In the state $|l, m\\rangle = |${l}, ${m}\\rangle$, find $\\langle L_${c}\\rangle$, $\\langle L_${c}^2\\rangle$ and $\\Delta L_${c}$.`, steps: [
+        `$L_${c}$ is built from $L_\\pm$, which change $m$: $\\ \\langle L_${c}\\rangle = 0$`,
+        `$\\langle L_x^2\\rangle = \\langle L_y^2\\rangle = \\tfrac12\\left(l(l + 1) - m^2\\right)\\hbar^2$`,
+        `$= \\tfrac12\\left(${ll} - ${m * m}\\right)\\hbar^2 = \\tfrac12\\cdot${ll - m * m}\\,\\hbar^2 = ${cf(v, "\\hbar^2")}$`,
+        `$\\Delta L_${c} = \\sqrt{\\langle L_${c}^2\\rangle - 0} = ${dl} \\approx ${Math.sqrt(v[0] / v[1]).toFixed(2)}\\hbar$`,
+        `Answer: $\\langle L_${c}\\rangle = 0$, $\\ \\langle L_${c}^2\\rangle = ${cf(v, "\\hbar^2")}$, $\\ \\Delta L_${c} = ${dl}$`] };
+    } },
+    qspinor: { lesson: "qm-06", name: "Spinor: probabilities, ⟨Sz⟩ and ⟨Sx⟩", make() {
+      let p, q, r, s; do { p = R(-3, 3); q = R(-3, 3); r = R(-3, 3); s = R(-3, 3); } while ((p === 0 && q === 0) || (r === 0 && s === 0) || (p < 0 && q <= 0));
+      const u = p * p + q * q, dn = r * r + s * s, N = u + dn, re = p * r + q * s;
+      const Sz = fr(u - dn, 2 * N), Sx = fr(re, N);
+      return { prompt: `$\\chi \\propto \\begin{pmatrix} ${cx(p, q)} \\\\ ${cx(r, s)} \\end{pmatrix}$. Find $P(S_z = +\\tfrac\\hbar2)$, $P(S_z = -\\tfrac\\hbar2)$, $\\langle S_z\\rangle$ and $\\langle S_x\\rangle$.`, steps: [
+        `$|a|^2 = ${p * p} + ${q * q} = ${u}$, $\\ |b|^2 = ${r * r} + ${s * s} = ${dn}$; $\\ $total $${N}$`,
+        `$P(+) = ${frS(fr(u, N))}$, $\\ P(-) = ${frS(fr(dn, N))}$`,
+        `$\\langle S_z\\rangle = \\tfrac\\hbar2\\cdot\\dfrac{${u} - ${dn}}{${N}} = ${cf(Sz, "\\hbar")}$`,
+        `$\\langle S_x\\rangle = \\tfrac\\hbar2\\cdot\\dfrac{2\\,\\text{Re}(a^*b)}{${N}}$, with $\\text{Re}(a^*b) = ${pn(p)}\\cdot${pn(r)} + ${pn(q)}\\cdot${pn(s)} = ${re}$`,
+        `$\\langle S_x\\rangle = \\dfrac{${re}}{${N}}\\hbar = ${cf(Sx, "\\hbar")}$`,
+        `Answer: $P(+) = ${frS(fr(u, N))}$, $\\ P(-) = ${frS(fr(dn, N))}$, $\\ \\langle S_z\\rangle = ${cf(Sz, "\\hbar")}$, $\\ \\langle S_x\\rangle = ${cf(Sx, "\\hbar")}$`] };
+    } },
+    qaddj: { lesson: "qm-06", name: "Adding angular momenta: allowed j", make() {
+      const J1 = R(1, 6), J2 = R(1, Math.min(J1, 4)), lo = Math.abs(J1 - J2), hi = J1 + J2, js = [];
+      for (let t = lo; t <= hi; t += 2) js.push(t);
+      const list = js.map(hf).join(", "), cnt = (J1 + 1) * (J2 + 1);
+      return { prompt: `Add $j_1 = ${hf(J1)}$ and $j_2 = ${hf(J2)}$. Which total $j$ are allowed? Check the state count.`, steps: [
+        `Smallest: $|j_1 - j_2| = ${hf(lo)}$. Largest: $j_1 + j_2 = ${hf(hi)}$. Steps of 1.`,
+        `$j = ${list}$`,
+        `States before: $(2j_1 + 1)(2j_2 + 1) = ${J1 + 1}\\cdot${J2 + 1} = ${cnt}$`,
+        `States after: $\\sum(2j + 1) = ${js.map((t) => t + 1).join(" + ")} = ${js.reduce((a, t) => a + t + 1, 0)}$ ✓`,
+        `Answer: $j = ${list}$`] };
+    } },
+    qlsplit: { lesson: "qm-06", name: "Spin-orbit: L·S shifts and splitting", make() {
+      const l = R(1, 4), ll = l * (l + 1), A = (2 * l + 1) * (2 * l + 3), B = (2 * l - 1) * (2 * l + 1), L4 = 4 * ll;
+      const up = fr(l, 2), dn = fr(-(l + 1), 2), sp = fr(2 * l + 1, 2), name = "spdfg"[l];
+      return { prompt: `${name === "f" ? "An" : "A"} ${name} electron ($l = ${l}$, $s = \\tfrac12$) with $H = a\\,\\vec L\\cdot\\vec S$. Find the energy for $j = l + \\tfrac12$ and $j = l - \\tfrac12$, and the splitting.`, steps: [
+        `$\\vec L\\cdot\\vec S = \\tfrac12\\left[j(j + 1) - l(l + 1) - s(s + 1)\\right]\\hbar^2$, with $l(l + 1) = ${ll}$ and $s(s + 1) = \\tfrac{3}{4}$`,
+        `$j = ${hf(2 * l + 1)}$: $\\ j(j + 1) = \\tfrac{${A}}{4}$, so $\\tfrac12\\cdot\\dfrac{${A} - ${L4} - 3}{4} = \\tfrac12\\cdot\\dfrac{${A - L4 - 3}}{4} = ${frS(up)}$`,
+        `$j = ${hf(2 * l - 1)}$: $\\ j(j + 1) = \\tfrac{${B}}{4}$, so $\\tfrac12\\cdot\\dfrac{${B} - ${L4} - 3}{4} = \\tfrac12\\cdot\\dfrac{${B - L4 - 3}}{4} = ${frS(dn)}$`,
+        `Splitting: $${frS(up)} - \\left(${frS(dn)}\\right) = ${frS(sp)}$. Check: $l + \\tfrac12 = ${frS(sp)}$ ✓`,
+        `Answer: $E_{${2 * l + 1}/2} = ${cf(up, "a\\hbar^2")}$, $\\ E_{${2 * l - 1}/2} = ${cf(dn, "a\\hbar^2")}$, $\\ \\Delta E = ${cf(sp, "a\\hbar^2")}$`] };
+    } },
+  });
+
   // ---- Module 8 · lesson 01: crystal structure ----
   const sqS = (N) => { let s = 1; for (let k = 2; k * k <= N; k++) if (N % (k * k) === 0) s = k; return [s, N / (s * s)]; }; // N = s²·t
   const rt = (t) => (t === 1 ? "" : `\\sqrt{${t}}`);

@@ -8,7 +8,7 @@
 | 03 | Harmonic oscillator: ladder operators, states, expectation values | 01–02 | 8 solved (Dec 2012 B35, C59; June 2013 B37 ⚠️ book slip, B40; Dec 2013 B35; June 2014 B32; Dec 2014 B37, C59) |
 | 04 | Free particle, delta potential, finite well, steps, barriers, tunnelling | 01–02 | 3 solved (2012 C55; June 2014 C72; Dec 2014 C65) |
 | 05 | Operators, commutators, Dirac notation, matrix mechanics | Math 01–02 (eigenvalues) | 7 solved (2012 B38, C56; Dec 2012 B37; Dec 2013 C53; June 2014 C63; Dec 2014 B35, B36) |
-| 06 | Angular momentum & spin (L², Lz, ladders, Pauli matrices, addition) | 05 | ~10 |
+| 06 | Angular momentum & spin (L², Lz, ladders, Pauli matrices, addition, L·S) | 05 | 9 solved (2012 B35, B37, C68; June 2013 B39; Dec 2013 B34, B36, C55, C56; Dec 2014 B34) |
 | 07 | Hydrogen atom & 3-D problems | 06, Math 06 (special functions) | ~4 |
 | 08 | Time-independent perturbation theory & the variational method | 02–03, 05 | ~5 |
 | 09 | Time-dependent perturbation theory & WKB | 08 | ~1–2 |
@@ -38,4 +38,4 @@
 - Rutherford scattering (2.04) → Born-approximation scattering (10).
 
 ## Reading
-Griffiths, *Introduction to QM*. Your copy is chapters 1–3 only, which covers lessons 01–05. For 06–10 you'll need Zettili or another copy of Griffiths; the Library page lists them.
+Griffiths, *Introduction to QM*. Your copy is chapters 1–3 only, which covers lessons 01–05. Lesson 06 borrows the angular momentum pages of Krane (§2.5–2.6) and Banwell (§5.2, §5.4). For 06–10 you'll need Zettili or another copy of Griffiths; the Library page lists them.

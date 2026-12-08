@@ -25,7 +25,7 @@ window.LESSONS = [
   { id: "qm-03", module: 4, n: "03", title: "The harmonic oscillator", file: "quantum-mechanics/03-harmonic-oscillator.html", ready: true },
   { id: "qm-04", module: 4, n: "04", title: "Free particle, wells, barriers & tunnelling", file: "quantum-mechanics/04-barriers.html", ready: true },
   { id: "qm-05", module: 4, n: "05", title: "Operators, commutators & Dirac notation", file: "quantum-mechanics/05-formalism.html", ready: true },
-  { id: "qm-06", module: 4, n: "06", title: "Angular momentum & spin", file: "quantum-mechanics/06-angular-momentum.html" },
+  { id: "qm-06", module: 4, n: "06", title: "Angular momentum & spin", file: "quantum-mechanics/06-angular-momentum.html", ready: true },
   { id: "qm-07", module: 4, n: "07", title: "The hydrogen atom", file: "quantum-mechanics/07-hydrogen.html" },
   { id: "qm-08", module: 4, n: "08", title: "Perturbation theory & the variational method", file: "quantum-mechanics/08-perturbation.html" },
   { id: "qm-09", module: 4, n: "09", title: "Time-dependent perturbation & WKB", file: "quantum-mechanics/09-time-dependent-wkb.html" },
