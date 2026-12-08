@@ -192,23 +192,23 @@
       let M, d; do { M = [[R(-4, 6), R(-4, 6)], [R(-4, 6), R(-4, 6)]]; d = det2(M); } while (d === 0 || Math.abs(d) > 12);
       const adj = [[M[1][1], -M[0][1]], [-M[1][0], M[0][0]]];
       const chk = mm(M, adj);
-      return { prompt: `Find the inverse of $$M = ${pm(M)}$$`, steps: [
-        `$\\det = ${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$`,
-        `Swap $a$ and $d$, negate $b$ and $c$: $${pm(adj)}$`,
-        `$M^{-1} = ${fracM(adj, d)}$`,
-        `Check: $M\\cdot${pm(adj)} = ${pm(chk)} = ${d}\\,I$ ✓ <span class="why">so dividing by ${d} gives I</span>`] };
+      return { prompt: `Find the inverse of the following matrix. $$M = ${pm(M)}$$`, steps: [
+        `The determinant is $${M[0][0]}\\cdot${p(M[1][1])} - ${p(M[0][1])}\\cdot${p(M[1][0])} = ${d}$.`,
+        `Exchanging $a$ and $d$ and changing the signs of $b$ and $c$ gives $${pm(adj)}$.`,
+        `Answer: $M^{-1} = ${fracM(adj, d)}$`,
+        `As a check, $M\\cdot${pm(adj)} = ${pm(chk)} = ${d}\\,I$, so dividing by ${d} gives $I$, as required.`] };
     } },
     diag2: { lesson: "math-02", name: "Diagonalise a 2×2", make() {
       const { M, ls } = eigenMatrix();
       const a = eigvecSteps(M, ls[0]), b = eigvecSteps(M, ls[1]);
       const P = [[a.v[0], b.v[0]], [a.v[1], b.v[1]]], D = [[ls[0], 0], [0, ls[1]]];
       const MP = mm(M, P), PD = mm(P, D);
-      return { prompt: `$M = ${pm(M)}$ has eigenvalues $${ls[0]}$ and $${ls[1]}$. Find $P$ and $D$ with $M = PDP^{-1}$, and check $MP = PD$.`, steps: [
-        `For $\\lambda = ${ls[0]}$: $\\mathbf v_1 = ${vec(a.v)}$ <span class="why">one row of $M - ${p(ls[0])}I$</span>`,
-        `For $\\lambda = ${ls[1]}$: $\\mathbf v_2 = ${vec(b.v)}$`,
-        `$P = ${pm(P)}$ (eigenvectors as columns), $D = ${pm(D)}$ (same order)`,
-        `$MP = ${pm(MP)}$`,
-        `$PD = ${pm(PD)}$ ✓ <span class="why">column 1 is ${ls[0]}·v₁, column 2 is ${ls[1]}·v₂</span>`] };
+      return { prompt: `The matrix $M = ${pm(M)}$ has the eigenvalues $${ls[0]}$ and $${ls[1]}$. Find matrices $P$ and $D$ such that $M = PDP^{-1}$, and verify that $MP = PD$.`, steps: [
+        `For $\\lambda = ${ls[0]}$, one row of $M - ${p(ls[0])}I$ gives the eigenvector $\\mathbf v_1 = ${vec(a.v)}$.`,
+        `For $\\lambda = ${ls[1]}$, the same method gives $\\mathbf v_2 = ${vec(b.v)}$.`,
+        `With the eigenvectors as columns, $P = ${pm(P)}$, and with the eigenvalues in the same order, $D = ${pm(D)}$.`,
+        `The product $MP$ is $${pm(MP)}$.`,
+        `The product $PD$ is $${pm(PD)}$, the same matrix, as required. <span class="why">column 1 is ${ls[0]}·v₁, column 2 is ${ls[1]}·v₂</span>`] };
     } },
     power2: { lesson: "math-02", name: "Powers via M = PDP⁻¹", make() {
       for (;;) {
@@ -220,23 +220,23 @@
         const Dn = [[l1 ** n, 0], [0, l2 ** n]], PDn = mm(P, Dn), Mn = mm(PDn, Pi);
         const direct = n === 2 ? mm(M, M) : mm(mm(M, M), M);
         if (JSON.stringify(direct) !== JSON.stringify(Mn)) continue; // safety check
-        return { prompt: `$M = ${pm(M)}$ has eigenvector $${vec([a, c])}$ with $\\lambda = ${l1}$ and $${vec([b, d])}$ with $\\lambda = ${l2}$. Use $M^n = PD^nP^{-1}$ to find $M^${n}$.`, steps: [
-          `$P = ${pm(P)}$, $\\det P = 1$, so $P^{-1} = ${pm(Pi)}$`,
-          `$D^${n} = ${pm(Dn)}$ <span class="why">${p(l1)}^${n} = ${l1 ** n}, ${p(l2)}^${n} = ${l2 ** n}</span>`,
-          `$PD^${n} = ${pm(PDn)}$`,
-          `$M^${n} = (PD^${n})P^{-1} = ${pm(Mn)}$`,
-          `Check: trace $= ${Mn[0][0] + Mn[1][1]}$ and $${p(l1)}^${n} + ${p(l2)}^${n} = ${l1 ** n + l2 ** n}$ ✓`] };
+        return { prompt: `The matrix $M = ${pm(M)}$ has the eigenvector $${vec([a, c])}$ with eigenvalue $${l1}$ and the eigenvector $${vec([b, d])}$ with eigenvalue $${l2}$. Use $M^n = PD^nP^{-1}$ to find $M^${n}$.`, steps: [
+          `With the eigenvectors as columns, $P = ${pm(P)}$; since $\\det P = 1$, $P^{-1} = ${pm(Pi)}$.`,
+          `The power of the diagonal matrix is $D^${n} = ${pm(Dn)}$. <span class="why">${p(l1)}^${n} = ${l1 ** n}, ${p(l2)}^${n} = ${l2 ** n}</span>`,
+          `The product $PD^${n}$ is $${pm(PDn)}$.`,
+          `Answer: $M^${n} = (PD^${n})P^{-1} = ${pm(Mn)}$`,
+          `As a check, the trace is $${Mn[0][0] + Mn[1][1]}$, which equals $${p(l1)}^${n} + ${p(l2)}^${n} = ${l1 ** n + l2 ** n}$.`] };
       }
     } },
     comm2: { lesson: "math-02", name: "Commutator [A, B]", make() {
       const A = [[R(-3, 4), R(-3, 4)], [R(-3, 4), R(-3, 4)]], B = [[R(-3, 4), R(-3, 4)], [R(-3, 4), R(-3, 4)]];
       const AB = mm(A, B), BA = mm(B, A), K = AB.map((r, i) => r.map((x, j) => x - BA[i][j]));
       const zero = K.flat().every((x) => x === 0);
-      return { prompt: `Find $[A, B]$ for $A = ${pm(A)}$ and $B = ${pm(B)}$. Do they commute?`, steps: [
-        `$AB = ${pm(AB)}$`, `$BA = ${pm(BA)}$`,
-        `$[A, B] = AB - BA = ${pm(K)}$`,
-        zero ? `It's zero, so <b>they commute</b> (and share eigenvectors).` : `Not zero, so they <b>don't commute</b>.`,
-        `Check: trace $= ${K[0][0]} + ${p(K[1][1])} = 0$ ✓ <span class="why">every commutator has trace 0</span>`] };
+      return { prompt: `Find the commutator $[A, B]$ of the matrices $A = ${pm(A)}$ and $B = ${pm(B)}$, and state whether they commute.`, steps: [
+        `The product $AB$ is $${pm(AB)}$.`, `The product $BA$ is $${pm(BA)}$.`,
+        `The commutator is $[A, B] = AB - BA = ${pm(K)}$.`,
+        zero ? `It is zero, so the matrices <b>commute</b> and share a set of eigenvectors.` : `It is not zero, so the matrices <b>do not commute</b>.`,
+        `As a check, the trace is $${K[0][0]} + ${p(K[1][1])} = 0$, as it must be for every commutator.`] };
     } },
     herm2: { lesson: "math-02", name: "Hermitian? Find A†", make() {
       const kind = pick(["herm", "herm", "anti", "none"]);
@@ -248,11 +248,11 @@
       const Ad = [[C.conj(A[0][0]), C.conj(A[1][0])], [C.conj(A[0][1]), C.conj(A[1][1])]];
       const isH = A.every((r, i) => r.every((x, j) => C.eq(x, Ad[i][j])));
       const isA = A.every((r, i) => r.every((x, j) => C.eq(x, C.neg(Ad[i][j]))));
-      const verdict = isH ? `$A^\\dagger = A$: <b>Hermitian</b> ✓` : isA ? `$A^\\dagger = -A$: <b>anti-Hermitian</b> (so $iA$ is Hermitian)` : `$A^\\dagger$ is neither $A$ nor $-A$: <b>neither</b>`;
-      return { prompt: `$A = ${cpm(A)}$. Find $A^\\dagger$. Is $A$ Hermitian, anti-Hermitian, or neither?`, steps: [
-        `Conjugate every entry: $${cpm(A.map((r) => r.map(C.conj)))}$`,
-        `Transpose: $A^\\dagger = ${cpm(Ad)}$`,
-        `Quick test: diagonal ${[A[0][0], A[1][1]].every((x) => !x[1]) ? "is real" : "is not all real"}; lower entry $${C.f(A[1][0])}$ vs conjugate of upper, $${C.f(C.conj(A[0][1]))}$`,
+      const verdict = isH ? `Since $A^\\dagger = A$, the matrix is <b>Hermitian</b>.` : isA ? `Since $A^\\dagger = -A$, the matrix is <b>anti-Hermitian</b>, so $iA$ is Hermitian.` : `Since $A^\\dagger$ equals neither $A$ nor $-A$, the matrix is <b>neither</b> Hermitian nor anti-Hermitian.`;
+      return { prompt: `For the matrix $A = ${cpm(A)}$, find $A^\\dagger$, and state whether $A$ is Hermitian, anti-Hermitian or neither.`, steps: [
+        `Conjugating every entry gives $${cpm(A.map((r) => r.map(C.conj)))}$.`,
+        `Transposing gives $A^\\dagger = ${cpm(Ad)}$.`,
+        `By the quick test, the diagonal ${[A[0][0], A[1][1]].every((x) => !x[1]) ? "is real" : "is not entirely real"}, and the lower entry $${C.f(A[1][0])}$ is to be compared with the conjugate of the upper entry, $${C.f(C.conj(A[0][1]))}$.`,
         verdict] };
     } },
     pauli: { lesson: "math-02", name: "Pauli algebra", make() {
@@ -260,17 +260,17 @@
       const a = pick(ks), b = pick(ks), comm = Math.random() < 0.4;
       const third = ks.find((k) => k !== a && k !== b);
       let ans, why;
-      if (a === b) { ans = comm ? "0" : "I"; why = comm ? "Any matrix commutes with itself" : `$\\sigma_${a}^2 = I$`; }
+      if (a === b) { ans = comm ? "0" : "I"; why = comm ? "Every matrix commutes with itself." : `Each Pauli matrix squares to the identity: $\\sigma_${a}^2 = I$.`; }
       else {
         const s = cyc[a] === b ? 1 : -1; // σaσb = s·i·σ_third
-        if (comm) { ans = `${s > 0 ? "" : "-"}2i\\sigma_${third}`; why = `$\\sigma_${a}\\sigma_${b} = ${s > 0 ? "" : "-"}i\\sigma_${third}$ and $\\sigma_${b}\\sigma_${a} = ${s > 0 ? "-" : ""}i\\sigma_${third}$; subtract`; }
-        else { ans = `${s > 0 ? "" : "-"}i\\sigma_${third}`; why = s > 0 ? `${a}→${b} is in cyclic order (x→y→z→x), so $+i$` : `${a}→${b} is against the cyclic order, so the sign flips to $-i$`; }
+        if (comm) { ans = `${s > 0 ? "" : "-"}2i\\sigma_${third}`; why = `By the rules, $\\sigma_${a}\\sigma_${b} = ${s > 0 ? "" : "-"}i\\sigma_${third}$ and $\\sigma_${b}\\sigma_${a} = ${s > 0 ? "-" : ""}i\\sigma_${third}$; subtracting gives the commutator.`; }
+        else { ans = `${s > 0 ? "" : "-"}i\\sigma_${third}`; why = s > 0 ? `The order ${a}→${b} follows the cyclic order x→y→z→x, so the coefficient is $+i$.` : `The order ${a}→${b} is against the cyclic order, so the sign changes and the coefficient is $-i$.`; }
       }
       const prod = (X, Y) => X.map((r) => Y[0].map((_, j) => r.reduce((acc, x, k) => { const y = Y[k][j]; return [acc[0] + x[0] * y[0] - x[1] * y[1], acc[1] + x[0] * y[1] + x[1] * y[0]]; }, [0, 0])));
       const P1 = prod(PAULI[a], PAULI[b]);
       const steps = [why, `Answer: $${comm ? `[\\sigma_${a}, \\sigma_${b}]` : `\\sigma_${a}\\sigma_${b}`} = ${ans}$`];
-      if (!comm) steps.push(`Check by multiplying: $\\sigma_${a}\\sigma_${b} = ${cpm(P1)}$`);
-      return { prompt: `Using the Pauli rules (no multiplying first), find $${comm ? `[\\sigma_${a}, \\sigma_${b}]` : `\\sigma_${a}\\sigma_${b}`}$.`, steps };
+      if (!comm) steps.push(`As a check, multiplying the matrices gives $\\sigma_${a}\\sigma_${b} = ${cpm(P1)}$.`);
+      return { prompt: `Using the rules of Pauli-matrix algebra, without multiplying the matrices out, find $${comm ? `[\\sigma_${a}, \\sigma_${b}]` : `\\sigma_${a}\\sigma_${b}`}$.`, steps };
     } },
   });
 
