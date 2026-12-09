@@ -2,6 +2,10 @@
 study-hub/library/*.pdf
 study-hub/library/pages/
 
+# Any PDF or archive anywhere (books, papers, backups): never publish
+*.pdf
+*.zip
+
 # Official exam papers (free to download, but not ours to republish)
 jee-papers/
 
