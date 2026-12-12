@@ -2130,6 +2130,63 @@
     } },
   });
 
+  Object.assign(GEN, {
+    nrange: { lesson: "np-02", name: "Range of a force from the mass of the exchanged particle", make() {
+      const m = pick([100, 140, 200, 250, 280, 400, 500, 780]);
+      const R = 197.3 / m;
+      return { prompt: `A force between two nucleons is transmitted by the exchange of a meson of rest energy $${m}\\ \\text{MeV}$. Estimate the range of the force. (Take $\\hbar c = 197.3\\ \\text{MeV fm}$.)`, steps: [
+        `A virtual particle of mass $m_x$ can exist for a time $\\Delta t \\approx \\dfrac{\\hbar}{m_xc^2}$.`,
+        `In this time it travels at most $R = c\\,\\Delta t = \\dfrac{\\hbar c}{m_xc^2}$.`,
+        `$R = \\dfrac{197.3}{${m}} = ${sig(R)}$ fm.`,
+        `Answer: $R \\approx ${sig(R)}$ fm`] };
+    } },
+    ndecay: { lesson: "np-02", name: "Decay constant k₂ and decay length of a loosely bound two-nucleon state", make() {
+      const B = pick([0.5, 1.0, 1.5, 2.0, 2.224, 3.0, 4.0]);
+      const m = 938.9, hc = 197.3, mB = m * B, s = Math.sqrt(mB), k = s / hc;
+      return { prompt: `Two nucleons, each with rest energy $938.9\\ \\text{MeV}$, form a bound $s$-state with binding energy $B = ${B}\\ \\text{MeV}$. Outside the potential the radial function falls as $u(r) \\propto e^{-k_2r}$ with $k_2 = \\sqrt{2\\mu B}/\\hbar$. Find $k_2$ and the decay length $1/k_2$. (Take $\\hbar c = 197.3\\ \\text{MeV fm}$.)`, steps: [
+        `The reduced mass is $\\mu = m/2$, so $2\\mu = m$ and $k_2 = \\sqrt{mc^2\\,B}/\\hbar c$.`,
+        `$mc^2B = 938.9\\cdot${B} = ${sig(mB)}\\ \\text{MeV}^2$.`,
+        `$\\sqrt{${sig(mB)}} = ${sig(s)}$ MeV.`,
+        `$k_2 = \\dfrac{${sig(s)}}{197.3} = ${sig(k)}\\ \\text{fm}^{-1}$.`,
+        `$\\dfrac1{k_2} = ${sig(1 / k)}$ fm.`,
+        `Answer: $k_2 = ${sig(k)}\\ \\text{fm}^{-1}$, $\\ 1/k_2 = ${sig(1 / k)}$ fm`] };
+    } },
+    ndfrac: { lesson: "np-02", name: "d-state admixture from the magnetic moment", make() {
+      const mus = 0.8798, mud = 0.3101;
+      const mu = pick([0.8300, 0.8400, 0.8450, 0.8500, 0.8550, 0.8574, 0.8600, 0.8650]);
+      const x = (mus - mu) / (mus - mud);
+      return { prompt: `The magnetic moment of a pure $^3S_1$ state of the neutron–proton system is $0.8798\\ \\mu_N$ and that of a pure $^3D_1$ state is $0.3101\\ \\mu_N$. The measured moment of a nuclear ground state with $J = 1$ and even parity is $${mu.toFixed(4)}\\ \\mu_N$. Assuming that the state is a mixture of $^3S_1$ and $^3D_1$ only, find the percentage of the $d$-state.`, steps: [
+        `The mixture has $\\mu = (1 - a_d^2)\\cdot0.8798 + a_d^2\\cdot0.3101$.`,
+        `Solving: $a_d^2 = \\dfrac{0.8798 - \\mu}{0.8798 - 0.3101}$.`,
+        `$0.8798 - ${mu.toFixed(4)} = ${(mus - mu).toFixed(4)}$ and $0.8798 - 0.3101 = 0.5697$.`,
+        `$a_d^2 = \\dfrac{${(mus - mu).toFixed(4)}}{0.5697} = ${x.toFixed(4)}$.`,
+        `Answer: the $d$-state is $${(x * 100).toFixed(1)}\\%$ and the $s$-state is $${(100 - x * 100).toFixed(1)}\\%$`] };
+    } },
+    nstate: { lesson: "np-02", name: "Allowed J and parity for a two-nucleon state (S, ℓ)", make() {
+      const S = pick([0, 1]), L = pick([0, 1, 2, 3]), Ls = "SPDF"[L];
+      const js = []; for (let j = Math.abs(L - S); j <= L + S; j++) js.push(j);
+      const par = L % 2 === 0 ? "even" : "odd";
+      const dts = js.includes(1) && L % 2 === 0;
+      return { prompt: `A neutron–proton pair has total spin $S = ${S}$ and orbital angular momentum $\\ell = ${L}$. Find the possible values of the total angular momentum $J$, the parity of the state, and the spectroscopic symbols $^{2S+1}L_J$. State whether any of these states could be the ground state of the deuteron ($J = 1$, even parity).`, steps: [
+        `$J$ runs from $|\\ell - S|$ to $\\ell + S$: from $|${L} - ${S}| = ${Math.abs(L - S)}$ to $${L} + ${S} = ${L + S}$.`,
+        `Possible $J$: $${js.join(",\\ ")}$.`,
+        `Parity $= (-1)^\\ell = (-1)^{${L}} = ${L % 2 === 0 ? "+1" : "-1"}$ (${par}).`,
+        `The symbols are ${js.map(j => `$^{${2 * S + 1}}${Ls}_{${j}}$`).join(", ")}.`,
+        dts ? `The state with $J = 1$ has even parity, so it can describe the deuteron (it is the $^${2 * S + 1}${Ls}_1$ state).` : (L % 2 === 1 ? `The parity is odd, so none of these states can be the deuteron.` : `No state has $J = 1$ with this $S$ and $\\ell$, so none can be the deuteron.`),
+        `Answer: $J = ${js.join(",\\ ")}$, parity ${par}${dts ? ", the $J = 1$ state is allowed" : ", none is the deuteron"}`] };
+    } },
+    nvmin: { lesson: "np-02", name: "Minimum depth of a square well to bind two nucleons", make() {
+      const R = pick([1.2, 1.4, 1.6, 1.8, 2.0, 2.1, 2.4, 2.5]);
+      const C = Math.PI ** 2 * 197.3 ** 2 / (4 * 938.9), V = C / (R * R);
+      return { prompt: `Two nucleons, each with rest energy $938.9\\ \\text{MeV}$, interact through a three-dimensional square well of radius $R = ${R}\\ \\text{fm}$. Find the minimum depth $V_0$ for which a bound $s$-state exists. (Take $\\hbar c = 197.3\\ \\text{MeV fm}$.)`, steps: [
+        `At threshold $E \\to 0$ and $k_1R = \\dfrac\\pi2$, with $k_1^2 = \\dfrac{2\\mu V_0}{\\hbar^2} = \\dfrac{mV_0}{\\hbar^2}$ (since $\\mu = m/2$).`,
+        `So $V_0R^2 = \\dfrac{\\pi^2(\\hbar c)^2}{4mc^2} = \\dfrac{9.870\\cdot38927}{4\\cdot938.9} = ${sig(C)}\\ \\text{MeV fm}^2$.`,
+        `$R^2 = ${R}^2 = ${sig(R * R)}\\ \\text{fm}^2$.`,
+        `$V_{0,\\min} = \\dfrac{${sig(C)}}{${sig(R * R)}} = ${sig(V)}$ MeV.`,
+        `Answer: $V_0 \\gt ${sig(V)}$ MeV`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

@@ -42,10 +42,11 @@
   <a href="#th-laws">5.01 · Laws of thermodynamics</a>
   <a href="#th-pot">5.02 · Thermodynamic potentials</a>
   <a href="#np-prop">9.01 · Nuclear properties</a>
+  <a href="#np-deut">9.02 · Nuclear force &amp; deuteron</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials), 9.01 (nuclear properties).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials), 9.01 (nuclear properties), 9.02 (nuclear force and the deuteron).</p>
 
   <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
   <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
@@ -316,6 +317,20 @@
     <tr><td>Pairing</td><td>$\delta = +a_pA^{-3/4}$ (even $Z$, even $N$); $-a_pA^{-3/4}$ (odd, odd); $0$ (odd $A$)</td></tr>
     <tr><td>Most stable isobar</td><td>$Z_{\min} = \dfrac{A/2}{1 + a_cA^{2/3}/(4a_{\text{sym}})}$ from $\frac{\partial B}{\partial Z} = 0$; below $A/2$, so heavy nuclei are neutron-rich</td></tr>
     <tr><td>Direction of decay</td><td>At fixed $A$: $Z \lt Z_{\min} \Rightarrow \beta^-$; $Z \gt Z_{\min} \Rightarrow \beta^+$ or electron capture</td></tr>
+  </table>
+
+  <h2 id="np-deut">9.02 · The nucleon–nucleon force &amp; the deuteron</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Deuteron facts</td><td>$B = 2.224$ MeV ($1.11$ per nucleon); no bound excited state; $J^P = 1^+$; $T = 0$; $\mu = 0.857\ \mu_N$; $Q = +0.00288$ b ($1\ \text{b} = 100\ \text{fm}^2$)</td></tr>
+    <tr><td>Square well ($\ell = 0$)</td><td>$V = -V_0$ ($r \lt R$), $0$ ($r \gt R$); $\psi = u/r$, reduced mass $m/2$. Inside $u = A\sin k_1r$, $k_1 = \sqrt{m(V_0 - B)}/\hbar$; outside $u = Ce^{-k_2r}$, $k_2 = \sqrt{mB}/\hbar$</td></tr>
+    <tr><td>Matching</td><td>$k_1\cot k_1R = -k_2$; $k_2 = 0.232\ \text{fm}^{-1}$ ($1/k_2 = 4.32$ fm); $R = 2.1$ fm gives $V_0 \approx 34$ MeV</td></tr>
+    <tr><td>Bound-state condition</td><td>$V_0R^2 > \dfrac{\pi^2\hbar^2}{4m} \approx 102\ \text{MeV fm}^2$</td></tr>
+    <tr><td>Allowed states</td><td>$J = |\ell - S|, \dots, \ell + S$; parity $(-1)^\ell$; deuteron $^3S_1$ (96%) + $^3D_1$ (4%)</td></tr>
+    <tr><td>Magnetic moment</td><td>$\mu(^3S_1) = \frac12(g_p + g_n)\mu_N = 0.880\ \mu_N$, $\ \mu(^3D_1) = \frac14(3 - g_p - g_n)\mu_N = 0.310\ \mu_N$; $\ \mu = a_s^2\mu(^3S_1) + a_d^2\mu(^3D_1)$</td></tr>
+    <tr><td>Spin term</td><td>$\langle\mathbf s_1\cdot\mathbf s_2\rangle = +\frac14\hbar^2$ (triplet), $-\frac34\hbar^2$ (singlet); no bound singlet, so no di-proton or di-neutron</td></tr>
+    <tr><td>Range of a force</td><td>$R = \dfrac{\hbar}{m_xc} = \dfrac{197.3\ \text{MeV fm}}{m_xc^2}$; $\pi$ ($139.6$ MeV): $1.41$ fm; $\omega$ ($783$ MeV): $0.25$ fm</td></tr>
+    <tr><td>Yukawa potential</td><td>$V(r) \propto -\dfrac{e^{-r/R}}{r}$, from $(\nabla^2 - 1/R^2)\phi = 0$; Coulomb when $m_x \to 0$</td></tr>
   </table>
 </main>
 </div>

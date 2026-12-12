@@ -56,7 +56,7 @@ window.LESSONS = [
   { id: "cmp-07", module: 8, n: "07", title: "Magnetism", file: "condensed-matter/07-magnetism.html" },
   { id: "cmp-08", module: 8, n: "08", title: "Superconductivity", file: "condensed-matter/08-superconductivity.html" },
   { id: "np-01", module: 9, n: "01", title: "Nuclear properties: size, mass & binding energy", file: "nuclear-particle/01-nuclear-properties.html", ready: true },
-  { id: "np-02", module: 9, n: "02", title: "The nucleon–nucleon force & the deuteron", file: "nuclear-particle/02-deuteron.html" },
+  { id: "np-02", module: 9, n: "02", title: "The nucleon–nucleon force & the deuteron", file: "nuclear-particle/02-deuteron.html", ready: true },
   { id: "np-03", module: 9, n: "03", title: "Nuclear models: Fermi gas, shell model & collective motion", file: "nuclear-particle/03-nuclear-models.html" },
   { id: "np-04", module: 9, n: "04", title: "Radioactive decay: the decay law & decay chains", file: "nuclear-particle/04-decay-law.html" },
   { id: "np-05", module: 9, n: "05", title: "Alpha, beta & gamma decay", file: "nuclear-particle/05-alpha-beta-gamma.html" },

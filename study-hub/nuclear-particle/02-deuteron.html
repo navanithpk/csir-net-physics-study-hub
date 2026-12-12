@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · The nucleon–nucleon force &amp; the deuteron · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="np-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>The nucleon–nucleon force &amp; the deuteron</h1>
+  <p class="meta">Module 9 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>The nucleus that almost does not exist</h2>
+    <p>Two protons do not form a stable pair. Neither do two neutrons. Yet one proton and one neutron do: the deuteron.</p>
+    <p>It is bound by only 2.2 MeV, about a quarter of the usual 8 MeV per nucleon. It has no excited states at all. Add the tiniest bit of energy and it falls apart.</p>
+    <p>If the nuclear force were slightly weaker, the deuteron would not exist. Then the first step of the fusion chain in the Sun would be closed, and there would be no sunlight and no us.</p>
+    <div class="idea">The deuteron is to nuclear physics what the hydrogen atom is to atomic physics: the simplest bound system, on which we test every idea about the force. From its spin, parity, magnetic moment and quadrupole moment we can read off what the nuclear force must look like.</div>
+    <p>This lesson builds on lesson 9.01 (binding energy) and on the 3D square-well problem from Module 4. Nuclear-force ideas such as isospin return in lessons 9.07 and 9.08.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) What is the reduced mass of two particles each of mass $m$? <br>
+      (2) For a particle of mass $\mu$ in a 3D spherical well, with $\psi(r) = u(r)/r$ and $\ell = 0$, which equation does $u(r)$ satisfy? <br>
+      (3) What is the parity of a state with orbital angular momentum $\ell$? <br>
+      (4) Two electrons (spin-½) combine. What total spin values are possible, and what is the degeneracy $2S + 1$ of each? <br>
+      (5) State the energy–time uncertainty relation.
+      <div class="walk">
+        <div class="ln">(1) $\mu = \dfrac{m\cdot m}{m + m} = \dfrac m2$.</div>
+        <div class="ln">(2) $-\dfrac{\hbar^2}{2\mu}\dfrac{d^2u}{dr^2} + V(r)\,u = E\,u$, with $u(0) = 0$. It has the form of the 1D Schrödinger equation.</div>
+        <div class="ln">(3) Parity $= (-1)^\ell$: even for $\ell = 0, 2$ and odd for $\ell = 1$.</div>
+        <div class="ln">(4) $S = 1$ (triplet, $2S + 1 = 3$) and $S = 0$ (singlet, $2S + 1 = 1$).</div>
+        <div class="ln">(5) $\Delta E\,\Delta t \gtrsim \hbar$.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: reduced mass $\mu = m/2$ for two equal masses; $u(r) = r\psi$ obeys the 1D equation; parity $(-1)^\ell$; two spin-½ particles give $S = 1$ (triplet, 3 states) or $S = 0$ (singlet, 1 state).</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Properties of the nuclear force">
+    <h2>Step 3 · What we already know about the nuclear force</h2>
+    <div class="idea">Before any calculation, the facts of nuclear structure tell us seven things about the force between two nucleons. <br>1. It is attractive and stronger than the Coulomb force at short distance. <br>2. It is negligible beyond a few fm (short range). <br>3. Electrons do not feel it. <br>4. It is nearly the same for $nn$, $pp$ and $np$: <b>charge independence</b>. <br>5. It depends on whether the spins are parallel or antiparallel. <br>6. It becomes repulsive at very short distance (a "core"). <br>7. It contains a non-central <b>tensor</b> term.</div>
+    <div class="example"><span class="tagline">Worked example: why does short range follow from the binding energy of nuclei?</span>
+      <div class="walk">
+        <div class="ln">From lesson 9.01, $B \propto A$ (not $A^2$).</div>
+        <div class="ln">So each nucleon attracts only its few nearest neighbours. The force <b>saturates</b>.</div>
+        <div class="ln">The typical spacing of nucleons is the cube root of the volume per nucleon, $(1/0.14\ \text{fm}^{-3})^{1/3} = 7.14^{1/3} = 1.93$ fm.</div>
+        <div class="ln">A force that reaches only the nearest neighbours therefore has a range of 1–2 fm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Nuclear density is $0.14$ nucleons per fm³. Find the volume per nucleon, and the radius $r_0$ of a sphere with that volume.
+      <div class="walk">
+        <div class="ln">Volume per nucleon: $\dfrac{1}{0.14} = 7.14\ \text{fm}^3$.</div>
+        <div class="ln">$\tfrac43\pi r_0^3 = 7.14$, so $r_0^3 = \dfrac{7.14}{4.189} = 1.705\ \text{fm}^3$.</div>
+        <div class="ln">$r_0 = 1.705^{1/3} = 1.19$ fm. This is the $R_0 = 1.2$ fm of lesson 9.01 ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Nuclear force: attractive, short-range (1–2 fm), saturating, nearly charge independent, spin dependent, repulsive at very short distance, and with a tensor part.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Binding of the deuteron">
+    <h2>Step 4 · The deuteron: a weakly bound pair</h2>
+    <div class="idea">The deuteron is one proton and one neutron. Its binding energy is $$B = \left[m({}^1\text{H}) + m_n - m({}^2\text{H})\right]c^2 = 2.2246\ \text{MeV}.$$ This is only $B/A = 1.11$ MeV per nucleon. The deuteron has <b>no bound excited state</b>: the next level up is an unbound $p + n$ pair. The minimum photon energy that breaks it (photodisintegration, $\gamma + {}^2\text{H} \to p + n$) is therefore just above $B$.</div>
+    <div class="example"><span class="tagline">Worked example: find $B$ from $m({}^2\text{H}) = 2.014102$ u (as in lesson 9.01)</span>
+      <div class="walk">
+        <div class="ln">$m({}^1\text{H}) + m_n = 1.007825 + 1.008665 = 2.016490$ u.</div>
+        <div class="ln">$\Delta m = 2.016490 - 2.014102 = 0.002388$ u.</div>
+        <div class="ln">$B = 0.002388\cdot931.5 = 2.224$ MeV.</div>
+        <div class="ln">$B/A = 1.11$ MeV, compared with $8$ MeV for a typical nucleus: very loosely bound.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A deuteron at rest is broken by a photon. Take $B = 2.224$ MeV and $Mc^2 = 1875.6$ MeV for the deuteron. At threshold the neutron and proton move together with the momentum of the photon. Find the threshold photon energy, including the recoil, to four significant figures.
+      <div class="hint">Photon momentum is $E_\gamma/c$. The final pair (total mass very nearly $M$) carries this momentum, with kinetic energy $p^2/2M$ taken from the photon.</div>
+      <div class="walk">
+        <div class="ln">Energy conservation: $E_\gamma = B + \dfrac{p^2c^2}{2Mc^2}$, with $pc = E_\gamma$.</div>
+        <div class="ln">Recoil $\approx \dfrac{B^2}{2Mc^2} = \dfrac{2.224^2}{2\cdot1875.6} = \dfrac{4.946}{3751.2} = 0.001319$ MeV $= 1.32$ keV.</div>
+        <div class="ln">$E_\gamma \approx 2.224 + 0.0013 = 2.2253$ MeV, so $2.225$ MeV.</div>
+        <div class="ln">The recoil correction is small but real.</div>
+      </div>
+    </div>
+    <div class="remember">Deuteron: $B = 2.224$ MeV ($1.11$ MeV per nucleon), no bound excited states. The photodisintegration threshold is $B + B^2/2Mc^2 \approx 2.225$ MeV, just above $B$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The square-well model">
+    <h2>Step 5 · A square well for the deuteron</h2>
+    <div class="idea">Model the force by a spherical square well of radius $R$ and depth $V_0$, acting on the relative coordinate $r$: $$V(r) = -V_0\ (r \lt R),\qquad V(r) = 0\ (r \gt R).$$ Take $\ell = 0$ and put $\psi = u(r)/r$. The reduced mass is $\mu = m/2$ (with $mc^2 \approx 938.9$ MeV), so the equation is $-\dfrac{\hbar^2}{m}u'' + Vu = Eu$ with $E = -B$. <br>• Inside: $u = A\sin k_1r$, with $k_1 = \sqrt{m(V_0 - B)}/\hbar$. <br>• Outside: $u = Ce^{-k_2r}$, with $k_2 = \sqrt{mB}/\hbar$.</div>
+    <div class="example"><span class="tagline">Worked example: find $k_2$ and the decay length $1/k_2$ for $B = 2.224$ MeV ($mc^2 = 938.9$ MeV, $\hbar c = 197.3$ MeV fm)</span>
+      <div class="walk">
+        <div class="ln">$mc^2B = 938.9\cdot2.224 = 2088.1\ \text{MeV}^2$.</div>
+        <div class="ln">$\sqrt{2088.1} = 45.70$ MeV.</div>
+        <div class="ln">$k_2 = \dfrac{45.70}{197.3} = 0.2316\ \text{fm}^{-1}$.</div>
+        <div class="ln">$\dfrac{1}{k_2} = 4.32$ fm. This is about twice the well radius, $R \approx 2.1$ fm: the deuteron is a large, fluffy object, mostly outside the well.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A hypothetical bound two-nucleon system has binding energy $0.50$ MeV. Using the same constants, find $k_2$ and $1/k_2$.
+      <div class="walk">
+        <div class="ln">$mc^2B = 938.9\cdot0.50 = 469.45\ \text{MeV}^2$.</div>
+        <div class="ln">$\sqrt{469.45} = 21.67$ MeV.</div>
+        <div class="ln">$k_2 = \dfrac{21.67}{197.3} = 0.1098\ \text{fm}^{-1}$, and $\dfrac1{k_2} = 9.11$ fm.</div>
+        <div class="ln">Weaker binding gives a longer tail: the smaller $B$, the larger the system.</div>
+      </div>
+    </div>
+    <div class="remember">Square well, $\ell = 0$: inside $u = A\sin k_1r$ with $k_1 = \sqrt{m(V_0 - B)}/\hbar$; outside $u = Ce^{-k_2r}$ with $k_2 = \sqrt{mB}/\hbar$ ($\mu = m/2$). For the deuteron $k_2 = 0.232\ \text{fm}^{-1}$, $1/k_2 = 4.32$ fm.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Matching and the depth of the well">
+    <h2>Step 6 · Matching at $r = R$ gives the well depth</h2>
+    <div class="idea">Both $u$ and $u'$ must be continuous at $r = R$. Dividing the two conditions: $$k_1\cot k_1R = -k_2.$$ This transcendental equation fixes $V_0$ once $R$ is chosen. Since the right side is small and negative, $k_1R$ must be a little more than $\pi/2$: the sine has just passed its peak when it joins the decaying exponential. For the measured size $R = 2.1$ fm the result is $V_0 \approx 34$ MeV.</div>
+    <div class="example"><span class="tagline">Worked example: test trial depths $V_0 = 33$ MeV and $V_0 = 34$ MeV for $R = 2.1$ fm (target: $k_1\cot k_1R = -0.2316$ fm⁻¹)</span>
+      <div class="walk">
+        <div class="ln">$V_0 = 34$: $k_1^2 = \dfrac{938.9\cdot(34 - 2.224)}{197.3^2} = \dfrac{29834.7}{38927.3} = 0.7664$, so $k_1 = 0.8755\ \text{fm}^{-1}$.</div>
+        <div class="ln">$k_1R = 0.8755\cdot2.1 = 1.838$ rad $= 105.3°$, and $\cot k_1R = -0.2742$.</div>
+        <div class="ln">$k_1\cot k_1R = 0.8755\cdot(-0.2742) = -0.2401$. This is too negative (target $-0.2316$).</div>
+        <div class="ln">$V_0 = 33$: $k_1 = 0.8616$, $k_1R = 1.809$ rad $= 103.7°$, $\cot = -0.2431$, giving $-0.2095$: not negative enough.</div>
+        <div class="ln">The target lies between, close to $V_0 = 33.7$ MeV (which gives $-0.2308$). Krane quotes "about 35 MeV".</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Take a larger radius $R = 2.3$ fm and test $V_0 = 29$ MeV. Find $k_1$, $k_1R$ in radians and degrees, $\cot k_1R$ and $k_1\cot k_1R$, and compare with $-0.2316$.
+      <div class="hint">$\cot\theta = -\tan(\theta - 90°)$ for $\theta$ just above $90°$.</div>
+      <div class="walk">
+        <div class="ln">$k_1^2 = \dfrac{938.9\cdot(29 - 2.224)}{38927.3} = \dfrac{25140.4}{38927.3} = 0.6458$, so $k_1 = 0.8036$ fm⁻¹.</div>
+        <div class="ln">$k_1R = 0.8036\cdot2.3 = 1.848$ rad $= 105.9°$.</div>
+        <div class="ln">$\cot(105.9°) = -\tan(15.9°) = -0.2849$.</div>
+        <div class="ln">$k_1\cot k_1R = 0.8036\cdot(-0.2849) = -0.2290$, close to $-0.2316$ ✓. A larger well needs a shallower depth: $V_0 \approx 29$ MeV for $R = 2.3$ fm.</div>
+      </div>
+    </div>
+    <div class="remember">Matching $u$ and $u'$ at $R$: $k_1\cot k_1R = -k_2$, so $k_1R$ is slightly above $\pi/2$. For $R = 2.1$ fm: $V_0 \approx 34$ MeV; a larger $R$ needs a smaller $V_0$ (roughly $V_0R^2 \approx$ constant).</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The minimum well depth">
+    <h2>Step 7 · How weak can the force be before the deuteron is lost?</h2>
+    <div class="idea">A bound state needs the sine to "turn over" inside the well. At the threshold of binding, $E \to 0$ and $k_1R = \pi/2$, with $k_1^2 = mV_0/\hbar^2$. Hence $$V_0R^2 > \frac{\pi^2\hbar^2}{4m}.$$ The numerical value is $\dfrac{\pi^2(\hbar c)^2}{4mc^2} = \dfrac{9.870\cdot38927}{4\cdot938.9} = 102.3\ \text{MeV fm}^2$. A slightly weaker force would leave no bound deuteron.</div>
+    <div class="example"><span class="tagline">Worked example: minimum depth for $R = 2.1$ fm</span>
+      <div class="walk">
+        <div class="ln">$V_{0,\min} = \dfrac{102.3}{R^2} = \dfrac{102.3}{4.41}$.</div>
+        <div class="ln">$V_{0,\min} = 23.2$ MeV.</div>
+        <div class="ln">The actual depth ($\approx 34$ MeV) is only about 1.5 times this: the deuteron sits near the edge of existence.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the minimum depth of a square well of radius $1.4$ fm that can hold a bound state of two nucleons. Use $V_0R^2 > 102.3\ \text{MeV fm}^2$.
+      <div class="walk">
+        <div class="ln">$R^2 = 1.4^2 = 1.96\ \text{fm}^2$.</div>
+        <div class="ln">$V_{0,\min} = \dfrac{102.3}{1.96} = 52.2$ MeV.</div>
+        <div class="ln">A smaller well must be deeper: only the product $V_0R^2$ matters.</div>
+      </div>
+    </div>
+    <div class="remember">Threshold for a bound $s$-state in a 3D square well: $V_0R^2 > \pi^2\hbar^2/4m$ ($= 102$ MeV fm² for two nucleons). The deuteron is barely bound.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Spin and parity">
+    <h2>Step 8 · The spin and parity of the deuteron</h2>
+    <div class="idea">The deuteron's total angular momentum is $I = s_n + s_p + \ell$. The measured value is $I = 1$ and the parity is even. Four combinations give $I = 1$: <br>(a) spins parallel ($S = 1$), $\ell = 0$; <br>(b) spins antiparallel ($S = 0$), $\ell = 1$; <br>(c) spins parallel, $\ell = 1$; <br>(d) spins parallel, $\ell = 2$. <br>Parity $(-1)^\ell$ even removes (b) and (c). The deuteron is mostly $\ell = 0$, with $S = 1$: the $^3S_1$ state. A small $^3D_1$ part is allowed too. (Notation: $^{2S+1}L_J$.)</div>
+    <div class="example"><span class="tagline">Worked example: list the possible $J$ for $S = 1$, $\ell = 1$, and the parity</span>
+      <div class="walk">
+        <div class="ln">$J$ runs from $|\ell - S|$ to $\ell + S$: $0, 1, 2$.</div>
+        <div class="ln">Parity $= (-1)^1 = -1$ (odd).</div>
+        <div class="ln">States: $^3P_0$, $^3P_1$, $^3P_2$. They are odd parity, so none can be the deuteron (even parity).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      List the possible $J$ and the parity for $S = 1$, $\ell = 2$. Which of them can be the deuteron ground state ($J = 1$, even parity)?
+      <div class="walk">
+        <div class="ln">$J = |2 - 1|, \dots, 2 + 1 = 1, 2, 3$.</div>
+        <div class="ln">Parity $= (-1)^2 = +1$ (even).</div>
+        <div class="ln">States: $^3D_1$, $^3D_2$, $^3D_3$. Only $^3D_1$ has $J = 1$ and even parity, so it is the admissible $d$-state.</div>
+        <div class="ln">For $\ell = 0$, $S = 1$: $J = 1$ only, so $^3S_1$. The two states $^3S_1$ and $^3D_1$ have the same $J$ and parity, so they can mix.</div>
+      </div>
+    </div>
+    <div class="remember">Deuteron: $J^P = 1^+$. Parity forbids $\ell = 1$; allowed are $^3S_1$ (about 96%) and $^3D_1$ (about 4%). $J$ ranges from $|\ell - S|$ to $\ell + S$; parity is $(-1)^\ell$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Magnetic moment & the d-state">
+    <h2>Step 9 · The magnetic moment and the $d$-state admixture</h2>
+    <div class="idea">For the pure $^3S_1$ state the moment is the sum of the neutron and proton moments, $$\mu = \tfrac12(g_n + g_p)\,\mu_N,\qquad g_p = 5.5857,\ \ g_n = -3.8261.$$ The measured value is $0.8574\ \mu_N$, slightly lower. A $d$-state mixture $\psi = a_s\psi(\ell = 0) + a_d\psi(\ell = 2)$ explains it: $$\mu = a_s^2\,\mu(\ell = 0) + a_d^2\,\mu(\ell = 2),\qquad \mu(\ell = 2) = \tfrac14(3 - g_p - g_n)\,\mu_N.$$</div>
+    <div class="example"><span class="tagline">Worked example: find the $d$-state fraction $a_d^2$</span>
+      <div class="walk">
+        <div class="ln">$\mu(\ell = 0) = \tfrac12(5.5857 - 3.8261) = \tfrac12\cdot1.7596 = 0.8798\ \mu_N$.</div>
+        <div class="ln">$\mu(\ell = 2) = \tfrac14(3 - 5.5857 + 3.8261) = \tfrac14\cdot1.2404 = 0.3101\ \mu_N$.</div>
+        <div class="ln">With $a_s^2 = 1 - a_d^2$: $0.8574 = 0.8798 - a_d^2(0.8798 - 0.3101)$.</div>
+        <div class="ln">$a_d^2 = \dfrac{0.8798 - 0.8574}{0.5697} = \dfrac{0.0224}{0.5697} = 0.039$.</div>
+        <div class="ln">So the deuteron is about 96% $s$-wave and 4% $d$-wave ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Suppose a different measurement gave $\mu = 0.8500\ \mu_N$. Using $\mu(\ell = 0) = 0.8798\ \mu_N$ and $\mu(\ell = 2) = 0.3101\ \mu_N$, find the $d$-state fraction and the $s$-state fraction.
+      <div class="walk">
+        <div class="ln">$a_d^2 = \dfrac{0.8798 - 0.8500}{0.8798 - 0.3101} = \dfrac{0.0298}{0.5697}$.</div>
+        <div class="ln">$a_d^2 = 0.0523 \approx 5.2\%$.</div>
+        <div class="ln">$a_s^2 = 1 - 0.0523 = 0.948 \approx 94.8\%$.</div>
+      </div>
+    </div>
+    <div class="remember">Pure $^3S_1$: $\mu = \tfrac12(g_p + g_n)\mu_N = 0.880\ \mu_N$; measured $0.857\ \mu_N$. Mixing $\mu = a_s^2\cdot0.880 + a_d^2\cdot0.310$ gives $a_d^2 \approx 4\%$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Quadrupole moment & the tensor force">
+    <h2>Step 10 · The quadrupole moment and the tensor force</h2>
+    <div class="idea">A bare neutron and proton have no quadrupole moment, and a pure $\ell = 0$ wave function is spherical. Yet the deuteron has $$Q = +0.00288\ \text{b}\quad (1\ \text{b} = 10^{-28}\ \text{m}^2 = 100\ \text{fm}^2).$$ So the wave function cannot be a pure $s$-state. The $d$-state admixture makes the deuteron slightly elongated (prolate, since $Q \gt 0$). A central force cannot mix $\ell = 0$ and $\ell = 2$. The mixing needs a non-central <b>tensor force</b>, which does not conserve orbital angular momentum.</div>
+    <div class="example"><span class="tagline">Worked example: express $Q$ in fm²</span>
+      <div class="walk">
+        <div class="ln">$1\ \text{b} = 100\ \text{fm}^2$.</div>
+        <div class="ln">$Q = 0.00288\cdot100 = 0.288\ \text{fm}^2$.</div>
+        <div class="ln">Compare with $R^2 \approx 4.4\ \text{fm}^2$: the deformation is small, consistent with a 4% admixture.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For each of the states $^3S_1$ and $^3D_1$ alone, state whether the quadrupole moment would be zero or non-zero, and explain which observation shows that the deuteron wave function contains $\ell = 2$.
+      <div class="walk">
+        <div class="ln">$^3S_1$: spherically symmetric, so $Q = 0$.</div>
+        <div class="ln">$^3D_1$ alone has a (negative) non-zero $Q$; in the mixture the interference term between $s$ and $d$ (proportional to $a_sa_d$) dominates and makes $Q$ positive.</div>
+        <div class="ln">The measured $Q = +0.00288$ b $\ne 0$ proves that $\ell = 2$ is present, and therefore that the force is non-central (tensor).</div>
+      </div>
+    </div>
+    <div class="remember">$Q = +0.00288$ b $= 0.288$ fm² $\ne 0$ means the deuteron is not spherical: $d$-state admixture, caused by the tensor force. $1\ \text{b} = 100$ fm².</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Spin dependence & isospin">
+    <h2>Step 11 · Spin dependence: why there is no di-proton or di-neutron</h2>
+    <div class="idea">The deuteron is a spin <b>triplet</b> ($S = 1$). No bound singlet ($S = 0$) $np$ state exists. So the force is stronger for parallel spins, and a spin-dependent term $\mathbf s_1\cdot\mathbf s_2$ is needed. Its values: $$\langle\mathbf s_1\cdot\mathbf s_2\rangle = \tfrac12\left[S(S+1) - \tfrac34 - \tfrac34\right]\hbar^2 = \begin{cases}+\tfrac14\hbar^2 & (S = 1)\\ -\tfrac34\hbar^2 & (S = 0).\end{cases}$$ For two identical nucleons ($pp$ or $nn$) in an $\ell = 0$ state, Pauli antisymmetry forces $S = 0$. The only state allowed is then the unbound singlet, so there is no di-neutron and no di-proton. (Coulomb repulsion is not the reason for $nn$.) The deuteron is an isospin $T = 0$ state, which allows the triplet.</div>
+    <div class="example"><span class="tagline">Worked example: verify $\langle\mathbf s_1\cdot\mathbf s_2\rangle$ for the triplet and the singlet (in units of $\hbar^2$)</span>
+      <div class="walk">
+        <div class="ln">$\mathbf s_1\cdot\mathbf s_2 = \tfrac12\left[S(S+1) - s_1(s_1+1) - s_2(s_2+1)\right]$ with $s_1 = s_2 = \tfrac12$, so $s(s+1) = \tfrac34$.</div>
+        <div class="ln">Triplet $S = 1$: $\tfrac12\left[2 - \tfrac34 - \tfrac34\right] = \tfrac12\cdot\tfrac12 = +\tfrac14$.</div>
+        <div class="ln">Singlet $S = 0$: $\tfrac12\left[0 - \tfrac34 - \tfrac34\right] = \tfrac12\cdot\left(-\tfrac32\right) = -\tfrac34$.</div>
+        <div class="ln">The two values differ by exactly 1, so a term $V_s\,\mathbf s_1\cdot\mathbf s_2$ shifts singlet and triplet by different amounts.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two neutrons are in a state with $\ell = 0$. Using the generalised Pauli principle (total wave function antisymmetric), determine the allowed total spin $S$. Then state whether the spin states are symmetric or antisymmetric under exchange of the two spins.
+      <div class="walk">
+        <div class="ln">$\ell = 0$: the spatial wave function is symmetric under exchange.</div>
+        <div class="ln">Two neutrons are identical fermions (same isospin), so the total wave function is antisymmetric: spin part antisymmetric.</div>
+        <div class="ln">Triplet states ($S = 1$) are symmetric; the singlet ($S = 0$) is antisymmetric. So $S = 0$.</div>
+        <div class="ln">The singlet $nn$ state is unbound (singlet force too weak), so no di-neutron exists. The same argument applies to $pp$ (ignoring the Coulomb force).</div>
+      </div>
+    </div>
+    <div class="remember">The $np$ force is stronger in the triplet; no bound singlet. $\langle\mathbf s_1\cdot\mathbf s_2\rangle = +\tfrac14\hbar^2$ (triplet), $-\tfrac34\hbar^2$ (singlet). Identical nucleons in $\ell = 0$ must be in the singlet: unbound, so no di-proton or di-neutron. Deuteron: $T = 0$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exchange force & range">
+    <h2>Step 12 · The exchange force and the range of the force</h2>
+    <div class="idea">In field theory, a force is carried by an exchanged particle. A nucleon emits a particle of mass $m_x$ and another absorbs it. The emission violates energy conservation by $\Delta E = m_xc^2$, allowed only for a time $\Delta t \lesssim \hbar/m_xc^2$ (the uncertainty principle). Even at speed $c$ the particle travels at most $$R = c\,\Delta t = \frac{\hbar c}{m_xc^2}.$$ A longer range needs a lighter exchanged particle. The lightest meson, the pion, gives the long-range (1–1.5 fm) part of the force.</div>
+    <div class="example"><span class="tagline">Worked example: the range of the force from the charged pion, $m_\pi c^2 = 139.6$ MeV</span>
+      <div class="walk">
+        <div class="ln">$R = \dfrac{\hbar c}{m_\pi c^2} = \dfrac{197.3\ \text{MeV fm}}{139.6\ \text{MeV}}$.</div>
+        <div class="ln">$R = 1.41$ fm.</div>
+        <div class="ln">This agrees with the observed range of the nucleon force (about 1.4 fm) ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The $\omega$ meson has $mc^2 = 783$ MeV. Find the range of the force it carries. Which part of the nucleon–nucleon interaction does such a short range suggest?
+      <div class="walk">
+        <div class="ln">$R = \dfrac{197.3}{783} = 0.252$ fm.</div>
+        <div class="ln">A range of about 0.25 fm is far shorter than the nucleon size, so it fits the short-range <b>repulsive core</b>.</div>
+        <div class="ln">Check by inverting: for $R = 1$ fm we need $m_xc^2 = 197$ MeV. The pion at 140 MeV is lighter, so it gives a longer range.</div>
+      </div>
+    </div>
+    <div class="remember">Exchange of a particle of mass $m_x$ gives a force of range $R = \hbar/m_xc = 197.3\ \text{MeV fm}/m_xc^2$. Pion ($139.6$ MeV): $1.41$ fm. $\omega$ meson ($783$ MeV): $0.25$ fm (repulsive core).</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="The Yukawa potential">
+    <h2>Step 13 · The Yukawa potential</h2>
+    <div class="idea">For a static source, a massive exchanged particle satisfies $(\nabla^2 - \mu^2)\phi = 0$ with $\mu = m_xc/\hbar = 1/R$. For $r \gt 0$ with spherical symmetry, put $\phi = f(r)/r$. Then $\nabla^2\phi = f''/r$, so $$f'' = \mu^2 f\ \Longrightarrow\ f = e^{-\mu r}\quad\Longrightarrow\quad V(r) \propto -\frac{e^{-r/R}}{r}.$$ This is the Coulomb $1/r$ potential multiplied by a cut-off $e^{-r/R}$. As $m_x \to 0$, $R \to \infty$ and Coulomb's law is recovered: the photon is massless.</div>
+    <div class="example"><span class="tagline">Worked example: by what factor does a Yukawa potential fall between $r = R$ and $r = 2R$?</span>
+      <div class="walk">
+        <div class="ln">$V(R) \propto \dfrac{e^{-1}}{R}$ and $V(2R) \propto \dfrac{e^{-2}}{2R}$.</div>
+        <div class="ln">Ratio: $\dfrac{V(2R)}{V(R)} = \dfrac{e^{-2}/2}{e^{-1}} = \dfrac{e^{-1}}{2} = \dfrac{0.368}{2} = 0.184$.</div>
+        <div class="ln">A Coulomb potential would give only $\dfrac12$: the Yukawa potential dies much faster.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ratio $V(3R)/V(R)$ for the Yukawa potential, and compare it with the ratio for a Coulomb potential.
+      <div class="walk">
+        <div class="ln">$\dfrac{V(3R)}{V(R)} = \dfrac{e^{-3}/3}{e^{-1}} = \dfrac{e^{-2}}{3}$.</div>
+        <div class="ln">$e^{-2} = 0.1353$, so the ratio is $\dfrac{0.1353}{3} = 0.0451$.</div>
+        <div class="ln">Coulomb: $\dfrac{1}{3} = 0.333$. At $3R$ the Yukawa potential has fallen about 7 times more.</div>
+      </div>
+    </div>
+    <div class="remember">Yukawa potential: $V(r) \propto -e^{-r/R}/r$ with $R = \hbar/m_xc$; it solves $(\nabla^2 - 1/R^2)\phi = 0$ and tends to Coulomb for $m_x \to 0$. It falls to $e^{-1}/2 = 0.18$ of $V(R)$ at $2R$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 14 · How the exam asks about this</h2>
+    <div class="idea">Direct questions on the deuteron are rare in CSIR. I searched our copy of the solved papers and found none that targets the deuteron itself. The same ideas appear inside other questions: the range of a force from a meson mass, spin-parity assignments, and the isospin and conservation-law questions of lesson 9.07. The three questions below are <b>my own practice questions</b> in CSIR style, not past papers.</div>
+    <div class="try"><span class="tagline">Practice 1 · Range from the exchanged particle</span>
+      The nuclear force between two nucleons is transmitted by the exchange of a meson of rest energy $140$ MeV. Estimate the range of the force. (Take $\hbar c = 197$ MeV fm.) <br>
+      (A) 0.7 fm &nbsp; (B) 1.4 fm &nbsp; (C) 2.8 fm &nbsp; (D) 14 fm
+      <div class="walk">
+        <div class="ln">$R = \dfrac{\hbar c}{m_xc^2} = \dfrac{197}{140} = 1.41$ fm. The answer is <b>(B)</b>.</div>
+        <div class="ln">Shortcut: $R\ [\text{fm}] = 197/m_xc^2\ [\text{MeV}]$. Option (D) comes from dividing by 14 instead of 140, and (C) from using $2\hbar c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">Practice 2 · Allowed states</span>
+      Which of the following $^{2S+1}L_J$ states can describe the ground state of the deuteron, which has $J = 1$ and even parity? <br>
+      (A) $^1S_0$ &nbsp; (B) $^3S_1$ &nbsp; (C) $^3P_1$ &nbsp; (D) $^1P_1$
+      <div class="walk">
+        <div class="ln">$^1S_0$: $J = 0$. Not allowed.</div>
+        <div class="ln">$^3S_1$: $J = 1$, parity $(-1)^0 = +$. Allowed.</div>
+        <div class="ln">$^3P_1$ and $^1P_1$: $\ell = 1$, odd parity. Not allowed. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">Practice 3 · Minimum well depth</span>
+      Two nucleons ($mc^2 = 939$ MeV each) interact through a 3D square well of radius $2.1$ fm. Estimate the minimum depth needed for a bound $s$-state. (Take $\hbar c = 197.3$ MeV fm.) <br>
+      (A) 23 MeV &nbsp; (B) 35 MeV &nbsp; (C) 12 MeV &nbsp; (D) 46 MeV
+      <div class="hint">At threshold $k_1R = \pi/2$ with $\mu = m/2$.</div>
+      <div class="walk">
+        <div class="ln">$V_0R^2 = \dfrac{\pi^2(\hbar c)^2}{4mc^2} = \dfrac{9.870\cdot38927}{4\cdot939} = 102.3\ \text{MeV fm}^2$.</div>
+        <div class="ln">$V_{0,\min} = \dfrac{102.3}{4.41} = 23.2$ MeV. The answer is <b>(A)</b>.</div>
+        <div class="ln">Trap: using $\mu = m$ instead of the reduced mass $m/2$ halves the result to $11.6$ MeV, which is option (C). Use $\mu = m/2$ for a two-body problem.</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: $R = 197/m_xc^2$ for the range; $J$ from $|\ell - S|$ to $\ell + S$ with parity $(-1)^\ell$; use the reduced mass $m/2$ for a two-nucleon square well.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the range of a force carried by a particle of rest energy $270$ MeV. (Take $\hbar c = 197.3$ MeV fm.) <br>
+      (2) State the spin, parity and isospin of the deuteron. <br>
+      (3) Find the binding energy per nucleon of the deuteron.
+      <div class="walk">
+        <div class="ln">(1) $R = \dfrac{197.3}{270} = 0.731$ fm.</div>
+        <div class="ln">(2) $J^P = 1^+$ and $T = 0$.</div>
+        <div class="ln">(3) $B/A = \dfrac{2.224}{2} = 1.112$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) For the deuteron find the photodisintegration threshold with recoil, using $B = 2.224$ MeV and $Mc^2 = 1875.6$ MeV. <br>
+      (5) Find the quantum number $S$ and the possible $J$ and parities for $\ell = 1$ and $S = 0$. <br>
+      (6) A square well has $R = 2.5$ fm. Find the minimum $V_0$ for a bound $s$-state of two nucleons ($V_0R^2 > 102.3$ MeV fm²).
+      <div class="walk">
+        <div class="ln">(4) $E_\gamma = B + B^2/2Mc^2 = 2.224 + 0.0013 = 2.225$ MeV.</div>
+        <div class="ln">(5) $S = 0$, $\ell = 1$ gives $J = 1$ only, parity odd: $^1P_1$ (not the deuteron: wrong parity).</div>
+        <div class="ln">(6) $V_{0,\min} = \dfrac{102.3}{6.25} = 16.4$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that for $E \to 0^-$ in the square-well problem the matching condition $k_1\cot k_1R = -k_2$ gives $k_1R \to \pi/2$. <br>
+      (8) In the one-dimensional equation $u'' = -k_1^2u$ with $u(0) = 0$, explain why a bound state requires $k_1R \gt \pi/2$. <br>
+      (9) Why does the large decay length $1/k_2 = 4.3$ fm (compared with $R = 2.1$ fm) mean that the deuteron wave function is almost entirely outside the well?
+      <div class="hint">For (7), $k_2 \to 0$ as $B \to 0$.</div>
+      <div class="walk">
+        <div class="ln">(7) As $B \to 0$, $k_2 = \sqrt{mB}/\hbar \to 0$, so $k_1\cot k_1R \to 0$, so $\cot k_1R = 0$ and $k_1R = \pi/2$ (the first solution).</div>
+        <div class="ln">(8) $u = A\sin k_1r$ reaches its first maximum at $k_1r = \pi/2$. To join a decaying exponential (negative slope) at $r = R$, the sine must already have turned over: $k_1R \gt \pi/2$.</div>
+        <div class="ln">(9) The exponential tail $e^{-k_2r}$ decays over 4.3 fm, longer than the well. Normalising $u$ with $k_1 = 0.872$ fm⁻¹ and $k_2 = 0.232$ fm⁻¹: the outside part is $\dfrac{\sin^2k_1R}{2k_2} = \dfrac{0.933}{0.463} = 2.02$ and the inside part is $\dfrac R2 - \dfrac{\sin2k_1R}{4k_1} = 1.05 + 0.14 = 1.19$ (in units of $A^2$). The probability outside the well is $\dfrac{2.02}{2.02 + 1.19} = 0.63$. So the nucleons are more likely to be farther apart than $R$ (Krane makes the same remark).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>What do the spin, parity, magnetic moment and quadrupole moment of the deuteron each tell us about the nuclear force?</li>
+      <li>Why is there a bound $np$ state but no bound $pp$ or $nn$ state?</li>
+      <li>How does the uncertainty principle give the range of a force carried by a massive particle?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Spin 1 and even parity give $^3S_1$ (with possible $^3D_1$): the force is stronger for parallel spins. The magnetic moment (0.857 vs 0.880 $\mu_N$) and the quadrupole moment ($Q \ne 0$) show a 4% $d$-wave admixture, so the force has a non-central tensor part.</div>
+        <div class="ln">2. The $np$ pair can be in the spin-triplet $^3S_1$, which is attractive enough to bind. Identical nucleons in an $s$-state must be in the spin singlet, which is not bound.</div>
+        <div class="ln">3. Emitting a particle of mass $m_x$ costs energy $m_xc^2$. The uncertainty principle allows this only for $\Delta t \approx \hbar/m_xc^2$. In that time the particle goes at most $c\Delta t = \hbar/m_xc$, so heavier exchanged particles give shorter ranges.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on the range of the force, the allowed $^{2S+1}L_J$ states, the deuteron's $d$-state fraction and the square-well decay length.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 9.02 complete</h2>
+    <p>You can now describe the nuclear force from the deuteron's properties, solve the square-well model, assign $^{2S+1}L_J$ states, extract the $d$-state fraction, and find the range of a force from the mass of its carrier. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $V_0R^2 > \pi^2\hbar^2/4m$ (step 7) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['np-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

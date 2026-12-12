@@ -25,3 +25,5 @@ Format and status marks as in `math-methods.md`:
 | Dec 2014 | C | — | 08 | Deep inelastic scattering of electrons: what it shows about the proton | 🟢 | — | 🔎 | 123L | |
 | 2012 | A | 18 | 04 | Radioactive isotope P decays to a stable D: ratio of numbers after a given time | 🟢 | — | 🔎 | 23R | |
 | Dec 2012 | B | — | 07 | Lifetimes in decreasing order: proton, neutron, $\mu$, $\Delta$ | 🟢 | — | 🔎 | 53R | |
+
+> Lesson 9.02 (deuteron, nuclear force): no direct deuteron question was found in the OCR of the solved papers; the 2011 C Q59 pion-proton isospin question belongs to lesson 9.07. The Exam lens uses three original practice questions, labelled as such.

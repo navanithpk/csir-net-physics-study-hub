@@ -15,7 +15,7 @@ Lessons so far:
 - Module 3, Electromagnetic Theory: lesson 3.01 (electrostatics: Gauss's law, potential & energy). Lessons 3.02–3.09 are planned.
 - Module 4, Quantum Mechanics: lessons 4.01–4.06 (the wave function; stationary states & the infinite well; the harmonic oscillator; free particle, wells, barriers & tunnelling; operators, commutators & Dirac notation; angular momentum & spin).
 - Module 5, Thermodynamics & Statistical Physics: lessons 5.01–5.02 (the laws of thermodynamics: heat, work & entropy; thermodynamic potentials & Maxwell relations). Lessons 5.03–5.08 are planned.
-- Module 9, Nuclear & Particle Physics: lesson 9.01 (nuclear properties: size, mass, binding energy, the semi-empirical mass formula & the most stable isobar). Lessons 9.02–9.08 are planned.
+- Module 9, Nuclear & Particle Physics: lessons 9.01–9.02 (nuclear properties: size, mass, binding energy, the semi-empirical mass formula & the most stable isobar; the nucleon–nucleon force & the deuteron). Lessons 9.03–9.08 are planned.
 - Module 8, Condensed Matter: lessons 8.01–8.04 (crystal structure; reciprocal lattice & X-ray diffraction; phonons & heat capacity; free-electron model).
 
 ## Run it

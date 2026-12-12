@@ -379,6 +379,18 @@ window.LIBRARY = {
       12: [{ book: "krane", where: "§3.3 The most stable isobar Z_min (Eq. 3.30)", pages: [68, 69] }],
       13: [{ book: "krane", where: "§3.3 Mass parabolas for A = 125 and A = 128 (Figure 3.18)", pages: [68, 69] }],
     },
+    "np-02": {
+      4:  [{ book: "krane", where: "§4.1 The deuteron: binding energy and photodisintegration", pages: [81, 81] }],
+      5:  [{ book: "krane", where: "§4.1 The square-well model (Eqs. 4.1–4.4, Figure 4.1)", pages: [82, 82] }],
+      6:  [{ book: "krane", where: "§4.1 Matching condition (Eq. 4.5) and the depth V₀ ≈ 35 MeV (Figure 4.2)", pages: [82, 83] }],
+      7:  [{ book: "krane", where: "§4.1 How close the deuteron is to the top of the well (a weaker force would give no bound state)", pages: [83, 83] }],
+      8:  [{ book: "krane", where: "§4.1 Spin and parity of the deuteron", pages: [83, 84] }],
+      9:  [{ book: "krane", where: "§4.1 Magnetic dipole moment and the d-state admixture (Eqs. 4.7–4.10)", pages: [84, 85] }],
+      10: [{ book: "krane", where: "§4.1 Electric quadrupole moment (Eq. 4.11) and §4.4 the tensor force", pages: [85, 85] },
+           { book: "krane", where: "§4.4 The internucleon potential includes a tensor term", pages: [101, 101] }],
+      11: [{ book: "krane", where: "§4.3–4.4 Why there is no di-proton or di-neutron; the spin dependence s₁·s₂ (Eqs. 4.44–4.48)", pages: [100, 101] }],
+      12: [{ book: "krane", where: "§4.5 The exchange force model: range R = ħc/m_xc² and the mesons", pages: [110, 111] }],
+    },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },
            { book: "goldstein", where: "§3.1 Reduction to the equivalent one-body problem", pages: [70, 72] }],
