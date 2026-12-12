@@ -47,6 +47,15 @@
   <a href="#cm-semi">8.06 · Semiconductors</a>
   <a href="#cm-mag">8.07 · Magnetism</a>
   <a href="#cm-sc">8.08 · Superconductivity</a>
+  <a href="#hs-rest">0.03–0.08 · Rotation &amp; Circuits</a>
+  <a href="#math-rest">1.10–1.12 · Tensors, Prob, Num</a>
+  <a href="#mech-all">2 · Classical Mechanics</a>
+  <a href="#em-rest">3.02–3.09 · Electrodynamics</a>
+  <a href="#qm-all">4 · Quantum Mechanics</a>
+  <a href="#th-rest">5.03–5.08 · Stat Mech</a>
+  <a href="#elec-all">6 · Electronics &amp; Exp</a>
+  <a href="#amo-all">7 · Atomic &amp; Molecular</a>
+  <a href="#np-rest">9.03–9.08 · Nuclear &amp; Particle</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
@@ -393,6 +402,90 @@
     <tr><td>Josephson</td><td>dc: $I = I_c\sin\varphi$. ac: $I = I_c\sin(\varphi_0 + 2eVt/\hbar)$, $f = 2eV/h = 483.6$ MHz/μV</td></tr>
     <tr><td>Ginzburg–Landau</td><td>$\Delta F = \alpha|\psi|^2 + \frac\beta2|\psi|^4$; for $\alpha \lt 0$: $|\psi|^2 = -\alpha/\beta$, $\Delta F_{\min} = -\alpha^2/2\beta = -\mu_0H_c^2/2$</td></tr>
     <tr><td>$T_c$ values</td><td>Al $1.2$, Hg $4.2$, Pb $7.2$, Nb $9.2$, Nb₃Sn $18$, MgB₂ $39$, YBCO $92$ K</td></tr>
+  </table>
+
+  <h2 id="hs-rest">0.03–0.08 · Rotation, Capacitance &amp; Circuits</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Moments of inertia</td><td>Rod $\frac{1}{12}ML^2$; ring $MR^2$; disc $\frac12 MR^2$; solid sphere $\frac25 MR^2$; hollow sphere $\frac23 MR^2$</td></tr>
+    <tr><td>Axis theorems</td><td>Parallel: $I = I_{\text{cm}} + Md^2$; Perpendicular (planar): $I_z = I_x + I_y$</td></tr>
+    <tr><td>Rolling</td><td>$v = \omega R$; $a = \frac{g\sin\theta}{1+k^2/R^2}$; $K = \frac12 Mv^2(1+k^2/R^2)$</td></tr>
+    <tr><td>Capacitance &amp; RC/RL</td><td>$C = \kappa\varepsilon_0 A/d$; $U_C = \frac12 CV^2$; $U_L = \frac12 LI^2$; $\tau_{RC} = RC$; $\tau_{RL} = L/R$</td></tr>
+    <tr><td>AC &amp; LCR resonance</td><td>$Z = \sqrt{R^2 + (\omega L - 1/\omega C)^2}$; $\omega_0 = 1/\sqrt{LC}$; $Q = \frac{1}{R}\sqrt{L/C}$; critical damping $R = 2\sqrt{L/C}$</td></tr>
+  </table>
+
+  <h2 id="math-rest">1.10–1.12 · Tensors, Probability &amp; Numerical</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Index identities</td><td>$\delta_{ii} = 3$; $\varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}$; $\varepsilon_{ijk}\varepsilon_{ijl} = 2\delta_{kl}$</td></tr>
+    <tr><td>$SU(2)$</td><td>$U^\dagger U = I$, $\det U = +1$; $U(2\pi) = -I$ (double cover of $SO(3)$)</td></tr>
+    <tr><td>Distributions</td><td>Binomial: $\mu=np, \sigma^2=np(1-p)$; Poisson: $P(k)=\lambda^k e^{-\lambda}/k!, \mu=\sigma^2=\lambda$</td></tr>
+    <tr><td>Error propagation</td><td>$\sigma_f^2 = \sum (\partial f/\partial x_i)^2 \sigma_{x_i}^2$; for $f=cx^ay^b$: $(\sigma_f/f)^2 = (a\sigma_x/x)^2 + (b\sigma_y/y)^2$</td></tr>
+    <tr><td>Numerical methods</td><td>Newton–Raphson: $x_{n+1} = x_n - f(x_n)/f'(x_n)$; Errors: Euler $O(h)$, Trap $O(h^2)$, Simpson $1/3$ &amp; RK4 $O(h^4)$</td></tr>
+  </table>
+
+  <h2 id="mech-all">2 · Classical Mechanics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Lagrangian &amp; Hamiltonian</td><td>$L = T - V$; $\frac{d}{dt}\frac{\partial L}{\partial \dot q} - \frac{\partial L}{\partial q} = 0$; $H = \sum p\dot q - L$; $\dot q = \frac{\partial H}{\partial p}$, $\dot p = -\frac{\partial H}{\partial q}$</td></tr>
+    <tr><td>Poisson brackets</td><td>$\{f,g\} = \sum(\frac{\partial f}{\partial q}\frac{\partial g}{\partial p} - \frac{\partial f}{\partial p}\frac{\partial g}{\partial q})$; $\{q_i, p_j\} = \delta_{ij}$; canonical $\iff \{Q,P\}=1$</td></tr>
+    <tr><td>Central forces &amp; Virial</td><td>$V_{\text{eff}} = V(r) + \frac{\ell^2}{2\mu r^2}$; Kepler $T^2 \propto a^3$; Virial ($V\propto r^n$): $2\langle T\rangle = n\langle V\rangle$</td></tr>
+    <tr><td>Small oscillations</td><td>$\det(V - \omega^2 T) = 0$</td></tr>
+    <tr><td>Rotating frames &amp; Euler</td><td>$\mathbf F_{\text{eff}} = \mathbf F - 2m(\boldsymbol\omega\times\mathbf v') - m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r')$; $I_1\dot\omega_1 - (I_2-I_3)\omega_2\omega_3 = \tau_1$</td></tr>
+    <tr><td>Special relativity</td><td>$E^2 - p^2 c^2 = m^2 c^4$; $u = \frac{u'+v}{1+u'v/c^2}$; $\nu_{\text{app}} = \nu_0\sqrt{\frac{1+\beta}{1-\beta}}$</td></tr>
+  </table>
+
+  <h2 id="em-rest">3.02–3.09 · Electrodynamics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Images &amp; multipoles</td><td>Grounded sphere: $q' = -\frac{R}{d}q$ at $d' = R^2/d$; Monopole $V\propto 1/r$, Dipole $1/r^2$, Quadrupole $1/r^3$</td></tr>
+    <tr><td>Magnetostatics</td><td>$\nabla\times\mathbf B = \mu_0\mathbf J$; $\mathbf B = \nabla\times\mathbf A$; $\mathbf A_{\text{dip}} = \frac{\mu_0}{4\pi}\frac{\mathbf m\times\hat r}{r^2}$; $\boldsymbol\tau = \mathbf m\times\mathbf B$</td></tr>
+    <tr><td>Media &amp; BCs</td><td>$\mathbf D = \varepsilon_0\mathbf E + \mathbf P$; $\mathbf H = \mathbf B/\mu_0 - \mathbf M$; $D_{1\perp}-D_{2\perp}=\sigma_f$; $\mathbf E_{1\parallel}=\mathbf E_{2\parallel}$; $B_{1\perp}=B_{2\perp}$; $\mathbf H_{1\parallel}-\mathbf H_{2\parallel}=\mathbf K_f\times\hat n$</td></tr>
+    <tr><td>Maxwell &amp; Poynting</td><td>$\mathbf J_d = \varepsilon_0\partial_t\mathbf E$; $\mathbf S = \frac{1}{\mu_0}(\mathbf E\times\mathbf B)$; $u = \frac12(\varepsilon_0 E^2 + B^2/\mu_0)$</td></tr>
+    <tr><td>EM waves &amp; skin depth</td><td>$R = (\frac{n_1-n_2}{n_1+n_2})^2$; $\tan\theta_B = n_2/n_1$; $\sin\theta_c = n_2/n_1$; $\delta = \sqrt{2/(\mu\omega\sigma)}$</td></tr>
+    <tr><td>Waveguides &amp; plasma</td><td>$\omega_{mn} = c\pi\sqrt{(m/a)^2+(n/b)^2}$; $v_p v_g = c^2$; $\omega_p = \sqrt{n_e e^2/(m_e\varepsilon_0)}$; $\omega^2 = \omega_p^2 + c^2 k^2$</td></tr>
+    <tr><td>Radiation &amp; invariants</td><td>Dipole $\langle P\rangle = \frac{\mu_0 p_0^2\omega^4}{12\pi c}$; Larmor $P = \frac{q^2 a^2}{6\pi\varepsilon_0 c^3}$; invariants $E^2 - c^2 B^2$ and $\mathbf E\cdot\mathbf B$</td></tr>
+  </table>
+
+  <h2 id="qm-all">4 · Quantum Mechanics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Well &amp; oscillator</td><td>1D box: $E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$; HO: $E_n = (n+\frac12)\hbar\omega$, $a|n\rangle = \sqrt{n}|n-1\rangle$, $a^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$</td></tr>
+    <tr><td>Angular momentum</td><td>$L^2|l,m\rangle = l(l+1)\hbar^2|l,m\rangle$; $L_z|l,m\rangle = m\hbar|l,m\rangle$; $[L_i, L_j] = i\hbar\varepsilon_{ijk}L_k$</td></tr>
+    <tr><td>Hydrogen &amp; 3D HO</td><td>$E_n = -13.6 Z^2/n^2$ eV, deg $n^2$; radial nodes $n-\ell-1$; $\langle V\rangle = 2E_n$; 3D HO deg $\frac12(N+1)(N+2)$</td></tr>
+    <tr><td>Perturbation &amp; WKB</td><td>$E_n^{(1)} = \langle n|H'|n\rangle$; $E_n^{(2)} = \sum_{m\neq n}\frac{|\langle m|H'|n\rangle|^2}{E_n^{(0)}-E_m^{(0)}}$ ($E_0^{(2)}\le 0$); WKB $\int p\,dx = (n+\frac12)\pi\hbar$</td></tr>
+    <tr><td>Fermi's Golden Rule &amp; Scattering</td><td>$\Gamma = \frac{2\pi}{\hbar}|\langle f|V_0|i\rangle|^2\rho(E_f)$; $q = 2k\sin\frac{\theta}{2}$; $\sigma = \frac{4\pi}{k^2}\sum(2\ell+1)\sin^2\delta_\ell = \frac{4\pi}{k}\mathrm{Im}\,f(0)$</td></tr>
+  </table>
+
+  <h2 id="th-rest">5.03–5.08 · Statistical Physics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Ensembles</td><td>$S = k_B\ln\Omega$; $F = -k_B T\ln Z$; $\langle E\rangle = -\partial_\beta\ln Z$; $C_V = \langle(\Delta E)^2\rangle/(k_B T^2)$; $\Omega_{\text{GC}} = -PV = -k_B T\ln\mathcal Z$</td></tr>
+    <tr><td>Quantum gases</td><td>$\langle n\rangle = [e^{\beta(\varepsilon-\mu)} + a]^{-1}$ ($0,-1,+1$); $\varepsilon_F = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3}$; BEC $\frac{N_0}{N} = 1-(T/T_c)^{3/2}$; photons $u=aT^4, P=u/3$</td></tr>
+    <tr><td>Phase transitions &amp; kinetics</td><td>$\frac{dP}{dT} = \frac{L}{T\Delta v}$; 2D Ising $k_B T_c = \frac{2J}{\ln(1+\sqrt2)}$; $v_{\text{mp}}:\bar v:v_{\text{rms}} = \sqrt2:\sqrt{8/\pi}:\sqrt3$; $\langle r^2\rangle = 6Dt$ (3D)</td></tr>
+  </table>
+
+  <h2 id="elec-all">6 · Electronics &amp; Experimental</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>BJTs &amp; Op-amps</td><td>$I_C = \beta I_B$, $\beta = \alpha/(1-\alpha)$; Inv $A_v = -R_f/R_{\text{in}}$; Non-inv $A_v = 1 + R_f/R_{\text{in}}$</td></tr>
+    <tr><td>Digital &amp; 555</td><td>$\overline{AB}=\bar A+\bar B$; $n$-bit counter divides by $2^n$; Wien $f_0 = \frac{1}{2\pi RC}$ ($A_v=3$); 555 astable $f = \frac{1.44}{(R_A+2R_B)C}$</td></tr>
+    <tr><td>Data &amp; detectors</td><td>$\sigma_{\bar x} = \sigma/\sqrt N$; $\chi^2_\nu = \frac{1}{n-p}\sum\frac{(O_i-E_i)^2}{\sigma_i^2}$; GM dead time $n_{\text{true}} = \frac{n_{\text{obs}}}{1-n_{\text{obs}}\tau_d}$; Nyquist $f_s \ge 2f_{\max}$</td></tr>
+  </table>
+
+  <h2 id="amo-all">7 · Atomic &amp; Molecular Physics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Fine &amp; Zeeman</td><td>$\langle\mathbf L\cdot\mathbf S\rangle = \frac{\hbar^2}{2}[J(J+1)-L(L+1)-S(S+1)]$; $g_J = 1 + \frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$; $\Delta E = g_J\mu_B B m_J$</td></tr>
+    <tr><td>Molecular spectra</td><td>Rigid rotor $F(J) = BJ(J+1)$, $\Delta J = \pm 1$, spacing $2B$; Rot Raman $\Delta J = 0,\pm 2$, first Stokes $\bar\nu_0 - 6B$, spacing $4B$</td></tr>
+    <tr><td>Lasers</td><td>$A_{21}/B_{21} = 8\pi h\nu^3/c^3$; $A_{21}/[B_{21}\rho(\nu)] = e^{h\nu/k_B T} - 1$; $\Delta\nu_D \propto \nu_0\sqrt{T/M}$</td></tr>
+  </table>
+
+  <h2 id="np-rest">9.03–9.08 · Nuclear &amp; Particle Physics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Models &amp; decays</td><td>Magic: $2,8,20,28,50,82,126$; $E(4^+)/E(2^+) = 10/3$; $1/T_{\text{eff}} = 1/T_1 + 1/T_2$; $K_\alpha = \frac{A-4}{A}Q_\alpha$</td></tr>
+    <tr><td>Reactions &amp; particles</td><td>$K_{\text{th}} = -Q(1 + m_a/M_X)$; $Q = I_3 + \frac{B+S}{2}$; quarks $u,c,t (+2/3)$, $d,s,b (-1/3)$; $SU(3)_C\times SU(2)_L\times U(1)_Y$</td></tr>
   </table>
 </main>
 </div>

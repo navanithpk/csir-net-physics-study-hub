@@ -2338,6 +2338,362 @@
         `$\\dfrac{T_c(${M2})}{T_c(${M1})} = \\sqrt{\\dfrac{${M1}}{${M2}}} = \\sqrt{${sig(M1 / M2)}} = ${sig(Math.sqrt(M1 / M2))}$.`,
         `Answer: $T_c = ${T1}\\cdot${sig(Math.sqrt(M1 / M2))} ${sigEq(T2)}$ K`] };
     } },
+
+    // ---------- Math 10–12 ----------
+    tenscontract: { lesson: "math-10", name: "Index contraction (δ, ε)", make() {
+      const d = pick([2, 3, 4]), c = R(2, 5);
+      return { prompt: `In $${d}$ dimensions, evaluate the contracted tensor expression $${c}\\,\\delta_{ij}\\delta_{jk}\\delta_{ki}$.`, steps: [
+        `$\\delta_{ij}\\delta_{jk} = \\delta_{ik}$.`,
+        `$\\delta_{ik}\\delta_{ki} = \\delta_{ii} = ${d}$.`,
+        `Answer: $${c} \\times ${d} = ${c * d}$`] };
+    } },
+    errprop: { lesson: "math-11", name: "Error propagation", make() {
+      const a = R(1, 3), b = R(1, 3), ex = pick([1, 2, 3]), ey = pick([1, 2, 3]);
+      const tot = Math.sqrt((a * ex) ** 2 + (b * ey) ** 2);
+      return { prompt: `A quantity $f = x^${a}/y^${b}$ is computed from measurements with uncertainties $\\sigma_x/x = ${ex}\\%$ and $\\sigma_y/y = ${ey}\\%$. Find the percentage uncertainty in $f$.`, steps: [
+        `$\\left(\\dfrac{\\sigma_f}{f}\\right)^2 = \\left(${a}\\dfrac{\\sigma_x}{x}\\right)^2 + \\left(${b}\\dfrac{\\sigma_y}{y}\\right)^2 = (${a * ex}\\%)^2 + (${b * ey}\\%)^2 = ${(a * ex) ** 2 + (b * ey) ** 2}\\%^2$.`,
+        `Answer: $\\dfrac{\\sigma_f}{f} ${sigEq(tot)}\\%$`] };
+    } },
+    nrstep: { lesson: "math-12", name: "Newton–Raphson step", make() {
+      const a = pick([2, 3, 5, 7, 10]), x0 = pick([1, 2, 3]);
+      const x1 = x0 - (x0 * x0 - a) / (2 * x0);
+      return { prompt: `Perform one Newton–Raphson step for $f(x) = x^2 - ${a} = 0$ starting from $x_0 = ${x0}$.`, steps: [
+        `$f'(x) = 2x$, so $x_1 = x_0 - \\dfrac{x_0^2 - ${a}}{2x_0}$.`,
+        `Answer: $x_1 = ${x0} - \\dfrac{${x0 * x0 - a}}{${2 * x0}} ${sigEq(x1)}$`] };
+    } },
+
+    // ---------- Classical 2.05–2.07 ----------
+    normalmodes: { lesson: "mech-05", name: "Coupled oscillator normal modes", make() {
+      const k = R(1, 4), kp = R(1, 4);
+      return { prompt: `Two equal masses $m$ are attached to rigid walls by springs of constant $k = ${k}\\,\\text{N/m}$ and coupled to each other by a spring $k' = ${kp}\\,\\text{N/m}$. Find $\\omega_1^2$ and $\\omega_2^2$ in units of $1/m$.`, steps: [
+        `In-phase mode (coupling spring unstretched): $\\omega_1^2 = k/m = ${k}/m$.`,
+        `Out-of-phase mode: $\\omega_2^2 = (k + 2k')/m = (${k} + ${2 * kp})/m = ${k + 2 * kp}/m$.`,
+        `Answer: $\\omega_1^2 = ${k}/m,\\ \\omega_2^2 = ${k + 2 * kp}/m$`] };
+    } },
+    coriolis: { lesson: "mech-06", name: "Coriolis acceleration", make() {
+      const v = pick([10, 20, 50, 100]), lat = pick([30, 45, 60]);
+      const om = 7.292e-5, a = 2 * om * v * Math.sin((lat * Math.PI) / 180);
+      return { prompt: `A projectile moves horizontally at $v = ${v}\\ \\text{m/s}$ at latitude $${lat}^\\circ\\text{N}$. Find the magnitude of its horizontal Coriolis acceleration ($\\Omega_\\oplus = 7.292\\times10^{-5}\\ \\text{rad/s}$).`, steps: [
+        `$a_C = 2\\Omega_\\oplus v\\sin\\lambda = 2(7.292\\times10^{-5})(${v})\\sin ${lat}^\\circ$.`,
+        `Answer: $a_C ${sigEq(a * 1e3)}\\times10^{-3}\\ \\text{m/s}^2$`] };
+    } },
+    reldecay: { lesson: "mech-07", name: "Two-body relativistic decay", make() {
+      const M = pick([140, 494, 938]), m = pick([106, 140]);
+      const E = (M * M - m * m) / (2 * M);
+      return { prompt: `A particle of rest mass $M = ${M}\\ \\text{MeV}/c^2$ decays at rest into a particle of mass $m = ${m}\\ \\text{MeV}/c^2$ and a massless neutrino. Find the neutrino energy $E_\\nu$.`, steps: [
+        `$(P_M - P_\\nu)^2 = P_m^2 \\implies M^2 - 2ME_\\nu = m^2$.`,
+        `Answer: $E_\\nu = \\dfrac{${M}^2 - ${m}^2}{2(${M})} ${sigEq(E)}\\ \\text{MeV}$`] };
+    } },
+
+    // ---------- Electromagnetism 3.02–3.09 ----------
+    imagesphere: { lesson: "em-02", name: "Method of images (grounded sphere)", make() {
+      const n = pick([2, 3, 4, 5]), q = R(2, 9);
+      return { prompt: `A point charge $q = ${q}\\ \\mu\\text{C}$ is placed at distance $d = ${n}R$ from the centre of a grounded conducting sphere of radius $R$. Find the image charge $q'$ and its distance $d'$ from the centre (in terms of $R$).`, steps: [
+        `$q' = -\\dfrac{R}{d}q = -\\dfrac{${q}}{${n}} ${sigEq(-q / n)}\\ \\mu\\text{C}$.`,
+        `Answer: $q' = -${frac(q, n)}\\ \\mu\\text{C}$ at $d' = \\dfrac{R^2}{d} = \\dfrac{R}{${n}}$`] };
+    } },
+    amperewire: { lesson: "em-03", name: "Ampère's law inside a thick wire", make() {
+      const I = pick([4, 8, 10, 12]), Rw = pick([2, 4]), r = Rw / 2;
+      const B = (2e-7 * I * r * 1e-3) / ((Rw * 1e-3) ** 2);
+      return { prompt: `A long straight cylindrical wire of radius $R = ${Rw}$ mm carries a uniform current $I = ${I}$ A. Find the magnetic field $B$ at $r = ${r}$ mm inside the wire.`, steps: [
+        `$B(r) = \\dfrac{\\mu_0 I r}{2\\pi R^2}$.`,
+        `Answer: $B = \\dfrac{2\\times10^{-7}\\cdot${I}\\cdot${r}\\times10^{-3}}{(${Rw}\\times10^{-3})^2} ${sigEq(B * 1e3)}\\ \\text{mT}$`] };
+    } },
+    dielecinterf: { lesson: "em-04", name: "Electric field refraction at dielectric interface", make() {
+      const e1 = R(1, 3), e2 = R(2, 6), t1 = pick([30, 45, 60]);
+      const t2 = (Math.atan((e2 / e1) * Math.tan((t1 * Math.PI) / 180)) * 180) / Math.PI;
+      return { prompt: `An electric field in medium $\\varepsilon_{r1} = ${e1}$ strikes a charge-free interface with $\\varepsilon_{r2} = ${e2}$ at $\\theta_1 = ${t1}^\\circ$ to the normal. Find $\\theta_2$.`, steps: [
+        `$\\dfrac{\\tan\\theta_1}{\\tan\\theta_2} = \\dfrac{\\varepsilon_{r1}}{\\varepsilon_{r2}} \\implies \\tan\\theta_2 = \\dfrac{${e2}}{${e1}}\\tan ${t1}^\\circ$.`,
+        `Answer: $\\theta_2 ${sigEq(t2)}^\\circ$`] };
+    } },
+    poyntingflux: { lesson: "em-05", name: "Wave intensity & peak fields", make() {
+      const E0 = pick([10, 30, 60, 100]), c = 3e8, eps0 = 8.854e-12;
+      const I = 0.5 * c * eps0 * E0 * E0;
+      return { prompt: `A plane EM wave in vacuum has electric field amplitude $E_0 = ${E0}$ V/m. Find its time-averaged intensity $I = \\langle S\\rangle$ and magnetic field amplitude $B_0$.`, steps: [
+        `$B_0 = E_0/c = ${E0}/(3\\times10^8) ${sigEq((E0 / c) * 1e9)}\\ \\text{nT}$.`,
+        `Answer: $I = \\frac{1}{2}c\\varepsilon_0 E_0^2 ${sigEq(I)}\\ \\text{W/m}^2$, $B_0 ${sigEq((E0 / c) * 1e9)}$ nT`] };
+    } },
+    skindepth: { lesson: "em-06", name: "Skin depth in a conductor", make() {
+      const fMHz = pick([1, 4, 10, 100]), sigm = pick([5.8e7, 3.5e7]), mu0 = 4 * Math.PI * 1e-7;
+      const d = Math.sqrt(2 / (mu0 * 2 * Math.PI * fMHz * 1e6 * sigm));
+      return { prompt: `Find the skin depth $\\delta$ at $f = ${fMHz}$ MHz in a non-magnetic metal of conductivity $\\sigma = ${sci(sigm, 2)}$ S/m.`, steps: [
+        `$\\delta = \\sqrt{\\dfrac{2}{\\mu_0 (2\\pi f)\\sigma}}$.`,
+        `Answer: $\\delta ${sigEq(d * 1e6)}\\ \\mu\\text{m}$`] };
+    } },
+    waveguidecut: { lesson: "em-07", name: "Rectangular waveguide cut-off", make() {
+      const a = pick([1.5, 3, 5, 6]);
+      const f10 = 3e8 / (2 * a * 1e-2);
+      return { prompt: `Find the cut-off frequency $f_{10}$ of the dominant $\\text{TE}_{10}$ mode in a rectangular air-filled waveguide of width $a = ${a}$ cm.`, steps: [
+        `$f_{10} = \\dfrac{c}{2a}$.`,
+        `Answer: $f_{10} = \\dfrac{3\\times10^8}{2(${a}\\times10^{-2})} ${sigEq(f10 / 1e9)}$ GHz`] };
+    } },
+    dipolerad: { lesson: "em-08", name: "Dipole radiation scaling", make() {
+      const k = pick([2, 3, 4]);
+      return { prompt: `If the oscillation frequency of an electric dipole is increased by a factor of $${k}$ (at fixed dipole amplitude $p_0$), by what factor does the radiated power increase?`, steps: [
+        `$\\langle P\\rangle = \\dfrac{\\mu_0 p_0^2 \\omega^4}{12\\pi c} \\propto \\omega^4$.`,
+        `Answer: factor of $${k}^4 = ${k ** 4}$`] };
+    } },
+    eminvariant: { lesson: "em-09", name: "EM Lorentz invariant", make() {
+      const E = pick([3, 5, 10]), cB = pick([2, 4, 6]);
+      const inv = E * E - cB * cB;
+      return { prompt: `In an inertial frame, $E = ${E}\\times10^6$ V/m and $cB = ${cB}\\times10^6$ V/m with $\\mathbf E\\perp\\mathbf B$. Determine whether a frame exists where $\\mathbf B'=0$ or $\\mathbf E'=0$.`, steps: [
+        `Compute $E^2 - c^2 B^2 = (${E}^2 - ${cB}^2)\\times10^{12} = ${inv}\\times10^{12}$.`,
+        inv > 0 ? `Since $E^2 - c^2 B^2 > 0$ and $\\mathbf E\\cdot\\mathbf B = 0$, a frame exists with $\\mathbf B' = 0$.` : inv < 0 ? `Since $E^2 - c^2 B^2 < 0$ and $\\mathbf E\\cdot\\mathbf B = 0$, a frame exists with $\\mathbf E' = 0$.` : `Since $E^2 - c^2 B^2 = 0$, $E' = cB'$ in every frame (radiation-like).`] };
+    } },
+
+    // ---------- Quantum Mechanics 4.07–4.10 ----------
+    hydnodes: { lesson: "qm-07", name: "Hydrogen energy, degeneracy & nodes", make() {
+      const n = R(2, 5), l = R(0, n - 1), Z = pick([1, 2, 3]);
+      const En = (-13.6 * Z * Z) / (n * n);
+      return { prompt: `For a hydrogenic ion with $Z = ${Z}$ in the $(n=${n},\\ \\ell=${l})$ state, find the energy $E_n$, total degeneracy of level $n$ (without spin), and number of radial nodes.`, steps: [
+        `$E_n = -\\dfrac{13.6\\cdot${Z}^2}{${n}^2} ${sigEq(En)}$ eV.`,
+        `Degeneracy (no spin) $= n^2 = ${n * n}$. Radial nodes $= n - \\ell - 1 = ${n - l - 1}$.`] };
+    } },
+    varho: { lesson: "qm-08", name: "Variational bound", make() {
+      const a = pick([1, 2, 4]), b = pick([2, 8, 18]);
+      const Emin = 2 * Math.sqrt(a * b);
+      return { prompt: `A trial wave function gives $E(\\alpha) = ${a}\\alpha + \\dfrac{${b}}{\\alpha}$ (in natural units). Find the optimal $\\alpha$ and variational minimum $E_{\\min}$.`, steps: [
+        `$\\dfrac{dE}{d\\alpha} = ${a} - \\dfrac{${b}}{\\alpha^2} = 0 \\implies \\alpha = \\sqrt{${b / a}} ${sigEq(Math.sqrt(b / a))}$.`,
+        `Answer: $E_{\\min} = 2\\sqrt{${a}\\cdot${b}} ${sigEq(Emin)}$`] };
+    } },
+    wkbbox: { lesson: "qm-09", name: "WKB quantisation", make() {
+      const n = R(0, 5), hw = pick([2, 4, 6]);
+      return { prompt: `Using the WKB quantisation rule for two soft turning points, find the $n = ${n}$ energy level of a 1-D harmonic oscillator with $\\hbar\\omega = ${hw}$ eV.`, steps: [
+        `$\\int_{-x_0}^{x_0} p(x)\\,dx = \\frac{\\pi E}{\\omega} = \\left(n + \\frac12\\right)\\pi\\hbar$.`,
+        `Answer: $E_${n} = (${n} + 0.5)\\cdot${hw} = ${(n + 0.5) * hw}$ eV`] };
+    } },
+    bornruth: { lesson: "qm-10", name: "Momentum transfer in elastic scattering", make() {
+      const k = pick([2, 4, 5]), th = pick([60, 90, 120, 180]);
+      const q = 2 * k * Math.sin((th * Math.PI) / 360);
+      return { prompt: `A particle with wave number $k = ${k}\\ \\text{\\AA}^{-1}$ scatters elastically through $\\theta = ${th}^\\circ$. Find the momentum transfer wave number $q$.`, steps: [
+        `$q = 2k\\sin(\\theta/2) = 2(${k})\\sin(${th / 2}^\\circ)$.`,
+        `Answer: $q ${sigEq(q)}\\ \\text{\\AA}^{-1}$`] };
+    } },
+
+    // ---------- Stat Physics 5.03–5.08 ----------
+    boltzS: { lesson: "th-03", name: "Boltzmann entropy of a two-level system", make() {
+      const N = R(4, 8), k = R(1, 3);
+      let C = 1; for (let i = 0; i < k; i++) C = (C * (N - i)) / (i + 1);
+      return { prompt: `A system of $${N}$ distinguishable spins has $${k}$ pointing up and $${N - k}$ pointing down. Find the number of microstates $\\Omega$ and entropy $S/k_B$.`, steps: [
+        `$\\Omega = \\binom{${N}}{${k}} = ${C}$.`,
+        `Answer: $S/k_B = \\ln(${C}) ${sigEq(Math.log(C))}$`] };
+    } },
+    partfunc: { lesson: "th-04", name: "Canonical partition function (2-level)", make() {
+      const eps = pick([1, 2]), T = pick([1, 2]);
+      const Z = 1 + Math.exp(-eps / T), E = eps / (Math.exp(eps / T) + 1);
+      return { prompt: `A two-level system has energies $0$ and $\\varepsilon = ${eps}$ (with $k_B T = ${T}$). Find $Z$ and $\\langle E\\rangle$.`, steps: [
+        `$Z = 1 + e^{-${eps}/${T}} ${sigEq(Z)}$.`,
+        `Answer: $\\langle E\\rangle = \\dfrac{\\varepsilon}{e^{\\varepsilon/k_B T} + 1} ${sigEq(E)}$`] };
+    } },
+    fermiocc: { lesson: "th-05", name: "Fermi–Dirac occupation", make() {
+      const x = pick([1, 2, 3]);
+      const f = 1 / (Math.exp(x) + 1);
+      return { prompt: `Find the Fermi–Dirac occupation probability $f(\\varepsilon)$ at energy $\\varepsilon - \\mu = ${x}\\,k_B T$.`, steps: [
+        `$f(\\varepsilon) = \\dfrac{1}{e^${x} + 1}$.`,
+        `Answer: $f(\\varepsilon) ${sigEq(f)}$`] };
+    } },
+    becfrac: { lesson: "th-06", name: "BEC ground-state fraction", make() {
+      const ratio = pick([0.25, 0.5, 0.64, 0.81]);
+      const frac0 = 1 - Math.pow(ratio, 1.5);
+      return { prompt: `An ideal 3-D Bose gas is cooled to $T = ${ratio}\\,T_c$. What fraction $N_0/N$ of bosons is in the ground state?`, steps: [
+        `$\\dfrac{N_0}{N} = 1 - \\left(\\dfrac{T}{T_c}\\right)^{3/2} = 1 - (${ratio})^{3/2}$.`,
+        `Answer: $N_0/N ${sigEq(frac0)}$`] };
+    } },
+    clausius: { lesson: "th-07", name: "Clausius–Clapeyron slope", make() {
+      const L = pick([2000, 3000]), T = pick([300, 373]), dv = pick([0.5, 1.0]);
+      return { prompt: `A first-order transition at $T = ${T}$ K has latent heat $L = ${L}$ J/kg and volume change $\\Delta v = ${dv}\\ \\text{m}^3/\\text{kg}$. Find $dP/dT$.`, steps: [
+        `$\\dfrac{dP}{dT} = \\dfrac{L}{T\\,\\Delta v} = \\dfrac{${L}}{${T}\\cdot${dv}}$.`,
+        `Answer: $\\dfrac{dP}{dT} ${sigEq(L / (T * dv))}$ Pa/K`] };
+    } },
+    maxwellspeeds: { lesson: "th-08", name: "Random walk RMS displacement", make() {
+      const N = pick([100, 400, 900, 1600]), a = pick([1, 2, 5]);
+      return { prompt: `A 1-D random walker takes $N = ${N}$ unbiased steps of length $a = ${a}$ nm. Find the RMS displacement $x_{\\text{rms}}$.`, steps: [
+        `$\\langle x^2\\rangle = N a^2 \\implies x_{\\text{rms}} = \\sqrt{N}\\,a$.`,
+        `Answer: $x_{\\text{rms}} = \\sqrt{${N}}\\cdot${a} = ${Math.sqrt(N) * a}$ nm`] };
+    } },
+
+    // ---------- Electronics & Experimental 6.01–6.06 ----------
+    zenerreg: { lesson: "elec-01", name: "Zener regulator current", make() {
+      const Vin = pick([12, 15, 20]), Vz = pick([5, 6, 9]), Rs = pick([100, 200]), Rl = pick([500, 1000]);
+      const Is = (Vin - Vz) / Rs, Il = Vz / Rl, Iz = Is - Il;
+      return { prompt: `In a Zener regulator, $V_{\\text{in}} = ${Vin}$ V, $V_Z = ${Vz}$ V, $R_S = ${Rs}\\ \\Omega$, and load $R_L = ${Rl}\\ \\Omega$. Find the Zener current $I_Z$ in mA.`, steps: [
+        `$I_S = \\dfrac{${Vin} - ${Vz}}{${Rs}} = ${sig(Is * 1e3)}$ mA; $I_L = \\dfrac{${Vz}}{${Rl}} = ${sig(Il * 1e3)}$ mA.`,
+        `Answer: $I_Z = I_S - I_L ${sigEq(Iz * 1e3)}$ mA`] };
+    } },
+    opampgain: { lesson: "elec-02", name: "Op-amp inverting & non-inverting gain", make() {
+      const R1 = pick([1, 2, 5]), Rf = pick([10, 20, 50]), inv = Math.random() < 0.5;
+      return { prompt: `An ideal op-amp has $R_{\\text{in}} = ${R1}\\ \\text{k}\\Omega$ and $R_f = ${Rf}\\ \\text{k}\\Omega$ in a ${inv ? "inverting" : "non-inverting"} configuration. Find the closed-loop voltage gain $A_v$.`, steps: [
+        inv ? `$A_v = -\\dfrac{R_f}{R_{\\text{in}}} = -\\dfrac{${Rf}}{${R1}} = ${-Rf / R1}$.` : `$A_v = 1 + \\dfrac{R_f}{R_{\\text{in}}} = 1 + \\dfrac{${Rf}}{${R1}} = ${1 + Rf / R1}$.`] };
+    } },
+    ripplecnt: { lesson: "elec-03", name: "Ripple counter division", make() {
+      const n = R(3, 6), f = pick([64, 128, 256, 512]);
+      return { prompt: `A $${n}$-bit binary ripple counter is clocked at $f_{\\text{clk}} = ${f}$ kHz. Find the output frequency of the MSB flip-flop.`, steps: [
+        `An $n$-bit counter divides frequency by $2^n = 2^${n} = ${2 ** n}$.`,
+        `Answer: $f_{\\text{out}} = \\dfrac{${f}}{${2 ** n}} ${sigEq(f / 2 ** n)}$ kHz`] };
+    } },
+    astable555: { lesson: "elec-04", name: "555 astable frequency", make() {
+      const Ra = pick([1, 2]), Rb = pick([2, 4]), C = pick([1, 10]);
+      const f = 1.44 / ((Ra + 2 * Rb) * 1e3 * C * 1e-6);
+      return { prompt: `A 555 timer in astable mode uses $R_A = ${Ra}\\ \\text{k}\\Omega$, $R_B = ${Rb}\\ \\text{k}\\Omega$, and $C = ${C}\\ \\mu\\text{F}$. Find its oscillation frequency $f$.`, steps: [
+        `$f = \\dfrac{1.44}{(R_A + 2R_B)C} = \\dfrac{1.44}{(${Ra + 2 * Rb}\\times10^3)(${C}\\times10^{-6})}$.`,
+        `Answer: $f ${sigEq(f)}$ Hz`] };
+    } },
+    chisquare: { lesson: "elec-05", name: "Reduced chi-square", make() {
+      const chi2 = pick([8, 12, 18, 25]), n = pick([10, 12, 15]), p0 = pick([2, 3]);
+      return { prompt: `A fit of $${p0}$ parameters to $${n}$ data points yields $\\chi^2 = ${chi2}$. Find the degrees of freedom $\\nu$ and reduced $\\chi^2_\\nu$.`, steps: [
+        `$\\nu = n - p = ${n} - ${p0} = ${n - p0}$.`,
+        `Answer: $\\chi^2_\\nu = \\dfrac{${chi2}}{${n - p0}} ${sigEq(chi2 / (n - p0))}$`] };
+    } },
+    gmdead: { lesson: "elec-06", name: "GM counter dead-time correction", make() {
+      const nobs = pick([1000, 2000]), tau = pick([100, 200]);
+      const ntrue = nobs / (1 - nobs * tau * 1e-6);
+      return { prompt: `A GM counter with dead time $\\tau_d = ${tau}\\ \\mu\\text{s}$ records $n_{\\text{obs}} = ${nobs}$ counts/s. Find the true count rate $n_{\\text{true}}$.`, steps: [
+        `$n_{\\text{true}} = \\dfrac{n_{\\text{obs}}}{1 - n_{\\text{obs}}\\tau_d} = \\dfrac{${nobs}}{1 - ${nobs * tau * 1e-6}}$.`,
+        `Answer: $n_{\\text{true}} ${sigEq(ntrue)}$ counts/s`] };
+    } },
+
+    // ---------- Atomic & Molecular 7.01–7.06 ----------
+    fslevels: { lesson: "amo-01", name: "Spin–orbit splitting ⟨L·S⟩", make() {
+      const L = pick([1, 2]), S = 0.5, J = pick([L - 0.5, L + 0.5]);
+      const val = 0.5 * (J * (J + 1) - L * (L + 1) - S * (S + 1));
+      return { prompt: `Evaluate $\\langle\\mathbf L\\cdot\\mathbf S\\rangle/\\hbar^2$ for a state with $L = ${L}$, $S = 1/2$, and $J = ${J}$.`, steps: [
+        `$\\langle\\mathbf L\\cdot\\mathbf S\\rangle/\\hbar^2 = \\frac12[J(J+1) - L(L+1) - S(S+1)]$.`,
+        `Answer: $${val}$`] };
+    } },
+    landeg: { lesson: "amo-02", name: "Landé g-factor", make() {
+      const L = pick([1, 2]), S = 0.5, J = pick([L - 0.5, L + 0.5]);
+      const g = 1 + (J * (J + 1) + S * (S + 1) - L * (L + 1)) / (2 * J * (J + 1));
+      return { prompt: `Compute the Landé $g$-factor $g_J$ for a state with $L = ${L}$, $S = 1/2$, and $J = ${J}$.`, steps: [
+        `$g_J = 1 + \\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$.`,
+        `Answer: $g_J ${sigEq(g)}$`] };
+    } },
+    hundrule: { lesson: "amo-03", name: "Hund's rule ground term", make() {
+      const cfg = pick([["p^2", "^3P_0"], ["p^3", "^4S_{3/2}"], ["p^4", "^3P_2"], ["d^1", "^2D_{3/2}"], ["d^2", "^3F_2"]]);
+      return { prompt: `Find the ground-state spectroscopic term symbol $^{2S+1}L_J$ for the electronic configuration $${cfg[0]}$.`, steps: [
+        `Apply Hund's rules: maximise $S$, maximise $L$, then $J = |L-S|$ (less than half-full) or $L+S$ (more than half-full).`,
+        `Answer: $${cfg[1]}$`] };
+    } },
+    rotspacing: { lesson: "amo-04", name: "Rotational spectrum transition", make() {
+      const B = pick([4, 6, 10, 12]), J = R(0, 4);
+      return { prompt: `A diatomic molecule has rotational constant $B = ${B}\\ \\text{cm}^{-1}$. Find the wavenumber of the $J = ${J} \\to ${J + 1}$ pure rotational transition.`, steps: [
+        `$\\bar\\nu(J \\to J+1) = 2B(J+1) = 2(${B})(${J + 1})$.`,
+        `Answer: $${2 * B * (J + 1)}\\ \\text{cm}^{-1}$`] };
+    } },
+    ramanline: { lesson: "amo-05", name: "Pure rotational Raman lines", make() {
+      const nu0 = 20000, B = pick([2, 5, 10]);
+      return { prompt: `A diatomic molecule with $B = ${B}\\ \\text{cm}^{-1}$ is illuminated at $\\bar\\nu_0 = ${nu0}\\ \\text{cm}^{-1}$. Find the position of the first Stokes rotational Raman line and the spacing between subsequent lines.`, steps: [
+        `First Stokes line ($J=0 \\to 2$): $\\bar\\nu_0 - 6B = ${nu0} - ${6 * B} = ${nu0 - 6 * B}\\ \\text{cm}^{-1}$.`,
+        `Answer: first line at $${nu0 - 6 * B}\\ \\text{cm}^{-1}$, spacing $4B = ${4 * B}\\ \\text{cm}^{-1}$`] };
+    } },
+    einsteinab: { lesson: "amo-06", name: "Spontaneous vs stimulated emission ratio", make() {
+      const x = pick([1, 2, 4]);
+      return { prompt: `In thermal equilibrium at $h\\nu = ${x}\\,k_B T$, what is the ratio of spontaneous emission rate to stimulated emission rate $A_{21} / [B_{21}\\rho(\\nu)]$?`, steps: [
+        `$\\dfrac{A_{21}}{B_{21}\\rho(\\nu)} = e^{h\\nu/k_B T} - 1 = e^${x} - 1$.`,
+        `Answer: $${sig(Math.exp(x) - 1)}$`] };
+    } },
+
+    // ---------- Nuclear & Particle 9.03–9.08 ----------
+    rotband: { lesson: "np-03", name: "Nuclear rotational band", make() {
+      const E2 = pick([45, 60, 90, 120]), J = pick([4, 6]);
+      const EJ = (E2 * J * (J + 1)) / 6;
+      return { prompt: `In a deformed even–even nucleus, the first $2^+$ rotational state is at $E(2^+) = ${E2}$ keV. Predict the energy of the $${J}^+$ state.`, steps: [
+        `$E(J) \\propto J(J+1) \\implies E(${J}^+) = \\dfrac{${J}\\cdot${J + 1}}{2\\cdot 3} E(2^+)$.`,
+        `Answer: $E(${J}^+) = ${EJ}$ keV`] };
+    } },
+    parallelhalves: { lesson: "np-04", name: "Parallel decay half-life", make() {
+      const T1 = pick([6, 10, 12]), T2 = pick([12, 15, 30]);
+      const Teff = (T1 * T2) / (T1 + T2);
+      return { prompt: `A nuclide decays by two competing modes with partial half-lives $T_1 = ${T1}$ h and $T_2 = ${T2}$ h. Find its effective half-life.`, steps: [
+        `$\\dfrac{1}{T_{\\text{eff}}} = \\dfrac{1}{${T1}} + \\dfrac{1}{${T2}}$.`,
+        `Answer: $T_{\\text{eff}} = \\dfrac{${T1 * T2}}{${T1 + T2}} ${sigEq(Teff)}$ h`] };
+    } },
+    alphake: { lesson: "np-05", name: "Alpha kinetic energy from Q-value", make() {
+      const A = pick([212, 226, 238]), Q = pick([5.0, 6.0, 8.0]);
+      const Ka = ((A - 4) / A) * Q;
+      return { prompt: `A nucleus of mass number $A = ${A}$ undergoes $\\alpha$ decay with $Q_\\alpha = ${Q}$ MeV. Find the kinetic energy $K_\\alpha$ of the $\\alpha$ particle.`, steps: [
+        `$K_\\alpha = \\dfrac{A - 4}{A} Q_\\alpha = \\dfrac{${A - 4}}{${A}} \\cdot ${Q}$.`,
+        `Answer: $K_\\alpha ${sigEq(Ka)}$ MeV`] };
+    } },
+    nthreshold: { lesson: "np-06", name: "Endothermic threshold energy", make() {
+      const ma = pick([1, 4]), MX = pick([12, 14, 16]), Qm = pick([1.5, 2.5, 4.0]);
+      const Kth = Qm * (1 + ma / MX);
+      return { prompt: `For an endothermic nuclear reaction with $Q = -${Qm}$ MeV, projectile mass $m_a = ${ma}$ u, and stationary target $M_X = ${MX}$ u, find the threshold kinetic energy $K_{\\text{th}}$.`, steps: [
+        `$K_{\\text{th}} = -Q\\left(1 + \\dfrac{m_a}{M_X}\\right) = ${Qm}\\left(1 + \\dfrac{${ma}}{${MX}}\\right)$.`,
+        `Answer: $K_{\\text{th}} ${sigEq(Kth)}$ MeV`] };
+    } },
+    gmnishijima: { lesson: "np-07", name: "Gell-Mann–Nishijima strangeness", make() {
+      const p = pick([["\\Sigma^+", 1, 1, 1, -1], ["\\Xi^-", -1, 1, -0.5, -2], ["K^+", 1, 0, 0.5, 1]]);
+      return { prompt: `Given charge $Q = ${p[1]}$, baryon number $B = ${p[2]}$, and isospin $I_3 = ${p[3]}$ for $${p[0]}$, find its strangeness $S$.`, steps: [
+        `$Q = I_3 + \\dfrac{B + S}{2} \\implies S = 2(Q - I_3) - B$.`,
+        `Answer: $S = ${p[4]}$`] };
+    } },
+    quarkcharge: { lesson: "np-08", name: "Quark content & charge", make() {
+      const h = pick([["\\Delta^{++}", "uuu", "+2"], ["\\Omega^-", "sss", "-1"], ["\\pi^+", "u\\bar d", "+1"], ["K^-", "s\\bar u", "-1"]]);
+      return { prompt: `Verify the electric charge of $${h[0]}$ from its quark content $${h[1]}$.`, steps: [
+        `Recall $Q(u) = +2/3,\\ Q(d) = Q(s) = -1/3$ (opposite for antiquarks).`,
+        `Answer: total charge $= ${h[2]}$`] };
+    } },
+
+    // ---------- Higher Secondary 0.03–0.08 ----------
+    moi_axis: { lesson: "hs-03", name: "Parallel-axis moment of inertia", make() {
+      const M = pick([2, 3, 4]), R0 = pick([1, 2]);
+      return { prompt: `A uniform solid disc of mass $M = ${M}$ kg and radius $R = ${R0}$ m rotates about an axis perpendicular to the disc passing through its rim. Find $I$.`, steps: [
+        `$I_{\\text{cm}} = \\frac12 MR^2 = \\frac12(${M})(${R0}^2) = ${0.5 * M * R0 * R0}\\ \\text{kg}\\cdot\\text{m}^2$.`,
+        `By parallel axes: $I = I_{\\text{cm}} + MR^2 = \\frac32 MR^2 = ${1.5 * M * R0 * R0}\\ \\text{kg}\\cdot\\text{m}^2$.`] };
+    } },
+    rollrace: { lesson: "hs-04", name: "Rolling acceleration on an incline", make() {
+      const b = pick([["solid sphere", 2 / 5], ["solid disc", 1 / 2], ["ring", 1]]);
+      const a = (10 * 0.6) / (1 + b[1]);
+      return { prompt: `A ${b[0]} rolls without slipping down a $37^\\circ$ incline ($\\sin 37^\\circ = 0.6$, $g = 10\\ \\text{m/s}^2$). Find its acceleration $a$.`, steps: [
+        `$a = \\dfrac{g\\sin\\theta}{1 + k^2/R^2} = \\dfrac{6}{1 + ${sig(b[1])}}$.`,
+        `Answer: $a ${sigEq(a)}\\ \\text{m/s}^2$`] };
+    } },
+    capenergy: { lesson: "hs-05", name: "Dielectric insertion energy", make() {
+      const U0 = pick([10, 20, 40]), k = pick([2, 4, 5]), conn = Math.random() < 0.5;
+      return { prompt: `A capacitor stores $U_0 = ${U0}\\ \\mu\\text{J}$. A dielectric slab ($\\kappa = ${k}$) is inserted while the battery is ${conn ? "connected ($V$ fixed)" : "disconnected ($Q$ fixed)"}. Find the new stored energy $U$.`, steps: [
+        conn ? `With $V$ fixed, $U = \\kappa U_0 = ${k}\\cdot${U0} = ${k * U0}\\ \\mu\\text{J}$.` : `With $Q$ fixed, $U = U_0/\\kappa = ${U0}/${k} ${sigEq(U0 / k)}\\ \\mu\\text{J}$.`] };
+    } },
+    rcdecay: { lesson: "hs-06", name: "RC / RL time constant", make() {
+      const R0 = pick([10, 20, 50]), C = pick([2, 4, 5]);
+      return { prompt: `A capacitor $C = ${C}\\ \\mu\\text{F}$ discharges through $R = ${R0}\\ \\text{k}\\Omega$. Find the time constant $\\tau$ in ms.`, steps: [
+        `$\\tau = RC = (${R0}\\times10^3)(${C}\\times10^{-6})$.`,
+        `Answer: $\\tau = ${R0 * C}$ ms`] };
+    } },
+    lcrres: { lesson: "hs-07", name: "LCR resonance & Q-factor", make() {
+      const L = pick([1, 4, 9]), C = pick([1, 4]), R0 = pick([10, 20]);
+      const w0 = 1 / Math.sqrt(L * 1e-3 * C * 1e-6), Q = (1 / R0) * Math.sqrt((L * 1e-3) / (C * 1e-6));
+      return { prompt: `A series LCR circuit has $R = ${R0}\\ \\Omega$, $L = ${L}$ mH, and $C = ${C}\\ \\mu\\text{F}$. Find $\\omega_0$ and the quality factor $Q$.`, steps: [
+        `$\\omega_0 = \\dfrac{1}{\\sqrt{LC}} ${sigEq(w0)}$ rad/s.`,
+        `Answer: $Q = \\dfrac{1}{R}\\sqrt{\\dfrac{L}{C}} ${sigEq(Q)}$`] };
+    } },
+    lcfreq: { lesson: "hs-08", name: "Critical damping resistance", make() {
+      const L = pick([1, 4]), C = pick([1, 4, 25]);
+      const Rc = 2 * Math.sqrt((L * 1e-3) / (C * 1e-6));
+      return { prompt: `Find the critical damping resistance $R_c$ for a series LCR circuit with $L = ${L}$ mH and $C = ${C}\\ \\mu\\text{F}$.`, steps: [
+        `$R_c = 2\\sqrt{L/C}$.`,
+        `Answer: $R_c ${sigEq(Rc)}\\ \\Omega$`] };
+    } },
+
+    // ---------- General Aptitude (Part A) 10.01–10.03 ----------
+    pipeswork: { lesson: "apt-01", name: "Pipes & average speed (Part A)", make() {
+      const t1 = pick([3, 4, 6]), t2 = pick([6, 12]), T = (t1 * t2) / (t1 + t2);
+      return { prompt: `Pipe A fills a tank in $${t1}$ hours and pipe B fills it in $${t2}$ hours. How many hours do they take together?`, steps: [
+        `Combined rate $= \\dfrac{1}{${t1}} + \\dfrac{1}{${t2}} = \\dfrac{${t1 + t2}}{${t1 * t2}}$ tank/h.`,
+        `Answer: $T = \\dfrac{${t1 * t2}}{${t1 + t2}} ${sigEq(T)}$ h`] };
+    } },
+    handshakes: { lesson: "apt-02", name: "Handshakes / Venn counting (Part A)", make() {
+      const n = R(8, 20);
+      return { prompt: `In a room of $${n}$ people, everyone shakes hands with everyone else once. How many total handshakes occur?`, steps: [
+        `$\\binom{${n}}{2} = \\dfrac{${n}(${n - 1})}{2}$.`,
+        `Answer: $${(n * (n - 1)) / 2}$`] };
+    } },
+    clockangle: { lesson: "apt-03", name: "Clock hands angle (Part A)", make() {
+      const H = R(1, 11), M = pick([10, 20, 30, 40, 50]);
+      let ang = Math.abs(30 * H - 5.5 * M); if (ang > 180) ang = 360 - ang;
+      return { prompt: `Find the smaller angle (in degrees) between the hour and minute hands of a clock at $${H}:${M}$.`, steps: [
+        `$\\theta = |30(${H}) - 5.5(${M})| = |${30 * H} - ${5.5 * M}| = ${Math.abs(30 * H - 5.5 * M)}^\\circ$.`,
+        `Answer: $${ang}^\\circ$`] };
+    } },
   });
 
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.

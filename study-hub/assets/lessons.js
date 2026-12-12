@@ -84,5 +84,8 @@ window.LESSONS = [
   { id: "hs-06", module: 0, n: "06", title: "Inductance, RC & RL circuits", file: "higher-secondary/06-rc-rl.html", ready: true },
   { id: "hs-07", module: 0, n: "07", title: "AC: reactance, impedance & LCR resonance", file: "higher-secondary/07-ac-lcr.html", ready: true },
   { id: "hs-08", module: 0, n: "08", title: "LC oscillations & damped LCR", file: "higher-secondary/08-lc-oscillations.html", ready: true },
+  { id: "apt-01", module: 10, n: "01", title: "Numerical ability, percentages & rates", file: "aptitude/01-numerical-rates.html", ready: true },
+  { id: "apt-02", module: 10, n: "02", title: "Combinatorics, counting & probability", file: "aptitude/02-combinatorics-probability.html", ready: true },
+  { id: "apt-03", module: 10, n: "03", title: "Geometry, series & data interpretation", file: "aptitude/03-geometry-data.html", ready: true },
 ];
-window.MODULES = ["Higher Secondary Foundations", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle"];
+window.MODULES = ["Higher Secondary Foundations", "Mathematical Methods", "Classical Mechanics", "Electromagnetic Theory", "Quantum Mechanics", "Thermo & Stat Physics", "Electronics & Experimental", "Atomic & Molecular", "Condensed Matter", "Nuclear & Particle", "General Aptitude (Part A)"];
