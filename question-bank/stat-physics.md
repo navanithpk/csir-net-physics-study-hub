@@ -12,8 +12,8 @@ Format and status marks as in `math-methods.md`:
 | Dec 2013 | C | 63 | 01 | Carnot engine between two equal bodies: final temperature $\sqrt{T_1T_2}$ | 🟡 | C | ✅ | 78L | 01 step 15 |
 | Dec 2014 | C | 62 | 01 | Irreversible adiabatic expansion ends hotter than reversible: $T_2' > T_2$ | 🟢 | B | ✅ | 121R–122L | 01 step 15 |
 | 2011 | B | — | 02 | Which quantity is minimised/conserved (Gibbs free energy, entropy …) | 🟢 | — | 🔎 | 10R | |
-| June 2014 | B | — | 02 | Entropy $S(U)$ given: find the Gibbs potential | 🟡 | — | 🔎 | 89L | |
-| June 2014 | B | 29 | 02/07 | Free energy $F$ depending on a parameter | 🟡 | — | 🔎 | 89R | |
+| June 2014 | B | 23 | 02 | $S = cU^{3/4}V^{1/4}$: find the Gibbs potential $G = U - TS + PV$ (zero) | 🟡 | C | ✅ | 89L | 02 step 13 |
+| June 2014 | B | 29 | 02/07 | $F = -a\Psi^2 + b\Psi^6$: equilibrium $\Psi = \pm(a/3b)^{1/4}$ | 🟡 | C | ✅ | 89R–90L | 02 step 13 |
 | Dec 2012 | B | 38 | 03 | $S = k_B\ln\Gamma$: $\Gamma$ is a maximum at equilibrium | 🟢 | — | 🔎 | 41R | |
 | 2012 | C | — | 04 | Internal energy and free energy of $N$ particles (partition function given) | 🟡 | — | 🔎 | 26L, 28L | |
 | Dec 2012 | B | 40 | 04 | Three Ising spins $E = -J(S_1S_2 + S_2S_3 + S_3S_1)$: ground energy and degeneracy | 🟢 | — | 🔎 | 42L | |
@@ -25,6 +25,7 @@ Format and status marks as in `math-methods.md`:
 | 2012 | C | 63 | 06 | Black-body radiation: entropy when $T \to 2T$ (×8) | 🟢 | — | 🔎 | 28R | |
 | June 2014 | B | — | 06 | Black-body energy density $E_T(\lambda)$ | 🟢 | — | 🔎 | 89R | |
 | Dec 2013 | C | — | 07 | First-order transition: discontinuity in Gibbs-energy derivatives | 🟢 | — | 🔎 | 82L | |
+| Dec 2013 | B | 38 | 02/07 | Melting of ice: the quantity that does not jump is the Gibbs free energy | 🟢 | C | ✅ | 74R | 02 step 13 |
 | Dec 2013 | B | — | 08 | Maxwell velocity distribution | 🟢 | — | 🔎 | 75L | |
 | Dec 2013 | C | 62 | 08 | Biased random walk on a square lattice: expected displacement | 🟡 | — | 🔎 | 78L | |
 | Dec 2014 | C | 63 | 08 | Random walk with $p = 2/3$, $q = 1/3$: mean displacement $n/3$ | 🟢 | — | 🔎 | 122L | |

@@ -2009,6 +2009,62 @@
     } },
   });
 
+  // ---- Module 5 · lesson 02: thermodynamic potentials ----
+  Object.assign(GEN, {
+    tpot: { lesson: "th-02", name: "Enthalpy, Helmholtz and Gibbs free energy from U, T, S, P, V", make() {
+      const U = R(5, 30) * 100, T = pick([250, 300, 400, 500]), S = pick([1, 1.5, 2, 2.5, 3, 4]);
+      const Pb = pick([1, 2, 5]), Vm = pick([1, 2, 3, 4, 5]), PV = Pb * Vm * 100, TS = T * S;
+      return { prompt: `A thermodynamic system has internal energy $U = ${U}$ J, temperature $T = ${T}$ K, entropy $S = ${S}$ J/K, pressure $P = ${Pb}\\times10^5$ Pa and volume $V = ${Vm}\\times10^{-3}\\ \\text{m}^3$. Find its enthalpy $H$, Helmholtz free energy $F$ and Gibbs free energy $G$.`, steps: [
+        `$PV = ${Pb}\\times10^5\\cdot${Vm}\\times10^{-3} = ${PV}$ J.`,
+        `$TS = ${T}\\cdot${S} = ${TS}$ J.`,
+        `$H = U + PV = ${U} + ${PV} = ${U + PV}$ J.`,
+        `$F = U - TS = ${U} - ${TS} = ${U - TS}$ J.`,
+        `$G = U - TS + PV = ${U - TS} + ${PV} = ${U - TS + PV}$ J. (Check: $G = H - TS = ${U + PV} - ${TS}$ ✓.)`,
+        `Answer: $H = ${U + PV}$ J, $\\ F = ${U - TS}$ J, $\\ G = ${U - TS + PV}$ J`] };
+    } },
+    tenergy: { lesson: "th-02", name: "Energy equation for a van der Waals gas", make() {
+      const n = pick([1, 2]), a = pick([0.1, 0.2, 0.4, 0.5]), b = pick([3, 4]), k = pick([2, 4, 5]);
+      const an2 = a * n * n, P1 = an2 * 1e6, dU = an2 * (1000 - 1000 / k);
+      return { prompt: `${n} mol of a van der Waals gas obeys $P = \\dfrac{nRT}{V - nb} - \\dfrac{an^2}{V^2}$, with $a = ${a}\\ \\text{Pa m}^6\\,\\text{mol}^{-2}$ and $b = ${b}\\times10^{-5}\\ \\text{m}^3/\\text{mol}$. Using the energy equation $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T = T\\left(\\dfrac{\\partial P}{\\partial T}\\right)_V - P$, find $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T$ at $V = 1.0$ L, and the change in internal energy when the gas expands isothermally from 1.0 L to ${k}.0 L.`, steps: [
+        `$\\left(\\dfrac{\\partial P}{\\partial T}\\right)_V = \\dfrac{nR}{V - nb}$, so $T\\left(\\dfrac{\\partial P}{\\partial T}\\right)_V = \\dfrac{nRT}{V - nb}$.`,
+        `Subtracting $P$: $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T = \\dfrac{an^2}{V^2}$. The constant $b$ cancels.`,
+        `At $V = 1.0\\times10^{-3}\\ \\text{m}^3$: $\\dfrac{${a}\\cdot${n * n}}{10^{-6}} = ${sig(P1)}$ Pa.`,
+        `$\\Delta U = an^2\\left(\\dfrac1{V_1} - \\dfrac1{V_2}\\right) = ${sig(an2)}\\,(1000 - ${1000 / k}) = ${sig(an2)}\\cdot${1000 - 1000 / k} = ${sig(dU)}$ J, with $V$ in m³ ($1/V_1 = 1000$ and $1/V_2 = ${1000 / k}\\ \\text{m}^{-3}$).`,
+        `Answer: $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T = ${sig(P1)}$ Pa, $\\ \\Delta U = ${sig(dU)}$ J`] };
+    } },
+    tcpcv: { lesson: "th-02", name: "Cp − Cv from expansion and compressibility", make() {
+      const T = pick([200, 300, 400]), Vm = pick([1, 2, 5]), be = pick([2, 3, 4, 5]), ka = pick([1, 2, 4, 5]);
+      const TV = T * Vm * 1e-5, b2 = (be * be) * 1e-10, D = TV * b2 / (ka * 1e-11);
+      return { prompt: `At $T = ${T}$ K, a solid has molar volume $${Vm}\\times10^{-5}\\ \\text{m}^3/\\text{mol}$, volume expansion coefficient $\\beta = ${be}\\times10^{-5}\\ \\text{K}^{-1}$ and isothermal compressibility $\\kappa_T = ${ka}\\times10^{-11}\\ \\text{Pa}^{-1}$. Find $C_P - C_V$ per mole.`, steps: [
+        `The relation is $C_P - C_V = \\dfrac{TV\\beta^2}{\\kappa_T}$.`,
+        `$TV = ${T}\\cdot${Vm}\\times10^{-5} = ${sig(TV)}$.`,
+        `$\\beta^2 = (${be}\\times10^{-5})^2 = ${be * be}\\times10^{-10}$.`,
+        `$C_P - C_V = \\dfrac{${sig(TV)}\\cdot${be * be}\\times10^{-10}}{${ka}\\times10^{-11}} ${sigEq(D)}$ J mol⁻¹ K⁻¹.`,
+        `Answer: $C_P - C_V ${sigEq(D)}$ J mol⁻¹ K⁻¹`] };
+    } },
+    tgibbs: { lesson: "th-02", name: "Gibbs energy of a reaction and spontaneity", make() {
+      let dH, dS, T, G;
+      do { dH = pick([-400, -300, -200, -100, 100, 200, 300]); dS = pick([-200, -100, -50, 50, 100, 200, 300]); T = pick([300, 400, 500]); G = dH - (T * dS) / 1000; } while (G === 0);
+      const TS = (T * dS) / 1000, spont = G < 0;
+      return { prompt: `A reaction at constant temperature $T = ${T}$ K and constant pressure has $\\Delta H = ${dH}$ kJ/mol and $\\Delta S = ${dS}$ J/(mol K). Find $\\Delta G$ for the reaction. State whether the reaction is spontaneous in the forward direction, and, if it is, the maximum non-expansion work obtainable per mole.`, steps: [
+        `$T\\Delta S = ${T}\\cdot(${dS})/1000 = ${TS}$ kJ/mol.`,
+        `$\\Delta G = \\Delta H - T\\Delta S = ${dH} - (${TS}) = ${G}$ kJ/mol.`,
+        spont ? `$\\Delta G \\lt 0$, so the reaction is spontaneous at constant $T$ and $P$.` : `$\\Delta G \\gt 0$, so the reaction is not spontaneous in the forward direction; the reverse reaction is.`,
+        spont ? `The maximum non-expansion work is $-\\Delta G = ${-G}$ kJ per mole.` : `No work can be extracted from the forward reaction; at least ${G} kJ per mole must be supplied.`,
+        `Answer: $\\Delta G = ${G}$ kJ/mol, ${spont ? `spontaneous, $W_{\\max} = ${-G}$ kJ/mol` : "not spontaneous"}`] };
+    } },
+    tcc: { lesson: "th-02", name: "Clausius–Clapeyron slope and shift of the transition temperature", make() {
+      const T = pick([300, 400, 500]), dvt = pick([2, 4, 5, 10, 20]), s = pick([1, 2, 3, 4, 5, 6, 8]), dT = pick([2, 5, 10]);
+      const L = s * 100 * T * dvt, dv = dvt / 10, Tdv = (T * dvt) / 10;
+      return { prompt: `At $T = ${T}$ K, a liquid boils with latent heat of vaporisation $L = ${sig(L)}\\ \\text{J/kg}$, and its specific volume increases by $${dv}\\ \\text{m}^3/\\text{kg}$ on vaporising. Use the Clausius–Clapeyron equation to find $dP/dT$ along the boiling curve, in kPa/K, and the pressure increase that raises the boiling point by ${dT} K. (Take the slope to be constant over this range.)`, steps: [
+        `The Clausius–Clapeyron equation is $\\dfrac{dP}{dT} = \\dfrac{L}{T\\,\\Delta v}$.`,
+        `$T\\Delta v = ${T}\\cdot${dv} = ${Tdv}\\ \\text{m}^3\\,\\text{K/kg}$.`,
+        `$\\dfrac{dP}{dT} = \\dfrac{${sig(L)}}{${Tdv}} = ${sig(s * 1000)}$ Pa/K $= ${s}$ kPa/K.`,
+        `$\\Delta P = \\dfrac{dP}{dT}\\,\\Delta T = ${s}\\cdot${dT} = ${s * dT}$ kPa.`,
+        `Answer: $dP/dT = ${s}$ kPa/K, $\\ \\Delta P = ${s * dT}$ kPa`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

@@ -40,7 +40,7 @@ window.LESSONS = [
   { id: "qm-09", module: 4, n: "09", title: "Time-dependent perturbation & WKB", file: "quantum-mechanics/09-time-dependent-wkb.html" },
   { id: "qm-10", module: 4, n: "10", title: "Scattering & identical particles", file: "quantum-mechanics/10-scattering-identical.html" },
   { id: "th-01", module: 5, n: "01", title: "The laws of thermodynamics: heat, work & entropy", file: "stat-physics/01-laws.html", ready: true },
-  { id: "th-02", module: 5, n: "02", title: "Thermodynamic potentials & Maxwell relations", file: "stat-physics/02-potentials.html" },
+  { id: "th-02", module: 5, n: "02", title: "Thermodynamic potentials & Maxwell relations", file: "stat-physics/02-potentials.html", ready: true },
   { id: "th-03", module: 5, n: "03", title: "Microstates & the microcanonical ensemble", file: "stat-physics/03-microcanonical.html" },
   { id: "th-04", module: 5, n: "04", title: "The canonical ensemble & partition functions", file: "stat-physics/04-canonical.html" },
   { id: "th-05", module: 5, n: "05", title: "Grand canonical ensemble & quantum statistics", file: "stat-physics/05-quantum-statistics.html" },

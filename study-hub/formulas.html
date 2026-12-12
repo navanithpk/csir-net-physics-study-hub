@@ -40,10 +40,11 @@
   <a href="#pde">PDEs &amp; Green's functions</a>
   <a href="#em-stat">3.01 · Electrostatics</a>
   <a href="#th-laws">5.01 · Laws of thermodynamics</a>
+  <a href="#th-pot">5.02 · Thermodynamic potentials</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials).</p>
 
   <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
   <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
@@ -280,6 +281,22 @@
     <tr><td>Second law</td><td>$\Delta S_{\text{isolated}} \ge 0$; free expansion $nR\ln\frac{V_2}{V_1}$; heat flow $Q\left(\frac1{T_c} - \frac1{T_h}\right)$</td></tr>
     <tr><td>Two equal bodies</td><td>Reversible engine: $T_f = \sqrt{T_1T_2}$, $W = C(\sqrt{T_1} - \sqrt{T_2})^2$; contact: $T_f = \frac{T_1 + T_2}{2}$</td></tr>
     <tr><td>Irreversible adiabat</td><td>Less work than reversible, ends hotter ($T_2' \gt T_2$), $\Delta S \gt 0$</td></tr>
+  </table>
+
+  <h2 id="th-pot">5.02 · Thermodynamic potentials &amp; Maxwell relations</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Definitions</td><td>$H = U + PV$, $F = U - TS$, $G = U - TS + PV$</td></tr>
+    <tr><td>Differentials</td><td>$dU = T\,dS - P\,dV$, $dH = T\,dS + V\,dP$, $dF = -S\,dT - P\,dV$, $dG = -S\,dT + V\,dP$</td></tr>
+    <tr><td>From $G$ and $F$</td><td>$S = -\left(\frac{\partial G}{\partial T}\right)_P$, $V = \left(\frac{\partial G}{\partial P}\right)_T$; $S = -\left(\frac{\partial F}{\partial T}\right)_V$, $P = -\left(\frac{\partial F}{\partial V}\right)_T$</td></tr>
+    <tr><td>Maxwell relations</td><td>$\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V$, $\ \left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P$, $\ \left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V$, $\ \left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P$</td></tr>
+    <tr><td>Energy equation</td><td>$\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial P}{\partial T}\right)_V - P$: $0$ (ideal gas), $\frac{an^2}{V^2}$ (van der Waals)</td></tr>
+    <tr><td>Response functions</td><td>$\beta = \frac1V\left(\frac{\partial V}{\partial T}\right)_P$, $\kappa_T = -\frac1V\left(\frac{\partial V}{\partial P}\right)_T$; $C_P - C_V = \frac{TV\beta^2}{\kappa_T} \ge 0$ ($= nR$ for an ideal gas)</td></tr>
+    <tr><td>Equilibrium</td><td>Isolated: $S$ max. Fixed $T, V$: $F$ min. Fixed $T, P$: $G$ min. $W_{\max} = -\Delta F$ ($T$ fixed); $W_{	ext{other,max}} = -\Delta G$ ($T, P$ fixed)</td></tr>
+    <tr><td>Chemical potential</td><td>$dG = -S\,dT + V\,dP + \mu\,dN$, $\mu = G/N$; $d\mu = -s\,dT + v\,dP$; ideal gas $\mu = \mu_0 + kT\ln\frac{P}{P_0}$</td></tr>
+    <tr><td>Clausius–Clapeyron</td><td>$\frac{dP}{dT} = \frac{L}{T\,\Delta v}$; negative for ice melting. First-order transition: $G$ continuous; $S$, $V$, $U$, $F$ jump</td></tr>
+    <tr><td>Throttling</td><td>$H$ constant; $\mu_{JT} = \frac1{C_P}\left[T\left(\frac{\partial V}{\partial T}\right)_P - V\right]$, zero for an ideal gas</td></tr>
+    <tr><td>Reading $S(U,V)$</td><td>$\frac1T = \frac{\partial S}{\partial U}$, $\ \frac PT = \frac{\partial S}{\partial V}$; extensive $S$ gives $U = TS - PV$, so $G = 0$</td></tr>
   </table>
 </main>
 </div>

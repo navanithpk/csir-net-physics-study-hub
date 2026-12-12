@@ -357,6 +357,16 @@ window.LIBRARY = {
       12: [{ book: "schroeder", where: "§2.6 Free expansion and the entropy of mixing", pages: [78, 80] },
            { book: "schroeder", where: "§3.2 Heat flow between bodies; the Clausius inequality", pages: [95, 96] }],
     },
+    "th-02": {
+      3:  [{ book: "schroeder", where: "§5.1 The four potentials: H, F and G (Figures 5.1 and 5.2)", pages: [149, 151] }],
+      4:  [{ book: "schroeder", where: "§5.1 Thermodynamic identities for H, F and G", pages: [157, 158] }],
+      5:  [{ book: "schroeder", where: "§5.1 Maxwell relations (derived in Problem 5.12)", pages: [158, 159] }],
+      9:  [{ book: "schroeder", where: "§5.1 Free energy as available work: ΔF ≤ W and ΔG ≤ W_other", pages: [150, 151] },
+           { book: "schroeder", where: "§5.1 Electrolysis, fuel cells and batteries (the 286 kJ and 237 kJ example)", pages: [152, 153] },
+           { book: "schroeder", where: "§5.2 Free energy as a force toward equilibrium", pages: [161, 162] }],
+      10: [{ book: "schroeder", where: "§5.2 Gibbs free energy and the chemical potential: G = Nμ", pages: [163, 164] }],
+      11: [{ book: "schroeder", where: "§5.3 The Clausius–Clapeyron relation", pages: [172, 174] }],
+    },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },
            { book: "goldstein", where: "§3.1 Reduction to the equivalent one-body problem", pages: [70, 72] }],

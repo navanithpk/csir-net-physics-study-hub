@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Thermodynamic potentials · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="th-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Thermodynamic potentials &amp; Maxwell relations</h1>
+  <p class="meta">Module 5 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why does ice melt above 0 °C, and not below?</h2>
+    <p>Energy alone cannot answer this question. Melting ice absorbs heat, so it raises the energy of the water, yet ice still melts at room temperature.</p>
+    <p>Entropy alone cannot answer it either. Entropy of the water increases on melting, yet ice does not melt in a freezer.</p>
+    <p>The deciding quantity combines both: the Gibbs free energy $G = U - TS + PV$. At constant temperature and pressure, a system moves to the state of lowest $G$. Ice has the lower $G$ below $0\ °$C, and water has the lower $G$ above it.</p>
+    <div class="idea">The functions $U$, $H$, $F$ and $G$ are called <b>thermodynamic potentials</b>. Each one is the right quantity to extremise when a different pair of variables is held fixed. The <b>Maxwell relations</b> follow from them, and they turn quantities that are hard to measure (entropy) into quantities that are easy to measure ($P$, $V$, $T$).</div>
+    <p>CSIR sets about one question per paper from this lesson, usually on a Gibbs potential, a free energy, or the continuity of $G$ at a phase transition.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions. Use $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$ and $\ln2 = 0.693$.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Find $\dfrac{\partial f}{\partial x}$ and $\dfrac{\partial f}{\partial y}$ for $f = x^2y^3$, and confirm that the two mixed second derivatives agree. <br>
+      (2) Differentiate $P = \dfrac{nRT}{V - nb}$ with respect to $T$ at fixed $V$. <br>
+      (3) Write $dU$ for a reversible process in terms of $dS$ and $dV$. <br>
+      (4) Differentiate $-nRT\ln V$ with respect to $V$ at fixed $T$. <br>
+      (5) Find the entropy change when 1 mol of an ideal gas expands isothermally to twice its volume.
+      <div class="walk">
+        <div class="ln">(1) $\dfrac{\partial f}{\partial x} = 2xy^3$ and $\dfrac{\partial f}{\partial y} = 3x^2y^2$. Mixed: $\dfrac{\partial}{\partial y}(2xy^3) = 6xy^2$ and $\dfrac{\partial}{\partial x}(3x^2y^2) = 6xy^2$ ✓.</div>
+        <div class="ln">(2) $\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{nR}{V - nb}$.</div>
+        <div class="ln">(3) $dU = T\,dS - P\,dV$ (first law with $\delta Q = T\,dS$ and $\delta W = P\,dV$).</div>
+        <div class="ln">(4) $-\dfrac{nRT}{V}$.</div>
+        <div class="ln">(5) $\Delta S = nR\ln2 = 8.314\cdot0.693 = 5.76$ J/K.</div>
+      </div>
+    </div>
+    <div class="remember">Two facts carry this whole lesson: for a smooth function, the mixed second derivatives are equal, $\dfrac{\partial^2f}{\partial x\,\partial y} = \dfrac{\partial^2f}{\partial y\,\partial x}$; and $dU = T\,dS - P\,dV$ for a reversible process.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The four potentials">
+    <h2>Step 3 · The four thermodynamic potentials</h2>
+    <div class="idea">Starting from the internal energy $U$, add or subtract the products $PV$ and $TS$: $$H = U + PV,\qquad F = U - TS,\qquad G = U - TS + PV.$$ These are the <b>enthalpy</b>, the <b>Helmholtz free energy</b> and the <b>Gibbs free energy</b>. The operation of swapping a variable for its partner (here $V \to P$ or $S \to T$) is called a <b>Legendre transformation</b>.</div>
+    <div class="example"><span class="tagline">Worked example: a system has $U = 1200$ J, $T = 300$ K, $S = 2.0$ J/K, $P = 1.0\times10^5$ Pa and $V = 1.0\times10^{-3}\ \text{m}^3$. Find $H$, $F$ and $G$.</span>
+      <div class="walk">
+        <div class="ln">$PV = 10^5\cdot10^{-3} = 100$ J and $TS = 300\cdot2.0 = 600$ J.</div>
+        <div class="ln">$H = U + PV = 1200 + 100 = 1300$ J.</div>
+        <div class="ln">$F = U - TS = 1200 - 600 = 600$ J.</div>
+        <div class="ln">$G = U - TS + PV = 1200 - 600 + 100 = 700$ J. (Check: $G = F + PV = 600 + 100$ ✓.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A system has $U = 900$ J, $T = 250$ K, $S = 1.6$ J/K, $P = 2.0\times10^5$ Pa and $V = 1.5\times10^{-3}\ \text{m}^3$. Find $H$, $F$ and $G$.
+      <div class="walk">
+        <div class="ln">$PV = 2\times10^5\cdot1.5\times10^{-3} = 300$ J and $TS = 250\cdot1.6 = 400$ J.</div>
+        <div class="ln">$H = 900 + 300 = 1200$ J.</div>
+        <div class="ln">$F = 900 - 400 = 500$ J.</div>
+        <div class="ln">$G = 900 - 400 + 300 = 800$ J.</div>
+      </div>
+    </div>
+    <div class="remember">$H = U + PV$, $F = U - TS$, $G = U - TS + PV$. Memory aid: $F$ is the energy that is "free" to be turned into work at constant $T$; $G$ is the energy "free" at constant $T$ and $P$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Natural variables">
+    <h2>Step 4 · Differentials and natural variables</h2>
+    <div class="idea">Differentiate each definition and use $dU = T\,dS - P\,dV$: $$dU = T\,dS - P\,dV,\qquad dH = T\,dS + V\,dP,$$ $$dF = -S\,dT - P\,dV,\qquad dG = -S\,dT + V\,dP.$$ The variables in each differential are the <b>natural variables</b> of that potential: $U(S, V)$, $H(S, P)$, $F(T, V)$, $G(T, P)$. If a potential is known as a function of its natural variables, every other quantity follows by differentiation, for example $S = -\left(\dfrac{\partial G}{\partial T}\right)_P$ and $V = \left(\dfrac{\partial G}{\partial P}\right)_T$.</div>
+    <div class="example"><span class="tagline">Worked example: for 1 mol, $F(T, V) = -RT\ln\dfrac{V}{V_0} - cT^2$ with $c = 0.010\ \text{J/K}^2$. Find $P$, $S$ and $U$, then evaluate $U$ and $C_V$ at $T = 300$ K.</span>
+      <div class="walk">
+        <div class="ln">$P = -\left(\dfrac{\partial F}{\partial V}\right)_T = \dfrac{RT}{V}$. This is the ideal-gas law.</div>
+        <div class="ln">$S = -\left(\dfrac{\partial F}{\partial T}\right)_V = R\ln\dfrac{V}{V_0} + 2cT$.</div>
+        <div class="ln">$U = F + TS = -RT\ln\dfrac{V}{V_0} - cT^2 + RT\ln\dfrac{V}{V_0} + 2cT^2 = cT^2$. It depends on $T$ alone, as it must for an ideal gas.</div>
+        <div class="ln">At 300 K: $U = 0.010\cdot300^2 = 0.010\cdot90000 = 900$ J.</div>
+        <div class="ln">$C_V = \dfrac{dU}{dT} = 2cT = 2\cdot0.010\cdot300 = 6.0$ J/K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For 1 mol, $G(T, P) = RT\ln\dfrac{P}{P_0} - bT^2$ with $b = 0.020\ \text{J/K}^2$. Find $V$ and $S$ as functions of $T$ and $P$. Then find $H$ at $P = P_0$ and $T = 250$ K, and $V$ at $T = 250$ K and $P = 2.0\times10^5$ Pa.
+      <div class="hint">Use $V = \left(\dfrac{\partial G}{\partial P}\right)_T$, $S = -\left(\dfrac{\partial G}{\partial T}\right)_P$ and $H = G + TS$.</div>
+      <div class="walk">
+        <div class="ln">$V = \dfrac{\partial G}{\partial P} = \dfrac{RT}{P}$.</div>
+        <div class="ln">$S = -\dfrac{\partial G}{\partial T} = -R\ln\dfrac{P}{P_0} + 2bT$.</div>
+        <div class="ln">At $P = P_0$ the logarithm is zero: $S = 2bT$ and $H = G + TS = -bT^2 + 2bT^2 = bT^2$.</div>
+        <div class="ln">At 250 K: $H = 0.020\cdot250^2 = 0.020\cdot62500 = 1250$ J.</div>
+        <div class="ln">$V = \dfrac{8.314\cdot250}{2.0\times10^5} = \dfrac{2078.5}{2.0\times10^5} = 1.04\times10^{-2}\ \text{m}^3$.</div>
+      </div>
+    </div>
+    <div class="remember">$dU = T\,dS - P\,dV$, $dH = T\,dS + V\,dP$, $dF = -S\,dT - P\,dV$, $dG = -S\,dT + V\,dP$. Each potential is a function of its own pair of natural variables, and its first derivatives give the other quantities.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Maxwell relations">
+    <h2>Step 5 · The Maxwell relations</h2>
+    <div class="idea">Each potential is a smooth function, so its mixed second derivatives are equal. Applying this to the four differentials gives four identities: $$\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V,\qquad \left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P,$$ $$\boxed{\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V},\qquad \boxed{\left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P}.$$ The boxed pair are the most useful. Their right-hand sides can be read from an equation of state.</div>
+    <div class="example"><span class="tagline">Worked example: derive the relation from $F$ and the one from $G$</span>
+      <div class="walk">
+        <div class="ln">$dF = -S\,dT - P\,dV$, so $-S = \left(\dfrac{\partial F}{\partial T}\right)_V$ and $-P = \left(\dfrac{\partial F}{\partial V}\right)_T$.</div>
+        <div class="ln">Mixed derivatives: $\dfrac{\partial}{\partial V}\left(-S\right)_T = \dfrac{\partial}{\partial T}\left(-P\right)_V$, that is, $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$.</div>
+        <div class="ln">$dG = -S\,dT + V\,dP$, so $-S = \left(\dfrac{\partial G}{\partial T}\right)_P$ and $V = \left(\dfrac{\partial G}{\partial P}\right)_T$.</div>
+        <div class="ln">Mixed derivatives: $-\left(\dfrac{\partial S}{\partial P}\right)_T = \left(\dfrac{\partial V}{\partial T}\right)_P$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Derive the Maxwell relation that follows from $dU = T\,dS - P\,dV$, and the one that follows from $dH = T\,dS + V\,dP$.
+      <div class="walk">
+        <div class="ln">$U(S, V)$: $T = \left(\dfrac{\partial U}{\partial S}\right)_V$ and $-P = \left(\dfrac{\partial U}{\partial V}\right)_S$.</div>
+        <div class="ln">Equal mixed derivatives: $\left(\dfrac{\partial T}{\partial V}\right)_S = -\left(\dfrac{\partial P}{\partial S}\right)_V$.</div>
+        <div class="ln">$H(S, P)$: $T = \left(\dfrac{\partial H}{\partial S}\right)_P$ and $V = \left(\dfrac{\partial H}{\partial P}\right)_S$.</div>
+        <div class="ln">Equal mixed derivatives: $\left(\dfrac{\partial T}{\partial P}\right)_S = \left(\dfrac{\partial V}{\partial S}\right)_P$.</div>
+      </div>
+    </div>
+    <div class="remember">The two useful Maxwell relations: $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$ (from $F$) and $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$ (from $G$). To rederive any of them: write the differential, read off the two first derivatives, equate the mixed second derivatives.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Entropy from an equation of state">
+    <h2>Step 6 · Finding entropy changes from an equation of state</h2>
+    <div class="idea">Entropy cannot be measured directly, but the Maxwell relations convert it into derivatives of $P$, $V$ and $T$: $$\Delta S\Big|_T = \int\left(\frac{\partial P}{\partial T}\right)_V dV\quad\text{or}\quad \Delta S\Big|_T = -\int\left(\frac{\partial V}{\partial T}\right)_P dP.$$ For a van der Waals gas, $P = \dfrac{nRT}{V - nb} - \dfrac{an^2}{V^2}$, so $\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{nR}{V - nb}$.</div>
+    <div class="example"><span class="tagline">Worked example: 1 mol of an ideal gas at 300 K is compressed isothermally from 1 bar to 2 bar. Find the entropy change of the gas.</span>
+      <div class="walk">
+        <div class="ln">$V = \dfrac{nRT}{P}$, so $\left(\dfrac{\partial V}{\partial T}\right)_P = \dfrac{nR}{P}$.</div>
+        <div class="ln">$\left(\dfrac{\partial S}{\partial P}\right)_T = -\dfrac{nR}{P}$, so $\Delta S = -nR\ln\dfrac{P_2}{P_1}$.</div>
+        <div class="ln">$\Delta S = -8.314\cdot\ln2 = -8.314\cdot0.693 = -5.76$ J/K. The gas becomes more ordered when squeezed, so its entropy falls.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two moles of a van der Waals gas with $b = 0.030\ \text{L/mol}$ expand isothermally from $V_1 = 1.06$ L to $V_2 = 4.06$ L. Find the change in entropy. (Take $\ln4 = 1.386$.)
+      <div class="walk">
+        <div class="ln">$nb = 2\cdot0.030 = 0.060$ L, so $V_1 - nb = 1.00$ L and $V_2 - nb = 4.00$ L.</div>
+        <div class="ln">$\Delta S = nR\ln\dfrac{V_2 - nb}{V_1 - nb} = 2\cdot8.314\cdot\ln4$.</div>
+        <div class="ln">$\Delta S = 16.628\cdot1.386 \approx 23.0$ J/K. The constant $a$ does not enter: it does not change $\left(\partial P/\partial T\right)_V$.</div>
+      </div>
+    </div>
+    <div class="remember">Maxwell relations turn entropy into measurable quantities: $\Delta S|_T = \int(\partial P/\partial T)_V\,dV = -\int(\partial V/\partial T)_P\,dP$. Ideal gas, isothermal: $\Delta S = nR\ln(V_2/V_1) = -nR\ln(P_2/P_1)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The energy equation">
+    <h2>Step 7 · The energy equation: how $U$ depends on volume</h2>
+    <div class="idea">Divide $dU = T\,dS - P\,dV$ by $dV$ at constant $T$ and apply the Maxwell relation: $$\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial P}{\partial T}\right)_V - P.$$ For an ideal gas the right side is zero: $U$ depends on $T$ alone, which is Joule's law. We now see that it follows from the equation of state. For a van der Waals gas the right side is $\dfrac{an^2}{V^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: evaluate the right side for the ideal gas and for the van der Waals gas</span>
+      <div class="walk">
+        <div class="ln">Ideal gas: $P = \dfrac{nRT}{V}$, so $T\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{nRT}{V} = P$, and the difference is $0$.</div>
+        <div class="ln">Van der Waals: $T\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{nRT}{V - nb}$.</div>
+        <div class="ln">Subtract $P = \dfrac{nRT}{V - nb} - \dfrac{an^2}{V^2}$: the difference is $\dfrac{an^2}{V^2}$.</div>
+        <div class="ln">Numbers: for $n = 1$ mol, $a = 0.36\ \text{Pa m}^6\text{mol}^{-2}$ and $V = 1.0$ L $= 10^{-3}\ \text{m}^3$: $\dfrac{0.36}{10^{-6}} = 3.6\times10^5$ Pa.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of a van der Waals gas with $a = 0.36\ \text{Pa m}^6\text{mol}^{-2}$ and $C_V = \tfrac32R$ expands freely (into a vacuum) from 1.0 L to 2.0 L. Find its temperature change.
+      <div class="hint">In a free expansion $\Delta U = 0$. Split $\Delta U$ into the part at constant $T$ and the part from the temperature change.</div>
+      <div class="walk">
+        <div class="ln">Isothermal part: $\Delta U_V = \displaystyle\int_{V_1}^{V_2}\frac{an^2}{V^2}dV = an^2\left(\frac{1}{V_1} - \frac1{V_2}\right) = 0.36\,(1000 - 500) = 180$ J.</div>
+        <div class="ln">Temperature part: $C_V\,\Delta T$, with $C_V = 1.5\cdot8.314 = 12.47$ J/K.</div>
+        <div class="ln">$\Delta U = 0$ gives $12.47\,\Delta T + 180 = 0$, so $\Delta T = -\dfrac{180}{12.47} \approx -14.4$ K. The gas cools, because it works against its own attraction.</div>
+      </div>
+    </div>
+    <div class="remember">Energy equation: $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$. It is zero for an ideal gas (Joule's law) and equals $an^2/V^2$ for a van der Waals gas.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Response functions">
+    <h2>Step 8 · Response functions and $C_P - C_V$</h2>
+    <div class="idea">The measurable responses of a substance are $$C_V = T\left(\frac{\partial S}{\partial T}\right)_V,\quad C_P = T\left(\frac{\partial S}{\partial T}\right)_P,\quad \beta = \frac1V\left(\frac{\partial V}{\partial T}\right)_P,\quad \kappa_T = -\frac1V\left(\frac{\partial V}{\partial P}\right)_T.$$ Here $\beta$ is the volume expansion coefficient and $\kappa_T$ the isothermal compressibility. They are linked by $$C_P - C_V = \frac{TV\beta^2}{\kappa_T}.$$ Stability requires $\kappa_T \gt 0$, so $C_P \ge C_V$ always.</div>
+    <div class="example"><span class="tagline">Worked example: derive the relation, then check it for an ideal gas</span>
+      <div class="walk">
+        <div class="ln">Take $S(T, V)$: $dS = \dfrac{C_V}{T}dT + \left(\dfrac{\partial P}{\partial T}\right)_V dV$, using the Maxwell relation for the second term.</div>
+        <div class="ln">Divide by $dT$ at constant $P$: $\dfrac{C_P}{T} = \dfrac{C_V}{T} + \left(\dfrac{\partial P}{\partial T}\right)_V\left(\dfrac{\partial V}{\partial T}\right)_P$.</div>
+        <div class="ln">The cyclic rule gives $\left(\dfrac{\partial P}{\partial T}\right)_V = -\dfrac{(\partial V/\partial T)_P}{(\partial V/\partial P)_T} = \dfrac{\beta}{\kappa_T}$. So $C_P - C_V = T\cdot\dfrac{\beta}{\kappa_T}\cdot V\beta = \dfrac{TV\beta^2}{\kappa_T}$.</div>
+        <div class="ln">Ideal gas: $\beta = \dfrac1T$ and $\kappa_T = \dfrac1P$, so $C_P - C_V = \dfrac{TV}{T^2}P = \dfrac{PV}{T} = nR$ ✓ (Mayer's relation).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A solid has molar volume $1.0\times10^{-5}\ \text{m}^3/\text{mol}$, expansion coefficient $\beta = 3.0\times10^{-5}\ \text{K}^{-1}$ and isothermal compressibility $\kappa_T = 1.0\times10^{-11}\ \text{Pa}^{-1}$ at $T = 300$ K. Find $C_P - C_V$ per mole.
+      <div class="walk">
+        <div class="ln">$TV = 300\cdot1.0\times10^{-5} = 3.0\times10^{-3}$.</div>
+        <div class="ln">$\beta^2 = (3.0\times10^{-5})^2 = 9.0\times10^{-10}$.</div>
+        <div class="ln">$C_P - C_V = \dfrac{3.0\times10^{-3}\cdot9.0\times10^{-10}}{1.0\times10^{-11}} = \dfrac{2.7\times10^{-12}}{10^{-11}} = 0.27$ J mol⁻¹ K⁻¹.</div>
+        <div class="ln">This is about 1% of the typical $C_V \approx 25$ J mol⁻¹ K⁻¹ of a solid, so $C_P \approx C_V$ for solids.</div>
+      </div>
+    </div>
+    <div class="remember">$C_P - C_V = \dfrac{TV\beta^2}{\kappa_T} \ge 0$. For an ideal gas it equals $nR$; for solids and liquids it is small, so $C_P \approx C_V$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Equilibrium and available work">
+    <h2>Step 9 · Equilibrium conditions and available work</h2>
+    <div class="idea">Which potential is extremised depends on what is held fixed: <br>• isolated system ($U$, $V$ fixed): $S$ is a <b>maximum</b>; <br>• fixed $T$ and $V$: $F$ is a <b>minimum</b>; <br>• fixed $T$ and $P$: $G$ is a <b>minimum</b>. <br>The reason is the second law: $\delta Q \le T\,dS$, so $\delta W \le -dU + T\,dS$. At constant $T$ this reads $W \le -\Delta F$, and at constant $T$ and $P$, the work other than $P\,dV$ obeys $W_{\text{other}} \le -\Delta G$.</div>
+    <div class="example"><span class="tagline">Worked example: 1 mol of an ideal gas at 300 K expands isothermally to twice its volume. Find the maximum work it can deliver.</span>
+      <div class="walk">
+        <div class="ln">$\Delta U = 0$ for an isothermal ideal gas, so $\Delta F = -T\Delta S$.</div>
+        <div class="ln">$\Delta S = R\ln2 = 8.314\cdot0.693 = 5.76$ J/K.</div>
+        <div class="ln">$\Delta F = -300\cdot5.76 = -1729$ J.</div>
+        <div class="ln">$W_{\max} = -\Delta F = 1729$ J. It agrees with $nRT\ln2$ of lesson 5.01 ✓. A reversible process reaches this limit.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the formation of 1 mol of liquid water, $\text{H}_2 + \tfrac12\text{O}_2 \to \text{H}_2\text{O}$, at 298 K and 1 bar, $\Delta H = -286$ kJ and $\Delta S = -163$ J/K. Find $\Delta G$, the maximum electrical work of a fuel cell using this reaction, and the cell's greatest possible efficiency, $-\Delta G/(-\Delta H)$.
+      <div class="walk">
+        <div class="ln">$T\Delta S = 298\cdot(-163) = -48\,574$ J $= -48.6$ kJ.</div>
+        <div class="ln">$\Delta G = \Delta H - T\Delta S = -286 - (-48.6) = -237.4$ kJ.</div>
+        <div class="ln">$W_{\text{other,max}} = -\Delta G = 237.4$ kJ per mole.</div>
+        <div class="ln">Efficiency $= \dfrac{237.4}{286} = 0.830$, or 83%. The remaining 48.6 kJ must leave as heat, to carry away the entropy lost by the reacting gases.</div>
+      </div>
+    </div>
+    <div class="remember">Isolated: $S$ maximal. Fixed $T, V$: $F$ minimal. Fixed $T, P$: $G$ minimal. Available work: $W_{\max} = -\Delta F$ at constant $T$; $W_{\text{other,max}} = -\Delta G$ at constant $T$ and $P$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Chemical potential">
+    <h2>Step 10 · The chemical potential</h2>
+    <div class="idea">Allow the number of particles $N$ to change, and add a term to each differential: $$dG = -S\,dT + V\,dP + \mu\,dN,\qquad \mu = \left(\frac{\partial G}{\partial N}\right)_{T,P}.$$ Since $G$ is extensive and $T$, $P$ are intensive, $G = N\mu$: for a single substance, $\mu$ is the Gibbs energy per particle. Then $dG = N\,d\mu + \mu\,dN$, and comparing gives the <b>Gibbs–Duhem relation</b>, $$d\mu = -s\,dT + v\,dP,$$ with $s = S/N$ and $v = V/N$. For an ideal gas, $\mu = \mu_0 + kT\ln\dfrac{P}{P_0}$.</div>
+    <div class="example"><span class="tagline">Worked example: an ideal gas at 300 K is compressed isothermally from 1 bar to 10 bar. Find the change in its molar chemical potential. (Take $\ln10 = 2.303$.)</span>
+      <div class="walk">
+        <div class="ln">At constant $T$: $d\mu = v\,dP = \dfrac{RT}{P}dP$, so $\Delta\mu = RT\ln\dfrac{P_2}{P_1}$.</div>
+        <div class="ln">$RT = 8.314\cdot300 = 2494.2$ J/mol.</div>
+        <div class="ln">$\Delta\mu = 2494.2\cdot2.303 \approx 5744$ J/mol $= 5.74$ kJ/mol. Squeezing the gas raises $\mu$: particles are then more eager to leave.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two moles of an ideal gas at 300 K are compressed isothermally from 1 bar to 3 bar. Find the change in the molar chemical potential and the change in the Gibbs energy of the gas. (Take $\ln3 = 1.099$.)
+      <div class="walk">
+        <div class="ln">$\Delta\mu = RT\ln3 = 2494.2\cdot1.099 \approx 2741$ J/mol.</div>
+        <div class="ln">$G = N\mu$ and $N$ is unchanged, so $\Delta G = 2\cdot2741 = 5482$ J $\approx 5.48$ kJ.</div>
+      </div>
+    </div>
+    <div class="remember">$dG = -S\,dT + V\,dP + \mu\,dN$; $\mu = G/N$ for a pure substance; Gibbs–Duhem: $d\mu = -s\,dT + v\,dP$. Ideal gas: $\mu = \mu_0 + kT\ln(P/P_0)$. Two phases in equilibrium have equal $\mu$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Clausius–Clapeyron">
+    <h2>Step 11 · Phase equilibrium and the Clausius–Clapeyron equation</h2>
+    <div class="idea">Two phases coexist when their chemical potentials are equal, $\mu_1 = \mu_2$. Moving along the coexistence curve, both must change by the same amount: $d\mu_1 = d\mu_2$. With the Gibbs–Duhem relation, $-s_1\,dT + v_1\,dP = -s_2\,dT + v_2\,dP$, so $$\frac{dP}{dT} = \frac{s_2 - s_1}{v_2 - v_1} = \frac{L}{T\,\Delta v},$$ where $L = T\,\Delta s$ is the latent heat. This is the <b>Clausius–Clapeyron equation</b>. The sign of the slope is the sign of $\Delta v$.</div>
+    <div class="example"><span class="tagline">Worked example: water boils at 373 K and 1 atm. The latent heat is $L = 2.26\times10^6$ J/kg, and the specific volume of steam is $1.67\ \text{m}^3/\text{kg}$ (that of liquid water, $0.001\ \text{m}^3/\text{kg}$, is negligible). Find $dP/dT$ along the boiling curve.</span>
+      <div class="walk">
+        <div class="ln">$\Delta v = 1.67 - 0.001 \approx 1.67\ \text{m}^3/\text{kg}$.</div>
+        <div class="ln">$T\Delta v = 373\cdot1.67 = 622.9$ m³ K/kg.</div>
+        <div class="ln">$\dfrac{dP}{dT} = \dfrac{2.26\times10^6}{622.9} \approx 3.63\times10^3$ Pa/K $= 3.6$ kPa/K.</div>
+        <div class="ln">So raising the pressure by 3.6 kPa (about 3.6% of an atmosphere) raises the boiling point by 1 K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Ice melts at 273 K with latent heat $3.34\times10^5$ J/kg. The specific volumes are $1.000\times10^{-3}\ \text{m}^3/\text{kg}$ (water) and $1.091\times10^{-3}\ \text{m}^3/\text{kg}$ (ice). Find $dP/dT$ along the melting curve, and the shift in the melting point when the pressure is raised by $1.0\times10^7$ Pa.
+      <div class="walk">
+        <div class="ln">$\Delta v = v_{\text{water}} - v_{\text{ice}} = (1.000 - 1.091)\times10^{-3} = -9.1\times10^{-5}\ \text{m}^3/\text{kg}$.</div>
+        <div class="ln">$T\Delta v = 273\cdot(-9.1\times10^{-5}) = -2.484\times10^{-2}$.</div>
+        <div class="ln">$\dfrac{dP}{dT} = \dfrac{3.34\times10^5}{-2.484\times10^{-2}} \approx -1.34\times10^7$ Pa/K. The slope is negative because ice is less dense than water.</div>
+        <div class="ln">$\Delta T = \dfrac{\Delta P}{dP/dT} = \dfrac{1.0\times10^7}{-1.34\times10^7} \approx -0.74$ K. The melting point falls by about 0.74 K.</div>
+      </div>
+    </div>
+    <div class="remember">Clausius–Clapeyron: $\dfrac{dP}{dT} = \dfrac{L}{T\,\Delta v}$. Coexistence means equal $\mu$ (equal $G$ per particle). The slope is positive for boiling and for most melting, but negative for ice melting, because water is denser than ice.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Enthalpy and throttling">
+    <h2>Step 12 · Enthalpy and the Joule–Thomson effect</h2>
+    <div class="idea">At constant pressure, $dH = T\,dS = \delta Q$: the enthalpy change is the heat absorbed, which is why $C_P = \left(\dfrac{\partial H}{\partial T}\right)_P$. When a gas is forced through a porous plug (<b>throttling</b>), the enthalpy stays constant, and the temperature changes by $$\mu_{JT} = \left(\frac{\partial T}{\partial P}\right)_H = \frac{1}{C_P}\left[T\left(\frac{\partial V}{\partial T}\right)_P - V\right].$$ It is zero for an ideal gas. Real gases usually cool on expansion, which is how gas liquefiers work.</div>
+    <div class="example"><span class="tagline">Worked example: derive the formula for $\mu_{JT}$, and show that it vanishes for an ideal gas</span>
+      <div class="walk">
+        <div class="ln">Use $S(T, P)$ with the Maxwell relation from $G$: $dS = \dfrac{C_P}{T}dT - \left(\dfrac{\partial V}{\partial T}\right)_P dP$.</div>
+        <div class="ln">So $dH = T\,dS + V\,dP = C_P\,dT + \left[V - T\left(\dfrac{\partial V}{\partial T}\right)_P\right]dP$.</div>
+        <div class="ln">Set $dH = 0$ and solve for $dT/dP$: $\mu_{JT} = \dfrac{1}{C_P}\left[T\left(\dfrac{\partial V}{\partial T}\right)_P - V\right]$.</div>
+        <div class="ln">Ideal gas, $V = \dfrac{nRT}{P}$: $T\left(\dfrac{\partial V}{\partial T}\right)_P = \dfrac{nRT}{P} = V$, so the bracket is zero ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of a gas obeys $V = \dfrac{RT}{P} + B$, with $B = -5.0\times10^{-5}\ \text{m}^3/\text{mol}$ (a constant) and $C_P = 29.1$ J/(mol K). Find $\mu_{JT}$, and the temperature change when the pressure drops by $5.0\times10^6$ Pa in a throttling process.
+      <div class="walk">
+        <div class="ln">$\left(\dfrac{\partial V}{\partial T}\right)_P = \dfrac{R}{P}$, so $T\left(\dfrac{\partial V}{\partial T}\right)_P - V = \dfrac{RT}{P} - \dfrac{RT}{P} - B = -B$.</div>
+        <div class="ln">$\mu_{JT} = \dfrac{-B}{C_P} = \dfrac{5.0\times10^{-5}}{29.1} = 1.72\times10^{-6}$ K/Pa.</div>
+        <div class="ln">$\Delta T = \mu_{JT}\,\Delta P = 1.72\times10^{-6}\cdot(-5.0\times10^6) \approx -8.6$ K. The gas cools.</div>
+      </div>
+    </div>
+    <div class="remember">$H = U + PV$; at constant $P$, $\Delta H = Q$. Throttling conserves $H$, and $\mu_{JT} = \dfrac{1}{C_P}\left[T\left(\dfrac{\partial V}{\partial T}\right)_P - V\right]$, which vanishes for an ideal gas.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 13 · How the exam asks about this</h2>
+    <div class="idea">CSIR tests this lesson in three ways: computing a potential from a given $S(U, V)$, minimising a free energy that depends on an order parameter, and recognising which quantities are continuous at a first-order transition. The three questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q23</span>
+      For a thermodynamic system, the entropy is related to the internal energy $U$ and the volume $V$ by $S = c\,U^{3/4}V^{1/4}$, where $c$ is a constant. Find the Gibbs potential $G = U - TS + PV$ of this system. <br>
+      (A) $\dfrac{3PU}{4T}$ &nbsp; (B) $\dfrac{cU}{3}$ &nbsp; (C) zero &nbsp; (D) $\dfrac{US}{4V}$
+      <div class="hint">Use $\dfrac1T = \left(\dfrac{\partial S}{\partial U}\right)_V$ and $\dfrac PT = \left(\dfrac{\partial S}{\partial V}\right)_U$, which follow from $dU = T\,dS - P\,dV$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac1T = \dfrac{\partial S}{\partial U} = \dfrac34cU^{-1/4}V^{1/4} = \dfrac34\dfrac SU$, so $TS = \dfrac43U$.</div>
+        <div class="ln">$\dfrac PT = \dfrac{\partial S}{\partial V} = \dfrac14cU^{3/4}V^{-3/4} = \dfrac14\dfrac SV$, so $PV = \dfrac14TS = \dfrac13U$.</div>
+        <div class="ln">$G = U - \dfrac43U + \dfrac13U = 0$. The answer is <b>(C)</b> (book: C ✓).</div>
+        <div class="ln">Quick check: $S$ is homogeneous of degree 1 in $(U, V)$, so the system is extensive, and the Euler relation gives $U = TS - PV$ directly. Then $G = 0$ immediately.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q29</span>
+      The free energy $F$ of a system depends on a thermodynamic variable $\Psi$ as $F = -a\Psi^2 + b\Psi^6$, with $a, b \gt 0$. Find the value of $\Psi$ when the system is in thermodynamic equilibrium. <br>
+      (A) zero &nbsp; (B) $\pm\left(\dfrac{a}{6b}\right)^{1/4}$ &nbsp; (C) $\pm\left(\dfrac{a}{3b}\right)^{1/4}$ &nbsp; (D) $\pm\left(\dfrac ab\right)^{1/4}$
+      <div class="walk">
+        <div class="ln">Equilibrium at fixed temperature means $F$ is a minimum, so $\dfrac{dF}{d\Psi} = 0$.</div>
+        <div class="ln">$\dfrac{dF}{d\Psi} = -2a\Psi + 6b\Psi^5 = 2\Psi\left(-a + 3b\Psi^4\right) = 0$.</div>
+        <div class="ln">Solutions: $\Psi = 0$ or $\Psi^4 = \dfrac{a}{3b}$.</div>
+        <div class="ln">Second derivative: $\dfrac{d^2F}{d\Psi^2} = -2a + 30b\Psi^4$. At $\Psi = 0$ it is $-2a \lt 0$, a maximum. At $\Psi^4 = \dfrac a{3b}$ it is $-2a + 10a = 8a \gt 0$, a minimum.</div>
+        <div class="ln">So $\Psi = \pm\left(\dfrac{a}{3b}\right)^{1/4}$. The answer is <b>(C)</b> (book: C ✓). Option (A) is the trap: $\Psi = 0$ is an extremum but not the minimum.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part B, Q38</span>
+      Consider the melting of ice into water at constant pressure. Which of the following thermodynamic quantities does <b>not</b> change discontinuously across the phase transition? <br>
+      (A) Internal energy &nbsp; (B) Helmholtz free energy &nbsp; (C) Gibbs free energy &nbsp; (D) Entropy
+      <div class="walk">
+        <div class="ln">Melting is a first-order transition: at the transition temperature the two phases have the same $G$ (equal $\mu$), so $G$ is continuous.</div>
+        <div class="ln">The first derivatives of $G$ jump: $S = -\left(\dfrac{\partial G}{\partial T}\right)_P$ (latent heat $L = T\Delta S$) and $V = \left(\dfrac{\partial G}{\partial P}\right)_T$.</div>
+        <div class="ln">Since $S$ and $V$ jump, so do $U = G + TS - PV$ and $F = G - PV$. Only $G$ is continuous. The answer is <b>(C)</b> (book: C ✓).</div>
+        <div class="ln">Option (B) is the trap. $F$ would be continuous if the volume did not change, but it does.</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: read $T$ and $P$ off $S(U, V)$ with $1/T = \partial S/\partial U$ and $P/T = \partial S/\partial V$; find equilibrium by $dF/d\Psi = 0$ and check the sign of $d^2F/d\Psi^2$; at a first-order transition $G$ is continuous while $S$, $V$, $U$ and $F$ jump.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A system has $U = 2000$ J, $T = 300$ K, $S = 3.0$ J/K and $PV = 500$ J. Find $H$, $F$ and $G$. <br>
+      (2) Which Maxwell relation follows from $dG = -S\,dT + V\,dP$? <br>
+      (3) At the boiling point, liquid and vapour coexist at equilibrium. What is $\Delta G$ for the conversion of 1 mol of liquid to vapour, and what does that imply for $\Delta S$?
+      <div class="walk">
+        <div class="ln">(1) $H = 2000 + 500 = 2500$ J. $F = 2000 - 300\cdot3.0 = 1100$ J. $G = 1100 + 500 = 1600$ J.</div>
+        <div class="ln">(2) $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$.</div>
+        <div class="ln">(3) $\Delta G = 0$, so $\Delta H = T\Delta S$, that is, $\Delta S = L/T$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Water boils at 373 K and 101.3 kPa, with $L = 2.26\times10^6$ J/kg and $v_g = 1.67\ \text{m}^3/\text{kg}$. Estimate the boiling pressure at 374 K. <br>
+      (5) A reaction at constant $T = 300$ K has $\Delta H = +40$ kJ/mol and $\Delta S = +200$ J/(mol K). Is it spontaneous at 300 K? Above what temperature is it spontaneous? <br>
+      (6) Find the change in Gibbs energy when 2 mol of an ideal gas at 300 K are compressed isothermally from 1 bar to 5 bar. (Take $\ln5 = 1.609$.)
+      <div class="walk">
+        <div class="ln">(4) Slope $= \dfrac{2.26\times10^6}{373\cdot1.67} = 3.63$ kPa/K, so $P \approx 101.3 + 3.6 = 104.9$ kPa.</div>
+        <div class="ln">(5) $\Delta G = 40\,000 - 300\cdot200 = -20\,000$ J, so yes. $\Delta G \lt 0$ when $T \gt \dfrac{\Delta H}{\Delta S} = \dfrac{40\,000}{200} = 200$ K.</div>
+        <div class="ln">(6) $\Delta G = nRT\ln\dfrac{P_2}{P_1} = 2\cdot2494.2\cdot1.609 \approx 8027$ J $\approx 8.03$ kJ.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Starting from $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$, show that any gas obeying $PV = nRT$ has $U$ depending on $T$ only. <br>
+      (8) Show that $C_P \ge C_V$ for every stable substance.
+      <div class="walk">
+        <div class="ln">(7) $P = \dfrac{nRT}{V}$ gives $\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{nR}{V}$, so $T\cdot\dfrac{nR}{V} - P = P - P = 0$. Hence $\left(\partial U/\partial V\right)_T = 0$. Joule's law is a consequence of the equation of state together with the second law.</div>
+        <div class="ln">(8) $C_P - C_V = \dfrac{TV\beta^2}{\kappa_T}$. Here $T \gt 0$, $V \gt 0$ and $\beta^2 \ge 0$. Mechanical stability requires $\kappa_T \gt 0$ (a squeezed system must shrink). So the right side is non-negative.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does each potential have its own natural variables, and what do you gain by knowing a potential as a function of them?</li>
+      <li>How does a Maxwell relation let you find an entropy change from an equation of state?</li>
+      <li>Why is $G$ minimised at constant $T$ and $P$, and why is $G$ equal in the two phases at coexistence?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Each differential contains one pair of variables, for example $dG = -S\,dT + V\,dP$. If $G(T, P)$ is known, its two first derivatives give $S$ and $V$, and everything else follows. In other variables the same potential would not contain all the information.</div>
+        <div class="ln">2. Entropy cannot be measured directly. A Maxwell relation equates $(\partial S/\partial V)_T$ with $(\partial P/\partial T)_V$, which can be read from the equation of state. Integrating over $V$ gives $\Delta S$.</div>
+        <div class="ln">3. Heat given to a reservoir at temperature $T$ adds entropy to the surroundings. The total entropy increases only if $G = U - TS + PV$ decreases (step 9). At coexistence, moving particles from one phase to the other cannot lower $G$, so the per-particle values, $\mu_1$ and $\mu_2$, must be equal.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on the four potentials, the energy equation, $C_P - C_V$, Gibbs energy of reactions, and Clausius–Clapeyron.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 5.02 complete</h2>
+    <p>You can now build $H$, $F$ and $G$ from $U$, differentiate them to recover $P$, $V$, $S$ and $T$, derive and use the Maxwell relations, and apply $G$ to equilibrium, fuel cells, phase boundaries and throttling. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $C_P - C_V = TV\beta^2/\kappa_T$ (step 8) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['th-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
