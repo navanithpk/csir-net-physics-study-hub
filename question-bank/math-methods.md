@@ -87,9 +87,18 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | June 2019 | C | 56 | 12 | Newton–Raphson iteration | 🟢 | option 2 | ✅ | paper p. 19 | mock: June 2019 |
 | June 2019 | C | 58 | 02 | Matrix in a new basis | 🟢 | option 2 | ✅ | paper p. 19 | mock: June 2019 |
 | June 2019 | C | 59 | 07 | x times the derivative of a delta function | 🟡 | option 1 | ✅ | paper p. 19 | mock: June 2019 |
+| December 2025 | B | 21 | 01 | Commutator from an anticommutator | 🟢 | option 3 | ✅ | paper p. 27 | mock: December 2025 |
+| December 2025 | B | 22 | 08 | Residue at a third-order pole | 🟡 | option 4 | ✅ | paper p. 28 | mock: December 2025 |
+| December 2025 | B | 23 | 08 | Integral of a modulus squared on the unit circle | 🟢 | option 1 | ✅ | paper p. 29 | mock: December 2025 |
+| December 2025 | B | 24 | 11 | Variance from a generating integral | 🟢 | option 1 | ✅ | paper p. 30 | mock: December 2025 |
+| December 2025 | B | 45 | 11 | Mean distance of a one-way walk | 🟢 | option 3 | ✅ | paper p. 63 | mock: December 2025 |
+| December 2025 | C | 47 | 11 | Bayes theorem for biased coins | 🟢 | option 3 | ✅ | paper p. 65 | mock: December 2025 |
+| December 2025 | C | 48 | 06 | Generating function of a recursion | 🟢 | option 2 | ✅ | paper p. 67 | mock: December 2025 |
 
 "(book)" means the answer is the book's and I haven't re-derived it yet. "(read)" means the question was read from the page image but its answer is not yet confirmed against the book's answer pages.
 
 Search method: Windows OCR of each page column, keyword search per lesson topic. The OCR text is noisy for formulas, so read the page image before using any 🔎 question.
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

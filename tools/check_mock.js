@@ -111,7 +111,7 @@ for (const g of window.MOCK_GEN) {
 }
 const count = (sec) => window.MOCK_STATIC.filter((q) => q.sec === sec).length;
 // ---------- official papers ----------
-require(path.join(hub, "assets", "official-2019-06.js"));
+for (const f of require("fs").readdirSync(path.join(hub, "assets")).sort()) if (/^official-.*\.js$/.test(f)) require(path.join(hub, "assets", f));
 for (const p of window.OFFICIAL_PAPERS) {
   for (const [sec, [n]] of Object.entries(p.parts)) if (p.qs.filter((q) => q.sec === sec).length !== n) fail(p.id, "part " + sec + " count");
   for (const q of p.qs) { if (!(q.ans >= 0 && q.ans <= 3)) fail(p.id + " " + q.n, "answer"); checkText(p.id + " " + q.n, q.sol); }

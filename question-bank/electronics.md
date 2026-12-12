@@ -31,5 +31,12 @@
 | June 2019 | C | 63 | 02 | Current-to-voltage converter | 🟢 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
 | June 2019 | C | 64 | 01 | Diode as a temperature sensor | 🟡 | option 2 | ✅ | paper p. 21 | mock: June 2019 |
 | June 2019 | C | 65 | 02 | Op-amp filter type | 🟡 | option 1 | ✅ | paper p. 21 | mock: June 2019 |
+| December 2025 | B | 40 | 02 | Op-amp differentiator that saturates | 🟡 | option 3 | ✅ | paper p. 56 | mock: December 2025 |
+| December 2025 | B | 41 | 01 | Change in collector voltage | 🟢 | option 1 | ✅ | paper p. 58 | mock: December 2025 |
+| December 2025 | C | 60 | 05 | Voltmeters that load a circuit | 🟢 | option 1 | ✅ | paper p. 84 | mock: December 2025 |
+| December 2025 | C | 61 | 03 | Circuit from a truth table | 🟢 | option 2 | ✅ | paper p. 86 | mock: December 2025 |
+| December 2025 | C | 62 | 05 | Exponent of a thermistor law | 🟢 | option 3 | ✅ | paper p. 88 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

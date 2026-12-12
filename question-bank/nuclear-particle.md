@@ -33,7 +33,12 @@ Format and status marks as in `math-methods.md`:
 | June 2019 | C | 73 | 05 | Spin-parity from a two-alpha decay | 🟡 | option 1 | ✅ | paper p. 23 | mock: June 2019 |
 | June 2019 | C | 74 | 08 | Energy dependence of neutrino scattering | 🟡 | option 2 | ✅ | paper p. 23 | mock: June 2019 |
 | June 2019 | C | 75 | 07 | Order of three lifetimes | 🟢 | option 3 | ✅ | paper p. 23 | mock: June 2019 |
+| December 2025 | C | 73 | 07 | Isospin ratio of two Delta channels | 🔴 | option 4 | ✅ | paper p. 102 | mock: December 2025 |
+| December 2025 | C | 74 | 01 | Stability with volume and surface terms | 🟢 | option 1 | ✅ | paper p. 103 | mock: December 2025 |
+| December 2025 | C | 75 | 01 | Protons inside a sharp-edged nucleus | 🟢 | option 2 | ✅ | paper p. 105 | mock: December 2025 |
 
 > Lesson 9.02 (deuteron, nuclear force): no direct deuteron question was found in the OCR of the solved papers; the 2011 C Q59 pion-proton isospin question belongs to lesson 9.07. The Exam lens uses three original practice questions, labelled as such.
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

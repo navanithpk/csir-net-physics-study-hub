@@ -21,5 +21,11 @@
 | June 2019 | C | 70 | 07 | Temperature for s-wave scattering | 🔴 | option 3 | ✅ | paper p. 22 | mock: June 2019 |
 | June 2019 | C | 71 | 05 | Rotational Raman separation | 🟢 | option 2 | ✅ | paper p. 22 | mock: June 2019 |
 | June 2019 | C | 72 | 06 | Longitudinal modes of a He–Ne laser | 🟡 | option 4 (disputed) | ⚠️ | paper p. 23 | mock: June 2019 |
+| December 2025 | C | 59 | 06 | Cavity length that fits three wavelengths | 🟡 | option 4 | ✅ | paper p. 83 | mock: December 2025 |
+| December 2025 | C | 70 | 04 | Rotational level that dissociates OH | 🟡 | option 3 | ✅ | paper p. 99 | mock: December 2025 |
+| December 2025 | C | 71 | 01 | Doppler width of an argon line | 🟡 | option 3 | ✅ | paper p. 100 | mock: December 2025 |
+| December 2025 | C | 72 | 02 | Zeeman spacing of a P three-halves level | 🟢 | option 4 | ✅ | paper p. 101 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

@@ -43,5 +43,16 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2019 | C | 46 | 05 | Force on a submerged cork | 🟡 | option 1 | ✅ | paper p. 16 | mock: June 2019 |
 | June 2019 | C | 47 | 04 | Radial oscillation of two masses | 🟡 | option 4 | ✅ | paper p. 16 | mock: June 2019 |
 | June 2019 | C | 57 | 05 | Driven oscillator at resonance | 🟢 | option 3 | ✅ | paper p. 19 | mock: June 2019 |
+| December 2025 | B | 30 | 05 | Tension in a released bow string | 🟡 | option 2 | ✅ | paper p. 37 | mock: December 2025 |
+| December 2025 | B | 31 | 06 | Fly walking on a free disc | 🟢 | option 3 | ✅ | paper p. 39 | mock: December 2025 |
+| December 2025 | B | 32 | 01 | Integral of r cross a | 🟢 | option 2 | ✅ | paper p. 40 | mock: December 2025 |
+| December 2025 | B | 33 | 02 | Phase portrait of a damped oscillator | 🟡 | option 4 | ✅ | paper p. 42 | mock: December 2025 |
+| December 2025 | C | 46 | 01 | Extremal curve of a functional | 🟢 | option 1 | ✅ | paper p. 64 | mock: December 2025 |
+| December 2025 | C | 52 | 07 | Centre-of-mass energy for a fixed target | 🟡 | option 4 | ✅ | paper p. 73 | mock: December 2025 |
+| December 2025 | C | 53 | 02 | Time derivative of the pendulum Lagrangian | 🟡 | option 3 | ✅ | paper p. 74 | mock: December 2025 |
+| December 2025 | C | 54 | 05 | Normal modes of two coupled particles | 🟡 | option 2 | ✅ | paper p. 75 | mock: December 2025 |
+| December 2025 | C | 55 | 01 | Noether charge of a symmetry | 🟡 | option 2 | ✅ | paper p. 77 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

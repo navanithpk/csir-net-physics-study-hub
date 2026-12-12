@@ -48,5 +48,14 @@ Format and status marks as in `math-methods.md`:
 | June 2019 | C | 53 | 07 | Phase velocity equal to group velocity | 🟢 | option 2 | ✅ | paper p. 18 | mock: June 2019 |
 | June 2019 | C | 54 | 09 | Fields seen by a moving observer | 🔴 | option 4 | ✅ | paper p. 18 | mock: June 2019 |
 | June 2019 | C | 55 | 08 | Radiation from a charge over a grating | 🔴 | option 1 (disputed) | ⚠️ | paper p. 19 | mock: June 2019 |
+| December 2025 | B | 34 | 02 | Dipole moment of a half-charged disc | 🟡 | option 4 | ✅ | paper p. 44 | mock: December 2025 |
+| December 2025 | B | 35 | 01 | Field at the edge of a spherical cavity | 🟢 | option 2 | ✅ | paper p. 46 | mock: December 2025 |
+| December 2025 | B | 36 | 04 | Partly filled capacitor | 🟢 | option 1 | ✅ | paper p. 48 | mock: December 2025 |
+| December 2025 | B | 37 | 01 | Charge sharing between two spheres | 🟢 | option 3 | ✅ | paper p. 50 | mock: December 2025 |
+| December 2025 | B | 39 | 10 | Three-pinhole interference pattern | 🟡 | option 2 | ✅ | paper p. 53 | mock: December 2025 |
+| December 2025 | C | 56 | 06 | Partial standing wave at an interface | 🟡 | option 2 | ✅ | paper p. 78 | mock: December 2025 |
+| December 2025 | C | 58 | 05 | Loop entering a magnetic field | 🟢 | option 3 | ✅ | paper p. 81 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

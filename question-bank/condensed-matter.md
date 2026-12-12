@@ -35,5 +35,11 @@ Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answe
 | June 2019 | C | 66 | 01 | Third neighbour in BCC | 🟢 | option 4 | ✅ | paper p. 21 | mock: June 2019 |
 | June 2019 | C | 67 | 06 | Exciton binding energy | 🟢 | option 3 | ✅ | paper p. 21 | mock: June 2019 |
 | June 2019 | C | 68 | 02 | Structure factor of broadened atoms | 🟡 | option 4 | ✅ | paper p. 22 | mock: June 2019 |
+| December 2025 | C | 57 | 04 | Drude conductivity at low and high frequency | 🟡 | option 4 | ⚠️ | paper p. 79 | mock: December 2025 |
+| December 2025 | C | 65 | 03 | Phonon density of states in a chain | 🟢 | option 1 | ✅ | paper p. 92 | mock: December 2025 |
+| December 2025 | C | 67 | 05 | Bloch oscillation velocity | 🟢 | option 3 | ✅ | paper p. 96 | mock: December 2025 |
+| December 2025 | C | 69 | 03 | Smallest sample that excites a phonon at 4 K | 🟡 | option 2 | ✅ | paper p. 98 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

@@ -44,5 +44,14 @@ Format and status marks as in `math-methods.md`:
 | June 2019 | C | 60 | 08 | Random walk that can pause | 🟢 | option 3 | ✅ | paper p. 20 | mock: June 2019 |
 | June 2019 | C | 61 | 04 | Mean spin in a three-spin chain | 🔴 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
 | June 2019 | C | 62 | 07 | First-order transition from a free energy | 🟡 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
+| December 2025 | B | 42 | 05 | Pressures of Fermi, classical and Bose gases | 🟢 | option 2 | ✅ | paper p. 60 | mock: December 2025 |
+| December 2025 | B | 43 | 08 | Average of squared velocity components | 🟢 | option 2 | ✅ | paper p. 61 | mock: December 2025 |
+| December 2025 | B | 44 | 04 | Excited atoms on a pentagon | 🟡 | option 4 | ✅ | paper p. 62 | mock: December 2025 |
+| December 2025 | C | 63 | 04 | Charged particle on a lattice in a field | 🟡 | option 1 | ✅ | paper p. 90 | mock: December 2025 |
+| December 2025 | C | 64 | 01 | Adiabatic expansion of a gas ball | 🟢 | option 4 | ✅ | paper p. 91 | mock: December 2025 |
+| December 2025 | C | 66 | 07 | High-temperature energy of a binary alloy | 🟡 | option 1 | ✅ | paper p. 94 | mock: December 2025 |
+| December 2025 | C | 68 | 05 | Specific heat of quadratic bosonic modes | 🟢 | option 2 | ✅ | paper p. 97 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

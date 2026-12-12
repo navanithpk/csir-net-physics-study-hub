@@ -63,5 +63,15 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | June 2019 | C | 50 | 10 | Minimum of a partial-wave cross-section | 🔴 | option 3 | ✅ | paper p. 17 | mock: June 2019 |
 | June 2019 | C | 51 | 08 | Splitting of an oscillator level | 🟡 | option 1 | ✅ | paper p. 17 | mock: June 2019 |
 | June 2019 | C | 52 | 10 | Born approximation for a screened Coulomb potential | 🟡 | option 4 | ✅ | paper p. 18 | mock: June 2019 |
+| December 2025 | B | 25 | 03 | Oscillator superposition after half a period | 🟢 | option 1 | ✅ | paper p. 31 | mock: December 2025 |
+| December 2025 | B | 26 | 06 | Cross product of L with itself | 🟢 | option 4 | ✅ | paper p. 32 | mock: December 2025 |
+| December 2025 | B | 27 | 06 | Spin in a field in the xy plane | 🟢 | option 3 | ✅ | paper p. 33 | mock: December 2025 |
+| December 2025 | B | 28 | 10 | Allowed l and S for two electrons | 🟡 | option 3 | ✅ | paper p. 34 | mock: December 2025 |
+| December 2025 | B | 29 | 03 | First degenerate level of a coupled oscillator | 🟡 | option 4 | ✅ | paper p. 35 | mock: December 2025 |
+| December 2025 | C | 49 | 08 | Sudden change of oscillator frequency | 🟡 | option 1 | ✅ | paper p. 69 | mock: December 2025 |
+| December 2025 | C | 50 | 06 | Expectation value of LxLy | 🟡 | option 4 | ✅ | paper p. 70 | mock: December 2025 |
+| December 2025 | C | 51 | 08 | First-order shift in a box with a field | 🟢 | option 2 | ✅ | paper p. 71 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.

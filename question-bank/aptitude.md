@@ -46,5 +46,27 @@ Status marks:
 | June 2019 | A | 18 | 02 | Flow through two gates | 🟢 | option 3 | ✅ | paper p. 7 | mock: June 2019 |
 | June 2019 | A | 19 | 03 | Growth of a paper roll | 🟢 | option 4 | ✅ | paper p. 7 | mock: June 2019 |
 | June 2019 | A | 20 | 03 | Point on a rolling wheel | 🟡 | option 3 | ✅ | paper p. 7 | mock: June 2019 |
+| December 2025 | A | 1 | 03 | Volume from a radar chart | 🟢 | option 3 | ✅ | paper p. 2 | mock: December 2025 |
+| December 2025 | A | 2 | 02 | Conditional probability of passing | 🟢 | option 3 | ✅ | paper p. 4 | mock: December 2025 |
+| December 2025 | A | 3 | 02 | Water pouring puzzle | 🟡 | option 3 | ✅ | paper p. 5 | mock: December 2025 |
+| December 2025 | A | 4 | 03 | Sequence with a constant sum of three | 🟢 | option 3 | ✅ | paper p. 6 | mock: December 2025 |
+| December 2025 | A | 5 | 01 | Meaning of a fertility rate below replacement | 🟢 | option 2 | ✅ | paper p. 7 | mock: December 2025 |
+| December 2025 | A | 6 | 02 | Three ways to score 30 marks | 🟡 | option 2 | ✅ | paper p. 8 | mock: December 2025 |
+| December 2025 | A | 7 | 03 | Size of a harmonic sum | 🟢 | option 1 | ✅ | paper p. 9 | mock: December 2025 |
+| December 2025 | A | 8 | 01 | Geometric mean after scaling | 🟢 | option 1 | ✅ | paper p. 10 | mock: December 2025 |
+| December 2025 | A | 9 | 01 | Second city of a state | 🟢 | option 4 | ✅ | paper p. 11 | mock: December 2025 |
+| December 2025 | A | 10 | 03 | Cooling curves of two bars | 🟢 | option 3 | ✅ | paper p. 12 | mock: December 2025 |
+| December 2025 | A | 11 | 02 | Ways to buy apples and bananas | 🟢 | option 2 | ✅ | paper p. 14 | mock: December 2025 |
+| December 2025 | A | 12 | 01 | Syllogism about artists and teachers | 🟢 | option 4 | ✅ | paper p. 15 | mock: December 2025 |
+| December 2025 | A | 13 | 03 | Path of constant temperature | 🟢 | option 3 | ✅ | paper p. 16 | mock: December 2025 |
+| December 2025 | A | 14 | 02 | Five-digit numbers divisible by 5 | 🟢 | option 3 | ✅ | paper p. 18 | mock: December 2025 |
+| December 2025 | A | 15 | 01 | Mixing two alloys | 🟢 | option 3 | ✅ | paper p. 19 | mock: December 2025 |
+| December 2025 | A | 16 | 03 | Smallest mirror to see yourself | 🟢 | option 2 | ✅ | paper p. 20 | mock: December 2025 |
+| December 2025 | A | 17 | 02 | Comparing two die sequences | 🟢 | option 1 | ✅ | paper p. 21 | mock: December 2025 |
+| December 2025 | A | 18 | 03 | Largest relative change in tree numbers | 🟢 | option 1 | ✅ | paper p. 23 | mock: December 2025 |
+| December 2025 | A | 19 | 01 | Seniority of five students | 🟢 | option 2 | ✅ | paper p. 25 | mock: December 2025 |
+| December 2025 | A | 20 | 02 | Next coincidence of periodic events | 🟢 | option 3 | ✅ | paper p. 26 | mock: December 2025 |
 
 June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
+
+December 2025 rows come from the official paper (Shift 2): the answer is the option number in the official final key, checked by solving each question.
