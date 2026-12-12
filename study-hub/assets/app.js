@@ -376,7 +376,7 @@ function setupShell() {
   const main = document.querySelector("main");
   const onLink = side.querySelector(":scope > a.on");
   const onHref = onLink ? onLink.getAttribute("href") : "";
-  const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
+  const items = [["index.html", "Home"], ["review.html", `Review <span class="pill" id="due-badge"></span>`], ["gym.html", "Gym"], ["mock.html", "Mock test"], ["library.html", "Library"], ["formulas.html", "Formulas"]];
   const bar = document.createElement("header");
   bar.className = "topbar";
   bar.innerHTML = `<a class="brand" href="${root}index.html">⚛ Physics Study Hub</a>
@@ -496,6 +496,56 @@ function setupLessonNav() {
   }, true);
 }
 
+// ---------- Fresh questions: the lesson's Gym generators under each "Your turn" box ----------
+function setupFresh() {
+  const id = document.body.dataset.lesson;
+  if (!id || !document.querySelector("section.step")) return;
+  const script = document.createElement("script");
+  script.src = (document.body.dataset.root || "") + "assets/gym.js";
+  script.onload = () => {
+    const mine = Object.entries(window.GYM_GEN || {}).filter(([, g]) => g.lesson === id);
+    if (!mine.length) return;
+    const seen = new Set();
+    let turn = Math.floor(Math.random() * mine.length);
+    const draw = () => {
+      let pick;
+      for (let t = 0; t < 40; t++) {
+        const [key, g] = mine[(turn + t) % mine.length];
+        pick = { key, name: g.name, ...g.make() };
+        if (!seen.has(pick.prompt)) break;
+      }
+      turn++;
+      seen.add(pick.prompt);
+      return pick;
+    };
+    const show = (area) => {
+      const q = draw();
+      area.innerHTML = `<div class="try"><span class="tagline">🔁 Fresh question: ${q.name}</span><div>${q.prompt}</div>
+        <div class="walk">${q.steps.map((s) => `<div class="ln">${s}</div>`).join("")}</div>
+        <div class="walkctl"><span class="stepcount">After checking:</span><button class="btn good" data-r="r">✓ I got it right</button><button class="btn bad" data-r="w">✗ I slipped</button></div></div>`;
+      HUB.math(area);
+      const box = area.querySelector(".try");
+      setupTry(box);
+      setupWalk(box.querySelector(".walk"));
+      area.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => {
+        const g = (HUB.S.gym = HUB.S.gym || {});
+        g[q.key] = g[q.key] || { r: 0, w: 0 };
+        g[q.key][b.dataset.r]++;
+        HUB.markActive(); HUB.save(); show(area);
+      }));
+    };
+    const spots = [...document.querySelectorAll("section.step .try"), ...document.querySelectorAll("#finished h2")];
+    spots.forEach((spot) => {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = `<div class="walkctl"><button class="btn">🔁 Give me a fresh question</button></div><div></div>`;
+      spot.after(wrap);
+      const [btn, area] = [wrap.querySelector("button"), wrap.lastElementChild];
+      btn.onclick = () => { show(area); btn.textContent = "🔁 Another one"; };
+    });
+  };
+  document.body.appendChild(script);
+}
+
 // ---------- Sidebar badges ----------
 function setupBadges() {
   const due = document.getElementById("due-badge");
@@ -515,5 +565,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.LIBRARY) setupReader();
   setupLessonNav();
   setupBadges();
+  setupFresh();
   HUBFILE.start();
 });

@@ -2378,7 +2378,7 @@
         `Answer: $a_C ${sigEq(a * 1e3)}\\times10^{-3}\\ \\text{m/s}^2$`] };
     } },
     reldecay: { lesson: "mech-07", name: "Two-body relativistic decay", make() {
-      const M = pick([140, 494, 938]), m = pick([106, 140]);
+      const [M, m] = pick([[140, 106], [494, 106], [494, 140], [938, 106], [938, 140]]);
       const E = (M * M - m * m) / (2 * M);
       return { prompt: `A particle of rest mass $M = ${M}\\ \\text{MeV}/c^2$ decays at rest into a particle of mass $m = ${m}\\ \\text{MeV}/c^2$ and a massless neutrino. Find the neutrino energy $E_\\nu$.`, steps: [
         `$(P_M - P_\\nu)^2 = P_m^2 \\implies M^2 - 2ME_\\nu = m^2$.`,
@@ -2514,7 +2514,8 @@
 
     // ---------- Electronics & Experimental 6.01–6.06 ----------
     zenerreg: { lesson: "elec-01", name: "Zener regulator current", make() {
-      const Vin = pick([12, 15, 20]), Vz = pick([5, 6, 9]), Rs = pick([100, 200]), Rl = pick([500, 1000]);
+      const Vin = pick([15, 18, 20]), Vz = pick([5, 6, 9]), Rs = pick([100, 200]), Rl = pick([500, 1000]);
+      if ((Vin - Vz) / Rs <= Vz / Rl) return GEN.zenerreg.make(); // the Zener must actually be in breakdown
       const Is = (Vin - Vz) / Rs, Il = Vz / Rl, Iz = Is - Il;
       return { prompt: `In a Zener regulator, $V_{\\text{in}} = ${Vin}$ V, $V_Z = ${Vz}$ V, $R_S = ${Rs}\\ \\Omega$, and load $R_L = ${Rl}\\ \\Omega$. Find the Zener current $I_Z$ in mA.`, steps: [
         `$I_S = \\dfrac{${Vin} - ${Vz}}{${Rs}} = ${sig(Is * 1e3)}$ mA; $I_L = \\dfrac{${Vz}}{${Rl}} = ${sig(Il * 1e3)}$ mA.`,
@@ -2548,7 +2549,7 @@
       const nobs = pick([1000, 2000]), tau = pick([100, 200]);
       const ntrue = nobs / (1 - nobs * tau * 1e-6);
       return { prompt: `A GM counter with dead time $\\tau_d = ${tau}\\ \\mu\\text{s}$ records $n_{\\text{obs}} = ${nobs}$ counts/s. Find the true count rate $n_{\\text{true}}$.`, steps: [
-        `$n_{\\text{true}} = \\dfrac{n_{\\text{obs}}}{1 - n_{\\text{obs}}\\tau_d} = \\dfrac{${nobs}}{1 - ${nobs * tau * 1e-6}}$.`,
+        `$n_{\\text{true}} = \\dfrac{n_{\\text{obs}}}{1 - n_{\\text{obs}}\\tau_d} = \\dfrac{${nobs}}{1 - ${sig(nobs * tau * 1e-6)}}$.`,
         `Answer: $n_{\\text{true}} ${sigEq(ntrue)}$ counts/s`] };
     } },
 
@@ -2674,43 +2675,9 @@
         `Answer: $R_c ${sigEq(Rc)}\\ \\Omega$`] };
     } },
 
-    // ---------- General Aptitude (Part A) 10.01–10.03 ----------
-    pipeswork: { lesson: "apt-01", name: "Pipes & average speed (Part A)", make() {
-      const t1 = pick([3, 4, 6]), t2 = pick([6, 12]), T = (t1 * t2) / (t1 + t2);
-      return { prompt: `Pipe A fills a tank in $${t1}$ hours and pipe B fills it in $${t2}$ hours. How many hours do they take together?`, steps: [
-        `Combined rate $= \\dfrac{1}{${t1}} + \\dfrac{1}{${t2}} = \\dfrac{${t1 + t2}}{${t1 * t2}}$ tank/h.`,
-        `Answer: $T = \\dfrac{${t1 * t2}}{${t1 + t2}} ${sigEq(T)}$ h`] };
-    } },
-    handshakes: { lesson: "apt-02", name: "Handshakes / Venn counting (Part A)", make() {
-      const n = R(8, 20);
-      return { prompt: `In a room of $${n}$ people, everyone shakes hands with everyone else once. How many total handshakes occur?`, steps: [
-        `$\\binom{${n}}{2} = \\dfrac{${n}(${n - 1})}{2}$.`,
-        `Answer: $${(n * (n - 1)) / 2}$`] };
-    } },
-    clockangle: { lesson: "apt-03", name: "Clock hands angle (Part A)", make() {
-      const H = R(1, 11), M = pick([10, 20, 30, 40, 50]);
-      let ang = Math.abs(30 * H - 5.5 * M); if (ang > 180) ang = 360 - ang;
-      return { prompt: `Find the smaller angle (in degrees) between the hour and minute hands of a clock at $${H}:${M}$.`, steps: [
-        `$\\theta = |30(${H}) - 5.5(${M})| = |${30 * H} - ${5.5 * M}| = ${Math.abs(30 * H - 5.5 * M)}^\\circ$.`,
-        `Answer: $${ang}^\\circ$`] };
-    } },
-    succpct: { lesson: "apt-01", name: "Successive percentage & volume scaling (Part A)", make() {
-      const p0 = pick([10, 20, 25]), dim = pick([["area of a square", 2], ["volume of a sphere", 3]]);
-      const net = ((1 + p0 / 100) ** dim[1] - 1) * 100;
-      return { prompt: `If the linear size of a ${dim[0]} increases by $${p0}\\%$, by what percentage does it increase?`, steps: [
-        `Scaling factor $= (1 + ${p0 / 100})^${dim[1]} = ${sig((1 + p0 / 100) ** dim[1])}$.`,
-        `Answer: $${sig(net)}\\%$ increase`] };
-    } },
-    avgspeed: { lesson: "apt-01", name: "Harmonic average speed (Part A)", make() {
-      const v1 = pick([30, 40, 60]), v2 = pick([60, 80, 120]);
-      const va = (2 * v1 * v2) / (v1 + v2);
-      return { prompt: `A train travels from A to B at $${v1}\\ \\text{km/h}$ and returns at $${v2}\\ \\text{km/h}$. Find its average speed for the round trip.`, steps: [
-        `$v_{\\text{avg}} = \\dfrac{2v_1 v_2}{v_1 + v_2} = \\dfrac{2(${v1})(${v2})}{${v1 + v2}}$.`,
-        `Answer: $v_{\\text{avg}} ${sigEq(va)}\\ \\text{km/h}$`] };
-    } },
     venn2: { lesson: "apt-02", name: "Inclusion–exclusion Venn problem (Part A)", make() {
-      const tot = pick([50, 60, 80]), none = pick([5, 10]), a = R(25, 40), b = R(20, 35);
-      const both = a + b - (tot - none);
+      const tot = pick([50, 60, 80]), none = pick([5, 10]), either = tot - none;
+      const both = R(3, 15), onlyA = R(10, either - both - 5), a = both + onlyA, b = either - onlyA;
       return { prompt: `In a group of $${tot}$ students, $${a}$ play chess, $${b}$ play carrom, and $${none}$ play neither. How many play both?`, steps: [
         `$A \\cup B = ${tot} - ${none} = ${tot - none}$.`,
         `Answer: $|A \\cap B| = ${a} + ${b} - ${tot - none} = ${both}$`] };
@@ -2724,7 +2691,7 @@
     } },
     pt2osc: { lesson: "qm-08", name: "2nd-order perturbation on HO (Part C)", make() {
       const al = pick([0.1, 0.2, 0.4]);
-      return { prompt: `A 1-D harmonic oscillator of frequency $\\omega$ is perturbed by $H' = \\frac12 m(${al})\\omega^2 x^2$. Find the $O(\\alpha^2)$ second-order shift $E_0^{(2)}/(\\hbar\\omega)$ to the ground state.`, steps: [
+      return { prompt: `A 1-D harmonic oscillator of frequency $\\omega$ is perturbed by $H' = \\frac12 m\\alpha\\omega^2 x^2$ with $\\alpha = ${al}$. Find the $O(\\alpha^2)$ second-order shift $E_0^{(2)}/(\\hbar\\omega)$ to the ground state.`, steps: [
         `Exact $\\omega' = \\omega\\sqrt{1+\\alpha}$, so $E_0' = \\frac12\\hbar\\omega(1 + \\frac{\\alpha}{2} - \\frac{\\alpha^2}{8} + \\dots)$.`,
         `Answer: $E_0^{(2)} = -\\frac{1}{16}(${al})^2\\hbar\\omega = ${sig(-(al * al) / 16)}\\,\\hbar\\omega$`] };
     } },
@@ -2734,6 +2701,189 @@
       return { prompt: `An inverting active low-pass filter has feedback resistor $R_f = ${Rf}\\ \\text{k}\\Omega$ in parallel with $C_f = ${C}$ nF. Find its $-3$ dB cut-off frequency $f_c$.`, steps: [
         `$f_c = \\dfrac{1}{2\\pi R_f C_f} = \\dfrac{1}{2\\pi(${Rf}\\times10^3)(${C}\\times10^{-9})}$.`,
         `Answer: $f_c ${sigEq(fc)}$ Hz`] };
+    } },
+  });
+
+  // ---------- General Aptitude (Part A) 10.01–10.03 ----------
+  // `v` holds the drawn numbers and the answer, so that a test script can recheck them.
+  const aRatio = (n, d) => { const g = gcd(n, d); n /= g; d /= g; return d === 1 ? `${n}` : `\\dfrac{${n}}{${d}}`; };
+  const aFact = (n) => (n < 2 ? 1 : n * aFact(n - 1));
+  const aChoose = (n, k) => aFact(n) / (aFact(k) * aFact(n - k));
+  Object.assign(GEN, {
+    pipeswork: { lesson: "apt-01", name: "Pipes and a leak (Part A)", make() {
+      for (;;) {
+        const a = R(2, 30), b = R(2, 30), leak = Math.random() < 0.5, c = R(5, 60);
+        const num = leak ? a * b * c : a * b, den = leak ? b * c + a * c - a * b : a + b;
+        if (a === b || den <= 0 || num / den > 60) continue;
+        return { v: { a, b, c: leak ? c : 0, ans: num / den },
+          prompt: `Pipe A alone fills an empty tank in $${a}$ hours and pipe B alone fills it in $${b}$ hours.${leak ? ` A leak at the bottom can empty the full tank in $${c}$ hours.` : ""} Both pipes are opened together${leak ? " while the leak is active" : ""}. How many hours does it take to fill the tank?`,
+          steps: [
+            `Net rate $= \\dfrac{1}{${a}} + \\dfrac{1}{${b}}${leak ? ` - \\dfrac{1}{${c}}` : ""} = ${aRatio(den, num)}$ tank per hour.`,
+            `Answer: $T = ${aRatio(num, den)}$ hours.`] };
+      }
+    } },
+    workdays: { lesson: "apt-01", name: "Men, days and hours (Part A)", make() {
+      for (;;) {
+        const m1 = R(4, 30), d1 = R(5, 30), h1 = R(5, 10), m2 = R(4, 40), h2 = R(5, 10);
+        const d2 = (m1 * d1 * h1) / (m2 * h2);
+        if (!Number.isInteger(d2) || m1 === m2 || d2 > 60) continue;
+        return { v: { m1, d1, h1, m2, h2, ans: d2 },
+          prompt: `$${m1}$ workers, each working $${h1}$ hours a day, complete a job in $${d1}$ days. In how many days will $${m2}$ workers, each working $${h2}$ hours a day, complete the same job? All workers work at the same rate.`,
+          steps: [
+            `Total work $= ${m1}\\times${d1}\\times${h1} = ${m1 * d1 * h1}$ worker-hours.`,
+            `Answer: days $= \\dfrac{${m1 * d1 * h1}}{${m2}\\times${h2}} = ${d2}$.`] };
+      }
+    } },
+    workleave: { lesson: "apt-01", name: "One worker leaves early (Part A)", make() {
+      for (;;) {
+        const a = R(6, 40), b = R(6, 40), k = R(2, 10);
+        const num = a * b - k * (a + b); // remaining fraction of the work is num / (a·b)
+        if (a === b || num <= 0) continue;
+        return { v: { a, b, k, ans: num / a },
+          prompt: `A alone can finish a piece of work in $${a}$ days and B alone in $${b}$ days. They start together, and A leaves after $${k}$ days. How many more days does B need to finish the work?`,
+          steps: [
+            `Work done together $= ${k}\\left(\\dfrac{1}{${a}} + \\dfrac{1}{${b}}\\right) = ${aRatio(k * (a + b), a * b)}$.`,
+            `Work left $= ${aRatio(num, a * b)}$.`,
+            `Answer: B needs $${aRatio(num, a * b)}\\times ${b} = ${aRatio(num, a)}$ days.`] };
+      }
+    } },
+    succpct: { lesson: "apt-01", name: "Successive percentages and scaling (Part A)", make() {
+      const kind = R(0, 2);
+      if (kind === 0) {
+        const p0 = 5 * R(1, 20), [what, k] = pick([["side of a square is increased", 2], ["radius of a circle is increased", 2], ["radius of a sphere is increased", 3], ["edge of a cube is increased", 3]]);
+        const out = what.startsWith("side") ? "area" : what.includes("circle") ? "area" : "volume";
+        const net = ((1 + p0 / 100) ** k - 1) * 100;
+        return { v: { kind, p0, k, ans: net },
+          prompt: `The ${what} by $${p0}\\%$. By what percentage does the ${out} increase?`,
+          steps: [`Factor $= (1 + ${p0 / 100})^{${k}} = ${sig((1 + p0 / 100) ** k)}$.`, `Answer: increase $${sigEq(net)}\\%$.`] };
+      }
+      if (kind === 1) {
+        const a = 5 * R(1, 12), b = 5 * R(1, 12), net = a - b - (a * b) / 100;
+        return { v: { kind, a, b, ans: net },
+          prompt: `The price of an article is first increased by $${a}\\%$ and then decreased by $${b}\\%$. What is the net percentage change in the price? Give an increase as positive and a decrease as negative.`,
+          steps: [`Net $= a - b - \\dfrac{ab}{100} = ${a} - ${b} - \\dfrac{${a}\\times${b}}{100}$.`, `Answer: $${sigEq(net)}\\%$.`] };
+      }
+      const a = 5 * R(1, 20), cut = (100 * a) / (100 + a);
+      return { v: { kind, a, ans: cut },
+        prompt: `The price of rice increases by $${a}\\%$. By what percentage must a family reduce its consumption so that its expenditure on rice stays the same?`,
+        steps: [`New consumption $= \\dfrac{100}{${100 + a}}$ of the old one.`, `Answer: reduction $= \\dfrac{${a}}{${100 + a}}\\times100 ${sigEq(cut)}\\%$.`] };
+    } },
+    avgspeed: { lesson: "apt-01", name: "Average speed: equal distance or equal time (Part A)", make() {
+      const v1 = 5 * R(4, 24); let v2 = 5 * R(4, 24); if (v2 === v1) v2 += 10;
+      const byTime = Math.random() < 0.35, va = byTime ? (v1 + v2) / 2 : (2 * v1 * v2) / (v1 + v2);
+      return { v: { v1, v2, byTime, ans: va },
+        prompt: byTime
+          ? `A car travels at $${v1}$ km/h for the first half of the total time of a journey and at $${v2}$ km/h for the second half of the time. Find its average speed.`
+          : `A car travels from town P to town Q at $${v1}$ km/h and returns along the same road at $${v2}$ km/h. Find its average speed for the round trip.`,
+        steps: byTime
+          ? [`The times are equal, so take the ordinary mean.`, `Answer: $\\dfrac{${v1} + ${v2}}{2} = ${sig(va)}$ km/h.`]
+          : [`The distances are equal, so take the harmonic mean.`, `Answer: $\\dfrac{2\\times${v1}\\times${v2}}{${v1 + v2}} ${sigEq(va)}$ km/h.`] };
+    } },
+    trains: { lesson: "apt-01", name: "Two trains crossing (Part A)", make() {
+      const L1 = 10 * R(8, 30), L2 = 10 * R(8, 30), v1 = 18 * R(3, 7), v2 = 18 * R(1, 2), opp = Math.random() < 0.5;
+      const rel = (opp ? v1 + v2 : v1 - v2) * (5 / 18), t = (L1 + L2) / rel;
+      return { v: { L1, L2, v1, v2, opp, ans: t },
+        prompt: `Two trains of lengths $${L1}$ m and $${L2}$ m run on parallel tracks at $${v1}$ km/h and $${v2}$ km/h in ${opp ? "opposite directions" : "the same direction"}. How long do they take to cross each other completely, measured from the moment they meet?`,
+        steps: [`Relative speed $= (${v1} ${opp ? "+" : "-"} ${v2})\\times\\tfrac{5}{18} = ${sig(rel)}$ m/s.`, `Answer: $t = \\dfrac{${L1} + ${L2}}{${sig(rel)}} ${sigEq(t)}$ s.`] };
+    } },
+    mixture: { lesson: "apt-01", name: "Dilution of a mixture (Part A)", make() {
+      for (;;) {
+        const x = R(10, 90), p0 = 5 * R(4, 18), q = 5 * R(2, 16), add = (x * (p0 - q)) / q;
+        if (q >= p0) continue;
+        return { v: { x, p0, q, ans: add },
+          prompt: `A vessel contains $${x}$ litres of a solution that is $${p0}\\%$ alcohol by volume. How many litres of water must be added to make it $${q}\\%$ alcohol? Neglect any change of volume on mixing.`,
+          steps: [`Alcohol stays $= ${x}\\times${p0 / 100} = ${sig((x * p0) / 100)}$ L.`, `New volume $= \\dfrac{${sig((x * p0) / 100)}}{${q / 100}} = ${sig((x * p0) / q)}$ L.`, `Answer: water added $${sigEq(add)}$ L.`] };
+      }
+    } },
+
+    handshakes: { lesson: "apt-02", name: "Handshakes, diagonals and matches (Part A)", make() {
+      const n = R(6, 60), kind = R(0, 2);
+      const ans = [(n * (n - 1)) / 2, (n * (n - 3)) / 2, n * (n - 1)][kind];
+      const prompt = [
+        `At a meeting, each of the $${n}$ people present shakes hands exactly once with every other person. How many handshakes take place?`,
+        `How many diagonals does a convex polygon with $${n}$ sides have?`,
+        `In a league of $${n}$ teams, every team plays every other team twice. How many matches are played in all?`][kind];
+      const step = [`$\\binom{${n}}{2} = \\dfrac{${n}\\times${n - 1}}{2}$.`, `$\\binom{${n}}{2} - ${n}$ (all segments minus the sides).`, `$2\\binom{${n}}{2} = ${n}\\times${n - 1}$.`][kind];
+      return { v: { n, kind, ans }, prompt, steps: [step, `Answer: $${ans}$.`] };
+    } },
+    arrange: { lesson: "apt-02", name: "Arrangements with repeated letters (Part A)", make() {
+      const word = pick(["LEVEL", "PHYSICS", "BALLOON", "TENSOR", "ATOM", "SPIN", "PROTON", "NEUTRON", "LASER", "BOSON", "OPTICS", "ENERGY", "MATTER", "COFFEE", "BANANA", "MOMENT", "VECTOR", "LATTICE", "ORBITAL", "PHOTON", "DIPOLE", "ENTROPY", "FERMION", "INERTIA"]);
+      const count = {}; for (const ch of word) count[ch] = (count[ch] || 0) + 1;
+      const rep = Object.values(count).filter((c) => c > 1);
+      const ans = rep.reduce((t, c) => t / aFact(c), aFact(word.length));
+      return { v: { word, ans },
+        prompt: `In how many distinct ways can all the letters of the word ${word} be arranged in a row?`,
+        steps: [`The word has $${word.length}$ letters. Repeated letters: ${Object.entries(count).filter(([, c]) => c > 1).map(([ch, c]) => `${ch} (${c} times)`).join(", ") || "none"}.`,
+          `Answer: $\\dfrac{${word.length}!}{${rep.map((c) => c + "!").join("\\,") || "1"}} = ${ans}$.`] };
+    } },
+    twoballs: { lesson: "apt-02", name: "Two balls without replacement (Part A)", make() {
+      const r = R(2, 12), b = R(2, 12), same = Math.random() < 0.5, n = r + b;
+      const fav = same ? (r * (r - 1) + b * (b - 1)) / 2 : r * b, tot = (n * (n - 1)) / 2;
+      return { v: { r, b, same, ans: fav / tot },
+        prompt: `A bag contains $${r}$ red balls and $${b}$ blue balls. Two balls are drawn at random without replacement. What is the probability that they are of ${same ? "the same colour" : "different colours"}?`,
+        steps: [`All pairs $= \\binom{${n}}{2} = ${tot}$.`, `Favourable pairs $= ${same ? `\\binom{${r}}{2} + \\binom{${b}}{2}` : `${r}\\times${b}`} = ${fav}$.`, `Answer: $${aRatio(fav, tot)}$.`] };
+    } },
+    dicesum: { lesson: "apt-02", name: "Sum of two dice (Part A)", make() {
+      const s = R(3, 11), mode = R(0, 2), word = ["exactly", "at least", "at most"][mode];
+      let fav = 0; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) if (mode === 0 ? i + j === s : mode === 1 ? i + j >= s : i + j <= s) fav++;
+      return { v: { s, mode, ans: fav / 36 },
+        prompt: `Two fair six-sided dice are thrown together. What is the probability that the sum of the two numbers is ${word} $${s}$?`,
+        steps: [`There are $36$ equally likely ordered outcomes.`, `Outcomes with sum ${word} $${s}$: $${fav}$.`, `Answer: $${aRatio(fav, 36)}$.`] };
+    } },
+    committee: { lesson: "apt-02", name: "Committee with at least one woman (Part A)", make() {
+      const m = R(3, 9), w = R(2, 7), k = R(2, 4);
+      const all = aChoose(m + w, k), none = m >= k ? aChoose(m, k) : 0;
+      return { v: { m, w, k, ans: all - none },
+        prompt: `A committee of $${k}$ members is to be chosen from $${m}$ men and $${w}$ women. In how many ways can it be chosen if it must include at least one woman?`,
+        steps: [`All committees $= \\binom{${m + w}}{${k}} = ${all}$.`, `Committees with no woman $= ${none}$.`, `Answer: $${all} - ${none} = ${all - none}$.`] };
+    } },
+
+    clockangle: { lesson: "apt-03", name: "Angle between clock hands (Part A)", make() {
+      const H = R(1, 12), M = R(1, 59);
+      const raw = Math.abs(30 * (H % 12) - 5.5 * M), ang = raw > 180 ? 360 - raw : raw;
+      return { v: { H, M, ans: ang },
+        prompt: `What is the smaller angle, in degrees, between the hour hand and the minute hand of a clock at $${H}{:}${String(M).padStart(2, "0")}$?`,
+        steps: [`$\\theta = |30\\times${H % 12} - 5.5\\times${M}| = ${raw}^\\circ$.`, `Answer: $${ang}^\\circ$${raw > 180 ? ` (take $360^\\circ - ${raw}^\\circ$)` : ""}.`] };
+    } },
+    gpsum: { lesson: "apt-03", name: "Infinite geometric series (Part A)", make() {
+      const a = R(2, 40), d = R(2, 9), n = R(1, d - 1), neg = Math.random() < 0.3;
+      const num = a * d, den = neg ? d + n : d - n;
+      const r = `${neg ? "-" : ""}${aRatio(n, d)}`;
+      return { v: { a, n, d, neg, ans: num / den },
+        prompt: `Find the sum of the infinite geometric series whose first term is $${a}$ and whose common ratio is $${r}$.`,
+        steps: [`$S = \\dfrac{a}{1 - r}$, valid because $|r| \\lt 1$.`, `Answer: $S = ${aRatio(num, den)}$.`] };
+    } },
+    melt: { lesson: "apt-03", name: "Melting and recasting (Part A)", make() {
+      for (;;) {
+        const Rc = R(3, 18), H = R(4, 40), r = R(1, 6), count = (3 * Rc * Rc * H) / (4 * r * r * r);
+        if (!Number.isInteger(count) || r >= Rc) continue;
+        return { v: { Rc, H, r, ans: count },
+          prompt: `A solid metal cylinder of radius $${Rc}$ cm and height $${H}$ cm is melted and recast into identical solid spheres of radius $${r}$ cm. How many spheres are obtained, assuming that no metal is lost?`,
+          steps: [`$N = \\dfrac{\\pi R^2 H}{\\frac43\\pi r^3} = \\dfrac{3\\times${Rc}^2\\times${H}}{4\\times${r}^3}$.`, `Answer: $N = ${count}$.`] };
+      }
+    } },
+    newmean: { lesson: "apt-03", name: "Average after a change (Part A)", make() {
+      for (;;) {
+        const n = R(5, 30), mean = R(20, 80), m2 = mean + pick([-4, -3, -2, -1, 1, 2, 3, 4]), x = m2 * (n + 1) - mean * n;
+        if (x <= 0) continue;
+        return { v: { n, mean, m2, ans: x },
+          prompt: `The average of $${n}$ numbers is $${mean}$. When one more number is included, the average becomes $${m2}$. What is the number that was included?`,
+          steps: [`Old sum $= ${n}\\times${mean} = ${n * mean}$.`, `New sum $= ${n + 1}\\times${m2} = ${(n + 1) * m2}$.`, `Answer: $${(n + 1) * m2} - ${n * mean} = ${x}$.`] };
+      }
+    } },
+    pie: { lesson: "apt-03", name: "Reading a pie chart (Part A)", make() {
+      const total = 360 * R(2, 40), deg = 6 * R(3, 30), val = (total * deg) / 360;
+      return { v: { total, deg, ans: val },
+        prompt: `In a pie chart of a total annual budget of Rs $${total}$ lakh, the sector for laboratory equipment has a central angle of $${deg}^\\circ$. How much money, in lakh rupees, is allotted to laboratory equipment?`,
+        steps: [`Share $= \\dfrac{${deg}}{360}$.`, `Answer: $\\dfrac{${deg}}{360}\\times${total} = ${val}$ lakh.`] };
+    } },
+    ladder: { lesson: "apt-03", name: "Sliding ladder (Part A)", make() {
+      const trip = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29]]), k = R(1, 6);
+      const x = trip[0] * k, y = trip[1] * k, L = trip[2] * k, slip = R(1, Math.max(1, y - 1));
+      const x2 = Math.sqrt(L * L - (y - slip) ** 2), move = x2 - x;
+      return { v: { L, x, y, slip, ans: move },
+        prompt: `A ladder of length $${L}$ m leans against a vertical wall with its foot $${x}$ m from the wall. The top of the ladder then slides down by $${slip}$ m. By how many metres does the foot move away from the wall?`,
+        steps: [`Initial height $= \\sqrt{${L}^2 - ${x}^2} = ${y}$ m.`, `New height $= ${y - slip}$ m, so the new distance of the foot is $\\sqrt{${L}^2 - ${y - slip}^2} ${sigEq(x2)}$ m.`, `Answer: the foot moves $${sigEq(move)}$ m.`] };
     } },
   });
 

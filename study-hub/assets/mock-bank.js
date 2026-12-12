@@ -280,7 +280,7 @@ window.MOCK_BANK = {
     },
     {
       id: "C13", mod: 5, ref: "Pathria Ch. 3 / Schroeder Ch. 6",
-      q: "A system of $N$ non-interacting quantum harmonic oscillators at temperature $T$ has single-oscillator energy levels $E_n = (n + \\frac{1}{2})\\hbar\\omega$. What is its canonical partition function $Z_N$?",
+      q: "A system of $N$ non-interacting, distinguishable (localised) quantum harmonic oscillators at temperature $T$ has single-oscillator energy levels $E_n = (n + \\frac{1}{2})\\hbar\\omega$. What is its canonical partition function $Z_N$?",
       opts: ["$\\left[\\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}\\right]^N$", "$\\dfrac{1}{N!}\\left[\\dfrac{1}{1 - e^{-\\beta\\hbar\\omega}}\\right]^N$", "$\\left[2\\cosh\\left(\\frac{\\beta\\hbar\\omega}{2}\\right)\\right]^{-N}$", "$\\left[\\dfrac{1}{1 + e^{-\\beta\\hbar\\omega}}\\right]^N$"], ans: 0,
       sol: "For one oscillator, $Z_1 = \\sum_{n=0}^\\infty e^{-\\beta(n+1/2)\\hbar\\omega} = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$. For $N$ distinguishable oscillators, $Z_N = Z_1^N$."
     },
@@ -306,12 +306,12 @@ window.MOCK_BANK = {
       id: "C17", mod: 7, ref: "Griffiths QM 1e §6.4 / AMO 02",
       q: "In a weak magnetic field $\\mathbf{B} = B\\hat{z}$, into how many Zeeman sublevels does a $^2P_{3/2}$ atomic state split, and what is the energy spacing between adjacent sublevels?",
       opts: ["$4$ levels, spacing $\\frac{4}{3}\\mu_B B$", "$4$ levels, spacing $\\frac{2}{3}\\mu_B B$", "$3$ levels, spacing $\\mu_B B$", "$4$ levels, spacing $2\\mu_B B$"], ans: 0,
-      sol: "For $^2P_{3/2}$: $S = 1/2, L = 1, J = 3/2$. Number of sublevels $= 2J+1 = 4$ ($m_J = \\pm 3/2, \\pm 1/2$). Landé $g_J = 1 + \\frac{\\frac{3}{2}\\cdot\\frac{5}{2} + \\frac{1}{2}\\cdot\\frac{3}{2} - 1\\cdot 2}{2\\cdot\\frac{3}{2}\\cdot\\frac{5}{2}} = 1 + \\frac{15/4 + 3/4 - 2}{15/2} = 1 + \\frac{5/2}{15/2} = \\frac{4}{3}$. Adjacent spacing ($\Delta m_J = 1$) $= \\frac{4}{3}\\mu_B B$."
+      sol: "For $^2P_{3/2}$: $S = 1/2, L = 1, J = 3/2$. Number of sublevels $= 2J+1 = 4$ ($m_J = \\pm 3/2, \\pm 1/2$). Landé $g_J = 1 + \\frac{\\frac{3}{2}\\cdot\\frac{5}{2} + \\frac{1}{2}\\cdot\\frac{3}{2} - 1\\cdot 2}{2\\cdot\\frac{3}{2}\\cdot\\frac{5}{2}} = 1 + \\frac{15/4 + 3/4 - 2}{15/2} = 1 + \\frac{5/2}{15/2} = \\frac{4}{3}$. Adjacent spacing ($\\Delta m_J = 1$) $= \\frac{4}{3}\\mu_B B$."
     },
     {
       id: "C18", mod: 7, ref: "Banwell Ch. 2 / AMO 04",
       q: "For the $^{12}\\text{C}^{16}\\text{O}$ molecule, the $J = 0 \\to 1$ rotational transition occurs at $3.842\\text{ cm}^{-1}$. Approximately where does the $J = 0 \\to 1$ line occur for $^{13}\\text{C}^{16}\\text{O}$?",
-      opts: ["$3.675\\text{ cm}^{-1}$", "$4.016\\text{ cm}^{-1}$", "$3.546\\text{ cm}^{-1}$", "$3.842\\text{ cm}^{-1}$"], ans: 0,
+      opts: ["$3.673\\text{ cm}^{-1}$", "$4.016\\text{ cm}^{-1}$", "$3.546\\text{ cm}^{-1}$", "$3.842\\text{ cm}^{-1}$"], ans: 0,
       sol: "$B \\propto 1/\\mu$. $\\mu_{12} = \\frac{12\\cdot 16}{28} = 6.857$, $\\mu_{13} = \\frac{13\\cdot 16}{29} = 7.172$. Ratio $\\mu_{12}/\\mu_{13} = 0.956$, so $\\bar{\\nu}_{13} \\approx 3.842 \\times 0.956 = 3.673\\text{ cm}^{-1}$."
     },
     {
