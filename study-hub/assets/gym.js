@@ -2694,6 +2694,47 @@
         `$\\theta = |30(${H}) - 5.5(${M})| = |${30 * H} - ${5.5 * M}| = ${Math.abs(30 * H - 5.5 * M)}^\\circ$.`,
         `Answer: $${ang}^\\circ$`] };
     } },
+    succpct: { lesson: "apt-01", name: "Successive percentage & volume scaling (Part A)", make() {
+      const p0 = pick([10, 20, 25]), dim = pick([["area of a square", 2], ["volume of a sphere", 3]]);
+      const net = ((1 + p0 / 100) ** dim[1] - 1) * 100;
+      return { prompt: `If the linear size of a ${dim[0]} increases by $${p0}\\%$, by what percentage does it increase?`, steps: [
+        `Scaling factor $= (1 + ${p0 / 100})^${dim[1]} = ${sig((1 + p0 / 100) ** dim[1])}$.`,
+        `Answer: $${sig(net)}\\%$ increase`] };
+    } },
+    avgspeed: { lesson: "apt-01", name: "Harmonic average speed (Part A)", make() {
+      const v1 = pick([30, 40, 60]), v2 = pick([60, 80, 120]);
+      const va = (2 * v1 * v2) / (v1 + v2);
+      return { prompt: `A train travels from A to B at $${v1}\\ \\text{km/h}$ and returns at $${v2}\\ \\text{km/h}$. Find its average speed for the round trip.`, steps: [
+        `$v_{\\text{avg}} = \\dfrac{2v_1 v_2}{v_1 + v_2} = \\dfrac{2(${v1})(${v2})}{${v1 + v2}}$.`,
+        `Answer: $v_{\\text{avg}} ${sigEq(va)}\\ \\text{km/h}$`] };
+    } },
+    venn2: { lesson: "apt-02", name: "Inclusion–exclusion Venn problem (Part A)", make() {
+      const tot = pick([50, 60, 80]), none = pick([5, 10]), a = R(25, 40), b = R(20, 35);
+      const both = a + b - (tot - none);
+      return { prompt: `In a group of $${tot}$ students, $${a}$ play chess, $${b}$ play carrom, and $${none}$ play neither. How many play both?`, steps: [
+        `$A \\cup B = ${tot} - ${none} = ${tot - none}$.`,
+        `Answer: $|A \\cap B| = ${a} + ${b} - ${tot - none} = ${both}$`] };
+    } },
+    wkbpower: { lesson: "qm-09", name: "WKB power-law energy scaling (Part C)", make() {
+      const k = pick([1, 2, 4, 6]);
+      return { prompt: `Using the WKB approximation, find how the energy levels $E_n$ of a 1-D potential $V(x) = c|x|^${k}$ scale with quantum number $n$ for large $n$.`, steps: [
+        `Turning point $x_0 \\propto E^{1/${k}}$.`,
+        `WKB integral $\\int_{-x_0}^{x_0}\\sqrt{2m(E - cx^${k})}\\,dx \\propto E^{1/2 + 1/${k}} = E^{${frac(k + 2, 2 * k)}} \\propto n$.`,
+        `Answer: $E_n \\propto n^{${frac(2 * k, k + 2)}}$`] };
+    } },
+    pt2osc: { lesson: "qm-08", name: "2nd-order perturbation on HO (Part C)", make() {
+      const al = pick([0.1, 0.2, 0.4]);
+      return { prompt: `A 1-D harmonic oscillator of frequency $\\omega$ is perturbed by $H' = \\frac12 m(${al})\\omega^2 x^2$. Find the $O(\\alpha^2)$ second-order shift $E_0^{(2)}/(\\hbar\\omega)$ to the ground state.`, steps: [
+        `Exact $\\omega' = \\omega\\sqrt{1+\\alpha}$, so $E_0' = \\frac12\\hbar\\omega(1 + \\frac{\\alpha}{2} - \\frac{\\alpha^2}{8} + \\dots)$.`,
+        `Answer: $E_0^{(2)} = -\\frac{1}{16}(${al})^2\\hbar\\omega = ${sig(-(al * al) / 16)}\\,\\hbar\\omega$`] };
+    } },
+    activefilt: { lesson: "elec-02", name: "Active low-pass op-amp corner frequency (Part C)", make() {
+      const Rf = pick([10, 20, 50]), C = pick([10, 20, 50]);
+      const fc = 1 / (2 * Math.PI * Rf * 1e3 * C * 1e-9);
+      return { prompt: `An inverting active low-pass filter has feedback resistor $R_f = ${Rf}\\ \\text{k}\\Omega$ in parallel with $C_f = ${C}$ nF. Find its $-3$ dB cut-off frequency $f_c$.`, steps: [
+        `$f_c = \\dfrac{1}{2\\pi R_f C_f} = \\dfrac{1}{2\\pi(${Rf}\\times10^3)(${C}\\times10^{-9})}$.`,
+        `Answer: $f_c ${sigEq(fc)}$ Hz`] };
+    } },
   });
 
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.

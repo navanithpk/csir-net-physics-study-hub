@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSIR Mock & Part A/B/C Sprint · Physics Study Hub</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/lessons.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/mock-bank.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/hub.png">
+<style>
+  .opt-btn { display:block; width:100%; text-align:left; margin:6px 0; padding:10px 14px; border:1px solid var(--line, #cbd5e1); border-radius:8px; background:var(--card, #fff); cursor:pointer; font:inherit; color:inherit; }
+  .opt-btn:hover { border-color:#3b82f6; }
+  .opt-btn.sel { border-color:#2563eb; background:#eff6ff; font-weight:600; }
+  .opt-btn.ok { border-color:#16a34a; background:#dcfce7; }
+  .opt-btn.bad { border-color:#dc2626; background:#fee2e2; }
+  .qcard { padding:16px; border:1px solid var(--line, #e2e8f0); border-radius:10px; margin:14px 0; background:var(--card, #fff); }
+  .timer-pill { display:inline-block; padding:4px 10px; border-radius:999px; background:#1e293b; color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="index.html">⚛ Physics Study Hub</a>
+  <a href="index.html">Home</a>
+  <a href="review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="gym.html">🏋 Gym</a>
+  <a class="on" href="mock.html">🎯 Mock &amp; Part A/B/C</a>
+  <a href="library.html">📚 Library</a>
+  <a href="formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+</nav>
+<main>
+  <h1>🎯 CSIR-NET Mock &amp; Section Sprint</h1>
+  <p class="meta">Real CSIR negative marking: Part A (+2 / −0.5) · Part B (+3.5 / −0.875) · Part C (+5 / −1.25). Textbook-sourced multi-step problems with step-by-step solutions.</p>
+
+  <div class="walkctl" style="flex-wrap:wrap; gap:8px;">
+    <select class="btn" id="mode">
+      <option value="C">Part C · Deep Analytical (+5 / −1.25)</option>
+      <option value="B">Part B · Core Physics (+3.5 / −0.875)</option>
+      <option value="A">Part A · General Aptitude (+2 / −0.5)</option>
+      <option value="ALL">Full Exam Mode · Parts A + B + C (3h timer)</option>
+    </select>
+    <button class="btn primary" id="startBtn">Start / Shuffle ↻</button>
+    <button class="btn good" id="gradeBtn">Submit &amp; Score ✓</button>
+    <span class="timer-pill" id="timer">00:00</span>
+  </div>
+
+  <div id="scorebox" class="stats" style="margin:14px 0; display:none;"></div>
+  <div id="quiz"></div>
+</main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const RULES = {
+    A: { name: "Part A · General Aptitude", pos: 2, neg: 0.5, mins: 30 },
+    B: { name: "Part B · Core Physics", pos: 3.5, neg: 0.875, mins: 60 },
+    C: { name: "Part C · Analytical Physics", pos: 5, neg: 1.25, mins: 90 },
+    ALL: { name: "Full Exam (Parts A + B + C)", mins: 180 }
+  };
+  let activeQs = [], picks = {}, graded = false, timerId = null, secsLeft = 0;
+
+  const shuffle = (a) => {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+
+  function startTimer(mins) {
+    clearInterval(timerId);
+    secsLeft = mins * 60;
+    const el = document.getElementById("timer");
+    const tick = () => {
+      const h = Math.floor(secsLeft / 3600), m = Math.floor((secsLeft % 3600) / 60), s = secsLeft % 60;
+      el.textContent = (h ? String(h).padStart(2, "0") + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      if (secsLeft <= 0) { clearInterval(timerId); grade(); return; }
+      secsLeft--;
+    };
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function render() {
+    const mode = document.getElementById("mode").value;
+    const bank = window.MOCK_BANK;
+    activeQs = mode === "ALL"
+      ? [
+          ...shuffle(bank.A).map((q) => ({ ...q, sec: "A" })),
+          ...shuffle(bank.B).map((q) => ({ ...q, sec: "B" })),
+          ...shuffle(bank.C).map((q) => ({ ...q, sec: "C" }))
+        ]
+      : shuffle(bank[mode]).map((q) => ({ ...q, sec: mode }));
+    picks = {};
+    graded = false;
+    document.getElementById("scorebox").style.display = "none";
+    startTimer(RULES[mode].mins);
+    draw();
+  }
+
+  function draw() {
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = activeQs.map((q, idx) => {
+      const tag = q.sec === "A" ? `Part A · ${q.topic}` : `Part ${q.sec} · ${q.ref}`;
+      const r = RULES[q.sec];
+      const chosen = picks[q.id];
+      const optsHtml = q.opts.map((o, oi) => {
+        let cls = "opt-btn";
+        if (graded) {
+          if (oi === q.ans) cls += " ok";
+          else if (chosen === oi) cls += " bad";
+        } else if (chosen === oi) cls += " sel";
+        return `<button class="${cls}" data-q="${q.id}" data-o="${oi}"><b>(${String.fromCharCode(65 + oi)})</b> ${o}</button>`;
+      }).join("");
+      const solHtml = graded
+        ? `<div class="idea" style="margin-top:10px;"><b>Solution (${chosen === undefined ? "Skipped" : chosen === q.ans ? "+" + r.pos : "−" + r.neg}):</b> ${q.sol}</div>`
+        : "";
+      return `<div class="qcard"><div class="meta"><b>Q${idx + 1}.</b> ${tag} · (+${r.pos} / −${r.neg})</div><p>${q.q}</p>${optsHtml}${solHtml}</div>`;
+    }).join("");
+    HUB.math(quiz);
+    if (!graded) {
+      quiz.querySelectorAll(".opt-btn").forEach((b) => {
+        b.onclick = () => {
+          const qid = b.dataset.q, oi = Number(b.dataset.o);
+          if (picks[qid] === oi) delete picks[qid]; else picks[qid] = oi;
+          draw();
+        };
+      });
+    }
+  }
+
+  function grade() {
+    if (graded) return;
+    graded = true;
+    clearInterval(timerId);
+    let score = 0, maxScore = 0, right = 0, wrong = 0, skipped = 0;
+    for (const q of activeQs) {
+      const r = RULES[q.sec];
+      maxScore += r.pos;
+      if (picks[q.id] === undefined) skipped++;
+      else if (picks[q.id] === q.ans) { score += r.pos; right++; }
+      else { score -= r.neg; wrong++; }
+    }
+    const sb = document.getElementById("scorebox");
+    sb.style.display = "grid";
+    sb.innerHTML = `<div><b>${score.toFixed(2)} / ${maxScore.toFixed(2)}</b>score</div><div><b>${right}</b>correct</div><div><b>${wrong}</b>wrong</div><div><b>${skipped}</b>skipped</div>`;
+    HUB.markActive();
+    draw();
+  }
+
+  document.getElementById("startBtn").onclick = render;
+  document.getElementById("mode").onchange = render;
+  document.getElementById("gradeBtn").onclick = grade;
+  render();
+});
+</script>
+</body>
+</html>

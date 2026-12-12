@@ -35,6 +35,14 @@
   <section class="step" data-title="Fermi gas & BEC">
     <h2>Step 1 · Degenerate Fermi gas &amp; Bose–Einstein condensation</h2>
     <div class="idea">• <b>Fermi gas ($T=0$):</b> $\varepsilon_F = \dfrac{\hbar^2}{2m}(3\pi^2 n)^{2/3}$ (3D), $U_0 = \frac{3}{5}N\varepsilon_F$, $P_0 = \frac{2}{5}n\varepsilon_F$, $C_V \propto T$.<br>• <b>BEC:</b> Below $T_c \propto n^{2/3}/m$, macroscopic occupation of the ground state: $N_0/N = 1 - (T/T_c)^{3/2}$ (3D), $C_V \propto T^{3/2}$ for $T &lt; T_c$.<br>• <b>Black-body radiation:</b> $u = a T^4$, $P = u/3$, $S \propto T^3$, $C_V \propto T^3$, Stefan–Boltzmann $j = \sigma T^4$.</div>
+    <div class="example"><span class="tagline">Worked Part C (Pathria §8.1 / Schroeder §7.3): Ultra-relativistic 3-D Fermi gas ($T=0$)</span>
+      <div class="walk">
+        <div class="ln">With dispersion $\varepsilon = cp$, the 3-D density of states is $D(\varepsilon) \propto V\,\varepsilon^2$.</div>
+        <div class="ln">Integrating $N = \int_0^{\varepsilon_F} D(\varepsilon)\,d\varepsilon \propto V\,\varepsilon_F^3 \implies \varepsilon_F \propto (N/V)^{1/3}$.</div>
+        <div class="ln">Total ground-state energy $U_0 = \int_0^{\varepsilon_F} \varepsilon\,D(\varepsilon)\,d\varepsilon = \frac{3}{4} N\varepsilon_F \propto V^{-1/3}$.</div>
+        <div class="ln">Pressure $P = -\left(\dfrac{\partial U_0}{\partial V}\right)_N = \dfrac{1}{3}\dfrac{U_0}{V} = \dfrac{1}{3}u$ (same as a photon gas, whereas non-relativistic is $\frac{2}{3}u$).</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

@@ -35,6 +35,14 @@
   <section class="step" data-title="Boltzmann factor & Z">
     <h2>Step 1 · Partition function $Z$ &amp; Helmholtz free energy</h2>
     <div class="idea">System at fixed $N, V, T$ ($\beta = 1/k_B T$):<br>• $P_r = \dfrac{e^{-\beta E_r}}{Z}$, where $Z = \sum_r e^{-\beta E_r}$.<br>• <b>Helmholtz free energy:</b> $F = -k_B T \ln Z$.<br>• <b>Average energy:</b> $\langle E \rangle = -\dfrac{\partial \ln Z}{\partial \beta}$, and $C_V = \left(\dfrac{\partial \langle E \rangle}{\partial T}\right)_V = \dfrac{\langle (\Delta E)^2 \rangle}{k_B T^2}$.<br>• <b>Equipartition theorem:</b> each quadratic degree of freedom contributes $\frac{1}{2}k_B T$ to $\langle E \rangle$.</div>
+    <div class="example"><span class="tagline">Worked Part C (Pathria Ch. 3 / Schroeder Ch. 6): $N$ quantum harmonic oscillators</span>
+      <div class="walk">
+        <div class="ln">Single-oscillator energy levels $E_n = (n+\frac{1}{2})\hbar\omega$ give $Z_1 = \sum_{n=0}^\infty e^{-\beta(n+1/2)\hbar\omega} = \dfrac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}} = \dfrac{1}{2\sinh(\beta\hbar\omega/2)}$.</div>
+        <div class="ln">For $N$ distinguishable oscillators, $\ln Z_N = -N\left[\frac{1}{2}\beta\hbar\omega + \ln(1 - e^{-\beta\hbar\omega})\right]$.</div>
+        <div class="ln">Average energy: $\langle E\rangle = -\dfrac{\partial\ln Z_N}{\partial\beta} = N\hbar\omega\left(\dfrac{1}{2} + \dfrac{1}{e^{\beta\hbar\omega} - 1}\right)$.</div>
+        <div class="ln">Heat capacity: $C_V = \dfrac{\partial\langle E\rangle}{\partial T} = N k_B \left(\dfrac{\beta\hbar\omega}{2\sinh(\beta\hbar\omega/2)}\right)^2 \to N k_B$ at high $T$.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

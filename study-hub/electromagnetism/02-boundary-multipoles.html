@@ -63,6 +63,19 @@
     <div class="remember">If $Q = 0$ and $\mathbf{p} = 0$, the leading far-field potential falls off as $1/r^3$ (quadrupole).</div>
   </section>
 
+  <section class="step" data-title="Textbook Part C problems">
+    <h2>Step 5 · Textbook Part C problem (Griffiths EM §3.3, p. 142)</h2>
+    <div class="example"><span class="tagline">Worked Part C: Uncharged conducting sphere of radius $R$ in uniform field $\mathbf{E}_0 = E_0\hat{z}$</span>
+      <div class="walk">
+        <div class="ln">Outside the sphere, $\nabla^2 V = 0$ with $V \to -E_0 r\cos\theta$ as $r \to \infty$ and $V(R, \theta) = 0$.</div>
+        <div class="ln">Write $V(r,\theta) = \sum_{\ell=0}^\infty (A_\ell r^\ell + B_\ell/r^{\ell+1})P_\ell(\cos\theta)$.</div>
+        <div class="ln">Boundary at $\infty$: $A_1 = -E_0$ and all other $A_\ell = 0$.</div>
+        <div class="ln">Boundary at $r = R$: $(-E_0 R + B_1/R^2)\cos\theta = 0 \implies B_1 = E_0 R^3$ (and all other $B_\ell = 0$).</div>
+        <div class="ln">Result: $V(r,\theta) = -E_0\left(r - \dfrac{R^3}{r^2}\right)\cos\theta$, and induced surface charge $\sigma = -\varepsilon_0 \left.\dfrac{\partial V}{\partial r}\right|_{R} = 3\varepsilon_0 E_0\cos\theta$.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="step" data-title="Explain it back">
     <h2>Step 5 · Explain it back</h2>
     <ol>
