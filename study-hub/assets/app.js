@@ -534,7 +534,10 @@ function setupFresh() {
         HUB.markActive(); HUB.save(); show(area);
       }));
     };
-    const spots = [...document.querySelectorAll("section.step .try"), ...document.querySelectorAll("#finished h2")];
+    let spots = [...document.querySelectorAll("section.step .try")];
+    // Lessons without a "Your turn" box get the button at the end of their last step.
+    if (!spots.length) spots = [[...document.querySelectorAll("section.step")].pop().lastElementChild];
+    spots.push(...document.querySelectorAll("#finished h2"));
     spots.forEach((spot) => {
       const wrap = document.createElement("div");
       wrap.innerHTML = `<div class="walkctl"><button class="btn">🔁 Give me a fresh question</button></div><div></div>`;

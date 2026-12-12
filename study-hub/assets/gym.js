@@ -2887,6 +2887,554 @@
     } },
   });
 
+  // ---------- Wider question sets for the short lessons ----------
+  // Each entry draws its numbers, keeps them in `v` (with the answer) for checking,
+  // and returns a full-sentence question with the arithmetic of each step.
+  const W = (lesson, key, name, make) => { GEN[key] = { lesson, name, make }; };
+  const out = (v, prompt, ...steps) => ({ v, prompt, steps: steps.filter(Boolean) });
+  const n3 = (x) => sig(x);
+  const eq = (x) => sigEq(x);
+  const tenth = (lo, hi) => R(lo, hi) / 10;
+  const coprimeTriple = () => pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]]);
+
+  // 1.10 tensors and groups
+  W("math-10", "groupdim", "Number of real parameters of a matrix group", () => {
+    const n = R(2, 14), t = pick(["O", "SO", "U", "SU", "GL", "SL", "Sp"]);
+    const d = { O: (n * (n - 1)) / 2, SO: (n * (n - 1)) / 2, U: n * n, SU: n * n - 1, GL: n * n, SL: n * n - 1, Sp: n * (2 * n + 1) }[t];
+    const nm = t === "Sp" ? `Sp(${2 * n},\\mathbb{R})` : t === "GL" || t === "SL" ? `${t}(${n},\\mathbb{R})` : `${t}(${n})`;
+    const rule = { O: "n(n-1)/2", SO: "n(n-1)/2", U: "n^2", SU: "n^2-1", GL: "n^2", SL: "n^2-1", Sp: "n(2n+1)" }[t];
+    return out({ n, t, ans: d }, `How many independent real parameters are needed to specify an element of the group $${nm}$?`, `For this family the number is $${rule}$ with $n = ${n}$.`, `Answer: $${d}$.`);
+  });
+  W("math-10", "groupwhich", "Which matrix groups contain this matrix?", () => {
+    const [a, b, c] = coprimeTriple(), kind = R(0, 4), k = R(2, 9), s = pick([1, -1]);
+    const f = (x) => (x < 0 ? "-" : "") + `\\tfrac{${Math.abs(x)}}{${c}}`;
+    let M, list, why;
+    if (kind === 0) { M = [[f(a), f(-s * b)], [f(s * b), f(a)]]; list = ["U(2)", "SU(2)", "O(2)", "SO(2)", "SL(2)"]; why = "It is real, its columns are orthonormal and $\\det = +1$."; }
+    else if (kind === 1) { M = [[f(a), f(s * b)], [f(s * b), f(-a)]]; list = ["U(2)", "O(2)"]; why = "It is real with orthonormal columns, but $\\det = -1$ (a reflection)."; }
+    else if (kind === 2) { M = [[f(a), `${s > 0 ? "" : "-"}\\tfrac{${b}i}{${c}}`], [`${s > 0 ? "" : "-"}\\tfrac{${b}i}{${c}}`, f(a)]]; list = ["U(2)", "SU(2)"]; why = "$M^\\dagger M = I$ and $\\det = +1$, but the entries are complex."; }
+    else if (kind === 3) { M = [[`${s * k}`, "0"], ["0", `${s > 0 ? "" : "-"}\\tfrac{1}{${k}}`]]; list = ["SL(2)"]; why = "$\\det = 1$, but $M^TM \\ne I$."; }
+    else { M = [[f(a) + "i", f(s * b) + "i"], [f(s * b) + "i", f(-a) + "i"]]; list = ["U(2)", "SU(2)"]; why = "It is $i$ times a real reflection: $M^\\dagger M = I$ and $\\det = i^2(-1) = 1$."; }
+    return out({ kind, a, b, c, k, s, ans: list.length },
+      `To which of the groups $U(2)$, $SU(2)$, $O(2)$, $SO(2)$ and $SL(2,\\mathbb{R})$ does the matrix $M = \\begin{pmatrix} ${M[0].join(" & ")} \\\\ ${M[1].join(" & ")} \\end{pmatrix}$ belong? List every one.`,
+      "Test whether the entries are real, whether $M^\\dagger M = I$, and the determinant.", why, `Answer: ${list.map((x) => `$${x === "SL(2)" ? "SL(2,\\mathbb{R})" : x}$`).join(", ")}.`);
+  });
+
+  // 1.11 probability and errors
+  W("math-11", "poisson", "Poisson probability", () => {
+    const m = tenth(5, 60), k = R(0, 6), ans = (Math.exp(-m) * m ** k) / fact(k);
+    return out({ m, k, ans }, `A radioactive source gives on average $${m}$ counts per second, and the counts follow a Poisson distribution. What is the probability of recording exactly $${k}$ counts in a given second?`,
+      `$P(k) = e^{-\\mu}\\mu^k/k!$ with $\\mu = ${m}$ and $k = ${k}$.`, `Answer: $P ${eq(ans)}$.`);
+  });
+  W("math-11", "binomvar", "Binomial mean and standard deviation", () => {
+    const n = 10 * R(2, 100), p = tenth(1, 9), ans = Math.sqrt(n * p * (1 - p));
+    return out({ n, p, ans }, `A biased coin shows heads with probability $${p}$. It is tossed $${n}$ times. Find the standard deviation of the number of heads.`,
+      `Mean $= np = ${n3(n * p)}$.`, `Variance $= np(1-p) = ${n3(n * p * (1 - p))}$.`, `Answer: $\\sigma ${eq(ans)}$.`);
+  });
+
+  // 1.12 numerical methods
+  W("math-12", "bisect", "Number of bisection steps", () => {
+    const w = R(1, 9), k = R(2, 8), ans = Math.ceil(Math.log2(w / 10 ** -k));
+    return out({ w, k, ans }, `A root of $f(x) = 0$ is bracketed in an interval of width $${w}$. What is the minimum number of bisection steps after which the width of the interval is at most $10^{-${k}}$?`,
+      `After $n$ steps the width is $${w}/2^n$.`, `$2^n \\ge ${w}\\times10^{${k}}$.`, `Answer: $n = ${ans}$.`);
+  });
+  W("math-12", "simpson", "Simpson's one-third rule", () => {
+    const b = 2 * R(1, 6), c = R(1, 9), d = R(0, 9), h = b / 2, f = (x) => c * x ** 4 + d, ans = (h / 3) * (f(0) + 4 * f(h) + f(b));
+    return out({ b, c, d, ans }, `Estimate $\\int_0^{${b}} (${c}x^4 + ${d})\\,dx$ using Simpson's one-third rule with two equal sub-intervals.`,
+      `$h = ${h}$, with $f(0) = ${f(0)}$, $f(${h}) = ${f(h)}$, $f(${b}) = ${f(b)}$.`, `Answer: $\\tfrac{h}{3}[f_0 + 4f_1 + f_2] ${eq(ans)}$.`);
+  });
+
+  // 2.05 small oscillations
+  W("mech-05", "coupledk", "Frequencies of two coupled masses", () => {
+    const m = R(1, 9), k = R(2, 40), kc = R(1, 30), ans = Math.sqrt((k + 2 * kc) / m);
+    return out({ m, k, kc, ans }, `Two equal masses of $${m}$ kg are each joined to a fixed wall by a spring of constant $${k}$ N/m, and to each other by a spring of constant $${kc}$ N/m. The motion is along one line. Find the higher normal-mode angular frequency.`,
+      "In the higher mode the masses move in opposite directions, so the middle spring is stretched twice as much.", `$\\omega^2 = (k + 2k_c)/m = (${k} + ${2 * kc})/${m}$.`, `Answer: $\\omega ${eq(ans)}$ rad/s.`);
+  });
+  W("mech-05", "physpend", "Period of a physical pendulum", () => {
+    const L = tenth(4, 30), d = R(10, 45) / 100 * L, ans = 2 * Math.PI * Math.sqrt((L * L / 12 + d * d) / (9.8 * d));
+    const dd = Number(d.toFixed(3));
+    const T = 2 * Math.PI * Math.sqrt((L * L / 12 + dd * dd) / (9.8 * dd));
+    return out({ L, d: dd, ans: T }, `A uniform thin rod of length $${L}$ m swings in a vertical plane about a horizontal axis at a distance $${dd}$ m from its centre. Find the period of small oscillations. (Take $g = 9.8$ m/s².)`,
+      `$I = m(L^2/12 + d^2)$ and $T = 2\\pi\\sqrt{I/(mgd)}$.`, `$T = 2\\pi\\sqrt{(${L}^2/12 + ${dd}^2)/(9.8\\times${dd})}$.`, `Answer: $T ${eq(T)}$ s.`);
+  });
+
+  // 2.06 rigid bodies
+  W("mech-06", "gyro", "Precession of a top", () => {
+    const m = tenth(2, 15), r = R(3, 10), I = R(5, 40), w = 10 * R(20, 60), ans = (m * 9.8 * r / 100) / (I * 1e-3 * w);
+    return out({ m, r, I, w, ans }, `A top of mass $${m}$ kg spins with angular speed $${w}$ rad/s about its symmetry axis, about which its moment of inertia is $${I}\\times10^{-3}$ kg m². Its centre of mass is $${r}$ cm from the fixed pivot. Find the angular speed of steady precession. (Take $g = 9.8$ m/s².)`,
+      `$\\Omega = mgr/(I\\omega)$.`, `$\\Omega = (${m}\\times9.8\\times${r / 100})/(${I}\\times10^{-3}\\times${w})$.`, `Answer: $\\Omega ${eq(ans)}$ rad/s.`);
+  });
+  W("mech-06", "pivotdisc", "Moment of inertia about a shifted axis", () => {
+    const M = R(1, 20), Rr = R(2, 20), f = pick([["uniform disc", 0.5], ["thin ring", 1], ["uniform solid sphere", 0.4], ["thin spherical shell", 2 / 3]]), d = R(1, 20), ans = M * (f[1] * (Rr / 10) ** 2 + (d / 10) ** 2);
+    return out({ M, Rr, c: f[1], d, ans }, `A ${f[0]} of mass $${M}$ kg and radius $${Rr / 10}$ m rotates about an axis at a distance $${d / 10}$ m from its centre, parallel to an axis of symmetry through the centre (for the disc and ring, the axis perpendicular to their plane). Find its moment of inertia about this axis.`,
+      `$I = I_{cm} + Md^2$ with $I_{cm} = ${n3(f[1])}\\,MR^2$.`, `$I = ${M}\\,(${n3(f[1])}\\times${Rr / 10}^2 + ${d / 10}^2)$.`, `Answer: $I ${eq(ans)}$ kg m².`);
+  });
+
+  // 2.07 relativity
+  W("mech-07", "veladd", "Relativistic addition of velocities", () => {
+    const u = R(2, 19) / 20, w = R(2, 19) / 20, sm = pick([1, -1]), ans = (u + sm * w) / (1 + sm * u * w);
+    return out({ u, w, sm, ans }, `A rocket moves at $${u}c$ relative to the Earth. It fires a probe at $${w}c$ relative to itself, ${sm > 0 ? "forwards" : "backwards"}. Find the velocity of the probe relative to the Earth, taking the rocket's direction of motion as positive.`,
+      `$V = \\dfrac{u + v'}{1 + uv'/c^2}$ with $u = ${u}c$ and $v' = ${sm * w}c$.`, `Answer: $V ${eq(ans)}\\,c$.`);
+  });
+  W("mech-07", "lifetime", "Time dilation and distance travelled", () => {
+    const beta = R(50, 995) / 1000, tau = R(2, 90), g = 1 / Math.sqrt(1 - beta * beta), ans = g * beta * 2.998e8 * tau * 1e-9;
+    return out({ beta, tau, ans }, `An unstable particle has a proper mean life of $${tau}$ ns and moves in the laboratory with speed $${beta}c$. Find the mean distance it travels before decaying. (Take $c = 3.00\\times10^8$ m/s.)`,
+      `$\\gamma = 1/\\sqrt{1 - ${beta}^2} ${eq(g)}$.`, `$d = \\gamma\\beta c\\tau$.`, `Answer: $d ${eq(ans)}$ m.`);
+  });
+
+  // 3.02 to 3.09
+  W("em-02", "imageplane", "Image charge and a grounded plane", () => {
+    const q = R(1, 20), d = R(2, 50), ans = (8.99e9 * (q * 1e-9) ** 2) / (2 * d / 100) ** 2;
+    return out({ q, d, ans }, `A point charge of $${q}$ nC is held $${d}$ cm from an infinite grounded conducting plane. Find the magnitude of the force on the charge. (Take $1/4\\pi\\varepsilon_0 = 8.99\\times10^9$ N m²/C².)`,
+      `The image charge is $-q$ at distance $2d = ${2 * d}$ cm.`, `$F = k q^2/(2d)^2$.`, `Answer: $F ${eq(ans)}$ N.`);
+  });
+  W("em-02", "dipolepot", "Potential of a dipole", () => {
+    const p = R(1, 30), r = R(5, 90), th = pick([0, 30, 45, 60, 120, 135, 150, 180]), ans = (8.99e9 * p * 1e-12 * Math.cos((th * Math.PI) / 180)) / (r / 100) ** 2;
+    return out({ p, r, th, ans }, `A pure dipole of moment $${p}\\times10^{-12}$ C m is at the origin. Find the potential at distance $${r}$ cm in a direction making $${th}^\\circ$ with the dipole moment. (Take $1/4\\pi\\varepsilon_0 = 8.99\\times10^9$ SI units.)`,
+      `$V = kp\\cos\\theta/r^2$.`, `Answer: $V ${eq(ans)}$ V.`);
+  });
+  W("em-03", "loopaxis", "Field on the axis of a circular loop", () => {
+    const I = R(1, 30), a = R(2, 30), z = R(0, 40), A = a / 100, ans = (4e-7 * Math.PI * I * A * A) / (2 * (A * A + (z / 100) ** 2) ** 1.5);
+    return out({ I, a, z, ans }, `A circular loop of radius $${a}$ cm carries a current of $${I}$ A. Find the magnetic field on its axis at a distance $${z}$ cm from the centre. (Take $\\mu_0 = 4\\pi\\times10^{-7}$ T m/A.)`,
+      `$B = \\dfrac{\\mu_0 I a^2}{2(a^2 + z^2)^{3/2}}$.`, `Answer: $B ${eq(ans)}$ T.`);
+  });
+  W("em-03", "parwires", "Force between parallel wires", () => {
+    const I1 = R(1, 40), I2 = R(1, 40), d = R(1, 50), same = Math.random() < 0.5, ans = (2e-7 * I1 * I2) / (d / 100);
+    return out({ I1, I2, d, ans }, `Two long parallel wires $${d}$ cm apart carry currents of $${I1}$ A and $${I2}$ A in ${same ? "the same direction" : "opposite directions"}. Find the force per unit length on each, and state whether it is attractive or repulsive.`,
+      `$F/L = \\mu_0 I_1 I_2/(2\\pi d)$.`, `Answer: $F/L ${eq(ans)}$ N/m, ${same ? "attractive" : "repulsive"}.`);
+  });
+  W("em-04", "slabcap", "Capacitor partly filled with a dielectric", () => {
+    const A = 10 * R(1, 50), d = R(2, 10), t = R(1, d - 1), k = R(2, 12), ans = (8.854e-12 * A * 1e-4) / ((d - t + t / k) * 1e-3) * 1e12;
+    return out({ A, d, t, k, ans }, `A parallel-plate capacitor has plate area $${A}$ cm² and plate separation $${d}$ mm. A dielectric slab of thickness $${t}$ mm and relative permittivity $${k}$, covering the whole area, is placed between the plates. Find the capacitance. (Take $\\varepsilon_0 = 8.854\\times10^{-12}$ F/m.)`,
+      `$C = \\varepsilon_0 A/(d - t + t/K)$.`, `Effective gap $= ${d} - ${t} + ${t}/${k} = ${n3(d - t + t / k)}$ mm.`, `Answer: $C ${eq(ans)}$ pF.`);
+  });
+  W("em-04", "boundq", "Bound charge on a dielectric surface", () => {
+    const s = R(1, 90), k = tenth(15, 90), ans = s * (1 - 1 / k);
+    return out({ s, k, ans }, `The plates of an isolated parallel-plate capacitor carry free charge densities of magnitude $${s}$ nC/m². The space between them is completely filled with a linear dielectric of relative permittivity $${k}$. Find the magnitude of the bound surface charge density.`,
+      `$\\sigma_b = \\sigma_f\\,(1 - 1/K)$.`, `Answer: $\\sigma_b ${eq(ans)}$ nC/m².`);
+  });
+  W("em-05", "e0int", "Field amplitude from intensity", () => {
+    const I = 10 * R(1, 500), ans = Math.sqrt((2 * I) / (2.998e8 * 8.854e-12));
+    return out({ I, ans }, `A plane electromagnetic wave in vacuum has a time-averaged intensity of $${I}$ W/m². Find the amplitude of its electric field. (Take $c = 3.00\\times10^8$ m/s and $\\varepsilon_0 = 8.854\\times10^{-12}$ F/m.)`,
+      `$I = \\tfrac12 c\\varepsilon_0 E_0^2$.`, `Answer: $E_0 = \\sqrt{2I/(c\\varepsilon_0)} ${eq(ans)}$ V/m.`);
+  });
+  W("em-05", "radpress", "Force due to radiation pressure", () => {
+    const P = R(1, 200), Rf = tenth(0, 10), ans = ((1 + Rf) * P) / 2.998e8 * 1e9;
+    return out({ P, Rf, ans }, `A laser beam of power $${P}$ W falls normally on a surface which reflects a fraction $${Rf}$ of the energy and absorbs the rest. Find the force on the surface. (Take $c = 3.00\\times10^8$ m/s.)`,
+      `$F = (1 + R)P/c$.`, `Answer: $F ${eq(ans)}$ nN.`);
+  });
+  W("em-06", "reflectn", "Reflectance at normal incidence", () => {
+    const a = tenth(10, 40); let b = tenth(10, 40); if (a === b) b += 0.5; const ans = (((a - b) / (a + b)) ** 2) * 100;
+    return out({ a, b, ans }, `Light travelling in a medium of refractive index $${a}$ strikes a plane boundary with a medium of refractive index $${n3(b)}$ at normal incidence. What percentage of the power is reflected? Both media are non-magnetic and lossless.`,
+      `$R = \\left(\\dfrac{n_1 - n_2}{n_1 + n_2}\\right)^2$.`, `Answer: $R ${eq(ans)}\\%$.`);
+  });
+  W("em-06", "brewster", "Brewster and critical angles", () => {
+    const a = R(100, 180) / 100, b = R(181, 250) / 100, crit = Math.random() < 0.5, ans = ((crit ? Math.asin(a / b) : Math.atan(b / a)) * 180) / Math.PI;
+    return out({ a, b, crit, ans }, crit
+      ? `Find the critical angle for total internal reflection when light in a medium of refractive index $${b}$ meets a medium of refractive index $${a}$.`
+      : `Find the Brewster angle for light passing from a medium of refractive index $${a}$ into a medium of refractive index $${b}$.`,
+      crit ? `$\\sin\\theta_c = ${a}/${b}$.` : `$\\tan\\theta_B = ${b}/${a}$.`, `Answer: $${n3(ans)}^\\circ$.`);
+  });
+  W("em-07", "guidevg", "Group velocity in a waveguide", () => {
+    const fc = tenth(20, 90), f = tenth(95, 300), ans = Math.sqrt(1 - (fc / f) ** 2);
+    return out({ fc, f, ans }, `A hollow metal waveguide mode has a cut-off frequency of $${fc}$ GHz. A wave of frequency $${f}$ GHz propagates in this mode. Find the group velocity as a fraction of $c$.`,
+      `$v_g/c = \\sqrt{1 - (f_c/f)^2}$.`, `Answer: $v_g ${eq(ans)}\\,c$.`);
+  });
+  W("em-07", "temn", "Cut-off frequency of a TE mode", () => {
+    const a = tenth(20, 80), b = tenth(8, 19), m = R(0, 3), n = m === 0 ? R(1, 3) : R(0, 3), ans = 15 * Math.sqrt((m / a) ** 2 + (n / b) ** 2);
+    return out({ a, b, m, n, ans }, `A hollow rectangular waveguide has inner sides $a = ${a}$ cm and $b = ${b}$ cm. Find the cut-off frequency of the $\\mathrm{TE}_{${m}${n}}$ mode. (Take $c = 3.00\\times10^8$ m/s.)`,
+      `$f_c = \\dfrac{c}{2}\\sqrt{(m/a)^2 + (n/b)^2}$.`, `Answer: $f_c ${eq(ans)}$ GHz.`);
+  });
+  W("em-08", "larmorratio", "Scaling of radiated power", () => {
+    const q = R(2, 9), a = R(2, 9), m = R(2, 9), byF = Math.random() < 0.5, ans = byF ? (q * q * a * a) / (m * m) : q * q * a * a;
+    return out({ q, a, m, byF, ans }, byF
+      ? `A non-relativistic particle of charge $q$ and mass $M$, acted on by a force $F$, radiates power $P$. A second particle has charge $${q}q$ and mass $${m}M$ and is acted on by a force $${a}F$. Find the power it radiates in units of $P$.`
+      : `A non-relativistic charge $q$ with acceleration $a$ radiates power $P$. Find, in units of $P$, the power radiated by a charge $${q}q$ with acceleration $${a}a$.`,
+      `Larmor: $P \\propto q^2 a^2$.`, byF ? `The new acceleration is $(${a}/${m})$ times the old one.` : "", `Answer: $${n3(ans)}\\,P$.`);
+  });
+  W("em-08", "radres", "Radiation resistance of a short dipole", () => {
+    const k = R(12, 60), I = tenth(5, 100), r = 80 * Math.PI ** 2 / (k * k), ans = 0.5 * I * I * r;
+    return out({ k, I, ans }, `A short dipole antenna of length $\\lambda/${k}$ carries a current of amplitude $${I}$ A which is uniform along its length. Find the time-averaged power radiated. (Use $R_{rad} = 80\\pi^2(l/\\lambda)^2$ ohm.)`,
+      `$R_{rad} = 80\\pi^2/${k}^2 ${eq(r)}$ ohm.`, `$P = \\tfrac12 I_0^2 R_{rad}$.`, `Answer: $P ${eq(ans)}$ W.`);
+  });
+  W("em-09", "boostfield", "Fields seen from a moving frame", () => {
+    const E = R(1, 90), B = R(1, 90), beta = R(1, 19) / 20, g = 1 / Math.sqrt(1 - beta * beta), ans = g * (E - beta * B);
+    return out({ E, B, beta, ans }, `In frame $S$ there are uniform fields $E_y = ${E}c_0$ and $cB_z = ${B}c_0$, where $c_0$ is a common constant. Frame $S'$ moves with velocity $${beta}c$ along $+x$. Find $E'_y$ in units of $c_0$.`,
+      `$E'_y = \\gamma(E_y - vB_z)$, with $\\gamma ${eq(g)}$.`, `Answer: $E'_y ${eq(ans)}\\,c_0$.`);
+  });
+  W("em-09", "fieldinv", "Frame in which one field vanishes", () => {
+    const E = R(1, 60); let B = R(1, 60); if (B === E) B++;
+    const eSmall = E < B, ans = eSmall ? E / B : B / E;
+    return out({ E, B, ans }, `In a frame there are perpendicular uniform fields with $E = ${E}c_0$ and $cB = ${B}c_0$, where $c_0$ is a common constant. Find the speed, as a fraction of $c$, of the frame in which one of the two fields vanishes, and name the field that vanishes.`,
+      "The invariant $E^2 - c^2B^2$ tells which field can be removed: the smaller one.", `$v/c = $ smaller / larger.`, `Answer: $v ${eq(ans)}\\,c$, and the ${eSmall ? "electric" : "magnetic"} field vanishes.`);
+  });
+
+  // 4.07 to 4.10
+  W("qm-07", "hydr", "Mean radius in a hydrogen-like atom", () => {
+    const n = R(1, 8), l = R(0, n - 1), Z = R(1, 6), ans = (3 * n * n - l * (l + 1)) / (2 * Z);
+    return out({ n, l, Z, ans }, `For a hydrogen-like ion with nuclear charge $Z = ${Z}$ in the state $n = ${n}$, $l = ${l}$, find $\\langle r\\rangle$ in units of the Bohr radius $a_0$.`,
+      `$\\langle r\\rangle = \\dfrac{a_0}{2Z}\\,[3n^2 - l(l+1)]$.`, `$= [${3 * n * n} - ${l * (l + 1)}]/${2 * Z}$.`, `Answer: $${n3(ans)}\\,a_0$.`);
+  });
+  W("qm-07", "hlines", "Wavelength of a hydrogen-like transition", () => {
+    const Z = R(1, 5), f = R(1, 5), i = f + R(1, 5), ans = 91.18 / (Z * Z * (1 / (f * f) - 1 / (i * i)));
+    return out({ Z, f, i, ans }, `Find the wavelength of the photon emitted when the electron in a hydrogen-like ion with $Z = ${Z}$ falls from $n = ${i}$ to $n = ${f}$. (Take $1/R_H = 91.18$ nm and neglect the motion of the nucleus and fine structure.)`,
+      `$1/\\lambda = Z^2 R\\,(1/${f}^2 - 1/${i}^2)$.`, `Answer: $\\lambda ${eq(ans)}$ nm.`);
+  });
+  W("qm-08", "deltawell", "First-order shift from a delta spike", () => {
+    const n = R(1, 9), [p, q] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 6], [1, 5], [2, 5]]), c = R(1, 30), ans = 2 * c * Math.sin((n * Math.PI * p) / q) ** 2;
+    return out({ n, p, q, c, ans }, `A particle in an infinite square well ($0 \\lt x \\lt L$) is perturbed by $H' = ${c}\\,\\epsilon L\\,\\delta(x - ${p === 1 ? "" : p}L/${q})$, where $\\epsilon$ is a small energy. Find the first-order energy shift of the level $n = ${n}$ in units of $\\epsilon$.`,
+      `$E^{(1)} = ${c}\\,\\epsilon L\\,|\\psi_n(x_0)|^2 = ${2 * c}\\,\\epsilon\\sin^2(n\\pi x_0/L)$.`, `Answer: $E^{(1)} ${eq(Math.abs(ans) < 1e-9 ? 0 : ans)}\\,\\epsilon$.`);
+  });
+  W("qm-08", "twolevel", "Exact energies of a two-level system", () => {
+    const a = R(0, 20), b = a + R(1, 20), v = R(1, 15), ans = (a + b) / 2 - Math.sqrt(((b - a) / 2) ** 2 + v * v);
+    return out({ a, b, v, ans }, `A two-level system has Hamiltonian $H = \\begin{pmatrix} ${a} & ${v} \\\\ ${v} & ${b} \\end{pmatrix}$ in units of meV. Find the exact ground-state energy.`,
+      `$E_\\pm = \\tfrac{E_1 + E_2}{2} \\pm \\sqrt{\\left(\\tfrac{E_2 - E_1}{2}\\right)^2 + V^2}$.`, `Answer: $E_- ${eq(ans)}$ meV.`);
+  });
+  W("qm-09", "tunnel", "Tunnelling through a wide barrier", () => {
+    const V = R(2, 12), E = tenth(5, V * 10 - 5), a = R(3, 20), kap = Math.sqrt(V - E) * 5.123, ans = 2 * kap * (a / 10);
+    return out({ V, E, a, ans }, `An electron of energy $${E}$ eV meets a rectangular barrier of height $${V}$ eV and width $${a / 10}$ nm. Using $T \\approx e^{-2\\kappa a}$, find the exponent $2\\kappa a$. (For an electron, $\\sqrt{2m}/\\hbar = 5.123$ nm⁻¹ eV^{-1/2}.)`,
+      `$\\kappa = 5.123\\sqrt{${V} - ${E}} ${eq(kap)}$ nm⁻¹.`, `Answer: $2\\kappa a ${eq(ans)}$.`);
+  });
+  W("qm-09", "boundcount", "WKB count of levels in a linear well", () => {
+    const F = R(1, 9), E = R(5, 90);
+    const half = (2 * Math.sqrt(2) * E ** 1.5) / (3 * F), count = Math.floor(half / Math.PI + 0.25);
+    return out({ F, E, ans: count }, `A particle of unit mass moves in the potential $V(x) = ${F}x$ for $x \\gt 0$ with an infinite wall at $x = 0$. In units $\\hbar = 1$, use the WKB condition $\\int_0^{x_t} p\\,dx = (n - \\tfrac14)\\pi$ to find the number of bound levels with energy below $${E}$.`,
+      `$\\int_0^{E/${F}} \\sqrt{2(E - ${F}x)}\\,dx = \\dfrac{2\\sqrt2\\,E^{3/2}}{3\\times${F}} ${eq(half)}$.`, `The largest $n$ satisfies $n \\le ${n3(half)}/\\pi + \\tfrac14$.`, `Answer: $${count}$.`);
+  });
+  W("qm-10", "swave", "s-wave cross section", () => {
+    const d = 5 * R(2, 34), k = tenth(2, 50), ans = (4 * Math.PI * Math.sin((d * Math.PI) / 180) ** 2) / (k * k);
+    return out({ d, k, ans }, `At wave number $k = ${k}$ fm⁻¹ only the s-wave scatters, with phase shift $\\delta_0 = ${d}^\\circ$. Find the total cross section.`,
+      `$\\sigma = \\dfrac{4\\pi}{k^2}\\sin^2\\delta_0$.`, `Answer: $\\sigma ${eq(ans)}$ fm².`);
+  });
+  W("qm-10", "partialsum", "Cross section from several partial waves", () => {
+    const k = R(1, 9), d0 = pick([30, 45, 60, 90]), d1 = pick([30, 45, 60, 90]), d2 = pick([0, 30, 45, 60]);
+    const s2 = (x) => Math.sin((x * Math.PI) / 180) ** 2, sum = s2(d0) + 3 * s2(d1) + 5 * s2(d2), ans = (4 * sum) / (k * k);
+    return out({ k, d0, d1, d2, ans }, `A spinless particle with wave number $k = ${k}$ fm⁻¹ scatters with phase shifts $\\delta_0 = ${d0}^\\circ$, $\\delta_1 = ${d1}^\\circ$, $\\delta_2 = ${d2}^\\circ$, all others being zero. Find the total cross section in units of $\\pi$ fm².`,
+      `$\\sigma = \\dfrac{4\\pi}{k^2}\\sum (2l+1)\\sin^2\\delta_l$.`, `The sum is $${n3(sum)}$.`, `Answer: $\\sigma ${eq(ans)}\\,\\pi$ fm².`);
+  });
+
+  // 5.03 to 5.08
+  W("th-03", "twolevel_u", "Mean energy of two-level particles", () => {
+    const N = R(2, 50), x = tenth(2, 50), ans = N / (Math.exp(x) + 1);
+    return out({ N, x, ans }, `A system of $${N}\\times10^{20}$ independent two-level particles with level energies $0$ and $\\epsilon$ is at temperature $T$ such that $\\epsilon/kT = ${x}$. Find the mean total energy in units of $10^{20}\\epsilon$.`,
+      `$U = N\\epsilon/(e^{\\epsilon/kT} + 1)$.`, `Answer: $U ${eq(ans)}\\times10^{20}\\epsilon$.`);
+  });
+  W("th-03", "multip", "Microstates and entropy", () => {
+    const N = R(6, 40), n = R(2, N - 2), ans = Math.log(aChoose(N, n));
+    return out({ N, n, ans }, `A system has $${N}$ distinguishable sites, of which exactly $${n}$ are occupied by identical particles, at most one per site. Find the entropy $S/k$.`,
+      `$\\Omega = \\binom{${N}}{${n}}$.`, `Answer: $S/k = \\ln\\Omega ${eq(ans)}$.`);
+  });
+  W("th-04", "equip", "Equipartition heat capacity", () => {
+    const mol = R(2, 40), g = pick([["monatomic", 1.5, ""], ["diatomic", 2.5, " at a temperature where rotation is classical and vibration is frozen"], ["diatomic", 3.5, " at a temperature where both rotation and vibration are classical"], ["linear triatomic", 2.5, " with all vibrations frozen"], ["non-linear polyatomic", 3, " with all vibrations frozen"]]), ans = mol * g[1] * 8.314;
+    return out({ mol, f: g[1], ans }, `Find the heat capacity at constant volume of $${mol}$ mol of an ideal ${g[0]} gas${g[2]}. (Take $R = 8.314$ J mol⁻¹ K⁻¹.)`,
+      `$C_V = n\\times${g[1]}R$.`, `Answer: $C_V ${eq(ans)}$ J/K.`);
+  });
+  W("th-04", "boltzratio", "Population ratio with degeneracy", () => {
+    const g1 = R(1, 7), g2 = R(1, 9), dE = R(5, 200), T = 50 * R(2, 20), ans = (g2 / g1) * Math.exp(-dE / (0.08617 * T));
+    return out({ g1, g2, dE, T, ans }, `Two atomic levels are separated by $${dE}$ meV. The lower has degeneracy $${g1}$ and the upper $${g2}$. Find the ratio of the upper to the lower population in equilibrium at $${T}$ K. (Take $k = 0.08617$ meV/K.)`,
+      `$N_2/N_1 = (g_2/g_1)e^{-\\Delta E/kT}$.`, `$kT ${eq(0.08617 * T)}$ meV.`, `Answer: $${n3(ans)}$.`);
+  });
+  W("th-05", "fermie", "Fermi energy of free electrons", () => {
+    const n = tenth(10, 200), ans = ((1.0546e-34) ** 2 / (2 * 9.109e-31)) * (3 * Math.PI ** 2 * n * 1e28) ** (2 / 3) / 1.602e-19;
+    return out({ n, ans }, `A metal has a free-electron density of $${n}\\times10^{28}$ m⁻³. Find its Fermi energy at $T = 0$. (Take $\\hbar = 1.055\\times10^{-34}$ J s, $m_e = 9.11\\times10^{-31}$ kg, $e = 1.60\\times10^{-19}$ C.)`,
+      `$E_F = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3}$.`, `Answer: $E_F ${eq(ans)}$ eV.`);
+  });
+  W("th-05", "qoccup", "Occupation numbers: Bose, Fermi and classical", () => {
+    const x = tenth(2, 60), t = pick([["Bose–Einstein", -1], ["Fermi–Dirac", 1], ["Maxwell–Boltzmann", 0]]), ans = 1 / (Math.exp(x) + t[1]);
+    return out({ x, s: t[1], ans }, `Find the mean occupation number of a single-particle state for which $(\\epsilon - \\mu)/kT = ${x}$, for particles obeying ${t[0]} statistics.`,
+      `$\\bar n = 1/(e^{x} ${t[1] > 0 ? "+ 1" : t[1] < 0 ? "- 1" : "+ 0"})$.`, `Answer: $\\bar n ${eq(ans)}$.`);
+  });
+  W("th-06", "wien", "Wien's displacement law", () => {
+    const T = 50 * R(6, 200), ans = 2.898e6 / T;
+    return out({ T, ans }, `Find the wavelength at which a black body at $${T}$ K has its maximum spectral energy density per unit wavelength. (Take Wien's constant $b = 2.898\\times10^{-3}$ m K.)`,
+      `$\\lambda_{max} = b/T$.`, `Answer: $\\lambda_{max} ${eq(ans)}$ nm.`);
+  });
+  W("th-06", "stefan", "Power radiated by a sphere", () => {
+    const r = R(1, 30), T = 100 * R(3, 40), e = tenth(2, 10), ans = e * 5.67e-8 * 4 * Math.PI * (r / 100) ** 2 * T ** 4;
+    return out({ r, T, e, ans }, `A sphere of radius $${r}$ cm and emissivity $${e}$ is at $${T}$ K. Find the total power it radiates. (Take $\\sigma = 5.67\\times10^{-8}$ W m⁻² K⁻⁴.)`,
+      `$P = e\\sigma(4\\pi r^2)T^4$.`, `Answer: $P ${eq(ans)}$ W.`);
+  });
+  W("th-07", "isoentropy", "Entropy change of an ideal gas", () => {
+    const n = R(1, 20), r = R(2, 30), comp = Math.random() < 0.5, ans = (comp ? -1 : 1) * n * 8.314 * Math.log(r);
+    return out({ n, r, comp, ans }, `$${n}$ mol of an ideal gas ${comp ? "is compressed reversibly and isothermally to" : "expands reversibly and isothermally to"} ${comp ? `$1/${r}$ of` : `$${r}$ times`} its initial volume. Find the change in entropy of the gas. (Take $R = 8.314$ J mol⁻¹ K⁻¹.)`,
+      `$\\Delta S = nR\\ln(V_2/V_1)$.`, `Answer: $\\Delta S ${eq(ans)}$ J/K.`);
+  });
+  W("th-07", "cpslope", "Slope of a first-order phase boundary", () => {
+    const L = R(2, 60), T = 10 * R(10, 60), dv = R(1, 50), ans = (L * 1000) / (T * dv * 1e-6) / 1e6;
+    return out({ L, T, dv, ans }, `A substance melts at $${T}$ K with a molar latent heat of $${L}$ kJ/mol, and its molar volume increases by $${dv}$ cm³/mol on melting. Find the slope $dP/dT$ of the melting curve.`,
+      `$dP/dT = L/(T\\,\\Delta v)$.`, `Answer: $dP/dT ${eq(ans)}$ MPa/K.`);
+  });
+  W("th-08", "meanfree", "Mean free path in a gas", () => {
+    const T = 50 * R(4, 16), P = R(1, 200), d = tenth(20, 50), ans = (1.381e-23 * T) / (Math.SQRT2 * Math.PI * (d * 1e-10) ** 2 * P * 100) * 1e6;
+    return out({ T, P, d, ans }, `Find the mean free path of molecules of diameter $${d}$ Å in a gas at $${T}$ K and pressure $${P}$ hPa. (Take $k = 1.381\\times10^{-23}$ J/K.)`,
+      `$\\lambda = \\dfrac{kT}{\\sqrt2\\,\\pi d^2 P}$.`, `Answer: $\\lambda ${eq(ans)}$ μm.`);
+  });
+  W("th-08", "fluct", "Relative fluctuation of particle number", () => {
+    const N = R(2, 90), k = R(4, 16), m = R(2, 10), ans = Math.sqrt((m - 1) / (N * 10 ** k));
+    return out({ N, k, m, ans }, `A box holds $${N}\\times10^{${k}}$ independent ideal-gas molecules. Find the relative root-mean-square fluctuation in the number of molecules found in a marked region having $1/${m}$ of the volume of the box.`,
+      `The number is binomial with $p = 1/${m}$: $\\sigma/\\bar n = \\sqrt{(1-p)/(Np)}$.`, `Answer: $\\sigma/\\bar n = \\sqrt{(${m} - 1)/N} ${eq(ans)}$.`);
+  });
+
+  // 6.01 to 6.06
+  W("elec-01", "bjtq", "Operating point of a base-biased transistor", () => {
+    const Vcc = R(9, 20), Rb = 10 * R(30, 90), Rc = tenth(5, 25), b = 10 * R(5, 12);
+    const Ib = (Vcc - 0.7) / (Rb * 1e3), ans = Vcc - b * Ib * Rc * 1e3;
+    if (ans < 0.5) return GEN.bjtq.make();
+    return out({ Vcc, Rb, Rc, b, ans }, `A silicon npn transistor with $\\beta = ${b}$ has its base connected to $V_{CC} = ${Vcc}$ V through $${Rb}$ kΩ, its collector connected to $V_{CC}$ through $${Rc}$ kΩ and its emitter grounded. Find $V_{CE}$. (Take $V_{BE} = 0.7$ V.)`,
+      `$I_B = (${Vcc} - 0.7)/${Rb}\\,\\text{k}\\Omega ${eq(Ib * 1e6)}$ μA.`, `$I_C = \\beta I_B ${eq(b * Ib * 1e3)}$ mA.`, `Answer: $V_{CE} ${eq(ans)}$ V.`);
+  });
+  W("elec-01", "ripple", "Ripple of a filtered rectifier", () => {
+    const I = 5 * R(2, 60), C = 100 * R(1, 47), full = Math.random() < 0.5, f = full ? 100 : 50, ans = (I * 1e-3) / (f * C * 1e-6);
+    return out({ I, C, full, ans }, `A ${full ? "full-wave" : "half-wave"} rectifier working from a 50 Hz supply feeds a load drawing $${I}$ mA, with a $${C}$ μF filter capacitor. Estimate the peak-to-peak ripple voltage.`,
+      `The ripple frequency is $${f}$ Hz.`, `$V_r \\approx I/(fC)$.`, `Answer: $V_r ${eq(ans)}$ V.`);
+  });
+  W("elec-02", "summer", "Inverting summing amplifier", () => {
+    const Rf = 10 * R(1, 10), R1 = R(2, 50), R2 = R(2, 50), V1 = tenth(1, 9) * pick([1, -1]), V2 = tenth(1, 9) * pick([1, -1]), ans = -Rf * (V1 / R1 + V2 / R2);
+    return out({ Rf, R1, R2, V1, V2, ans }, `An ideal op-amp inverting summer has feedback resistance $${Rf}$ kΩ. An input of $${V1}$ V is applied through $${R1}$ kΩ and an input of $${V2}$ V through $${R2}$ kΩ. Assuming no saturation, find the output voltage.`,
+      `$V_o = -R_f(V_1/R_1 + V_2/R_2)$.`, `Answer: $V_o ${eq(Math.abs(ans) < 1e-9 ? 0 : ans)}$ V.`);
+  });
+  W("elec-03", "basecv", "Number base conversion", () => {
+    const n = R(20, 500), to = pick([2, 8, 16]), name = { 2: "binary", 8: "octal", 16: "hexadecimal" }[to], s = n.toString(to).toUpperCase(), back = Math.random() < 0.5;
+    return out({ n, to, back, ans: n }, back ? `Convert the ${name} number $(${s})_{${to}}$ to decimal.` : `Write the decimal number $${n}$ in ${name}.`,
+      back ? "Add each digit times its power of the base." : `Divide repeatedly by $${to}$ and read the remainders upwards.`, `Answer: $${back ? n : `(${s})_{${to}}`}$.`);
+  });
+  W("elec-03", "maxfreq", "Speed of a ripple counter", () => {
+    const n = R(3, 12), t = R(4, 50), ans = 1000 / (n * t);
+    return out({ n, t, ans }, `A $${n}$-bit asynchronous (ripple) counter is built from flip-flops each with a propagation delay of $${t}$ ns. Find the maximum clock frequency at which its count can be read correctly, neglecting decoding delay.`,
+      `The total delay is $${n}\\times${t} = ${n * t}$ ns.`, `Answer: $f_{max} ${eq(ans)}$ MHz.`);
+  });
+  W("elec-04", "dacout", "Output of a binary-weighted DAC", () => {
+    const n = R(4, 10), V = R(2, 16), code = R(1, 2 ** n - 1), ans = (V * code) / 2 ** n;
+    return out({ n, V, code, ans }, `An ideal $${n}$-bit digital-to-analogue converter gives $V_o = V_{ref}\\times D/2^{${n}}$ with $V_{ref} = ${V}$ V. Find the output for the input code $${code.toString(2).padStart(n, "0")}_2$.`,
+      `The code is $D = ${code}$ in decimal.`, `Answer: $V_o = ${V}\\times${code}/${2 ** n} ${eq(ans)}$ V.`);
+  });
+  W("elec-04", "adcres", "Resolution and conversion time of an ADC", () => {
+    const n = R(6, 16), V = R(2, 12), f = R(1, 20), dual = Math.random() < 0.5, ans = dual ? (V / 2 ** n) * 1000 : (2 ** n - 1) / f;
+    return out({ n, V, f, dual, ans }, dual
+      ? `An $${n}$-bit analogue-to-digital converter has a full-scale range of $${V}$ V. Find the voltage step of one least significant bit.`
+      : `An $${n}$-bit counter-type (ramp) analogue-to-digital converter is driven by a $${f}$ MHz clock. Find the longest conversion time.`,
+      dual ? `Step $= V_{FS}/2^{n}$.` : `The worst case needs $2^{${n}} - 1$ clock pulses.`, dual ? `Answer: $${n3(ans)}$ mV.` : `Answer: $${n3(ans)}$ μs.`);
+  });
+  W("elec-05", "wmean", "Weighted mean of two measurements", () => {
+    const x1 = tenth(90, 110), x2 = tenth(90, 110), s1 = R(1, 9), s2 = R(1, 9), w1 = 1 / (s1 / 10) ** 2, w2 = 1 / (s2 / 10) ** 2, ans = (w1 * x1 + w2 * x2) / (w1 + w2);
+    return out({ x1, x2, s1, s2, ans }, `Two independent measurements of a length give $${x1} \\pm ${s1 / 10}$ cm and $${x2} \\pm ${s2 / 10}$ cm. Find the weighted mean and its standard error.`,
+      `Weights are $1/\\sigma^2$: $${n3(w1)}$ and $${n3(w2)}$.`, `Answer: $\\bar x ${eq(ans)}$ cm, with error $${n3(1 / Math.sqrt(w1 + w2))}$ cm.`);
+  });
+  W("elec-05", "countrate", "Counting time for a required precision", () => {
+    const rate = R(2, 90), p = pick([0.5, 1, 2, 2.5, 4, 5]), ans = (100 / p) ** 2 / rate;
+    return out({ rate, p, ans }, `A detector records a mean rate of $${rate}$ counts per second. For how long must one count so that the statistical standard error of the total is $${p}\\%$ of the total?`,
+      `$\\sigma/N = 1/\\sqrt N$, so $N = (100/${p})^2$.`, `Answer: $t = N/r ${eq(ans)}$ s.`);
+  });
+  W("elec-06", "johnson", "Thermal noise of a resistor", () => {
+    const Rr = R(1, 100), T = 10 * R(8, 60), B = R(1, 100), ans = Math.sqrt(4 * 1.381e-23 * T * Rr * 1e3 * B * 1e3) * 1e6;
+    return out({ Rr, T, B, ans }, `Find the root-mean-square thermal noise voltage across a $${Rr}$ kΩ resistor at $${T}$ K in a bandwidth of $${B}$ kHz. (Take $k = 1.381\\times10^{-23}$ J/K.)`,
+      `$V_{rms} = \\sqrt{4kTR\\,\\Delta f}$.`, `Answer: $V_{rms} ${eq(ans)}$ μV.`);
+  });
+  W("elec-06", "strain", "Strain gauge", () => {
+    const G = tenth(18, 45), e = 10 * R(5, 200), Rr = pick([120, 350, 600, 1000]), ans = G * e * 1e-6 * Rr * 1000;
+    return out({ G, e, Rr, ans }, `A strain gauge of resistance $${Rr}$ Ω and gauge factor $${G}$ is subjected to a strain of $${e}\\times10^{-6}$. Find the change in its resistance.`,
+      `$\\Delta R = G\\,\\varepsilon\\,R$.`, `Answer: $\\Delta R ${eq(ans)}$ mΩ.`);
+  });
+
+  // 7.01 to 7.06
+  W("amo-01", "interval", "Landé interval rule", () => {
+    const S = pick([1, 1.5, 2, 2.5]), L = R(1, 4), A = R(2, 60), J = L + S - R(0, Math.floor(2 * Math.min(L, S)) - 1), ans = A * J;
+    const half = (x) => (Number.isInteger(x) ? `${x}` : `${2 * x}/2`);
+    return out({ A, J, ans }, `In an LS-coupled multiplet with $L = ${L}$ and $S = ${half(S)}$, the spin–orbit energy is $\\frac{A}{2}[J(J+1) - L(L+1) - S(S+1)]$ with $A = ${A}$ cm⁻¹. Find the separation between the levels $J = ${half(J)}$ and $J - 1$.`,
+      `The interval rule gives $E_J - E_{J-1} = AJ$.`, `Answer: $${n3(ans)}$ cm⁻¹.`);
+  });
+  W("amo-02", "zeesplit", "Zeeman splitting in a field", () => {
+    const B = tenth(1, 100), g = pick([["2/3", 2 / 3], ["4/3", 4 / 3], ["2", 2], ["4/5", 4 / 5], ["6/5", 6 / 5], ["1", 1], ["3/2", 3 / 2]]), ans = g[1] * 5.788e-5 * B * 1e6;
+    return out({ B, g: g[1], ans }, `A level with Landé factor $g_J = ${g[0]}$ is placed in a magnetic field of $${B}$ T. Find the energy separation between adjacent $M_J$ sublevels. (Take $\\mu_B = 5.788\\times10^{-5}$ eV/T.)`,
+      `$\\Delta E = g_J\\mu_B B$.`, `Answer: $\\Delta E ${eq(ans)}$ μeV.`);
+  });
+  W("amo-02", "normzee", "Normal Zeeman wavelength shift", () => {
+    const lam = 10 * R(35, 80), B = tenth(2, 60), ans = ((lam * 1e-9) ** 2 * 5.788e-5 * 1.602e-19 * B) / (6.626e-34 * 2.998e8) * 1e12;
+    return out({ lam, B, ans }, `A spectral line of wavelength $${lam}$ nm shows the normal Zeeman effect in a field of $${B}$ T. Find the wavelength separation between the central and an outer component. (Take $\\mu_B = 5.788\\times10^{-5}$ eV/T and $hc = 1240$ eV nm.)`,
+      `$\\Delta\\lambda = \\lambda^2\\mu_B B/(hc)$.`, `Answer: $\\Delta\\lambda ${eq(ans)}$ pm.`);
+  });
+  W("amo-03", "microstates", "Counting microstates of equivalent electrons", () => {
+    const [sh, m] = pick([["p", 6], ["d", 10], ["f", 14]]), n = R(2, m - 2), ans = aChoose(m, n);
+    return out({ m, n, ans }, `How many microstates (distinct ways of assigning $m_l$ and $m_s$ allowed by the Pauli principle) does the configuration $${sh}^{${n}}$ have?`,
+      `The subshell has $${m}$ spin-orbitals.`, `Answer: $\\binom{${m}}{${n}} = ${ans}$.`);
+  });
+  W("amo-03", "termcount", "Levels in an LS term", () => {
+    const L = R(0, 6), S2 = R(0, 6), S = S2 / 2, ans = Math.min(2 * L, S2) + 1, sym = "SPDFGHI"[L];
+    return out({ L, S2, ans }, `How many fine-structure levels (values of $J$) does the term $^{${S2 + 1}}${sym}$ contain?`,
+      `$L = ${L}$, $S = ${S2 % 2 ? `${S2}/2` : S}$, and $J$ runs from $|L - S|$ to $L + S$.`, `Answer: $${ans}$.`);
+  });
+  W("amo-04", "bondlen", "Bond length from rotational spacing", () => {
+    const m1 = R(1, 16), m2 = R(12, 80), B = tenth(5, 200), mu = (m1 * m2) / (m1 + m2) * 1.6605e-27;
+    const ans = Math.sqrt(6.626e-34 / (8 * Math.PI ** 2 * 2.998e10 * B * mu)) * 1e10;
+    return out({ m1, m2, B, ans }, `A diatomic molecule made of atoms of masses $${m1}$ u and $${m2}$ u has rotational constant $B = ${B}$ cm⁻¹. Find its bond length. (Take 1 u $= 1.66\\times10^{-27}$ kg.)`,
+      `$B = h/(8\\pi^2 c\\mu r^2)$ with $\\mu = ${n3((m1 * m2) / (m1 + m2))}$ u.`, `Answer: $r ${eq(ans)}$ Å.`);
+  });
+  W("amo-04", "isotope", "Isotope shift of a vibration", () => {
+    const w = 10 * R(50, 300), m1 = R(1, 16), m2 = R(12, 40), d = R(1, 3), mu = (a, b) => (a * b) / (a + b), ans = w * Math.sqrt(mu(m1, m2) / mu(m1 + d, m2));
+    return out({ w, m1, m2, d, ans }, `A diatomic molecule with atomic masses $${m1}$ u and $${m2}$ u has vibrational wavenumber $${w}$ cm⁻¹. Find the wavenumber when the atom of mass $${m1}$ u is replaced by an isotope of mass $${m1 + d}$ u, assuming the force constant is unchanged.`,
+      `$\\tilde\\nu \\propto 1/\\sqrt\\mu$.`, `Answer: $${n3(ans)}$ cm⁻¹.`);
+  });
+  W("amo-05", "stokes", "Wavelength of a Raman line", () => {
+    const lam = pick([488, 514.5, 532, 632.8, 785]), s = 10 * R(20, 330), anti = Math.random() < 0.5, ans = 1e7 / (1e7 / lam + (anti ? s : -s));
+    return out({ lam, s, anti, ans }, `Light of wavelength $${lam}$ nm excites a molecule with a Raman-active mode of wavenumber $${s}$ cm⁻¹. Find the wavelength of the ${anti ? "anti-Stokes" : "Stokes"} line.`,
+      `$\\tilde\\nu = 10^7/${lam} ${anti ? "+" : "-"} ${s}$ cm⁻¹.`, `Answer: $\\lambda ${eq(ans)}$ nm.`);
+  });
+  W("amo-05", "rotraman", "Positions of pure rotational Raman lines", () => {
+    const B = tenth(2, 200), J = R(0, 12), ans = B * (4 * J + 6);
+    return out({ B, J, ans }, `A linear molecule has rotational constant $B = ${B}$ cm⁻¹. In the rigid-rotor approximation, find the Raman shift of the line arising from the transition $J = ${J} \\to ${J + 2}$.`,
+      `$\\Delta\\tilde\\nu = B(4J + 6)$.`, `Answer: $${n3(ans)}$ cm⁻¹.`);
+  });
+  W("amo-06", "lasermode", "Longitudinal mode spacing", () => {
+    const L = R(10, 200), n = pick([1, 1.5, 1.76, 3.6]), g = tenth(10, 90), df = 2.998e8 / (2 * n * (L / 100)) / 1e6;
+    return out({ L, n, g, ans: df }, `A laser cavity of length $${L}$ cm is filled with a medium of refractive index $${n}$. Find the frequency spacing of adjacent longitudinal modes. (Take $c = 3.00\\times10^8$ m/s.)`,
+      `$\\Delta\\nu = c/(2nL)$.`, `Answer: $\\Delta\\nu ${eq(df)}$ MHz.`);
+  });
+  W("amo-06", "poptherm", "Thermal population at an optical transition", () => {
+    const lam = 50 * R(8, 40), T = 100 * R(3, 100), ans = 1.4388e7 / (lam * T);
+    return out({ lam, T, ans }, `For a transition of wavelength $${lam}$ nm between two non-degenerate levels in equilibrium at $${T}$ K, the population ratio is $N_2/N_1 = e^{-x}$. Find $x$. (Take $hc/k = 1.439\\times10^{-2}$ m K.)`,
+      `$x = hc/(\\lambda kT)$.`, `Answer: $x ${eq(ans)}$.`);
+  });
+
+  // 9.03 to 9.08
+  W("np-03", "rotlevel", "Rotational band energies", () => {
+    const E2 = R(40, 160), J = 2 * R(2, 9), ans = (E2 * J * (J + 1)) / 6;
+    return out({ E2, J, ans }, `The first $2^+$ state of a deformed even–even nucleus lies at $${E2}$ keV. Assuming a rigid rotational band built on the $0^+$ ground state, find the energy of the $${J}^+$ state.`,
+      `$E_J \\propto J(J+1)$, so $E_J = E_2\\,J(J+1)/6$.`, `Answer: $${n3(ans)}$ keV.`);
+  });
+  W("np-03", "radius", "Nuclear radii", () => {
+    const A = R(8, 240), B = R(8, 240), ans = 1.2 * Math.cbrt(A);
+    return out({ A, B, ans }, `Using $R = r_0 A^{1/3}$ with $r_0 = 1.2$ fm, find the radius of a nucleus with mass number $${A}$, and its ratio to the radius of a nucleus with mass number $${B}$.`,
+      `$R = 1.2\\times${A}^{1/3}$.`, `Answer: $R ${eq(ans)}$ fm, and the ratio is $(${A}/${B})^{1/3} ${eq(Math.cbrt(A / B))}$.`);
+  });
+  W("np-04", "shellj", "Spin and parity from the shell model", () => {
+    const levels = [["1s_{1/2}", 2, 1, 0], ["1p_{3/2}", 4, 3, 1], ["1p_{1/2}", 2, 1, 1], ["1d_{5/2}", 6, 5, 2], ["2s_{1/2}", 2, 1, 0], ["1d_{3/2}", 4, 3, 2], ["1f_{7/2}", 8, 7, 3], ["2p_{3/2}", 4, 3, 1], ["1f_{5/2}", 6, 5, 3], ["2p_{1/2}", 2, 1, 1], ["1g_{9/2}", 10, 9, 4]];
+    const fill = (N) => { let left = N; for (const lv of levels) { if (left <= lv[1]) return lv; left -= lv[1]; } return levels[levels.length - 1]; };
+    const odd = 2 * R(1, 24) + 1, protonOdd = Math.random() < 0.5, lv = fill(odd), even = odd + (protonOdd ? pick([1, 3]) : pick([-1, 1])), Z = protonOdd ? odd : even, N = protonOdd ? even : odd;
+    return out({ odd, ans: lv[2] / 2 * (lv[3] % 2 ? -1 : 1) }, `Using the single-particle shell model (level order $1s_{1/2}, 1p_{3/2}, 1p_{1/2}, 1d_{5/2}, 2s_{1/2}, 1d_{3/2}, 1f_{7/2}, 2p_{3/2}, 1f_{5/2}, 2p_{1/2}, 1g_{9/2}$), predict the ground-state spin and parity of the nucleus with $Z = ${Z}$ and $N = ${N}$.`,
+      `The odd nucleon is a ${protonOdd ? "proton" : "neutron"}: number $${odd}$.`, `It sits in the $${lv[0]}$ level.`, `Answer: $J^P = ${lv[2]}/2^{${lv[3] % 2 ? "-" : "+"}}$.`);
+  });
+  W("np-04", "schmidt", "Schmidt magnetic moment", () => {
+    const l = R(1, 6), up = Math.random() < 0.5, proton = Math.random() < 0.5, j = up ? l + 0.5 : l - 0.5, gl = proton ? 1 : 0, gs = proton ? 5.586 : -3.826;
+    const ans = up ? gl * (j - 0.5) + gs / 2 : (j / (j + 1)) * (gl * (j + 1.5) - gs / 2);
+    return out({ l, up, proton, ans }, `Find the Schmidt magnetic moment, in nuclear magnetons, for a single odd ${proton ? "proton" : "neutron"} with $l = ${l}$ and $j = ${2 * j}/2$. (Take $g_s = ${gs}$ and $g_l = ${gl}$.)`,
+      up ? "For $j = l + \\tfrac12$: $\\mu = g_l(j - \\tfrac12) + g_s/2$." : "For $j = l - \\tfrac12$: $\\mu = \\dfrac{j}{j+1}\\,[g_l(j + \\tfrac32) - g_s/2]$.", `Answer: $\\mu ${eq(ans)}\\,\\mu_N$.`);
+  });
+  W("np-05", "activity", "Radioactive decay", () => {
+    const T = R(2, 60), t = R(2, 200), A0 = 10 * R(5, 200), ans = A0 * 2 ** (-t / T);
+    return out({ T, t, A0, ans }, `A sample of a radioactive isotope with half-life $${T}$ days has an initial activity of $${A0}$ kBq. Find its activity after $${t}$ days.`,
+      `$A = A_0\\,2^{-t/T}$.`, `The number of half-lives is $${t}/${T} ${eq(t / T)}$.`, `Answer: $A ${eq(ans)}$ kBq.`);
+  });
+  W("np-05", "recoil", "Recoil energy in gamma emission", () => {
+    const E = 10 * R(5, 300), A = R(10, 240), ans = (E * E) / (2 * A * 931.494 * 1000) * 1000;
+    return out({ E, A, ans }, `A free nucleus of mass number $${A}$, initially at rest, emits a gamma photon of energy $${E}$ keV. Find the recoil energy of the nucleus. (Take 1 u $= 931.5$ MeV/$c^2$.)`,
+      `$E_R = E_\\gamma^2/(2Mc^2)$.`, `Answer: $E_R ${eq(ans)}$ eV.`);
+  });
+  W("np-06", "attenu", "Attenuation of a neutron beam", () => {
+    const n = tenth(20, 90), s = tenth(5, 400), x = tenth(2, 50), S = n * 1e22 * s * 1e-24, ans = 100 * Math.exp(-S * x);
+    return out({ n, s, x, ans }, `A material has $${n}\\times10^{22}$ nuclei per cm³, each with a total neutron cross section of $${s}$ barn. What percentage of a narrow neutron beam passes through a $${x}$ cm thick slab without interacting?`,
+      `$\\Sigma = n\\sigma ${eq(S)}$ cm⁻¹.`, `Answer: $100\\,e^{-\\Sigma x} ${eq(ans)}\\%$.`);
+  });
+  W("np-06", "fraction", "Energy lost in an elastic collision", () => {
+    const A = R(2, 240), ans = (100 * 4 * A) / (1 + A) ** 2;
+    return out({ A, ans }, `A neutron makes a head-on elastic collision with a nucleus of mass number $${A}$ at rest. What percentage of its kinetic energy is transferred to the nucleus? (Treat the motion as non-relativistic and take the mass ratio equal to $${A}$.)`,
+      `Fraction $= 4A/(1+A)^2$.`, `Answer: $${n3(ans)}\\%$.`);
+  });
+  W("np-07", "twobodyp", "Momentum in a two-body decay", () => {
+    const M = 10 * R(50, 250), m = 5 * R(0, 40), ans = (M * M - m * m) / (2 * M);
+    if (m >= M) return GEN.twobodyp.make();
+    return out({ M, m, ans }, `A particle of rest energy $${M}$ MeV at rest decays into a particle of rest energy $${m}$ MeV and a massless particle. Find the momentum of either product.`,
+      `$p c = (M^2 - m^2)c^2/(2M)$.`, `Answer: $p = ${n3(ans)}$ MeV/$c$.`);
+  });
+  W("np-07", "allowed", "Which conservation law forbids the process?", () => {
+    const list = [
+      ["\\mu^- \\to e^- + \\gamma", "lepton flavour (electron and muon numbers)"], ["p \\to e^+ + \\pi^0", "baryon number (and lepton number)"], ["n \\to p + e^- + \\nu_e", "lepton number"],
+      ["\\pi^- + p \\to \\pi^0 + \\Lambda^0", "strangeness, so it cannot go by the strong interaction"], ["p + p \\to p + p + n", "baryon number"], ["\\mu^+ \\to e^+ + \\nu_e", "muon number"],
+      ["e^- \\to \\nu_e + \\gamma", "electric charge"], ["\\pi^+ \\to \\mu^+ + \\bar\\nu_\\mu", "lepton number"], ["p + \\bar p \\to \\gamma", "momentum and energy (a single photon)"],
+      ["K^- + p \\to n + n", "electric charge balances, but baryon number and strangeness do not"], ["\\Lambda^0 \\to p + K^-", "energy (the products are heavier than the parent)"], ["\\tau^- \\to \\mu^- + \\nu_\\mu + \\nu_\\tau", "muon number"],
+      ["\\Sigma^+ \\to n + e^+ + \\nu_e", "the $\\Delta S = \\Delta Q$ rule"], ["\\pi^0 \\to \\gamma + \\gamma + \\gamma", "charge-conjugation parity"], ["\\nu_\\mu + n \\to \\mu^+ + p", "lepton number (and charge)"],
+    ];
+    const i = R(0, list.length - 1);
+    return out({ i, ans: i }, `Consider the process $${list[i][0]}$. State the conservation law or selection rule that forbids it (or forbids it in the strong interaction).`,
+      "Check charge, baryon number, each lepton number, energy, and strangeness in turn.", `Answer: ${list[i][1]}.`);
+  });
+  W("np-08", "quarkq", "Quantum numbers from quark content", () => {
+    const q = { u: [2, 0, 0], d: [-1, 0, 0], s: [-1, -1, 0], c: [2, 0, 1], b: [-1, 0, 0] }, bary = Math.random() < 0.5, f = ["u", "d", "s", "c"];
+    const a = pick(f), b = pick(f), c = pick(f);
+    const parts = bary ? [[a, 1], [b, 1], [c, 1]] : [[a, 1], [b, -1]];
+    const Q = parts.reduce((t, [x, s]) => t + s * q[x][0], 0) / 3, S = parts.reduce((t, [x, s]) => t + s * q[x][1], 0), C = parts.reduce((t, [x, s]) => t + s * q[x][2], 0);
+    const name = parts.map(([x, s]) => (s > 0 ? x : `\\bar ${x}`)).join("\\,");
+    return out({ name, ans: Q }, `Find the electric charge (in units of $e$), the strangeness and the charm of a ${bary ? "baryon" : "meson"} with quark content $${name}$.`,
+      "Charges: $u, c = +2/3$; $d, s = -1/3$. An $s$ quark has $S = -1$, a $c$ quark has $C = +1$, and antiquarks reverse the signs.", `Answer: $Q = ${Q}$, $S = ${S}$, $C = ${C}$.`);
+  });
+  W("np-08", "isoratio", "Isospin and cross-section ratios", () => {
+    const k = R(2, 40), i = R(0, 2), sig32 = 9 * k;
+    const t = [["\\pi^+ p \\to \\pi^+ p", 1], ["\\pi^- p \\to \\pi^- p", 1 / 9], ["\\pi^- p \\to \\pi^0 n", 2 / 9]][i], j = (i + R(1, 2)) % 3;
+    const u = [["\\pi^+ p \\to \\pi^+ p", 1], ["\\pi^- p \\to \\pi^- p", 1 / 9], ["\\pi^- p \\to \\pi^0 n", 2 / 9]][j], ans = sig32 * u[1];
+    return out({ k, i, j, ans }, `At the $\\Delta(1232)$ resonance only the isospin $3/2$ amplitude is important. The cross section for $${t[0]}$ is $${n3(sig32 * t[1])}$ mb. Find the cross section for $${u[0]}$ at the same energy.`,
+      "The ratios $\\pi^+p : \\pi^-p\\ \\text{elastic} : \\text{charge exchange} = 9 : 1 : 2$.", `Answer: $${n3(ans)}$ mb.`);
+  });
+
+  // 0.03 to 0.08
+  W("hs-03", "pulleyI", "Block unwinding from a solid pulley", () => {
+    const m = tenth(5, 80), M = tenth(5, 120), ans = (m * 9.8) / (m + M / 2);
+    return out({ m, M, ans }, `A block of mass $${m}$ kg hangs from a light string wound on a uniform solid cylindrical pulley of mass $${M}$ kg, which turns without friction. Find the acceleration of the block. (Take $g = 9.8$ m/s².)`,
+      `$mg - T = ma$ and $TR = I\\alpha = \\tfrac12 MRa$.`, `$a = mg/(m + M/2)$.`, `Answer: $a ${eq(ans)}$ m/s².`);
+  });
+  W("hs-03", "torquespin", "Angular acceleration from a torque", () => {
+    const F = R(5, 90), Rr = tenth(1, 10), M = R(1, 25), shape = pick([["solid disc", 0.5], ["thin ring", 1]]), ans = F / (shape[1] * M * Rr);
+    return out({ F, Rr, M, c: shape[1], ans }, `A ${shape[0]} of mass $${M}$ kg and radius $${Rr}$ m is free to rotate about its central axis. A constant tangential force of $${F}$ N acts at its rim. Find its angular acceleration.`,
+      `$\\tau = FR = I\\alpha$ with $I = ${shape[1]}\\,MR^2$.`, `Answer: $\\alpha ${eq(ans)}$ rad/s².`);
+  });
+  W("hs-04", "rollspeed", "Speed after rolling down a height", () => {
+    const h = tenth(2, 80), b = pick([["solid sphere", 0.4], ["thin spherical shell", 2 / 3], ["solid cylinder", 0.5], ["thin ring", 1]]), ans = Math.sqrt((2 * 9.8 * h) / (1 + b[1]));
+    return out({ h, c: b[1], ans }, `A ${b[0]} starts from rest and rolls without slipping down an incline, descending a vertical height of $${h}$ m. Find the speed of its centre at the bottom. (Take $g = 9.8$ m/s².)`,
+      `$mgh = \\tfrac12 mv^2(1 + I/mR^2)$ with $I/mR^2 = ${n3(b[1])}$.`, `Answer: $v ${eq(ans)}$ m/s.`);
+  });
+  W("hs-04", "rollmu", "Friction needed for rolling", () => {
+    const th = 5 * R(2, 12), b = pick([["solid sphere", 0.4], ["thin spherical shell", 2 / 3], ["solid cylinder", 0.5], ["thin ring", 1]]), ans = (Math.tan((th * Math.PI) / 180) * b[1]) / (1 + b[1]);
+    return out({ th, c: b[1], ans }, `Find the minimum coefficient of static friction needed for a ${b[0]} to roll without slipping down an incline of angle $${th}^\\circ$.`,
+      `$\\mu_{min} = \\dfrac{k}{1+k}\\tan\\theta$ with $k = I/mR^2 = ${n3(b[1])}$.`, `Answer: $\\mu ${eq(ans)}$.`);
+  });
+  W("hs-05", "capcombo", "Series and parallel capacitors", () => {
+    const a = R(2, 40), b = R(2, 40), c = R(2, 40), ans = ((a + b) * c) / (a + b + c);
+    return out({ a, b, c, ans }, `Capacitors of $${a}$ μF and $${b}$ μF are connected in parallel, and this combination is connected in series with a capacitor of $${c}$ μF. Find the equivalent capacitance.`,
+      `Parallel part: $${a} + ${b} = ${a + b}$ μF.`, `Series: $\\dfrac{${a + b}\\times${c}}{${a + b + c}}$.`, `Answer: $C ${eq(ans)}$ μF.`);
+  });
+  W("hs-05", "sharecharge", "Sharing charge between capacitors", () => {
+    const C1 = R(1, 20), C2 = R(1, 20), V = 10 * R(1, 30), ans = 0.5 * ((C1 * C2) / (C1 + C2)) * V * V;
+    return out({ C1, C2, V, ans }, `A capacitor of $${C1}$ μF charged to $${V}$ V is connected across an uncharged capacitor of $${C2}$ μF. Find the energy lost in reaching the final steady state.`,
+      `$\\Delta U = \\tfrac12\\dfrac{C_1C_2}{C_1+C_2}V^2$.`, `Answer: $${n3(ans)}$ μJ.`);
+  });
+  W("hs-06", "rltime", "Growth of current in an RL circuit", () => {
+    const V = R(3, 48), Rr = R(2, 60), L = 5 * R(2, 100), k = tenth(5, 40), I = (V / Rr) * (1 - Math.exp(-k));
+    return out({ V, Rr, L, k, ans: I }, `A coil of inductance $${L}$ mH and total resistance $${Rr}$ Ω is connected to a $${V}$ V battery. Find the current after a time equal to $${k}$ time constants.`,
+      `$\\tau = L/R ${eq(L / Rr)}$ ms.`, `$I = (V/R)(1 - e^{-t/\\tau})$.`, `Answer: $I ${eq(I)}$ A.`);
+  });
+  W("hs-06", "rchalf", "Time to reach a given charge", () => {
+    const Rr = R(1, 100), C = R(1, 100), p = 5 * R(2, 19), ans = -Rr * C * Math.log(1 - p / 100);
+    return out({ Rr, C, p, ans }, `A capacitor of $${C}$ μF is charged through a resistor of $${Rr}$ kΩ from a constant voltage source. How long does it take for the charge to reach $${p}\\%$ of its final value?`,
+      `$q = Q(1 - e^{-t/RC})$, with $RC = ${Rr * C}$ ms.`, `Answer: $t = -RC\\ln(1 - ${p / 100}) ${eq(ans)}$ ms.`);
+  });
+  W("hs-07", "lcrI", "Current in a series LCR circuit", () => {
+    const V = 10 * R(1, 30), Rr = 5 * R(1, 40), XL = 10 * R(1, 50), XC = 10 * R(1, 50), ans = V / Math.hypot(Rr, XL - XC);
+    return out({ V, Rr, XL, XC, ans }, `A series circuit with $R = ${Rr}$ Ω, inductive reactance $${XL}$ Ω and capacitive reactance $${XC}$ Ω is connected to an alternating supply of rms voltage $${V}$ V. Find the rms current.`,
+      `$Z = \\sqrt{R^2 + (X_L - X_C)^2} ${eq(Math.hypot(Rr, XL - XC))}$ Ω.`, `Answer: $I ${eq(ans)}$ A.`);
+  });
+  W("hs-07", "qfactor", "Quality factor and resonance", () => {
+    const L = R(1, 100), C = R(1, 100), Rr = R(2, 60), ans = Math.sqrt((L * 1e-3) / (C * 1e-9)) / Rr;
+    return out({ L, C, Rr, ans }, `A series LCR circuit has $L = ${L}$ mH, $C = ${C}$ nF and $R = ${Rr}$ Ω. Find its quality factor at resonance.`,
+      `$Q = \\dfrac{1}{R}\\sqrt{L/C}$.`, `Answer: $Q ${eq(ans)}$.`);
+  });
+  W("hs-08", "lcsplit", "Energy sharing in an LC circuit", () => {
+    const f = pick([2, 3, 4, 5, 6, 8, 10]), L = R(1, 90), C = R(1, 90), ans = 2 * Math.PI * Math.sqrt(L * 1e-3 * C * 1e-6) * 1000 * (Math.acos(1 / f) / (2 * Math.PI));
+    return out({ f, L, C, ans }, `In an ideal LC circuit with $L = ${L}$ mH and $C = ${C}$ μF, the capacitor carries its maximum charge at $t = 0$. Find the first time at which the charge has fallen to $1/${f}$ of its maximum.`,
+      `$q = Q\\cos\\omega t$ with $\\omega = 1/\\sqrt{LC}$.`, `$t = \\sqrt{LC}\\,\\cos^{-1}(1/${f})$.`, `Answer: $t ${eq(ans)}$ ms.`);
+  });
+  W("hs-08", "lcpeak", "Peak current in an LC circuit", () => {
+    const L = R(1, 100), C = R(1, 100), V = R(2, 100), ans = V * Math.sqrt((C * 1e-6) / (L * 1e-3));
+    return out({ L, C, V, ans }, `A capacitor of $${C}$ μF charged to $${V}$ V is connected across an ideal inductor of $${L}$ mH. Find the maximum current in the circuit.`,
+      `$\\tfrac12 LI^2 = \\tfrac12 CV^2$.`, `Answer: $I = V\\sqrt{C/L} ${eq(ans)}$ A.`);
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

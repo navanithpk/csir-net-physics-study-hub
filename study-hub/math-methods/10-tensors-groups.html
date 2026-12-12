@@ -92,22 +92,125 @@
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Lie groups: SO(3) and SU(2)">
-    <h2>Step 5 · Continuous groups: $SO(3)$ and $SU(2)$</h2>
-    <div class="idea">• <b>$SO(3)$:</b> $3\times 3$ real orthogonal matrices ($R^T R = I$) with $\det R = +1$. Represents rotations in 3D space. Has 3 generators ($J_x, J_y, J_z$).<br>• <b>$SU(2)$:</b> $2\times 2$ complex unitary matrices ($U^\dagger U = I$) with $\det U = +1$. Any $U \in SU(2)$ has the form $$U = \begin{pmatrix} \alpha & \beta \\ -\beta^* & \alpha^* \end{pmatrix}, \qquad |\alpha|^2 + |\beta|^2 = 1.$$ Its generators are $\frac{1}{2}\sigma_i$, where $\sigma_i$ are the Pauli matrices.</div>
-    <p>Both $SO(3)$ and $SU(2)$ share the same Lie algebra $[J_i, J_j] = i\varepsilon_{ijk} J_k$. However, $U$ and $-U$ in $SU(2)$ map to the <b>same</b> rotation in $SO(3)$ ($SU(2)$ is the double cover of $SO(3)$), which is why spin-$1/2$ states pick up a minus sign under a $2\pi$ rotation!</p>
-    <div class="try"><span class="tagline">✍️ Your turn (CSIR 2011 Part B style)</span>
-      Which of the following is in $SU(2)$? (A) $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ or (B) $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$?
+  <section class="step" data-title="What SU(2) means">
+    <h2>Step 5 · Reading the name $SU(2)$</h2>
+    <div class="idea">Read the name from right to left. Each letter is one condition on the matrix.</div>
+    <table>
+      <tr><th>Symbol</th><th>Meaning</th><th>What to write</th></tr>
+      <tr><td>(2)</td><td>the matrices are $2\times2$</td><td>size</td></tr>
+      <tr><td>U</td><td>unitary</td><td>$U^\dagger U = I$</td></tr>
+      <tr><td>S</td><td>special</td><td>$\det U = 1$</td></tr>
+    </table>
+    <p>So $SU(2)$ is the set of all $2\times2$ unitary matrices with determinant $1$.</p>
+    <p>It is a group:</p>
+    <p>The product of two members is again a member.<br>The identity matrix is a member.<br>Every member has an inverse, namely $U^\dagger$.</p>
+    <div class="example"><span class="tagline">Worked example: find the general form and count the free parameters</span>
       <div class="walk">
-        <div class="ln">Check determinant and unitarity for (A): $\det = -1 \neq +1$, so not in $SU(2)$.</div>
-        <div class="ln">Check (B): $U^\dagger U = \begin{pmatrix}-i&0\\0&i\end{pmatrix}\begin{pmatrix}i&0\\0&-i\end{pmatrix} = I$, and $\det = (i)(-i) = +1$. So (B) is in $SU(2)$.</div>
+        <div class="ln">Write $U = \begin{pmatrix} a &amp; c \\ b &amp; d \end{pmatrix}$. Unitarity with $\det U = 1$ means $U^{-1} = U^\dagger$.</div>
+        <div class="ln">$U^{-1} = \begin{pmatrix} d &amp; -c \\ -b &amp; a \end{pmatrix}$ (because $\det = 1$) and $U^\dagger = \begin{pmatrix} a^* &amp; b^* \\ c^* &amp; d^* \end{pmatrix}$.</div>
+        <div class="ln">Compare entry by entry: $d = a^*$ and $c = -b^*$.</div>
+        <div class="ln">So $U = \begin{pmatrix} a &amp; -b^* \\ b &amp; a^* \end{pmatrix}$, and $\det U = |a|^2 + |b|^2 = 1$.</div>
+        <div class="ln">$a$ and $b$ are complex: $2\times2 = 4$ real numbers. One condition removes $1$.</div>
+        <div class="ln">That leaves $4 - 1 = 3$ free parameters, like the $3$ angles of a rotation.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write down the matrix of $SU(2)$ that has $a = \tfrac{3}{5}$ and $b = \tfrac{4i}{5}$, and verify that its determinant is $1$.
+      <p class="hint">Use $-b^*$ in the top right corner. Remember that $b^* = -\tfrac{4i}{5}$.</p>
+      <div class="walk">
+        <div class="ln">$U = \begin{pmatrix} 3/5 &amp; 4i/5 \\ 4i/5 &amp; 3/5 \end{pmatrix}$, since $-b^* = +\tfrac{4i}{5}$ and $a^* = \tfrac35$.</div>
+        <div class="ln">$\det U = \tfrac{9}{25} - \left(\tfrac{4i}{5}\right)^2 = \tfrac{9}{25} + \tfrac{16}{25} = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$SU(2)$: $\begin{pmatrix} a &amp; -b^* \\ b &amp; a^* \end{pmatrix}$ with $|a|^2+|b|^2 = 1$, so it has $3$ real parameters.</div>
   </section>
 
   <!-- STEP 6 -->
+  <section class="step" data-title="The family of matrix groups">
+    <h2>Step 6 · The family of matrix groups</h2>
+    <div class="idea">Every matrix group is "all invertible matrices" plus some extra conditions. Each condition removes parameters.</div>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Group</th><th>Condition</th><th>Real parameters</th><th>Where you see it</th></tr>
+      <tr><td>$GL(n,\mathbb R)$</td><td>$\det \ne 0$</td><td>$n^2$</td><td>any change of basis</td></tr>
+      <tr><td>$SL(n,\mathbb R)$</td><td>$\det = 1$</td><td>$n^2-1$</td><td>area or volume preserving maps</td></tr>
+      <tr><td>$O(n)$</td><td>real, $R^TR = I$</td><td>$n(n-1)/2$</td><td>rotations and reflections</td></tr>
+      <tr><td>$SO(n)$</td><td>$O(n)$ with $\det = 1$</td><td>$n(n-1)/2$</td><td>pure rotations, $SO(3)$</td></tr>
+      <tr><td>$U(n)$</td><td>complex, $U^\dagger U = I$</td><td>$n^2$</td><td>$U(1)$: phase, electric charge</td></tr>
+      <tr><td>$SU(n)$</td><td>$U(n)$ with $\det = 1$</td><td>$n^2-1$</td><td>$SU(2)$ spin and isospin, $SU(3)$ colour</td></tr>
+      <tr><td>$Sp(2n,\mathbb R)$</td><td>$M^TJM = J$</td><td>$n(2n+1)$</td><td>canonical transformations</td></tr>
+      <tr><td>$SO(3,1)$</td><td>preserves $t^2-x^2-y^2-z^2$ $(c=1)$</td><td>$6$</td><td>Lorentz transformations</td></tr>
+    </table></div>
+    <p>Here $J = \begin{pmatrix} 0 &amp; I_n \\ -I_n &amp; 0 \end{pmatrix}$.</p>
+    <p>These are continuous (Lie) groups. Point groups such as $C_{2v}$ or $T_d$ are different: they are finite, and you identify them from the symmetry elements of an object.</p>
+    <div class="example"><span class="tagline">Worked example: where do the counts for $O(n)$ and $U(n)$ come from?</span>
+      <div class="walk">
+        <div class="ln">A real $n\times n$ matrix has $n^2$ entries.</div>
+        <div class="ln">$R^TR$ is symmetric, so $R^TR = I$ is only $n(n+1)/2$ independent equations.</div>
+        <div class="ln">$O(n)$: $n^2 - \dfrac{n(n+1)}{2} = \dfrac{n(n-1)}{2}$. For $n = 3$: $9 - 6 = 3$.</div>
+        <div class="ln">A complex matrix has $2n^2$ real numbers. $U^\dagger U$ is Hermitian, so $U^\dagger U = I$ is $n^2$ real equations.</div>
+        <div class="ln">$U(n)$: $2n^2 - n^2 = n^2$. Then $\det U = e^{i\phi}$, and fixing $\phi = 0$ removes $1$, so $SU(n)$ has $n^2-1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the number of real parameters of $SU(3)$, $SO(4)$ and $Sp(4,\mathbb R)$.
+      <p class="hint">For $Sp(4,\mathbb R)$ the matrices are $4\times4$, so $2n = 4$.</p>
+      <div class="walk">
+        <div class="ln">$SU(3)$: $3^2 - 1 = 8$ (the eight gluons).</div>
+        <div class="ln">$SO(4)$: $4\times3/2 = 6$.</div>
+        <div class="ln">$Sp(4,\mathbb R)$: $n = 2$, so $n(2n+1) = 2\times5 = 10$.</div>
+      </div>
+    </div>
+    <div class="remember">$O(n)$, $SO(n)$: $n(n-1)/2$. $U(n)$: $n^2$. $SU(n)$: $n^2-1$. $Sp(2n)$: $n(2n+1)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Identify a matrix group">
+    <h2>Step 7 · How to identify a matrix group</h2>
+    <div class="idea">Ask four questions, in this order:<br>1. Size: what is $n$?<br>2. Entries: real or complex?<br>3. Is $M^\dagger M = I$? (For a real matrix this is $M^TM = I$.)<br>4. Determinant: is it $1$?</div>
+    <div class="example"><span class="tagline">Worked example: $A = \dfrac{1}{\sqrt2}\begin{pmatrix} 1 &amp; i \\ i &amp; 1 \end{pmatrix}$</span>
+      <div class="walk">
+        <div class="ln">Size $2$. The entries are complex.</div>
+        <div class="ln">Each column has length $\sqrt{(1+1)/2} = 1$.</div>
+        <div class="ln">The two columns are orthogonal: $\tfrac12\,[(1)(i) + (-i)(1)] = 0$. So $A$ is unitary.</div>
+        <div class="ln">$\det A = \tfrac12\,(1 - i^2) = \tfrac12\times2 = 1$.</div>
+        <div class="ln">Therefore $A$ is in $SU(2)$, and so also in $U(2)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For each matrix, state to which of $U(2)$, $SU(2)$, $O(2)$, $SO(2)$ and $SL(2,\mathbb R)$ it belongs. A matrix may belong to more than one.
+      $$B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}, \quad C = \begin{pmatrix} i &amp; 0 \\ 0 &amp; -i \end{pmatrix}, \quad D = \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; \tfrac12 \end{pmatrix}$$
+      <p class="hint">For each one, write the four answers: size, real or complex, $M^\dagger M$, determinant. A group written with $\mathbb R$, and $O(n)$, allow only real entries.</p>
+      <div class="walk">
+        <div class="ln">$B$: real, $B^TB = I$, $\det B = 0 - 1 = -1$.</div>
+        <div class="ln">So $B$ is in $O(2)$ and $U(2)$ only. It is a reflection in the line $y = x$.</div>
+        <div class="ln">$C$: complex, $C^\dagger C = I$, $\det C = (i)(-i) = 1$.</div>
+        <div class="ln">So $C$ is in $SU(2)$ and $U(2)$ only.</div>
+        <div class="ln">$D$: real, $\det D = 2\times\tfrac12 = 1$, but $D^TD = \mathrm{diag}(4, \tfrac14) \ne I$.</div>
+        <div class="ln">So $D$ is in $SL(2,\mathbb R)$ only. It stretches one axis and squeezes the other.</div>
+      </div>
+    </div>
+    <div class="remember">Identify a matrix group by size, real or complex, $M^\dagger M = I$, and $\det$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Lie groups: SO(3) and SU(2)">
+    <h2>Step 8 · Rotations: $SO(3)$ and $SU(2)$</h2>
+    <div class="idea">• <b>$SO(3)$:</b> $3\times 3$ real orthogonal matrices ($R^T R = I$) with $\det R = +1$. Represents rotations in 3D space. Has 3 generators ($J_x, J_y, J_z$).<br>• <b>$SU(2)$:</b> $2\times 2$ complex unitary matrices ($U^\dagger U = I$) with $\det U = +1$. A rotation by angle $\theta$ about the unit vector $\hat n$ acts on a spin-$\tfrac12$ state through $$U = e^{-i\theta\,\hat n\cdot\boldsymbol\sigma/2} = \cos\frac{\theta}{2}\,I - i\sin\frac{\theta}{2}\,(\hat n\cdot\boldsymbol\sigma).$$ A turn of $2\pi$ gives $-I$, and only a turn of $4\pi$ brings you back to $+I$. Its generators are $\frac{1}{2}\sigma_i$, where $\sigma_i$ are the Pauli matrices.</div>
+    <p>Both $SO(3)$ and $SU(2)$ share the same Lie algebra $[J_i, J_j] = i\varepsilon_{ijk} J_k$. However, $U$ and $-U$ in $SU(2)$ map to the <b>same</b> rotation in $SO(3)$ ($SU(2)$ is the double cover of $SO(3)$), which is why spin-$1/2$ states pick up a minus sign under a $2\pi$ rotation!</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write the $SU(2)$ matrix for a rotation by $\pi$ about the $x$ axis, and check its determinant.
+      <p class="hint">Put $\theta = \pi$ and $\hat n\cdot\boldsymbol\sigma = \sigma_x$ in the formula above.</p>
+      <div class="walk">
+        <div class="ln">$U = \cos\tfrac{\pi}{2}\,I - i\sin\tfrac{\pi}{2}\,\sigma_x = -i\sigma_x = \begin{pmatrix} 0 &amp; -i \\ -i &amp; 0 \end{pmatrix}$.</div>
+        <div class="ln">$\det U = 0 - (-i)(-i) = -(-1) = 1$, as it must be.</div>
+      </div>
+    </div>
+    <div class="remember">$U = \cos\frac{\theta}{2}\,I - i\sin\frac{\theta}{2}\,\hat n\cdot\boldsymbol\sigma$, and $U(2\pi) = -I$.</div>
+  </section>
+
+  <!-- STEP 9 -->
   <section class="step" data-title="Mixed practice">
-    <h2>Step 6 · Mixed practice</h2>
+    <h2>Step 9 · Mixed practice</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
       (1) Simplify $\delta_{ij}\delta_{jk}\delta_{ki}$ in 3D. <br>(2) For $p^\mu = (E/c, \mathbf{p})$ with $g_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$, what is $p^\mu p_\mu$?
       <div class="walk">
@@ -124,9 +227,9 @@
     </div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 10 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 7 · Explain it back</h2>
+    <h2>Step 10 · Explain it back</h2>
     <ol>
       <li>What is the difference between a contravariant and a covariant vector, and how do you form an invariant scalar from them?</li>
       <li>What two conditions define a matrix in $SU(2)$?</li>
