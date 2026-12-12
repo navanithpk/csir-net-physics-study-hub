@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · The laws of thermodynamics · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="th-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>The laws of thermodynamics: heat, work &amp; entropy</h1>
+  <p class="meta">Module 5 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why a ship cannot run on the heat of the sea</h2>
+    <p>The oceans hold an enormous amount of thermal energy. A ship that drew heat from the water around it and turned it into work would never need fuel.</p>
+    <p>No such ship can be built, and the first law of thermodynamics is not what forbids it: energy would be conserved. The obstacle is a second, independent law.</p>
+    <p>In 1824 Sadi Carnot, a young French engineer, asked how much work a steam engine could possibly deliver. His answer depended only on the temperatures between which the engine works. Rudolf Clausius later found the quantity behind his result and named it <b>entropy</b>.</p>
+    <div class="idea">The first law says energy is conserved: heat and work are two ways of transferring it. The second law says that the entropy of an isolated system never decreases. Together they limit what any engine, refrigerator or chemical reaction can do.</div>
+    <p>This lesson opens Module 5. Statistical mechanics (lessons 5.03 onwards) will later explain <i>why</i> entropy grows.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions. Throughout this module, $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, $\ln2 = 0.693$ and $\ln3 = 1.099$.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Convert $27\ °\text{C}$ to kelvin. <br>
+      (2) Evaluate $\displaystyle\int_{V_1}^{V_2}\frac{dV}{V}$. <br>
+      (3) Find the number of moles of an ideal gas that occupies 24.9 L at a pressure of $10^5$ Pa and a temperature of 300 K. <br>
+      (4) Write the total differential $df$ of $f(x, y) = x^2y$. <br>
+      (5) State the ideal-gas equation of state in terms of $N$ molecules and Boltzmann's constant.
+      <div class="walk">
+        <div class="ln">(1) $T = 27 + 273 = 300$ K.</div>
+        <div class="ln">(2) $\ln V_2 - \ln V_1 = \ln\dfrac{V_2}{V_1}$.</div>
+        <div class="ln">(3) $n = \dfrac{PV}{RT} = \dfrac{10^5\cdot0.0249}{8.314\cdot300} = \dfrac{2490}{2494} \approx 1.00$ mol.</div>
+        <div class="ln">(4) $df = \dfrac{\partial f}{\partial x}dx + \dfrac{\partial f}{\partial y}dy = 2xy\,dx + x^2\,dy$.</div>
+        <div class="ln">(5) $PV = Nk_BT$, with $k_B = R/N_A = 1.38\times10^{-23}$ J/K.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, $k_B = 1.38\times10^{-23}$ J/K, $\ln2 = 0.693$. The ideal gas obeys $PV = nRT = Nk_BT$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Work depends on the path">
+    <h2>Step 3 · Work done by a gas depends on the path</h2>
+    <div class="idea">When a gas expands slowly (quasistatically) against a piston, the work it does is $$W = \int_{V_1}^{V_2}P\,dV,$$ the area under the curve on a $P$–$V$ diagram. Different paths between the same two states enclose different areas, so <b>work is not a state function</b>. In this module $W$ means the work done <b>by</b> the system.</div>
+    <div class="example"><span class="tagline">Worked example: a gas expands at a constant pressure of $2\times10^5$ Pa from 1 L to 3 L. Find the work it does.</span>
+      <div class="walk">
+        <div class="ln">At constant pressure the integral is simply $W = P\,\Delta V$.</div>
+        <div class="ln">$\Delta V = 3 - 1 = 2\ \text{L} = 2\times10^{-3}\ \text{m}^3$.</div>
+        <div class="ln">$W = 2\times10^5\cdot2\times10^{-3} = 400$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A gas is taken from state A ($P = 1\times10^5$ Pa, $V = 1$ L) to state B ($P = 2\times10^5$ Pa, $V = 3$ L) along two different paths. Path 1: expansion at constant pressure from A to 3 L, followed by heating at constant volume up to B. Path 2: heating at constant volume from A up to $2\times10^5$ Pa, followed by expansion at constant pressure to B. Find the work done by the gas along each path.
+      <div class="walk">
+        <div class="ln">Path 1: the expansion at $1\times10^5$ Pa gives $10^5\cdot2\times10^{-3} = 200$ J; the constant-volume step does no work. Total 200 J.</div>
+        <div class="ln">Path 2: the constant-volume step does no work; the expansion at $2\times10^5$ Pa gives $2\times10^5\cdot2\times10^{-3} = 400$ J. Total 400 J.</div>
+        <div class="ln">Same end points, different work: work depends on the path.</div>
+      </div>
+    </div>
+    <div class="remember">Work done by a gas is $W = \int P\,dV$, the area under the path on a $P$–$V$ diagram. It depends on the path, so it is not a state function.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The first law">
+    <h2>Step 4 · The first law of thermodynamics</h2>
+    <div class="idea">Heat $Q$ added to a system and work $W$ done by it change its internal energy by $$\Delta U = Q - W,\qquad dU = \delta Q - \delta W.$$ $U$ is a <b>state function</b>: its change depends only on the end states. $Q$ and $W$ separately depend on the path, which is why their small amounts are written $\delta Q$ and $\delta W$ rather than $dQ$ and $dW$.</div>
+    <div class="example"><span class="tagline">Worked example: a gas absorbs 500 J of heat and does 200 J of work on its surroundings. Find the change in its internal energy.</span>
+      <div class="walk">
+        <div class="ln">$\Delta U = Q - W = 500 - 200 = 300$ J. The internal energy rises by 300 J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A gas is taken once around a closed cycle, during which it does a net work of 150 J. Find the net heat it absorbs during the cycle. Then find the heat absorbed along path 2 of step 3, given that the internal energy at B exceeds that at A by 600 J.
+      <div class="walk">
+        <div class="ln">Around a cycle the system returns to its initial state, so $\Delta U = 0$ and $Q = W = 150$ J.</div>
+        <div class="ln">Path 2: $Q = \Delta U + W = 600 + 400 = 1000$ J. (Along path 1 it would be $600 + 200 = 800$ J: heat, like work, depends on the path.)</div>
+      </div>
+    </div>
+    <div class="remember">First law: $\Delta U = Q - W$, with $W$ the work done by the system. $U$ is a state function; $Q$ and $W$ are not. Around a closed cycle $\Delta U = 0$, so the net heat equals the net work.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Heat capacities of an ideal gas">
+    <h2>Step 5 · Internal energy and heat capacities of an ideal gas</h2>
+    <div class="idea">The internal energy of an ideal gas depends only on its temperature: $U = \tfrac f2\,nRT$, with $f$ the number of quadratic degrees of freedom per molecule (3 for a monatomic gas, 5 for a diatomic gas at room temperature). So $C_V = \tfrac f2R$ per mole, and heating at constant pressure costs extra work $P\,\Delta V = nR\,\Delta T$, giving $$C_P - C_V = R,\qquad \gamma = \frac{C_P}{C_V} = \frac{f + 2}{f}.$$ Monatomic: $\gamma = \tfrac53$. Diatomic: $\gamma = \tfrac75$.</div>
+    <div class="example"><span class="tagline">Worked example: 2 mol of a monatomic ideal gas are heated by 10 K. Find the heat needed (a) at constant volume and (b) at constant pressure.</span>
+      <div class="walk">
+        <div class="ln">(a) $Q_V = nC_V\Delta T = 2\cdot\tfrac32\cdot8.314\cdot10 = 249.4$ J.</div>
+        <div class="ln">(b) $Q_P = nC_P\Delta T = 2\cdot\tfrac52\cdot8.314\cdot10 = 415.7$ J.</div>
+        <div class="ln">The difference, $415.7 - 249.4 = 166.3$ J, is the work $nR\,\Delta T = 2\cdot8.314\cdot10 = 166.3$ J done in pushing the piston back ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One mole of a diatomic ideal gas is heated at constant pressure from 300 K to 320 K. Find $Q$, $\Delta U$ and $W$, and check the first law.
+      <div class="walk">
+        <div class="ln">$Q = nC_P\Delta T = 1\cdot\tfrac72\cdot8.314\cdot20 = 582.0$ J.</div>
+        <div class="ln">$\Delta U = nC_V\Delta T = 1\cdot\tfrac52\cdot8.314\cdot20 = 415.7$ J.</div>
+        <div class="ln">$W = nR\,\Delta T = 8.314\cdot20 = 166.3$ J. Check: $415.7 + 166.3 = 582.0$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Ideal gas: $U = \tfrac f2nRT$ depends on $T$ only; $C_V = \tfrac f2R$, $C_P - C_V = R$ (Mayer's relation), $\gamma = (f + 2)/f$: $\tfrac53$ for monatomic and $\tfrac75$ for diatomic gases.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Isothermal processes">
+    <h2>Step 6 · Isothermal processes</h2>
+    <div class="idea">At constant temperature the internal energy of an ideal gas does not change, so all the heat absorbed is converted into work: $$\Delta U = 0,\qquad Q = W = nRT\ln\frac{V_2}{V_1}.$$ The result follows from $W = \int P\,dV$ with $P = nRT/V$.</div>
+    <div class="example"><span class="tagline">Worked example: 1 mol of an ideal gas at 300 K expands isothermally to twice its volume. Find the work done and the heat absorbed.</span>
+      <div class="walk">
+        <div class="ln">$W = \displaystyle\int_{V}^{2V}\frac{nRT}{V'}dV' = nRT\ln2$.</div>
+        <div class="ln">$nRT = 1\cdot8.314\cdot300 = 2494.2$ J, so $W = 2494.2\cdot0.693 \approx 1729$ J.</div>
+        <div class="ln">Since $\Delta U = 0$, $Q = W \approx 1.73$ kJ.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two moles of an ideal gas at 400 K are compressed isothermally to one third of their initial volume. Find the work done by the gas and the heat exchanged with the surroundings.
+      <div class="walk">
+        <div class="ln">$nRT = 2\cdot8.314\cdot400 = 6651.2$ J.</div>
+        <div class="ln">$W = nRT\ln\tfrac13 = -6651.2\cdot1.099 \approx -7.31$ kJ. The negative sign means work is done <b>on</b> the gas.</div>
+        <div class="ln">$Q = W \approx -7.31$ kJ: the gas gives out 7.31 kJ of heat to the surroundings.</div>
+      </div>
+    </div>
+    <div class="remember">Isothermal ideal gas: $\Delta U = 0$ and $Q = W = nRT\ln(V_2/V_1)$. Expansion absorbs heat; compression gives heat out.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Adiabatic processes">
+    <h2>Step 7 · Adiabatic processes</h2>
+    <div class="idea">In an adiabatic process no heat flows, so the work is paid for by the internal energy: $dU = -P\,dV$. For a reversible adiabatic process in an ideal gas this gives $$PV^\gamma = \text{const},\qquad TV^{\gamma - 1} = \text{const},$$ and the work done by the gas is $W = nC_V(T_1 - T_2) = \dfrac{P_1V_1 - P_2V_2}{\gamma - 1}$.</div>
+    <div class="example"><span class="tagline">Worked example: derive $TV^{\gamma - 1} = $ const, then apply it to 1 mol of a monatomic gas at 300 K expanding adiabatically to 8 times its volume</span>
+      <div class="walk">
+        <div class="ln">$nC_V\,dT = -P\,dV = -\dfrac{nRT}{V}dV$, so $\dfrac{dT}{T} = -\dfrac{R}{C_V}\dfrac{dV}{V} = -(\gamma - 1)\dfrac{dV}{V}$, using $R = C_P - C_V$.</div>
+        <div class="ln">Integrating: $\ln T = -(\gamma - 1)\ln V + $ const, that is, $TV^{\gamma - 1} = $ const.</div>
+        <div class="ln">Monatomic: $\gamma - 1 = \tfrac23$, so $T_2 = 300\cdot8^{-2/3} = \dfrac{300}{4} = 75$ K, since $8^{2/3} = 4$.</div>
+        <div class="ln">Work done by the gas: $W = nC_V(T_1 - T_2) = 1\cdot\tfrac32\cdot8.314\cdot225 \approx 2806$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Air (a diatomic gas, $\gamma = 1.4$) at 300 K and $10^5$ Pa is compressed adiabatically and reversibly to $\tfrac1{32}$ of its volume, as in a diesel engine. Find its final temperature and pressure.
+      <div class="hint">$32 = 2^5$, so $32^{0.4} = 2^{2} = 4$ and $32^{1.4} = 2^{7} = 128$.</div>
+      <div class="walk">
+        <div class="ln">$T_2 = T_1\left(\dfrac{V_1}{V_2}\right)^{\gamma - 1} = 300\cdot32^{0.4} = 300\cdot4 = 1200$ K.</div>
+        <div class="ln">$P_2 = P_1\left(\dfrac{V_1}{V_2}\right)^{\gamma} = 10^5\cdot32^{1.4} = 10^5\cdot128 = 1.28\times10^7$ Pa.</div>
+        <div class="ln">Check with $PV = nRT$: $\dfrac{P_2V_2}{P_1V_1} = \dfrac{128}{32} = 4 = \dfrac{T_2}{T_1}$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Reversible adiabatic ideal gas: $Q = 0$, $PV^\gamma = $ const, $TV^{\gamma - 1} = $ const, and $W = nC_V(T_1 - T_2) = \dfrac{P_1V_1 - P_2V_2}{\gamma - 1}$. On a $P$–$V$ diagram an adiabat is steeper than an isotherm by the factor $\gamma$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Exact and inexact differentials">
+    <h2>Step 8 · Exact and inexact differentials</h2>
+    <div class="idea">A differential $M\,dx + N\,dy$ is <b>exact</b> (the change of some function) when $$\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.$$ $dU$ is exact; $\delta Q$ and $\delta W$ are not. Dividing $\delta Q$ by $T$ produces an exact differential, $dS = \delta Q_{\text{rev}}/T$: $1/T$ is an <b>integrating factor</b>. Along an adiabatic path $\delta W = -dU$, so there the work is exact.</div>
+    <div class="example"><span class="tagline">Worked example: for an ideal gas, show that $\delta Q$ is inexact but $\delta Q/T$ is exact, using $T$ and $V$ as variables</span>
+      <div class="walk">
+        <div class="ln">$\delta Q = dU + P\,dV = nC_V\,dT + \dfrac{nRT}{V}dV$.</div>
+        <div class="ln">Cross derivatives: $\dfrac{\partial(nC_V)}{\partial V} = 0$ but $\dfrac{\partial}{\partial T}\left(\dfrac{nRT}{V}\right) = \dfrac{nR}{V} \ne 0$. So $\delta Q$ is inexact.</div>
+        <div class="ln">$\dfrac{\delta Q}{T} = \dfrac{nC_V}{T}dT + \dfrac{nR}{V}dV$. Cross derivatives: $\dfrac{\partial}{\partial V}\left(\dfrac{nC_V}{T}\right) = 0$ and $\dfrac{\partial}{\partial T}\left(\dfrac{nR}{V}\right) = 0$. Equal, so it is exact.</div>
+        <div class="ln">It is the differential of $S = nC_V\ln T + nR\ln V + $ const.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that $\delta W = P\,dV = \dfrac{nRT}{V}dV$ is not an exact differential in the variables $T$ and $V$.
+      <div class="walk">
+        <div class="ln">Written as $M\,dT + N\,dV$: $M = 0$ and $N = \dfrac{nRT}{V}$.</div>
+        <div class="ln">$\dfrac{\partial M}{\partial V} = 0$ but $\dfrac{\partial N}{\partial T} = \dfrac{nR}{V} \ne 0$, so $\delta W$ is inexact.</div>
+      </div>
+    </div>
+    <div class="remember">$M\,dx + N\,dy$ is exact if $\partial M/\partial y = \partial N/\partial x$. $dU$ and $dS$ are exact; $\delta Q$ and $\delta W$ are not, but $\delta Q_{\text{rev}}/T = dS$ is ($1/T$ is an integrating factor), and $\delta W = -dU$ is exact along an adiabat.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Engines and the second law">
+    <h2>Step 9 · Heat engines, refrigerators and the second law</h2>
+    <div class="idea">A heat engine absorbs heat $Q_h$ from a hot reservoir, does work $W$, and rejects heat $Q_c$ to a cold one. Its efficiency is $$\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}.$$ The second law, in Kelvin and Planck's form: no engine can convert heat entirely into work, so $Q_c \gt 0$. In Clausius's form: heat cannot flow by itself from a colder to a hotter body. A refrigerator uses work $W$ to extract $Q_c$; its coefficient of performance is $K = Q_c/W$.</div>
+    <div class="example"><span class="tagline">Worked example: in each cycle an engine absorbs 1000 J and rejects 600 J. Find its work output and efficiency.</span>
+      <div class="walk">
+        <div class="ln">$W = Q_h - Q_c = 1000 - 600 = 400$ J.</div>
+        <div class="ln">$\eta = \dfrac{400}{1000} = 0.40$, or 40%.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A refrigerator removes 300 J of heat from its interior while consuming 100 J of electrical work in each cycle. Find the heat it delivers to the room and its coefficient of performance.
+      <div class="walk">
+        <div class="ln">Energy conservation: $Q_h = Q_c + W = 300 + 100 = 400$ J delivered to the room.</div>
+        <div class="ln">$K = \dfrac{Q_c}{W} = \dfrac{300}{100} = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">Engine efficiency $\eta = W/Q_h = 1 - Q_c/Q_h$; refrigerator $K = Q_c/W$. Second law (Kelvin–Planck): no cyclic process turns heat entirely into work. (Clausius): heat does not flow unaided from cold to hot.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="The Carnot cycle">
+    <h2>Step 10 · The Carnot cycle and the maximum efficiency</h2>
+    <div class="idea">A Carnot engine runs a reversible cycle of two isotherms (at $T_h$ and $T_c$) and two adiabats. Its efficiency is the largest that any engine between these temperatures can reach: $$\eta_{\text{C}} = 1 - \frac{T_c}{T_h},\qquad K_{\text{C}} = \frac{T_c}{T_h - T_c}\ \text{(refrigerator)}.$$</div>
+    <div class="example"><span class="tagline">Worked example: show that $Q_c/Q_h = T_c/T_h$ for an ideal-gas Carnot cycle with corners $a \to b \to c \to d$</span>
+      <div class="walk">
+        <div class="ln">Isothermal expansion at $T_h$: $Q_h = nRT_h\ln\dfrac{V_b}{V_a}$. Isothermal compression at $T_c$: $Q_c = nRT_c\ln\dfrac{V_c}{V_d}$ (heat given out).</div>
+        <div class="ln">The adiabats give $T_hV_b^{\gamma - 1} = T_cV_c^{\gamma - 1}$ and $T_hV_a^{\gamma - 1} = T_cV_d^{\gamma - 1}$. Dividing: $\dfrac{V_b}{V_a} = \dfrac{V_c}{V_d}$.</div>
+        <div class="ln">So the logarithms cancel and $\dfrac{Q_c}{Q_h} = \dfrac{T_c}{T_h}$, giving $\eta = 1 - \dfrac{T_c}{T_h}$.</div>
+        <div class="ln">Numbers: between 500 K and 300 K, $\eta = 1 - \tfrac{300}{500} = 0.40$. An input of 1000 J gives 400 J of work.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An ideal (Carnot) refrigerator keeps its interior at $0\ °$C in a room at $27\ °$C. Find its coefficient of performance, and the work needed to extract 2730 J of heat from the interior.
+      <div class="walk">
+        <div class="ln">$T_c = 273$ K and $T_h = 300$ K, so $K = \dfrac{273}{300 - 273} = \dfrac{273}{27} \approx 10.1$.</div>
+        <div class="ln">$W = \dfrac{Q_c}{K} = 2730\cdot\dfrac{27}{273} = 270$ J.</div>
+      </div>
+    </div>
+    <div class="remember">Carnot: two isotherms plus two adiabats, reversible. $Q_c/Q_h = T_c/T_h$, so $\eta = 1 - T_c/T_h$ (the maximum possible) and $K = T_c/(T_h - T_c)$ for a refrigerator. Temperatures must be in kelvin.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Entropy">
+    <h2>Step 11 · Entropy</h2>
+    <div class="idea">For a Carnot cycle, $Q_h/T_h = Q_c/T_c$: the quantity $Q/T$ taken in equals the quantity given out. Clausius generalised this to define the entropy, a state function, through $$dS = \frac{\delta Q_{\text{rev}}}{T}.$$ For an ideal gas it gives $$\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}.$$ To find $\Delta S$ for any process, invent a reversible path between the same two states.</div>
+    <div class="example"><span class="tagline">Worked example: 1 mol of an ideal gas doubles its volume isothermally. Find its entropy change.</span>
+      <div class="walk">
+        <div class="ln">$T$ is constant, so only the volume term remains: $\Delta S = nR\ln2$.</div>
+        <div class="ln">$\Delta S = 8.314\cdot0.693 = 5.76$ J/K.</div>
+        <div class="ln">Check from the heat: $Q = nRT\ln2$, so $Q/T = nR\ln2$, the same ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the entropy change of 2 kg of water heated from 300 K to 360 K. Take the specific heat of water as $4186\ \text{J kg}^{-1}\text{K}^{-1}$ and $\ln1.2 = 0.182$.
+      <div class="walk">
+        <div class="ln">$dS = \dfrac{mc\,dT}{T}$, so $\Delta S = mc\ln\dfrac{T_2}{T_1}$.</div>
+        <div class="ln">$\Delta S = 2\cdot4186\cdot\ln\dfrac{360}{300} = 8372\cdot0.182 \approx 1.52\times10^3$ J/K.</div>
+      </div>
+    </div>
+    <div class="remember">$dS = \delta Q_{\text{rev}}/T$; entropy is a state function. Ideal gas: $\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$. Heating at constant heat capacity: $\Delta S = C\ln(T_2/T_1)$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Entropy grows">
+    <h2>Step 12 · Irreversible processes: entropy grows</h2>
+    <div class="idea">The second law in its entropy form: for an isolated system, $$\Delta S \ge 0,$$ with equality only for reversible processes. Two standard irreversible cases: <br>• <b>free expansion</b> into a vacuum: $Q = W = 0$ and $T$ is unchanged, yet $\Delta S = nR\ln(V_2/V_1) \gt 0$; <br>• <b>heat $Q$ flowing</b> from a body at $T_h$ to one at $T_c$: $\Delta S = Q\left(\dfrac{1}{T_c} - \dfrac{1}{T_h}\right) \gt 0$.</div>
+    <div class="example"><span class="tagline">Worked example: 1000 J of heat flows from a reservoir at 400 K to one at 300 K. Find the total entropy change.</span>
+      <div class="walk">
+        <div class="ln">The hot reservoir loses $\dfrac{1000}{400} = 2.5$ J/K. The cold one gains $\dfrac{1000}{300} = 3.33$ J/K.</div>
+        <div class="ln">Total: $\Delta S = 3.33 - 2.5 = 0.83$ J/K $\gt 0$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      One kilogram of water at 300 K is mixed with one kilogram of water at 400 K (imagine it kept liquid under pressure), in an insulated container. Find the final temperature and the total entropy change. Take $c = 4186\ \text{J kg}^{-1}\text{K}^{-1}$.
+      <div class="walk">
+        <div class="ln">Equal masses, so the final temperature is the average: $T_f = 350$ K.</div>
+        <div class="ln">$\Delta S = mc\left[\ln\dfrac{350}{300} + \ln\dfrac{350}{400}\right] = mc\ln\dfrac{350^2}{300\cdot400} = 4186\ln\dfrac{122500}{120000}$.</div>
+        <div class="ln">$\ln1.0208 \approx 0.0206$, so $\Delta S \approx 4186\cdot0.0206 \approx 86$ J/K $\gt 0$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Second law: $\Delta S_{\text{isolated}} \ge 0$, equal to zero only if reversible. Free expansion gives $\Delta S = nR\ln(V_2/V_1)$ with $Q = 0$; heat $Q$ flowing from $T_h$ to $T_c$ gives $\Delta S = Q(1/T_c - 1/T_h)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Maximum work from two bodies">
+    <h2>Step 13 · The maximum work obtainable from two bodies</h2>
+    <div class="idea">When an engine runs between two finite bodies, their temperatures change until they become equal. The engine delivers the most work when it is reversible, which means the total entropy change is zero. For two bodies of equal, constant heat capacity $C$ at $T_1$ and $T_2$: $$T_f = \sqrt{T_1T_2},\qquad W_{\max} = C\left(T_1 + T_2 - 2\sqrt{T_1T_2}\right) = C\left(\sqrt{T_1} - \sqrt{T_2}\right)^2.$$</div>
+    <div class="example"><span class="tagline">Worked example: derive $T_f$, then evaluate the work for $T_1 = 400$ K and $T_2 = 100$ K</span>
+      <div class="walk">
+        <div class="ln">Reversible, so $\Delta S_{\text{total}} = C\ln\dfrac{T_f}{T_1} + C\ln\dfrac{T_f}{T_2} = C\ln\dfrac{T_f^2}{T_1T_2} = 0$.</div>
+        <div class="ln">So $T_f^2 = T_1T_2$ and $T_f = \sqrt{T_1T_2}$.</div>
+        <div class="ln">Energy: the work is the heat lost by the hot body minus the heat gained by the cold one, $W = C(T_1 - T_f) - C(T_f - T_2) = C(T_1 + T_2 - 2T_f)$.</div>
+        <div class="ln">Numbers: $T_f = \sqrt{400\cdot100} = 200$ K and $W = C(400 + 100 - 400) = 100C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The same two bodies (400 K and 100 K) are instead simply placed in thermal contact. Find the final temperature, the work obtained and the entropy change, in terms of $C$.
+      <div class="walk">
+        <div class="ln">Energy is conserved with no work: $T_f = \dfrac{400 + 100}{2} = 250$ K, and $W = 0$.</div>
+        <div class="ln">$\Delta S = C\ln\dfrac{250^2}{400\cdot100} = C\ln\dfrac{62500}{40000} = C\ln1.5625 \approx 0.446\,C \gt 0$.</div>
+        <div class="ln">The reversible engine ends cooler (200 K) because it turned $100C$ of the energy into work.</div>
+      </div>
+    </div>
+    <div class="remember">A reversible engine between two equal bodies ($C$, at $T_1$ and $T_2$) leaves them at $T_f = \sqrt{T_1T_2}$ and delivers $W = C(\sqrt{T_1} - \sqrt{T_2})^2$. Direct contact gives $T_f = (T_1 + T_2)/2$, no work, and $\Delta S \gt 0$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Reversible vs irreversible adiabatic">
+    <h2>Step 14 · Reversible and irreversible adiabatic expansions</h2>
+    <div class="idea">Between the same initial state and the same final volume, an irreversible adiabatic expansion (for example, a sudden expansion against a lower constant external pressure) does <b>less</b> work than the reversible one. Since $Q = 0$ in both, $\Delta U = -W$, so the gas loses less energy and ends <b>hotter</b>. Its entropy rises, while in the reversible case it stays constant.</div>
+    <div class="example"><span class="tagline">Worked example: 1 mol of a monatomic gas at 300 K expands adiabatically to 8 times its volume, suddenly, against a constant external pressure equal to its final pressure. Find the final temperature and compare it with the reversible value of 75 K (step 7).</span>
+      <div class="walk">
+        <div class="ln">The work done against the constant pressure $P_2$ is $W = P_2(V_2 - V_1) = P_2V_2\left(1 - \tfrac18\right) = \tfrac78RT_2'$, using $P_2V_2 = RT_2'$.</div>
+        <div class="ln">First law with $Q = 0$: $C_V(T_2' - 300) = -\tfrac78RT_2'$, so $\tfrac32(T_2' - 300) = -\tfrac78T_2'$ (dividing by $R$).</div>
+        <div class="ln">$1.5T_2' + 0.875T_2' = 450$, so $2.375\,T_2' = 450$ and $T_2' \approx 189$ K.</div>
+        <div class="ln">This is well above the reversible 75 K: less work was extracted, so less energy left the gas.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The extreme irreversible case is a free expansion into a vacuum. For 1 mol of a monatomic gas at 300 K expanding freely to 8 times its volume, find the final temperature and the entropy change. Take $\ln8 = 2.079$.
+      <div class="walk">
+        <div class="ln">No work is done against a vacuum and no heat flows, so $\Delta U = 0$ and $T$ stays at 300 K.</div>
+        <div class="ln">$\Delta S = R\ln8 = 8.314\cdot2.079 \approx 17.3$ J/K, although no heat was exchanged.</div>
+      </div>
+    </div>
+    <div class="remember">For the same expansion, the reversible adiabat does the most work and ends coldest, with $\Delta S = 0$. Any irreversible adiabatic expansion ends hotter, with $\Delta S \gt 0$; free expansion is the extreme case, with $W = 0$ and no temperature change for an ideal gas.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 15 · How the exam asks about this</h2>
+    <div class="idea">CSIR usually tests classical thermodynamics through one conceptual question per paper: exactness of work and heat, the Carnot limit for finite bodies, or the comparison of reversible and irreversible processes. The three questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q39</span>
+      Let $\Delta W$ be the work done in a quasistatic, reversible thermodynamic process. Which of the following statements about $\Delta W$ is correct? <br>
+      (A) $\Delta W$ is a perfect differential if the process is isothermal. <br>
+      (B) $\Delta W$ is a perfect differential if the process is adiabatic. <br>
+      (C) $\Delta W$ is always a perfect differential. <br>
+      (D) $\Delta W$ can never be a perfect differential.
+      <div class="walk">
+        <div class="ln">In general $\delta W$ is inexact (step 8), which rules out (C). (D) is too strong.</div>
+        <div class="ln">In an adiabatic process $\delta Q = 0$, so the first law gives $\delta W = -dU$, the differential of a state function. The answer is <b>(B)</b> (book: B ✓).</div>
+        <div class="ln">A note for later: at constant temperature, $\delta W = -dF$, where $F$ is the Helmholtz free energy (lesson 5.02), so (A) is also defensible. The examiners intended the adiabatic case, which follows directly from the first law.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q63</span>
+      A Carnot engine operates between two bodies of equal heat capacity until their temperatures become equal. The initial temperatures of the bodies are $T_1$ and $T_2$, with $T_1 \gt T_2$. Find their common final temperature. <br>
+      (A) $T_1^2/T_2$ &nbsp; (B) $T_2^2/T_1$ &nbsp; (C) $\sqrt{T_1T_2}$ &nbsp; (D) $\tfrac12(T_1 + T_2)$
+      <div class="walk">
+        <div class="ln">A Carnot engine is reversible, so the total entropy change is zero: $C\ln\dfrac{T_f}{T_1} + C\ln\dfrac{T_f}{T_2} = 0$.</div>
+        <div class="ln">$T_f^2 = T_1T_2$, so $T_f = \sqrt{T_1T_2}$. The answer is <b>(C)</b> (book: C ✓).</div>
+        <div class="ln">(D) is the trap: it is the result of direct contact, where no work is extracted.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q62</span>
+      When a gas expands adiabatically from volume $V_1$ to $V_2$ by a quasistatic reversible process, it cools from $T_1$ to $T_2$. The same expansion is now carried out adiabatically and irreversibly, and $T_2'$ is the temperature of the gas once it has come to equilibrium. Which of the following is correct? <br>
+      (A) $T_2' = T_2$ &nbsp; (B) $T_2' \gt T_2$ &nbsp; (C) $T_2' = T_2\dfrac{V_2 - V_1}{V_2}$ &nbsp; (D) $T_2' = \dfrac{T_2V_1}{V_2}$
+      <div class="walk">
+        <div class="ln">Both processes have $Q = 0$, so $\Delta U = -W$.</div>
+        <div class="ln">The irreversible expansion does less work than the reversible one (step 14), so the gas loses less internal energy.</div>
+        <div class="ln">For a gas, lower loss of $U$ means a higher final temperature: $T_2' \gt T_2$. The answer is <b>(B)</b> (book: B ✓).</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: work is exact along an adiabat ($\delta W = -dU$); a reversible engine between two equal bodies ends at $\sqrt{T_1T_2}$, not the average; an irreversible adiabatic expansion ends hotter than the reversible one.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 16 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $\gamma$ for a gas whose molecules have 6 quadratic degrees of freedom. <br>
+      (2) Find the efficiency of a Carnot engine working between $127\ °$C and $27\ °$C. <br>
+      (3) A gas does 50 J of work while its internal energy falls by 30 J. Find the heat absorbed.
+      <div class="walk">
+        <div class="ln">(1) $\gamma = \dfrac{f + 2}{f} = \dfrac86 = \dfrac43$.</div>
+        <div class="ln">(2) $T_h = 400$ K and $T_c = 300$ K, so $\eta = 1 - \tfrac{300}{400} = 25\%$.</div>
+        <div class="ln">(3) $Q = \Delta U + W = -30 + 50 = 20$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Two moles of a monatomic ideal gas are taken from 300 K to 600 K at constant pressure. Find the entropy change. <br>
+      (5) An ideal gas at $10^5$ Pa and 1 L is compressed adiabatically and reversibly to 0.25 L. Its $\gamma = 1.5$. Find the final pressure and the work done on the gas. <br>
+      (6) A Carnot engine has an efficiency of 40% with its cold reservoir at 300 K. By how much must the hot reservoir's temperature be raised to make the efficiency 50%?
+      <div class="walk">
+        <div class="ln">(4) $\Delta S = nC_P\ln\dfrac{T_2}{T_1} = 2\cdot\tfrac52\cdot8.314\cdot0.693 \approx 28.8$ J/K. (At constant pressure $V \propto T$, so the volume term adds $nR\ln2$ to $nC_V\ln2$.)</div>
+        <div class="ln">(5) $P_2 = 10^5\cdot4^{1.5} = 8\times10^5$ Pa. Work done by the gas: $\dfrac{P_1V_1 - P_2V_2}{\gamma - 1} = \dfrac{100 - 200}{0.5} = -200$ J (in J, using $P_1V_1 = 10^5\cdot10^{-3} = 100$ J and $P_2V_2 = 8\times10^5\cdot2.5\times10^{-4} = 200$ J). So 200 J is done on the gas.</div>
+        <div class="ln">(6) $0.4 = 1 - \tfrac{300}{T_h}$ gives $T_h = 500$ K; $0.5 = 1 - \tfrac{300}{T_h'}$ gives $T_h' = 600$ K. Raise it by 100 K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Show that two adiabats of an ideal gas cannot intersect, using the entropy. <br>
+      (8) Prove from the Kelvin–Planck statement that no engine working between two reservoirs can be more efficient than a Carnot engine working between the same reservoirs.
+      <div class="walk">
+        <div class="ln">(7) Each reversible adiabat is a curve of constant entropy. If two of them, with entropies $S_1 \ne S_2$, met at a point, that state would have two different entropies, which is impossible for a state function.</div>
+        <div class="ln">(8) Suppose engine X had $\eta_X \gt \eta_C$. Run the Carnot engine backwards as a refrigerator, using part of X's work to return to the hot reservoir exactly the heat X takes from it.</div>
+        <div class="ln">The hot reservoir is then unchanged, and the combined device turns heat from the cold reservoir alone into the surplus work, which contradicts Kelvin–Planck. So $\eta_X \le \eta_C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 17 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why is $U$ a state function while $Q$ and $W$ are not?</li>
+      <li>Why does a free expansion increase the entropy of a gas although no heat flows into it?</li>
+      <li>Why can the efficiency of an engine never reach 100%, even if friction is removed completely?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. $U$ is the total energy stored in the system, fixed by its state. $Q$ and $W$ are amounts of energy transferred during a process; different paths split the same $\Delta U$ into heat and work differently (step 3).</div>
+        <div class="ln">2. Entropy is a state function, so its change is computed along a reversible path between the same states, such as an isothermal expansion, which does absorb heat $nRT\ln(V_2/V_1)$. The real process is irreversible, so it produces entropy rather than receiving it as heat.</div>
+        <div class="ln">3. The second law: an engine must reject some heat $Q_c$ to a cold reservoir to complete its cycle. Even the ideal, reversible Carnot engine is limited to $1 - T_c/T_h$, which is below 1 for any $T_c \gt 0$.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on isothermal and adiabatic processes, Carnot engines and refrigerators, and entropy changes.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 5.01 complete</h2>
+    <p>You can now apply the first law with the correct signs, calculate the work, heat and temperature changes in isothermal and adiabatic processes, use the Carnot limits, and compute entropy changes for reversible and irreversible processes. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $T_f = \sqrt{T_1T_2}$ (step 13) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['th-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

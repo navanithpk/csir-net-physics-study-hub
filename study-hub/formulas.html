@@ -38,10 +38,12 @@
   <a href="#four">Fourier</a>
   <a href="#cplx">Complex analysis</a>
   <a href="#pde">PDEs &amp; Green's functions</a>
+  <a href="#em-stat">3.01 · Electrostatics</a>
+  <a href="#th-laws">5.01 · Laws of thermodynamics</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics).</p>
 
   <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
   <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
@@ -246,6 +248,38 @@
     <tr><td>Laplace, sphere</td><td>$\sum(A_\ell r^\ell + B_\ell r^{-\ell-1})P_\ell(\cos\theta)$; inside $r^\ell$, outside $r^{-\ell-1}$</td></tr>
     <tr><td>Point source</td><td>$\nabla^2\frac1r = -4\pi\delta^3(\mathbf r)$; in $d$ dimensions $r^{2-d}$ ($\ln r$ in 2-D)</td></tr>
     <tr><td>Green's function</td><td>$LG = \delta(x - x')$, $y = \int G f\,dx'$. For $y''$ on $[0,1]$, $y = 0$ at ends: $G = x_&lt;(x_&gt; - 1)$</td></tr>
+  </table>
+
+  <h2 id="em-stat">3.01 · Electrostatics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Constants</td><td>$k = \frac{1}{4\pi\varepsilon_0} = 9\times10^9$ N m² C⁻²; $\varepsilon_0 = 8.85\times10^{-12}$ C² N⁻¹ m⁻²</td></tr>
+    <tr><td>Point charge</td><td>$\vec E = \frac{kq}{r^2}\hat r$, $V = \frac{kq}{r}$; fields add as vectors, potentials as numbers</td></tr>
+    <tr><td>Ring, on axis</td><td>$E_z = \frac{kQz}{(z^2 + R^2)^{3/2}}$; maximum at $z = R/\sqrt2$</td></tr>
+    <tr><td>Gauss's law</td><td>$\oint\vec E\cdot d\vec a = Q_{\text{enc}}/\varepsilon_0$; $\nabla\cdot\vec E = \rho/\varepsilon_0$, $\nabla\times\vec E = 0$</td></tr>
+    <tr><td>Cube</td><td>$q$ at the centre: $q/6\varepsilon_0$ per face; $q$ at a corner: $q/8\varepsilon_0$ through the cube</td></tr>
+    <tr><td>Uniform ball</td><td>$E = \frac{kQr}{R^3}$ inside, $\frac{kQ}{r^2}$ outside; $V = \frac{kQ(3R^2 - r^2)}{2R^3}$ inside, $V(0) = \frac32\frac{kQ}{R}$</td></tr>
+    <tr><td>Shell</td><td>$E = 0$ and $V = kQ/R$ inside; energy $\frac{kQ^2}{2R}$ (uniform ball: $\frac{3kQ^2}{5R}$)</td></tr>
+    <tr><td>Line, plane, plates</td><td>$\frac{\lambda}{2\pi\varepsilon_0s}$; $\ \frac{\sigma}{2\varepsilon_0}$ each side; $\ \frac{\sigma}{\varepsilon_0}$ between $\pm\sigma$, zero outside</td></tr>
+    <tr><td>Potential</td><td>$\vec E = -\nabla V$, $V = -\int\vec E\cdot d\vec l$; Poisson $\nabla^2V = -\rho/\varepsilon_0$, Laplace $\nabla^2V = 0$</td></tr>
+    <tr><td>Energy</td><td>$W = k\sum_{\text{pairs}}\frac{q_iq_j}{r_{ij}} = \frac12\sum q_iV_i$; $\ u = \frac12\varepsilon_0E^2$</td></tr>
+    <tr><td>Conductor</td><td>$E = 0$, $\rho = 0$, $V$ constant inside; just outside $E = \sigma/\varepsilon_0$, perpendicular</td></tr>
+    <tr><td>Boundary</td><td>$E^\perp_{\text{above}} - E^\perp_{\text{below}} = \sigma/\varepsilon_0$; $E^\parallel$ and $V$ continuous</td></tr>
+  </table>
+
+  <h2 id="th-laws">5.01 · Laws of thermodynamics</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>First law</td><td>$\Delta U = Q - W$ ($W$ by the system); $W = \int P\,dV$; cycle: $Q_{\text{net}} = W_{\text{net}}$</td></tr>
+    <tr><td>Ideal gas</td><td>$U = \frac f2nRT$, $C_V = \frac f2R$, $C_P - C_V = R$, $\gamma = \frac{f + 2}{f}$ ($\frac53$, $\frac75$)</td></tr>
+    <tr><td>Isothermal</td><td>$\Delta U = 0$, $Q = W = nRT\ln\frac{V_2}{V_1}$</td></tr>
+    <tr><td>Adiabatic (reversible)</td><td>$PV^\gamma$, $TV^{\gamma - 1}$ constant; $W = nC_V(T_1 - T_2) = \frac{P_1V_1 - P_2V_2}{\gamma - 1}$</td></tr>
+    <tr><td>Exactness</td><td>$M\,dx + N\,dy$ exact if $\partial_yM = \partial_xN$; $\delta Q/T = dS$; along an adiabat $\delta W = -dU$</td></tr>
+    <tr><td>Engines</td><td>$\eta = W/Q_h = 1 - Q_c/Q_h$; Carnot $\eta = 1 - T_c/T_h$; refrigerator $K = Q_c/W$, Carnot $\frac{T_c}{T_h - T_c}$</td></tr>
+    <tr><td>Entropy</td><td>$dS = \delta Q_{\text{rev}}/T$; ideal gas $\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$; body $C\ln\frac{T_2}{T_1}$</td></tr>
+    <tr><td>Second law</td><td>$\Delta S_{\text{isolated}} \ge 0$; free expansion $nR\ln\frac{V_2}{V_1}$; heat flow $Q\left(\frac1{T_c} - \frac1{T_h}\right)$</td></tr>
+    <tr><td>Two equal bodies</td><td>Reversible engine: $T_f = \sqrt{T_1T_2}$, $W = C(\sqrt{T_1} - \sqrt{T_2})^2$; contact: $T_f = \frac{T_1 + T_2}{2}$</td></tr>
+    <tr><td>Irreversible adiabat</td><td>Less work than reversible, ends hotter ($T_2' \gt T_2$), $\Delta S \gt 0$</td></tr>
   </table>
 </main>
 </div>

@@ -159,6 +159,7 @@ a.card:hover { border-color: var(--accent); }
 .try { border: 2px dashed var(--accent); }
 .tagline { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .4rem; }
 .try .tagline { color: var(--accent); }
+.tagline .katex { text-transform: none; letter-spacing: normal; }
 .remember { background: var(--warm-soft); border-radius: var(--radius); padding: .8rem 1.1rem; margin: 1.4rem 0; }
 .remember::before { content: "⚓ Remember: "; font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--warm); }
 .stepnav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 8px; }

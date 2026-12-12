@@ -12,7 +12,9 @@ Lessons so far:
 - Module 0, Higher Secondary Foundations: lessons 0.01–0.02 (friction & inclined planes; torque, equilibrium & net acceleration) and a JEE-level problem suite. Moment of inertia, rolling, capacitance, RC/RL, AC & LCR resonance and LC oscillations are planned.
 - Module 1, Mathematical Methods: lessons 01–09.
 - Module 2, Classical Mechanics: lessons 2.01–2.04.
+- Module 3, Electromagnetic Theory: lesson 3.01 (electrostatics: Gauss's law, potential & energy). Lessons 3.02–3.09 are planned.
 - Module 4, Quantum Mechanics: lessons 4.01–4.06 (the wave function; stationary states & the infinite well; the harmonic oscillator; free particle, wells, barriers & tunnelling; operators, commutators & Dirac notation; angular momentum & spin).
+- Module 5, Thermodynamics & Statistical Physics: lesson 5.01 (the laws of thermodynamics: heat, work & entropy). Lessons 5.02–5.08 are planned.
 - Module 8, Condensed Matter: lessons 8.01–8.04 (crystal structure; reciprocal lattice & X-ray diffraction; phonons & heat capacity; free-electron model).
 
 ## Run it

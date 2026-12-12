@@ -1875,6 +1875,140 @@
     } },
   });
 
+  // ---- Module 3 · lesson 01: electrostatics (k = 9 × 10^9) ----
+  // sig(x): 3 significant figures, in scientific notation when very large or small.
+  const sig = (x) => {
+    if (x === 0) return "0";
+    const ax = Math.abs(x);
+    if (ax >= 0.01 && ax < 1e4) return `${Number(x.toPrecision(3))}`;
+    let e = Math.floor(Math.log10(ax)), m = Number((ax / 10 ** e).toPrecision(3));
+    if (m >= 10) { m = Number((m / 10).toPrecision(3)); e += 1; }
+    return `${x < 0 ? "-" : ""}${m}\\times10^{${e}}`;
+  };
+  const sigEq = (x) => (Number(x.toPrecision(3)) === x ? `= ${sig(x)}` : `\\approx ${sig(x)}`);
+  Object.assign(GEN, {
+    eball: { lesson: "em-01", name: "Field of a uniformly charged ball (Gauss's law)", make() {
+      const Q = pick([1, 2, 3, 4, 5, 6, 8, 9]), Rcm = pick([5, 10, 20, 30]), inside = Math.random() < 0.5;
+      const rcm = inside ? pick([Rcm / 5, (2 * Rcm) / 5, Rcm / 2, (3 * Rcm) / 5]) : pick([2 * Rcm, 3 * Rcm, (3 * Rcm) / 2]);
+      const R = Rcm / 100, r = rcm / 100, kQ = 9e3 * Q;
+      const steps = [`$kQ = 9\\times10^9\\cdot${Q}\\times10^{-6} = ${sig(kQ)}\\ \\text{N m}^2/\\text{C}$.`];
+      let E;
+      if (inside) {
+        E = (kQ * r) / R ** 3;
+        steps.push(`The point is inside ($r = ${rcm}$ cm $\\lt R = ${Rcm}$ cm). A Gaussian sphere of radius $r$ encloses the fraction $r^3/R^3$ of the charge, so $E = \\dfrac{kQr}{R^3}$.`,
+          `$E = \\dfrac{${sig(kQ)}\\cdot${r}}{(${R})^3} = \\dfrac{${sig(kQ * r)}}{${sig(R ** 3)}} ${sigEq(E)}$ N/C.`);
+      } else {
+        E = kQ / r ** 2;
+        steps.push(`The point is outside ($r = ${rcm}$ cm $\\gt R = ${Rcm}$ cm), so the ball acts as a point charge: $E = \\dfrac{kQ}{r^2}$.`,
+          `$E = \\dfrac{${sig(kQ)}}{(${r})^2} = \\dfrac{${sig(kQ)}}{${sig(r * r)}} ${sigEq(E)}$ N/C.`);
+      }
+      steps.push(`Answer: $E ${sigEq(E)}$ N/C, directed radially outwards`);
+      return { prompt: `A solid non-conducting ball of radius ${Rcm} cm carries a charge of $${Q}\\ \\mu$C distributed uniformly through its volume. Find the magnitude of the electric field at a distance of ${rcm} cm from its centre. (Take $k = 1/4\\pi\\varepsilon_0 = 9\\times10^9\\ \\text{N m}^2\\,\\text{C}^{-2}$.)`, steps };
+    } },
+    ezero: { lesson: "em-01", name: "Point where the field of two charges vanishes", make() {
+      let a, b; do { a = R(1, 4); b = R(1, 4); } while (a === b);
+      const m = pick([1, 2, 3]), c = pick([1, 2, 3, 4, 5]), q1 = a * a * m, q2 = b * b * m, d = (a + b) * c, x = a * c;
+      return { prompt: `A point charge of $+${q1}\\ \\mu$C is fixed at $x = 0$ and a point charge of $+${q2}\\ \\mu$C is fixed at $x = ${d}$ cm. Find the position on the line segment between them at which the electric field is zero.`, steps: [
+        `Between two like charges the two fields point in opposite directions, so the field can vanish there. Let the point be at $x$ cm from the first charge.`,
+        `Equal magnitudes: $\\dfrac{k\\cdot${q1}}{x^2} = \\dfrac{k\\cdot${q2}}{(${d} - x)^2}$.`,
+        `Taking square roots: $\\dfrac{${d} - x}{x} = \\sqrt{\\dfrac{${q2}}{${q1}}} = \\dfrac{${b}}{${a}}$, so $${a}(${d} - x) = ${b}x$.`,
+        `$${a * d} = ${a + b}x$, so $x = \\dfrac{${a * d}}{${a + b}} = ${x}$ cm. It lies nearer the ${q1 < q2 ? "first" : "second"} charge, the smaller one.`,
+        `Answer: $x = ${x}$ cm`] };
+    } },
+    eassemble: { lesson: "em-01", name: "Energy needed to assemble point charges", make() {
+      const acm = pick([10, 20, 30, 50]), a = acm / 100;
+      if (Math.random() < 0.5) {
+        let q; do { q = [pick([-3, -2, -1, 1, 2, 3]), pick([-3, -2, -1, 1, 2, 3]), pick([1, 2, 3])]; } while (q[0] * q[1] + q[1] * q[2] + q[0] * q[2] === 0);
+        const S = q[0] * q[1] + q[1] * q[2] + q[0] * q[2], W = (9e-3 * S) / a;
+        return { prompt: `Three point charges of $${q[0]}\\ \\mu$C, $${q[1]}\\ \\mu$C and $${q[2]}\\ \\mu$C are placed at the corners of an equilateral triangle of side ${acm} cm. Find the work needed to assemble this arrangement, bringing the charges in from infinity. (Take $k = 9\\times10^9\\ \\text{N m}^2\\,\\text{C}^{-2}$.)`, steps: [
+          `Three charges form three pairs, all at the same separation $a = ${a}$ m, so $W = \\dfrac{k}{a}(q_1q_2 + q_2q_3 + q_1q_3)$.`,
+          `In units of $(\\mu\\text{C})^2$: $${p(q[0])}\\cdot${p(q[1])} + ${p(q[1])}\\cdot${p(q[2])} + ${p(q[0])}\\cdot${p(q[2])} = ${q[0] * q[1]} + ${p(q[1] * q[2])} + ${p(q[0] * q[2])} = ${S}$.`,
+          `$k\\times(1\\ \\mu\\text{C})^2 = 9\\times10^9\\cdot10^{-12} = 9\\times10^{-3}$ J m.`,
+          `$W = \\dfrac{9\\times10^{-3}\\cdot${p(S)}}{${a}} ${sigEq(W)}$ J.${W < 0 ? " The negative sign means the arrangement releases energy as it forms: it is bound." : ""}`,
+          `Answer: $W ${sigEq(W)}$ J`] };
+      }
+      const q = pick([1, 2, 3]), W = ((9e-3 * q * q) / a) * (4 + Math.SQRT2);
+      return { prompt: `Four point charges, each of $${q}\\ \\mu$C, are placed at the corners of a square of side ${acm} cm. Find the work needed to assemble this arrangement, bringing the charges in from infinity. (Take $k = 9\\times10^9\\ \\text{N m}^2\\,\\text{C}^{-2}$.)`, steps: [
+        `Four charges form $\\binom42 = 6$ pairs: four along the sides, at separation $a$, and two along the diagonals, at separation $a\\sqrt2$.`,
+        `$W = \\dfrac{kq^2}{a}\\left(4 + \\dfrac{2}{\\sqrt2}\\right) = \\dfrac{kq^2}{a}(4 + \\sqrt2) \\approx 5.414\\,\\dfrac{kq^2}{a}$.`,
+        `$\\dfrac{kq^2}{a} = \\dfrac{9\\times10^9\\cdot(${q}\\times10^{-6})^2}{${a}} = \\dfrac{${sig(9e-3 * q * q)}}{${a}} ${sigEq((9e-3 * q * q) / a)}$ J.`,
+        `$W \\approx 5.414\\cdot${sig((9e-3 * q * q) / a)} ${sigEq(W)}$ J.`,
+        `Answer: $W \\approx ${sig(W)}$ J`] };
+    } },
+  });
+
+  // ---- Module 5 · lesson 01: laws of thermodynamics (R = 8.314, ln2 = 0.693, ln3 = 1.099) ----
+  const RG = 8.314, LN = { 2: 0.693, 3: 1.099 };
+  Object.assign(GEN, {
+    tiso: { lesson: "th-01", name: "Isothermal work and heat for an ideal gas", make() {
+      const n = pick([1, 2, 3, 4]), T = pick([300, 350, 400, 500]), b = pick([2, 3]), expand = Math.random() < 0.5;
+      const nRT = n * RG * T, W = (expand ? 1 : -1) * nRT * LN[b];
+      const word = expand ? (b === 2 ? "twice" : "three times") : (b === 2 ? "one half of" : "one third of");
+      return { prompt: `${n} mol of an ideal gas at a temperature of ${T} K ${expand ? "expands" : "is compressed"} isothermally and reversibly to ${word} its initial volume. Find the work done by the gas and the heat it absorbs. (Take $R = 8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}$ and $\\ln${b} = ${LN[b]}$.)`, steps: [
+        `For an ideal gas at constant temperature, $\\Delta U = 0$, so $Q = W = nRT\\ln\\dfrac{V_2}{V_1}$.`,
+        `$nRT = ${n}\\cdot8.314\\cdot${T} = ${r2(nRT)}$ J.`,
+        `$\\dfrac{V_2}{V_1} = ${expand ? b : `\\tfrac1${b}`}$, so $\\ln\\dfrac{V_2}{V_1} = ${expand ? "" : "-"}${LN[b]}$.`,
+        `$W = ${expand ? "" : "-"}${r2(nRT)}\\cdot${LN[b]} \\approx ${Math.round(W)}$ J.${expand ? "" : " The negative sign means work is done on the gas, and it gives out heat."}`,
+        `Answer: $W = Q \\approx ${Math.round(W)}$ J`] };
+    } },
+    tadia: { lesson: "th-01", name: "Reversible adiabatic process: final temperature and work", make() {
+      const mono = Math.random() < 0.5, n = pick([1, 2]), T1 = pick([200, 300, 400, 600]), base = 2;
+      // monatomic: V ratio base^3 gives T factor base^2; diatomic: V ratio base^5 gives T factor base^2
+      const ratio = mono ? base ** 3 : base ** 5, fac = base * base, compress = Math.random() < 0.5;
+      const T2 = compress ? T1 * fac : T1 / fac;
+      const Tf = Number.isInteger(T2) ? `${T2}` : `${r2(T2)}`;
+      const Cv = mono ? 1.5 : 2.5, W = n * Cv * RG * (T1 - T2);
+      return { prompt: `${n} mol of a ${mono ? "monatomic" : "diatomic"} ideal gas ($\\gamma = ${mono ? "5/3" : "7/5"}$) at ${T1} K ${compress ? "is compressed" : "expands"} adiabatically and reversibly ${compress ? `to $\\tfrac1{${ratio}}$ of` : `to ${ratio} times`} its initial volume. Find the final temperature and the work done by the gas. (Take $R = 8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}$.)`, steps: [
+        `Reversible adiabat: $TV^{\\gamma - 1} = $ const, so $T_2 = T_1\\left(\\dfrac{V_1}{V_2}\\right)^{\\gamma - 1}$, with $\\gamma - 1 = ${mono ? "\\tfrac23" : "\\tfrac25"}$.`,
+        `$\\dfrac{V_1}{V_2} = ${compress ? ratio : `\\tfrac1{${ratio}}`}$, and $${ratio}^{${mono ? "2/3" : "2/5"}} = (${base}^{${mono ? 3 : 5}})^{${mono ? "2/3" : "2/5"}} = ${base}^2 = ${fac}$.`,
+        `$T_2 = ${T1}${compress ? `\\cdot${fac}` : `/${fac}`} = ${Tf}$ K.`,
+        `$W = nC_V(T_1 - T_2) = ${n}\\cdot${mono ? "\\tfrac32" : "\\tfrac52"}\\cdot8.314\\cdot(${T1} - ${Tf}) \\approx ${Math.round(W)}$ J.${compress ? " It is negative: work is done on the gas." : ""}`,
+        `Answer: $T_2 = ${Tf}$ K, $\\ W \\approx ${Math.round(W)}$ J`] };
+    } },
+    tcarnot: { lesson: "th-01", name: "Carnot engine or refrigerator", make() {
+      if (Math.random() < 0.5) {
+        const [Th, Tc] = pick([[400, 300], [500, 300], [600, 300], [500, 400], [800, 200], [600, 400]]);
+        const Qh = pick([1000, 1200, 1500, 2000, 3000]), eta = (Th - Tc) / Th, W = (Qh * (Th - Tc)) / Th;
+        return { prompt: `A Carnot engine works between a hot reservoir at $${Th - 273}\\ °$C and a cold reservoir at $${Tc - 273}\\ °$C. In each cycle it absorbs ${Qh} J of heat from the hot reservoir. Find its efficiency, the work it delivers per cycle, and the heat it rejects per cycle. (Take $0\\ °\\text{C} = 273$ K.)`, steps: [
+          `Convert to kelvin: $T_h = ${Th - 273} + 273 = ${Th}$ K and $T_c = ${Tc - 273} + 273 = ${Tc}$ K.`,
+          `$\\eta = 1 - \\dfrac{T_c}{T_h} = 1 - \\dfrac{${Tc}}{${Th}} ${eqv(eta)}$.`,
+          `$W = \\eta Q_h = \\dfrac{${Th - Tc}}{${Th}}\\cdot${Qh} ${Number.isInteger(W) ? "=" : "\\approx"} ${Math.round(W)}$ J.`,
+          `$Q_c = Q_h - W = ${Qh} - ${Math.round(W)} = ${Qh - Math.round(W)}$ J.`,
+          `Answer: $\\eta ${eqv(eta)}$, $\\ W ${Number.isInteger(W) ? "=" : "\\approx"} ${Math.round(W)}$ J, $\\ Q_c ${Number.isInteger(W) ? "=" : "\\approx"} ${Qh - Math.round(W)}$ J`] };
+      }
+      const [Tc, Th] = pick([[270, 300], [250, 300], [280, 320], [240, 300], [260, 300]]);
+      const K = Tc / (Th - Tc), Qc = pick([1, 2, 3, 6]) * Tc * 10, W = Qc / K;
+      return { prompt: `A Carnot refrigerator keeps its interior at ${Tc} K while the room is at ${Th} K. Find its coefficient of performance and the work it needs in order to extract ${Qc} J of heat from the interior.`, steps: [
+        `$K = \\dfrac{T_c}{T_h - T_c} = \\dfrac{${Tc}}{${Th} - ${Tc}} = \\dfrac{${Tc}}{${Th - Tc}} ${eqv(K)}$.`,
+        `$W = \\dfrac{Q_c}{K} = ${Qc}\\cdot\\dfrac{${Th - Tc}}{${Tc}} = ${r2(W)}$ J.`,
+        `The room receives $Q_h = Q_c + W = ${Qc} + ${r2(W)} = ${r2(Qc + W)}$ J.`,
+        `Answer: $K ${eqv(K)}$, $\\ W = ${r2(W)}$ J`] };
+    } },
+    tentropy: { lesson: "th-01", name: "Entropy change of an ideal gas", make() {
+      const n = pick([1, 2, 3]), b = pick([2, 3]), kind = pick(["iso", "V", "P", "free"]), mono = Math.random() < 0.5;
+      const Cv = mono ? 1.5 : 2.5, gas = mono ? "monatomic" : "diatomic";
+      let prompt, steps, dS;
+      if (kind === "iso" || kind === "free") {
+        dS = n * RG * LN[b];
+        prompt = kind === "iso"
+          ? `${n} mol of an ideal gas expands isothermally and reversibly to ${b === 2 ? "twice" : "three times"} its initial volume. Find the change in the entropy of the gas.`
+          : `${n} mol of an ideal gas, held in one part of an insulated container, expands freely into the evacuated remainder, so that its volume becomes ${b === 2 ? "twice" : "three times"} its initial value. Find the change in the entropy of the gas.`;
+        steps = [kind === "iso" ? `At constant $T$ only the volume term remains: $\\Delta S = nR\\ln\\dfrac{V_2}{V_1}$.`
+            : `In a free expansion $Q = W = 0$, so $\\Delta U = 0$ and $T$ is unchanged. Entropy is a state function, so use a reversible isothermal path between the same states: $\\Delta S = nR\\ln\\dfrac{V_2}{V_1}$.`,
+          `$\\Delta S = ${n}\\cdot8.314\\cdot${LN[b]} \\approx ${r2(dS)}$ J/K.`];
+      } else {
+        const C = kind === "V" ? Cv : Cv + 1, T1 = pick([200, 250, 300]);
+        dS = n * C * RG * LN[b];
+        prompt = `${n} mol of a ${gas} ideal gas is heated at constant ${kind === "V" ? "volume" : "pressure"} from ${T1} K to ${b * T1} K. Find the change in its entropy.`;
+        steps = [`At constant ${kind === "V" ? "volume" : "pressure"} the molar heat capacity is $C_${kind} = ${kind === "V" ? (mono ? "\\tfrac32R" : "\\tfrac52R") : (mono ? "\\tfrac52R" : "\\tfrac72R")}$, so $\\Delta S = nC_${kind}\\ln\\dfrac{T_2}{T_1}$.`,
+          `$\\dfrac{T_2}{T_1} = \\dfrac{${b * T1}}{${T1}} = ${b}$.`,
+          `$\\Delta S = ${n}\\cdot${C}\\cdot8.314\\cdot${LN[b]} \\approx ${r2(dS)}$ J/K.`];
+      }
+      steps.push(`Answer: $\\Delta S \\approx ${r2(dS)}$ J/K`);
+      return { prompt: `${prompt} (Take $R = 8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}$, $\\ln2 = 0.693$ and $\\ln3 = 1.099$.)`, steps };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

@@ -1,0 +1,38 @@
+# Question bank: Module 3, Electromagnetic Theory (from the Upkar solved papers)
+
+Format and status marks as in `math-methods.md`:
+- ✅ read from the page image, solved, and checked against the book's answer.
+- 🔎 found by text search, not read yet.
+
+"Book page" is the PDF page of the Upkar book (L/R = column). "Lesson" is the planned Module 3 lesson (`em-NN`).
+
+| Paper | Part | Q | Lesson | Sub-topic | Diff. | Answer | Status | Book page | Used in |
+|---|---|---|---|---|---|---|---|---|---|
+| 2011 | B | 29 | 01 | Laplace's equation: find $f(x)$ in $V = 4e^{2x} + f(x) - 3y^2$ with $E_x(0) = V(0) = 0$ | 🟡 | D ($3x^2 - 4e^{2x}$) | ✅ | 9R | 01 step 16 |
+| Dec 2012 | B | 29 | 01 | Superposition: two charges $Q$ at $90°$ and $q$ opposite, zero field at the centre | 🟢 | A ($q/\sqrt2$) | ✅ | 40R | 01 step 16 |
+| Dec 2012 | B | 30 | 01 | Gauss's law: shell $a < r < b$ with $\rho = k/r^2$ | 🟡 | C | ✅ | 40R | 01 step 16 |
+| Dec 2014 | B | 30 | 01 | Electrostatic lines of force / Gauss's law | 🟢 | B | 🔎 | 117L | |
+| Dec 2012 | B | 32 | 02 | Four charges on a square: potential far away ∝ $1/R^3$ (quadrupole) | 🟢 | — | 🔎 | 41L | |
+| Dec 2012 | B | 33 | 02 | Charge above a grounded conducting plane: image force balances gravity | 🟢 | — | 🔎 | 41L | |
+| Dec 2013 | C | 57 | 02 | Potential $V(r, \theta)$ in a region: find the charge density | 🟡 | B | 🔎 | 77R | |
+| Dec 2013 | C | 59 | 02 | Point charge placed symmetrically near conductors (images) | 🟡 | — | 🔎 | 77R | |
+| Dec 2013 | C | 60 | 02 | Charges $q, -q/2, q, -q/2$ and $-q$ at the centre: $V(2r)/V(r)$ far away | 🟡 | — | 🔎 | 78L | |
+| June 2014 | B | — | 02 | Potential in spherical polars: identify the charge distribution | 🟡 | — | 🔎 | 91R | |
+| Dec 2012 | C | — | 03 | Infinite solenoid: vector potential at distance $R$ | 🟡 | — | 🔎 | 43R | |
+| June 2014 | C | 73 | 03 | Thin infinite solenoid: which vector potential is correct | 🟡 | — | 🔎 | 95L | |
+| June 2013 | B | — | 03 | Components of a vector potential: find $\vec B$ | 🟢 | — | 🔎 | 60R | |
+| June 2014 | B | 42 | 04 | EM wave at an interface between two dielectrics | 🟡 | — | 🔎 | 91L | |
+| Dec 2012 | C | — | 05 | Poynting vector of given fields | 🟡 | — | 🔎 | 44L | |
+| June 2013 | B | — | 05 | Poynting vector outside a current-carrying wire | 🟡 | — | 🔎 | 59R | |
+| Dec 2013 | B | — | 05/08 | Gauge transformation that leaves the fields unchanged | 🟢 | — | 🔎 | 74L | |
+| 2011 | B | 28 | 06 | Circularly polarised light through a 45° prism: transmitted intensity | 🟡 | — | 🔎 | 9R | |
+| 2012 | B | — | 06 | EM wave incident on water: reflected wave polarised (Brewster) | 🟢 | — | 🔎 | 25L | |
+| Dec 2012 | B | 31 | 06 | Interference of two perpendicular coherent fields: total intensity | 🟢 | — | 🔎 | 40R | |
+| June 2014 | C | 70 | 06 | Reflection from a dielectric–metal interface ($n(1 + i\rho)$): phase change | 🔴 | — | 🔎 | 94R | |
+| Dec 2014 | B | 46 | 06 | Plane wave at normal incidence: reflected to incident intensity | 🟢 | — | 🔎 | 119L | |
+| 2011 | C | — | 07 | Rectangular waveguide $a \times b$: cut-off and modes | 🟡 | — | 🔎 | 13L/13R | |
+| 2011 | B | 30 | 08 | Uniform $\vec E_0$, $\vec B_0$: gauge with $\phi$ and $\vec A$ | 🟢 | — | 🔎 | 9R | |
+| Dec 2014 | B | 47 | 08 | Scalar and vector potentials $\phi(x, t)$, $\vec A(x, t)$: the fields | 🟡 | — | 🔎 | 119R | |
+| Dec 2014 | C | — | 08 | Accelerated charge emits intensity $I$: Larmor scaling | 🟢 | — | 🔎 | 119R | |
+| June 2013 | C | — | 08 | Rotating dipole in the $xy$-plane: total power radiated | 🟡 | — | 🔎 | 61L | |
+| 2012 | C | 57 | 09 | Invariants of the electromagnetic field | 🟡 | B | 🔎 | 33L | |

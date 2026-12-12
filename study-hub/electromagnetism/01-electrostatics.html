@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Electrostatics · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Electrostatics: Gauss's law, potential &amp; energy</h1>
+  <p class="meta">Module 3 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Faraday's cage</h2>
+    <p>In 1836, Michael Faraday built a room lined with metal foil and charged its outside with a powerful electrostatic generator. Sparks jumped from the outer walls.</p>
+    <p>He then went inside with his most sensitive electroscope. It showed no field at all.</p>
+    <p>The explanation takes one law and a little symmetry: the charge on a conductor spreads over its outer surface, and the field it produces inside the hollow cancels exactly. The same principle protects you inside a car struck by lightning.</p>
+    <div class="idea">All of electrostatics follows from Coulomb's law. Two tools make it usable: <b>Gauss's law</b>, which gives the field of symmetric charge distributions in one line, and the <b>potential</b> $V$, a single scalar function from which the field follows by differentiation.</div>
+    <p>This lesson opens Module 3. CSIR sets at least one question on electrostatic fields or potentials in almost every paper.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions. Throughout this module, $k = \dfrac{1}{4\pi\varepsilon_0} = 9\times10^9\ \text{N m}^2\,\text{C}^{-2}$ and $\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2\,\text{N}^{-1}\text{m}^{-2}$.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) Find the divergence of the vector field $\vec r = (x, y, z)$. <br>
+      (2) Write down the surface area of a sphere of radius $r$ and the curved surface area of a cylinder of radius $s$ and length $L$. <br>
+      (3) Evaluate $\displaystyle\int_R^\infty \frac{dr}{r^2}$. <br>
+      (4) Find the gradient of the function $f = x^2y + z$. <br>
+      (5) State the divergence theorem.
+      <div class="walk">
+        <div class="ln">(1) $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 1 + 1 + 1 = 3$.</div>
+        <div class="ln">(2) The sphere has area $4\pi r^2$. The curved surface of the cylinder has area $2\pi sL$.</div>
+        <div class="ln">(3) $\displaystyle\int_R^\infty \frac{dr}{r^2} = \left[-\frac1r\right]_R^\infty = 0 - \left(-\frac1R\right) = \frac1R$.</div>
+        <div class="ln">(4) $\nabla f = (2xy,\ x^2,\ 1)$.</div>
+        <div class="ln">(5) $\displaystyle\oint_S \vec A\cdot d\vec a = \int_V (\nabla\cdot\vec A)\,d\tau$: the outward flux through a closed surface equals the volume integral of the divergence inside it.</div>
+      </div>
+    </div>
+    <div class="remember">The constants of electrostatics: $k = \dfrac{1}{4\pi\varepsilon_0} = 9\times10^9\ \text{N m}^2\,\text{C}^{-2}$ and $\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2\,\text{N}^{-1}\text{m}^{-2}$. The divergence theorem converts a closed-surface flux into a volume integral of $\nabla\cdot\vec A$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Coulomb's law & superposition">
+    <h2>Step 3 · Coulomb's law and superposition</h2>
+    <div class="idea">The force on a charge $Q$ due to a charge $q$ at distance $r$ is $$\vec F = \frac{kqQ}{r^2}\,\hat r,$$ directed along the line joining them, repulsive for like charges. The <b>electric field</b> is the force per unit test charge, $\vec E = \vec F/Q = \dfrac{kq}{r^2}\hat r$. The field of several charges is the vector sum of their separate fields (superposition).</div>
+    <div class="example"><span class="tagline">Worked example: a charge of $+1\ \mu$C at $x = 0$ and a charge of $+4\ \mu$C at $x = 3$ m. Find the point between them where the field is zero.</span>
+      <div class="walk">
+        <div class="ln">Between two like charges the two fields point in opposite directions, so a zero is possible there. Let the point be at distance $x$ from the first charge.</div>
+        <div class="ln">The magnitudes must be equal: $\dfrac{k\cdot1}{x^2} = \dfrac{k\cdot4}{(3 - x)^2}$.</div>
+        <div class="ln">Take square roots: $\dfrac{3 - x}{x} = \sqrt4 = 2$, so $3 - x = 2x$.</div>
+        <div class="ln">$3x = 3$, so $x = 1$ m. The zero lies nearer the smaller charge, as it must.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge of $+9\ \mu$C is fixed at $x = 0$ and a charge of $+4\ \mu$C is fixed at $x = 5$ cm. Find the position on the line between them at which the electric field is zero.
+      <div class="walk">
+        <div class="ln">Equal magnitudes: $\dfrac{9}{x^2} = \dfrac{4}{(5 - x)^2}$, with $x$ in cm.</div>
+        <div class="ln">Square roots: $\dfrac{5 - x}{x} = \dfrac{2}{3}$, so $3(5 - x) = 2x$.</div>
+        <div class="ln">$15 = 5x$, so $x = 3$ cm from the $+9\ \mu$C charge.</div>
+      </div>
+    </div>
+    <div class="remember">Coulomb's law: $\vec E = \dfrac{kq}{r^2}\hat r$ for a point charge, and fields of several charges add as vectors. Between two like charges the field vanishes at a point nearer the smaller charge, where $\dfrac{q_1}{x^2} = \dfrac{q_2}{(d - x)^2}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Continuous charge: the ring">
+    <h2>Step 4 · A continuous charge: the field on the axis of a ring</h2>
+    <div class="idea">For a continuous distribution, split it into small pieces $dq$, write the field of each piece, and integrate. Symmetry often cancels some components before you integrate. For a ring of radius $R$ carrying charge $Q$, at a height $z$ on its axis: $$E_z = \frac{kQz}{(z^2 + R^2)^{3/2}}.$$</div>
+    <div class="example"><span class="tagline">Worked example: derive the formula, then evaluate it for $Q = 10$ nC, $R = 3$ cm and $z = 4$ cm</span>
+      <div class="walk">
+        <div class="ln">Every piece $dq$ of the ring is at the same distance $r = \sqrt{z^2 + R^2}$ from the point on the axis.</div>
+        <div class="ln">The components of the field perpendicular to the axis cancel in pairs, for pieces on opposite sides of the ring. Only the axial components survive.</div>
+        <div class="ln">The axial component of each piece is $\dfrac{k\,dq}{r^2}\cos\theta$, with $\cos\theta = \dfrac{z}{r}$.</div>
+        <div class="ln">Adding all pieces: $E_z = \dfrac{kz}{r^3}\displaystyle\int dq = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$.</div>
+        <div class="ln">Numbers: $z^2 + R^2 = 16 + 9 = 25\ \text{cm}^2$, so $(z^2 + R^2)^{3/2} = (0.05\ \text{m})^3 = 1.25\times10^{-4}\ \text{m}^3$.</div>
+        <div class="ln">$kQ = 9\times10^9\cdot10^{-8} = 90$, so $E_z = \dfrac{90\cdot0.04}{1.25\times10^{-4}} = \dfrac{3.6}{1.25\times10^{-4}} = 2.88\times10^4$ N/C.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Using the formula for the field on the axis of a ring of radius $R$ and charge $Q$, (a) show that the field becomes $kQ/z^2$ when $z \gg R$, and (b) find the height $z$ at which the field is greatest.
+      <div class="hint">For (b), set $\dfrac{dE_z}{dz} = 0$ and use the product rule on $z\,(z^2 + R^2)^{-3/2}$.</div>
+      <div class="walk">
+        <div class="ln">(a) For $z \gg R$, $z^2 + R^2 \approx z^2$, so $E_z \approx \dfrac{kQz}{z^3} = \dfrac{kQ}{z^2}$: from far away the ring looks like a point charge.</div>
+        <div class="ln">(b) $\dfrac{dE_z}{dz} = kQ\left[(z^2 + R^2)^{-3/2} - 3z^2(z^2 + R^2)^{-5/2}\right]$.</div>
+        <div class="ln">Setting the bracket to zero and multiplying by $(z^2 + R^2)^{5/2}$: $z^2 + R^2 - 3z^2 = 0$.</div>
+        <div class="ln">So $2z^2 = R^2$ and $z = \dfrac{R}{\sqrt2}$.</div>
+      </div>
+    </div>
+    <div class="remember">On the axis of a ring of charge $Q$ and radius $R$: $E_z = \dfrac{kQz}{(z^2 + R^2)^{3/2}}$. It is zero at the centre, largest at $z = R/\sqrt2$, and tends to $kQ/z^2$ far away.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Flux and Gauss's law">
+    <h2>Step 5 · Flux and Gauss's law</h2>
+    <div class="idea">The <b>flux</b> of $\vec E$ through a surface is $\Phi = \displaystyle\int \vec E\cdot d\vec a$, a measure of how many field lines cross it. <b>Gauss's law</b> states that the flux out of any closed surface depends only on the charge enclosed: $$\oint \vec E\cdot d\vec a = \frac{Q_{\text{enc}}}{\varepsilon_0}.$$ Charges outside the surface contribute zero net flux, because every field line that enters also leaves.</div>
+    <div class="example"><span class="tagline">Worked example: a point charge $q$ sits at the centre of a cube. Find the flux through one face.</span>
+      <div class="walk">
+        <div class="ln">The total flux out of the cube is $\dfrac{q}{\varepsilon_0}$, by Gauss's law.</div>
+        <div class="ln">The six faces are identical and equally placed with respect to the charge, so each carries the same share.</div>
+        <div class="ln">The flux through one face is $\dfrac{q}{6\varepsilon_0}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A point charge $q$ is placed at one corner of a cube. Find the total flux of the electric field through the cube.
+      <div class="hint">Imagine eight identical cubes placed around the corner, so that the charge sits at the centre of a cube of twice the side.</div>
+      <div class="walk">
+        <div class="ln">Eight cubes meeting at the corner form a large cube with the charge at its centre.</div>
+        <div class="ln">The flux out of the large cube is $\dfrac{q}{\varepsilon_0}$, shared equally by the eight small cubes.</div>
+        <div class="ln">The flux through one small cube is $\dfrac{q}{8\varepsilon_0}$. (The three faces that touch the charge carry no flux, because the field lies along them.)</div>
+      </div>
+    </div>
+    <div class="remember">Gauss's law: $\displaystyle\oint\vec E\cdot d\vec a = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$. A charge at the centre of a cube sends $\dfrac{q}{6\varepsilon_0}$ through each face; a charge at a corner sends $\dfrac{q}{8\varepsilon_0}$ through the cube.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Gauss's law: spheres">
+    <h2>Step 6 · Gauss's law with spherical symmetry</h2>
+    <div class="idea">When the charge density depends only on $r$, the field is radial and has the same magnitude everywhere on a sphere of radius $r$. Gauss's law then gives $E\cdot4\pi r^2 = Q_{\text{enc}}(r)/\varepsilon_0$, that is, $$E(r) = \frac{kQ_{\text{enc}}(r)}{r^2}.$$ For a uniformly charged ball of radius $R$: $E = \dfrac{kQr}{R^3}$ inside and $E = \dfrac{kQ}{r^2}$ outside.</div>
+    <div class="example"><span class="tagline">Worked example: a ball of radius 10 cm carries a charge of $2\ \mu$C spread uniformly through its volume. Find the field at 5 cm, at 10 cm and at 20 cm from the centre.</span>
+      <div class="walk">
+        <div class="ln">Inside, the enclosed charge is the fraction $\dfrac{r^3}{R^3}$ of $Q$, so $E = \dfrac{kQ}{r^2}\cdot\dfrac{r^3}{R^3} = \dfrac{kQr}{R^3}$.</div>
+        <div class="ln">$kQ = 9\times10^9\cdot2\times10^{-6} = 1.8\times10^4\ \text{N m}^2/\text{C}$.</div>
+        <div class="ln">At 5 cm: $E = \dfrac{1.8\times10^4\cdot0.05}{(0.1)^3} = \dfrac{900}{10^{-3}} = 9\times10^5$ N/C.</div>
+        <div class="ln">At the surface, 10 cm: $E = \dfrac{1.8\times10^4}{0.01} = 1.8\times10^6$ N/C, the largest value.</div>
+        <div class="ln">At 20 cm: $E = \dfrac{1.8\times10^4}{0.04} = 4.5\times10^5$ N/C.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A ball of radius $R$ carries a charge density $\rho = \alpha r$, where $\alpha$ is a positive constant. Find the electric field inside the ball.
+      <div class="walk">
+        <div class="ln">Enclosed charge: $Q_{\text{enc}} = \displaystyle\int_0^r \alpha r'\cdot4\pi r'^2\,dr' = 4\pi\alpha\frac{r^4}{4} = \pi\alpha r^4$.</div>
+        <div class="ln">Gauss's law: $E\cdot4\pi r^2 = \dfrac{\pi\alpha r^4}{\varepsilon_0}$.</div>
+        <div class="ln">$E = \dfrac{\alpha r^2}{4\varepsilon_0}$, directed radially outwards.</div>
+      </div>
+    </div>
+    <div class="remember">With spherical symmetry, $E(r) = \dfrac{kQ_{\text{enc}}(r)}{r^2}$. A uniform ball gives $E = \dfrac{kQr}{R^3}$ inside (rising linearly) and $\dfrac{kQ}{r^2}$ outside; the field is largest at the surface.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Gauss's law: lines & planes">
+    <h2>Step 7 · Gauss's law with cylindrical and planar symmetry</h2>
+    <div class="idea">For an infinite line charge $\lambda$, use a coaxial cylinder of radius $s$ and length $L$: $E\cdot2\pi sL = \lambda L/\varepsilon_0$, so $$E = \frac{\lambda}{2\pi\varepsilon_0 s} = \frac{2k\lambda}{s}.$$ For an infinite plane with surface charge $\sigma$, use a pillbox: $E = \dfrac{\sigma}{2\varepsilon_0}$ on each side, independent of distance. Between two parallel plates carrying $+\sigma$ and $-\sigma$, the fields add to $\sigma/\varepsilon_0$, and outside they cancel.</div>
+    <div class="example"><span class="tagline">Worked example: a long straight wire carries $2\ \mu$C per metre. Find the field 30 cm from it.</span>
+      <div class="walk">
+        <div class="ln">$E = \dfrac{2k\lambda}{s} = \dfrac{2\cdot9\times10^9\cdot2\times10^{-6}}{0.3}$.</div>
+        <div class="ln">The numerator is $3.6\times10^4$, so $E = \dfrac{3.6\times10^4}{0.3} = 1.2\times10^5$ N/C, directed away from the wire.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A very long cylinder of radius $R$ carries a uniform volume charge density $\rho$. Find the field at a distance $s$ from its axis, (a) inside and (b) outside the cylinder.
+      <div class="walk">
+        <div class="ln">(a) For $s \lt R$, a Gaussian cylinder of length $L$ encloses $\rho\pi s^2L$, so $E\cdot2\pi sL = \dfrac{\rho\pi s^2L}{\varepsilon_0}$ and $E = \dfrac{\rho s}{2\varepsilon_0}$.</div>
+        <div class="ln">(b) For $s \gt R$, it encloses $\rho\pi R^2L$, so $E = \dfrac{\rho R^2}{2\varepsilon_0 s}$, which is the field of a line charge $\lambda = \rho\pi R^2$.</div>
+      </div>
+    </div>
+    <div class="remember">Infinite line: $E = \dfrac{\lambda}{2\pi\varepsilon_0 s}$. Infinite plane: $E = \dfrac{\sigma}{2\varepsilon_0}$ on each side. Parallel plates with $\pm\sigma$: $\dfrac{\sigma}{\varepsilon_0}$ between them and zero outside.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Divergence and curl of E">
+    <h2>Step 8 · Gauss's law in differential form, and the curl of $\vec E$</h2>
+    <div class="idea">Applying the divergence theorem to Gauss's law gives the local form $$\nabla\cdot\vec E = \frac{\rho}{\varepsilon_0}.$$ An electrostatic field is also irrotational: $$\nabla\times\vec E = 0.$$ So a given field can be electrostatic only if its curl vanishes, and its divergence tells you the charge density that produces it.</div>
+    <div class="example"><span class="tagline">Worked example: the field in some region is $\vec E = Ar^2\,\hat r$, with $A$ constant. Find the charge density.</span>
+      <div class="walk">
+        <div class="ln">For a radial field, $\nabla\cdot\vec E = \dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2E_r\right)$.</div>
+        <div class="ln">$r^2E_r = Ar^4$, so $\dfrac{d}{dr}(Ar^4) = 4Ar^3$.</div>
+        <div class="ln">$\nabla\cdot\vec E = \dfrac{4Ar^3}{r^2} = 4Ar$, so $\rho = \varepsilon_0\nabla\cdot\vec E = 4\varepsilon_0Ar$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of the following can be an electrostatic field? For each one that can, find the charge density. ($c$ is a constant.) <br>
+      (a) $\vec E = c\,(x, y, 0)$ &nbsp; (b) $\vec E = c\,(-y, x, 0)$ &nbsp; (c) $\vec E = c\,(y, x, 0)$
+      <div class="walk">
+        <div class="ln">The only non-zero component of the curl here is $(\nabla\times\vec E)_z = \dfrac{\partial E_y}{\partial x} - \dfrac{\partial E_x}{\partial y}$.</div>
+        <div class="ln">(a) Curl: $0 - 0 = 0$, so it is electrostatic. Divergence: $c + c = 2c$, so $\rho = 2\varepsilon_0c$.</div>
+        <div class="ln">(b) Curl: $c - (-c) = 2c \ne 0$, so it cannot be electrostatic.</div>
+        <div class="ln">(c) Curl: $c - c = 0$, so it is electrostatic. Divergence: $0 + 0 = 0$, so $\rho = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">Electrostatics in differential form: $\nabla\cdot\vec E = \rho/\varepsilon_0$ and $\nabla\times\vec E = 0$. Check the curl first: a field with non-zero curl cannot be electrostatic.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="The potential">
+    <h2>Step 9 · The electric potential</h2>
+    <div class="idea">Because $\nabla\times\vec E = 0$, the field can be written as the gradient of a scalar: $$\vec E = -\nabla V,\qquad V(\vec r) = -\int_{\mathcal O}^{\vec r}\vec E\cdot d\vec l,$$ with the reference point $\mathcal O$ usually at infinity. A point charge has $V = \dfrac{kq}{r}$, and potentials of several charges simply add, as numbers rather than vectors.</div>
+    <div class="example"><span class="tagline">Worked example: (a) the potential midway between $+3\ \mu$C and $-1\ \mu$C placed 20 cm apart; (b) the field from $V = 3x^2y - z$ at the point $(1, 1, 1)$</span>
+      <div class="walk">
+        <div class="ln">(a) Each charge is 0.1 m from the midpoint, so $V = \dfrac{k(3 - 1)\times10^{-6}}{0.1} = \dfrac{9\times10^9\cdot2\times10^{-6}}{0.1}$.</div>
+        <div class="ln">$V = \dfrac{1.8\times10^4}{0.1} = 1.8\times10^5$ V.</div>
+        <div class="ln">(b) $\nabla V = (6xy,\ 3x^2,\ -1)$. At $(1, 1, 1)$ this is $(6, 3, -1)$.</div>
+        <div class="ln">$\vec E = -\nabla V = (-6,\ -3,\ 1)$ in the units of $V$ per unit length.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Four charges of $+1\ \mu$C each are placed at the corners of a square of side 20 cm. Find (a) the potential at the centre of the square and (b) the electric field there.
+      <div class="walk">
+        <div class="ln">(a) Each corner is at distance $\dfrac{0.2}{\sqrt2} = 0.1\sqrt2 \approx 0.1414$ m from the centre.</div>
+        <div class="ln">$V = 4\cdot\dfrac{9\times10^9\cdot10^{-6}}{0.1414} = \dfrac{3.6\times10^4}{0.1414} \approx 2.55\times10^5$ V.</div>
+        <div class="ln">(b) The fields of opposite corners cancel in pairs, so $\vec E = 0$ at the centre, even though $V$ is not zero there.</div>
+      </div>
+    </div>
+    <div class="remember">$\vec E = -\nabla V$ and $V = -\int\vec E\cdot d\vec l$. A point charge has $V = kq/r$; potentials add as scalars. A zero field at a point does not imply a zero potential there, and the converse also fails.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Potential of a charged sphere">
+    <h2>Step 10 · The potential of a uniformly charged ball</h2>
+    <div class="idea">To find $V$ from $\vec E$, integrate inwards from infinity, piece by piece. For a uniformly charged ball of radius $R$: $$V = \frac{kQ}{r}\ \ (r \ge R),\qquad V = \frac{kQ\,(3R^2 - r^2)}{2R^3}\ \ (r \le R).$$ At the centre $V = \dfrac{3kQ}{2R}$, which is 1.5 times the value at the surface. For a thin <b>shell</b>, the field inside is zero, so $V$ stays at $kQ/R$ all the way in.</div>
+    <div class="example"><span class="tagline">Worked example: derive the inside formula</span>
+      <div class="walk">
+        <div class="ln">From infinity to the surface: $-\displaystyle\int_\infty^R\frac{kQ}{r'^2}dr' = \frac{kQ}{R}$.</div>
+        <div class="ln">From the surface to $r$, using the inside field: $-\displaystyle\int_R^r\frac{kQr'}{R^3}dr' = -\frac{kQ}{R^3}\cdot\frac{r^2 - R^2}{2}$.</div>
+        <div class="ln">Adding: $V = \dfrac{kQ}{R} + \dfrac{kQ(R^2 - r^2)}{2R^3} = \dfrac{2kQR^2 + kQR^2 - kQr^2}{2R^3} = \dfrac{kQ(3R^2 - r^2)}{2R^3}$.</div>
+        <div class="ln">At $r = 0$: $V = \dfrac{3kQR^2}{2R^3} = \dfrac{3kQ}{2R}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The ball of step 6 has radius 10 cm and charge $2\ \mu$C, spread uniformly. Find the potential at its surface and at its centre, and the work needed to bring a charge of $+1$ nC from the surface to the centre.
+      <div class="walk">
+        <div class="ln">Surface: $V(R) = \dfrac{kQ}{R} = \dfrac{1.8\times10^4}{0.1} = 1.8\times10^5$ V.</div>
+        <div class="ln">Centre: $V(0) = 1.5\cdot1.8\times10^5 = 2.7\times10^5$ V.</div>
+        <div class="ln">Work: $W = q\,\Delta V = 10^{-9}\cdot(2.7 - 1.8)\times10^5 = 10^{-9}\cdot9\times10^4 = 9\times10^{-5}$ J.</div>
+      </div>
+    </div>
+    <div class="remember">A uniform ball has $V = \dfrac{kQ(3R^2 - r^2)}{2R^3}$ inside, so $V(0) = \dfrac{3kQ}{2R} = 1.5\,V(R)$. A thin shell has $V = kQ/R$ everywhere inside, because the field there is zero.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Poisson & Laplace">
+    <h2>Step 11 · Poisson's and Laplace's equations</h2>
+    <div class="idea">Substituting $\vec E = -\nabla V$ into $\nabla\cdot\vec E = \rho/\varepsilon_0$ gives <b>Poisson's equation</b> $$\nabla^2V = -\frac{\rho}{\varepsilon_0}.$$ Where there is no charge, it becomes <b>Laplace's equation</b>, $\nabla^2V = 0$. A proposed potential is valid in a charge-free region only if its second derivatives add to zero.</div>
+    <div class="example"><span class="tagline">Worked example: the potential $V = 5x^2 - 3y^2 + cz^2$ is to describe a region with no charge. Find $c$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial^2V}{\partial x^2} = 10$, $\dfrac{\partial^2V}{\partial y^2} = -6$ and $\dfrac{\partial^2V}{\partial z^2} = 2c$.</div>
+        <div class="ln">Laplace's equation: $10 - 6 + 2c = 0$, so $c = -2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Inside a uniformly charged ball the potential is $V = \dfrac{kQ(3R^2 - r^2)}{2R^3}$. Use Poisson's equation to recover the charge density. <br>
+      (b) The potential in a region is $V = 2x^2 - y^2 + 3z^2$ volts, with lengths in metres. Find the charge density.
+      <div class="hint">For (a), $\nabla^2(r^2) = 6$, since $r^2 = x^2 + y^2 + z^2$.</div>
+      <div class="walk">
+        <div class="ln">(a) $\nabla^2V = -\dfrac{kQ}{2R^3}\nabla^2(r^2) = -\dfrac{kQ}{2R^3}\cdot6 = -\dfrac{3kQ}{R^3}$.</div>
+        <div class="ln">So $\rho = -\varepsilon_0\nabla^2V = \dfrac{3\varepsilon_0kQ}{R^3} = \dfrac{3Q}{4\pi R^3}$, which is $Q$ divided by the volume of the ball ✓.</div>
+        <div class="ln">(b) $\nabla^2V = 4 - 2 + 6 = 8\ \text{V/m}^2$, so $\rho = -8\varepsilon_0 = -8\cdot8.85\times10^{-12} \approx -7.1\times10^{-11}\ \text{C/m}^3$.</div>
+      </div>
+    </div>
+    <div class="remember">Poisson's equation $\nabla^2V = -\rho/\varepsilon_0$; in a charge-free region, Laplace's equation $\nabla^2V = 0$. To test a potential, add its three second derivatives.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Energy of point charges">
+    <h2>Step 12 · The energy of a set of point charges</h2>
+    <div class="idea">The work needed to assemble a set of point charges, bringing each one in from infinity, is the sum over all <b>pairs</b>: $$W = k\sum_{\text{pairs}}\frac{q_iq_j}{r_{ij}} = \frac12\sum_i q_iV_i,$$ where $V_i$ is the potential at charge $i$ due to all the others. The factor $\tfrac12$ in the second form stops each pair from being counted twice.</div>
+    <div class="example"><span class="tagline">Worked example: three charges of $1\ \mu$C each sit at the corners of an equilateral triangle of side 10 cm. Find the work needed to assemble them.</span>
+      <div class="walk">
+        <div class="ln">There are three pairs, each at a separation of 0.1 m.</div>
+        <div class="ln">Each pair contributes $\dfrac{kq^2}{a} = \dfrac{9\times10^9\cdot10^{-12}}{0.1} = \dfrac{9\times10^{-3}}{0.1} = 0.09$ J.</div>
+        <div class="ln">Total: $W = 3\cdot0.09 = 0.27$ J.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Four equal charges $q$ are placed at the corners of a square of side $a$. Find the work needed to assemble them, as a multiple of $kq^2/a$.
+      <div class="walk">
+        <div class="ln">Four charges form $\binom42 = 6$ pairs: four along the sides, at separation $a$, and two along the diagonals, at separation $a\sqrt2$.</div>
+        <div class="ln">$W = \dfrac{kq^2}{a}\left(4 + \dfrac{2}{\sqrt2}\right) = \dfrac{kq^2}{a}\left(4 + \sqrt2\right) \approx 5.41\,\dfrac{kq^2}{a}$.</div>
+      </div>
+    </div>
+    <div class="remember">The energy of point charges is a sum over pairs, $W = k\sum q_iq_j/r_{ij}$, or equivalently $\tfrac12\sum q_iV_i$. Count the pairs: $n$ charges form $n(n - 1)/2$ of them.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Energy stored in the field">
+    <h2>Step 13 · The energy stored in the field</h2>
+    <div class="idea">For a continuous distribution, the energy can be written as an integral over all space of the field itself: $$W = \frac{\varepsilon_0}{2}\int E^2\,d\tau,$$ so the field stores energy with density $u = \tfrac12\varepsilon_0E^2$. A thin spherical shell of charge $Q$ and radius $R$ stores $\dfrac{kQ^2}{2R}$; a uniformly charged ball stores $\dfrac{3kQ^2}{5R}$.</div>
+    <div class="example"><span class="tagline">Worked example: the energy of a thin spherical shell</span>
+      <div class="walk">
+        <div class="ln">The field is zero inside and $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$ outside, so only $r \gt R$ contributes.</div>
+        <div class="ln">$u\cdot4\pi r^2\,dr = \dfrac{\varepsilon_0}{2}\cdot\dfrac{Q^2}{16\pi^2\varepsilon_0^2r^4}\cdot4\pi r^2\,dr = \dfrac{Q^2}{8\pi\varepsilon_0}\dfrac{dr}{r^2}$.</div>
+        <div class="ln">$W = \dfrac{Q^2}{8\pi\varepsilon_0}\displaystyle\int_R^\infty\frac{dr}{r^2} = \frac{Q^2}{8\pi\varepsilon_0R} = \frac{kQ^2}{2R}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that a ball of radius $R$ carrying charge $Q$ uniformly through its volume stores the energy $\dfrac{3kQ^2}{5R}$.
+      <div class="hint">The outside contributes the same as for the shell. For the inside, use $E = \dfrac{kQr}{R^3}$.</div>
+      <div class="walk">
+        <div class="ln">Outside: as for the shell, $\dfrac{kQ^2}{2R}$.</div>
+        <div class="ln">Inside: $\dfrac{\varepsilon_0}{2}\displaystyle\int_0^R\left(\frac{Qr}{4\pi\varepsilon_0R^3}\right)^2 4\pi r^2\,dr = \frac{Q^2}{8\pi\varepsilon_0R^6}\int_0^R r^4\,dr = \frac{Q^2}{8\pi\varepsilon_0R^6}\cdot\frac{R^5}{5} = \frac{kQ^2}{10R}$.</div>
+        <div class="ln">Total: $kQ^2\left(\dfrac12 + \dfrac1{10}\right)\dfrac1R = \dfrac{6}{10}\dfrac{kQ^2}{R} = \dfrac{3kQ^2}{5R}$.</div>
+      </div>
+    </div>
+    <div class="remember">Field energy density $u = \tfrac12\varepsilon_0E^2$. A shell stores $\dfrac{kQ^2}{2R}$ and a uniform ball stores $\dfrac{3kQ^2}{5R}$; the ratio ball : shell is $6 : 5$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Conductors">
+    <h2>Step 14 · Conductors</h2>
+    <div class="idea">In electrostatic equilibrium, a conductor has these properties: <br>• $\vec E = 0$ inside the material, otherwise its free charges would move; <br>• so $\rho = 0$ inside, and any net charge sits on the surface; <br>• the whole conductor is at one potential; <br>• just outside, the field is perpendicular to the surface, with magnitude $E = \sigma/\varepsilon_0$.</div>
+    <div class="example"><span class="tagline">Worked example: a point charge $q$ sits inside a cavity in an uncharged conducting sphere. Find the charges induced on the cavity wall and on the outer surface, and the field outside.</span>
+      <div class="walk">
+        <div class="ln">Take a Gaussian surface inside the metal, surrounding the cavity. The field there is zero, so the enclosed charge is zero.</div>
+        <div class="ln">The enclosed charge is $q$ plus the charge on the cavity wall, so the wall carries $-q$.</div>
+        <div class="ln">The conductor is neutral, so $+q$ appears on the outer surface.</div>
+        <div class="ln">On the outer sphere this charge spreads uniformly, whatever the shape of the cavity or the position of $q$ in it, so outside $E = \dfrac{kq}{r^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A conducting sphere of radius $R$ carries a charge $Q$. Find the surface charge density, and use $E = \sigma/\varepsilon_0$ to find the field just outside its surface. Check the result against Gauss's law.
+      <div class="walk">
+        <div class="ln">The charge spreads uniformly over the surface: $\sigma = \dfrac{Q}{4\pi R^2}$.</div>
+        <div class="ln">$E = \dfrac{\sigma}{\varepsilon_0} = \dfrac{Q}{4\pi\varepsilon_0R^2} = \dfrac{kQ}{R^2}$.</div>
+        <div class="ln">Gauss's law with a sphere just outside gives the same $kQ/R^2$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Inside a conductor in equilibrium, $\vec E = 0$, $\rho = 0$ and $V$ is constant. Charge lives on the surface, and the field just outside is perpendicular, with $E = \sigma/\varepsilon_0$.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Boundary conditions">
+    <h2>Step 15 · Boundary conditions at a charged surface</h2>
+    <div class="idea">Across a surface carrying charge density $\sigma$: <br>• the normal component of $\vec E$ jumps: $E^\perp_{\text{above}} - E^\perp_{\text{below}} = \dfrac{\sigma}{\varepsilon_0}$; <br>• the tangential component is continuous; <br>• the potential is continuous. <br>A Gaussian pillbox gives the first rule; a thin rectangular loop with $\oint\vec E\cdot d\vec l = 0$ gives the second.</div>
+    <div class="example"><span class="tagline">Worked example: check the rules for an infinite plane of charge $\sigma$</span>
+      <div class="walk">
+        <div class="ln">Above the plane, $E^\perp = +\dfrac{\sigma}{2\varepsilon_0}$; below it, $E^\perp = -\dfrac{\sigma}{2\varepsilon_0}$ (pointing away on both sides).</div>
+        <div class="ln">The jump is $\dfrac{\sigma}{2\varepsilon_0} - \left(-\dfrac{\sigma}{2\varepsilon_0}\right) = \dfrac{\sigma}{\varepsilon_0}$ ✓. There is no tangential component on either side ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The plane $z = 0$ carries a surface charge with $\sigma/\varepsilon_0 = 2$ (in field units). Just above the plane, $\vec E = (3,\ 0,\ 5)$. Find $\vec E$ just below the plane.
+      <div class="walk">
+        <div class="ln">The tangential components, $E_x = 3$ and $E_y = 0$, are the same below.</div>
+        <div class="ln">The normal component drops by $\sigma/\varepsilon_0$: $E_z^{\text{below}} = 5 - 2 = 3$.</div>
+        <div class="ln">So $\vec E_{\text{below}} = (3,\ 0,\ 3)$.</div>
+      </div>
+    </div>
+    <div class="remember">At a surface charge $\sigma$: $E^\perp$ jumps by $\sigma/\varepsilon_0$ (from below to above), while $E^\parallel$ and $V$ are continuous.</div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 16 · How the exam asks about this</h2>
+    <div class="idea">CSIR tests this lesson in three ways: superposition with symmetry, Gauss's law for a non-uniform spherical density, and Laplace's equation used to fix an unknown part of a potential. The three questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q29</span>
+      Three point charges lie on a circle of radius $R$. Two of them, each of charge $Q$, subtend an angle of $90°$ at the centre of the circle. The third, of charge $q$, lies on the circle diametrically opposite the midpoint of the arc joining the two charges $Q$. The electric field at the centre of the circle is zero. Find $Q$. <br>
+      (A) $q/\sqrt2$ &nbsp; (B) $\sqrt2\,q$ &nbsp; (C) $2q$ &nbsp; (D) $4q$
+      <div class="hint">Place the third charge on the negative $y$-axis. The two charges $Q$ are then at $45°$ on either side of the positive $y$-axis.</div>
+      <div class="walk">
+        <div class="ln">Each charge produces a field of magnitude $\dfrac{kQ}{R^2}$ (or $\dfrac{kq}{R^2}$) at the centre, pointing away from it.</div>
+        <div class="ln">The two fields from the charges $Q$ make $45°$ with the $y$-axis. Their $x$-components cancel.</div>
+        <div class="ln">Their $y$-components add: $2\cdot\dfrac{kQ}{R^2}\cos45° = \sqrt2\,\dfrac{kQ}{R^2}$, pointing towards $q$.</div>
+        <div class="ln">The field of $q$ is $\dfrac{kq}{R^2}$, pointing towards the charges $Q$.</div>
+        <div class="ln">For a zero total: $\sqrt2\,Q = q$, so $Q = \dfrac{q}{\sqrt2}$. The answer is <b>(A)</b> (book: A ✓).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q30</span>
+      A thick spherical shell has inner radius $a$ and outer radius $b$. Its volume charge density is $\rho(r) = \alpha/r^2$ for $a \lt r \lt b$, where $\alpha$ is a constant, and zero elsewhere. Find the magnitude of the electric field at a distance $r \gt a$ from the centre. <br>
+      (A) $\dfrac{\alpha(b - a)}{\varepsilon_0r^2}$ for all $r \gt a$ <br>
+      (B) $\dfrac{\alpha(b - a)}{\varepsilon_0r^2}$ for $a \lt r \lt b$ and $\dfrac{\alpha b}{\varepsilon_0r^2}$ for $r \gt b$ <br>
+      (C) $\dfrac{\alpha(r - a)}{\varepsilon_0r^2}$ for $a \lt r \lt b$ and $\dfrac{\alpha(b - a)}{\varepsilon_0r^2}$ for $r \gt b$ <br>
+      (D) $\dfrac{\alpha(r - a)}{\varepsilon_0a^2}$ for $a \lt r \lt b$ and $\dfrac{\alpha(b - a)}{\varepsilon_0a^2}$ for $r \gt b$
+      <div class="walk">
+        <div class="ln">Enclosed charge for $a \lt r \lt b$: $Q_{\text{enc}} = \displaystyle\int_a^r\frac{\alpha}{r'^2}\,4\pi r'^2\,dr' = 4\pi\alpha(r - a)$. The $r'^2$ cancels, which is why this density was chosen.</div>
+        <div class="ln">Gauss's law: $E\cdot4\pi r^2 = \dfrac{4\pi\alpha(r - a)}{\varepsilon_0}$, so $E = \dfrac{\alpha(r - a)}{\varepsilon_0r^2}$.</div>
+        <div class="ln">For $r \gt b$ the enclosed charge stops growing at $4\pi\alpha(b - a)$, so $E = \dfrac{\alpha(b - a)}{\varepsilon_0r^2}$.</div>
+        <div class="ln">The answer is <b>(C)</b> (book: C ✓). As a check, the two forms agree at $r = b$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part B, Q29</span>
+      In a region of free space with no charge, the electrostatic potential is $V(x, y) = 4e^{2x} + f(x) - 3y^2$. The $x$-component of the electric field and the potential are both zero at the origin. Find $f(x)$. <br>
+      (A) $3x^2 - 4e^{2x} + 8x$ &nbsp; (B) $3x^2 - 4e^{2x} + 16x$ &nbsp; (C) $4e^{2x} - 8$ &nbsp; (D) $3x^2 - 4e^{2x}$
+      <div class="walk">
+        <div class="ln">No charge, so Laplace's equation holds: $\dfrac{\partial^2V}{\partial x^2} + \dfrac{\partial^2V}{\partial y^2} = 16e^{2x} + f''(x) - 6 = 0$.</div>
+        <div class="ln">So $f''(x) = 6 - 16e^{2x}$, and integrating once: $f'(x) = 6x - 8e^{2x} + c_1$.</div>
+        <div class="ln">$E_x = -\dfrac{\partial V}{\partial x} = -\left(8e^{2x} + f'(x)\right) = -(6x + c_1)$. Setting $E_x(0) = 0$ gives $c_1 = 0$.</div>
+        <div class="ln">Integrating again: $f(x) = 3x^2 - 4e^{2x} + c_2$.</div>
+        <div class="ln">$V(0, 0) = 4 + (0 - 4 + c_2) - 0 = c_2 = 0$. So $f(x) = 3x^2 - 4e^{2x}$. The answer is <b>(D)</b> (book: D ✓).</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: use symmetry to cancel components before adding fields; for $\rho \propto 1/r^2$ the enclosed charge grows linearly in $r$; and an unknown term in a potential is fixed by Laplace's equation plus the stated conditions.</div>
+  </section>
+
+  <!-- STEP 17 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 17 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the magnitude of the electric field at a distance of 3 m from a point charge of $1\ \mu$C. <br>
+      (2) A closed surface encloses charges of $+2\ \mu$C and $-5\ \mu$C. Find the electric flux through the surface. <br>
+      (3) Find the potential at a distance of 30 cm from a point charge of 3 nC.
+      <div class="walk">
+        <div class="ln">(1) $E = \dfrac{9\times10^9\cdot10^{-6}}{9} = 1000$ N/C.</div>
+        <div class="ln">(2) $\Phi = \dfrac{-3\times10^{-6}}{8.85\times10^{-12}} \approx -3.39\times10^5\ \text{N m}^2/\text{C}$.</div>
+        <div class="ln">(3) $V = \dfrac{9\times10^9\cdot3\times10^{-9}}{0.3} = \dfrac{27}{0.3} = 90$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) A solid conducting sphere of radius 10 cm carries a charge of $1\ \mu$C. Find the field at 5 cm and at 20 cm from its centre, and the potential at its centre. <br>
+      (5) Two large parallel plates 2 mm apart carry surface charge densities $+\sigma$ and $-\sigma$, with $\sigma = 8.85\times10^{-9}\ \text{C/m}^2$. Find the field between the plates and the potential difference across them. <br>
+      (6) A long straight wire carries $1\ \mu$C per metre. Find the potential difference between points at 1 cm and 10 cm from the wire.
+      <div class="walk">
+        <div class="ln">(4) At 5 cm (inside the metal) $E = 0$. At 20 cm, $E = \dfrac{9\times10^3}{0.04} = 2.25\times10^5$ N/C. The centre is at the potential of the surface, $\dfrac{9\times10^3}{0.1} = 9\times10^4$ V.</div>
+        <div class="ln">(5) $E = \dfrac{\sigma}{\varepsilon_0} = \dfrac{8.85\times10^{-9}}{8.85\times10^{-12}} = 1000$ V/m, and $\Delta V = Ed = 1000\cdot0.002 = 2$ V.</div>
+        <div class="ln">(6) $\Delta V = \displaystyle\int_{0.01}^{0.1}\frac{2k\lambda}{s}ds = 2k\lambda\ln10 = 2\cdot9\times10^3\cdot2.303 \approx 4.1\times10^4$ V, the point nearer the wire being at the higher potential.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) A uniformly charged ball (density $\rho$) contains a spherical cavity whose centre is displaced by the vector $\vec d$ from the centre of the ball. Show that the field inside the cavity is uniform, and find it. <br>
+      (8) Show that the energy of a uniformly charged ball is $\tfrac65$ times that of a thin shell of the same charge and radius, and explain physically why it is larger.
+      <div class="walk">
+        <div class="ln">(7) Treat the cavity as the ball plus a small ball of density $-\rho$. Inside a uniform ball, $\vec E = \dfrac{\rho\vec r}{3\varepsilon_0}$ (from $E = kQr/R^3$ with $Q = \tfrac43\pi R^3\rho$).</div>
+        <div class="ln">So $\vec E = \dfrac{\rho\vec r}{3\varepsilon_0} - \dfrac{\rho(\vec r - \vec d)}{3\varepsilon_0} = \dfrac{\rho\vec d}{3\varepsilon_0}$, the same at every point of the cavity.</div>
+        <div class="ln">(8) $\dfrac{3kQ^2/5R}{kQ^2/2R} = \dfrac{3}{5}\cdot2 = \dfrac65$. The ball also has field energy inside, $kQ^2/10R$, which the shell lacks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 18 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 18 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does Gauss's law give the field of a uniformly charged ball, but not the field of a uniformly charged cube?</li>
+      <li>Why must an electrostatic field have zero curl, and what does this allow us to define?</li>
+      <li>Why is the field zero inside a conductor, and why does the charge move to its surface?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Gauss's law always holds, but it gives only the total flux. For a ball, symmetry makes $E$ the same everywhere on a concentric sphere, so the flux can be divided by $4\pi r^2$. A cube has no surface on which $E$ is constant, so the flux alone does not fix the field.</div>
+        <div class="ln">2. The Coulomb field of a point charge is radial and depends only on $r$, so its line integral around any closed loop is zero, and by superposition so is that of any static distribution. A field with zero curl is the gradient of a scalar, which lets us define the potential $V$ with $\vec E = -\nabla V$.</div>
+        <div class="ln">3. A conductor contains free charges. If there were a field inside, they would move until their own field cancelled it, so in equilibrium $\vec E = 0$. Then $\nabla\cdot\vec E = 0$ gives $\rho = 0$ inside, and any net charge can only sit on the surface.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on the field of a charged ball, the point where the field of two charges vanishes, and the energy of a set of point charges.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.01 complete</h2>
+    <p>You can now find fields with Coulomb's law and Gauss's law, move between $\vec E$ and $V$, use Poisson's and Laplace's equations, compute electrostatic energies, and apply the conductor and boundary rules. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> solve the 2011 Laplace question (step 16) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['em-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

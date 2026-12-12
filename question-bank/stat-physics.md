@@ -1,0 +1,30 @@
+# Question bank: Module 5, Thermodynamics & Statistical Physics (from the Upkar solved papers)
+
+Format and status marks as in `math-methods.md`:
+- ✅ read from the page image, solved, and checked against the book's answer.
+- 🔎 found by text search, not read yet.
+
+"Book page" is the PDF page of the Upkar book (L/R = column). "Lesson" is the planned Module 5 lesson (`th-NN`).
+
+| Paper | Part | Q | Lesson | Sub-topic | Diff. | Answer | Status | Book page | Used in |
+|---|---|---|---|---|---|---|---|---|---|
+| Dec 2012 | B | 39 | 01 | Quasistatic work $\Delta W$ is a perfect differential for an adiabatic process | 🟢 | B | ✅ | 41R–42L | 01 step 15 |
+| Dec 2013 | C | 63 | 01 | Carnot engine between two equal bodies: final temperature $\sqrt{T_1T_2}$ | 🟡 | C | ✅ | 78L | 01 step 15 |
+| Dec 2014 | C | 62 | 01 | Irreversible adiabatic expansion ends hotter than reversible: $T_2' > T_2$ | 🟢 | B | ✅ | 121R–122L | 01 step 15 |
+| 2011 | B | — | 02 | Which quantity is minimised/conserved (Gibbs free energy, entropy …) | 🟢 | — | 🔎 | 10R | |
+| June 2014 | B | — | 02 | Entropy $S(U)$ given: find the Gibbs potential | 🟡 | — | 🔎 | 89L | |
+| June 2014 | B | 29 | 02/07 | Free energy $F$ depending on a parameter | 🟡 | — | 🔎 | 89R | |
+| Dec 2012 | B | 38 | 03 | $S = k_B\ln\Gamma$: $\Gamma$ is a maximum at equilibrium | 🟢 | — | 🔎 | 41R | |
+| 2012 | C | — | 04 | Internal energy and free energy of $N$ particles (partition function given) | 🟡 | — | 🔎 | 26L, 28L | |
+| Dec 2012 | B | 40 | 04 | Three Ising spins $E = -J(S_1S_2 + S_2S_3 + S_3S_1)$: ground energy and degeneracy | 🟢 | — | 🔎 | 42L | |
+| Dec 2012 | C | — | 04 | Partition function of a given system | 🟡 | — | 🔎 | 45L | |
+| Dec 2013 | B | — | 04 | Particles in two non-degenerate levels | 🟢 | — | 🔎 | 74R | |
+| Dec 2013 | C | 61 | 04 | $N$ classical particles in $V = \tfrac12Ar^2$ (3-D): internal energy $3Nk_BT$ | 🟢 | — | 🔎 | 78L | |
+| Dec 2014 | C | 61 | 04 | $N$ spins in a field: minimum $\mu B/k_BT$ for $\langle S_i\rangle \ge \tfrac13$ | 🟡 | C | 🔎 | 121R | |
+| June 2014 | B | — | 04 | Levels with degeneracy: partition function | 🟢 | — | 🔎 | 89L | |
+| 2012 | C | 63 | 06 | Black-body radiation: entropy when $T \to 2T$ (×8) | 🟢 | — | 🔎 | 28R | |
+| June 2014 | B | — | 06 | Black-body energy density $E_T(\lambda)$ | 🟢 | — | 🔎 | 89R | |
+| Dec 2013 | C | — | 07 | First-order transition: discontinuity in Gibbs-energy derivatives | 🟢 | — | 🔎 | 82L | |
+| Dec 2013 | B | — | 08 | Maxwell velocity distribution | 🟢 | — | 🔎 | 75L | |
+| Dec 2013 | C | 62 | 08 | Biased random walk on a square lattice: expected displacement | 🟡 | — | 🔎 | 78L | |
+| Dec 2014 | C | 63 | 08 | Random walk with $p = 2/3$, $q = 1/3$: mean displacement $n/3$ | 🟢 | — | 🔎 | 122L | |
