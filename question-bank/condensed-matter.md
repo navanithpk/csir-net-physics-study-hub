@@ -32,3 +32,8 @@ Format: `year | part | Q# | sub-topic | difficulty | book answer | checked answe
 | Dec 2013 | C | 70 | Phonons: monatomic chain dispersion | 🟢 | C | **C** | $2\omega_0\sin(ka/2)$. ✅ Used in 8.03 step 15 |
 | June 2014 | C | 46 | Free electrons: Fermi-gas pressure | 🟡 | A | **A** | $P \propto n^{5/3}$. ✅ Used in 8.04 step 15 |
 | Dec 2014 | C | 68 | Phonons: low-T heat capacity, cubic vs tetragonal | 🟡 | D | **D** | $T^3$ for both (still 3-D, linear dispersion). ✅ Used in 8.03 step 15 |
+| June 2019 | C | 66 | 01 | Third neighbour in BCC | 🟢 | option 4 | ✅ | paper p. 21 | mock: June 2019 |
+| June 2019 | C | 67 | 06 | Exciton binding energy | 🟢 | option 3 | ✅ | paper p. 21 | mock: June 2019 |
+| June 2019 | C | 68 | 02 | Structure factor of broadened atoms | 🟡 | option 4 | ✅ | paper p. 22 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

@@ -30,5 +30,10 @@ Format and status marks as in `math-methods.md`:
 | Dec 2014 | C | 75 | 07 | Forbidden free-particle processes | 🟡 | D | ✔ | 123R | 07 step 4 |
 | Dec 2013 | C | 73 | 07 | Isospin ratios of decay widths | 🟡 | D | ✔ | 79R | 07 step 6 |
 | June 2012 | C | 75 | 07 | Invariant mass of a photon pair | 🟢 | B | ✔ | 29R | 07 step 10 |
+| June 2019 | C | 73 | 05 | Spin-parity from a two-alpha decay | 🟡 | option 1 | ✅ | paper p. 23 | mock: June 2019 |
+| June 2019 | C | 74 | 08 | Energy dependence of neutrino scattering | 🟡 | option 2 | ✅ | paper p. 23 | mock: June 2019 |
+| June 2019 | C | 75 | 07 | Order of three lifetimes | 🟢 | option 3 | ✅ | paper p. 23 | mock: June 2019 |
 
 > Lesson 9.02 (deuteron, nuclear force): no direct deuteron question was found in the OCR of the solved papers; the 2011 C Q59 pion-proton isospin question belongs to lesson 9.07. The Exam lens uses three original practice questions, labelled as such.
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

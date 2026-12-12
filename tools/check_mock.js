@@ -110,6 +110,15 @@ for (const g of window.MOCK_GEN) {
   if (independent[g.id] && !mism) verified++;
 }
 const count = (sec) => window.MOCK_STATIC.filter((q) => q.sec === sec).length;
+// ---------- official papers ----------
+require(path.join(hub, "assets", "official-2019-06.js"));
+for (const p of window.OFFICIAL_PAPERS) {
+  for (const [sec, [n]] of Object.entries(p.parts)) if (p.qs.filter((q) => q.sec === sec).length !== n) fail(p.id, "part " + sec + " count");
+  for (const q of p.qs) { if (!(q.ans >= 0 && q.ans <= 3)) fail(p.id + " " + q.n, "answer"); checkText(p.id + " " + q.n, q.sol); }
+}
+console.log("official papers checked:", window.OFFICIAL_PAPERS.length, "problems so far:", bad);
+
+
 console.log(`written: A ${count("A")}, B ${count("B")}, C ${count("C")} (+ older A ${old.A.length}, B ${old.B.length + old.C.length}); generators ${window.MOCK_GEN.length}, independently recomputed ${verified}`);
 console.log(bad ? `${bad} problem(s)` : "all ok");
 process.exit(bad ? 1 : 0);

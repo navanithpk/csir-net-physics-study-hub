@@ -41,3 +41,12 @@ Format and status marks as in `math-methods.md`:
 | June 2012 | B | 32 | 03 | Curl of a given vector potential | 🟢 | A | ✔ | 25L | 03 step 11 |
 | Dec 2012 | C | 55 | 08 | Field of a current sheet from its vector potential | 🟡 | D | ✔ | 43R | 08 step 11 |
 | Dec 2012 | C | 56 | 08 | Fall-off of radiation fields | 🟢 | C | ✔ | 44L | 08 step 11 |
+| June 2019 | B | 30 | 03 | Field at the centre of a polygon | 🟡 | option 4 | ✅ | paper p. 11 | mock: June 2019 |
+| June 2019 | B | 31 | 10 | Fringe spacing of two plane waves | 🟢 | option 4 | ✅ | paper p. 11 | mock: June 2019 |
+| June 2019 | B | 32 | 06 | Boundary conditions | 🟢 | option 1 | ✅ | paper p. 12 | mock: June 2019 |
+| June 2019 | B | 33 | 06 | Wave in a uniaxial medium | 🟢 | option 2 | ✅ | paper p. 12 | mock: June 2019 |
+| June 2019 | C | 53 | 07 | Phase velocity equal to group velocity | 🟢 | option 2 | ✅ | paper p. 18 | mock: June 2019 |
+| June 2019 | C | 54 | 09 | Fields seen by a moving observer | 🔴 | option 4 | ✅ | paper p. 18 | mock: June 2019 |
+| June 2019 | C | 55 | 08 | Radiation from a charge over a grating | 🔴 | option 1 (disputed) | ⚠️ | paper p. 19 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

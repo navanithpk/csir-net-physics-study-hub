@@ -24,3 +24,12 @@
 | Dec 2014 | B | 40 | 05 | Error in a force proportional to V^(1/3) | 🟢 | D | ✔ | 118R | 05 step 5 |
 | Dec 2014 | C | 60 | 02 | LP and HP filters in series and parallel | 🟡 | C | ✔ | 121R | 02 step 8 |
 | Dec 2014 | C | 74 | 01 | Solar cell efficiency and fill factor | 🟢 | D | ✔ | 123L | 01 step 12 |
+| June 2019 | B | 42 | 05 | Quoting a measured value | 🟢 | option 1 | ✅ | paper p. 14 | mock: June 2019 |
+| June 2019 | B | 43 | 05 | Power from an offset sine wave | 🟢 | option 4 | ✅ | paper p. 15 | mock: June 2019 |
+| June 2019 | B | 44 | 01 | Removing a bias resistor | 🟡 | option 4 | ✅ | paper p. 15 | mock: June 2019 |
+| June 2019 | B | 45 | 03 | Identifying two logic gates | 🟡 | option 2 | ✅ | paper p. 15 | mock: June 2019 |
+| June 2019 | C | 63 | 02 | Current-to-voltage converter | 🟢 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
+| June 2019 | C | 64 | 01 | Diode as a temperature sensor | 🟡 | option 2 | ✅ | paper p. 21 | mock: June 2019 |
+| June 2019 | C | 65 | 02 | Op-amp filter type | 🟡 | option 1 | ✅ | paper p. 21 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

@@ -36,3 +36,12 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2011 | C | 60 | 07 | τ → πν: pion energy and speed (energy option misprinted) | 🟡 | see lesson | ✔ | 15L | 07 step 10 |
 | Dec 2013 | C | 52 | 05 | Two transverse springs: equation of motion | 🟡 | A | ✔ | 77L | 05 step 7 |
 | June 2014 | B | 39 | 07 | Switching frequency seen by a moving observer | 🟢 | D | ✔ | 91L | 07 step 5 |
+| June 2019 | B | 21 | 01 | Deceleration on a cushion | 🟢 | option 3 | ✅ | paper p. 8 | mock: June 2019 |
+| June 2019 | B | 22 | 06 | Acceleration on a turntable | 🟢 | option 4 | ✅ | paper p. 8 | mock: June 2019 |
+| June 2019 | B | 23 | 04 | Slowly changing G | 🟡 | option 1 | ✅ | paper p. 8 | mock: June 2019 |
+| June 2019 | B | 24 | 05 | Period in a quartic potential | 🟡 | option 2 | ✅ | paper p. 8 | mock: June 2019 |
+| June 2019 | C | 46 | 05 | Force on a submerged cork | 🟡 | option 1 | ✅ | paper p. 16 | mock: June 2019 |
+| June 2019 | C | 47 | 04 | Radial oscillation of two masses | 🟡 | option 4 | ✅ | paper p. 16 | mock: June 2019 |
+| June 2019 | C | 57 | 05 | Driven oscillator at resonance | 🟢 | option 3 | ✅ | paper p. 19 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

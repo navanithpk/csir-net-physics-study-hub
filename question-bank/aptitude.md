@@ -26,3 +26,25 @@ Status marks:
 | December 2012 | A | 20 | 03 | River on a map | 🟢 | C | ✔ | 39R | 03 step 7 |
 | June 2013 | A | 20 | 03 | East-north paths | 🟢 | D | ✔ | 57L | 03 step 8 |
 | December 2012 | A | 11 | 03 | Term equals sum of earlier terms | 🟢 | B | ✔ | 38R | 03 step 10 |
+| June 2019 | A | 1 | 01 | How a protein moves in a cell | 🟢 | option 2 | ✅ | paper p. 3 | mock: June 2019 |
+| June 2019 | A | 2 | 01 | Value of a broken stone | 🟢 | option 3 | ✅ | paper p. 3 | mock: June 2019 |
+| June 2019 | A | 3 | 01 | Runners meeting again | 🟢 | option 2 | ✅ | paper p. 3 | mock: June 2019 |
+| June 2019 | A | 4 | 01 | Smallest class size | 🟢 | option 4 | ✅ | paper p. 3 | mock: June 2019 |
+| June 2019 | A | 5 | 01 | Averages of ordered numbers | 🟡 | option 3 | ✅ | paper p. 3 | mock: June 2019 |
+| June 2019 | A | 6 | 02 | Nested sets | 🟢 | option 1 | ✅ | paper p. 4 | mock: June 2019 |
+| June 2019 | A | 7 | 02 | Two statements, at most one true | 🟡 | option 3 | ✅ | paper p. 4 | mock: June 2019 |
+| June 2019 | A | 8 | 03 | Counting quadrilaterals | 🟡 | option 3 | ✅ | paper p. 4 | mock: June 2019 |
+| June 2019 | A | 9 | 02 | Three balls of one colour | 🟢 | option 4 | ✅ | paper p. 4 | mock: June 2019 |
+| June 2019 | A | 10 | 03 | Valid inferences from a sequence of events | 🟢 | option 4 | ✅ | paper p. 5 | mock: June 2019 |
+| June 2019 | A | 11 | 03 | Dividing 21 litres with three cans | 🔴 | option 4 | ✅ | paper p. 5 | mock: June 2019 |
+| June 2019 | A | 12 | 02 | Choosing three agents with exclusions | 🟡 | option 4 | ✅ | paper p. 5 | mock: June 2019 |
+| June 2019 | A | 13 | 03 | Capacity of a folded box | 🟢 | option 3 | ✅ | paper p. 5 | mock: June 2019 |
+| June 2019 | A | 14 | 03 | Comparing powers | 🟢 | option 2 | ✅ | paper p. 6 | mock: June 2019 |
+| June 2019 | A | 15 | 03 | Largest ratio on a curve | 🟡 | option 3 | ✅ | paper p. 6 | mock: June 2019 |
+| June 2019 | A | 16 | 01 | Mean and median | 🟡 | option 1 | ✅ | paper p. 6 | mock: June 2019 |
+| June 2019 | A | 17 | 03 | Angles in a circle | 🟡 | option 1 | ✅ | paper p. 6 | mock: June 2019 |
+| June 2019 | A | 18 | 02 | Flow through two gates | 🟢 | option 3 | ✅ | paper p. 7 | mock: June 2019 |
+| June 2019 | A | 19 | 03 | Growth of a paper roll | 🟢 | option 4 | ✅ | paper p. 7 | mock: June 2019 |
+| June 2019 | A | 20 | 03 | Point on a rolling wheel | 🟡 | option 3 | ✅ | paper p. 7 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

@@ -1,5 +1,6 @@
 // CSIR-NET style mock test: paper assembly, timed exam screen, scoring and review.
 // Question sources: MOCK_STATIC (hand written), MOCK_GEN (fresh numbers) and the older MOCK_BANK.
+// OFFICIAL_PAPERS are real papers, sat only as a whole: question images are local (tools/crop_paper.py).
 // Saved in the progress file: S.mockLive (running attempt), S.mockLast, S.mockHist, S.mockSeen.
 (() => {
   const RULES = { A: { pos: 2, neg: 0.5 }, B: { pos: 3.5, neg: 0.875 }, C: { pos: 5, neg: 1.25 } };
@@ -10,6 +11,7 @@
     partB: { name: "Part B sprint", mins: 55, parts: { B: [25, 20] } },
     partA: { name: "Part A sprint", mins: 30, parts: { A: [20, 15] } },
     unit: { name: "Unit test", parts: {} },
+    paper: { name: "Official paper", parts: {} },
   };
   // How many questions each unit (module 1–9) gets in a full Part B and Part C.
   const QUOTA = {
@@ -37,6 +39,12 @@
     return out;
   }
 
+  const papers = () => (window.OFFICIAL_PAPERS || []).filter((p) => (window.OFFICIAL_IMAGES || {})[p.id]);
+  const paperItems = (p) => p.qs.map((q) => ({
+    id: `off-${p.id}-${q.n}`, sec: q.sec, mod: q.mod, lesson: q.lesson, topic: q.topic, sol: q.sol, fixed: true, ans: q.ans, opts: ["", "", "", ""],
+    q: `<img class="mk-scan" src="official/${p.id}/q${String(q.n).padStart(2, "0")}.webp" alt="Question ${q.n} of the official paper">`,
+  }));
+
   // Least-seen first, harder first among equals, random within that.
   const rank = (list) => {
     const seen = HUB.S.mockSeen || {};
@@ -59,6 +67,8 @@
 
   // Freeze one question: run its generator and shuffle the options.
   function freeze(item) {
+    // The options of a scanned question are printed in the image, so their order is kept.
+    if (item.fixed) return { id: item.id, sec: item.sec, mod: item.mod, lesson: item.lesson, topic: item.topic, q: item.q, sol: item.sol, opts: item.opts, ans: item.ans };
     let q = item;
     if (item.gen) q = { ...item, ...item.gen(R) };
     const order = shuffle([0, 1, 2, 3]);
@@ -67,6 +77,10 @@
   }
 
   function buildPaper(mode, unit) {
+    if (mode === "paper") {
+      const p = papers().find((x) => x.id === unit);
+      return { mode, unit, title: p.name, parts: p.parts, mins: p.mins, qs: paperItems(p).map(freeze) };
+    }
     const all = pool();
     const parts = {};
     let items = [], mins = MODES[mode].mins;
@@ -105,12 +119,16 @@
           return `<button class="card mk-start" data-mode="${k}"><b>${m.name}</b><span class="st">${m.mins} min · ${Object.entries(m.parts).map(([s, [n, a]]) => `${s}: ${a} of ${n}`).join(" · ")}</span></button>`;
         }).join("")}
       </div>
+      ${(window.OFFICIAL_PAPERS || []).length ? `<h2>Official papers</h2>${papers().length
+        ? `<p class="meta">The real paper, in its own order, scored by the official final key. It is not mixed into the other tests, so it stays unseen until you sit it.</p><div class="grid">${papers().map((p) => `<button class="card mk-paper" data-paper="${p.id}"><b>${p.name}</b><span class="st">${p.mins} min · ${Object.entries(p.parts).map(([s, [n, a]]) => `${s}: ${a} of ${n}`).join(" · ")}</span></button>`).join("")}</div>`
+        : `<p class="meta">The question images are not on this computer. Download the paper and run <code>python tools/crop_paper.py</code>.</p>`}` : ""}
       <h2>Unit test</h2>
       <p class="meta">Up to 20 Part B and Part C questions from one unit, least-seen first.</p>
       <div class="walkctl"><select class="btn" id="mk-unit">${units.map((u) => `<option value="${u}">${u} · ${modName(u)}</option>`).join("")}</select><button class="btn primary" id="mk-unitgo">Start unit test</button></div>
       ${S().mockLast ? `<h2>Last attempt</h2><button class="btn" id="mk-review">Review solutions</button>` : ""}
       ${hist.length ? `<h2>History</h2><table><tr><th>Date</th><th>Paper</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Time used</th></tr>${hist.map((h) => `<tr><td>${h.date}</td><td>${h.name}</td><td>${h.score} / ${h.max}</td><td>${h.right}</td><td>${h.wrong}</td><td>${clock(h.secs)}</td></tr>`).join("")}</table>` : ""}`;
     root.querySelectorAll(".mk-start").forEach((b) => (b.onclick = () => start(b.dataset.mode)));
+    root.querySelectorAll(".mk-paper").forEach((b) => (b.onclick = () => start("paper", b.dataset.paper)));
     root.querySelector("#mk-unitgo").onclick = () => start("unit", +root.querySelector("#mk-unit").value);
     const rv = root.querySelector("#mk-review");
     if (rv) rv.onclick = () => results(S().mockLast);
@@ -234,7 +252,7 @@
     bankTime(); shownAt = 0; clearInterval(tick);
     const r = score(L);
     const done = { ...L, result: r, date: HUB.today(), secs: Math.min(L.mins * 60, Math.round((Date.now() - L.startedAt) / 1000)), errors: {} };
-    done.name = MODES[L.mode].name + (L.mode === "unit" ? `: ${modName(L.unit)}` : "");
+    done.name = L.title || MODES[L.mode].name + (L.mode === "unit" ? `: ${modName(L.unit)}` : "");
     S().mockLast = done;
     S().mockHist = [...(S().mockHist || []), { date: done.date, name: done.name, score: +r.score.toFixed(3), max: r.max, right: r.right, wrong: r.wrong, secs: done.secs, byMod: r.byMod }].slice(-40);
     delete S().mockLive;

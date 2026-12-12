@@ -78,7 +78,17 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | Dec 2014 | C | 49 | 10 | Which set of matrices forms a group | 🟡 | — | 🔎 | 119R | |
 | Dec 2014 | C | 53 | 08 | Singularities of −ln(1 − z)/z | 🔴 | B (book) | 🔎 | 120L–R | |
 | Dec 2014 | C | 54 | 06 | Series = J₁: which ODE does it satisfy | 🟡 | C | ✅ | 120R | 06 step 13 |
+| June 2019 | B | 34 | 01 | Eigenvalues of A = ij | 🟢 | option 3 | ✅ | paper p. 12 | mock: June 2019 |
+| June 2019 | B | 35 | 11 | Probability that a circuit conducts | 🟢 | option 4 | ✅ | paper p. 12 | mock: June 2019 |
+| June 2019 | B | 36 | 05 | First-order linear equation | 🟢 | option 1 | ✅ | paper p. 12 | mock: June 2019 |
+| June 2019 | B | 37 | 08 | Definite trigonometric integral | 🟢 | option 4 | ✅ | paper p. 13 | mock: June 2019 |
+| June 2019 | C | 48 | 05 | Fourth-order linear equation | 🟡 | option 3 | ✅ | paper p. 17 | mock: June 2019 |
+| June 2019 | C | 56 | 12 | Newton–Raphson iteration | 🟢 | option 2 | ✅ | paper p. 19 | mock: June 2019 |
+| June 2019 | C | 58 | 02 | Matrix in a new basis | 🟢 | option 2 | ✅ | paper p. 19 | mock: June 2019 |
+| June 2019 | C | 59 | 07 | x times the derivative of a delta function | 🟡 | option 1 | ✅ | paper p. 19 | mock: June 2019 |
 
 "(book)" means the answer is the book's and I haven't re-derived it yet. "(read)" means the question was read from the page image but its answer is not yet confirmed against the book's answer pages.
 
 Search method: Windows OCR of each page column, keyword search per lesson topic. The OCR text is noisy for formulas, so read the page image before using any 🔎 question.
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

@@ -54,3 +54,14 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | Dec 2014 | C | 59 | 03 | Oscillator: $c_0$ that maximises $\langle x\rangle$ | 🟡 | C ($\sqrt{\hbar/2m\omega}$, $c_0 = 1/\sqrt2$) | ✅ | 121L–121R | 03 step 17 |
 | Dec 2014 | C | 64 | 08 | Three-state Hamiltonian + perturbation | 🟡 | C | ✔ | 122L | 08 step 11 |
 | Dec 2014 | C | 65 | 04 | $V = -b\delta(x)$, variational trial $\cos(\pi x/2a)$: ground-state energy | 🟡 | B ($-2mb^2/\pi^2\hbar^2$; exact is $-mb^2/2\hbar^2$) | ✅ | 122L | 04 step 16 |
+| June 2019 | B | 25 | 08 | Perturbed infinite well | 🟡 | option 4 | ✅ | paper p. 9 | mock: June 2019 |
+| June 2019 | B | 26 | 02 | Work done raising a wall | 🟡 | option 1 | ✅ | paper p. 9 | mock: June 2019 |
+| June 2019 | B | 27 | 02 | Probability of one energy | 🟡 | option 1 | ✅ | paper p. 10 | mock: June 2019 |
+| June 2019 | B | 28 | 06 | Angular momentum of z f(r) | 🟢 | option 1 | ✅ | paper p. 10 | mock: June 2019 |
+| June 2019 | B | 29 | 04 | Shape of a scattering wavefunction | 🟡 | option 3 | ✅ | paper p. 10 | mock: June 2019 |
+| June 2019 | C | 49 | 09 | WKB levels of a power-law potential | 🟡 | option 4 | ✅ | paper p. 17 | mock: June 2019 |
+| June 2019 | C | 50 | 10 | Minimum of a partial-wave cross-section | 🔴 | option 3 | ✅ | paper p. 17 | mock: June 2019 |
+| June 2019 | C | 51 | 08 | Splitting of an oscillator level | 🟡 | option 1 | ✅ | paper p. 17 | mock: June 2019 |
+| June 2019 | C | 52 | 10 | Born approximation for a screened Coulomb potential | 🟡 | option 4 | ✅ | paper p. 18 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).

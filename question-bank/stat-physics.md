@@ -37,3 +37,12 @@ Format and status marks as in `math-methods.md`:
 | June 2012 | C | 61 | 07 | Mean-field susceptibility | 🟡 | A | ✔ | 28L | 07 step 12 |
 | June 2012 | C | 62 | 06 | He-4 condensation temperature | 🟡 | B | ✔ | 28L | 06 step 11 |
 | June 2014 | C | 74 | 07 | van der Waals critical volume | 🟢 | D | ✔ | 95L | 07 step 12 |
+| June 2019 | B | 38 | 03 | Maximum entropy per particle | 🟢 | option 2 | ✅ | paper p. 13 | mock: June 2019 |
+| June 2019 | B | 39 | 08 | Velocity distribution at two temperatures | 🟢 | option 3 | ✅ | paper p. 13 | mock: June 2019 |
+| June 2019 | B | 40 | 01 | Expansion coefficient of an ideal gas | 🟢 | option 2 | ✅ | paper p. 14 | mock: June 2019 |
+| June 2019 | B | 41 | 04 | Specific heat of a quartic oscillator | 🟡 | option 2 | ✅ | paper p. 14 | mock: June 2019 |
+| June 2019 | C | 60 | 08 | Random walk that can pause | 🟢 | option 3 | ✅ | paper p. 20 | mock: June 2019 |
+| June 2019 | C | 61 | 04 | Mean spin in a three-spin chain | 🔴 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
+| June 2019 | C | 62 | 07 | First-order transition from a free energy | 🟡 | option 2 | ✅ | paper p. 20 | mock: June 2019 |
+
+June 2019 rows come from the official Set A paper: the answer is the option number in the official final key, checked by solving each question. ⚠️ marks a key that the working does not support (see the solution in the mock test).
