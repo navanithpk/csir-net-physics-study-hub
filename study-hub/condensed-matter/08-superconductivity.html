@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Superconductivity · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-08" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Superconductivity</h1>
+  <p class="meta">Module 8 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A current that never stops</h2>
+    <p>In 1911 Heike Kamerlingh Onnes cooled mercury in liquid helium. At 4.2 K its electrical resistance fell, not smoothly, but suddenly to zero.</p>
+    <p>A current started in a superconducting ring has been watched for years without any measurable decay. The resistivity must be below $10^{-25}\ \Omega\,\text{m}$, a factor $10^{17}$ smaller than copper's.</p>
+    <p>In 1933 Meissner and Ochsenfeld found something stranger: a superconductor does not merely conduct perfectly. It <b>expels</b> magnetic fields.</p>
+    <div class="idea">Below a critical temperature $T_c$ certain materials enter a new quantum state. Electrons form <b>Cooper pairs</b> that condense into one macroscopic wave function. The state has zero resistance, perfect diamagnetism, an energy gap, and quantised magnetic flux.</div>
+    <p>This lesson connects to the free-electron gas (8.04), the bands of 8.05, magnetism (8.07), the Boltzmann statistics of Module 5 and the free-energy ideas of lesson 5.02.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) State Ampère's law for a steady current density $\mathbf J$ in SI units. <br>
+      (2) Solve $\dfrac{d^2B}{dx^2} = \dfrac{B}{\lambda^2}$ for $x \gt 0$ with $B \to 0$ as $x \to \infty$. <br>
+      (3) Find $h/2e$ in Wb. ($h = 6.626\times10^{-34}$ J s, $e = 1.602\times10^{-19}$ C.) <br>
+      (4) Convert $3.52\,kT$ to meV for $T = 1.2$ K ($k = 8.617\times10^{-5}$ eV/K). <br>
+      (5) Minimise $F(\psi) = a\psi^2 + \tfrac b2\psi^4$ for $a \lt 0$, $b \gt 0$.
+      <div class="walk">
+        <div class="ln">(1) $\nabla\times\mathbf B = \mu_0\mathbf J$.</div>
+        <div class="ln">(2) $B(x) = B_0e^{-x/\lambda}$.</div>
+        <div class="ln">(3) $\dfrac{h}{2e} = \dfrac{6.626\times10^{-34}}{2\cdot1.602\times10^{-19}} = 2.068\times10^{-15}$ Wb.</div>
+        <div class="ln">(4) $3.52\cdot8.617\times10^{-5}\cdot1.2 = 3.64\times10^{-4}$ eV $= 0.364$ meV.</div>
+        <div class="ln">(5) $F' = 2a\psi + 2b\psi^3 = 0$ gives $\psi^2 = -a/b$, and $F_{\min} = a\left(-\dfrac ab\right) + \dfrac b2\dfrac{a^2}{b^2} = -\dfrac{a^2}{2b}$.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $\nabla\times\mathbf B = \mu_0\mathbf J$; the solution of $B'' = B/\lambda^2$ is $e^{-x/\lambda}$; $h/2e = 2.07\times10^{-15}$ Wb; the minimum of $a\psi^2 + \frac b2\psi^4$ is $-a^2/2b$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Zero resistance & the Meissner effect">
+    <h2>Step 3 · Zero resistance, the Meissner effect and the critical field</h2>
+    <div class="idea">Below $T_c$ the dc resistance is exactly zero. A <b>perfect conductor</b> would trap whatever flux was inside when it was cooled. A <b>superconductor</b> does more: inside the bulk $\mathbf B = 0$ whatever the history (the <b>Meissner effect</b>). It is a perfect diamagnet, $\chi = -1$. Surface currents screen the interior. A strong enough field destroys superconductivity. The critical field falls with temperature as $$H_c(T) = H_c(0)\left[1 - \left(\frac T{T_c}\right)^2\right].$$</div>
+    <div class="example"><span class="tagline">Worked example: lead has $T_c = 7.2$ K and $B_c(0) = 0.0803$ T. Find $B_c$ at $4.2$ K</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{T}{T_c} = \dfrac{4.2}{7.2} = 0.5833$, and $\left(\dfrac T{T_c}\right)^2 = 0.3403$.</div>
+        <div class="ln">$B_c(4.2) = 0.0803\cdot(1 - 0.3403) = 0.0803\cdot0.6597 = 0.0530$ T.</div>
+        <div class="ln">Below this field lead stays superconducting at $4.2$ K (liquid helium temperature).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For lead, find the temperature at which $B_c = 0.0400$ T.
+      <div class="walk">
+        <div class="ln">$1 - \left(\dfrac T{T_c}\right)^2 = \dfrac{0.0400}{0.0803} = 0.4981$.</div>
+        <div class="ln">$\left(\dfrac T{T_c}\right)^2 = 0.5019$, so $\dfrac{T}{T_c} = 0.7084$.</div>
+        <div class="ln">$T = 0.7084\cdot7.2 = 5.10$ K.</div>
+      </div>
+    </div>
+    <div class="remember">Superconductor: $R = 0$ and, in the bulk, $\mathbf B = 0$ (Meissner effect, $\chi = -1$), independently of the way the state was reached. $H_c(T) = H_c(0)[1 - (T/T_c)^2]$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Type I and type II">
+    <h2>Step 4 · Type I and type II superconductors</h2>
+    <div class="idea">Two lengths describe a superconductor: the <b>penetration depth</b> $\lambda$ (how far a field enters) and the <b>coherence length</b> $\xi$ (how fast the superconducting state can change in space). Their ratio is the Ginzburg–Landau parameter $\kappa = \lambda/\xi$. <br>• <b>Type I</b> ($\kappa \lt 1/\sqrt2$): the Meissner state until $H_c$, then an abrupt transition to the normal state. Pure elements (Hg, Pb, Al). <br>• <b>Type II</b> ($\kappa \gt 1/\sqrt2$): the Meissner state up to $H_{c1}$, then a <b>vortex (mixed) state</b>, where flux penetrates as quantised tubes, up to a much larger $H_{c2}$. Alloys and compounds (Nb₃Sn, cuprates). These carry large currents in strong fields and make magnets.</div>
+    <div class="example"><span class="tagline">Worked example: classify a superconductor with $\lambda = 100$ nm and $\xi = 10$ nm</span>
+      <div class="walk">
+        <div class="ln">$\kappa = \dfrac{\lambda}{\xi} = \dfrac{100}{10} = 10$.</div>
+        <div class="ln">$\dfrac1{\sqrt2} = 0.707$, and $10 \gt 0.707$: type II.</div>
+        <div class="ln">It has a mixed state between $H_{c1}$ and $H_{c2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify a superconductor with $\lambda = 40$ nm and $\xi = 80$ nm, and one with $\lambda = 150$ nm and $\xi = 3$ nm. Which one has the wider range of fields over which it is superconducting?
+      <div class="walk">
+        <div class="ln">First: $\kappa = \dfrac{40}{80} = 0.5 \lt 0.707$: type I.</div>
+        <div class="ln">Second: $\kappa = \dfrac{150}{3} = 50 \gt 0.707$: type II.</div>
+        <div class="ln">The type II material remains superconducting up to $H_{c2}$, far above the thermodynamic critical field of a type I material.</div>
+      </div>
+    </div>
+    <div class="remember">$\kappa = \lambda/\xi$. Type I: $\kappa \lt 1/\sqrt2$, sharp transition at $H_c$. Type II: $\kappa \gt 1/\sqrt2$, vortex state between $H_{c1}$ and $H_{c2}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="London equation & penetration depth">
+    <h2>Step 5 · The London equation and the penetration depth</h2>
+    <div class="idea">The Londons proposed that the superconducting current is $\mathbf J = -\dfrac{n_se^2}{m}\mathbf A$, with $n_s$ the density of superconducting electrons. Together with Ampère's law this gives $$\nabla^2\mathbf B = \frac{\mathbf B}{\lambda_L^2},\qquad \lambda_L = \sqrt{\frac{m}{\mu_0n_se^2}}.$$ Inside the surface a field decays as $$B(x) = B_0e^{-x/\lambda_L}.$$ A typical $\lambda_L$ is 10–100 nm. Deeper than a few $\lambda_L$ the interior is field-free.</div>
+    <div class="example"><span class="tagline">Worked example: find $\lambda_L$ for $n_s = 1.0\times10^{29}\ \text{m}^{-3}$, and the fraction of the surface field at a depth $3\lambda_L$</span>
+      <div class="walk">
+        <div class="ln">$\mu_0n_se^2 = 4\pi\times10^{-7}\cdot10^{29}\cdot(1.602\times10^{-19})^2 = 1.2566\times10^{23}\cdot2.566\times10^{-38} = 3.225\times10^{-15}$.</div>
+        <div class="ln">$\lambda_L^2 = \dfrac{m}{\mu_0n_se^2} = \dfrac{9.109\times10^{-31}}{3.225\times10^{-15}} = 2.825\times10^{-16}\ \text{m}^2$.</div>
+        <div class="ln">$\lambda_L = 1.68\times10^{-8}$ m $= 16.8$ nm.</div>
+        <div class="ln">At $x = 3\lambda_L$: $B/B_0 = e^{-3} = 0.0498$, about 5%.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\lambda_L$ if $n_s$ is reduced to $4.0\times10^{28}\ \text{m}^{-3}$, and the depth at which the field has fallen to $e^{-1}$ of its surface value.
+      <div class="walk">
+        <div class="ln">$\lambda_L \propto n_s^{-1/2}$, so $\lambda_L = 16.8\sqrt{\dfrac{1.0\times10^{29}}{4.0\times10^{28}}} = 16.8\sqrt{2.5} = 16.8\cdot1.581 = 26.6$ nm.</div>
+        <div class="ln">$B = B_0e^{-1}$ at $x = \lambda_L = 26.6$ nm.</div>
+        <div class="ln">Fewer superconducting electrons give a deeper penetration.</div>
+      </div>
+    </div>
+    <div class="remember">London: $\nabla^2\mathbf B = \mathbf B/\lambda_L^2$ with $\lambda_L = \sqrt{m/\mu_0n_se^2}$ (about 10–100 nm); $B(x) = B_0e^{-x/\lambda_L}$. The equation $\nabla\times\mathbf J + \mathbf B/\mu_0\lambda_L^2 = 0$ implies the Meissner effect.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="BCS theory: Cooper pairs & the gap">
+    <h2>Step 6 · BCS theory: Cooper pairs, the energy gap and the coherence length</h2>
+    <div class="idea">In 1957 Bardeen, Cooper and Schrieffer explained the state. Two electrons close to the Fermi surface attract each other through the lattice: the first electron distorts the lattice, and the second is drawn to the distortion (an exchange of phonons). They form a <b>Cooper pair</b> of opposite momenta and spins, with total charge $2e$. All pairs condense into one coherent state. <br>• Breaking a pair costs an energy gap $E_g = 2\Delta$, with $E_g(0) = 3.52\,kT_c$. <br>• The pair size is the coherence length $\xi_0 = \dfrac{2\hbar v_F}{\pi E_g}$. <br>• The phonon role explains the <b>isotope effect</b>: $T_c \propto M^{-1/2}$.</div>
+    <div class="example"><span class="tagline">Worked example: aluminium has $T_c = 1.2$ K and $v_F = 2.03\times10^6$ m/s. Find $E_g$ and $\xi_0$ ($\hbar = 6.582\times10^{-16}$ eV s)</span>
+      <div class="walk">
+        <div class="ln">$E_g = 3.52\cdot8.617\times10^{-5}\cdot1.2 = 3.64\times10^{-4}$ eV $= 0.364$ meV.</div>
+        <div class="ln">$\hbar v_F = 6.582\times10^{-16}\cdot2.03\times10^6 = 1.336\times10^{-9}$ eV m.</div>
+        <div class="ln">$\xi_0 = \dfrac{2\cdot1.336\times10^{-9}}{\pi\cdot3.64\times10^{-4}} = \dfrac{2.672\times10^{-9}}{1.1435\times10^{-3}} = 2.3\times10^{-6}$ m $= 2.3\ \mu$m.</div>
+        <div class="ln">The pairs are enormous: each pair overlaps millions of others. (Kittel quotes 1.6 μm for Al.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      (a) Niobium has $T_c = 9.2$ K. Find $E_g(0)$ in meV. (b) The mercury isotope of mass number $199$ has $T_c = 4.20$ K. Use the isotope effect $T_c \propto M^{-1/2}$ to find $T_c$ for mass number $204$.
+      <div class="walk">
+        <div class="ln">(a) $E_g = 3.52\cdot8.617\times10^{-5}\cdot9.2 = 2.79\times10^{-3}$ eV $= 2.79$ meV.</div>
+        <div class="ln">(b) $T_c(204) = 4.20\sqrt{\dfrac{199}{204}} = 4.20\cdot\sqrt{0.9755} = 4.20\cdot0.9877 = 4.15$ K.</div>
+        <div class="ln">The small shift confirms that lattice vibrations take part: $T_c$ depends on the ionic mass.</div>
+      </div>
+    </div>
+    <div class="remember">BCS: Cooper pairs (charge $2e$, opposite $\mathbf k$ and spin) via phonon exchange. Gap $E_g(0) = 3.52\,kT_c$. $\xi_0 = 2\hbar v_F/\pi E_g$. Isotope effect: $T_c \propto M^{-1/2}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Flux quantisation">
+    <h2>Step 7 · Flux quantisation</h2>
+    <div class="idea">The condensate has a single wave function. Going once around a superconducting ring, the phase must change by a multiple of $2\pi$. Since the charge carriers are Cooper pairs (charge $2e$), the flux through the ring is quantised in units of $$\Phi_0 = \frac{h}{2e} = 2.068\times10^{-15}\ \text{Wb}\quad(= 2.07\times10^{-7}\ \text{gauss cm}^2).$$ The $2e$ (not $e$) was one of the experimental proofs of pairing.</div>
+    <div class="example"><span class="tagline">Worked example: a ring of radius $1.0$ mm lies in a field $B = 1.0\ \mu$T. How many flux quanta thread it?</span>
+      <div class="walk">
+        <div class="ln">Area: $A = \pi r^2 = \pi\cdot(1.0\times10^{-3})^2 = 3.14\times10^{-6}\ \text{m}^2$.</div>
+        <div class="ln">$\Phi = BA = 1.0\times10^{-6}\cdot3.14\times10^{-6} = 3.14\times10^{-12}$ Wb.</div>
+        <div class="ln">$N = \dfrac{\Phi}{\Phi_0} = \dfrac{3.14\times10^{-12}}{2.068\times10^{-15}} = 1.5\times10^3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A SQUID loop has an area of $1.0\times10^{-8}\ \text{m}^2$ (100 μm × 100 μm). By how much must the field through it change to add one flux quantum?
+      <div class="walk">
+        <div class="ln">$\Delta\Phi = \Phi_0$ and $\Delta B = \dfrac{\Phi_0}{A}$.</div>
+        <div class="ln">$\Delta B = \dfrac{2.068\times10^{-15}}{1.0\times10^{-8}} = 2.07\times10^{-7}$ T $= 0.21\ \mu$T.</div>
+        <div class="ln">Fractions of a flux quantum can be read, so a SQUID detects fields far below $10^{-12}$ T.</div>
+      </div>
+    </div>
+    <div class="remember">Flux through a superconducting ring is quantised: $\Phi = n\Phi_0$, $\Phi_0 = h/2e = 2.07\times10^{-15}$ Wb ($= 2.07\times10^{-7}$ G cm²). The charge $2e$ shows the carriers are pairs.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Vortices and the critical fields of type II">
+    <h2>Step 8 · The vortex state and $H_{c1}$, $H_{c2}$</h2>
+    <div class="idea">In a type II superconductor the field enters as <b>vortices</b>, each a normal core of radius about $\xi$ carrying one flux quantum $\Phi_0$, surrounded by circulating currents out to a distance $\lambda$. <br>• At $H_{c1}$ the field in one vortex core spread over an area $\pi\lambda^2$ carries one quantum: $$H_{c1} \simeq \frac{\Phi_0}{\pi\lambda^2}.$$ • At $H_{c2}$ the cores (area $\pi\xi^2$ each) touch and fill the sample: $$H_{c2} \simeq \frac{\Phi_0}{\pi\xi^2}.$$ (Estimates of Kittel, in gauss–cgs or tesla–SI with the matching $\Phi_0$.) Hence $H_{c2}/H_{c1} = \lambda^2/\xi^2 = \kappa^2$. Large $\kappa$ means a huge range of fields in the mixed state.</div>
+    <div class="example"><span class="tagline">Worked example: $\lambda = 100$ nm and $\xi = 10$ nm. Find $H_{c1}$, $H_{c2}$ (as flux densities $\mu_0H$) and $H_{c2}/H_{c1}$</span>
+      <div class="walk">
+        <div class="ln">$\pi\lambda^2 = \pi\cdot(1.0\times10^{-7})^2 = 3.142\times10^{-14}\ \text{m}^2$.</div>
+        <div class="ln">$B_{c1} = \dfrac{2.068\times10^{-15}}{3.142\times10^{-14}} = 0.0658$ T.</div>
+        <div class="ln">$\pi\xi^2 = \pi\cdot(1.0\times10^{-8})^2 = 3.142\times10^{-16}\ \text{m}^2$.</div>
+        <div class="ln">$B_{c2} = \dfrac{2.068\times10^{-15}}{3.142\times10^{-16}} = 6.58$ T.</div>
+        <div class="ln">$\dfrac{B_{c2}}{B_{c1}} = \dfrac{6.58}{0.0658} = 100 = \kappa^2$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $B_{c1}$ and $B_{c2}$ for $\lambda = 200$ nm and $\xi = 5.0$ nm, and the value of $\kappa$.
+      <div class="walk">
+        <div class="ln">$\kappa = \dfrac{200}{5.0} = 40$.</div>
+        <div class="ln">$B_{c1} = \dfrac{2.068\times10^{-15}}{\pi\cdot(2.0\times10^{-7})^2} = \dfrac{2.068\times10^{-15}}{1.257\times10^{-13}} = 0.0165$ T.</div>
+        <div class="ln">$B_{c2} = \dfrac{2.068\times10^{-15}}{\pi\cdot(5.0\times10^{-9})^2} = \dfrac{2.068\times10^{-15}}{7.854\times10^{-17}} = 26.3$ T.</div>
+        <div class="ln">Check: $B_{c2}/B_{c1} = 26.3/0.0165 = 1600 = \kappa^2$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Vortex: normal core of size $\xi$, flux $\Phi_0$, currents out to $\lambda$. $H_{c1} \simeq \Phi_0/\pi\lambda^2$, $H_{c2} \simeq \Phi_0/\pi\xi^2$, so $H_{c2}/H_{c1} = \kappa^2$. The mixed state lies between $H_{c1}$ and $H_{c2}$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Josephson effects">
+    <h2>Step 9 · The Josephson effects</h2>
+    <div class="idea">Two superconductors separated by a thin insulating barrier let Cooper pairs tunnel through. With a phase difference $\varphi$ between the two condensates: <br>• <b>dc Josephson effect:</b> a supercurrent flows with no voltage: $$I = I_c\sin\varphi,\qquad |I| \le I_c.$$ • <b>ac Josephson effect:</b> a dc voltage $V$ makes the phase advance, $\dot\varphi = 2eV/\hbar$, so $$I = I_c\sin\left(\varphi_0 + \frac{2eVt}{\hbar}\right),$$ an alternating current of frequency $f = \dfrac{2eV}{h} = 483.6$ MHz per μV. Frequency and voltage are linked only by fundamental constants, so this defines the volt standard.</div>
+    <div class="example"><span class="tagline">Worked example: a Josephson junction is biased at $V = 2.5\ \mu$V. Find the frequency of the alternating current</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{2e}{h} = \dfrac{2\cdot1.602\times10^{-19}}{6.626\times10^{-34}} = 4.836\times10^{14}\ \text{Hz/V}$ (= 483.6 MHz/μV).</div>
+        <div class="ln">$f = 4.836\times10^{14}\cdot2.5\times10^{-6} = 1.209\times10^9$ Hz.</div>
+        <div class="ln">$f = 1.21$ GHz: a microwave current from a dc voltage of a few microvolts.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What dc voltage across a junction produces an alternating supercurrent of frequency $10$ GHz?
+      <div class="walk">
+        <div class="ln">$V = \dfrac{hf}{2e} = \dfrac{f}{2e/h} = \dfrac{1.0\times10^{10}}{4.836\times10^{14}}$.</div>
+        <div class="ln">$V = 2.07\times10^{-5}$ V $= 20.7\ \mu$V.</div>
+        <div class="ln">Equivalent: $\Phi_0 f = 2.068\times10^{-15}\cdot10^{10} = 2.07\times10^{-5}$ V (voltage equals flux quantum times frequency).</div>
+      </div>
+    </div>
+    <div class="remember">dc Josephson: $I = I_c\sin\varphi$ (no voltage). ac Josephson: $V$ gives $I = I_c\sin(\varphi_0 + 2eVt/\hbar)$, $f = 2eV/h = 483.6$ MHz/μV.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Ginzburg–Landau free energy">
+    <h2>Step 10 · Thermodynamics: the Ginzburg–Landau free energy</h2>
+    <div class="idea">Landau described the transition with an order parameter $\psi$ ($|\psi|^2 \propto n_s$). Near $T_c$ the free energy difference between the superconducting and normal states is $$\Delta F = F_S - F_N = \alpha|\psi|^2 + \frac\beta2|\psi|^4,\qquad \beta \gt 0,$$ with $\alpha \gt 0$ above $T_c$ and $\alpha \lt 0$ below. <br>• Above $T_c$: the minimum is at $\psi = 0$ (normal). <br>• Below $T_c$: the minimum is at $|\psi|^2 = -\alpha/\beta$, with $$\Delta F_{\min} = -\frac{\alpha^2}{2\beta} = -\frac{\mu_0H_c^2}{2}.$$ The depth of the minimum is the <b>condensation energy</b>, which equals the magnetic energy density $\mu_0H_c^2/2$ needed to destroy the state.</div>
+    <div class="example"><span class="tagline">Worked example: $\alpha = -4.0$ and $\beta = 2.0$ (arbitrary units). Find $|\psi|^2$ at the minimum and $\Delta F_{\min}$</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial\Delta F}{\partial|\psi|^2} = \alpha + \beta|\psi|^2 = 0$, so $|\psi|^2 = -\dfrac\alpha\beta = \dfrac{4.0}{2.0} = 2.0$.</div>
+        <div class="ln">$\Delta F = \alpha|\psi|^2 + \dfrac\beta2|\psi|^4 = -4.0\cdot2.0 + 1.0\cdot4.0 = -8.0 + 4.0 = -4.0$.</div>
+        <div class="ln">Check: $-\dfrac{\alpha^2}{2\beta} = -\dfrac{16}{4.0} = -4.0$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $|\psi|^2$ and $\Delta F_{\min}$ for $\alpha = -6.0$ and $\beta = 3.0$, and show that the minimum is half of the term $\alpha|\psi|^2$ alone.
+      <div class="walk">
+        <div class="ln">$|\psi|^2 = \dfrac{6.0}{3.0} = 2.0$.</div>
+        <div class="ln">$\Delta F = -6.0\cdot2.0 + 1.5\cdot4.0 = -12.0 + 6.0 = -6.0$; check $-\dfrac{36}{6.0} = -6.0$ ✓.</div>
+        <div class="ln">The quadratic term alone gives $-12.0$, so the quartic term gives back $+6.0$: $\Delta F_{\min}$ is half of $\alpha|\psi|^2$ ✓.</div>
+      </div>
+    </div>
+    <div class="remember">Ginzburg–Landau: $\Delta F = \alpha|\psi|^2 + \frac\beta2|\psi|^4$. For $\alpha \lt 0$: $|\psi|^2 = -\alpha/\beta$ and $\Delta F_{\min} = -\alpha^2/2\beta = -\mu_0H_c^2/2$ (condensation energy).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Superconductors in practice">
+    <h2>Step 11 · A short survey: materials and applications</h2>
+    <div class="idea">Critical temperatures: Al $1.2$ K, Hg $4.2$ K, Pb $7.2$ K, Nb $9.2$ K, Nb₃Sn $18$ K, MgB₂ $39$ K. In 1986 Bednorz and Müller found <b>high-$T_c$</b> cuprates: YBa₂Cu₃O₇ with $T_c = 92$ K, above the boiling point of liquid nitrogen (77 K). These are extreme type II, layered, with $d$-wave pairing, and BCS phonon theory does not fully explain them. <br>Applications: MRI and accelerator magnets (type II wire in liquid helium), SQUID magnetometers, maglev, power cables.</div>
+    <div class="example"><span class="tagline">Worked example: which materials of the list above can be cooled below $T_c$ with liquid nitrogen at 77 K, and what ratio $T_c/77$ is YBCO's?</span>
+      <div class="walk">
+        <div class="ln">Condition: $T_c \gt 77$ K.</div>
+        <div class="ln">Al, Hg, Pb, Nb, Nb₃Sn, MgB₂ all have $T_c \lt 77$ K: no.</div>
+        <div class="ln">YBCO: $92 \gt 77$: yes. $\dfrac{92}{77} = 1.19$, so it works with a 19% margin.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Using $B_c(T) = B_c(0)[1 - (T/T_c)^2]$ with $B_c(0) = 0.200$ T for a type I material of $T_c = 9.0$ K, find the field below which it is superconducting at $T = 6.0$ K, and the fraction $T/T_c$ at which the critical field has fallen to half of $B_c(0)$.
+      <div class="walk">
+        <div class="ln">$\left(\dfrac{6.0}{9.0}\right)^2 = 0.4444$, so $B_c(6.0) = 0.200\cdot0.5556 = 0.111$ T.</div>
+        <div class="ln">Half: $1 - (T/T_c)^2 = 0.5$, so $T/T_c = \sqrt{0.5} = 0.707$.</div>
+        <div class="ln">$T = 0.707\cdot9.0 = 6.36$ K.</div>
+      </div>
+    </div>
+    <div class="remember">$T_c$: Al 1.2 K, Hg 4.2 K, Pb 7.2 K, Nb 9.2 K, Nb₃Sn 18 K, MgB₂ 39 K, YBCO 92 K (above 77 K). Type II wire makes the strong magnets; the cuprates are high-$T_c$ type II.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">CSIR asks about $\lambda$ and $\xi$ from critical fields, the Ginzburg–Landau minimum, the Josephson current form, and statements about flux quantisation. The four questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's, except one part which has no matching option (noted below).</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q56 (part A)</span>
+      A flux quantum (fluxoid) is approximately $2\times10^{-7}\ \text{gauss cm}^2$. A type II superconductor is placed in a small magnetic field, which is then slowly increased until the field starts penetrating the superconductor. The strength of the field at this point is $\dfrac2\pi\times10^5$ gauss. Find the penetration depth of this superconductor. <br>
+      (A) 100 Å &nbsp; (B) 10 Å &nbsp; (C) 1000 Å &nbsp; (D) 314 Å
+      <div class="walk">
+        <div class="ln">Field penetration begins at $H_{c1} \simeq \dfrac{\Phi_0}{\pi\lambda^2}$.</div>
+        <div class="ln">$\lambda^2 = \dfrac{\Phi_0}{\pi H_{c1}} = \dfrac{2\times10^{-7}}{\pi\cdot\frac2\pi\times10^5} = \dfrac{2\times10^{-7}}{2\times10^5} = 1\times10^{-12}\ \text{cm}^2$.</div>
+        <div class="ln">$\lambda = 1\times10^{-6}$ cm $= 100$ Å. The answer is <b>(A)</b> (book: A ✓).</div>
+        <div class="ln">Part B of the same question gives $H_{c2} = \dfrac8\pi\times10^5$ gauss and asks for the coherence length. With $H_{c2} = \Phi_0/\pi\xi^2$ I get $\xi = \sqrt{2\times10^{-7}/(8\times10^5)} = 5\times10^{-7}$ cm $= 50$ Å, which is not among the printed options (20, 200, 628, 2000 Å). I could not reproduce the book's choice, so treat part B with caution.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q61</span>
+      The free energy difference between the superconducting and the normal states of a material is given by $\Delta F = F_S - F_N = \alpha|\psi|^2 + \dfrac\beta2|\psi|^4$, where $\psi$ is an order parameter and $\alpha$ and $\beta$ are constants such that $\alpha \gt 0$ in the normal state and $\alpha \lt 0$ in the superconducting state, while $\beta \gt 0$ always. The minimum value of $\Delta F$ is <br>
+      (A) $-\alpha^2/\beta$ &nbsp; (B) $-\alpha^2/2\beta$ &nbsp; (C) $-3\alpha^2/2\beta$ &nbsp; (D) $-5\alpha^2/2\beta$
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial\Delta F}{\partial|\psi|^2} = \alpha + \beta|\psi|^2 = 0$, so $|\psi|^2 = -\alpha/\beta$ (valid for $\alpha \lt 0$).</div>
+        <div class="ln">$\Delta F_{\min} = \alpha\left(-\dfrac\alpha\beta\right) + \dfrac\beta2\dfrac{\alpha^2}{\beta^2} = -\dfrac{\alpha^2}{\beta} + \dfrac{\alpha^2}{2\beta} = -\dfrac{\alpha^2}{2\beta}$.</div>
+        <div class="ln">The answer is <b>(B)</b> (my derivation; the book's answer key for this paper is not legible in our scan).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q72</span>
+      A dc voltage $V$ is applied across a Josephson junction between two superconductors with a phase difference $\phi_0$. If $I_0$ and $k$ are constants that depend on the properties of the junction, the current flowing through it has the form <br>
+      (A) $I_0\sin\left(\dfrac{2eVt}{\hbar} + \phi_0\right)$ &nbsp; (B) $kV\sin\left(\dfrac{2eVt}{\hbar} + \phi_0\right)$ &nbsp; (C) $kV\sin\phi_0$ &nbsp; (D) $I_0\sin\phi_0 + kV$
+      <div class="walk">
+        <div class="ln">A voltage $V$ makes the phase difference grow: $\dot\varphi = 2eV/\hbar$, so $\varphi(t) = \phi_0 + 2eVt/\hbar$.</div>
+        <div class="ln">The Josephson current is $I = I_c\sin\varphi$, with amplitude independent of $V$.</div>
+        <div class="ln">$I = I_0\sin\left(\dfrac{2eVt}{\hbar} + \phi_0\right)$. The answer is <b>(A)</b> (the ac Josephson effect; book: A ✓).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q71</span>
+      A superconducting ring carries a steady current in the presence of a magnetic field $\mathbf B$ normal to the plane of the ring. Identify the <b>incorrect</b> statement. <br>
+      (A) The flux passing through the superconductor is quantised in units of $hc/e$. <br>
+      (B) The current and the magnetic field in the superconductor are time independent. <br>
+      (C) The current density $\mathbf J$ and $\mathbf B$ are related by $\nabla\times\mathbf J + \Lambda^2\mathbf B = 0$, where $\Lambda$ is a constant. <br>
+      (D) The superconductor shows an energy gap proportional to the transition temperature of the superconductor.
+      <div class="walk">
+        <div class="ln">(A) The carriers are pairs of charge $2e$, so the quantum is $\Phi_0 = \dfrac{hc}{2e}$ (cgs), not $hc/e$. This statement is wrong.</div>
+        <div class="ln">(B) A steady persistent current is time independent. Correct.</div>
+        <div class="ln">(C) This is the London equation, $\nabla\times\mathbf J = -\dfrac{\mathbf B}{\mu_0\lambda_L^2}$ (here with $\Lambda^2 = 1/\mu_0\lambda_L^2$). Correct.</div>
+        <div class="ln">(D) $E_g = 3.52\,kT_c$. Correct.</div>
+        <div class="ln">The incorrect statement is <b>(A)</b> (book: A ✓).</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: $H_{c1} = \Phi_0/\pi\lambda^2$ and $H_{c2} = \Phi_0/\pi\xi^2$ (keep units consistent); $\Delta F_{\min} = -\alpha^2/2\beta$; ac Josephson: $\sin(\phi_0 + 2eVt/\hbar)$; flux quantum $h/2e$, not $h/e$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) State the sign and size of the magnetic susceptibility of a superconductor in the Meissner state. <br>
+      (2) Find $E_g(0)$ for a superconductor with $T_c = 3.0$ K. <br>
+      (3) Find $\kappa$ for $\lambda = 60$ nm and $\xi = 20$ nm, and state the type.
+      <div class="walk">
+        <div class="ln">(1) $\chi = -1$ (perfect diamagnet), because $\mathbf B = 0$ inside.</div>
+        <div class="ln">(2) $E_g = 3.52\cdot8.617\times10^{-5}\cdot3.0 = 9.1\times10^{-4}$ eV $= 0.91$ meV.</div>
+        <div class="ln">(3) $\kappa = 3 \gt 0.707$: type II.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find $\lambda_L$ for $n_s = 2.5\times10^{28}\ \text{m}^{-3}$ ($m = 9.109\times10^{-31}$ kg). <br>
+      (5) A type II superconductor has $\lambda = 150$ nm and $\xi = 5.0$ nm. Find $B_{c1}$ and $B_{c2}$. <br>
+      (6) A Josephson junction carries an alternating current of frequency $2.42$ GHz. Find the dc voltage across it.
+      <div class="walk">
+        <div class="ln">(4) $\lambda_L = 16.8\sqrt{\dfrac{10^{29}}{2.5\times10^{28}}} = 16.8\cdot2 = 33.6$ nm.</div>
+        <div class="ln">(5) $B_{c1} = \dfrac{2.068\times10^{-15}}{\pi(1.5\times10^{-7})^2} = \dfrac{2.068\times10^{-15}}{7.069\times10^{-14}} = 0.0293$ T; $B_{c2} = \dfrac{2.068\times10^{-15}}{\pi(5.0\times10^{-9})^2} = 26.3$ T.</div>
+        <div class="ln">(6) $V = \dfrac{f}{483.6\ \text{MHz/}\mu\text{V}} = \dfrac{2420\ \text{MHz}}{483.6} = 5.00\ \mu$V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) From $\nabla\times\mathbf B = \mu_0\mathbf J$ and $\mathbf J = -(n_se^2/m)\mathbf A$ derive $\nabla^2\mathbf B = \mathbf B/\lambda_L^2$. <br>
+      (8) Explain why a perfect conductor and a superconductor behave differently when a field is applied before cooling through $T_c$. <br>
+      (9) The Josephson junction acts as a voltage-to-frequency converter. Why can the frequency be measured to a precision far better than the voltage?
+      <div class="hint">For (7), take the curl of Ampère's law and use $\nabla\times\mathbf A = \mathbf B$ and $\nabla\cdot\mathbf B = 0$.</div>
+      <div class="walk">
+        <div class="ln">(7) $\nabla\times(\nabla\times\mathbf B) = \mu_0\nabla\times\mathbf J = -\dfrac{\mu_0n_se^2}{m}\nabla\times\mathbf A = -\dfrac{\mathbf B}{\lambda_L^2}$. Since $\nabla\times(\nabla\times\mathbf B) = \nabla(\nabla\cdot\mathbf B) - \nabla^2\mathbf B = -\nabla^2\mathbf B$, we get $\nabla^2\mathbf B = \mathbf B/\lambda_L^2$.</div>
+        <div class="ln">(8) A perfect conductor ($\sigma \to \infty$) keeps $\dot{\mathbf B} = 0$: it freezes the flux present at the moment it becomes perfect, so a field applied before cooling stays inside. A superconductor expels the field on cooling through $T_c$ (Meissner), so $\mathbf B = 0$ regardless of history: a thermodynamic state, not just a dynamic one.</div>
+        <div class="ln">(9) $f = (2e/h)V$ with $2e/h$ a ratio of fundamental constants, and frequency is the most accurately measurable quantity (atomic clocks). The voltage then follows from $V = hf/2e$, so the volt is defined through a frequency.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>What are the two defining properties of a superconductor, and why is the Meissner effect more than perfect conductivity?</li>
+      <li>How does an attraction between electrons arise, and what do Cooper pairs explain (gap, flux quantum, isotope effect)?</li>
+      <li>What distinguishes a type II from a type I superconductor, and why is it more useful?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Zero resistance and perfect diamagnetism ($\mathbf B = 0$ inside). A perfect conductor would only freeze the flux already inside; a superconductor expels it on cooling, so the state is independent of history.</div>
+        <div class="ln">2. One electron distorts the lattice, and a second is attracted to the distortion (phonon exchange). The pairs condense into one state. Breaking a pair costs the gap $3.52kT_c$. The charge $2e$ gives $\Phi_0 = h/2e$. The phonon mechanism gives $T_c \propto M^{-1/2}$.</div>
+        <div class="ln">3. Type II has $\kappa \gt 1/\sqrt2$. It admits flux as quantised vortices between $H_{c1}$ and $H_{c2}$ and stays superconducting up to very high fields. This is why magnets and MRI coils use type II wire.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on the critical field, the London depth, flux quanta, the Josephson frequency and the critical fields of type II superconductors.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 8.08 complete: Module 8 is finished</h2>
+    <p>You can now describe the Meissner effect, use the London and BCS results, compute $\lambda$, $\xi$, $H_{c1}$, $H_{c2}$, the gap and the Josephson frequency, and handle the Ginzburg–Landau free energy. That completes Module 8: crystals, diffraction, phonons, electrons, bands, semiconductors, magnetism and superconductivity. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive the London equation (step 13, question 7) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-08'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

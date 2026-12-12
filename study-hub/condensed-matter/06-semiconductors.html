@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Semiconductors · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-06" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Semiconductors</h1>
+  <p class="meta">Module 8 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>One impurity atom in a hundred million</h2>
+    <p>Pure silicon at room temperature is a poor conductor: about one electron in $10^{12}$ is free to move. Add one phosphorus atom for every $10^7$ silicon atoms and the conductivity rises by a factor of about $10^5$.</p>
+    <p>That is the whole secret of the transistor, the solar cell and the LED. The gap of lesson 8.05 is small enough that a little heat or a few impurities put carriers into the bands.</p>
+    <div class="idea">A semiconductor is a crystal with a gap of about 0.1–3 eV. Its conductivity is set by the number of electrons in the conduction band and holes in the valence band. Both numbers can be tuned by temperature, by doping and by light.</div>
+    <p>This lesson uses the band picture and the effective mass of lesson 8.05, and the Fermi–Dirac and Boltzmann statistics of Module 5.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) At $T = 300$ K, find $kT$ in eV, using $k = 8.617\times10^{-5}$ eV/K. <br>
+      (2) Evaluate $e^{-10}$ and $e^{5}$ to two significant figures. <br>
+      (3) State the Boltzmann factor for a state of energy $E$ above the reference level. <br>
+      (4) What is the Hall coefficient of a metal with $n$ electrons per unit volume? <br>
+      (5) Write the relation between current density, conductivity and electric field.
+      <div class="walk">
+        <div class="ln">(1) $kT = 8.617\times10^{-5}\cdot300 = 0.02585$ eV.</div>
+        <div class="ln">(2) $e^{-10} = 4.5\times10^{-5}$ and $e^5 = 1.5\times10^2$ (148).</div>
+        <div class="ln">(3) $e^{-E/kT}$.</div>
+        <div class="ln">(4) $R_H = -\dfrac{1}{ne}$ (negative for electrons).</div>
+        <div class="ln">(5) $\mathbf J = \sigma\mathbf E$.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $kT = 0.0259$ eV at 300 K; Boltzmann factor $e^{-E/kT}$; $R_H = -1/ne$ for electrons; $\mathbf J = \sigma\mathbf E$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Intrinsic semiconductors & the gap">
+    <h2>Step 3 · Intrinsic semiconductors</h2>
+    <div class="idea">In a pure (intrinsic) semiconductor at $T = 0$ the valence band is full and the conduction band is empty. At $T \gt 0$ thermal energy lifts some electrons across the gap $E_g$. Each one leaves a hole behind, so the electron and hole concentrations are equal: $n = p = n_i$. Typical gaps at room temperature: Ge $0.66$ eV, Si $1.12$ eV, GaAs $1.42$ eV. In a <b>direct-gap</b> material (GaAs) the band extrema sit at the same $k$, so light can create or absorb pairs. In an <b>indirect-gap</b> material (Si, Ge) a phonon must supply the missing crystal momentum.</div>
+    <div class="example"><span class="tagline">Worked example: compare $E_g$ with $kT$ for Si at $300$ K, and find the Boltzmann factor $e^{-E_g/2kT}$ that controls $n_i$</span>
+      <div class="walk">
+        <div class="ln">$kT = 0.02585$ eV.</div>
+        <div class="ln">$\dfrac{E_g}{kT} = \dfrac{1.12}{0.02585} = 43.3$: the gap is about 43 times $kT$.</div>
+        <div class="ln">$\dfrac{E_g}{2kT} = 21.66$, and $e^{-21.66} = 3.9\times10^{-10}$.</div>
+        <div class="ln">So only a tiny fraction of the electrons is excited, which is why intrinsic silicon is such a poor conductor.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Repeat the calculation for germanium ($E_g = 0.66$ eV) at $300$ K, and state which material has the larger intrinsic carrier concentration.
+      <div class="walk">
+        <div class="ln">$\dfrac{E_g}{2kT} = \dfrac{0.66}{2\cdot0.02585} = 12.77$.</div>
+        <div class="ln">$e^{-12.77} = 2.8\times10^{-6}$.</div>
+        <div class="ln">This is about $7\times10^3$ times larger than for Si ($3.9\times10^{-10}$), so Ge has the larger $n_i$ at a given temperature (a smaller gap gives more carriers).</div>
+      </div>
+    </div>
+    <div class="remember">Intrinsic: $n = p = n_i$, and $n_i \propto e^{-E_g/2kT}$. Gaps: Ge $0.66$, Si $1.12$, GaAs $1.42$ eV. Direct gap (GaAs): light couples directly; indirect gap (Si, Ge): a phonon is needed.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Carrier concentrations & temperature">
+    <h2>Step 4 · Carrier concentrations and their temperature dependence</h2>
+    <div class="idea">For non-degenerate semiconductors, the electron and hole concentrations satisfy the <b>law of mass action</b>: $$np = n_i^2 = N_cN_v\,e^{-E_g/kT},$$ where $N_c$ and $N_v$ (proportional to $T^{3/2}$) are the effective densities of states of the bands. So $$n_i \propto T^{3/2}\,e^{-E_g/2kT}.$$ The exponential dominates: $n_i$ climbs very fast with temperature. In practice take $n_i = 1.5\times10^{16}\ \text{m}^{-3}$ for Si at $300$ K.</div>
+    <div class="example"><span class="tagline">Worked example: by what factor does $n_i$ of silicon ($E_g = 1.12$ eV) increase when $T$ rises from $300$ K to $400$ K?</span>
+      <div class="walk">
+        <div class="ln">Ratio $= \left(\dfrac{400}{300}\right)^{3/2}\exp\left[\dfrac{E_g}{2k}\left(\dfrac1{300} - \dfrac1{400}\right)\right]$.</div>
+        <div class="ln">$\left(\dfrac43\right)^{3/2} = 1.540$.</div>
+        <div class="ln">$\dfrac{E_g}{2k} = \dfrac{1.12}{2\cdot8.617\times10^{-5}} = 6499$ K, and $\dfrac1{300} - \dfrac1{400} = 8.333\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">Exponent: $6499\cdot8.333\times10^{-4} = 5.415$, and $e^{5.415} = 225$.</div>
+        <div class="ln">Ratio $= 1.540\cdot225 = 346$. A rise of 100 K multiplies $n_i$ by about 350.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does $n_i$ of germanium ($E_g = 0.66$ eV) increase from $300$ K to $350$ K? (Use $k = 8.617\times10^{-5}$ eV/K.)
+      <div class="walk">
+        <div class="ln">$\left(\dfrac{350}{300}\right)^{3/2} = 1.1667^{1.5} = 1.260$.</div>
+        <div class="ln">$\dfrac{E_g}{2k} = \dfrac{0.66}{1.7235\times10^{-4}} = 3829$ K; $\dfrac1{300} - \dfrac1{350} = 4.762\times10^{-4}$ K⁻¹.</div>
+        <div class="ln">Exponent: $3829\cdot4.762\times10^{-4} = 1.824$, and $e^{1.824} = 6.19$.</div>
+        <div class="ln">Ratio $= 1.260\cdot6.19 = 7.8$.</div>
+      </div>
+    </div>
+    <div class="remember">Mass action: $np = n_i^2 = N_cN_ve^{-E_g/kT}$. $n_i \propto T^{3/2}e^{-E_g/2kT}$ (the Boltzmann factor has $E_g/2$). Si at 300 K: $n_i \approx 1.5\times10^{16}$ m⁻³.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Doping: n-type and p-type">
+    <h2>Step 5 · Doping</h2>
+    <div class="idea">Replace a few Si atoms (4 valence electrons) by impurities. <br>• <b>Donor</b> (P, As: 5 electrons): the extra electron is easily freed into the conduction band, giving <b>n-type</b> material, with $n \approx N_d$. <br>• <b>Acceptor</b> (B, Al: 3 electrons): the missing electron is a hole in the valence band, giving <b>p-type</b> material, with $p \approx N_a$. <br>The minority carrier concentration follows from mass action: $$p = \frac{n_i^2}{n}\ (\text{n-type}),\qquad n = \frac{n_i^2}{p}\ (\text{p-type}).$$ Doping creates many majority carriers and suppresses the minority ones.</div>
+    <div class="example"><span class="tagline">Worked example: silicon doped with $N_d = 1.0\times10^{22}\ \text{m}^{-3}$ of phosphorus, $n_i = 1.5\times10^{16}\ \text{m}^{-3}$. Find $n$ and $p$</span>
+      <div class="walk">
+        <div class="ln">All donors are ionised at room temperature: $n \approx N_d = 1.0\times10^{22}\ \text{m}^{-3}$.</div>
+        <div class="ln">$n_i^2 = (1.5\times10^{16})^2 = 2.25\times10^{32}\ \text{m}^{-6}$.</div>
+        <div class="ln">$p = \dfrac{n_i^2}{n} = \dfrac{2.25\times10^{32}}{1.0\times10^{22}} = 2.25\times10^{10}\ \text{m}^{-3}$.</div>
+        <div class="ln">The majority carriers outnumber the minority carriers by $\dfrac{10^{22}}{2.25\times10^{10}} \approx 4\times10^{11}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Silicon is doped with $N_a = 4.0\times10^{21}\ \text{m}^{-3}$ of boron. Find $p$ and $n$ at $300$ K ($n_i = 1.5\times10^{16}\ \text{m}^{-3}$).
+      <div class="walk">
+        <div class="ln">$p \approx N_a = 4.0\times10^{21}\ \text{m}^{-3}$ (p-type).</div>
+        <div class="ln">$n = \dfrac{n_i^2}{p} = \dfrac{2.25\times10^{32}}{4.0\times10^{21}} = 5.6\times10^{10}\ \text{m}^{-3}$.</div>
+      </div>
+    </div>
+    <div class="remember">Donors give n-type ($n \approx N_d$), acceptors give p-type ($p \approx N_a$). Minority carriers: $n_i^2/n$ or $n_i^2/p$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Compensated doping">
+    <h2>Step 6 · Both donors and acceptors present</h2>
+    <div class="idea">If both kinds of impurity are present, the electrons from the donors fill the acceptor states first. The net carrier concentration is the <b>difference</b>: <br>• If $N_d \gt N_a$: n-type with $n \approx N_d - N_a$. <br>• If $N_a \gt N_d$: p-type with $p \approx N_a - N_d$. <br>The conductivity is then $\sigma = e\left(n\mu_n + p\mu_p\right)$ with the minority term negligible.</div>
+    <div class="example"><span class="tagline">Worked example: Si contains $N_d = 3.0\times10^{21}\ \text{m}^{-3}$ and $N_a = 1.0\times10^{21}\ \text{m}^{-3}$. The electron mobility is $0.13\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$. Find the type and the conductivity</span>
+      <div class="walk">
+        <div class="ln">$N_d \gt N_a$, so the material is n-type.</div>
+        <div class="ln">$n = N_d - N_a = 3.0\times10^{21} - 1.0\times10^{21} = 2.0\times10^{21}\ \text{m}^{-3}$.</div>
+        <div class="ln">The hole term is negligible: $p = n_i^2/n \approx 10^{11}\ \text{m}^{-3}$.</div>
+        <div class="ln">$\sigma = ne\mu_n = 2.0\times10^{21}\cdot1.602\times10^{-19}\cdot0.13 = 41.7\ \Omega^{-1}\text{m}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A silicon sample has $N_d = 2.0\times10^{21}\ \text{m}^{-3}$ and $N_a = 5.0\times10^{21}\ \text{m}^{-3}$. The hole mobility is $0.05\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$. Find the type, the majority concentration and the conductivity.
+      <div class="walk">
+        <div class="ln">$N_a \gt N_d$: p-type.</div>
+        <div class="ln">$p = N_a - N_d = 3.0\times10^{21}\ \text{m}^{-3}$.</div>
+        <div class="ln">$\sigma = pe\mu_p = 3.0\times10^{21}\cdot1.602\times10^{-19}\cdot0.05 = 24.0\ \Omega^{-1}\text{m}^{-1}$.</div>
+      </div>
+    </div>
+    <div class="remember">Compensation: net doping $|N_d - N_a|$ sets the majority concentration. $\sigma = e(n\mu_n + p\mu_p)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Donor levels: a hydrogen atom in a crystal">
+    <h2>Step 7 · Donor binding energy</h2>
+    <div class="idea">The extra electron of a donor orbits the positive ion like the electron in a hydrogen atom, but with two changes: the electron has effective mass $m^*$, and the crystal screens the Coulomb force by the dielectric constant $\varepsilon_r$. Scaling the hydrogen results: $$E_d = 13.6\ \text{eV}\cdot\frac{m^*/m}{\varepsilon_r^2},\qquad a^* = 0.529\ \text{Å}\cdot\frac{\varepsilon_r}{m^*/m}.$$ The result is a binding energy of a few meV to tens of meV, comparable with $kT$, so donors ionise easily. The orbit is large, spanning many lattice sites, which justifies the use of the bulk $\varepsilon_r$.</div>
+    <div class="example"><span class="tagline">Worked example: find $E_d$ and $a^*$ for $m^* = 0.26\,m$ and $\varepsilon_r = 11.7$ (silicon)</span>
+      <div class="walk">
+        <div class="ln">$\varepsilon_r^2 = 11.7^2 = 136.9$.</div>
+        <div class="ln">$E_d = 13.6\cdot\dfrac{0.26}{136.9} = 13.6\cdot1.899\times10^{-3} = 0.0258$ eV $= 25.8$ meV.</div>
+        <div class="ln">$a^* = 0.529\cdot\dfrac{11.7}{0.26} = 0.529\cdot45.0 = 23.8$ Å.</div>
+        <div class="ln">$E_d \approx kT = 25.9$ meV at 300 K, so at room temperature the donors are ionised. (Measured: 45 meV for P in Si, the same order.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $E_d$ and $a^*$ for germanium, with $m^* = 0.12\,m$ and $\varepsilon_r = 16$.
+      <div class="walk">
+        <div class="ln">$\varepsilon_r^2 = 256$.</div>
+        <div class="ln">$E_d = 13.6\cdot\dfrac{0.12}{256} = 13.6\cdot4.69\times10^{-4} = 6.4\times10^{-3}$ eV $= 6.4$ meV.</div>
+        <div class="ln">$a^* = 0.529\cdot\dfrac{16}{0.12} = 0.529\cdot133.3 = 70.5$ Å.</div>
+        <div class="ln">Even smaller $E_d$ and a larger orbit than in Si, because $m^*$ is smaller and $\varepsilon_r$ is larger.</div>
+      </div>
+    </div>
+    <div class="remember">Hydrogenic donor: $E_d = 13.6\ \text{eV}\,(m^*/m)/\varepsilon_r^2$ and $a^* = 0.529\ \text{Å}\,\varepsilon_r/(m^*/m)$. Si: about $26$ meV and $24$ Å (rough; measured $45$ meV).</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Mobility & conductivity">
+    <h2>Step 8 · Mobility and conductivity</h2>
+    <div class="idea">The <b>mobility</b> $\mu$ is the drift velocity per unit field, $v_d = \mu E$, with $\mu = e\tau/m^*$. Electrons and holes both carry current in the same direction: $$\sigma = e\left(n\mu_n + p\mu_p\right).$$ For an intrinsic sample, $\sigma_i = n_ie(\mu_n + \mu_p)$. In an extrinsic sample the majority term dominates. The mobility falls at high temperature (phonon scattering) and at high doping (impurity scattering), but $n_i$ rises so quickly that $\sigma_i$ increases with $T$: semiconductors have a negative temperature coefficient of resistance, unlike metals.</div>
+    <div class="example"><span class="tagline">Worked example: the conductivity of n-type Si with $n = 1.0\times10^{22}\ \text{m}^{-3}$ and $\mu_n = 0.13\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$, and the drift velocity in a field of $100\ \text{V/m}$</span>
+      <div class="walk">
+        <div class="ln">$\sigma = ne\mu_n = 1.0\times10^{22}\cdot1.602\times10^{-19}\cdot0.13$.</div>
+        <div class="ln">$ne = 1602\ \text{C/m}^3$, so $\sigma = 1602\cdot0.13 = 208\ \Omega^{-1}\text{m}^{-1}$.</div>
+        <div class="ln">$v_d = \mu_nE = 0.13\cdot100 = 13$ m/s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the intrinsic conductivity of silicon at $300$ K, with $n_i = 1.5\times10^{16}\ \text{m}^{-3}$, $\mu_n = 0.13$ and $\mu_p = 0.05\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$.
+      <div class="walk">
+        <div class="ln">$\mu_n + \mu_p = 0.18\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$.</div>
+        <div class="ln">$n_ie = 1.5\times10^{16}\cdot1.602\times10^{-19} = 2.40\times10^{-3}\ \text{C/m}^3$.</div>
+        <div class="ln">$\sigma_i = 2.40\times10^{-3}\cdot0.18 = 4.3\times10^{-4}\ \Omega^{-1}\text{m}^{-1}$.</div>
+        <div class="ln">This is $5\times10^5$ times smaller than the doped sample above.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma = e(n\mu_n + p\mu_p)$; $v_d = \mu E$; $\mu = e\tau/m^*$. Intrinsic $\sigma$ rises with $T$ (through $n_i$), so a semiconductor's resistance falls on heating.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Hall effect in semiconductors">
+    <h2>Step 9 · The Hall effect: the sign tells the carrier type</h2>
+    <div class="idea">For a single carrier type the Hall coefficient is $$R_H = -\frac{1}{ne}\ (\text{n-type}),\qquad R_H = +\frac{1}{pe}\ (\text{p-type}).$$ A current $I$ through a slab of thickness $t$ in a field $B$ gives the Hall voltage $V_H = R_H\dfrac{IB}{t}$. Measuring the sign of $V_H$ identifies electrons or holes (something a conductivity measurement cannot do), and its size gives the carrier density.</div>
+    <div class="example"><span class="tagline">Worked example: a p-type slab with $p = 1.0\times10^{22}\ \text{m}^{-3}$ and thickness $t = 0.50$ mm carries $I = 1.0$ mA in $B = 0.50$ T. Find $R_H$ and $V_H$</span>
+      <div class="walk">
+        <div class="ln">$R_H = \dfrac{1}{pe} = \dfrac{1}{1.0\times10^{22}\cdot1.602\times10^{-19}} = \dfrac{1}{1602} = 6.24\times10^{-4}\ \text{m}^3/\text{C}$ (positive).</div>
+        <div class="ln">$V_H = R_H\dfrac{IB}{t} = 6.24\times10^{-4}\cdot\dfrac{1.0\times10^{-3}\cdot0.50}{0.50\times10^{-3}}$.</div>
+        <div class="ln">$\dfrac{IB}{t} = \dfrac{5.0\times10^{-4}}{5.0\times10^{-4}} = 1.0$ (units T A/m).</div>
+        <div class="ln">$V_H = 6.24\times10^{-4}$ V $= 0.62$ mV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A Hall sensor measures $V_H = 2.5$ mV with $I = 2.0$ mA, $B = 0.25$ T and $t = 0.40$ mm. Find $R_H$ and the carrier density, and the sign if the polarity shows electrons.
+      <div class="walk">
+        <div class="ln">$R_H = \dfrac{V_Ht}{IB} = \dfrac{2.5\times10^{-3}\cdot0.40\times10^{-3}}{2.0\times10^{-3}\cdot0.25} = \dfrac{1.0\times10^{-6}}{5.0\times10^{-4}} = 2.0\times10^{-3}\ \text{m}^3/\text{C}$ in magnitude.</div>
+        <div class="ln">$|n| = \dfrac{1}{|R_H|e} = \dfrac{1}{2.0\times10^{-3}\cdot1.602\times10^{-19}} = 3.1\times10^{21}\ \text{m}^{-3}$.</div>
+        <div class="ln">For electrons, $R_H = -2.0\times10^{-3}\ \text{m}^3/\text{C}$ (negative).</div>
+      </div>
+    </div>
+    <div class="remember">$R_H = -1/ne$ (n-type), $+1/pe$ (p-type); $V_H = R_HIB/t$. The sign of $R_H$ gives the sign of the carrier. Lesson 8.04 used the same law for metals.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="The p–n junction">
+    <h2>Step 10 · The p–n junction and its built-in potential</h2>
+    <div class="idea">Join p-type and n-type material. Electrons diffuse from n to p and holes the other way, leaving behind charged donor and acceptor ions: a <b>depletion layer</b> with an electric field. Equilibrium is reached when the field stops the diffusion. The potential step across the junction is $$V_{bi} = \frac{kT}{e}\ln\frac{N_aN_d}{n_i^2}.$$ A forward bias lowers the barrier and allows a large current; a reverse bias raises it. The junction therefore rectifies.</div>
+    <div class="example"><span class="tagline">Worked example: a silicon junction with $N_a = 1.0\times10^{23}\ \text{m}^{-3}$, $N_d = 1.0\times10^{22}\ \text{m}^{-3}$ at $300$ K ($kT/e = 0.02585$ V, $n_i = 1.5\times10^{16}\ \text{m}^{-3}$). Find $V_{bi}$</span>
+      <div class="walk">
+        <div class="ln">$N_aN_d = 10^{23}\cdot10^{22} = 10^{45}\ \text{m}^{-6}$.</div>
+        <div class="ln">$n_i^2 = 2.25\times10^{32}\ \text{m}^{-6}$.</div>
+        <div class="ln">$\dfrac{N_aN_d}{n_i^2} = 4.44\times10^{12}$, so $\ln(4.44\times10^{12}) = 29.12$.</div>
+        <div class="ln">$V_{bi} = 0.02585\cdot29.12 = 0.753$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $V_{bi}$ for a symmetric silicon junction with $N_a = N_d = 1.0\times10^{22}\ \text{m}^{-3}$ at $300$ K.
+      <div class="walk">
+        <div class="ln">$N_aN_d = 10^{44}$ and $n_i^2 = 2.25\times10^{32}$, so the ratio is $4.44\times10^{11}$.</div>
+        <div class="ln">$\ln(4.44\times10^{11}) = 26.82$.</div>
+        <div class="ln">$V_{bi} = 0.02585\cdot26.82 = 0.693$ V.</div>
+        <div class="ln">The built-in voltage is a fraction of $E_g/e = 1.12$ V and rises with doping.</div>
+      </div>
+    </div>
+    <div class="remember">p–n junction: depletion layer, built-in potential $V_{bi} = (kT/e)\ln(N_aN_d/n_i^2)$, rectifying. Forward bias lowers the barrier; reverse bias raises it. (Diodes and circuits belong to Module 6.)</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Solar cells">
+    <h2>Step 11 · The solar cell</h2>
+    <div class="idea">Light with photon energy above $E_g$ creates electron–hole pairs. The junction field separates them and drives a photocurrent. The cell's key numbers are the short-circuit current density $J_{sc}$, the open-circuit voltage $V_{oc}$ and the <b>fill factor</b> $FF$ (how square the I–V curve is, $FF \lt 1$). The efficiency is $$\eta = \frac{J_{sc}V_{oc}\,FF}{P_{in}}.$$ $V_{oc}$ is always below $E_g/e$.</div>
+    <div class="example"><span class="tagline">Worked example: a cell in sunlight of power density $100\ \text{mW/cm}^2$ has $J_{sc} = 25\ \text{mA/cm}^2$, $V_{oc} = 0.60$ V and $FF = 0.75$. Find the efficiency</span>
+      <div class="walk">
+        <div class="ln">Maximum output power density: $J_{sc}V_{oc}FF = 25\cdot0.60\cdot0.75 = 11.25\ \text{mW/cm}^2$.</div>
+        <div class="ln">$\eta = \dfrac{11.25}{100} = 0.1125 = 11.25\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A cell has $J_{sc} = 30\ \text{mA/cm}^2$ and $V_{oc} = 0.65$ V under $100\ \text{mW/cm}^2$. Find the efficiency when the fill factor is $0.80$, and when it falls to $0.50$.
+      <div class="walk">
+        <div class="ln">$J_{sc}V_{oc} = 30\cdot0.65 = 19.5\ \text{mW/cm}^2$.</div>
+        <div class="ln">$FF = 0.80$: $19.5\cdot0.80 = 15.6\ \text{mW/cm}^2$, so $\eta = 15.6\%$.</div>
+        <div class="ln">$FF = 0.50$: $19.5\cdot0.50 = 9.75\ \text{mW/cm}^2$, so $\eta = 9.75\%$.</div>
+        <div class="ln">The efficiency is proportional to the fill factor: it falls by the ratio $0.50/0.80 = 0.625$.</div>
+      </div>
+    </div>
+    <div class="remember">Solar cell: $\eta = J_{sc}V_{oc}FF/P_{in}$, with $V_{oc} \lt E_g/e$ and $FF \lt 1$. Efficiency is proportional to the fill factor.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">CSIR asks for the conductivity of a doped sample (net doping and the right mobility), for the Boltzmann factor behind carrier or vacancy numbers, and for device quantities. The three questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q65</span>
+      A silicon sample has an electron mobility of $0.13\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$ and a hole mobility of $0.05\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$ at $300$ K. It is doped with phosphorus at a density of $1.5\times10^{21}\ \text{m}^{-3}$ and with aluminium at a density of $2.5\times10^{21}\ \text{m}^{-3}$. Find the conductivity at $300$ K. <br>
+      (A) $8\ \Omega^{-1}\text{m}^{-1}$ &nbsp; (B) $32\ \Omega^{-1}\text{m}^{-1}$ &nbsp; (C) $20.8\ \Omega^{-1}\text{m}^{-1}$ &nbsp; (D) $83.2\ \Omega^{-1}\text{m}^{-1}$
+      <div class="walk">
+        <div class="ln">Phosphorus is a donor ($N_d = 1.5\times10^{21}$) and aluminium is an acceptor ($N_a = 2.5\times10^{21}$).</div>
+        <div class="ln">$N_a \gt N_d$, so the sample is p-type: $p = N_a - N_d = 1.0\times10^{21}\ \text{m}^{-3}$.</div>
+        <div class="ln">The electrons are negligible: $n = n_i^2/p \approx 2\times10^{11}\ \text{m}^{-3}$.</div>
+        <div class="ln">$\sigma = pe\mu_p = 1.0\times10^{21}\cdot1.6\times10^{-19}\cdot0.05 = 8.0\ \Omega^{-1}\text{m}^{-1}$. The answer is <b>(A)</b> (book: A ✓).</div>
+        <div class="ln">Trap: using the donor density alone with $\mu_n$, or adding the two densities, gives the other options.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q74</span>
+      The power density of sunlight incident on a solar cell is $100\ \text{mW/cm}^2$. Its short-circuit current density is $30\ \text{mA/cm}^2$ and its open-circuit voltage is $0.7$ V. If the fill factor of the cell decreases from $0.8$ to $0.5$, the percentage efficiency decreases from <br>
+      (A) 42.0 to 26.2 &nbsp; (B) 24.0 to 16.8 &nbsp; (C) 21.0 to 10.5 &nbsp; (D) 16.8 to 10.5
+      <div class="walk">
+        <div class="ln">$J_{sc}V_{oc} = 30\cdot0.7 = 21\ \text{mW/cm}^2$.</div>
+        <div class="ln">$FF = 0.8$: $\eta = \dfrac{21\cdot0.8}{100} = 0.168 = 16.8\%$.</div>
+        <div class="ln">$FF = 0.5$: $\eta = \dfrac{21\cdot0.5}{100} = 0.105 = 10.5\%$.</div>
+        <div class="ln">The answer is <b>(D)</b> (book: D ✓). Option (C) forgets the fill factor in the first value.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q70</span>
+      The energy required to create a lattice vacancy in a crystal is $1$ eV. Find the ratio of the number densities of vacancies, $n(1200\ \text{K})/n(300\ \text{K})$, when the crystal is in equilibrium at $1200$ K and at $300$ K respectively. <br>
+      (A) $\exp(-30)$ &nbsp; (B) $\exp(-15)$ &nbsp; (C) $\exp(15)$ &nbsp; (D) $\exp(30)$
+      <div class="hint">The vacancy density follows the Boltzmann factor $n \propto e^{-E/kT}$.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{n(1200)}{n(300)} = \exp\left[\dfrac{E}{k}\left(\dfrac1{300} - \dfrac1{1200}\right)\right] = \exp\left[\dfrac{E}{k}\cdot\dfrac{3}{1200}\right]$.</div>
+        <div class="ln">$\dfrac{E}{kT}$ at $300$ K: $\dfrac{1}{8.617\times10^{-5}\cdot300} = 38.7$, and at $1200$ K: $\dfrac{1}{8.617\times10^{-5}\cdot1200} = 9.67$.</div>
+        <div class="ln">Exponent: $38.7 - 9.67 = 29.0$, so the ratio is $e^{29}$.</div>
+        <div class="ln">This is closest to $\exp(30)$: the answer is <b>(D)</b> (sign positive: more vacancies at the higher temperature). The question is not strictly semiconductor physics, but it uses the same Boltzmann factor as $n_i$.</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: net doping $|N_d - N_a|$ and the matching mobility; $\eta = J_{sc}V_{oc}FF/P_{in}$; Boltzmann ratios $\exp[\frac Ek(\frac1{T_1} - \frac1{T_2})]$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A silicon sample is doped with $N_d = 5.0\times10^{21}\ \text{m}^{-3}$ of arsenic. State the type and the electron concentration. <br>
+      (2) Find $p$ for the sample in (1), with $n_i = 1.5\times10^{16}\ \text{m}^{-3}$. <br>
+      (3) The Hall coefficient of a sample is negative. State the carrier type.
+      <div class="walk">
+        <div class="ln">(1) Arsenic is a donor: n-type, $n \approx N_d = 5.0\times10^{21}\ \text{m}^{-3}$.</div>
+        <div class="ln">(2) $p = \dfrac{2.25\times10^{32}}{5.0\times10^{21}} = 4.5\times10^{10}\ \text{m}^{-3}$.</div>
+        <div class="ln">(3) $R_H \lt 0$ means electrons (n-type).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find the conductivity of Si with $N_d = 4.0\times10^{21}$ and $N_a = 1.0\times10^{21}\ \text{m}^{-3}$ ($\mu_n = 0.13$, $\mu_p = 0.05\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$). <br>
+      (5) By what factor does $n_i$ of silicon ($E_g = 1.12$ eV) change from $300$ K to $350$ K? <br>
+      (6) A solar cell has $J_{sc} = 28\ \text{mA/cm}^2$, $V_{oc} = 0.62$ V and $FF = 0.78$ under $100\ \text{mW/cm}^2$. Find $\eta$.
+      <div class="walk">
+        <div class="ln">(4) n-type, $n = 3.0\times10^{21}\ \text{m}^{-3}$. $\sigma = 3.0\times10^{21}\cdot1.602\times10^{-19}\cdot0.13 = 62.5\ \Omega^{-1}\text{m}^{-1}$.</div>
+        <div class="ln">(5) $\left(\dfrac{350}{300}\right)^{3/2} = 1.260$; exponent $6499\cdot4.762\times10^{-4} = 3.095$, $e^{3.095} = 22.1$; ratio $= 1.260\cdot22.1 = 27.8$.</div>
+        <div class="ln">(6) $J_{sc}V_{oc}FF = 28\cdot0.62\cdot0.78 = 13.54\ \text{mW/cm}^2$, so $\eta = 13.5\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Derive $n_i \propto e^{-E_g/2kT}$ from the law of mass action $np = N_cN_ve^{-E_g/kT}$. <br>
+      (8) Explain why, in an intrinsic semiconductor, the Fermi level lies close to the middle of the gap, and why it is shifted upwards by n-type doping. <br>
+      (9) Why does the resistance of a metal increase with $T$ but that of an intrinsic semiconductor decrease?
+      <div class="walk">
+        <div class="ln">(7) Intrinsic: $n = p = n_i$, so $n_i^2 = N_cN_ve^{-E_g/kT}$. Take the square root: $n_i = \sqrt{N_cN_v}\,e^{-E_g/2kT}$, and $N_cN_v \propto T^3$ gives the $T^{3/2}$ prefactor.</div>
+        <div class="ln">(8) Intrinsic: electron and hole numbers must be equal. This needs $E_F$ near mid-gap (shifted slightly by the difference of $m_e^*$ and $m_h^*$). Donors add electrons, so $E_F$ must rise towards the conduction band to hold more of them.</div>
+        <div class="ln">(9) In a metal $n$ is fixed and the scattering time $\tau$ falls with $T$ (more phonons), so $\sigma = ne^2\tau/m^*$ falls. In an intrinsic semiconductor $n$ grows exponentially with $T$ and swamps the change in $\mu$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why does doping a semiconductor with a tiny fraction of impurities change its conductivity so much?</li>
+      <li>What does the law of mass action say, and what does it imply for the minority carriers in doped material?</li>
+      <li>How would you tell experimentally whether a sample is n-type or p-type?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Intrinsic silicon has only about $10^{16}$ carriers per m³, one in $10^{12}$ atoms. A donor or acceptor level lies within a few tens of meV of a band edge, so almost every impurity atom supplies a carrier. Even $10^{22}$ impurities per m³ (one in $10^7$ atoms) multiply the carrier number by $10^6$.</div>
+        <div class="ln">2. $np = n_i^2$ at equilibrium. If doping raises $n$ by a large factor, $p$ is reduced by the same factor: the minority carriers become very few.</div>
+        <div class="ln">3. Measure the sign of the Hall voltage (or the thermoelectric voltage): $R_H \lt 0$ for electrons (n-type) and $R_H \gt 0$ for holes (p-type).</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on carrier concentrations, conductivity, Hall voltage, the built-in potential and solar cells.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 8.06 complete</h2>
+    <p>You can now describe intrinsic and doped semiconductors, find carrier concentrations and conductivity, use mass action and Boltzmann factors, interpret the Hall effect, and compute the built-in potential of a junction and the efficiency of a solar cell. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> redo the conductivity question of step 12 from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

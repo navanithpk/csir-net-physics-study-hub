@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Magnetism · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Magnetism: dia-, para-, ferro- and antiferromagnetism</h1>
+  <p class="meta">Module 8 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why is iron magnetic and copper not?</h2>
+    <p>Iron, cobalt and nickel are the only common metals that stick to a magnet. Yet every atom has electrons with magnetic moments.</p>
+    <p>Classical physics cannot explain any of it. The Bohr–van Leeuwen theorem proves that a classical system in thermal equilibrium has no magnetisation at all. Magnetism is a purely quantum effect: it comes from electron spin and from the Pauli principle.</p>
+    <p>In 1907 Pierre Weiss proposed that each moment feels a huge internal "molecular field" from its neighbours. The field he needed was about 1000 T. Heisenberg explained it in 1928: it is the exchange interaction, an electrostatic effect, not a magnetic one.</p>
+    <div class="idea">Matter responds to a magnetic field in a few distinct ways. Which one occurs depends on whether the atoms carry permanent moments, and whether the moments talk to each other.</div>
+    <p>This lesson uses the spin and angular momentum of Module 4, the Boltzmann statistics of Module 5, and the electron states of lesson 8.05.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) State the value of the Bohr magneton $\mu_B$ in terms of $e$, $\hbar$ and $m$, and its value in J/T. <br>
+      (2) A two-level system has energies $\mp\mu B$. Write the probabilities of the two levels at temperature $T$. <br>
+      (3) Expand $\tanh x$ for small $x$. <br>
+      (4) What are the allowed values of $J$ when two angular momenta $L$ and $S$ are added? <br>
+      (5) State the relation between $\mathbf B$, $\mathbf H$ and $\mathbf M$ in SI units.
+      <div class="walk">
+        <div class="ln">(1) $\mu_B = \dfrac{e\hbar}{2m} = 9.274\times10^{-24}$ J/T.</div>
+        <div class="ln">(2) Lower level: $P_- = \dfrac{e^{\mu B/kT}}{e^{\mu B/kT} + e^{-\mu B/kT}}$; upper: $P_+ = \dfrac{e^{-\mu B/kT}}{e^{\mu B/kT} + e^{-\mu B/kT}}$. Their difference is $\tanh(\mu B/kT)$.</div>
+        <div class="ln">(3) $\tanh x \approx x - \dfrac{x^3}{3}$.</div>
+        <div class="ln">(4) $J = |L - S|, |L - S| + 1, \dots, L + S$.</div>
+        <div class="ln">(5) $\mathbf B = \mu_0(\mathbf H + \mathbf M)$.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $\mu_B = e\hbar/2m = 9.274\times10^{-24}$ J/T; $\tanh x \approx x - x^3/3$; $\mathbf B = \mu_0(\mathbf H + \mathbf M)$; $J$ runs from $|L - S|$ to $L + S$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Susceptibility & types of magnetism">
+    <h2>Step 3 · Susceptibility and the classes of magnetic materials</h2>
+    <div class="idea">The magnetisation $M$ is the magnetic moment per unit volume. The (dimensionless, SI) <b>susceptibility</b> is $\chi = M/H$. The sign and size of $\chi$ sort materials into classes: <br>• <b>Diamagnetic:</b> $\chi \lt 0$, tiny ($\sim -10^{-5}$), independent of $T$. All matter has it. <br>• <b>Paramagnetic:</b> $\chi \gt 0$, small ($10^{-5}$–$10^{-3}$), falls as $1/T$. Needs permanent moments. <br>• <b>Ferromagnetic:</b> huge $\chi$, spontaneous magnetisation below the Curie temperature $T_C$. <br>• <b>Antiferromagnetic:</b> moments alternate, no net $M$, below the Néel temperature $T_N$. <br>• <b>Ferrimagnetic:</b> unequal antiparallel moments, a net $M$ (ferrites).</div>
+    <div class="example"><span class="tagline">Worked example: a sample has $\chi = -1.0\times10^{-5}$ in a field $H = 8.0\times10^4$ A/m. Find $M$ and $B$, and state the class</span>
+      <div class="walk">
+        <div class="ln">$M = \chi H = -1.0\times10^{-5}\cdot8.0\times10^4 = -0.80$ A/m.</div>
+        <div class="ln">$B = \mu_0H(1 + \chi)$ with $\mu_0H = 4\pi\times10^{-7}\cdot8.0\times10^4 = 0.100531$ T, so $B = 0.100531\cdot(1 - 1.0\times10^{-5}) = 0.100530$ T: slightly less than $\mu_0H$.</div>
+        <div class="ln">$\chi \lt 0$ and tiny: a diamagnet (it is weakly repelled by the field).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A paramagnetic sample has $\chi = 3.0\times10^{-4}$ in a field $H = 1.0\times10^{5}$ A/m. Find $M$ and the ratio $B/(\mu_0H)$.
+      <div class="walk">
+        <div class="ln">$M = \chi H = 3.0\times10^{-4}\cdot1.0\times10^5 = 30$ A/m.</div>
+        <div class="ln">$\dfrac{B}{\mu_0H} = 1 + \chi = 1.0003$.</div>
+        <div class="ln">The field inside is enhanced by only 0.03%: paramagnetism is a weak effect.</div>
+      </div>
+    </div>
+    <div class="remember">$\chi = M/H$ (SI). Dia: $\chi \sim -10^{-5}$, $T$-independent. Para: $\chi \sim 10^{-3}$–$10^{-5}$, $\propto 1/T$. Ferro: huge, with $M_s$ below $T_C$. Antiferro: no net $M$ below $T_N$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Diamagnetism">
+    <h2>Step 4 · Diamagnetism (Langevin)</h2>
+    <div class="idea">A magnetic field changes the orbital motion of every electron (Larmor precession at $\omega_L = eB/2m$). By Lenz's law the induced moment opposes the field. For $n$ atoms per unit volume, each with $Z$ electrons of mean square orbit radius $\langle r^2\rangle$: $$\chi = -\frac{\mu_0nZe^2\langle r^2\rangle}{6m}.$$ It is independent of temperature and proportional to the atomic size squared. It exists in all atoms, but it is easily swamped by paramagnetism where permanent moments are present.</div>
+    <div class="example"><span class="tagline">Worked example: a gas has $n = 2.7\times10^{25}\ \text{m}^{-3}$ atoms, each with $Z = 2$ electrons and $\langle r^2\rangle = 3.0\times10^{-21}\ \text{m}^2$. Find $\chi$</span>
+      <div class="walk">
+        <div class="ln">$\mu_0nZ = 4\pi\times10^{-7}\cdot2.7\times10^{25}\cdot2 = 6.786\times10^{19}$.</div>
+        <div class="ln">$e^2\langle r^2\rangle = (1.602\times10^{-19})^2\cdot3.0\times10^{-21} = 2.566\times10^{-38}\cdot3.0\times10^{-21} = 7.70\times10^{-59}$.</div>
+        <div class="ln">$6m = 6\cdot9.109\times10^{-31} = 5.466\times10^{-30}$ kg.</div>
+        <div class="ln">$\chi = -\dfrac{6.786\times10^{19}\cdot7.70\times10^{-59}}{5.466\times10^{-30}} = -\dfrac{5.225\times10^{-39}}{5.466\times10^{-30}} = -9.6\times10^{-10}$.</div>
+        <div class="ln">A tiny negative number, as expected for a gas. In a solid, $n$ is about $10^3$ times larger.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If $\langle r^2\rangle$ is doubled for the same atoms (all else fixed), by what factor does $\chi$ change, and what is the new value of $\chi$ for the gas above?
+      <div class="walk">
+        <div class="ln">$\chi \propto \langle r^2\rangle$, so $\chi$ doubles.</div>
+        <div class="ln">$\chi_{\text{new}} = 2\cdot(-9.6\times10^{-10}) = -1.9\times10^{-9}$.</div>
+        <div class="ln">Large atoms (big orbits) are more diamagnetic. The sign is unchanged.</div>
+      </div>
+    </div>
+    <div class="remember">Diamagnetism: $\chi = -\mu_0nZe^2\langle r^2\rangle/6m \lt 0$, independent of $T$, present in all matter, from the Larmor precession of orbits.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Paramagnetism: the two-level model">
+    <h2>Step 5 · Paramagnetism: spin-½ moments</h2>
+    <div class="idea">Take $n$ atoms per unit volume, each with a permanent moment $\mu = \mu_B$ that can be parallel or antiparallel to $\mathbf B$ (spin ½). The Boltzmann populations give $$M = n\mu_B\tanh\frac{\mu_BB}{kT}.$$ At small $x = \mu_BB/kT$ ($\tanh x \approx x$) the magnetisation is linear in the field: $$M = \frac{n\mu_B^2B}{kT}\ \Longrightarrow\ \chi = \frac{\mu_0n\mu_B^2}{kT} = \frac CT\quad\text{(Curie's law)}.$$ At large $x$ the magnetisation saturates at $n\mu_B$: all moments aligned.</div>
+    <div class="example"><span class="tagline">Worked example: $n = 1.0\times10^{28}\ \text{m}^{-3}$ spin-½ moments of $\mu_B = 9.274\times10^{-24}$ J/T in $B = 1.0$ T at $T = 300$ K. Find $x$, $M$ and $\chi$</span>
+      <div class="walk">
+        <div class="ln">$kT = 1.381\times10^{-23}\cdot300 = 4.142\times10^{-21}$ J.</div>
+        <div class="ln">$x = \dfrac{\mu_BB}{kT} = \dfrac{9.274\times10^{-24}}{4.142\times10^{-21}} = 2.24\times10^{-3}$ (a small number, so $\tanh x \approx x$).</div>
+        <div class="ln">$M = n\mu_Bx = 1.0\times10^{28}\cdot9.274\times10^{-24}\cdot2.24\times10^{-3} = 2.08\times10^2$ A/m.</div>
+        <div class="ln">$\chi = \dfrac{\mu_0M}{B} = \dfrac{4\pi\times10^{-7}\cdot208}{1.0} = 2.6\times10^{-4}$.</div>
+        <div class="ln">The saturation value $n\mu_B = 9.3\times10^4$ A/m is 450 times larger: at room temperature a field of 1 T aligns only 0.22% of the moments.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For the same sample at $T = 3.0$ K and $B = 1.0$ T, find $x$ and the fraction $M/(n\mu_B)$.
+      <div class="walk">
+        <div class="ln">$kT = 1.381\times10^{-23}\cdot3.0 = 4.142\times10^{-23}$ J.</div>
+        <div class="ln">$x = \dfrac{9.274\times10^{-24}}{4.142\times10^{-23}} = 0.224$.</div>
+        <div class="ln">$\dfrac{M}{n\mu_B} = \tanh(0.224) = 0.220$. (The linear approximation gives $0.224$, still within 2%.)</div>
+        <div class="ln">At 100 times lower temperature the alignment is 100 times larger: $0.22$ against $0.0022$.</div>
+      </div>
+    </div>
+    <div class="remember">Spin-½ paramagnet: $M = n\mu_B\tanh(\mu_BB/kT)$. Small $x$: $\chi = \mu_0n\mu_B^2/kT = C/T$ (Curie). Large $x$: $M \to n\mu_B$ (saturation).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Atomic moments: Hund's rules">
+    <h2>Step 6 · The moment of an atom or ion: Hund's rules and the Landé $g$</h2>
+    <div class="idea">An ion has total spin $S$, orbital $L$ and $J = L + S$ (vectors). Its ground state follows <b>Hund's rules</b>: <br>1. Maximise $S$ (as many parallel spins as the Pauli principle allows). <br>2. Then maximise $L$. <br>3. Then $J = |L - S|$ if the shell is less than half full, and $J = L + S$ if more than half full (half-full: $L = 0$, $J = S$). <br>The moment is $\mu = g\sqrt{J(J+1)}\,\mu_B = p\,\mu_B$, with the Landé factor $$g = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}.$$</div>
+    <div class="example"><span class="tagline">Worked example: Fe³⁺ has the configuration $3d^5$. Find $S$, $L$, $J$, $g$ and the effective moment number $p$</span>
+      <div class="walk">
+        <div class="ln">A half-full $d$ shell has 5 parallel spins in the five orbitals $m_\ell = 2, 1, 0, -1, -2$: $S = \tfrac52$.</div>
+        <div class="ln">$L = \sum m_\ell = 2 + 1 + 0 - 1 - 2 = 0$. Half-full: $J = S = \tfrac52$.</div>
+        <div class="ln">$g = 1 + \dfrac{\tfrac52\cdot\tfrac72 + \tfrac52\cdot\tfrac72 - 0}{2\cdot\tfrac52\cdot\tfrac72} = 1 + 1 = 2$ (pure spin).</div>
+        <div class="ln">$p = g\sqrt{J(J+1)} = 2\sqrt{8.75} = 2\cdot2.958 = 5.92$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Ti³⁺ has one $3d$ electron. Use Hund's rules to find $S$, $L$, $J$, the Landé factor $g$ and $p = g\sqrt{J(J+1)}$.
+      <div class="walk">
+        <div class="ln">One electron: $S = \tfrac12$ and $L = 2$ (a $d$ electron, $m_\ell = 2$).</div>
+        <div class="ln">The shell is less than half full, so $J = |L - S| = 2 - \tfrac12 = \tfrac32$.</div>
+        <div class="ln">$J(J+1) = \tfrac{15}{4} = 3.75$, $S(S+1) = \tfrac34 = 0.75$, $L(L+1) = 6$.</div>
+        <div class="ln">$g = 1 + \dfrac{3.75 + 0.75 - 6}{2\cdot3.75} = 1 - \dfrac{1.5}{7.5} = 0.80$.</div>
+        <div class="ln">$p = 0.80\cdot\sqrt{3.75} = 0.80\cdot1.936 = 1.55$.</div>
+      </div>
+    </div>
+    <div class="remember">Hund: max $S$, then max $L$, then $J = |L - S|$ (less than half full) or $L + S$ (more than half). $\mu = g\sqrt{J(J+1)}\mu_B$, $g = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}$. Fe³⁺: $p = 5.92$; Ti³⁺: $p = 1.55$. (In $3d$ ions the crystal field quenches $L$, so the measured moment is close to $2\sqrt{S(S+1)}$.)</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Curie's law for real ions">
+    <h2>Step 7 · Curie's law for ions with spin and orbit</h2>
+    <div class="idea">For an ion of angular momentum $J$ at small $x$ the Brillouin function reduces to a linear law with the Curie constant $C$: $$\chi = \frac{\mu_0n\,p^2\mu_B^2}{3kT} = \frac CT,\qquad p = g\sqrt{J(J+1)}.$$ For $J = \tfrac12$ ($g = 2$) this is $p^2 = 3$, which reproduces $\chi = \mu_0n\mu_B^2/kT$ of the previous step. The $1/T$ law is a fingerprint of permanent moments. Heating randomises them.</div>
+    <div class="example"><span class="tagline">Worked example: $n = 1.0\times10^{28}\ \text{m}^{-3}$ Fe³⁺ ions ($p = 5.92$). Find $\chi$ at $300$ K and at $100$ K</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\mu_0n\mu_B^2}{k} = \dfrac{4\pi\times10^{-7}\cdot10^{28}\cdot(9.274\times10^{-24})^2}{1.381\times10^{-23}} = 7.83\times10^{-2}$ K.</div>
+        <div class="ln">$C = \dfrac{p^2}{3}\cdot7.83\times10^{-2} = \dfrac{35.0}{3}\cdot7.83\times10^{-2} = 0.913$ K.</div>
+        <div class="ln">$T = 300$ K: $\chi = \dfrac{0.913}{300} = 3.0\times10^{-3}$.</div>
+        <div class="ln">$T = 100$ K: $\chi = \dfrac{0.913}{100} = 9.1\times10^{-3}$, three times larger.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A salt obeys Curie's law. At $T = 300$ K its susceptibility is $4.0\times10^{-3}$. Find $\chi$ at $T = 77$ K, and the temperature at which $\chi = 1.0\times10^{-2}$.
+      <div class="walk">
+        <div class="ln">$C = \chi T = 4.0\times10^{-3}\cdot300 = 1.2$ K.</div>
+        <div class="ln">$\chi(77) = \dfrac{1.2}{77} = 1.56\times10^{-2}$.</div>
+        <div class="ln">$T = \dfrac{C}{\chi} = \dfrac{1.2}{1.0\times10^{-2}} = 120$ K.</div>
+      </div>
+    </div>
+    <div class="remember">Curie's law: $\chi = C/T$ with $C = \mu_0np^2\mu_B^2/3k$. A plot of $1/\chi$ against $T$ is a straight line through the origin.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Ferromagnetism: the Weiss molecular field">
+    <h2>Step 8 · Ferromagnetism: the Weiss molecular field and the Curie–Weiss law</h2>
+    <div class="idea">Assume that each moment feels, besides the applied field, an internal field proportional to the magnetisation: $B_{\text{eff}} = B + \lambda\mu_0M$. For spin-½ moments this gives, in reduced units ($m = M/n\mu_B$, $T_C = \lambda\mu_0n\mu_B^2/k$), $$m = \tanh\left(\frac{T_C}{T}m + \frac{h}{T}\right),$$ with $h$ the applied field in the matching units. <br>• Above $T_C$: only $m = 0$ at $h = 0$, and $$\chi = \frac{C}{T - T_C}\quad(\text{Curie–Weiss}).$$ • Below $T_C$: a spontaneous magnetisation $m \ne 0$ appears even at $h = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: from $m = \tanh(T_Cm/T + h/T)$ derive $\chi = \partial m/\partial h$ at $h \to 0$, for $T \gt T_C$ (where $m \to 0$)</span>
+      <div class="walk">
+        <div class="ln">Differentiate: $dm = \text{sech}^2(x)\left[\dfrac{T_C}{T}dm + \dfrac{dh}{T}\right]$, with $x = T_Cm/T + h/T$ and $\text{sech}^2x = 1 - m^2$.</div>
+        <div class="ln">Collect: $dm\left[1 - (1 - m^2)\dfrac{T_C}{T}\right] = (1 - m^2)\dfrac{dh}{T}$.</div>
+        <div class="ln">$\chi = \dfrac{dm}{dh} = \dfrac{(1 - m^2)/T}{1 - (1 - m^2)T_C/T} = \dfrac{1 - m^2}{T - T_C(1 - m^2)}$.</div>
+        <div class="ln">Above $T_C$, $m = 0$: $\chi = \dfrac{1}{T - T_C}$ (Curie–Weiss), which diverges as $T \to T_C^+$.</div>
+        <div class="ln">Below $T_C$, with the spontaneous $m = m(0)$ the same formula holds with $1 - m^2 \lt 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the reduced units above (take $T_C = 1$), the zero-field susceptibility at $T = 2$ is $\chi = 1/(T - T_C)$. Find $\chi$ at $T = 2.0$ and at $T = 1.5$. For a real ferromagnet $\chi$ is measured at $T = 1200$ K and $1500$ K with $T_C = 1043$ K; find the ratio $\chi(1200)/\chi(1500)$.
+      <div class="walk">
+        <div class="ln">$T = 2.0$: $\chi = \dfrac{1}{2.0 - 1} = 1.0$. $\ T = 1.5$: $\chi = \dfrac{1}{0.5} = 2.0$.</div>
+        <div class="ln">Ratio: $\dfrac{\chi(1200)}{\chi(1500)} = \dfrac{1500 - 1043}{1200 - 1043} = \dfrac{457}{157} = 2.91$.</div>
+        <div class="ln">A Curie law (no interaction) would give only $1500/1200 = 1.25$. The big ratio shows the interaction.</div>
+      </div>
+    </div>
+    <div class="remember">Weiss mean field: $m = \tanh\left(\frac{T_C}{T}m + \frac hT\right)$. Zero-field $\chi = \dfrac{1 - m^2}{T - T_C(1 - m^2)}$; above $T_C$ this is the Curie–Weiss law $\chi = C/(T - T_C)$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Spontaneous magnetisation">
+    <h2>Step 9 · Spontaneous magnetisation below $T_C$</h2>
+    <div class="idea">At $h = 0$ the mean-field equation is $m = \tanh(m/t)$ with $t = T/T_C$. For $t \lt 1$ it has a non-zero solution. Near $T_C$ expand $\tanh y \approx y - y^3/3$: $$m = \frac mt - \frac{m^3}{3t^3}\ \Longrightarrow\ m^2 = 3t^2(1 - t) \approx 3\left(1 - \frac{T}{T_C}\right).$$ So $m \propto (T_C - T)^{1/2}$. The magnetisation grows continuously from zero at $T_C$ (a second-order transition) and tends to $m = 1$ at $T = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: estimate $m$ at $T = 0.99\,T_C$ and compare with the numerical solution $m = 0.1725$</span>
+      <div class="walk">
+        <div class="ln">$1 - t = 0.01$.</div>
+        <div class="ln">$m \approx \sqrt{3\cdot0.01} = \sqrt{0.03} = 0.1732$.</div>
+        <div class="ln">Compared with $0.1725$: agreement to 0.4%.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Estimate $m$ at $T = 0.95\,T_C$ and at $T = 0.80\,T_C$ with the formula $m \approx \sqrt{3(1 - T/T_C)}$. The numerical solutions are $0.3795$ and $0.7104$. Compare.
+      <div class="walk">
+        <div class="ln">$T = 0.95T_C$: $\sqrt{3\cdot0.05} = \sqrt{0.15} = 0.387$ (against $0.3795$: 2% high).</div>
+        <div class="ln">$T = 0.80T_C$: $\sqrt{3\cdot0.20} = \sqrt{0.60} = 0.775$ (against $0.7104$: 9% high).</div>
+        <div class="ln">The expansion is accurate close to $T_C$ and worsens farther below it.</div>
+      </div>
+    </div>
+    <div class="remember">Near $T_C$: $M_s \propto (T_C - T)^{1/2}$, with $m \approx \sqrt{3(1 - T/T_C)}$. $M_s \to 0$ continuously at $T_C$. Mean-field exponent $\beta = \tfrac12$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exchange: where the molecular field comes from">
+    <h2>Step 10 · The molecular field is exchange</h2>
+    <div class="idea">How large is the Weiss field? At $T_C$ the thermal energy balances the field energy, so $kT_C \approx \mu_BB_E$. For iron ($T_C = 1043$ K) this gives $B_E \approx 1.5\times10^3$ T. The magnetic dipole field of a neighbouring atom is only about $0.06$ T. The Weiss field cannot be dipolar. It is the <b>exchange interaction</b>: the electrostatic energy depends on whether the spins of two electrons are parallel or antiparallel (Pauli principle), and this favours parallel alignment in ferromagnets.</div>
+    <div class="example"><span class="tagline">Worked example: find $B_E = kT_C/\mu_B$ for iron, and the dipole field of a neighbour at $d = 2.5$ Å, $B_{\text{dip}} \approx \dfrac{\mu_0}{4\pi}\dfrac{\mu_B}{d^3}$</span>
+      <div class="walk">
+        <div class="ln">$kT_C = 1.381\times10^{-23}\cdot1043 = 1.440\times10^{-20}$ J.</div>
+        <div class="ln">$B_E = \dfrac{1.440\times10^{-20}}{9.274\times10^{-24}} = 1.55\times10^3$ T.</div>
+        <div class="ln">$d^3 = (2.5\times10^{-10})^3 = 1.5625\times10^{-29}\ \text{m}^3$.</div>
+        <div class="ln">$B_{\text{dip}} = 10^{-7}\cdot\dfrac{9.274\times10^{-24}}{1.5625\times10^{-29}} = 5.9\times10^{-2}$ T.</div>
+        <div class="ln">$B_E/B_{\text{dip}} = 2.6\times10^4$. Dipole interaction alone would give $T_C \approx 0.04$ K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Nickel has $T_C = 627$ K. Find the equivalent Weiss field $B_E = kT_C/\mu_B$.
+      <div class="walk">
+        <div class="ln">$kT_C = 1.381\times10^{-23}\cdot627 = 8.659\times10^{-21}$ J.</div>
+        <div class="ln">$B_E = \dfrac{8.659\times10^{-21}}{9.274\times10^{-24}} = 934$ T.</div>
+        <div class="ln">Again far above any dipole field: the molecular field is exchange.</div>
+      </div>
+    </div>
+    <div class="remember">$kT_C \approx \mu_BB_E$ gives $B_E \sim 10^3$ T (Fe: $1.5\times10^3$ T), about $10^4$ times the dipolar field ($\sim 0.06$ T). The molecular field is the exchange interaction (Heisenberg 1928).</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Antiferromagnets and ferrimagnets">
+    <h2>Step 11 · Antiferromagnets and ferrimagnets</h2>
+    <div class="idea">If exchange favours <i>antiparallel</i> neighbours, the lattice splits into two sublattices with opposite moments. <br>• <b>Antiferromagnet</b> (MnO, $T_N = 116$ K): equal and opposite sublattices, zero net $M$. Above $T_N$: $\chi = \dfrac{C}{T + \theta}$ (note the plus sign), with a maximum at $T_N$. <br>• <b>Ferrimagnet</b> (magnetite Fe₃O₄, ferrites): unequal sublattices, so a net moment survives. They are useful insulators for high-frequency cores. <br>Neutron scattering is the best probe: it sees the ordered spin pattern.</div>
+    <div class="example"><span class="tagline">Worked example: an antiferromagnet above $T_N$ follows $\chi = C/(T + \theta)$ with $\theta = 500$ K. Find $\chi(300\ \text{K})/\chi(600\ \text{K})$</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\chi(300)}{\chi(600)} = \dfrac{600 + 500}{300 + 500} = \dfrac{1100}{800} = 1.375$.</div>
+        <div class="ln">A pure paramagnet would give $\dfrac{600}{300} = 2$.</div>
+        <div class="ln">The weaker temperature dependence signals antiferromagnetic interactions. (For a ferromagnet, $\theta \lt 0$ gives $T - T_C$.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      State the form of $\chi(T)$ above the ordering temperature for (a) a paramagnet, (b) a ferromagnet, (c) an antiferromagnet, and the sign of the intercept of a plot of $1/\chi$ against $T$ on the $T$ axis.
+      <div class="walk">
+        <div class="ln">(a) $\chi = C/T$: intercept $0$.</div>
+        <div class="ln">(b) $\chi = C/(T - T_C)$: intercept $+T_C$ (positive).</div>
+        <div class="ln">(c) $\chi = C/(T + \theta)$: intercept $-\theta$ (negative).</div>
+        <div class="ln">All three give straight lines of $1/\chi$ against $T$ with the same slope $1/C$. Only the intercept differs.</div>
+      </div>
+    </div>
+    <div class="remember">$1/\chi$ against $T$: para through the origin ($C/T$); ferro intercept $+T_C$ ($C/(T - T_C)$); antiferro intercept $-\theta$ ($C/(T + \theta)$). Antiferro: sublattices equal, $M = 0$; ferri: unequal, $M \ne 0$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Domains and hysteresis">
+    <h2>Step 12 · Domains and hysteresis</h2>
+    <div class="idea">A piece of iron below $T_C$ is not a single magnet. Exchange aligns the moments only over small regions, the <b>domains</b>, whose magnetisations point in different directions so that the stray field energy is small. A field magnetises the sample by moving the walls between the domains and by rotating the moments. The magnetisation lags behind the field: <b>hysteresis</b>. Two numbers describe the loop: the remanence $B_r$ (field left at $H = 0$) and the coercivity $H_c$ (reverse field needed to bring $B$ back to 0). <br>• <b>Soft</b> magnets (small $H_c$) are used in transformer cores. <br>• <b>Hard</b> magnets (large $H_c$) are used as permanent magnets. <br>The area of the loop is the energy lost per unit volume per cycle.</div>
+    <div class="example"><span class="tagline">Worked example: the B–H loop of a transformer steel has an area of $400\ \text{J/m}^3$ per cycle. Find the power lost in $2.0\times10^{-3}\ \text{m}^3$ of core at $50$ Hz</span>
+      <div class="walk">
+        <div class="ln">Energy lost per cycle: $400\cdot2.0\times10^{-3} = 0.80$ J.</div>
+        <div class="ln">Power $= 0.80\ \text{J}\cdot50\ \text{s}^{-1} = 40$ W.</div>
+        <div class="ln">This is why transformer cores use a soft magnet with a thin loop.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Material A has a loop area of $50\ \text{J/m}^3$ and material B has $2000\ \text{J/m}^3$. Which is suited to a transformer core and which to a permanent magnet? Find the ratio of the hysteresis losses at equal volume and frequency.
+      <div class="walk">
+        <div class="ln">Loss is proportional to the loop area. Ratio: $\dfrac{2000}{50} = 40$.</div>
+        <div class="ln">A (small area, small $H_c$) is soft: the transformer core.</div>
+        <div class="ln">B (large area, large $H_c$ and $B_r$) is hard: the permanent magnet.</div>
+      </div>
+    </div>
+    <div class="remember">Domains: exchange aligns moments locally, domain walls move under a field. Hysteresis loop: remanence $B_r$, coercivity $H_c$; the area is the energy lost per unit volume per cycle. Soft magnets: thin loops. Hard magnets: fat loops.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Spin waves (magnons)">
+    <h2>Step 13 · Spin waves</h2>
+    <div class="idea">At low temperature the ordered state is not disturbed by flipping a single spin, which costs a lot of exchange energy. A cheaper excitation spreads one flipped spin over all sites as a wave: a <b>spin wave</b>, whose quantum is the <b>magnon</b>. In a ferromagnet $\hbar\omega \propto k^2$ at long wavelength. Counting thermally excited magnons gives <b>Bloch's $T^{3/2}$ law</b>: $$\frac{M(0) - M(T)}{M(0)} = A\,T^{3/2}.$$ This is much faster than the exponential law of a gapped system. The magnon contribution to the heat capacity varies as $T^{3/2}$.</div>
+    <div class="example"><span class="tagline">Worked example: a ferromagnet loses a fraction $2.0\times10^{-3}$ of its saturation magnetisation at $T = 20$ K. Estimate the loss at $T = 80$ K, with Bloch's law</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\Delta M(80)}{\Delta M(20)} = \left(\dfrac{80}{20}\right)^{3/2} = 4^{3/2}$.</div>
+        <div class="ln">$4^{3/2} = 8$.</div>
+        <div class="ln">$\dfrac{\Delta M}{M}(80\ \text{K}) = 8\cdot2.0\times10^{-3} = 1.6\times10^{-2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If $\Delta M/M(0) = 1.0\times10^{-3}$ at $T = 10$ K, find $\Delta M/M(0)$ at $T = 40$ K and at $T = 90$ K.
+      <div class="walk">
+        <div class="ln">$T = 40$ K: $\left(\dfrac{40}{10}\right)^{3/2} = 4^{1.5} = 8$, so $8.0\times10^{-3}$.</div>
+        <div class="ln">$T = 90$ K: $\left(\dfrac{90}{10}\right)^{3/2} = 9^{1.5} = 27$, so $2.7\times10^{-2}$.</div>
+        <div class="ln">The law holds only well below $T_C$; near $T_C$ the square-root law of step 9 takes over.</div>
+      </div>
+    </div>
+    <div class="remember">Magnons: quanta of spin waves, $\omega \propto k^2$ (ferromagnet). Bloch: $[M(0) - M(T)]/M(0) \propto T^{3/2}$ at low $T$. Near $T_C$: $M \propto (T_C - T)^{1/2}$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 14 · How the exam asks about this</h2>
+    <div class="idea">CSIR asks for the Curie–Weiss structure of the mean-field equation, or for a moment from Hund's rules. The question below is a real past-paper question, restated in our own words. Its answer agrees with the book's. The other two are my own practice questions in CSIR style.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q61</span>
+      The magnetisation $M$ of a ferromagnet, as a function of the temperature $T$ and the magnetic field $H$, is described by the equation $M = \tanh\left(\dfrac{T_c}{T}M + \dfrac HT\right)$. In these units, find the zero-field magnetic susceptibility in terms of $M(0)$, the value of $M$ at $H = 0$. <br>
+      (A) $\dfrac{1 - M^2(0)}{T - T_c[1 - M^2(0)]}$ &nbsp; (B) $\dfrac{1 - M^2(0)}{T - T_c}$ &nbsp; (C) $\dfrac{1 - M^2(0)}{T + T_c}$ &nbsp; (D) $\dfrac{1 - M^2(0)}{T}$
+      <div class="hint">Differentiate with respect to $H$, then set $H = 0$.</div>
+      <div class="walk">
+        <div class="ln">Let $x = \dfrac{T_c}{T}M + \dfrac HT$, so $M = \tanh x$ and $\dfrac{d\tanh x}{dx} = 1 - \tanh^2x = 1 - M^2$.</div>
+        <div class="ln">$\chi = \dfrac{\partial M}{\partial H} = (1 - M^2)\left[\dfrac{T_c}{T}\chi + \dfrac1T\right]$.</div>
+        <div class="ln">Multiply by $T$: $T\chi = (1 - M^2)T_c\chi + (1 - M^2)$.</div>
+        <div class="ln">$\chi\left[T - T_c(1 - M^2)\right] = 1 - M^2$, so $\chi = \dfrac{1 - M^2}{T - T_c(1 - M^2)}$.</div>
+        <div class="ln">At $H = 0$, $M = M(0)$. The answer is <b>(A)</b> (book: A ✓).</div>
+        <div class="ln">Check: above $T_c$, $M(0) = 0$, so $\chi = 1/(T - T_c)$ (Curie–Weiss), which diverges at $T_c$. (B) would give a wrong factor below $T_c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">Practice 2 · Hund's rules</span>
+      Using Hund's rules, find the ground-state $J$ of the Ce³⁺ ion (configuration $4f^1$, so $L = 3$, $S = \tfrac12$). <br>
+      (A) $\tfrac72$ &nbsp; (B) $\tfrac52$ &nbsp; (C) $\tfrac12$ &nbsp; (D) $3$
+      <div class="walk">
+        <div class="ln">The $4f$ shell holds 14 electrons, so one electron is less than half full.</div>
+        <div class="ln">$J = |L - S| = 3 - \tfrac12 = \tfrac52$. The answer is <b>(B)</b>.</div>
+        <div class="ln">$g = 1 + \dfrac{8.75 + 0.75 - 12}{2\cdot8.75} = 0.857$ and $p = 0.857\sqrt{8.75} = 2.54$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">Practice 3 · Reading a susceptibility plot</span>
+      A graph of $1/\chi$ against $T$ is a straight line that crosses the $T$ axis at $T = +300$ K. Which kind of magnetic order is indicated, and what happens at $300$ K? <br>
+      (A) paramagnet, nothing &nbsp; (B) ferromagnet, ordering at about $300$ K &nbsp; (C) antiferromagnet, Néel point at $300$ K &nbsp; (D) diamagnet
+      <div class="walk">
+        <div class="ln">A line through the origin would be Curie's law (a paramagnet). An intercept at $+T_C$ means $\chi = C/(T - T_C)$.</div>
+        <div class="ln">That is the Curie–Weiss law of a ferromagnet. The answer is <b>(B)</b>.</div>
+        <div class="ln">Trap: for an antiferromagnet the intercept is negative ($-\theta$), and the Néel point $T_N$ is lower than $\theta$ in magnitude.</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: differentiate the mean-field equation and set $H = 0$, giving $\chi = (1 - M^2)/[T - T_c(1 - M^2)]$; Hund's rules for $J$; the intercept of $1/\chi$ against $T$ gives the type of order.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A material has $\chi = -2.0\times10^{-5}$. Is it dia-, para- or ferromagnetic? <br>
+      (2) A paramagnet obeys Curie's law with $\chi = 2.0\times10^{-3}$ at $T = 250$ K. Find $\chi$ at $T = 500$ K. <br>
+      (3) Find the Curie constant $C$ of the paramagnet in (2).
+      <div class="walk">
+        <div class="ln">(1) $\chi \lt 0$ and small: diamagnetic.</div>
+        <div class="ln">(2) $\chi \propto 1/T$, so $\chi(500) = 2.0\times10^{-3}\cdot\dfrac{250}{500} = 1.0\times10^{-3}$.</div>
+        <div class="ln">(3) $C = \chi T = 2.0\times10^{-3}\cdot250 = 0.50$ K.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Spin-½ moments of $\mu_B$, $n = 5.0\times10^{27}\ \text{m}^{-3}$, $B = 2.0$ T, $T = 4.0$ K. Find $x = \mu_BB/kT$ and $M$ using the exact $\tanh$. <br>
+      (5) A ferromagnet obeys Curie–Weiss above $T_C = 600$ K. If $\chi(900\ \text{K}) = 4.0\times10^{-3}$, find $\chi(750\ \text{K})$. <br>
+      (6) Use Hund's rules to find $S$, $L$, $J$ for a $3d^8$ ion (Ni²⁺).
+      <div class="walk">
+        <div class="ln">(4) $x = \dfrac{9.274\times10^{-24}\cdot2.0}{1.381\times10^{-23}\cdot4.0} = \dfrac{1.855\times10^{-23}}{5.524\times10^{-23}} = 0.336$; $\tanh0.336 = 0.324$; $M = 5.0\times10^{27}\cdot9.274\times10^{-24}\cdot0.324 = 1.5\times10^4$ A/m.</div>
+        <div class="ln">(5) $C = \chi(T - T_C) = 4.0\times10^{-3}\cdot300 = 1.2$ K. $\chi(750) = \dfrac{1.2}{150} = 8.0\times10^{-3}$.</div>
+        <div class="ln">(6) Eight $d$ electrons: five spin-up and three spin-down, so $S = 1$. $L$: the three down electrons in $m_\ell = 2, 1, 0$ leave $L = 3$. More than half full, so $J = L + S = 4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) From $m = \tanh(m/t)$ show that the only solution for $t \gt 1$ is $m = 0$, and that a non-zero solution exists for $t \lt 1$. <br>
+      (8) Using $m^2 = 3t^2(1 - t)$, find the temperature at which the slope $dM/dT$ is infinite, and comment. <br>
+      (9) Why can a classical system have no equilibrium magnetisation, while an ensemble of quantum spins can?
+      <div class="hint">For (7), plot $y = \tanh(m/t)$ against $y = m$: the slope at $m = 0$ is $1/t$.</div>
+      <div class="walk">
+        <div class="ln">(7) $\tanh(m/t)$ has slope $1/t$ at $m = 0$ and then flattens to $\pm1$. If $t \gt 1$ the slope is below 1, so the curve stays below the line $y = m$: only $m = 0$. If $t \lt 1$ the slope exceeds 1, so the curve starts above the line and crosses it at some $m \gt 0$.</div>
+        <div class="ln">(8) $m \propto (1 - t)^{1/2}$, so $dm/dt \propto -(1 - t)^{-1/2}$, which is infinite at $t = 1$. The magnetisation drops to zero with a vertical tangent at $T_C$.</div>
+        <div class="ln">(9) Bohr–van Leeuwen: classically the partition function does not depend on the vector potential, so $\langle M\rangle = 0$. Quantum mechanics has spin (no classical analogue) and the exchange interaction between spins, which produces order.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why is diamagnetism independent of temperature, and paramagnetism not?</li>
+      <li>How does a molecular field turn Curie's law into the Curie–Weiss law, and what is its physical origin?</li>
+      <li>Why does an iron bar not behave like a single huge magnet?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Diamagnetism comes from the field-induced change of orbital motion, which does not involve thermal populations. Paramagnetism comes from aligning permanent moments against thermal randomisation, so it falls as $1/T$.</div>
+        <div class="ln">2. Each moment feels the applied field plus $\lambda\mu_0M$. This replaces $T$ by $T - T_C$ in the denominator of $\chi$, so $\chi$ diverges at $T_C$ and a spontaneous magnetisation appears below it. The origin is the quantum exchange interaction (Pauli principle plus the Coulomb force), not dipole forces.</div>
+        <div class="ln">3. Exchange aligns moments only locally. The sample splits into domains with different magnetisation directions to reduce the stray field energy, so the net moment is small until an applied field moves the domain walls.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on spin-½ paramagnets, Landé factors, Curie–Weiss susceptibility and mean-field magnetisation.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 8.07 complete</h2>
+    <p>You can now classify magnetic materials, compute diamagnetic and paramagnetic susceptibilities, use Hund's rules and the Landé factor, derive the Curie–Weiss law from the molecular field, and describe domains, hysteresis and spin waves. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $\chi = (1 - M^2)/[T - T_c(1 - M^2)]$ (step 14) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-07'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

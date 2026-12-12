@@ -43,10 +43,14 @@
   <a href="#th-pot">5.02 · Thermodynamic potentials</a>
   <a href="#np-prop">9.01 · Nuclear properties</a>
   <a href="#np-deut">9.02 · Nuclear force &amp; deuteron</a>
+  <a href="#cm-band">8.05 · Band theory</a>
+  <a href="#cm-semi">8.06 · Semiconductors</a>
+  <a href="#cm-mag">8.07 · Magnetism</a>
+  <a href="#cm-sc">8.08 · Superconductivity</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials), 9.01 (nuclear properties), 9.02 (nuclear force and the deuteron).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials), 9.01 (nuclear properties), 9.02 (nuclear force and the deuteron), 8.05 (band theory), 8.06 (semiconductors), 8.07 (magnetism), 8.08 (superconductivity).</p>
 
   <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
   <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
@@ -331,6 +335,64 @@
     <tr><td>Spin term</td><td>$\langle\mathbf s_1\cdot\mathbf s_2\rangle = +\frac14\hbar^2$ (triplet), $-\frac34\hbar^2$ (singlet); no bound singlet, so no di-proton or di-neutron</td></tr>
     <tr><td>Range of a force</td><td>$R = \dfrac{\hbar}{m_xc} = \dfrac{197.3\ \text{MeV fm}}{m_xc^2}$; $\pi$ ($139.6$ MeV): $1.41$ fm; $\omega$ ($783$ MeV): $0.25$ fm</td></tr>
     <tr><td>Yukawa potential</td><td>$V(r) \propto -\dfrac{e^{-r/R}}{r}$, from $(\nabla^2 - 1/R^2)\phi = 0$; Coulomb when $m_x \to 0$</td></tr>
+  </table>
+  <h2 id="cm-band">8.05 · Band theory</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Bloch theorem</td><td>$\psi_{\mathbf k}(\mathbf r) = e^{i\mathbf k\cdot\mathbf r}u_{\mathbf k}(\mathbf r)$, $u_{\mathbf k}$ periodic; $\psi(\mathbf r + \mathbf T) = e^{i\mathbf k\cdot\mathbf T}\psi(\mathbf r)$</td></tr>
+    <tr><td>Crystal momentum</td><td>$\hbar\mathbf k$; $\mathbf k \equiv \mathbf k + \mathbf G$; first zone $-\pi/a \lt k \le \pi/a$ (1D)</td></tr>
+    <tr><td>Gaps (nearly free electrons)</td><td>At $k = \pm n\pi/a$ (Bragg). Standing waves $\cos$, $\sin$. For $U(x) = U\cos(2\pi x/a)$: $E_g = U$</td></tr>
+    <tr><td>States per band</td><td>$N$ orbitals, so $2N$ with spin ($N$ = number of primitive cells)</td></tr>
+    <tr><td>Classification</td><td>Metal: partly filled band. Insulator: full or empty bands, gap $\gg kT$. Semiconductor: gap $\lesssim 2$ eV. Semimetal: small overlap</td></tr>
+    <tr><td>Effective mass</td><td>$\dfrac1{m^*} = \dfrac1{\hbar^2}\dfrac{d^2E}{dk^2}$; negative near the top of a band</td></tr>
+    <tr><td>Group velocity</td><td>$v = \dfrac1\hbar\dfrac{dE}{dk}$</td></tr>
+    <tr><td>Tight binding (1D)</td><td>$E = E_0 - 2\gamma\cos ka$; width $4\gamma$; at the bottom $m^* = \hbar^2/(2\gamma a^2)$. Simple cubic, $E = E_0 - B\sum_i\cos k_ia$: width $6B$, $m^* = \hbar^2/Ba^2$</td></tr>
+    <tr><td>Hole</td><td>Missing electron: charge $+e$, positive $m^*$, wavevector $-\mathbf k_e$. $\hbar^2/m = 7.62$ eV Å²</td></tr>
+  </table>
+
+  <h2 id="cm-semi">8.06 · Semiconductors</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Gaps (300 K)</td><td>Ge $0.66$, Si $1.12$, GaAs $1.42$ eV. Direct gap: GaAs. Indirect: Si, Ge (phonon needed)</td></tr>
+    <tr><td>Mass action</td><td>$np = n_i^2 = N_cN_ve^{-E_g/kT}$; $n_i \propto T^{3/2}e^{-E_g/2kT}$; Si $n_i \approx 1.5\times10^{16}\ \text{m}^{-3}$ at 300 K</td></tr>
+    <tr><td>Doping</td><td>Donors: $n \approx N_d$. Acceptors: $p \approx N_a$. Minority: $n_i^2/n$ or $n_i^2/p$. Compensated: $|N_d - N_a|$</td></tr>
+    <tr><td>Hydrogenic donor</td><td>$E_d = 13.6\ \text{eV}\,\dfrac{m^*/m}{\varepsilon_r^2}$; $a^* = 0.529\ \text{Å}\,\dfrac{\varepsilon_r}{m^*/m}$</td></tr>
+    <tr><td>Conductivity</td><td>$\sigma = e(n\mu_n + p\mu_p)$; $\mu = e\tau/m^*$; $v_d = \mu E$; intrinsic $\sigma_i = n_ie(\mu_n + \mu_p)$</td></tr>
+    <tr><td>Hall effect</td><td>$R_H = -1/ne$ (n), $+1/pe$ (p); $V_H = R_HIB/t$</td></tr>
+    <tr><td>p–n junction</td><td>$V_{bi} = \dfrac{kT}{e}\ln\dfrac{N_aN_d}{n_i^2}$; $kT/e = 0.02585$ V at 300 K</td></tr>
+    <tr><td>Solar cell</td><td>$\eta = J_{sc}V_{oc}FF/P_{in}$; $V_{oc} \lt E_g/e$, $FF \lt 1$</td></tr>
+    <tr><td>Boltzmann ratio</td><td>$\dfrac{n(T_2)}{n(T_1)} = \exp\left[\dfrac Ek\left(\dfrac1{T_1} - \dfrac1{T_2}\right)\right]$</td></tr>
+  </table>
+
+  <h2 id="cm-mag">8.07 · Magnetism</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Definitions (SI)</td><td>$\chi = M/H$; $\mathbf B = \mu_0(\mathbf H + \mathbf M)$; $\mu_B = e\hbar/2m = 9.274\times10^{-24}$ J/T</td></tr>
+    <tr><td>Classes</td><td>Dia: $\chi \sim -10^{-5}$, $T$-independent. Para: $\chi \gt 0$, $\propto 1/T$. Ferro: spontaneous $M$ below $T_C$. Antiferro: no net $M$ below $T_N$. Ferri: unequal sublattices</td></tr>
+    <tr><td>Langevin diamagnetism</td><td>$\chi = -\dfrac{\mu_0nZe^2\langle r^2\rangle}{6m}$</td></tr>
+    <tr><td>Spin-½ paramagnet</td><td>$M = n\mu_B\tanh\dfrac{\mu_BB}{kT}$; small $x$: $\chi = \dfrac{\mu_0n\mu_B^2}{kT}$</td></tr>
+    <tr><td>Hund and Landé</td><td>Max $S$, max $L$, $J = |L - S|$ (less than half full) or $L + S$. $g = 1 + \dfrac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}$; $p = g\sqrt{J(J+1)}$</td></tr>
+    <tr><td>Curie law</td><td>$\chi = \dfrac{\mu_0np^2\mu_B^2}{3kT} = \dfrac CT$</td></tr>
+    <tr><td>Weiss mean field</td><td>$M = \tanh\left(\dfrac{T_c}TM + \dfrac HT\right)$; $\chi = \dfrac{1 - M^2(0)}{T - T_c[1 - M^2(0)]}$; above $T_c$: $\chi = C/(T - T_c)$</td></tr>
+    <tr><td>Near $T_C$</td><td>$m \approx \sqrt{3(1 - T/T_C)}$ ($\beta = \frac12$)</td></tr>
+    <tr><td>Antiferromagnet</td><td>Above $T_N$: $\chi = C/(T + \theta)$. $1/\chi$ against $T$: intercept $0$ (para), $+T_C$ (ferro), $-\theta$ (antiferro)</td></tr>
+    <tr><td>Exchange field</td><td>$B_E \approx kT_C/\mu_B \approx 1.5\times10^3$ T (Fe); dipolar $\approx 0.06$ T</td></tr>
+    <tr><td>Domains, spin waves</td><td>Hysteresis loop area = energy lost per cycle per volume. Magnons $\omega \propto k^2$; Bloch: $[M(0) - M(T)]/M(0) \propto T^{3/2}$</td></tr>
+  </table>
+
+  <h2 id="cm-sc">8.08 · Superconductivity</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Defining properties</td><td>$R = 0$; Meissner effect $\mathbf B = 0$ in the bulk ($\chi = -1$), independent of history</td></tr>
+    <tr><td>Critical field</td><td>$H_c(T) = H_c(0)\left[1 - (T/T_c)^2\right]$</td></tr>
+    <tr><td>London</td><td>$\nabla^2\mathbf B = \mathbf B/\lambda_L^2$; $\lambda_L = \sqrt{m/\mu_0n_se^2}$; $B(x) = B_0e^{-x/\lambda_L}$</td></tr>
+    <tr><td>Type I and II</td><td>$\kappa = \lambda/\xi$. Type I: $\kappa \lt 1/\sqrt2$. Type II: $\kappa \gt 1/\sqrt2$, vortex state between $H_{c1}$ and $H_{c2}$</td></tr>
+    <tr><td>Type II fields</td><td>$H_{c1} \simeq \Phi_0/\pi\lambda^2$; $H_{c2} \simeq \Phi_0/\pi\xi^2$; $H_{c2}/H_{c1} = \kappa^2$</td></tr>
+    <tr><td>Flux quantum</td><td>$\Phi_0 = h/2e = 2.068\times10^{-15}$ Wb $= 2.07\times10^{-7}$ G cm² (not $h/e$)</td></tr>
+    <tr><td>BCS</td><td>$E_g(0) = 3.52\,kT_c$; $\xi_0 = 2\hbar v_F/\pi E_g$; isotope effect $T_c \propto M^{-1/2}$</td></tr>
+    <tr><td>Josephson</td><td>dc: $I = I_c\sin\varphi$. ac: $I = I_c\sin(\varphi_0 + 2eVt/\hbar)$, $f = 2eV/h = 483.6$ MHz/μV</td></tr>
+    <tr><td>Ginzburg–Landau</td><td>$\Delta F = \alpha|\psi|^2 + \frac\beta2|\psi|^4$; for $\alpha \lt 0$: $|\psi|^2 = -\alpha/\beta$, $\Delta F_{\min} = -\alpha^2/2\beta = -\mu_0H_c^2/2$</td></tr>
+    <tr><td>$T_c$ values</td><td>Al $1.2$, Hg $4.2$, Pb $7.2$, Nb $9.2$, Nb₃Sn $18$, MgB₂ $39$, YBCO $92$ K</td></tr>
   </table>
 </main>
 </div>

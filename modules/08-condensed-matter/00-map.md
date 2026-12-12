@@ -7,11 +7,11 @@
 | 02 | Reciprocal lattice & X-ray diffraction: Bragg, Laue, structure factor, absences | 01, Math 07 (Fourier) | 2011 C57B (Bragg sin θ), … |
 | 03 | Lattice vibrations: 1-D chains, phonons, Einstein & Debye heat capacity | 01, Module 2 lesson 05 (normal modes) | 2012 C71 (phonon velocity), June 2013 (diatomic chain), Dec 2014 C68 (C ∝ T^d) |
 | 04 | Free-electron model: Fermi energy, density of states, Drude, Hall effect | Module 5 (Fermi–Dirac) | June 2014 C46 (Fermi pressure), Dec 2012 Hall sensor |
-| 05 | Band theory: Bloch's theorem, Kronig–Penney, tight binding, effective mass | 02, QM | June 2014 (fcc tight binding), 2012 C (metal/insulator/semiconductor spectra) |
-| 06 | Semiconductors: intrinsic/extrinsic, carriers, mobility | 04, 05 | — |
-| 07 | Magnetism: dia/para/ferro, Curie and Curie–Weiss laws | Module 5 | 2012 C61 (ferromagnet M(T)) |
-| 08 | Superconductivity: Meissner, London depth, type I/II, flux quantum | 07 | 2011 C56 (type II), Dec 2012 (Ginzburg–Landau) |
-| — | Defects | 01, Module 5 | 2012 C70 (vacancy Boltzmann ratio) |
+| 05 ✅ | Band theory: Bloch's theorem, gaps, band filling, effective mass, tight binding, holes | 02, QM | Dec 2013 C71 (cubic tight-binding $m^*$), June 2014 C57 (fcc tight-binding velocity); 2012 B (spectra) not yet used |
+| 06 ✅ | Semiconductors: intrinsic/extrinsic, mass action, compensation, hydrogenic donors, Hall, p–n junction, solar cell | 04, 05 | Dec 2013 C65 (compensated Si conductivity), Dec 2014 C74 (solar cell), June 2012 C70 (Boltzmann ratio) |
+| 07 ✅ | Magnetism: dia/para (Langevin, Hund), Weiss ferromagnetism, Curie–Weiss, exchange, antiferro, domains, magnons | Module 5 | June 2012 C61 (ferromagnet $\chi$ from mean field) |
+| 08 ✅ | Superconductivity: Meissner, type I/II, London, BCS, flux quantum, vortices, Josephson, Ginzburg–Landau | 07 | 2011 C56 (type II), Dec 2012 C61 (G–L free energy), Dec 2013 C72 (Josephson), Dec 2014 C71 (flux quantum) |
+| — | Defects | 01, Module 5 | June 2012 C70 (vacancy Boltzmann ratio, used in 8.06) |
 
 ## Study order
 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08. 02 needs 01; 05 needs 02 (Brillouin zones).

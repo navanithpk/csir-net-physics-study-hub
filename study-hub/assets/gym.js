@@ -2185,6 +2185,159 @@
         `$V_{0,\\min} = \\dfrac{${sig(C)}}{${sig(R * R)}} = ${sig(V)}$ MeV.`,
         `Answer: $V_0 \\gt ${sig(V)}$ MeV`] };
     } },
+    // ---- Lesson 8.05: band theory ----
+    bandtb: { lesson: "cmp-05", name: "Tight-binding band: width and effective mass", make() {
+      const g = pick([0.5, 1, 1.5, 2, 2.5, 4]), a = pick([2, 2.5, 3, 4]), W = 4 * g, ms = 7.62 / (2 * g * a * a);
+      return { prompt: `The energy band of an electron in a one-dimensional crystal with lattice constant $a = ${a}$ Å is $E(k) = E_0 - 2\\gamma\\cos ka$ with $\\gamma = ${g}$ eV. Find the width of the band and the effective mass at the bottom of the band in units of the free-electron mass. (Take $\\hbar^2/m = 7.62$ eV Å².)`, steps: [
+        `The cosine runs from $-1$ to $+1$, so $E$ runs from $E_0 - 2\\gamma$ to $E_0 + 2\\gamma$.`,
+        `Width $= 4\\gamma = 4\\cdot${g} = ${sig(W)}$ eV.`,
+        `Near $k = 0$: $E \\approx E_0 - 2\\gamma + \\gamma k^2a^2$, so $\\dfrac{\\hbar^2}{2m^*} = \\gamma a^2$.`,
+        `$\\dfrac{m^*}{m} = \\dfrac{\\hbar^2/m}{2\\gamma a^2} = \\dfrac{7.62}{2\\cdot${g}\\cdot${sig(a * a)}} = \\dfrac{7.62}{${sig(2 * g * a * a)}}$.`,
+        `Answer: width $${sig(W)}$ eV, $m^*/m ${sigEq(ms)}$`] };
+    } },
+    bandfill: { lesson: "cmp-05", name: "Counting band filling: metal or insulator?", make() {
+      const z = R(1, 6), Nn = pick([1, 2, 5, 10]), Ne = pick([20, 22, 23]), N = Nn * 10 ** Ne, fb = z / 2;
+      return { prompt: `A crystal has $N = ${sci(N, 1)}$ primitive cells, each contributing $z = ${z}$ valence electron${z > 1 ? "s" : ""} to the bands. Each non-degenerate band holds one orbital state per primitive cell, and each orbital holds two electrons. Assuming that the bands do not overlap, find the number of electrons the band structure must accommodate, the number of states per band, and the number of completely filled bands. State whether the crystal is a metal.`, steps: [
+        `Number of electrons: $zN = ${z}\\cdot${sci(N, 1)} = ${sci(z * N, 1)}$.`,
+        `States per band: $2N = 2\\cdot${sci(N, 1)} = ${sci(2 * N, 1)}$.`,
+        `Bands filled: $\\dfrac{zN}{2N} = \\dfrac z2 = \\dfrac{${z}}{2} = ${fb}$.`,
+        z % 2 === 1 ? `This is not an integer: the last band is exactly half full, so the crystal is a metal.` : `This is an integer: ${fb} band${fb > 1 ? "s are" : " is"} completely filled and the next is empty, so the crystal is an insulator (or a semiconductor if the gap is small). It becomes a metal only if bands overlap.`,
+        `Answer: ${fb} filled band${fb > 1 ? "s" : ""}${z % 2 === 1 ? " (the last half full): a metal" : ": an insulator (no overlap)"}`] };
+    } },
+    // ---- Lesson 8.06: semiconductors ----
+    semini: { lesson: "cmp-06", name: "Intrinsic carriers: temperature dependence", make() {
+      const nm = pick([["germanium", 0.66], ["silicon", 1.12], ["gallium arsenide", 1.42]]), Eg = nm[1], T2 = pick([320, 340, 350, 360, 400]), k = 8.617e-5;
+      const fac = (T2 / 300) ** 1.5, ex = (Eg / (2 * k)) * (1 / 300 - 1 / T2), ratio = fac * Math.exp(ex);
+      return { prompt: `The energy gap of ${nm[0]} is $E_g = ${Eg}$ eV. Find the factor by which the intrinsic carrier concentration increases when the temperature is raised from $300$ K to $${T2}$ K. (Take $k = 8.617\\times10^{-5}$ eV/K and $n_i \\propto T^{3/2}e^{-E_g/2kT}$.)`, steps: [
+        `Ratio $= \\left(\\dfrac{${T2}}{300}\\right)^{3/2}\\exp\\left[\\dfrac{E_g}{2k}\\left(\\dfrac1{300} - \\dfrac1{${T2}}\\right)\\right]$.`,
+        `$\\left(\\dfrac{${T2}}{300}\\right)^{3/2} = ${sig(fac)}$.`,
+        `$\\dfrac{E_g}{2k} = \\dfrac{${Eg}}{2\\cdot8.617\\times10^{-5}} = ${sig(Eg / (2 * k))}$ K.`,
+        `$\\dfrac1{300} - \\dfrac1{${T2}} = ${sig(1 / 300 - 1 / T2)}$ K⁻¹, so the exponent is $${sig(Eg / (2 * k))}\\cdot${sig(1 / 300 - 1 / T2)} = ${sig(ex)}$.`,
+        `$e^{${sig(ex)}} = ${sig(Math.exp(ex))}$.`,
+        `Answer: $${sig(fac)}\\cdot${sig(Math.exp(ex))} ${sigEq(ratio)}$`] };
+    } },
+    semidope: { lesson: "cmp-06", name: "Conductivity of doped silicon", make() {
+      let Nd, Na;
+      do { Nd = pick([1, 2, 3, 4, 5, 6, 8]); Na = pick([0, 1, 2, 3, 4, 5, 6, 8]); } while (Nd === Na);
+      const ntype = Nd > Na, net = Math.abs(Nd - Na) * 1e21, mu = ntype ? 0.13 : 0.05, sg = net * 1.602e-19 * mu;
+      return { prompt: `A sample of silicon at $300$ K contains donors at a concentration of $${Nd}\\times10^{21}\\ \\text{m}^{-3}$ and acceptors at a concentration of $${Na}\\times10^{21}\\ \\text{m}^{-3}$. The mobilities are $\\mu_n = 0.13\\ \\text{m}^2\\text{V}^{-1}\\text{s}^{-1}$ for electrons and $\\mu_p = 0.05\\ \\text{m}^2\\text{V}^{-1}\\text{s}^{-1}$ for holes. Take $e = 1.602\\times10^{-19}$ C and neglect the minority carriers. State the type of the sample and find its conductivity.`, steps: [
+        `Donors ($N_d = ${Nd}\\times10^{21}$) and acceptors ($N_a = ${Na}\\times10^{21}$) compensate each other.`,
+        `$N_d - N_a = ${Nd}\\times10^{21} - ${Na}\\times10^{21} = ${Nd - Na}\\times10^{21}\\ \\text{m}^{-3}$.`,
+        ntype ? `$N_d \\gt N_a$: n-type, with $n = ${Nd - Na}\\times10^{21}\\ \\text{m}^{-3}$. Use $\\mu_n$.` : `$N_a \\gt N_d$: p-type, with $p = ${Na - Nd}\\times10^{21}\\ \\text{m}^{-3}$. Use $\\mu_p$.`,
+        `$\\sigma = ${ntype ? "ne\\mu_n" : "pe\\mu_p"} = ${sig(net)}\\cdot1.602\\times10^{-19}\\cdot${mu}$.`,
+        `Answer: ${ntype ? "n-type" : "p-type"}, $\\sigma ${sigEq(sg)}\\ \\Omega^{-1}\\text{m}^{-1}$`] };
+    } },
+    semipn: { lesson: "cmp-06", name: "Built-in potential of a p–n junction", make() {
+      const ea = pick([21, 22, 23, 24]), ed = pick([21, 22, 23, 24]), ma = pick([1, 2, 5]), md = pick([1, 2, 5]);
+      const Na = ma * 10 ** ea, Nd = md * 10 ** ed, ni = 1.5e16, kT = 0.02585, ratio = (Na * Nd) / (ni * ni), V = kT * Math.log(ratio);
+      return { prompt: `A silicon p–n junction at $300$ K has an acceptor concentration $N_a = ${sci(Na, 1)}\\ \\text{m}^{-3}$ on the p side and a donor concentration $N_d = ${sci(Nd, 1)}\\ \\text{m}^{-3}$ on the n side. Take $n_i = 1.5\\times10^{16}\\ \\text{m}^{-3}$ and $kT/e = 0.02585$ V. Find the built-in potential $V_{bi}$.`, steps: [
+        `$V_{bi} = \\dfrac{kT}{e}\\ln\\dfrac{N_aN_d}{n_i^2}$.`,
+        `$N_aN_d = ${sci(Na, 1)}\\cdot${sci(Nd, 1)} = ${sci(Na * Nd)}\\ \\text{m}^{-6}$.`,
+        `$n_i^2 = (1.5\\times10^{16})^2 = 2.25\\times10^{32}\\ \\text{m}^{-6}$.`,
+        `$\\dfrac{N_aN_d}{n_i^2} = ${sci(ratio)}$, and $\\ln(${sci(ratio)}) = ${sig(Math.log(ratio))}$.`,
+        `Answer: $V_{bi} = 0.02585\\cdot${sig(Math.log(ratio))} ${sigEq(V)}$ V`] };
+    } },
+    semisolar: { lesson: "cmp-06", name: "Solar-cell efficiency and fill factor", make() {
+      const J = pick([20, 25, 28, 30, 35]), Voc = pick([0.5, 0.6, 0.65, 0.7]), ff = pick([0.5, 0.6, 0.7, 0.75, 0.8]), P = pick([100, 100, 100, 80]);
+      const pw = J * Voc * ff, eta = (pw / P) * 100;
+      return { prompt: `A solar cell is illuminated by light of power density $${P}\\ \\text{mW/cm}^2$. Its short-circuit current density is $${J}\\ \\text{mA/cm}^2$, its open-circuit voltage is $${Voc}$ V and its fill factor is $${ff}$. Find its percentage efficiency.`, steps: [
+        `$\\eta = \\dfrac{J_{sc}V_{oc}\\,FF}{P_{in}}$.`,
+        `$J_{sc}V_{oc} = ${J}\\cdot${Voc} = ${sig(J * Voc)}\\ \\text{mW/cm}^2$.`,
+        `Output power density $= ${sig(J * Voc)}\\cdot${ff} ${sigEq(pw)}\\ \\text{mW/cm}^2$.`,
+        `Answer: $\\eta = \\dfrac{${sig(pw)}}{${P}}\\cdot100 ${sigEq(eta)}\\%$`] };
+    } },
+    // ---- Lesson 8.07: magnetism ----
+    magpara: { lesson: "cmp-07", name: "Spin-½ paramagnet: magnetisation", make() {
+      const n = pick([1, 2, 5]) * 1e27, B = pick([0.5, 1, 2, 5]), T = pick([2, 4, 5, 10, 20, 50]), kB = 1.381e-23, muB = 9.274e-24;
+      const x = (muB * B) / (kB * T), M = n * muB * Math.tanh(x);
+      return { prompt: `A paramagnetic salt contains $n = ${sci(n, 1)}\\ \\text{m}^{-3}$ independent spin-½ moments, each of magnitude $\\mu_B = 9.274\\times10^{-24}$ J/T. The sample is placed in a magnetic field of $B = ${B}$ T at a temperature of $T = ${T}$ K. Find the magnetisation. (Take $k = 1.381\\times10^{-23}$ J/K.)`, steps: [
+        `$M = n\\mu_B\\tanh\\dfrac{\\mu_BB}{kT}$.`,
+        `$\\mu_BB = 9.274\\times10^{-24}\\cdot${B} = ${sci(muB * B)}$ J.`,
+        `$kT = 1.381\\times10^{-23}\\cdot${T} = ${sci(kB * T)}$ J.`,
+        `$x = \\dfrac{${sci(muB * B)}}{${sci(kB * T)}} = ${sig(x)}$ and $\\tanh x = ${sig(Math.tanh(x))}$.`,
+        `$n\\mu_B = ${sci(n, 1)}\\cdot9.274\\times10^{-24} = ${sci(n * muB)}$ A/m.`,
+        `Answer: $M = ${sci(n * muB)}\\cdot${sig(Math.tanh(x))} ${sigEq(M)}$ A/m`] };
+    } },
+    maghund: { lesson: "cmp-07", name: "Hund's rules: J, g and the moment of an ion", make() {
+      const ions = [["Ti³⁺", 1], ["V³⁺", 2], ["Cr³⁺", 3], ["Fe³⁺", 5], ["Fe²⁺", 6], ["Co²⁺", 7], ["Ni²⁺", 8], ["Cu²⁺", 9]];
+      const [nm, d] = pick(ions), up = Math.min(d, 5), dn = d - 5 > 0 ? d - 5 : 0;
+      const S2 = up - dn; // 2S
+      let L = 0; const ml = [2, 1, 0, -1, -2];
+      for (let i = 0; i < up; i++) L += ml[i];
+      for (let i = 0; i < dn; i++) L += ml[i];
+      const half = d === 5, more = d > 5, J2 = half ? S2 : more ? 2 * L + S2 : Math.abs(2 * L - S2);
+      const S = S2 / 2, J = J2 / 2, JJ = J * (J + 1), SS = S * (S + 1), LL = L * (L + 1), g = JJ === 0 ? 0 : 1 + (JJ + SS - LL) / (2 * JJ), p = g * Math.sqrt(JJ);
+      const hf = (v2) => (v2 % 2 === 0 ? `${v2 / 2}` : `\\tfrac{${v2}}{2}`);
+      return { prompt: `The ion ${nm} has the configuration $3d^{${d}}$. Use Hund's rules to find its total spin $S$, total orbital angular momentum $L$ and total angular momentum $J$ in the ground state. Then find the Landé factor $g$ and the effective moment number $p = g\\sqrt{J(J+1)}$.`, steps: [
+        `Rule 1: put ${up} electron${up > 1 ? "s" : ""} with parallel spins in distinct orbitals${dn ? ` and the remaining ${dn} with opposite spin` : ""}. $S = \\dfrac{${up}${dn ? ` - ${dn}` : ""}}{2} = ${hf(S2)}$.`,
+        `Rule 2: $L = \\sum m_\\ell$ over the occupied orbitals ($m_\\ell = 2, 1, 0, -1, -2$ filled in this order) $= ${L}$.`,
+        half ? `Half-full shell: $L = 0$ and $J = S = ${hf(J2)}$.` : more ? `Rule 3: the shell is more than half full, so $J = L + S = ${L} + ${hf(S2)} = ${hf(J2)}$.` : `Rule 3: the shell is less than half full, so $J = |L - S| = |${L} - ${hf(S2)}| = ${hf(J2)}$.`,
+        `$J(J+1) = ${sig(JJ)}$, $S(S+1) = ${sig(SS)}$, $L(L+1) = ${LL}$.`,
+        `$g = 1 + \\dfrac{${sig(JJ)} + ${sig(SS)} - ${LL}}{2\\cdot${sig(JJ)}} ${sigEq(g)}$.`,
+        `Answer: $S = ${hf(S2)}$, $L = ${L}$, $J = ${hf(J2)}$, $g ${sigEq(g)}$, $p = g\\sqrt{J(J+1)} ${sigEq(p)}$`] };
+    } },
+    magcw: { lesson: "cmp-07", name: "Curie–Weiss susceptibility", make() {
+      const Tc = pick([300, 500, 600, 800, 1000]), T1 = Tc + pick([100, 200, 300]), T2 = Tc + pick([50, 150, 250, 400]);
+      if (T1 === T2) return GEN.magcw.make();
+      const c = pick([2, 3, 4, 5, 8]), chi1 = c * 1e-3, C = chi1 * (T1 - Tc), chi2 = C / (T2 - Tc);
+      return { prompt: `A ferromagnet has a Curie temperature $T_C = ${Tc}$ K and obeys the Curie–Weiss law above $T_C$. Its susceptibility at $T = ${T1}$ K is measured to be $${c}\\times10^{-3}$. Find its susceptibility at $T = ${T2}$ K.`, steps: [
+        `$\\chi = \\dfrac{C}{T - T_C}$, so $C = \\chi(T - T_C)$.`,
+        `$C = ${c}\\times10^{-3}\\cdot(${T1} - ${Tc}) = ${c}\\times10^{-3}\\cdot${T1 - Tc} = ${sig(C)}$ K.`,
+        `$\\chi(${T2}) = \\dfrac{${sig(C)}}{${T2} - ${Tc}} = \\dfrac{${sig(C)}}{${T2 - Tc}}$.`,
+        `Answer: $\\chi ${sigEq(chi2)}$`] };
+    } },
+    magbloch: { lesson: "cmp-07", name: "Spin waves: Bloch's T^{3/2} law", make() {
+      const T1 = pick([10, 20, 25]), T2 = pick([40, 50, 80, 100, 160]), d = pick([1, 2, 4, 5]), r = (T2 / T1) ** 1.5;
+      return { prompt: `At a temperature of $${T1}$ K a ferromagnet has lost a fraction $${d}\\times10^{-3}$ of its zero-temperature magnetisation. Using Bloch's law for the thermal excitation of spin waves, find the fraction lost at $${T2}$ K.`, steps: [
+        `Bloch's law: $\\dfrac{M(0) - M(T)}{M(0)} \\propto T^{3/2}$.`,
+        `$\\left(\\dfrac{${T2}}{${T1}}\\right)^{3/2} = ${sig(T2 / T1)}^{3/2} = ${sig(r)}$.`,
+        `Answer: $${d}\\times10^{-3}\\cdot${sig(r)} ${sigEq(d * 1e-3 * r)}$`] };
+    } },
+    // ---- Lesson 8.08: superconductivity ----
+    sccrit: { lesson: "cmp-08", name: "Critical field against temperature", make() {
+      const Tc = pick([4, 6, 8, 9]), f = pick([0.25, 0.5, 0.75]), T = Tc * f, B0 = pick([0.05, 0.08, 0.1, 0.2]), Bc = B0 * (1 - f * f);
+      return { prompt: `A type I superconductor has a critical temperature $T_c = ${Tc}$ K and a critical field $B_c(0) = ${B0}$ T at zero temperature. Using $B_c(T) = B_c(0)\\left[1 - (T/T_c)^2\\right]$, find the critical field at $T = ${T}$ K.`, steps: [
+        `$\\dfrac{T}{T_c} = \\dfrac{${T}}{${Tc}} = ${f}$.`,
+        `$\\left(\\dfrac T{T_c}\\right)^2 = ${sig(f * f)}$.`,
+        `$1 - ${sig(f * f)} = ${sig(1 - f * f)}$.`,
+        `Answer: $B_c = ${B0}\\cdot${sig(1 - f * f)} ${sigEq(Bc)}$ T`] };
+    } },
+    sclondon: { lesson: "cmp-08", name: "London penetration depth", make() {
+      const ns = pick([1, 2, 4, 5, 8]) * pick([1e28, 1e29]), mu0 = 4 * Math.PI * 1e-7, e = 1.602e-19, m = 9.109e-31;
+      const den = mu0 * ns * e * e, l2 = m / den, l = Math.sqrt(l2);
+      return { prompt: `A superconductor contains $n_s = ${sci(ns, 1)}\\ \\text{m}^{-3}$ superconducting electrons per unit volume. Find the London penetration depth $\\lambda_L$ in nanometres. (Take $m = 9.109\\times10^{-31}$ kg, $e = 1.602\\times10^{-19}$ C and $\\mu_0 = 4\\pi\\times10^{-7}$ H/m.)`, steps: [
+        `$\\lambda_L = \\sqrt{\\dfrac{m}{\\mu_0n_se^2}}$.`,
+        `$\\mu_0n_se^2 = 4\\pi\\times10^{-7}\\cdot${sci(ns, 1)}\\cdot(1.602\\times10^{-19})^2 = ${sci(den)}$.`,
+        `$\\lambda_L^2 = \\dfrac{9.109\\times10^{-31}}{${sci(den)}} = ${sci(l2)}\\ \\text{m}^2$.`,
+        `Answer: $\\lambda_L = ${sci(l)}\\ \\text{m} ${sigEq(l * 1e9)}$ nm`] };
+    } },
+    scvortex: { lesson: "cmp-08", name: "Type II: H_c1, H_c2 and kappa", make() {
+      const lam = pick([50, 100, 150, 200, 300]), xi = pick([5, 10, 20, 50]), P0 = 2.068e-15;
+      const b1 = P0 / (Math.PI * (lam * 1e-9) ** 2), b2 = P0 / (Math.PI * (xi * 1e-9) ** 2), k = lam / xi, t2 = k > 1 / Math.SQRT2;
+      return { prompt: `A superconductor has a penetration depth $\\lambda = ${lam}$ nm and a coherence length $\\xi = ${xi}$ nm. Find the Ginzburg–Landau parameter $\\kappa$, state the type of the superconductor, and find the estimates $B_{c1} = \\Phi_0/\\pi\\lambda^2$ and $B_{c2} = \\Phi_0/\\pi\\xi^2$ of the lower and upper critical fields. (Take $\\Phi_0 = 2.068\\times10^{-15}$ Wb.)`, steps: [
+        `$\\kappa = \\dfrac\\lambda\\xi = \\dfrac{${lam}}{${xi}} = ${sig(k)}$.`,
+        t2 ? `$${sig(k)} \\gt \\dfrac1{\\sqrt2} = 0.707$: type II.` : `$${sig(k)} \\lt \\dfrac1{\\sqrt2} = 0.707$: type I (the $B_{c1}$ and $B_{c2}$ estimates are then not physical, only the formulas are being practised).`,
+        `$\\pi\\lambda^2 = \\pi(${lam}\\times10^{-9})^2 = ${sci(Math.PI * (lam * 1e-9) ** 2)}\\ \\text{m}^2$, so $B_{c1} = \\dfrac{2.068\\times10^{-15}}{${sci(Math.PI * (lam * 1e-9) ** 2)}} = ${sig(b1)}$ T.`,
+        `$\\pi\\xi^2 = \\pi(${xi}\\times10^{-9})^2 = ${sci(Math.PI * (xi * 1e-9) ** 2)}\\ \\text{m}^2$, so $B_{c2} = \\dfrac{2.068\\times10^{-15}}{${sci(Math.PI * (xi * 1e-9) ** 2)}} = ${sig(b2)}$ T.`,
+        `Answer: $\\kappa = ${sig(k)}$, ${t2 ? "type II" : "type I"}, $B_{c1} = ${sig(b1)}$ T, $B_{c2} = ${sig(b2)}$ T`] };
+    } },
+    scjoseph: { lesson: "cmp-08", name: "Josephson frequency and voltage", make() {
+      const fwd = Math.random() < 0.5, V = pick([1, 2, 5, 10, 20, 50]), f = (2 * 1.602e-19 * V * 1e-6) / 6.626e-34;
+      if (fwd) return { prompt: `A dc voltage of $${V}\\ \\mu\\text{V}$ is applied across a Josephson junction. Find the frequency of the alternating supercurrent that flows through it. (Take $e = 1.602\\times10^{-19}$ C and $h = 6.626\\times10^{-34}$ J s.)`, steps: [
+        `$f = \\dfrac{2eV}{h}$.`, `$2eV = 2\\cdot1.602\\times10^{-19}\\cdot${V}\\times10^{-6} = ${sci(2 * 1.602e-19 * V * 1e-6)}$ J.`,
+        `Answer: $f = \\dfrac{${sci(2 * 1.602e-19 * V * 1e-6)}}{6.626\\times10^{-34}} = ${sci(f)}$ Hz $= ${sig(f / 1e9)}$ GHz`] };
+      return { prompt: `A Josephson junction carries an alternating supercurrent of frequency $${sig(f / 1e9)}$ GHz. Find the dc voltage across it in microvolts. (Take $e = 1.602\\times10^{-19}$ C and $h = 6.626\\times10^{-34}$ J s.)`, steps: [
+        `$V = \\dfrac{hf}{2e}$.`, `$hf = 6.626\\times10^{-34}\\cdot${sig(f / 1e9)}\\times10^{9} = ${sci(6.626e-34 * f)}$ J.`,
+        `Answer: $V = \\dfrac{${sci(6.626e-34 * f)}}{2\\cdot1.602\\times10^{-19}} = ${sci(V * 1e-6)}$ V $= ${V}\\ \\mu$V`] };
+    } },
+    scgap: { lesson: "cmp-08", name: "BCS gap and isotope effect", make() {
+      const Tc = pick([1.2, 3, 4.2, 7.2, 9.2]), Eg = 3.52 * 8.617e-5 * Tc * 1e3, M1 = pick([199, 200, 202]), M2 = M1 + pick([2, 4, 6]), T1 = pick([4.1, 4.2, 4.3]), T2 = T1 * Math.sqrt(M1 / M2);
+      if (Math.random() < 0.5) return { prompt: `A superconductor has a critical temperature $T_c = ${Tc}$ K. Using the BCS result $E_g(0) = 3.52\\,kT_c$, find the energy gap at zero temperature in meV. (Take $k = 8.617\\times10^{-5}$ eV/K.)`, steps: [
+        `$kT_c = 8.617\\times10^{-5}\\cdot${Tc} = ${sci(8.617e-5 * Tc)}$ eV $= ${sig(8.617e-2 * Tc)}$ meV.`, `Answer: $E_g = 3.52\\cdot${sig(8.617e-2 * Tc)} ${sigEq(Eg)}$ meV`] };
+      return { prompt: `A mercury isotope of mass number $${M1}$ has a critical temperature of $${T1}$ K. Using the isotope effect $T_c \\propto M^{-1/2}$, find the critical temperature of the isotope of mass number $${M2}$.`, steps: [
+        `$\\dfrac{T_c(${M2})}{T_c(${M1})} = \\sqrt{\\dfrac{${M1}}{${M2}}} = \\sqrt{${sig(M1 / M2)}} = ${sig(Math.sqrt(M1 / M2))}$.`,
+        `Answer: $T_c = ${T1}\\cdot${sig(Math.sqrt(M1 / M2))} ${sigEq(T2)}$ K`] };
+    } },
   });
 
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.

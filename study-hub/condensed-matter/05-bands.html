@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Band theory · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cmp-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Band theory</h1>
+  <p class="meta">Module 8 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why is copper a wire and diamond a window?</h2>
+    <p>Both crystals are full of electrons. The free-electron model of lesson 8.04 says that any crystal with a few electrons per atom should conduct. It cannot explain diamond, which is a perfect insulator.</p>
+    <p>The missing ingredient is the periodic potential of the ions. An electron moving through a crystal is not free: it is a wave that scatters off every atom.</p>
+    <p>In 1928 Felix Bloch showed that the wave still travels freely, as a plane wave dressed with the lattice periodicity. At certain wavelengths the scattering is so strong that no wave can propagate. Those missing energies are the <b>band gaps</b>.</p>
+    <div class="idea">Whether a crystal is a metal, an insulator or a semiconductor is decided by two things: <br>1. where the energy gaps lie, and <br>2. how many electrons are available to fill the bands below them.</div>
+    <p>This lesson builds on the reciprocal lattice and Brillouin zones (lesson 8.02) and on the free-electron gas (lesson 8.04). It prepares the semiconductor physics of lesson 8.06.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) What is the energy of a free electron with wave vector $k$? (Use $\hbar^2/2m = 3.81\ \text{eV Å}^2$ for numbers.) <br>
+      (2) A one-dimensional lattice has lattice constant $a$. What is its reciprocal lattice vector and what are the limits of the first Brillouin zone? <br>
+      (3) Expand $\cos x$ for small $x$ to second order. <br>
+      (4) Find $\dfrac{d^2E}{dk^2}$ for $E(k) = E_0 - 2\gamma\cos ka$. <br>
+      (5) At $T = 0$, which states are filled in an electron gas?
+      <div class="walk">
+        <div class="ln">(1) $E = \dfrac{\hbar^2k^2}{2m}$. For example $k = 1.0\ \text{Å}^{-1}$ gives $E = 3.81\cdot1.0^2 = 3.81$ eV.</div>
+        <div class="ln">(2) $G = \dfrac{2\pi}{a}$. The first Brillouin zone is $-\dfrac\pi a \lt k \le \dfrac\pi a$.</div>
+        <div class="ln">(3) $\cos x \approx 1 - \dfrac{x^2}{2}$.</div>
+        <div class="ln">(4) $\dfrac{dE}{dk} = 2\gamma a\sin ka$, so $\dfrac{d^2E}{dk^2} = 2\gamma a^2\cos ka$.</div>
+        <div class="ln">(5) All states with $E \lt E_F$ (two electrons per $k$-state, spin up and down); all states above are empty.</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $E = \hbar^2k^2/2m$ with $\hbar^2/2m = 3.81$ eV Å²; first Brillouin zone $|k| \le \pi/a$; $\cos x \approx 1 - x^2/2$; at $T = 0$ all states below $E_F$ are full.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Bloch's theorem">
+    <h2>Step 3 · Bloch's theorem</h2>
+    <div class="idea">When the potential repeats, $V(x + a) = V(x)$, every eigenfunction of the Schrödinger equation can be written $$\psi_k(x) = e^{ikx}\,u_k(x),\qquad u_k(x + a) = u_k(x).$$ A plane wave $e^{ikx}$ is multiplied by a function $u_k$ with the period of the lattice. Moving one lattice constant only changes the phase: $$\psi_k(x + a) = e^{ika}\,\psi_k(x).$$ The probability density $|\psi_k|^2$ therefore has the period of the lattice.</div>
+    <div class="example"><span class="tagline">Worked example: show that $\psi(x) = e^{ikx}\left[1 + 0.3\cos\dfrac{2\pi x}{a}\right]$ is a Bloch function, and find $\psi(x+a)/\psi(x)$ for $k = \dfrac{\pi}{4a}$</span>
+      <div class="walk">
+        <div class="ln">The bracket $u(x) = 1 + 0.3\cos(2\pi x/a)$ has period $a$, because $\cos(2\pi(x+a)/a) = \cos(2\pi x/a + 2\pi) = \cos(2\pi x/a)$.</div>
+        <div class="ln">So $\psi(x + a) = e^{ik(x+a)}u(x + a) = e^{ika}\,e^{ikx}u(x) = e^{ika}\psi(x)$.</div>
+        <div class="ln">For $k = \pi/4a$: $ka = \pi/4$, so $\psi(x+a)/\psi(x) = e^{i\pi/4}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a Bloch function with $k = \dfrac{\pi}{2a}$, find the factor $\psi(x + na)/\psi(x)$ for $n = 1, 2, 3, 4$.
+      <div class="walk">
+        <div class="ln">$\psi(x + na) = e^{inka}\psi(x)$ and $ka = \pi/2$.</div>
+        <div class="ln">$n = 1$: $e^{i\pi/2} = i$. &nbsp; $n = 2$: $e^{i\pi} = -1$.</div>
+        <div class="ln">$n = 3$: $e^{3i\pi/2} = -i$. &nbsp; $n = 4$: $e^{2i\pi} = 1$.</div>
+        <div class="ln">After four lattice constants the wave repeats exactly: its wavelength is $4a$ ($2\pi/k = 4a$).</div>
+      </div>
+    </div>
+    <div class="remember">Bloch's theorem: $\psi_k(\mathbf r) = e^{i\mathbf k\cdot\mathbf r}u_k(\mathbf r)$ with $u_k$ periodic. Translating by a lattice vector $\mathbf T$ multiplies $\psi$ by $e^{i\mathbf k\cdot\mathbf T}$; $|\psi|^2$ is periodic.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Crystal momentum & the first zone">
+    <h2>Step 4 · Crystal momentum and the first Brillouin zone</h2>
+    <div class="idea">Two wave vectors that differ by a reciprocal lattice vector $G = 2\pi n/a$ give the same phase factor $e^{ika}$, because $e^{iGa} = 1$. They describe the same state. So we label states with $k$ in the <b>first Brillouin zone</b>, $-\pi/a \lt k \le \pi/a$, and add a <b>band index</b> $n$. The quantity $\hbar k$ is the <b>crystal momentum</b>; it is conserved in collisions only up to a multiple of $\hbar G$.</div>
+    <div class="example"><span class="tagline">Worked example: reduce $k = \dfrac{5\pi}{3a}$ to the first Brillouin zone</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{5\pi}{3a}$ is larger than $\dfrac\pi a = \dfrac{3\pi}{3a}$, so subtract $G = \dfrac{2\pi}{a} = \dfrac{6\pi}{3a}$.</div>
+        <div class="ln">$k' = \dfrac{5\pi}{3a} - \dfrac{6\pi}{3a} = -\dfrac{\pi}{3a}$.</div>
+        <div class="ln">Check: $-\dfrac{\pi}{3a}$ lies between $-\dfrac\pi a$ and $\dfrac\pi a$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Reduce $k = \dfrac{7\pi}{2a}$ to the first Brillouin zone, and state how many reciprocal lattice vectors were subtracted.
+      <div class="walk">
+        <div class="ln">$\dfrac{7\pi}{2a} = \dfrac{3.5\pi}{a}$. Subtract $2G = \dfrac{4\pi}{a}$.</div>
+        <div class="ln">$k' = \dfrac{3.5\pi}{a} - \dfrac{4\pi}{a} = -\dfrac{0.5\pi}{a} = -\dfrac{\pi}{2a}$.</div>
+        <div class="ln">Two reciprocal lattice vectors ($n = 2$) were subtracted. ($-\pi/2a$ lies inside the zone ✓.)</div>
+      </div>
+    </div>
+    <div class="remember">$k$ and $k + G$ are the same state. Use $-\pi/a \lt k \le \pi/a$ plus a band index $n$. $\hbar k$ is the crystal momentum.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Origin of the energy gap">
+    <h2>Step 5 · Where the gap comes from: standing waves at the zone boundary</h2>
+    <div class="idea">At $k = \pm\pi/a$ a travelling wave is Bragg reflected. The right-moving and left-moving waves combine into two standing waves: $$\psi(+) \propto \cos\frac{\pi x}{a},\qquad \psi(-) \propto \sin\frac{\pi x}{a}.$$ $\psi(+)$ piles charge on the positive ion cores and has a lower energy. $\psi(-)$ puts charge between the ions and has a higher energy. The two energies differ by the gap $E_g$. For a potential $U(x) = U\cos(2\pi x/a)$ the gap is $E_g = U$ (first-order perturbation theory): the gap equals the Fourier component of the potential at $G = 2\pi/a$.</div>
+    <div class="example"><span class="tagline">Worked example: a 1D crystal with $a = 4.0$ Å and $U = 0.8$ eV. Find the free-electron energy at $k = \pi/a$ and the two band-edge energies</span>
+      <div class="walk">
+        <div class="ln">$k = \dfrac{\pi}{4.0} = 0.7854\ \text{Å}^{-1}$ and $k^2 = 0.6169\ \text{Å}^{-2}$.</div>
+        <div class="ln">$E_0 = 3.81\cdot0.6169 = 2.35$ eV (free-electron energy at the boundary).</div>
+        <div class="ln">The two standing waves are shifted by $\mp U/2 = \mp0.4$ eV.</div>
+        <div class="ln">Top of the lower band: $2.35 - 0.40 = 1.95$ eV. Bottom of the upper band: $2.35 + 0.40 = 2.75$ eV.</div>
+        <div class="ln">Gap: $2.75 - 1.95 = 0.80$ eV $= U$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A crystal with $a = 3.0$ Å has a potential $U(x) = 1.2\ \text{eV}\cdot\cos(2\pi x/a)$. Find the band gap, and the free-electron energy at $k = \pi/a$ (use $\hbar^2/2m = 3.81$ eV Å²).
+      <div class="walk">
+        <div class="ln">$E_g = U = 1.2$ eV.</div>
+        <div class="ln">$k = \dfrac{\pi}{3.0} = 1.0472\ \text{Å}^{-1}$, so $k^2 = 1.0966\ \text{Å}^{-2}$.</div>
+        <div class="ln">$E_0 = 3.81\cdot1.0966 = 4.18$ eV.</div>
+        <div class="ln">Band edges: $4.18 \mp 0.60 = 3.58$ eV and $4.78$ eV.</div>
+      </div>
+    </div>
+    <div class="remember">Gap at $k = \pi/a$: standing waves $\cos\pi x/a$ (low energy, on the ions) and $\sin\pi x/a$ (high energy). For $U(x) = U\cos(2\pi x/a)$, $E_g = U$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="How many electrons fill a band?">
+    <h2>Step 6 · Counting states in a band</h2>
+    <div class="idea">A crystal of $N$ primitive cells and length $L = Na$ has allowed wave vectors $k = 2\pi m/L$. The first Brillouin zone has length $2\pi/a$, so it contains $$\frac{2\pi/a}{2\pi/L} = \frac{L}{a} = N$$ values of $k$. With two spin states, <b>each band holds exactly $2N$ electrons</b>: two per primitive cell. A crystal with an odd number of valence electrons per primitive cell must have a partly filled band.</div>
+    <div class="example"><span class="tagline">Worked example: how many electrons can the lowest band of a chain of $N = 100$ cells hold, and how many $k$-values lie in the zone?</span>
+      <div class="walk">
+        <div class="ln">Number of $k$-values: $N = 100$.</div>
+        <div class="ln">With spin, the capacity is $2N = 200$ electrons.</div>
+        <div class="ln">If the atoms are monovalent there are $100$ electrons, so the band is exactly half full.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Aluminium is an fcc metal with one atom per primitive cell and three valence electrons per atom. How many bands' worth of electrons are there per primitive cell? What fraction of the first band is filled?
+      <div class="walk">
+        <div class="ln">Each band holds $2$ electrons per primitive cell.</div>
+        <div class="ln">Aluminium has $3$ electrons per primitive cell, which is $\dfrac32 = 1.5$ bands' worth.</div>
+        <div class="ln">So the first band is full and the second is half full (in the extended picture), and aluminium is a metal.</div>
+      </div>
+    </div>
+    <div class="remember">A band has $N$ orbitals ($N$ = number of primitive cells), so it holds $2N$ electrons: two per primitive cell. An odd number of electrons per cell gives a metal.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Metals, insulators, semimetals">
+    <h2>Step 7 · Metals, insulators and semimetals</h2>
+    <div class="idea">A completely full band carries no current, and neither does an empty band. <br>• <b>Insulator or semiconductor:</b> an even number of electrons per cell, and the bands do not overlap. The highest filled band (valence band) is separated by a gap $E_g$ from the empty conduction band. Insulators have $E_g \gtrsim 3$ eV; semiconductors have a smaller gap (Si 1.1 eV). <br>• <b>Metal:</b> a partly filled band, from an odd number of electrons per cell or from overlapping bands. <br>• <b>Semimetal:</b> an even number of electrons, but bands overlap slightly (Bi, As, Sb), so there are few carriers.</div>
+    <div class="example"><span class="tagline">Worked example: classify diamond. It has 2 atoms per primitive cell and 4 valence electrons per atom, and a gap of 5.5 eV</span>
+      <div class="walk">
+        <div class="ln">Electrons per primitive cell: $2\cdot4 = 8$.</div>
+        <div class="ln">Electrons per band per cell: $2$, so $8/2 = 4$ bands are completely filled.</div>
+        <div class="ln">A gap of $5.5$ eV separates them from the next band, far above $kT \approx 0.026$ eV at room temperature.</div>
+        <div class="ln">Diamond is an insulator.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Sodium (bcc, 1 atom per primitive cell, 1 valence electron), beryllium (hcp, 2 atoms per primitive cell, 2 valence electrons per atom) and silicon (2 atoms per primitive cell, 4 valence electrons per atom, gap 1.1 eV): count the electrons per primitive cell and say whether a simple filling argument gives a metal or a non-metal.
+      <div class="walk">
+        <div class="ln">Na: $1$ electron per cell, odd, so a half-full band: metal.</div>
+        <div class="ln">Be: $2\cdot2 = 4$ electrons per cell (even). A simple count suggests an insulator, but the bands overlap and Be is a (poor) metal, or semimetal.</div>
+        <div class="ln">Si: $2\cdot4 = 8$ electrons per cell, four filled bands and a $1.1$ eV gap: a semiconductor.</div>
+        <div class="ln">An even electron count is necessary for a non-metal, but not sufficient: the gap must also exist.</div>
+      </div>
+    </div>
+    <div class="remember">Odd electrons per cell: metal. Even and a gap: insulator ($E_g \gtrsim 3$ eV) or semiconductor. Even with overlapping bands: semimetal. A full band does not conduct.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Effective mass">
+    <h2>Step 8 · Effective mass</h2>
+    <div class="idea">Near a band extremum $E(k)$ is a parabola, like a free particle. Define the <b>effective mass</b> from the curvature: $$\frac{1}{m^*} = \frac{1}{\hbar^2}\frac{d^2E}{dk^2}.$$ A sharply curved band (wide band) has a small $m^*$. At the top of a band the curvature is negative, so $m^* \lt 0$. The crystal potential is thus absorbed into $m^*$, and the electron responds to an applied force $F$ as $m^*a = F$.</div>
+    <div class="example"><span class="tagline">Worked example: find $m^*$ at $k = 0$ for $E(k) = E_0 - 2\gamma\cos ka$ with $\gamma = 1.0$ eV and $a = 3.0$ Å (use $\hbar^2/m = 7.62$ eV Å²)</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{d^2E}{dk^2} = 2\gamma a^2\cos ka$, which at $k = 0$ equals $2\gamma a^2$.</div>
+        <div class="ln">$2\gamma a^2 = 2\cdot1.0\cdot3.0^2 = 18\ \text{eV Å}^2$.</div>
+        <div class="ln">$\dfrac{m^*}{m} = \dfrac{\hbar^2/m}{d^2E/dk^2} = \dfrac{7.62}{18} = 0.423$.</div>
+        <div class="ln">At $k = \pi/a$: $\cos\pi = -1$, so $m^*/m = -0.423$ (negative at the top of the band).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A band has $E(k) = E_0 - 2\gamma\cos ka$ with $\gamma = 0.5$ eV and $a = 2.5$ Å. Find $m^*/m$ at the bottom of the band.
+      <div class="walk">
+        <div class="ln">$\dfrac{d^2E}{dk^2}\Big|_0 = 2\gamma a^2 = 2\cdot0.5\cdot2.5^2 = 6.25\ \text{eV Å}^2$.</div>
+        <div class="ln">$\dfrac{m^*}{m} = \dfrac{7.62}{6.25} = 1.22$.</div>
+        <div class="ln">This narrow band (width $4\gamma = 2$ eV) gives a heavier electron than the wider band in the example (width 4 eV).</div>
+      </div>
+    </div>
+    <div class="remember">$m^* = \hbar^2/(d^2E/dk^2)$. A wide band has a small $m^*$; $m^* \lt 0$ at a band maximum. $\hbar^2/m = 7.62$ eV Å².</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Tight-binding bands">
+    <h2>Step 9 · The tight-binding picture: atoms that overlap a little</h2>
+    <div class="idea">Start from isolated atoms. Each atomic level $E_0$ broadens into a band when atoms are brought together, because the electron can hop between neighbouring atoms. For one $s$-level in a simple cubic lattice with nearest-neighbour overlap: $$E(\mathbf k) = E_0 - \alpha - 2\gamma\left(\cos k_xa + \cos k_ya + \cos k_za\right).$$ Write $B = 2\gamma$, so $E = \text{const} - B\left(\cos k_xa + \cos k_ya + \cos k_za\right)$. <br>• The band minimum is at $k = 0$, the maximum at $k_x = k_y = k_z = \pi/a$. <br>• Bandwidth $= 12\gamma = 6B$. <br>• Near the bottom, $E \approx \text{const} - 3B + \tfrac12Ba^2k^2$, so $m^* = \dfrac{\hbar^2}{Ba^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: for $B = 1.0$ eV and $a = 3.0$ Å, find the bandwidth and the effective mass at the bottom</span>
+      <div class="walk">
+        <div class="ln">The cosines run from $-3$ to $+3$ in total, so $E$ spans $-3B$ to $+3B$, a width of $6B = 6.0$ eV.</div>
+        <div class="ln">Expand near $k = 0$: $\cos ka \approx 1 - \tfrac12k^2a^2$, so $E \approx \text{const} - 3B + \tfrac12Ba^2k^2$.</div>
+        <div class="ln">Compare with $\hbar^2k^2/2m^*$: $\dfrac{\hbar^2}{2m^*} = \dfrac{Ba^2}{2}$, so $m^* = \dfrac{\hbar^2}{Ba^2}$.</div>
+        <div class="ln">$\dfrac{m^*}{m} = \dfrac{7.62}{1.0\cdot3.0^2} = \dfrac{7.62}{9.0} = 0.847$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A simple-cubic tight-binding band has $B = 1.5$ eV and $a = 2.5$ Å. Find the bandwidth and $m^*/m$ at the bottom.
+      <div class="walk">
+        <div class="ln">Bandwidth $= 6B = 9.0$ eV.</div>
+        <div class="ln">$Ba^2 = 1.5\cdot6.25 = 9.375\ \text{eV Å}^2$.</div>
+        <div class="ln">$\dfrac{m^*}{m} = \dfrac{7.62}{9.375} = 0.813$.</div>
+      </div>
+    </div>
+    <div class="remember">Tight-binding simple cubic: $E = \text{const} - B(\cos k_xa + \cos k_ya + \cos k_za)$; bandwidth $6B$; bottom effective mass $m^* = \hbar^2/Ba^2$. More overlap (larger $B$) gives a wider band and a lighter electron.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Velocity and holes">
+    <h2>Step 10 · Velocity of a Bloch electron, and holes</h2>
+    <div class="idea">A Bloch electron moves with the group velocity $$v = \frac1\hbar\frac{dE}{dk}.$$ It is zero at the band edges (standing waves, no net motion) and largest where $E(k)$ is steepest. A nearly full band behaves like a few positive-charge carriers, <b>holes</b>, near the maximum of the band, where $m^* \lt 0$: the empty state responds to a field as a particle of charge $+e$ and mass $|m^*|$.</div>
+    <div class="example"><span class="tagline">Worked example: for the 1D band $E = E_0 - 2\gamma\cos ka$ find $v(k)$ and the maximum speed for $\gamma = 1.0$ eV and $a = 3.0$ Å ($\hbar = 6.582\times10^{-16}$ eV s)</span>
+      <div class="walk">
+        <div class="ln">$v = \dfrac{1}{\hbar}\dfrac{dE}{dk} = \dfrac{2\gamma a}{\hbar}\sin ka$.</div>
+        <div class="ln">The maximum is at $ka = \pi/2$: $v_{\max} = \dfrac{2\gamma a}{\hbar}$.</div>
+        <div class="ln">$2\gamma a = 2\cdot1.0\ \text{eV}\cdot3.0\times10^{-10}\ \text{m} = 6.0\times10^{-10}$ eV m.</div>
+        <div class="ln">$v_{\max} = \dfrac{6.0\times10^{-10}}{6.582\times10^{-16}} = 9.1\times10^5$ m/s.</div>
+        <div class="ln">At $k = 0$ and at $k = \pi/a$: $\sin ka = 0$, so $v = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $E = E_0 - 2\gamma\cos ka$ with $\gamma = 0.5$ eV and $a = 2.5$ Å, find $v$ at $k = \dfrac{\pi}{6a}$.
+      <div class="walk">
+        <div class="ln">$v = \dfrac{2\gamma a}{\hbar}\sin ka$ with $ka = \pi/6$ and $\sin(\pi/6) = 0.5$.</div>
+        <div class="ln">$2\gamma a = 2\cdot0.5\cdot2.5\times10^{-10} = 2.5\times10^{-10}$ eV m.</div>
+        <div class="ln">$\dfrac{2.5\times10^{-10}}{6.582\times10^{-16}} = 3.80\times10^5$ m/s, and times $0.5$: $v = 1.9\times10^5$ m/s.</div>
+      </div>
+    </div>
+    <div class="remember">$v = \hbar^{-1}dE/dk$; $v = 0$ at band edges. A nearly full band conducts through holes: charge $+e$, mass $|m^*|$ at the band top.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens: tight binding">
+    <h2>Step 11 · How the exam asks about this: tight-binding questions</h2>
+    <div class="idea">CSIR gives a tight-binding dispersion $E(\mathbf k)$ and asks for a velocity or an effective mass. The method is always: differentiate, then substitute the given point. The two questions below are real past-paper questions, restated in our own words. Both answers agree with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q71</span>
+      The energy of an electron in a band as a function of its wave vector is $E(\mathbf k) = E_0 - B\left(\cos k_xa + \cos k_ya + \cos k_za\right)$, where $E_0$, $B$ and $a$ are constants. Find the effective mass of the electron near the bottom of the band. <br>
+      (A) $\dfrac{2\hbar^2}{3Ba^2}$ &nbsp; (B) $\dfrac{\hbar^2}{3Ba^2}$ &nbsp; (C) $\dfrac{\hbar^2}{2Ba^2}$ &nbsp; (D) $\dfrac{\hbar^2}{Ba^2}$
+      <div class="walk">
+        <div class="ln">The bottom of the band is at $\mathbf k = 0$ (all cosines equal 1, so $E = E_0 - 3B$).</div>
+        <div class="ln">Expand: $\cos k_ia \approx 1 - \tfrac12k_i^2a^2$, so $E \approx E_0 - 3B + \tfrac12Ba^2k^2$.</div>
+        <div class="ln">Compare with $E = \text{const} + \dfrac{\hbar^2k^2}{2m^*}$: $\dfrac{\hbar^2}{2m^*} = \dfrac{Ba^2}{2}$.</div>
+        <div class="ln">$m^* = \dfrac{\hbar^2}{Ba^2}$. The answer is <b>(D)</b> (book: D ✓).</div>
+        <div class="ln">Check by the second derivative: $\dfrac{\partial^2E}{\partial k_x^2} = Ba^2\cos k_xa = Ba^2$ at $k = 0$, and $m^* = \hbar^2/(\partial^2E/\partial k_x^2)$ ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q57</span>
+      The dispersion relation for electrons in an fcc crystal is given, in the tight-binding approximation, by $$\varepsilon(\mathbf k) = -4\varepsilon_0\left[\cos\frac{k_xa}{2}\cos\frac{k_ya}{2} + \cos\frac{k_ya}{2}\cos\frac{k_za}{2} + \cos\frac{k_za}{2}\cos\frac{k_xa}{2}\right],$$ where $a$ is the lattice constant and $\varepsilon_0$ is a constant with the dimension of energy. Find the $x$-component of the velocity of the electrons at $\mathbf k = (\pi/a, 0, 0)$. <br>
+      (A) $-2\varepsilon_0a/\hbar$ &nbsp; (B) $2\varepsilon_0a/\hbar$ &nbsp; (C) $-4\varepsilon_0a/\hbar$ &nbsp; (D) $4\varepsilon_0a/\hbar$
+      <div class="hint">$v_x = \hbar^{-1}\partial\varepsilon/\partial k_x$.</div>
+      <div class="walk">
+        <div class="ln">Only the first and third terms contain $k_x$: $\dfrac{\partial}{\partial k_x}\left[\cos\dfrac{k_xa}{2}\cos\dfrac{k_ya}{2} + \cos\dfrac{k_za}{2}\cos\dfrac{k_xa}{2}\right] = -\dfrac a2\sin\dfrac{k_xa}{2}\left[\cos\dfrac{k_ya}{2} + \cos\dfrac{k_za}{2}\right]$.</div>
+        <div class="ln">At $\mathbf k = (\pi/a, 0, 0)$: $\sin\dfrac{\pi}{2} = 1$ and $\cos0 = 1$, so the bracket is $-\dfrac a2\cdot1\cdot(1 + 1) = -a$.</div>
+        <div class="ln">$\dfrac{\partial\varepsilon}{\partial k_x} = -4\varepsilon_0\cdot(-a) = 4\varepsilon_0a$.</div>
+        <div class="ln">$v_x = \dfrac{4\varepsilon_0a}{\hbar}$. The answer is <b>(D)</b> (book: D ✓).</div>
+        <div class="ln">Trap: the point $(\pi/a, 0, 0)$ is not a band edge in this fcc band, so $v_x \ne 0$. A zero velocity at the zone boundary holds for 1D chains and for the simple-cubic band, not here.</div>
+      </div>
+    </div>
+    <div class="remember">Exam method: write $v = \hbar^{-1}\nabla_kE$ or $m^* = \hbar^2/(\partial^2E/\partial k^2)$, differentiate the cosines, then substitute. Near $k = 0$: $\cos x \approx 1 - x^2/2$. Earlier question (June 2014 C56, lesson 8.02): the periodic part $u_k$ of a BCC Bloch function.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Reduce $k = \dfrac{3\pi}{2a}$ to the first Brillouin zone. <br>
+      (2) A crystal has $N = 5\times10^{22}$ primitive cells. How many electrons does one band hold? <br>
+      (3) A 1D band is $E = E_0 - 2\gamma\cos ka$ with $\gamma = 2.0$ eV. State its width.
+      <div class="walk">
+        <div class="ln">(1) Subtract $2\pi/a$: $\dfrac{3\pi}{2a} - \dfrac{4\pi}{2a} = -\dfrac{\pi}{2a}$.</div>
+        <div class="ln">(2) $2N = 2\cdot5\times10^{22} = 1\times10^{23}$ electrons.</div>
+        <div class="ln">(3) $E$ runs from $E_0 - 2\gamma$ to $E_0 + 2\gamma$: width $4\gamma = 8.0$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) A simple-cubic tight-binding band has $E = \text{const} - B(\cos k_xa + \cos k_ya + \cos k_za)$ with $B = 0.6$ eV and $a = 3.5$ Å. Find the bandwidth and the effective mass at the bottom (use $\hbar^2/m = 7.62$ eV Å²). <br>
+      (5) For $E = E_0 - 2\gamma\cos ka$ with $\gamma = 1.0$ eV and $a = 3.0$ Å, find $v$ at $k = \pi/(3a)$. <br>
+      (6) The lattice potential of a 1D crystal is $U\cos(2\pi x/a)$ with $U = 1.5$ eV. Find the width of the gap, and the energies of the two band edges if the free-electron energy at $k = \pi/a$ is $5.0$ eV.
+      <div class="walk">
+        <div class="ln">(4) Bandwidth $6B = 3.6$ eV. $Ba^2 = 0.6\cdot12.25 = 7.35$ eV Å², so $m^*/m = \dfrac{7.62}{7.35} = 1.04$.</div>
+        <div class="ln">(5) $v = \dfrac{2\gamma a}{\hbar}\sin\dfrac\pi3 = \dfrac{6.0\times10^{-10}}{6.582\times10^{-16}}\cdot0.866 = 9.12\times10^5\cdot0.866 = 7.9\times10^5$ m/s.</div>
+        <div class="ln">(6) $E_g = U = 1.5$ eV; edges $5.0 \mp 0.75 = 4.25$ eV and $5.75$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) For $E = E_0 - 2\gamma\cos ka$, show that the effective mass depends on $k$ as $m^*(k) = \dfrac{\hbar^2}{2\gamma a^2\cos ka}$, and find the value of $k$ at which $m^*$ diverges. <br>
+      (8) Explain why an electron at the top of a band accelerates opposite to the applied force. <br>
+      (9) Show that the density of orbitals per unit $k$ in a 1D band is $L/2\pi$ and hence that the band contains $N$ orbitals.
+      <div class="hint">For (7), use $m^* = \hbar^2/(d^2E/dk^2)$ and the result of step 2, question 4.</div>
+      <div class="walk">
+        <div class="ln">(7) $\dfrac{d^2E}{dk^2} = 2\gamma a^2\cos ka$, so $m^*(k) = \dfrac{\hbar^2}{2\gamma a^2\cos ka}$. It diverges where $\cos ka = 0$, that is at $k = \pm\dfrac{\pi}{2a}$, the inflection point of the band, where $v$ is largest. It is positive for $|k| \lt \pi/2a$ and negative beyond.</div>
+        <div class="ln">(8) At the top $d^2E/dk^2 \lt 0$, so $m^* \lt 0$. From $m^*\dot v = F$, $\dot v = F/m^*$ points opposite to $F$.</div>
+        <div class="ln">(9) Allowed $k = 2\pi m/L$ with integer $m$, so the spacing is $2\pi/L$ and the density is $L/2\pi$ per unit $k$. Over the zone length $2\pi/a$: $\dfrac{L}{2\pi}\cdot\dfrac{2\pi}{a} = \dfrac La = N$ orbitals.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>What does Bloch's theorem say, and what does it tell us about $|\psi|^2$?</li>
+      <li>Why does a gap open at $k = \pm\pi/a$, and what sets its size?</li>
+      <li>How do the number of electrons per cell and the gaps decide whether a crystal is a metal, a semiconductor or an insulator?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. In a periodic potential the eigenfunctions are $e^{i\mathbf k\cdot\mathbf r}$ times a lattice-periodic function. Translating by a lattice vector only multiplies $\psi$ by a phase, so $|\psi|^2$ is periodic.</div>
+        <div class="ln">2. At $k = \pm\pi/a$ the wave is Bragg reflected and becomes a pair of standing waves, one piled on the ions (lower energy) and one between them (higher). Their energy difference is the gap, equal to the Fourier component $U$ of the potential.</div>
+        <div class="ln">3. Each band holds two electrons per primitive cell. An odd number per cell gives a partly filled band: metal. An even number with a gap gives filled bands separated from empty ones: a semiconductor (small gap) or insulator (large gap). Overlapping bands give a semimetal.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on zone reduction, band gaps, tight-binding effective mass and velocity.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 8.05 complete</h2>
+    <p>You can now state Bloch's theorem, explain the origin of band gaps, count the electrons a band holds, classify metals and insulators, and compute effective masses and velocities from a dispersion relation. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $m^* = \hbar^2/Ba^2$ (step 9) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['cmp-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
