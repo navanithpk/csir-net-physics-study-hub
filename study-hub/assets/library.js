@@ -530,36 +530,36 @@ window.LIBRARY = {
       2:  [{ book: "taylor", where: "Ch 15: Relativistic energy & momentum", pages: [641, 665] }],
     },
     "em-02": {
-      1:  [{ book: "griffithsEM", where: "Ch 3: Laplace's equation & uniqueness", pages: [113, 125] }],
-      2:  [{ book: "griffithsEM", where: "§3.2 The method of images", pages: [124, 129] }],
-      3:  [{ book: "griffithsEM", where: "§3.3 Separation of variables (spherical)", pages: [129, 147] }],
-      4:  [{ book: "griffithsEM", where: "§3.4 Multipole expansion", pages: [147, 157] }],
+      3:  [{ book: "griffithsEM", where: "Ch 3: Laplace's equation & uniqueness", pages: [113, 125] }],
+      4:  [{ book: "griffithsEM", where: "§3.2 The method of images", pages: [124, 129] }],
+      8:  [{ book: "griffithsEM", where: "§3.3 Separation of variables (spherical)", pages: [129, 147] }],
+      10:  [{ book: "griffithsEM", where: "§3.4 Multipole expansion", pages: [147, 157] }],
     },
     "em-03": {
-      1:  [{ book: "griffithsEM", where: "Ch 5: Magnetostatics (Biot–Savart & Ampère)", pages: [209, 242] }],
-      2:  [{ book: "griffithsEM", where: "§5.4 Magnetic vector potential", pages: [243, 255] }],
+      4:  [{ book: "griffithsEM", where: "Ch 5: Magnetostatics (Biot–Savart & Ampère)", pages: [209, 242] }],
+      7:  [{ book: "griffithsEM", where: "§5.4 Magnetic vector potential", pages: [243, 255] }],
     },
     "em-04": {
-      1:  [{ book: "griffithsEM", where: "Ch 4: Electric fields in matter (P & D)", pages: [166, 195] }],
-      2:  [{ book: "griffithsEM", where: "Ch 6: Magnetic fields in matter (M & H)", pages: [268, 294] }],
+      3:  [{ book: "griffithsEM", where: "Ch 4: Electric fields in matter (P & D)", pages: [166, 195] }],
+      8:  [{ book: "griffithsEM", where: "Ch 6: Magnetic fields in matter (M & H)", pages: [268, 294] }],
     },
     "em-05": {
-      1:  [{ book: "griffithsEM", where: "Ch 7: Electrodynamics (Faraday & Maxwell)", pages: [298, 347] }],
-      3:  [{ book: "griffithsEM", where: "§8.1 Poynting's theorem", pages: [362, 367] }],
+      3:  [{ book: "griffithsEM", where: "Ch 7: Electrodynamics (Faraday & Maxwell)", pages: [298, 347] }],
+      8:  [{ book: "griffithsEM", where: "§8.1 Poynting's theorem", pages: [362, 367] }],
     },
     "em-06": {
-      1:  [{ book: "griffithsEM", where: "Ch 9: Electromagnetic waves in vacuum & media", pages: [390, 418] }],
-      3:  [{ book: "griffithsEM", where: "§9.4 Absorption and dispersion (skin depth)", pages: [418, 430] }],
+      3:  [{ book: "griffithsEM", where: "Ch 9: Electromagnetic waves in vacuum & media", pages: [390, 418] }],
+      9:  [{ book: "griffithsEM", where: "§9.4 Absorption and dispersion (skin depth)", pages: [418, 430] }],
     },
     "em-07": {
-      1:  [{ book: "griffithsEM", where: "§9.5 Guided waves (rectangular waveguides)", pages: [430, 441] }],
+      3:  [{ book: "griffithsEM", where: "§9.5 Guided waves (rectangular waveguides)", pages: [430, 441] }],
     },
     "em-08": {
-      1:  [{ book: "griffithsEM", where: "Ch 10: Potentials and fields (gauges)", pages: [442, 455] }],
-      2:  [{ book: "griffithsEM", where: "Ch 11: Radiation (dipole & Larmor)", pages: [472, 501] }],
+      3:  [{ book: "griffithsEM", where: "Ch 10: Potentials and fields (gauges)", pages: [442, 455] }],
+      8:  [{ book: "griffithsEM", where: "Ch 11: Radiation (dipole & Larmor)", pages: [472, 501] }],
     },
     "em-09": {
-      1:  [{ book: "griffithsEM", where: "Ch 12: Electrodynamics and relativity", pages: [508, 573] }],
+      3:  [{ book: "griffithsEM", where: "Ch 12: Electrodynamics and relativity", pages: [508, 573] }],
     },
     "qm-07": {
       1:  [{ book: "griffithsQM1e", where: "§4.1–4.2 The hydrogen atom", pages: [131, 155] },

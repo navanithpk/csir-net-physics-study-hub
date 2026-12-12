@@ -32,38 +32,279 @@
   <p class="meta">Module 3 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
     <h2>Steady currents and magnetic fields</h2>
-    <p>Steady currents ($\nabla\cdot\mathbf{J} = 0$) produce static magnetic fields. Because $\nabla\cdot\mathbf{B} = 0$ always, there are no magnetic monopoles, and $\mathbf{B}$ can always be written as the curl of a vector potential $\mathbf{A}$.</p>
+    <p>A steady current obeys $\nabla\cdot\mathbf J = 0$: charge does not pile up anywhere.</p>
+    <div class="idea">Steady currents produce fields that do not change in time, with $\nabla\cdot\mathbf B = 0$ and $\nabla\times\mathbf B = \mu_0\mathbf J$.</div>
+    <p>There are no magnetic charges, so $\mathbf B$ can always be written as a curl.</p>
   </section>
 
-  <section class="step" data-title="Biot–Savart & Ampère's law">
-    <h2>Step 2 · Biot–Savart &amp; Ampère's law</h2>
-    <div class="idea">• <b>Lorentz force:</b> $\mathbf{F} = q(\mathbf{E} + \mathbf{v}\times\mathbf{B})$.<br>• <b>Biot–Savart law:</b> $\mathbf{B}(\mathbf{r}) = \dfrac{\mu_0 I}{4\pi} \displaystyle\int \dfrac{d\mathbf{l}' \times \hat{\mathscr{r}}}{\mathscr{r}^2}$.<br>• <b>Ampère's law:</b> $\nabla\times\mathbf{B} = \mu_0 \mathbf{J} \iff \displaystyle\oint \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{enc}}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find $\mathbf{B}$ inside and outside a long straight wire of radius $R$ carrying a uniform current $I$.
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the force on a charge moving in electric and magnetic fields.<br>(2) State Ampère's law in integral form.<br>(3) State the field of a long straight wire at distance $s$.<br>(4) Which vector identity makes $\nabla\cdot\mathbf B = 0$ automatic if $\mathbf B = \nabla\times\mathbf A$?
       <div class="walk">
-        <div class="ln">Outside ($r &gt; R$): $B(2\pi r) = \mu_0 I \implies B = \dfrac{\mu_0 I}{2\pi r}$.</div>
-        <div class="ln">Inside ($r &lt; R$): $I_{\text{enc}} = I(r^2/R^2) \implies B = \dfrac{\mu_0 I r}{2\pi R^2}$.</div>
+        <div class="ln">(1) $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$.</div>
+        <div class="ln">(2) $\oint\mathbf B\cdot d\mathbf l = \mu_0I_{enc}$.</div>
+        <div class="ln">(3) $B = \mu_0I/(2\pi s)$.</div>
+        <div class="ln">(4) The divergence of a curl is zero.</div>
       </div>
     </div>
   </section>
 
-  <section class="step" data-title="Vector potential & magnetic dipole">
-    <h2>Step 3 · Vector potential $\mathbf{A}$ &amp; magnetic dipole</h2>
-    <div class="idea">• $\mathbf{B} = \nabla\times\mathbf{A}$. In the Coulomb gauge ($\nabla\cdot\mathbf{A} = 0$), $\nabla^2\mathbf{A} = -\mu_0\mathbf{J}$.<br>• <b>Magnetic dipole moment:</b> $\mathbf{m} = I\mathbf{a}$ (current $\times$ area vector).<br>• <b>Dipole vector potential &amp; field:</b> $\mathbf{A}_{\text{dip}} = \dfrac{\mu_0}{4\pi}\dfrac{\mathbf{m}\times\hat{r}}{r^2}$, and torque $\boldsymbol{\tau} = \mathbf{m}\times\mathbf{B}$, energy $U = -\mathbf{m}\cdot\mathbf{B}$.</div>
+  <!-- STEP 3 -->
+  <section class="step" data-title="The Lorentz force">
+    <h2>Step 3 · Motion in a magnetic field</h2>
+    <div class="idea">The magnetic force is perpendicular to the velocity, so it turns the particle but does no work.</div>
+    <div class="example"><span class="tagline">Worked example: A charge $q$ of mass $m$ moving at speed $v$ at right angles to a uniform $\mathbf B$</span>
+      <div class="walk">
+        <div class="ln">The force $qvB$ supplies the centripetal force $mv^2/r$.</div>
+        <div class="ln">$r = mv/(qB)$.</div>
+        <div class="ln">$\omega = v/r = qB/m$, independent of the speed.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charged particle passes undeflected through crossed fields $\mathbf E = E\hat y$ and $\mathbf B = B\hat z$, moving along $\hat x$. Find its speed.
+      <div class="walk">
+        <div class="ln">The forces are $qE\hat y$ and $q\,v\hat x\times B\hat z = -qvB\hat y$.</div>
+        <div class="ln">They cancel when $v = E/B$. This is a velocity selector.</div>
+      </div>
+    </div>
+    <div class="remember">$r = mv/qB$ and $\omega = qB/m$; the magnetic force does no work.</div>
   </section>
 
-  <section class="step" data-title="Explain it back">
-    <h2>Step 4 · Explain it back</h2>
-    <ol>
-      <li>Why can $\mathbf{B}$ always be written as $\nabla\times\mathbf{A}$?</li>
-      <li>What is the magnetic dipole moment of a circular loop of radius $R$ carrying current $I$?</li>
-    </ol>
-    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+  <!-- STEP 4 -->
+  <section class="step" data-title="Biot-Savart">
+    <h2>Step 4 · The Biot–Savart law</h2>
+    <div class="idea">$\mathbf B(\mathbf r) = \dfrac{\mu_0I}{4\pi}\int\dfrac{d\mathbf l'\times\hat{\boldsymbol{\eta}}}{\eta^2}$, where $\boldsymbol\eta = \mathbf r - \mathbf r'$ points from the current element to the field point.</div>
+    <div class="example"><span class="tagline">Worked example: The field on the axis of a circular loop of radius $a$, at height $z$</span>
       <div class="walk">
-        <div class="ln">1. Because $\nabla\cdot\mathbf{B} = 0$, and the divergence of a curl is identically zero.</div>
-        <div class="ln">2. $m = I\pi R^2$.</div>
+        <div class="ln">Every element is at the same distance $\eta = \sqrt{a^2 + z^2}$ and is perpendicular to $\boldsymbol\eta$.</div>
+        <div class="ln">The sideways parts cancel; the axial part carries a factor $a/\eta$.</div>
+        <div class="ln">$B = \dfrac{\mu_0I}{4\pi}\cdot\dfrac{2\pi a}{\eta^2}\cdot\dfrac a\eta = \dfrac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}}$.</div>
+        <div class="ln">At the centre $B = \mu_0I/2a$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A square loop of side $2a$ carries current $I$. Find the field at its centre.
+      <p class="hint">For a straight segment, $B = \dfrac{\mu_0I}{4\pi s}(\sin\theta_2 - \sin\theta_1)$.</p>
+      <div class="walk">
+        <div class="ln">One side is at distance $s = a$ and subtends $\theta = \pm45^\circ$.</div>
+        <div class="ln">One side gives $\dfrac{\mu_0I}{4\pi a}\sqrt2$.</div>
+        <div class="ln">Four sides give $B = \dfrac{\sqrt2\,\mu_0I}{\pi a}$.</div>
+      </div>
+    </div>
+    <div class="remember">$B = \mu_0Ia^2/2(a^2+z^2)^{3/2}$, which is $\mu_0I/2a$ at the centre.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Ampère's law">
+    <h2>Step 5 · Ampère's law and symmetry</h2>
+    <div class="idea">When symmetry fixes the direction of $\mathbf B$, choose a loop along which $B$ is constant.</div>
+    <div class="example"><span class="tagline">Worked example: A long wire of radius $R$ with uniform current $I$</span>
+      <div class="walk">
+        <div class="ln">Outside: $B\,2\pi s = \mu_0I$, so $B = \mu_0I/2\pi s$.</div>
+        <div class="ln">Inside: the enclosed current is $I\,s^2/R^2$.</div>
+        <div class="ln">So $B = \mu_0Is/2\pi R^2$. The two forms agree at $s = R$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Three standard results</span>
+      <div class="walk">
+        <div class="ln">Long solenoid with $n$ turns per unit length: $B = \mu_0nI$ inside and $0$ outside.</div>
+        <div class="ln">Toroid with $N$ turns: $B = \mu_0NI/2\pi s$ inside the windings.</div>
+        <div class="ln">Infinite sheet with surface current $K$: $B = \mu_0K/2$ on each side, in opposite directions.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A long cylinder of radius $R$ carries a current density $J = ks$. Find $B$ inside.
+      <div class="walk">
+        <div class="ln">$I_{enc} = \int_0^sks'\,2\pi s'\,ds' = \dfrac{2\pi ks^3}{3}$.</div>
+        <div class="ln">$B = \dfrac{\mu_0I_{enc}}{2\pi s} = \dfrac{\mu_0ks^2}{3}$.</div>
+      </div>
+    </div>
+    <div class="remember">Solenoid $\mu_0nI$; toroid $\mu_0NI/2\pi s$; sheet $\mu_0K/2$ on each side.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Boundary conditions">
+    <h2>Step 6 · What happens across a current sheet</h2>
+    <div class="idea">The normal part of $\mathbf B$ is continuous. The tangential part jumps by $\mu_0K$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive both from a small box and a small loop</span>
+      <div class="walk">
+        <div class="ln">$\nabla\cdot\mathbf B = 0$ over a flat box: $B_{above}^\perp = B_{below}^\perp$.</div>
+        <div class="ln">Ampère's law over a narrow loop: $(B_{above}^\parallel - B_{below}^\parallel)\,l = \mu_0Kl$.</div>
+        <div class="ln">Together: $\mathbf B_{above} - \mathbf B_{below} = \mu_0\,\mathbf K\times\hat n$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two parallel infinite sheets carry equal and opposite surface currents $K$. Find the field between them and outside.
+      <div class="walk">
+        <div class="ln">Each sheet gives $\mu_0K/2$.</div>
+        <div class="ln">Between them the two add: $B = \mu_0K$.</div>
+        <div class="ln">Outside they cancel: $B = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf B_{above} - \mathbf B_{below} = \mu_0\mathbf K\times\hat n$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The vector potential">
+    <h2>Step 7 · The vector potential</h2>
+    <div class="idea">Write $\mathbf B = \nabla\times\mathbf A$. Adding $\nabla\lambda$ to $\mathbf A$ does not change $\mathbf B$.</div>
+    <p>Choosing the Coulomb gauge $\nabla\cdot\mathbf A = 0$ gives $\nabla^2\mathbf A = -\mu_0\mathbf J$: three Poisson equations.</p>
+    <p>Therefore $\mathbf A = \dfrac{\mu_0}{4\pi}\int\dfrac{\mathbf J(\mathbf r')}{\eta}d\tau'$.</p>
+    <div class="example"><span class="tagline">Worked example: Check that $\mathbf A = \tfrac12\mathbf B\times\mathbf r$ describes a uniform field</span>
+      <div class="walk">
+        <div class="ln">For $\mathbf B = B\hat z$: $\mathbf A = \tfrac B2(-y, x, 0)$.</div>
+        <div class="ln">$(\nabla\times\mathbf A)_z = \partial_xA_y - \partial_yA_x = \tfrac B2 + \tfrac B2 = B$.</div>
+        <div class="ln">Also $\nabla\cdot\mathbf A = 0$, so it is in the Coulomb gauge.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is $\mathbf A = (0, Bx, 0)$ also a potential for the field $B\hat z$? If so, find the gauge function connecting it to $\tfrac B2(-y,x,0)$.
+      <div class="walk">
+        <div class="ln">$(\nabla\times\mathbf A)_z = \partial_x(Bx) = B$, so yes.</div>
+        <div class="ln">The difference is $\tfrac B2(y, x, 0) = \nabla(Bxy/2)$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf B = \nabla\times\mathbf A$; $\mathbf A$ is free up to $\nabla\lambda$; for uniform $\mathbf B$, $\mathbf A = \tfrac12\mathbf B\times\mathbf r$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="A of a solenoid">
+    <h2>Step 8 · The solenoid: A where B is zero</h2>
+    <div class="idea">By Stokes' theorem $\oint\mathbf A\cdot d\mathbf l = \Phi$, the magnetic flux through the loop.</div>
+    <div class="example"><span class="tagline">Worked example: A long solenoid of radius $R$ with $n$ turns per unit length</span>
+      <div class="walk">
+        <div class="ln">By symmetry $\mathbf A$ circles the axis, so $A\,2\pi s = \Phi(s)$.</div>
+        <div class="ln">Inside: $\Phi = \mu_0nI\,\pi s^2$, so $A = \mu_0nIs/2$.</div>
+        <div class="ln">Outside: $\Phi = \mu_0nI\,\pi R^2$, so $A = \mu_0nIR^2/2s$.</div>
+        <div class="ln">Outside, $\mathbf B = 0$ but $\mathbf A \ne 0$. An electron can detect this: the Aharonov–Bohm effect.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A thin solenoid along the $z$ axis carries flux $\Phi$. Write the Cartesian components of $\mathbf A$ outside it.
+      <div class="walk">
+        <div class="ln">$\mathbf A = \dfrac{\Phi}{2\pi s}\hat\phi$, with $\hat\phi = (-y, x, 0)/s$.</div>
+        <div class="ln">$\mathbf A = \dfrac{\Phi}{2\pi(x^2+y^2)}(-y, x, 0)$.</div>
+      </div>
+    </div>
+    <div class="remember">Inside $\mu_0nIs/2$, outside $\mu_0nIR^2/2s$, along $\hat\phi$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="The magnetic dipole">
+    <h2>Step 9 · The magnetic dipole</h2>
+    <div class="idea">A small loop has moment $\mathbf m = I\mathbf a$, where $\mathbf a$ is its area vector.</div>
+    <p>Far away, $\mathbf A = \dfrac{\mu_0}{4\pi}\dfrac{\mathbf m\times\hat r}{r^2}$, and $\mathbf B$ has the same shape as an electric dipole field.</p>
+    <p>In a field: torque $\boldsymbol\tau = \mathbf m\times\mathbf B$, energy $U = -\mathbf m\cdot\mathbf B$, force $\mathbf F = \nabla(\mathbf m\cdot\mathbf B)$.</p>
+    <div class="example"><span class="tagline">Worked example: The moment of a uniformly charged disc, $\sigma$, radius $R$, spinning at $\omega$</span>
+      <div class="walk">
+        <div class="ln">A ring of radius $r$ carries the current $dI = \sigma\omega r\,dr$.</div>
+        <div class="ln">Its moment is $dm = \pi r^2\,dI = \pi\sigma\omega r^3dr$.</div>
+        <div class="ln">$m = \pi\sigma\omega R^4/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge $q$ of mass $M$ moves in a circle. Find the ratio of its magnetic moment to its angular momentum.
+      <div class="walk">
+        <div class="ln">$I = qv/(2\pi r)$, so $m = I\pi r^2 = qvr/2$.</div>
+        <div class="ln">$L = Mvr$.</div>
+        <div class="ln">$m/L = q/2M$. This is the gyromagnetic ratio.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf m = I\mathbf a$, $\boldsymbol\tau = \mathbf m\times\mathbf B$, $U = -\mathbf m\cdot\mathbf B$, and $\mathbf m = (q/2M)\mathbf L$ for orbiting charge.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Forces between currents">
+    <h2>Step 10 · Forces on currents</h2>
+    <div class="idea">On a wire element, $d\mathbf F = I\,d\mathbf l\times\mathbf B$. Parallel currents attract; antiparallel currents repel.</div>
+    <div class="example"><span class="tagline">Worked example: Force per unit length between wires a distance $d$ apart</span>
+      <div class="walk">
+        <div class="ln">Wire 1 makes $B = \mu_0I_1/2\pi d$ at wire 2.</div>
+        <div class="ln">$F/L = I_2B = \mu_0I_1I_2/2\pi d$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that the net force on any closed current loop in a uniform magnetic field is zero.
+      <div class="walk">
+        <div class="ln">$\mathbf F = I\oint d\mathbf l\times\mathbf B = I\left(\oint d\mathbf l\right)\times\mathbf B$.</div>
+        <div class="ln">The integral of $d\mathbf l$ round a closed loop is zero.</div>
+      </div>
+    </div>
+    <div class="remember">$\mu_0I_1I_2/2\pi d$, attractive for parallel currents.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">CSIR likes to give $\mathbf A$ and ask for $\mathbf B$, or give a solenoid and ask for $\mathbf A$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q32</span>
+      Find the magnetic field for the vector potential $\mathbf A = \tfrac12\mathbf F\times\mathbf r + \dfrac{10}{r^3}\mathbf r$, where $\mathbf F$ is a constant vector.<br>(A) $\mathbf F$ &nbsp; (B) $-\mathbf F$ &nbsp; (C) $\mathbf F + \dfrac{30}{r^4}\mathbf r$ &nbsp; (D) $\mathbf F - \dfrac{30}{r^4}\mathbf r$
+      <div class="walk">
+        <div class="ln">The first term is the uniform-field potential, whose curl is $\mathbf F$.</div>
+        <div class="ln">The second term is radial and depends only on $r$, so it is a gradient: its curl is zero.</div>
+        <div class="ln">$\mathbf B = \mathbf F$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q54</span>
+      An infinite solenoid of radius $a$ carries a steady current. How does the vector potential depend on the distance $R$ from the axis?<br>(A) constant inside, $\propto R$ outside<br>(B) $\propto R$ inside, constant outside<br>(C) $\propto 1/R$ inside, $\propto R$ outside<br>(D) $\propto R$ inside, $\propto 1/R$ outside
+      <div class="walk">
+        <div class="ln">Use $A\,2\pi R = \Phi(R)$.</div>
+        <div class="ln">Inside $\Phi \propto R^2$, outside $\Phi$ is constant.</div>
+        <div class="ln">The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q73</span>
+      A thin, infinitely long solenoid along the $z$ axis contains a magnetic flux $\phi$. Which vector potential gives the field at a point $(x,y,z)$?<br>(A) $\dfrac{\phi}{2\pi(x^2+y^2)}(-y, x, 0)$<br>(B) $\dfrac{\phi}{2\pi(x^2+y^2+z^2)}(-y, x, 0)$<br>(C) $\dfrac{\phi}{2\pi(x^2+y^2)}(-(x+y), x+y, 0)$<br>(D) $\dfrac{\phi}{2\pi(x^2+y^2)}(-x, y, 0)$
+      <div class="walk">
+        <div class="ln">The potential cannot depend on $z$, which removes (B).</div>
+        <div class="ln">It must circle the axis, so it is proportional to $(-y, x, 0)$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">It circles the axis, does not depend on z, and its line integral equals the flux.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the field at $5$ cm from a long wire carrying $10$ A. (Take $\mu_0 = 4\pi\times10^{-7}$ T m/A.)
+      <div class="walk">
+        <div class="ln">$B = \dfrac{\mu_0I}{2\pi s} = \dfrac{2\times10^{-7}\times10}{0.05} = 4\times10^{-5}$ T.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A semicircular wire of radius $R$ with two long straight leads pointing radially away along one diameter carries current $I$. Find $B$ at the centre.
+      <div class="walk">
+        <div class="ln">The radial leads give nothing, since $d\mathbf l \parallel \boldsymbol\eta$.</div>
+        <div class="ln">The semicircle gives half of a full loop: $B = \mu_0I/4R$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) A long wire of radius $R$ with uniform current has a cylindrical hole whose axis is parallel to the wire axis and displaced by $\mathbf d$. Find the field in the hole.
+      <p class="hint">Treat the hole as a current of density $-\mathbf J$ added to the full wire.</p>
+      <div class="walk">
+        <div class="ln">Inside a uniform cylinder, $\mathbf B = \tfrac{\mu_0}{2}\mathbf J\times\mathbf s$.</div>
+        <div class="ln">Sum: $\tfrac{\mu_0}{2}\mathbf J\times\mathbf s - \tfrac{\mu_0}{2}\mathbf J\times(\mathbf s - \mathbf d) = \tfrac{\mu_0}{2}\mathbf J\times\mathbf d$.</div>
+        <div class="ln">The field in the hole is uniform.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why can $\mathbf B$ always be written as $\nabla\times\mathbf A$?<br>(2) Why is $\mathbf A$ not zero outside a solenoid even though $\mathbf B$ is?
+      <div class="walk">
+        <div class="ln">(1) Because $\nabla\cdot\mathbf B = 0$ everywhere.</div>
+        <div class="ln">(2) A loop round the solenoid encloses flux, so $\oint\mathbf A\cdot d\mathbf l$ cannot vanish.</div>
       </div>
     </div>
   </section>

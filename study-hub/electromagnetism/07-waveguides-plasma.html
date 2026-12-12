@@ -32,22 +32,226 @@
   <p class="meta">Module 3 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Rectangular waveguides">
-    <h2>Step 1 · Rectangular waveguides (TE &amp; TM modes)</h2>
-    <div class="idea">For a hollow rectangular waveguide of dimensions $a \times b$ ($a &gt; b$), waves propagate along $z$ only above the <b>cut-off frequency</b>:
-    $$\omega_{mn} = c\pi\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}.$$
-    • <b>TE modes</b> ($E_z = 0$): $m, n = 0, 1, 2, \dots$ (not both $0$). Dominant mode is $\text{TE}_{10}$ with $\omega_{10} = \pi c / a$.<br>• <b>TM modes</b> ($B_z = 0$): $m, n \ge 1$ (no $\text{TM}_{10}$ or $\text{TM}_{01}$).<br>• <b>Dispersion:</b> $\omega^2 = \omega_{mn}^2 + c^2 k_z^2$, so $v_p v_g = c^2$ ($v_p &gt; c$, $v_g &lt; c$).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Waves that are boxed in</h2>
+    <p>Microwaves travel inside hollow metal pipes. Radio waves bounce off the ionosphere.</p>
+    <div class="idea">In both, waves below a certain <b>cut-off</b> frequency cannot travel.</div>
   </section>
 
-  <section class="step" data-title="Plasma frequency">
-    <h2>Step 2 · Dispersion in a plasma</h2>
-    <div class="idea">In a collisionless plasma with electron density $n_e$, the <b>plasma frequency</b> is:
-    $$\omega_p = \sqrt{\frac{n_e e^2}{m_e \varepsilon_0}}.$$
-    The dispersion relation is $\omega^2 = \omega_p^2 + c^2 k^2$:<br>• For $\omega &lt; \omega_p$: $k$ is imaginary $\implies$ wave is reflected (metals &amp; ionosphere!).<br>• For $\omega &gt; \omega_p$: wave propagates with $n(\omega) = \sqrt{1 - \omega_p^2/\omega^2}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      In a waveguide, if the phase velocity is $v_p = 2c$, what is the group velocity $v_g$?
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) State the boundary conditions on the surface of a perfect conductor.<br>(2) Define phase velocity and group velocity.<br>(3) What is the resonant frequency of a mass on a spring?
       <div class="walk">
-        <div class="ln">$v_p v_g = c^2 \implies v_g = c^2 / (2c) = c/2$.</div>
+        <div class="ln">(1) The tangential electric field and the normal magnetic field vanish.</div>
+        <div class="ln">(2) $v_p = \omega/k$ and $v_g = d\omega/dk$.</div>
+        <div class="ln">(3) $\omega = \sqrt{k/m}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Why a cut-off">
+    <h2>Step 3 · The waveguide dispersion relation</h2>
+    <div class="idea">The walls force standing waves across the guide: $k_x = m\pi/a$ and $k_y = n\pi/b$.</div>
+    <div class="example"><span class="tagline">Worked example: For a rectangular guide with sides $a$ and $b$</span>
+      <div class="walk">
+        <div class="ln">Inside, $\omega^2 = c^2(k_x^2 + k_y^2 + k_z^2)$.</div>
+        <div class="ln">So $k_z = \dfrac1c\sqrt{\omega^2 - \omega_{mn}^2}$, with $\omega_{mn} = c\pi\sqrt{(m/a)^2 + (n/b)^2}$.</div>
+        <div class="ln">For $\omega \lt \omega_{mn}$, $k_z$ is imaginary and the wave dies away.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the lowest cut-off frequency for $a = 2.3$ cm and $b = 1.0$ cm. (Take $c = 3\times10^8$ m/s.)
+      <div class="walk">
+        <div class="ln">The lowest mode is $m = 1$, $n = 0$.</div>
+        <div class="ln">$f_c = c/2a = 3\times10^8/0.046 = 6.5$ GHz.</div>
+      </div>
+    </div>
+    <div class="remember">$f_{mn} = \dfrac c2\sqrt{(m/a)^2 + (n/b)^2}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="TE and TM modes">
+    <h2>Step 4 · TE and TM modes</h2>
+    <div class="idea">TE: $E_z = 0$, with $B_z = B_0\cos(m\pi x/a)\cos(n\pi y/b)$. TM: $B_z = 0$, with $E_z = E_0\sin(m\pi x/a)\sin(n\pi y/b)$.</div>
+    <p>TE allows $m$ or $n$ to be zero, but not both. TM needs both $m \ge 1$ and $n \ge 1$.</p>
+    <div class="example"><span class="tagline">Worked example: Order the modes for $a = 2b$</span>
+      <div class="walk">
+        <div class="ln">In units of $c/2a$: $f = \sqrt{m^2 + 4n^2}$.</div>
+        <div class="ln">TE$_{10}$: $1$.</div>
+        <div class="ln">TE$_{20}$ and TE$_{01}$: $2$.</div>
+        <div class="ln">TE$_{11}$ and TM$_{11}$: $\sqrt5 = 2.24$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the guide above, how many modes propagate at $f = 2.5\,(c/2a)$?
+      <div class="walk">
+        <div class="ln">TE$_{10}$, TE$_{20}$, TE$_{01}$, TE$_{11}$ and TM$_{11}$ are below $2.5$. TE$_{21}$ is $\sqrt8 = 2.83$, which is not.</div>
+        <div class="ln">There are $5$ modes.</div>
+      </div>
+    </div>
+    <div class="remember">TE$_{10}$, with $f = c/2a$; TM modes need both indices non-zero.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Guide velocities">
+    <h2>Step 5 · Velocities and guide wavelength</h2>
+    <div class="idea">$v_p = \dfrac{c}{\sqrt{1 - (f_c/f)^2}} \gt c$ and $v_g = c\sqrt{1 - (f_c/f)^2} \lt c$, so $v_pv_g = c^2$.</div>
+    <p>The wavelength along the guide is $\lambda_g = \lambda_0/\sqrt{1 - (f_c/f)^2}$.</p>
+    <div class="example"><span class="tagline">Worked example: A guide with $f_c = 6$ GHz used at $10$ GHz</span>
+      <div class="walk">
+        <div class="ln">$\sqrt{1 - 0.36} = 0.8$.</div>
+        <div class="ln">$v_g = 0.8c$ and $v_p = 1.25c$.</div>
+        <div class="ln">$\lambda_0 = 3$ cm, so $\lambda_g = 3.75$ cm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If the phase velocity in a guide is $2c$, find the group velocity and $f/f_c$.
+      <div class="walk">
+        <div class="ln">$v_g = c^2/v_p = c/2$.</div>
+        <div class="ln">$\sqrt{1 - (f_c/f)^2} = 1/2$, so $f/f_c = 2/\sqrt3$.</div>
+      </div>
+    </div>
+    <div class="remember">$v_pv_g = c^2$, with $v_g = c\sqrt{1 - (f_c/f)^2}$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="TEM and cavities">
+    <h2>Step 6 · TEM lines and resonant cavities</h2>
+    <div class="idea">A hollow single pipe cannot carry a TEM wave. It needs two conductors, as in a coaxial cable, and then there is no cut-off.</div>
+    <p>Closing a guide at both ends gives a cavity with $f_{mnl} = \dfrac c2\sqrt{(m/a)^2 + (n/b)^2 + (l/d)^2}$.</p>
+    <div class="example"><span class="tagline">Worked example: Why no TEM wave in a hollow pipe?</span>
+      <div class="walk">
+        <div class="ln">A TEM wave has $E_z = B_z = 0$, so $\mathbf E$ across the section obeys the two-dimensional Laplace equation.</div>
+        <div class="ln">The wall is one equipotential.</div>
+        <div class="ln">By uniqueness the potential is constant inside, so $\mathbf E = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the lowest resonant frequency of a cubical cavity of side $3$ cm.
+      <p class="hint">At most one of the three indices may be zero.</p>
+      <div class="walk">
+        <div class="ln">The lowest set is $(1,1,0)$.</div>
+        <div class="ln">$f = \dfrac{c}{2\times0.03}\sqrt2 = 7.07$ GHz.</div>
+      </div>
+    </div>
+    <div class="remember">No; TEM needs two conductors. A cavity has $f = \dfrac c2\sqrt{(m/a)^2+(n/b)^2+(l/d)^2}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Plasma frequency">
+    <h2>Step 7 · The plasma frequency</h2>
+    <div class="idea">If all the electrons shift together, the positive ions pull them back. They oscillate at $\omega_p = \sqrt{ne^2/\varepsilon_0m}$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive it for a slab</span>
+      <div class="walk">
+        <div class="ln">Shift the electrons by $x$: surface charges $\pm nex$ appear.</div>
+        <div class="ln">The field is $E = nex/\varepsilon_0$.</div>
+        <div class="ln">$m\ddot x = -eE = -(ne^2/\varepsilon_0)x$.</div>
+        <div class="ln">So $\omega_p^2 = ne^2/\varepsilon_0m$.</div>
+      </div>
+    </div>
+    <p>A useful rule: $f_p \approx 9\sqrt{n}$ Hz, with $n$ in m⁻³.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The ionosphere has $n = 10^{12}$ m⁻³. Which radio frequencies are reflected at normal incidence?
+      <div class="walk">
+        <div class="ln">$f_p \approx 9\times10^6 = 9$ MHz.</div>
+        <div class="ln">Frequencies below about $9$ MHz are reflected.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega_p = \sqrt{ne^2/\varepsilon_0m}$, roughly $f_p = 9\sqrt n$ Hz.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Plasma dispersion">
+    <h2>Step 8 · Waves in a plasma</h2>
+    <div class="idea">$\omega^2 = \omega_p^2 + c^2k^2$, so $n(\omega) = \sqrt{1 - \omega_p^2/\omega^2} \lt 1$.</div>
+    <div class="example"><span class="tagline">Worked example: It looks like a waveguide</span>
+      <div class="walk">
+        <div class="ln">Replace $\omega_{mn}$ by $\omega_p$.</div>
+        <div class="ln">$v_p = c/n \gt c$ and $v_g = cn \lt c$.</div>
+        <div class="ln">Below $\omega_p$, $k$ is imaginary and the wave is totally reflected. This is why metals shine.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A plasma reflects light below $\omega_p$. At $\omega = 2\omega_p$, find the group velocity.
+      <div class="walk">
+        <div class="ln">$n = \sqrt{1 - 1/4} = \sqrt3/2$.</div>
+        <div class="ln">$v_g = cn = 0.866c$.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega^2 = \omega_p^2 + c^2k^2$, with $v_pv_g = c^2$ and reflection below $\omega_p$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Debye shielding">
+    <h2>Step 9 · Debye shielding</h2>
+    <div class="idea">A plasma screens a test charge. Its potential becomes $\dfrac{q}{4\pi\varepsilon_0r}e^{-r/\lambda_D}$, with $\lambda_D = \sqrt{\varepsilon_0kT/ne^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: How does $\lambda_D$ behave?</span>
+      <div class="walk">
+        <div class="ln">Hotter electrons move too fast to be held near the charge, so $\lambda_D$ grows with $T$.</div>
+        <div class="ln">More electrons screen better, so $\lambda_D$ falls as $1/\sqrt n$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does $\lambda_D$ change if $T$ and $n$ are both quadrupled?
+      <div class="walk">
+        <div class="ln">$\lambda_D \propto \sqrt{T/n}$, so it is unchanged.</div>
+      </div>
+    </div>
+    <div class="remember">$\lambda_D = \sqrt{\varepsilon_0kT/ne^2}$, the screening distance in a plasma.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · How the exam asks about this</h2>
+    <div class="idea">CSIR gives the field pattern and asks you to read off the dimensions and the cut-off.</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q52</span>
+      The TE$_{11}$ mode of a rectangular waveguide of sides $a$ and $b$ has $H_z = H_0\cos(0.3\pi x)\cos(0.4\pi y)$, with $x$ and $y$ in cm. (i) Find $a$ and $b$. (ii) Find the entire range of frequencies for which this mode propagates.<br>(i) (A) $3.33$, $2.50$ cm &nbsp; (B) $0.40$, $0.30$ cm &nbsp; (C) $0.80$, $0.60$ cm &nbsp; (D) $1.66$, $1.25$ cm<br>(ii) (A) $6.0$–$7.5$ GHz &nbsp; (B) $7.5$–$9.0$ GHz &nbsp; (C) $7.5$–$12$ GHz &nbsp; (D) $f \gt 7.5$ GHz
+      <div class="walk">
+        <div class="ln">$\pi/a = 0.3\pi$ gives $a = 3.33$ cm, and $\pi/b = 0.4\pi$ gives $b = 2.50$ cm. Part (i): <b>(A)</b>.</div>
+        <div class="ln">$f_c = \dfrac c2\sqrt{(0.3)^2 + (0.4)^2}\text{ cm}^{-1} = 1.5\times10^{10}\times0.5 = 7.5$ GHz.</div>
+        <div class="ln">Every frequency above cut-off propagates. Part (ii): <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The coefficient of x equals $m\pi/a$, and of y equals $n\pi/b$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the cut-off of TE$_{20}$ for $a = 4$ cm.
+      <div class="walk">
+        <div class="ln">$f = c/a = 3\times10^8/0.04 = 7.5$ GHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A guide with $a = 2b$ is to carry only one mode. Give the frequency range.
+      <div class="walk">
+        <div class="ln">Only TE$_{10}$ propagates between $c/2a$ and $c/a$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the group velocity in a guide equals the zig-zag velocity of a plane wave projected on the axis.
+      <div class="walk">
+        <div class="ln">The wave vector makes angle $\theta$ with the axis, with $\cos\theta = ck_z/\omega$.</div>
+        <div class="ln">The axial speed of the energy is $c\cos\theta = c^2k_z/\omega = v_g$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does a phase velocity above $c$ not break relativity?<br>(2) Why can you hear distant short-wave stations?
+      <div class="walk">
+        <div class="ln">(1) Signals and energy travel at the group velocity, which is below $c$.</div>
+        <div class="ln">(2) Frequencies below the plasma frequency of the ionosphere (and oblique rays somewhat above it) are reflected back to Earth.</div>
       </div>
     </div>
   </section>

@@ -32,36 +32,260 @@
   <p class="meta">Module 3 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Plane waves in vacuum & media">
-    <h2>Step 1 · Plane waves in vacuum &amp; dielectrics</h2>
-    <div class="idea">• $\mathbf{E}, \mathbf{B}, \hat{k}$ are mutually perpendicular: $\mathbf{B} = \dfrac{1}{v}(\hat{k}\times\mathbf{E})$, with $v = \dfrac{c}{n}$ and $n = \sqrt{\varepsilon_r\mu_r}$.<br>• Average intensity: $I = \langle S \rangle = \dfrac{1}{2} c\varepsilon_0 E_0^2$ (vacuum).<br>• Radiation pressure: $P = I/c$ (absorbed) or $2I/c$ (reflected).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Light as an electromagnetic wave</h2>
+    <p>Glare from water, the colour of a metal and the range of a radio signal are all one theory.</p>
+    <div class="idea">Maxwell's equations in a source-free medium give a wave equation with speed $v = 1/\sqrt{\mu\varepsilon}$.</div>
   </section>
 
-  <section class="step" data-title="Reflection, Fresnel & Brewster">
-    <h2>Step 2 · Normal incidence, Fresnel &amp; Brewster's angle</h2>
-    <div class="idea">• <b>Normal incidence:</b> $R = \left(\dfrac{n_1 - n_2}{n_1 + n_2}\right)^2$, $T = \dfrac{4n_1 n_2}{(n_1 + n_2)^2} = 1 - R$.<br>• <b>Brewster's angle</b> (zero reflection for $p$-polarised / TM light): $\tan\theta_B = \dfrac{n_2}{n_1}$.<br>• <b>Total internal reflection</b> ($n_1 &gt; n_2$): $\sin\theta_c = \dfrac{n_2}{n_1}$.</div>
-  </section>
-
-  <section class="step" data-title="Conductors & skin depth">
-    <h2>Step 3 · EM waves in conductors &amp; skin depth</h2>
-    <div class="idea">In a good conductor ($\sigma \gg \omega\varepsilon$), the wave decays exponentially as $e^{-z/\delta}$, where the <b>skin depth</b> is:
-    $$\delta = \sqrt{\frac{2}{\mu\omega\sigma}}.$$
-    Inside a good conductor, $\mathbf{B}$ lags $\mathbf{E}$ by $45^\circ$, and most energy is magnetic.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      If the frequency $\omega$ of an EM wave is quadrupled, by what factor does the skin depth $\delta$ change?
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) State Snell's law.<br>(2) Write the refractive index in terms of $\varepsilon_r$ and $\mu_r$.<br>(3) Write the relation between $E_0$ and $B_0$ for a wave in vacuum.<br>(4) Write the angular wave number in terms of the wavelength.
       <div class="walk">
-        <div class="ln">Since $\delta \propto 1/\sqrt{\omega}$, quadrupling $\omega$ halves $\delta$.</div>
+        <div class="ln">(1) $n_1\sin\theta_1 = n_2\sin\theta_2$.</div>
+        <div class="ln">(2) $n = \sqrt{\varepsilon_r\mu_r}$.</div>
+        <div class="ln">(3) $B_0 = E_0/c$.</div>
+        <div class="ln">(4) $k = 2\pi/\lambda$.</div>
       </div>
     </div>
   </section>
 
-  <section class="step" data-title="Textbook Part C problems">
-    <h2>Step 4 · Textbook Part C problem (Griffiths EM §9.3)</h2>
-    <div class="example"><span class="tagline">Worked Part C: Why are reflected &amp; refracted rays perpendicular at Brewster's angle?</span>
+  <!-- STEP 3 -->
+  <section class="step" data-title="The wave equation">
+    <h2>Step 3 · From Maxwell to the wave equation</h2>
+    <div class="idea">In vacuum $\nabla^2\mathbf E = \mu_0\varepsilon_0\,\partial^2\mathbf E/\partial t^2$, so $c = 1/\sqrt{\mu_0\varepsilon_0}$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive it</span>
       <div class="walk">
-        <div class="ln">At Brewster's angle, $\tan\theta_B = \dfrac{\sin\theta_B}{\cos\theta_B} = \dfrac{n_2}{n_1}$.</div>
-        <div class="ln">Snell's law says $n_1\sin\theta_B = n_2\sin\theta_t \implies \sin\theta_t = \dfrac{n_1}{n_2}\sin\theta_B = \cos\theta_B = \sin(90^\circ - \theta_B)$.</div>
-        <div class="ln">Hence $\theta_B + \theta_t = 90^\circ$: the reflected ray (at $\theta_B$) and refracted ray (at $\theta_t$) meet at $90^\circ$, so dipoles oscillating along the transmitted $p$-polarisation cannot radiate in the reflected direction!</div>
+        <div class="ln">Take the curl of Faraday's law: $\nabla\times(\nabla\times\mathbf E) = -\partial_t(\nabla\times\mathbf B)$.</div>
+        <div class="ln">The left side is $\nabla(\nabla\cdot\mathbf E) - \nabla^2\mathbf E = -\nabla^2\mathbf E$.</div>
+        <div class="ln">The right side is $-\mu_0\varepsilon_0\,\partial_t^2\mathbf E$.</div>
+      </div>
+    </div>
+    <p>For a plane wave: $\mathbf E$, $\mathbf B$ and $\mathbf k$ are mutually perpendicular, and $\mathbf B = \hat k\times\mathbf E/v$.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A wave in vacuum has $\mathbf E = E_0\cos(kz - \omega t)\hat y$. Write $\mathbf B$.
+      <div class="walk">
+        <div class="ln">$\hat z\times\hat y = -\hat x$.</div>
+        <div class="ln">$\mathbf B = -(E_0/c)\cos(kz - \omega t)\hat x$.</div>
+      </div>
+    </div>
+    <div class="remember">They are mutually perpendicular, $\mathbf B = \hat k\times\mathbf E/v$, and $v = c/n$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Polarisation">
+    <h2>Step 4 · Polarisation</h2>
+    <div class="idea">Combine $E_x = a\cos\omega t$ and $E_y = b\cos(\omega t + \phi)$. The tip of $\mathbf E$ traces an ellipse.</div>
+    <p>$\phi = 0$ or $\pi$ gives linear polarisation. $\phi = \pm\pi/2$ with $a = b$ gives circular polarisation.</p>
+    <div class="example"><span class="tagline">Worked example: What is $E_x = E_0\cos\omega t$, $E_y = E_0\sin\omega t$?</span>
+      <div class="walk">
+        <div class="ln">$E_x^2 + E_y^2 = E_0^2$, a circle.</div>
+        <div class="ln">At $t = 0$ the vector points along $x$; a quarter period later along $y$.</div>
+        <div class="ln">For a wave travelling along $+z$, an observer facing the oncoming wave sees it rotate anticlockwise.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Describe the polarisation of $E_x = 2E_0\cos\omega t$, $E_y = E_0\cos(\omega t + \pi/2)$.
+      <div class="walk">
+        <div class="ln">$(E_x/2E_0)^2 + (E_y/E_0)^2 = 1$.</div>
+        <div class="ln">It is elliptical, with axes along $x$ and $y$ in the ratio $2:1$.</div>
+      </div>
+    </div>
+    <div class="remember">Linear for a phase difference of 0 or $\pi$; circular for $\pm\pi/2$ with equal amplitudes.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Energy and pressure">
+    <h2>Step 5 · Intensity and radiation pressure</h2>
+    <div class="idea">The time-averaged intensity is $I = \tfrac12c\varepsilon_0E_0^2$ in vacuum, and $\tfrac12v\varepsilon E_0^2$ in a medium.</div>
+    <div class="example"><span class="tagline">Worked example: The electric and magnetic energies are equal</span>
+      <div class="walk">
+        <div class="ln">$u_B = B^2/2\mu_0 = E^2/2\mu_0c^2 = \tfrac12\varepsilon_0E^2 = u_E$.</div>
+        <div class="ln">So $u = \varepsilon_0E^2$, and $\langle u\rangle = \tfrac12\varepsilon_0E_0^2$.</div>
+        <div class="ln">$I = c\langle u\rangle$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A plane mirror is hit at angle $\theta$ to the normal by a beam of intensity $I$. Find the pressure.
+      <p class="hint">Both the beam area on the mirror and the normal momentum pick up a cosine.</p>
+      <div class="walk">
+        <div class="ln">$P = 2(I/c)\cos^2\theta$.</div>
+      </div>
+    </div>
+    <div class="remember">$I = \tfrac12c\varepsilon_0E_0^2$; pressure $I/c$ if absorbed and $2I/c$ if reflected at normal incidence.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Normal incidence">
+    <h2>Step 6 · Reflection at normal incidence</h2>
+    <div class="idea">For non-magnetic media, $E_r/E_i = \dfrac{n_1 - n_2}{n_1 + n_2}$ and $E_t/E_i = \dfrac{2n_1}{n_1 + n_2}$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive them</span>
+      <div class="walk">
+        <div class="ln">Tangential $E$ continuous: $E_i + E_r = E_t$.</div>
+        <div class="ln">Tangential $H$ continuous: $n_1(E_i - E_r) = n_2E_t$.</div>
+        <div class="ln">Solve the pair to get the two ratios above.</div>
+        <div class="ln">$R = (E_r/E_i)^2$ and $T = \dfrac{n_2}{n_1}(E_t/E_i)^2$, with $R + T = 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $R$ for light going from air into glass of index $1.5$, and state the phase change on reflection.
+      <div class="walk">
+        <div class="ln">$r = (1 - 1.5)/2.5 = -0.2$, so $R = 0.04$.</div>
+        <div class="ln">The minus sign is a phase change of $\pi$ on reflection from the denser medium.</div>
+      </div>
+    </div>
+    <div class="remember">$R = [(n_1-n_2)/(n_1+n_2)]^2$ and $T = 4n_1n_2/(n_1+n_2)^2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Fresnel and Brewster">
+    <h2>Step 7 · Oblique incidence</h2>
+    <div class="idea">Split the field into the part in the plane of incidence (p) and perpendicular to it (s).</div>
+    <p>With $\alpha = \cos\theta_t/\cos\theta_i$ and $\beta = n_2/n_1$, the p amplitude ratio is $r_p = \dfrac{\alpha - \beta}{\alpha + \beta}$.</p>
+    <p>For s polarisation, $r_s = \dfrac{n_1\cos\theta_i - n_2\cos\theta_t}{n_1\cos\theta_i + n_2\cos\theta_t}$.</p>
+    <div class="example"><span class="tagline">Worked example: Brewster's angle</span>
+      <div class="walk">
+        <div class="ln">$r_p = 0$ when $\alpha = \beta$.</div>
+        <div class="ln">With Snell's law this gives $\tan\theta_B = n_2/n_1$.</div>
+        <div class="ln">Then $\theta_B + \theta_t = 90^\circ$: the reflected ray would have to lie along the oscillating dipoles, which do not radiate that way.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Unpolarised light strikes water of index $1.33$ at Brewster's angle. Find the angle and the polarisation of the reflected light.
+      <div class="walk">
+        <div class="ln">$\theta_B = \tan^{-1}1.33 = 53^\circ$.</div>
+        <div class="ln">The reflected light is purely s polarised: $\mathbf E$ is parallel to the water surface.</div>
+      </div>
+    </div>
+    <div class="remember">$\tan\theta_B = n_2/n_1$; p light is not reflected, and reflected and refracted rays are at $90^\circ$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Total internal reflection">
+    <h2>Step 8 · Total internal reflection</h2>
+    <div class="idea">From a denser medium, beyond $\sin\theta_c = n_2/n_1$ all the power is reflected. A decaying <b>evanescent</b> wave exists in the second medium.</div>
+    <div class="example"><span class="tagline">Worked example: The decay length</span>
+      <div class="walk">
+        <div class="ln">Snell's law would need $\sin\theta_t = (n_1/n_2)\sin\theta_i \gt 1$.</div>
+        <div class="ln">Then $\cos\theta_t$ is imaginary, and the field in medium 2 falls as $e^{-\kappa z}$.</div>
+        <div class="ln">$\kappa = \dfrac\omega c\sqrt{n_1^2\sin^2\theta_i - n_2^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the critical angle for glass of index $1.5$ to air.
+      <div class="walk">
+        <div class="ln">$\theta_c = \sin^{-1}(1/1.5) = 41.8^\circ$.</div>
+      </div>
+    </div>
+    <div class="remember">For $\theta \gt \sin^{-1}(n_2/n_1)$, $R = 1$ and the field in medium 2 decays exponentially.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Conductors">
+    <h2>Step 9 · Waves in conductors</h2>
+    <div class="idea">In a conductor the wave number is complex, $k = k_r + i\kappa$. The skin depth is $\delta = 1/\kappa$.</div>
+    <p>Good conductor ($\sigma \gg \omega\varepsilon$): $\delta = \sqrt{2/\mu\omega\sigma}$, and $\mathbf B$ lags $\mathbf E$ by $45^\circ$.</p>
+    <p>Poor conductor ($\sigma \ll \omega\varepsilon$): $\delta = (2/\sigma)\sqrt{\varepsilon/\mu}$, independent of frequency.</p>
+    <div class="example"><span class="tagline">Worked example: The skin depth of copper at $50$ Hz, $\sigma = 6.0\times10^7$ S/m</span>
+      <div class="walk">
+        <div class="ln">$\mu\omega\sigma = 4\pi\times10^{-7}\times314\times6.0\times10^7 = 2.37\times10^4$.</div>
+        <div class="ln">$\delta = \sqrt{2/(2.37\times10^4)} = 9.2\times10^{-3}$ m.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If the frequency is raised to $5$ kHz, what is the new skin depth?
+      <div class="walk">
+        <div class="ln">The frequency is $100$ times larger and $\delta \propto 1/\sqrt\omega$.</div>
+        <div class="ln">$\delta = 9.2\text{ mm}/10 = 0.92$ mm.</div>
+      </div>
+    </div>
+    <div class="remember">$\delta = \sqrt{2/\mu\omega\sigma}$, with $\mathbf B$ lagging $\mathbf E$ by $45^\circ$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Dispersion">
+    <h2>Step 10 · Phase and group velocity</h2>
+    <div class="idea">When $\omega$ depends on $k$, crests move at $v_p = \omega/k$ and pulses at $v_g = d\omega/dk$.</div>
+    <div class="example"><span class="tagline">Worked example: For a medium with index $n(\omega)$</span>
+      <div class="walk">
+        <div class="ln">$k = n\omega/c$.</div>
+        <div class="ln">$dk/d\omega = \dfrac1c\left(n + \omega\,dn/d\omega\right)$.</div>
+        <div class="ln">$v_g = \dfrac{c}{n + \omega\,dn/d\omega}$.</div>
+        <div class="ln">Normal dispersion ($dn/d\omega \gt 0$) gives $v_g \lt v_p$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Deep water waves obey $\omega^2 = gk$. Find $v_g/v_p$.
+      <div class="walk">
+        <div class="ln">$\omega = \sqrt{gk}$, so $v_g = \tfrac12\sqrt{g/k}$.</div>
+        <div class="ln">$v_p = \sqrt{g/k}$, so the ratio is $1/2$.</div>
+      </div>
+    </div>
+    <div class="remember">$v_p = \omega/k$ and $v_g = d\omega/dk = c/(n + \omega\,dn/d\omega)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect standing-wave ratios, intensities of superposed waves, and polarisation on reflection.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q46</span>
+      A plane electromagnetic wave incident normally on a material is partially reflected. In the standing wave in front of the interface, the ratio of the maximum to the minimum electric field amplitude is $5$. Find the ratio of reflected to incident intensity.<br>(A) $4/9$ &nbsp; (B) $2/3$ &nbsp; (C) $2/5$ &nbsp; (D) $1/5$
+      <div class="walk">
+        <div class="ln">With $r = |E_r/E_i|$: maximum $1 + r$, minimum $1 - r$.</div>
+        <div class="ln">$(1+r)/(1-r) = 5$, so $1 + r = 5 - 5r$ and $r = 2/3$.</div>
+        <div class="ln">$R = r^2 = 4/9$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q31 (no option is correct)</span>
+      Two coherent waves have $\mathbf E_1 = \hat iE_0\cos\omega t$ and $\mathbf E_2 = \hat jE_0\cos(\omega t + \phi)$. The intensity is defined in the question as $\tfrac{\varepsilon_0}{2}\langle E^2\rangle$. Find the total intensity.<br>(A) $0$ &nbsp; (B) $\varepsilon_0E_0^2$ &nbsp; (C) $\varepsilon_0E_0^2\sin^2\phi$ &nbsp; (D) $\varepsilon_0E_0^2\cos^2\phi$
+      <p class="hint">Perpendicular fields do not interfere.</p>
+      <div class="walk">
+        <div class="ln">$E^2 = E_1^2 + E_2^2$, with no cross term, so $\phi$ cannot appear.</div>
+        <div class="ln">$\langle E^2\rangle = E_0^2/2 + E_0^2/2 = E_0^2$.</div>
+        <div class="ln">With the stated definition, $I = \varepsilon_0E_0^2/2$, which is <b>not listed</b>. Option (B) is presumably intended; it differs by a factor of 2.</div>
+      </div>
+    </div>
+    <div class="remember">No: their intensities simply add, whatever the phase difference.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the electric field amplitude of a wave of intensity $1000$ W/m² in vacuum. (Take $c = 3\times10^8$ m/s, $\varepsilon_0 = 8.85\times10^{-12}$ SI units.)
+      <div class="walk">
+        <div class="ln">$E_0 = \sqrt{2I/c\varepsilon_0} = \sqrt{2000/(2.655\times10^{-3})} = 868$ V/m.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Light passes normally from air through a thick glass plate of index $1.5$ into air. Neglecting multiple reflections, find the transmitted fraction.
+      <div class="walk">
+        <div class="ln">Each surface transmits $1 - 0.04 = 0.96$.</div>
+        <div class="ln">Two surfaces give $0.96^2 = 0.92$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the thickness and index of a coating that removes reflection at wavelength $\lambda$ from glass of index $n_g$.
+      <div class="walk">
+        <div class="ln">The two reflected waves must cancel: thickness $\lambda/4n_c$.</div>
+        <div class="ln">Equal amplitudes need $(n_c - 1)/(n_c + 1) = (n_g - n_c)/(n_g + n_c)$.</div>
+        <div class="ln">So $n_c = \sqrt{n_g}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is reflected glare horizontally polarised?<br>(2) Why do high-frequency currents stay near the surface of a wire?
+      <div class="walk">
+        <div class="ln">(1) Near Brewster's angle mostly s light, with $\mathbf E$ parallel to the water, is reflected.</div>
+        <div class="ln">(2) The field penetrates only about one skin depth, which shrinks as $1/\sqrt\omega$.</div>
       </div>
     </div>
   </section>

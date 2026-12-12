@@ -32,23 +32,269 @@
   <p class="meta">Module 3 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Gauge transformations">
-    <h2>Step 1 · Potentials and gauge invariance</h2>
-    <div class="idea">$\mathbf{B} = \nabla\times\mathbf{A}$ and $\mathbf{E} = -\nabla V - \dfrac{\partial\mathbf{A}}{\partial t}$ are unchanged under a <b>gauge transformation</b>:
-    $$\mathbf{A} \to \mathbf{A} + \nabla\lambda, \qquad V \to V - \frac{\partial\lambda}{\partial t}.$$
-    • <b>Coulomb gauge:</b> $\nabla\cdot\mathbf{A} = 0$.<br>• <b>Lorenz gauge:</b> $\nabla\cdot\mathbf{A} + \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$ (Lorentz invariant, gives $\Box V = -\rho/\varepsilon_0$ and $\Box \mathbf{A} = -\mu_0\mathbf{J}$).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>How charges send energy away</h2>
+    <p>An antenna, the blue sky and the X-rays from a synchrotron have one cause: accelerating charge.</p>
+    <div class="idea">Radiation is the part of the field that falls only as $1/r$, so it carries energy to infinity.</div>
   </section>
 
-  <section class="step" data-title="Dipole radiation & Larmor formula">
-    <h2>Step 2 · Electric dipole radiation &amp; Larmor formula</h2>
-    <div class="idea">• <b>Oscillating electric dipole</b> $p(t) = p_0\cos(\omega t)$: radiation fields fall off as $1/r$, angular distribution $\dfrac{dP}{d\Omega} \propto \sin^2\theta$, and total radiated power:
-    $$\langle P \rangle = \frac{\mu_0 p_0^2 \omega^4}{12\pi c} \propto \omega^4.$$
-    • <b>Larmor formula</b> (non-relativistic accelerating charge $q$):
-    $$P = \frac{\mu_0 q^2 a^2}{6\pi c} = \frac{q^2 a^2}{6\pi\varepsilon_0 c^3}.$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      If the frequency of an oscillating electric dipole is doubled, by what factor does the radiated power increase?
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write $\mathbf B$ and $\mathbf E$ in terms of the potentials.<br>(2) Write the Poynting vector.<br>(3) Write the dipole moment of charges $\pm q$ separated by $d$.<br>(4) State how $E$ of a static point charge falls with distance.
       <div class="walk">
-        <div class="ln">Since $\langle P \rangle \propto \omega^4$, doubling $\omega$ increases the power by $2^4 = 16$.</div>
+        <div class="ln">(1) $\mathbf B = \nabla\times\mathbf A$ and $\mathbf E = -\nabla V - \partial\mathbf A/\partial t$.</div>
+        <div class="ln">(2) $\mathbf S = \mathbf E\times\mathbf B/\mu_0$.</div>
+        <div class="ln">(3) $p = qd$.</div>
+        <div class="ln">(4) As $1/r^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Gauge freedom">
+    <h2>Step 3 · Gauge transformations</h2>
+    <div class="idea">The fields are unchanged by $\mathbf A \to \mathbf A + \nabla\lambda$ and $V \to V - \partial\lambda/\partial t$.</div>
+    <div class="example"><span class="tagline">Worked example: Check it</span>
+      <div class="walk">
+        <div class="ln">$\nabla\times\nabla\lambda = 0$, so $\mathbf B$ is unchanged.</div>
+        <div class="ln">$\mathbf E$ changes by $\nabla\,\partial_t\lambda - \partial_t\nabla\lambda = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Uniform static fields $\mathbf E_0$ and $\mathbf B_0$ are described by $V = -\mathbf E_0\cdot\mathbf r$ and $\mathbf A = \tfrac12\mathbf B_0\times\mathbf r$. Find a gauge function that removes the scalar potential, and write the new vector potential.
+      <div class="walk">
+        <div class="ln">We need $V' = V - \partial_t\lambda = 0$, so $\partial_t\lambda = V = -\mathbf E_0\cdot\mathbf r$.</div>
+        <div class="ln">Take $\lambda = -(\mathbf E_0\cdot\mathbf r)\,t$.</div>
+        <div class="ln">$\mathbf A' = \mathbf A + \nabla\lambda = \tfrac12\mathbf B_0\times\mathbf r - \mathbf E_0t$, and $V' = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf A \to \mathbf A + \nabla\lambda$, $V \to V - \partial\lambda/\partial t$ leaves E and B unchanged.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Lorenz gauge">
+    <h2>Step 4 · The Lorenz gauge</h2>
+    <div class="idea">Choose $\nabla\cdot\mathbf A + \dfrac1{c^2}\dfrac{\partial V}{\partial t} = 0$. Then $V$ and $\mathbf A$ each obey a wave equation with a source.</div>
+    <p>$\Box V = -\rho/\varepsilon_0$ and $\Box\mathbf A = -\mu_0\mathbf J$, where $\Box = \nabla^2 - \dfrac1{c^2}\partial_t^2$.</p>
+    <p>The Coulomb gauge $\nabla\cdot\mathbf A = 0$ instead keeps $V$ given by the instantaneous Poisson equation.</p>
+    <div class="example"><span class="tagline">Worked example: What freedom is left?</span>
+      <div class="walk">
+        <div class="ln">Apply $\lambda$ to a potential already in the Lorenz gauge.</div>
+        <div class="ln">The condition changes by $\nabla^2\lambda - \partial_t^2\lambda/c^2$.</div>
+        <div class="ln">So it survives exactly when $\Box\lambda = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is $\lambda = \cosh\omega t\,\cosh\mathbf k\cdot\mathbf r$ with $\omega = ck$ allowed within the Lorenz gauge?
+      <div class="walk">
+        <div class="ln">$\nabla^2\lambda = k^2\lambda$.</div>
+        <div class="ln">$\partial_t^2\lambda/c^2 = (\omega^2/c^2)\lambda = k^2\lambda$.</div>
+        <div class="ln">So $\Box\lambda = 0$: yes.</div>
+      </div>
+    </div>
+    <div class="remember">Those with $\Box\lambda = 0$; in that gauge $\Box V = -\rho/\varepsilon_0$ and $\Box\mathbf A = -\mu_0\mathbf J$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Retarded potentials">
+    <h2>Step 5 · Retarded potentials</h2>
+    <div class="idea">News travels at $c$. The potential now is set by the sources at the earlier time $t_r = t - \eta/c$.</div>
+    <p>$V(\mathbf r,t) = \dfrac1{4\pi\varepsilon_0}\int\dfrac{\rho(\mathbf r', t_r)}{\eta}d\tau'$, and $\mathbf A = \dfrac{\mu_0}{4\pi}\int\dfrac{\mathbf J(\mathbf r', t_r)}{\eta}d\tau'$.</p>
+    <div class="example"><span class="tagline">Worked example: A long wire where a current $I_0$ is switched on at $t = 0$: what is $\mathbf A$ at distance $s$?</span>
+      <div class="walk">
+        <div class="ln">A point at height $z$ contributes only if $\sqrt{s^2+z^2} \lt ct$.</div>
+        <div class="ln">So $|z| \lt \sqrt{c^2t^2 - s^2}$.</div>
+        <div class="ln">$A_z = \dfrac{\mu_0I_0}{4\pi}\int\dfrac{dz}{\sqrt{s^2+z^2}} = \dfrac{\mu_0I_0}{2\pi}\ln\dfrac{ct + \sqrt{c^2t^2-s^2}}{s}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the example, what is $\mathbf A$ for $t \lt s/c$?
+      <div class="walk">
+        <div class="ln">No signal has arrived, so $\mathbf A = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$t_r = t - |\mathbf r - \mathbf r'|/c$; potentials use the sources at that time.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="A moving point charge">
+    <h2>Step 6 · Liénard–Wiechert potentials</h2>
+    <div class="idea">For a point charge, $V = \dfrac{q}{4\pi\varepsilon_0}\dfrac{1}{\eta - \boldsymbol\eta\cdot\mathbf v/c}$ and $\mathbf A = \dfrac{\mathbf v}{c^2}V$, with everything taken at the retarded time.</div>
+    <p>The extra factor appears because a moving source is seen stretched or shortened along the line of sight.</p>
+    <div class="example"><span class="tagline">Worked example: A charge approaching you head on at speed $v$</span>
+      <div class="walk">
+        <div class="ln">$\boldsymbol\eta\cdot\mathbf v = \eta v$.</div>
+        <div class="ln">$V = \dfrac{q}{4\pi\varepsilon_0\eta(1 - v/c)}$, larger than the static value.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write $V$ for the same charge receding at speed $v$.
+      <div class="walk">
+        <div class="ln">$\boldsymbol\eta\cdot\mathbf v = -\eta v$.</div>
+        <div class="ln">$V = q/[4\pi\varepsilon_0\eta(1 + v/c)]$.</div>
+      </div>
+    </div>
+    <div class="remember">$V = q/4\pi\varepsilon_0(\eta - \boldsymbol\eta\cdot\mathbf v/c)$ at the retarded time, and $\mathbf A = \mathbf vV/c^2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Why 1/r">
+    <h2>Step 7 · What counts as radiation</h2>
+    <div class="idea">The power through a large sphere is $\oint\mathbf S\cdot d\mathbf a$. The area grows as $r^2$.</div>
+    <div class="example"><span class="tagline">Worked example: Which fields survive?</span>
+      <div class="walk">
+        <div class="ln">If $E, B \propto 1/r^2$ then $S \propto 1/r^4$ and the power vanishes at large $r$.</div>
+        <div class="ln">If $E, B \propto 1/r$ then $S \propto 1/r^2$ and the power is finite.</div>
+        <div class="ln">Only acceleration produces the $1/r$ fields.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Does a charge moving with constant velocity radiate?
+      <div class="walk">
+        <div class="ln">No. In its rest frame the field is a static Coulomb field, which carries no energy away.</div>
+      </div>
+    </div>
+    <div class="remember">$E, B \propto 1/r$ and $S \propto 1/r^2$; only accelerating charges radiate.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Electric dipole radiation">
+    <h2>Step 8 · The oscillating dipole</h2>
+    <div class="idea">For $p = p_0\cos\omega t$: $\langle dP/d\Omega\rangle = \dfrac{\mu_0p_0^2\omega^4}{32\pi^2c}\sin^2\theta$ and $\langle P\rangle = \dfrac{\mu_0p_0^2\omega^4}{12\pi c}$.</div>
+    <p>It assumes the dipole is much smaller than the wavelength, and the observer much farther than it.</p>
+    <div class="example"><span class="tagline">Worked example: Integrate the pattern</span>
+      <div class="walk">
+        <div class="ln">$\int\sin^2\theta\,d\Omega = 2\pi\int_0^\pi\sin^3\theta\,d\theta = 8\pi/3$.</div>
+        <div class="ln">Times $\mu_0p_0^2\omega^4/32\pi^2c$ gives $\mu_0p_0^2\omega^4/12\pi c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Blue light has wavelength $450$ nm and red $700$ nm. Compare the powers scattered by the same molecule in the same field.
+      <div class="walk">
+        <div class="ln">Power $\propto \omega^4 \propto 1/\lambda^4$.</div>
+        <div class="ln">$(700/450)^4 = 5.9$: blue is scattered about six times more.</div>
+      </div>
+    </div>
+    <div class="remember">Pattern $\propto \sin^2\theta$, power $\mu_0p_0^2\omega^4/12\pi c \propto \omega^4$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Larmor formula">
+    <h2>Step 9 · The Larmor formula</h2>
+    <div class="idea">A slowly moving charge with acceleration $a$ radiates $P = \dfrac{q^2a^2}{6\pi\varepsilon_0c^3}$.</div>
+    <p>Relativistically, $P \propto \gamma^6a^2$ when $\mathbf a \parallel \mathbf v$, and $P \propto \gamma^4a^2$ when $\mathbf a \perp \mathbf v$.</p>
+    <div class="example"><span class="tagline">Worked example: The dipole result from Larmor</span>
+      <div class="walk">
+        <div class="ln">A charge $q$ oscillating with $z = z_0\cos\omega t$ has $p_0 = qz_0$.</div>
+        <div class="ln">$\langle a^2\rangle = \omega^4z_0^2/2$.</div>
+        <div class="ln">$\langle P\rangle = \dfrac{q^2\omega^4z_0^2}{12\pi\varepsilon_0c^3} = \dfrac{\mu_0p_0^2\omega^4}{12\pi c}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A proton and an electron are accelerated by the same force. What is the ratio of radiated powers, electron to proton?
+      <div class="walk">
+        <div class="ln">$a = F/m$, so $P \propto 1/m^2$.</div>
+        <div class="ln">The ratio is $(m_p/m_e)^2 \approx 3.4\times10^6$.</div>
+      </div>
+    </div>
+    <div class="remember">$P = q^2a^2/6\pi\varepsilon_0c^3$, with extra factors $\gamma^6$ (a along v) or $\gamma^4$ (a across v).</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Magnetic and rotating dipoles">
+    <h2>Step 10 · Other dipoles</h2>
+    <div class="idea">An oscillating magnetic dipole radiates $\langle P\rangle = \dfrac{\mu_0m_0^2\omega^4}{12\pi c^3}$. It is usually far weaker than the electric one.</div>
+    <p>A dipole rotating in a plane is two perpendicular oscillating dipoles a quarter period apart, so it radiates twice as much: $\mu_0p^2\omega^4/6\pi c$.</p>
+    <p>A short wire antenna of length $l$ with uniform current has radiation resistance $80\pi^2(l/\lambda)^2$ ohm.</p>
+    <div class="example"><span class="tagline">Worked example: Compare magnetic and electric for a loop and a wire of size $d$ with the same current</span>
+      <div class="walk">
+        <div class="ln">$p_0 = I d/\omega$ and $m_0 = I\pi d^2/4$, with the loop diameter $d$.</div>
+        <div class="ln">$P_{mag}/P_{el} = (m_0/p_0c)^2 = (\pi\omega d/4c)^2$.</div>
+        <div class="ln">This is small when $d \ll \lambda$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why do the two perpendicular parts of a rotating dipole simply add their powers?
+      <div class="walk">
+        <div class="ln">Their fields are $90^\circ$ out of phase, so the cross term averages to zero.</div>
+      </div>
+    </div>
+    <div class="remember">Twice as much as a linear one of the same amplitude: $\mu_0p^2\omega^4/6\pi c$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Four standard moves: a gauge function, a scaling with Larmor, $\mathbf B$ from a given $\mathbf A$, and the fall-off of radiation fields.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q47</span>
+      Potentials are fixed up to $\phi \to \phi - \partial\xi/\partial t$ and $\mathbf A \to \mathbf A + \nabla\xi$. With the Lorenz condition also imposed, which gauge function is possible, with $\omega = c|\mathbf k|$?<br>(A) $\cos\omega t\cosh\mathbf k\cdot\mathbf x$ &nbsp; (B) $\sinh\omega t\cos\mathbf k\cdot\mathbf x$<br>(C) $\cosh\omega t\cos\mathbf k\cdot\mathbf x$ &nbsp; (D) $\cosh\omega t\cosh\mathbf k\cdot\mathbf x$
+      <div class="walk">
+        <div class="ln">We need $\nabla^2\xi = \partial_t^2\xi/c^2$.</div>
+        <div class="ln">Space and time must give the same sign of $k^2$: both hyperbolic or both trigonometric.</div>
+        <div class="ln">The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q48</span>
+      A non-relativistic particle of mass $m$, charge $e$, velocity $\mathbf v$ and acceleration $\mathbf a$ emits radiation of intensity $I$. Find the intensity for mass $m/2$, charge $2e$, velocity $\mathbf v/2$ and acceleration $2\mathbf a$.<br>(A) $16I$ &nbsp; (B) $8I$ &nbsp; (C) $4I$ &nbsp; (D) $2I$
+      <div class="walk">
+        <div class="ln">$I \propto q^2a^2$; mass and velocity do not enter.</div>
+        <div class="ln">$2^2\times2^2 = 16$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q55</span>
+      An infinite conducting sheet in the $xy$ plane carries surface current density $Kt\,\hat i$. The vector potential at $(x,y,z)$ is $\mathbf A = \dfrac{\mu_0K}{4c}(ct - z)^2\,\hat i$. Find $\mathbf B$.<br>(A) $\dfrac{\mu_0Kt}{2}\hat j$ &nbsp; (B) $-\dfrac{\mu_0Kz}{2c}\hat j$ &nbsp; (C) $-\dfrac{\mu_0K}{2c}(ct-z)\hat i$ &nbsp; (D) $-\dfrac{\mu_0K}{2c}(ct-z)\hat j$
+      <div class="walk">
+        <div class="ln">Only $A_x(z)$ is non-zero, so $\mathbf B = \partial_zA_x\,\hat j$.</div>
+        <div class="ln">$\partial_zA_x = -\dfrac{\mu_0K}{2c}(ct - z)$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q56</span>
+      When a charged particle emits radiation, $E$ and the Poynting vector at a large distance $r$ vary as $1/r^n$ and $1/r^m$. Find $n$ and $m$.
+      <div class="walk">
+        <div class="ln">Radiation fields fall as $1/r$, so $n = 1$.</div>
+        <div class="ln">$S \propto E^2$, so $m = 2$.</div>
+      </div>
+    </div>
+    <div class="remember">Fields $1/r$, flux $1/r^2$, power $\propto q^2a^2$, dipole power $\propto \omega^4$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) By what factor does dipole radiation power change if the frequency is tripled at fixed $p_0$?
+      <div class="walk">
+        <div class="ln">$3^4 = 81$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A charge moves in a circle of radius $R$ at angular speed $\omega$ (non-relativistic). Find the radiated power.
+      <div class="walk">
+        <div class="ln">$a = \omega^2R$.</div>
+        <div class="ln">$P = q^2\omega^4R^2/6\pi\varepsilon_0c^3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that a classical electron in a circular orbit of radius $r$ about a proton loses energy at a rate proportional to $1/r^4$.
+      <div class="walk">
+        <div class="ln">$a = e^2/4\pi\varepsilon_0mr^2 \propto 1/r^2$.</div>
+        <div class="ln">$P \propto a^2 \propto 1/r^4$, so the collapse accelerates as $r$ shrinks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is there no radiation along the axis of an oscillating dipole?<br>(2) Why can the potentials not be measured directly?
+      <div class="walk">
+        <div class="ln">(1) The transverse part of the acceleration seen along that line is zero.</div>
+        <div class="ln">(2) Different gauges give different potentials for the same fields.</div>
       </div>
     </div>
   </section>

@@ -32,22 +32,249 @@
   <p class="meta">Module 3 · Lesson 09 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Field transformations">
-    <h2>Step 1 · Transformation of $\mathbf{E}$ and $\mathbf{B}$</h2>
-    <div class="idea">For a boost $\mathbf{v} = v\hat{x}$ ($\beta = v/c$, $\gamma = 1/\sqrt{1-\beta^2}$):<br>
-    • $E'_x = E_x$, &nbsp; $E'_y = \gamma(E_y - v B_z)$, &nbsp; $E'_z = \gamma(E_z + v B_y)$<br>
-    • $B'_x = B_x$, &nbsp; $B'_y = \gamma(B_y + \frac{v}{c^2} E_z)$, &nbsp; $B'_z = \gamma(B_z - \frac{v}{c^2} E_y)$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Magnetism is relativity</h2>
+    <p>Two observers in relative motion disagree about which part of a force is electric and which is magnetic.</p>
+    <div class="idea">$\mathbf E$ and $\mathbf B$ are components of one object, the field tensor.</div>
   </section>
 
-  <section class="step" data-title="Field tensor & Lorentz invariants">
-    <h2>Step 2 · Field tensor $F^{\mu\nu}$ &amp; Lorentz invariants</h2>
-    <div class="idea">The electromagnetic field tensor is $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$.<br>Two quantities are <b>Lorentz invariant</b> (same in all inertial frames):<br>
-    1. $F^{\mu\nu}F_{\mu\nu} = 2\left(B^2 - \dfrac{E^2}{c^2}\right) \implies E^2 - c^2 B^2 = \text{invariant}$.<br>
-    2. $\mathbf{E}\cdot\mathbf{B} = \text{invariant}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      If in one frame $\mathbf{E} \perp \mathbf{B}$ and $E &gt; cB$, can we find a frame where $\mathbf{B}' = 0$?
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Define $\gamma$.<br>(2) Write the Lorentz transformation of $x$ and $t$.<br>(3) What is length contraction?<br>(4) Is electric charge changed by motion?
       <div class="walk">
-        <div class="ln">Yes! $\mathbf{E}\cdot\mathbf{B} = 0$ and $E^2 - c^2 B^2 &gt; 0$ are both invariant, so a frame with $\mathbf{B}' = 0$ (pure electric field) exists.</div>
+        <div class="ln">(1) $\gamma = 1/\sqrt{1 - v^2/c^2}$.</div>
+        <div class="ln">(2) $x' = \gamma(x - vt)$ and $t' = \gamma(t - vx/c^2)$.</div>
+        <div class="ln">(3) A moving length parallel to the motion is shortened to $L_0/\gamma$.</div>
+        <div class="ln">(4) No. Charge is invariant.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Four-vectors">
+    <h2>Step 3 · Four-vectors of electrodynamics</h2>
+    <div class="idea">$J^\mu = (c\rho, \mathbf J)$, $A^\mu = (V/c, \mathbf A)$ and $k^\mu = (\omega/c, \mathbf k)$ all transform like $(ct, \mathbf r)$.</div>
+    <div class="example"><span class="tagline">Worked example: What do the four-vector forms give?</span>
+      <div class="walk">
+        <div class="ln">Continuity becomes $\partial_\mu J^\mu = 0$.</div>
+        <div class="ln">The Lorenz condition becomes $\partial_\mu A^\mu = 0$.</div>
+        <div class="ln">The wave equations become $\partial_\nu\partial^\nu A^\mu = \mu_0J^\mu$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A line of charge at rest has density $\lambda_0$. Find the charge density and current seen in a frame where it moves at speed $v$.
+      <div class="walk">
+        <div class="ln">Lengths contract, and charge is invariant.</div>
+        <div class="ln">$\lambda = \gamma\lambda_0$ and $I = \gamma\lambda_0v$.</div>
+      </div>
+    </div>
+    <div class="remember">$J^\mu = (c\rho,\mathbf J)$ and $A^\mu = (V/c,\mathbf A)$, with $\partial_\mu J^\mu = 0$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The two wires">
+    <h2>Step 4 · Why a current attracts a moving charge</h2>
+    <div class="idea">A neutral wire in the laboratory is <b>not</b> neutral in the rest frame of a charge moving beside it.</div>
+    <div class="example"><span class="tagline">Worked example: The argument in steps</span>
+      <div class="walk">
+        <div class="ln">In the laboratory the positive and negative line charges cancel, and only a magnetic force acts.</div>
+        <div class="ln">In the charge's rest frame the two move at different speeds, so they contract differently.</div>
+        <div class="ln">A net line charge appears, and the force is electric.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which force can act on the charge in its own rest frame: electric or magnetic?
+      <div class="walk">
+        <div class="ln">Only electric, since the magnetic force $q\mathbf v\times\mathbf B$ vanishes for $\mathbf v = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">As an electric force, through the unequal length contraction of the charges.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Field transformations">
+    <h2>Step 5 · How E and B transform</h2>
+    <div class="idea">For a boost $v\hat x$: $E'_x = E_x$, $E'_y = \gamma(E_y - vB_z)$, $E'_z = \gamma(E_z + vB_y)$.<br>$B'_x = B_x$, $B'_y = \gamma(B_y + vE_z/c^2)$, $B'_z = \gamma(B_z - vE_y/c^2)$.</div>
+    <div class="example"><span class="tagline">Worked example: A capacitor with plates parallel to the $xz$ plane, seen from a frame moving at $v\hat x$</span>
+      <div class="walk">
+        <div class="ln">At rest $E_y = \sigma/\varepsilon_0$ and $\mathbf B = 0$.</div>
+        <div class="ln">$E'_y = \gamma\sigma/\varepsilon_0$: the plates are contracted, so $\sigma' = \gamma\sigma$.</div>
+        <div class="ln">$B'_z = -\gamma vE_y/c^2 = -\mu_0\sigma'v$: the moving plates are current sheets.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A frame has only $\mathbf B = B\hat z$. What electric field is seen in a frame moving at $v\hat x$?
+      <div class="walk">
+        <div class="ln">$E'_y = -\gamma vB$, which is $\mathbf v\times\mathbf B$ times $\gamma$.</div>
+      </div>
+    </div>
+    <div class="remember">Parallel components are unchanged; transverse ones mix E and B with a factor $\gamma$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="A moving point charge">
+    <h2>Step 6 · The field of a uniformly moving charge</h2>
+    <div class="idea">$\mathbf E = \dfrac{q}{4\pi\varepsilon_0}\dfrac{1-\beta^2}{(1-\beta^2\sin^2\theta)^{3/2}}\dfrac{\hat R}{R^2}$, where $\mathbf R$ is measured from the present position.</div>
+    <div class="example"><span class="tagline">Worked example: Compare directions</span>
+      <div class="walk">
+        <div class="ln">Along the motion, $\theta = 0$: the factor is $1 - \beta^2 = 1/\gamma^2$.</div>
+        <div class="ln">At right angles, $\theta = 90^\circ$: the factor is $(1-\beta^2)^{-1/2} = \gamma$.</div>
+        <div class="ln">The field is squeezed into a disc at high speed.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ratio of the transverse to the longitudinal field at the same distance for $\gamma = 10$.
+      <div class="walk">
+        <div class="ln">$\gamma/(1/\gamma^2) = \gamma^3 = 1000$.</div>
+      </div>
+    </div>
+    <div class="remember">Radial from the present position, reduced by $1/\gamma^2$ ahead and enhanced by $\gamma$ sideways.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="The field tensor">
+    <h2>Step 7 · The field tensor</h2>
+    <div class="idea">$F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$. With metric $(+,-,-,-)$: $F^{0i} = -E_i/c$, $F^{12} = -B_z$, $F^{23} = -B_x$, $F^{31} = -B_y$.</div>
+    <div class="example"><span class="tagline">Worked example: Check one component</span>
+      <div class="walk">
+        <div class="ln">$F^{01} = \partial^0A^1 - \partial^1A^0 = \dfrac1c\partial_tA_x + \partial_x\dfrac Vc$.</div>
+        <div class="ln">Since $E_x = -\partial_xV - \partial_tA_x$, this is $-E_x/c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many independent components has $F^{\mu\nu}$?
+      <div class="walk">
+        <div class="ln">It is an antisymmetric $4\times4$ tensor.</div>
+        <div class="ln">$4\times3/2 = 6$: three of $\mathbf E$ and three of $\mathbf B$.</div>
+      </div>
+    </div>
+    <div class="remember">$F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$, antisymmetric with 6 components holding E and B.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Invariants">
+    <h2>Step 8 · The two invariants</h2>
+    <div class="idea">$E^2 - c^2B^2$ and $\mathbf E\cdot\mathbf B$ are the same in every inertial frame.</div>
+    <p>$F_{\mu\nu}F^{\mu\nu} = 2(B^2 - E^2/c^2)$, and the second invariant comes from $F_{\mu\nu}\tilde F^{\mu\nu}$.</p>
+    <div class="example"><span class="tagline">Worked example: What can a change of frame do?</span>
+      <div class="walk">
+        <div class="ln">If $\mathbf E\cdot\mathbf B = 0$ and $E \gt cB$, some frame has $\mathbf B' = 0$.</div>
+        <div class="ln">If $\mathbf E\cdot\mathbf B = 0$ and $E \lt cB$, some frame has $\mathbf E' = 0$.</div>
+        <div class="ln">If $\mathbf E\cdot\mathbf B \ne 0$, neither field can be removed.</div>
+        <div class="ln">A light wave has both invariants zero, in every frame.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In one frame $E = 3c$ and $B = 5$ (SI), with $\mathbf E \perp \mathbf B$. Which field can be removed, and at what speed?
+      <div class="walk">
+        <div class="ln">$E^2 - c^2B^2 = 9c^2 - 25c^2 \lt 0$, so the electric field can be removed.</div>
+        <div class="ln">The speed is $v = E/B = 3c/5$, along $\mathbf E\times\mathbf B$.</div>
+      </div>
+    </div>
+    <div class="remember">$E^2 - c^2B^2$ and $\mathbf E\cdot\mathbf B$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Covariant equations">
+    <h2>Step 9 · Maxwell and Lorentz in covariant form</h2>
+    <div class="idea">$\partial_\mu F^{\mu\nu} = \mu_0J^\nu$ gives the two source equations. $\partial_{[\alpha}F_{\beta\gamma]} = 0$ gives the other two.</div>
+    <p>The force law is $dp^\mu/d\tau = qF^{\mu\nu}u_\nu$.</p>
+    <div class="example"><span class="tagline">Worked example: Recover Gauss's law from $\nu = 0$</span>
+      <div class="walk">
+        <div class="ln">$\partial_iF^{i0} = \partial_i(E_i/c) = \mu_0c\rho$.</div>
+        <div class="ln">Since $\mu_0c^2 = 1/\varepsilon_0$, this is $\nabla\cdot\mathbf E = \rho/\varepsilon_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does $\partial_\mu J^\mu = 0$ follow from $\partial_\mu F^{\mu\nu} = \mu_0J^\nu$?
+      <div class="walk">
+        <div class="ln">Apply $\partial_\nu$: $\partial_\nu\partial_\mu F^{\mu\nu}$ contracts a symmetric pair with an antisymmetric tensor, which is zero.</div>
+      </div>
+    </div>
+    <div class="remember">$\partial_\mu F^{\mu\nu} = \mu_0J^\nu$, which implies charge conservation.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Motion in fields">
+    <h2>Step 10 · Relativistic particle motion</h2>
+    <div class="idea">$d\mathbf p/dt = q(\mathbf E + \mathbf v\times\mathbf B)$ still holds, with $\mathbf p = \gamma m\mathbf v$.</div>
+    <div class="example"><span class="tagline">Worked example: A charge circling in a magnetic field</span>
+      <div class="walk">
+        <div class="ln">The speed is constant, so $\gamma$ is constant.</div>
+        <div class="ln">$p = qBr$, and $\omega = qB/\gamma m$.</div>
+        <div class="ln">The frequency falls as the energy rises, which limits a cyclotron.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge starts from rest in a uniform field $E$. Find its speed at time $t$.
+      <div class="walk">
+        <div class="ln">$p = qEt = \gamma mv$.</div>
+        <div class="ln">$v = \dfrac{qEt/m}{\sqrt{1 + (qEt/mc)^2}}$, which stays below $c$.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega = qB/\gamma m$ and $p = qBr$, with $\mathbf p = \gamma m\mathbf v$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Questions combine simultaneity with the invariants and the transformation rules.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q29</span>
+      Two events separated by $9\times10^9$ m are simultaneous in one inertial frame. Find the time interval between them in a frame moving with speed $0.8c$ along the line joining them. (Take $c = 3\times10^8$ m/s.)<br>(A) $60$ s &nbsp; (B) $40$ s &nbsp; (C) $20$ s &nbsp; (D) $0$ s
+      <div class="walk">
+        <div class="ln">$\Delta t' = \gamma(\Delta t - v\Delta x/c^2)$ with $\Delta t = 0$.</div>
+        <div class="ln">$\gamma = 5/3$ and $\Delta x/c = 30$ s.</div>
+        <div class="ln">$|\Delta t'| = \tfrac53\times0.8\times30 = 40$ s. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      In a frame, $\mathbf E = (E_0, 0, 0)$ and $c\mathbf B = (E_0, 2E_0, 0)$. Is there a frame in which the electric field vanishes?
+      <p class="hint">Evaluate both invariants.</p>
+      <div class="walk">
+        <div class="ln">$\mathbf E\cdot c\mathbf B = E_0^2 \ne 0$.</div>
+        <div class="ln">A vanishing field would make this dot product zero.</div>
+        <div class="ln">So no frame removes either field.</div>
+      </div>
+    </div>
+    <div class="remember">The two invariants: a field can be removed only if $\mathbf E\cdot\mathbf B = 0$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $E^2 - c^2B^2$ for a plane wave in vacuum.
+      <div class="walk">
+        <div class="ln">$E = cB$, so it is zero.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A frame has $\mathbf E = E\hat y$ only. Find $\mathbf B'$ in a frame moving at $v\hat x$.
+      <div class="walk">
+        <div class="ln">$B'_z = -\gamma vE/c^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that $E'^2 - c^2B'^2 = E^2 - c^2B^2$ for the fields $E_y$ and $B_z$ under a boost along $x$.
+      <div class="walk">
+        <div class="ln">$E'_y = \gamma(E_y - vB_z)$ and $cB'_z = \gamma(cB_z - \beta E_y)$.</div>
+        <div class="ln">$E'^2_y - c^2B'^2_z = \gamma^2(1-\beta^2)(E_y^2 - c^2B_z^2) = E_y^2 - c^2B_z^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is magnetism a necessary consequence of electrostatics plus relativity?<br>(2) What makes a light wave special among fields?
+      <div class="walk">
+        <div class="ln">(1) A moving observer sees charge densities change by length contraction, so the force they explain must appear as a velocity-dependent one.</div>
+        <div class="ln">(2) Both invariants vanish, so no frame changes its character.</div>
       </div>
     </div>
   </section>

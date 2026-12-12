@@ -32,25 +32,256 @@
   <p class="meta">Module 3 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Dielectrics & D">
-    <h2>Step 1 · Polarisation, bound charges &amp; $\mathbf{D}$</h2>
-    <div class="idea">• <b>Bound charges</b> from polarisation $\mathbf{P}$: $\sigma_b = \mathbf{P}\cdot\hat{n}$ and $\rho_b = -\nabla\cdot\mathbf{P}$.<br>• <b>Electric displacement:</b> $\mathbf{D} = \varepsilon_0 \mathbf{E} + \mathbf{P}$, with $\nabla\cdot\mathbf{D} = \rho_f$ (free charge only!).<br>• <b>Linear dielectric:</b> $\mathbf{P} = \varepsilon_0 \chi_e \mathbf{E}$, so $\mathbf{D} = \varepsilon \mathbf{E}$ where $\varepsilon = \varepsilon_0(1+\chi_e) = \varepsilon_0 \varepsilon_r$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Fields inside materials</h2>
+    <p>A material contains enormous numbers of tiny dipoles. A field lines them up.</p>
+    <div class="idea">The aligned dipoles act as extra <b>bound</b> charges and currents. $\mathbf D$ and $\mathbf H$ are built so that you only need to track the <b>free</b> ones.</div>
   </section>
 
-  <section class="step" data-title="Magnetic media & H">
-    <h2>Step 2 · Magnetisation, bound currents &amp; $\mathbf{H}$</h2>
-    <div class="idea">• <b>Bound currents</b> from magnetisation $\mathbf{M}$: $\mathbf{K}_b = \mathbf{M}\times\hat{n}$ and $\mathbf{J}_b = \nabla\times\mathbf{M}$.<br>• <b>Auxiliary field:</b> $\mathbf{H} = \dfrac{1}{\mu_0}\mathbf{B} - \mathbf{M}$, with $\nabla\times\mathbf{H} = \mathbf{J}_f$ (free current only!).<br>• <b>Linear medium:</b> $\mathbf{M} = \chi_m \mathbf{H}$, so $\mathbf{B} = \mu \mathbf{H}$ where $\mu = \mu_0(1+\chi_m)$.</div>
-  </section>
-
-  <section class="step" data-title="Boundary conditions">
-    <h2>Step 3 · Boundary conditions at an interface</h2>
-    <div class="idea">Across an interface with free surface charge $\sigma_f$ and free surface current $\mathbf{K}_f$:<br>• $D_{1\perp} - D_{2\perp} = \sigma_f$ &nbsp;|&nbsp; $\mathbf{E}_{1\parallel} = \mathbf{E}_{2\parallel}$<br>• $B_{1\perp} = B_{2\perp}$ &nbsp;|&nbsp; $\mathbf{H}_{1\parallel} - \mathbf{H}_{2\parallel} = \mathbf{K}_f \times \hat{n}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      An electric field $\mathbf{E}_1$ in medium $\varepsilon_1$ hits an interface with medium $\varepsilon_2$ (no free charge) at angle $\theta_1$ to the normal. Find the refraction law for $\theta_2$.
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the potential of a dipole.<br>(2) Write the capacitance of a parallel-plate capacitor.<br>(3) By what factor does a dielectric that fills it change the capacitance?<br>(4) Write the field of a long solenoid.
       <div class="walk">
-        <div class="ln">$E_{1\parallel} = E_{2\parallel} \implies E_1\sin\theta_1 = E_2\sin\theta_2$.</div>
-        <div class="ln">$D_{1\perp} = D_{2\perp} \implies \varepsilon_1 E_1\cos\theta_1 = \varepsilon_2 E_2\cos\theta_2$.</div>
-        <div class="ln">Divide: $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.</div>
+        <div class="ln">(1) $V = \mathbf p\cdot\hat r/(4\pi\varepsilon_0r^2)$.</div>
+        <div class="ln">(2) $C = \varepsilon_0A/d$.</div>
+        <div class="ln">(3) By the relative permittivity $\varepsilon_r$.</div>
+        <div class="ln">(4) $B = \mu_0nI$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Polarisation">
+    <h2>Step 3 · Polarisation and bound charge</h2>
+    <div class="idea">$\mathbf P$ is the dipole moment per unit volume. It is equivalent to a surface charge $\sigma_b = \mathbf P\cdot\hat n$ and a volume charge $\rho_b = -\nabla\cdot\mathbf P$.</div>
+    <div class="example"><span class="tagline">Worked example: A sphere of radius $R$ with uniform polarisation $\mathbf P = P\hat z$</span>
+      <div class="walk">
+        <div class="ln">$\rho_b = 0$ and $\sigma_b = P\cos\theta$.</div>
+        <div class="ln">A surface charge proportional to $\cos\theta$ gives a uniform field inside: $\mathbf E_{in} = -\mathbf P/3\varepsilon_0$.</div>
+        <div class="ln">Outside it looks exactly like a dipole $\mathbf p = \tfrac43\pi R^3\mathbf P$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A sphere of radius $R$ has polarisation $\mathbf P = k\mathbf r$. Find the bound charges and check that their total is zero.
+      <div class="walk">
+        <div class="ln">$\rho_b = -\nabla\cdot(k\mathbf r) = -3k$.</div>
+        <div class="ln">$\sigma_b = k\mathbf r\cdot\hat r = kR$ on the surface.</div>
+        <div class="ln">Total: $-3k\cdot\tfrac43\pi R^3 + kR\cdot4\pi R^2 = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma_b = \mathbf P\cdot\hat n$ and $\rho_b = -\nabla\cdot\mathbf P$, with zero total.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The displacement D">
+    <h2>Step 4 · The displacement field</h2>
+    <div class="idea">$\mathbf D = \varepsilon_0\mathbf E + \mathbf P$ obeys $\nabla\cdot\mathbf D = \rho_f$, so $\oint\mathbf D\cdot d\mathbf a = Q_{f,enc}$.</div>
+    <p>For a linear dielectric $\mathbf P = \varepsilon_0\chi_e\mathbf E$, so $\mathbf D = \varepsilon_0\varepsilon_r\mathbf E$ with $\varepsilon_r = 1 + \chi_e$.</p>
+    <p>Note: $\nabla\times\mathbf D = \nabla\times\mathbf P$, which need not vanish. Gauss's law for $\mathbf D$ alone solves a problem only when symmetry is high.</p>
+    <div class="example"><span class="tagline">Worked example: A point charge $q$ at the centre of a dielectric ball of radius $R$</span>
+      <div class="walk">
+        <div class="ln">Gauss's law: $D = q/4\pi r^2$ everywhere.</div>
+        <div class="ln">Inside: $E = D/\varepsilon_0\varepsilon_r = q/4\pi\varepsilon_0\varepsilon_rr^2$.</div>
+        <div class="ln">Outside: $E = q/4\pi\varepsilon_0r^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the example above, find the bound charge on the outer surface $r = R$.
+      <div class="walk">
+        <div class="ln">$P = D - \varepsilon_0E = \dfrac{q}{4\pi r^2}\left(1 - \dfrac1{\varepsilon_r}\right)$.</div>
+        <div class="ln">$Q_b = P(R)\cdot4\pi R^2 = q\left(1 - \dfrac1{\varepsilon_r}\right)$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf D = \varepsilon_0\mathbf E + \mathbf P$ and $\oint\mathbf D\cdot d\mathbf a$ equals the free charge enclosed.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Capacitors">
+    <h2>Step 5 · Capacitors with dielectrics</h2>
+    <div class="idea">Slabs <b>stacked</b> between the plates act in series. Slabs <b>side by side</b> act in parallel.</div>
+    <div class="example"><span class="tagline">Worked example: Plates of area $A$, gap $d$, half filled with $\varepsilon_r$</span>
+      <div class="walk">
+        <div class="ln">Side by side, each covering half the area: $C = \dfrac{\varepsilon_0(A/2)}{d}(1 + \varepsilon_r) = C_0\dfrac{1+\varepsilon_r}{2}$.</div>
+        <div class="ln">Stacked, each of thickness $d/2$: $\dfrac1C = \dfrac{d/2}{\varepsilon_0A}\left(1 + \dfrac1{\varepsilon_r}\right)$.</div>
+        <div class="ln">So $C = C_0\dfrac{2\varepsilon_r}{1+\varepsilon_r}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A capacitor is charged to voltage $V$ and disconnected. A dielectric with $\varepsilon_r = 4$ is then inserted to fill it. What happens to the charge, voltage and stored energy?
+      <p class="hint">The charge cannot leave the plates.</p>
+      <div class="walk">
+        <div class="ln">$Q$ is unchanged.</div>
+        <div class="ln">$C$ becomes $4C$, so $V$ becomes $V/4$.</div>
+        <div class="ln">$U = Q^2/2C$ becomes $U/4$. The missing energy did work pulling the slab in.</div>
+      </div>
+    </div>
+    <div class="remember">Stacked slabs are in series; side-by-side slabs are in parallel; at fixed Q the energy is $Q^2/2C$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Force and energy">
+    <h2>Step 6 · Energy and the force on a slab</h2>
+    <div class="idea">In a linear medium the energy density is $u = \tfrac12\mathbf D\cdot\mathbf E$. A slab is pulled <b>into</b> a capacitor.</div>
+    <div class="example"><span class="tagline">Worked example: A slab enters plates of width $w$ and gap $d$ held at voltage $V$, to depth $x$, plates of length $l$</span>
+      <div class="walk">
+        <div class="ln">$C(x) = \dfrac{\varepsilon_0w}{d}\left[l + (\varepsilon_r - 1)x\right]$.</div>
+        <div class="ln">At constant $V$ the force is $F = +\tfrac12V^2\,dC/dx$ (the battery supplies energy).</div>
+        <div class="ln">$F = \dfrac{\varepsilon_0(\varepsilon_r-1)wV^2}{2d}$, pulling the slab in.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      At constant charge, write the force in terms of $Q$ and $C(x)$.
+      <div class="walk">
+        <div class="ln">$U = Q^2/2C$.</div>
+        <div class="ln">$F = -dU/dx = \dfrac{Q^2}{2C^2}\dfrac{dC}{dx}$, again pulling the slab in.</div>
+      </div>
+    </div>
+    <div class="remember">$F = \tfrac12V^2\,dC/dx$, directed into the capacitor, for fixed V or fixed Q.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Dielectric sphere">
+    <h2>Step 7 · A dielectric sphere in a uniform field</h2>
+    <div class="idea">Inside the sphere the field is uniform and reduced: $\mathbf E_{in} = \dfrac{3}{\varepsilon_r+2}\mathbf E_0$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive it by self-consistency</span>
+      <div class="walk">
+        <div class="ln">The sphere has $\mathbf P = \varepsilon_0(\varepsilon_r-1)\mathbf E_{in}$.</div>
+        <div class="ln">Its own field is $-\mathbf P/3\varepsilon_0$, so $\mathbf E_{in} = \mathbf E_0 - \mathbf P/3\varepsilon_0$.</div>
+        <div class="ln">$\mathbf E_{in}\left(1 + \dfrac{\varepsilon_r-1}{3}\right) = \mathbf E_0$, giving $\mathbf E_{in} = \dfrac{3\mathbf E_0}{\varepsilon_r+2}$.</div>
+        <div class="ln">As $\varepsilon_r \to \infty$, $\mathbf E_{in} \to 0$, as in a conductor.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the field inside a small spherical cavity in a large dielectric where the field far away is $E_0$.
+      <p class="hint">Swap the roles: the permittivity ratio "inside to outside" is now $1/\varepsilon_r$.</p>
+      <div class="walk">
+        <div class="ln">Replace $\varepsilon_r$ by $1/\varepsilon_r$ in the result.</div>
+        <div class="ln">$E_{cav} = \dfrac{3\varepsilon_r}{2\varepsilon_r+1}E_0$, which is larger than $E_0$.</div>
+      </div>
+    </div>
+    <div class="remember">$3E_0/(\varepsilon_r+2)$; for a spherical cavity, $3\varepsilon_rE_0/(2\varepsilon_r+1)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Magnetisation">
+    <h2>Step 8 · Magnetisation and bound current</h2>
+    <div class="idea">$\mathbf M$ is the magnetic moment per unit volume. It is equivalent to currents $\mathbf K_b = \mathbf M\times\hat n$ and $\mathbf J_b = \nabla\times\mathbf M$.</div>
+    <div class="example"><span class="tagline">Worked example: A long cylinder uniformly magnetised along its axis</span>
+      <div class="walk">
+        <div class="ln">$\mathbf J_b = 0$.</div>
+        <div class="ln">$\mathbf K_b = \mathbf M\times\hat s = M\hat\phi$.</div>
+        <div class="ln">This is a solenoid with $nI = M$, so $\mathbf B = \mu_0\mathbf M$ inside and zero outside.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A long cylinder has $\mathbf M = ks^2\hat\phi$, with radius $R$. Find the bound volume and surface currents.
+      <div class="walk">
+        <div class="ln">$\mathbf J_b = \dfrac1s\dfrac{\partial}{\partial s}(s\cdot ks^2)\hat z = 3ks\,\hat z$.</div>
+        <div class="ln">$\mathbf K_b = kR^2\,\hat\phi\times\hat s = -kR^2\hat z$.</div>
+        <div class="ln">Check: $\int3ks\,2\pi s\,ds = 2\pi kR^3$, which cancels $-kR^2\cdot2\pi R$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf K_b = \mathbf M\times\hat n$ and $\mathbf J_b = \nabla\times\mathbf M$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="The field H">
+    <h2>Step 9 · The auxiliary field H</h2>
+    <div class="idea">$\mathbf H = \mathbf B/\mu_0 - \mathbf M$ obeys $\oint\mathbf H\cdot d\mathbf l = I_{f,enc}$.</div>
+    <p>For a linear medium $\mathbf M = \chi_m\mathbf H$ and $\mathbf B = \mu_0(1+\chi_m)\mathbf H = \mu\mathbf H$.</p>
+    <p>Diamagnets have $\chi_m \lt 0$. Paramagnets have $\chi_m \gt 0$ and $\chi_m \propto 1/T$ (Curie). Ferromagnets are not linear and show hysteresis.</p>
+    <div class="example"><span class="tagline">Worked example: A solenoid filled with material of susceptibility $\chi_m$</span>
+      <div class="walk">
+        <div class="ln">Ampère's law for $\mathbf H$: $H = nI$, whatever the core.</div>
+        <div class="ln">$B = \mu_0(1+\chi_m)nI$.</div>
+        <div class="ln">The bound surface current is $K_b = M = \chi_mnI$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A toroid of $1000$ turns and mean radius $0.10$ m carries $0.50$ A and has a core of $\mu_r = 500$. Find $H$ and $B$. (Take $\mu_0 = 4\pi\times10^{-7}$ SI units.)
+      <div class="walk">
+        <div class="ln">$H = \dfrac{NI}{2\pi r} = \dfrac{1000\times0.50}{2\pi\times0.10} = 796$ A/m.</div>
+        <div class="ln">$B = \mu_0\mu_rH = 4\pi\times10^{-7}\times500\times796 = 0.50$ T.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf H = \mathbf B/\mu_0 - \mathbf M$, sourced by free current only.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Boundary conditions">
+    <h2>Step 10 · Boundary conditions at an interface</h2>
+    <div class="idea">$D_{1}^\perp - D_2^\perp = \sigma_f$, $\mathbf E_1^\parallel = \mathbf E_2^\parallel$, $B_1^\perp = B_2^\perp$, $\mathbf H_1^\parallel - \mathbf H_2^\parallel = \mathbf K_f\times\hat n$.</div>
+    <div class="example"><span class="tagline">Worked example: Refraction of electric field lines with no free charge</span>
+      <div class="walk">
+        <div class="ln">$E_1\sin\theta_1 = E_2\sin\theta_2$.</div>
+        <div class="ln">$\varepsilon_1E_1\cos\theta_1 = \varepsilon_2E_2\cos\theta_2$.</div>
+        <div class="ln">Divide: $\tan\theta_1/\tan\theta_2 = \varepsilon_1/\varepsilon_2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Field lines cross from air into iron with $\mu_r = 1000$. If they make $1^\circ$ with the normal in air, what angle do they make in iron?
+      <p class="hint">With no free current, $\tan\theta_1/\tan\theta_2 = \mu_1/\mu_2$.</p>
+      <div class="walk">
+        <div class="ln">$\tan\theta_{iron} = 1000\tan1^\circ = 17.5$.</div>
+        <div class="ln">$\theta_{iron} \approx 87^\circ$: iron guides the field along itself.</div>
+      </div>
+    </div>
+    <div class="remember">Normal $D$ jumps by $\sigma_f$; tangential $E$ and normal $B$ are continuous; tangential $H$ jumps by $K_f$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">The exam tests which component is continuous, and who wins when $\varepsilon$ changes.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q42</span>
+      An electromagnetic wave is at the interface between two dielectric media with $\varepsilon_2 \gt \varepsilon_1$. There is no charge on the surface. Which inequalities hold?<br>(A) $|\mathbf E_2| \gt |\mathbf E_1|$ and $|\mathbf D_2| \gt |\mathbf D_1|$<br>(B) $|\mathbf E_2| \lt |\mathbf E_1|$ and $|\mathbf D_2| \lt |\mathbf D_1|$<br>(C) $|\mathbf E_2| \lt |\mathbf E_1|$ and $|\mathbf D_2| \gt |\mathbf D_1|$<br>(D) $|\mathbf E_2| \gt |\mathbf E_1|$ and $|\mathbf D_2| \lt |\mathbf D_1|$
+      <div class="walk">
+        <div class="ln">Tangential $E$ is equal on both sides, and normal $E$ is smaller in medium 2 by $\varepsilon_1/\varepsilon_2$. So $|\mathbf E_2| \lt |\mathbf E_1|$.</div>
+        <div class="ln">Normal $D$ is equal on both sides, and tangential $D$ is larger in medium 2 by $\varepsilon_2/\varepsilon_1$. So $|\mathbf D_2| \gt |\mathbf D_1|$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$|E|$ falls and $|D|$ rises (for a field at a general angle).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A dielectric with $\varepsilon_r = 3$ fills a capacitor of free charge density $\sigma$. Find the field between the plates and the bound charge density.
+      <div class="walk">
+        <div class="ln">$E = \sigma/3\varepsilon_0$.</div>
+        <div class="ln">$\sigma_b = \sigma(1 - 1/3) = 2\sigma/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A conducting sphere of radius $a$ carrying charge $Q$ is coated with a dielectric shell of outer radius $b$. Find the potential of the sphere.
+      <div class="walk">
+        <div class="ln">$V = \dfrac{Q}{4\pi\varepsilon_0}\left[\dfrac1{\varepsilon_r}\left(\dfrac1a - \dfrac1b\right) + \dfrac1b\right]$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find $\mathbf B$ and $\mathbf H$ inside a uniformly magnetised sphere.
+      <p class="hint">Use the analogy with the polarised sphere.</p>
+      <div class="walk">
+        <div class="ln">$\mathbf B_{in} = \tfrac23\mu_0\mathbf M$.</div>
+        <div class="ln">$\mathbf H = \mathbf B/\mu_0 - \mathbf M = -\mathbf M/3$, pointing against $\mathbf M$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is Gauss's law for $\mathbf D$ not enough to solve every dielectric problem?<br>(2) Why is $\mathbf E$ smaller inside a polarised dielectric?
+      <div class="walk">
+        <div class="ln">(1) The curl of $\mathbf D$ is not zero in general, so its flux does not fix it without symmetry.</div>
+        <div class="ln">(2) The bound surface charges make a field opposite to the applied one.</div>
       </div>
     </div>
   </section>

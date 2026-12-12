@@ -32,60 +32,307 @@
   <p class="meta">Module 3 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Boundary value problems in electrostatics</h2>
-    <p>In CSIR NET, electrostatics problems rarely give you all charges directly—instead they give a grounded conducting plane or sphere and ask for the potential, induced charge, or force. Three tools solve all of them: <b>uniqueness</b>, the <b>method of images</b>, and <b>multipole expansion</b>.</p>
+    <h2>Charges near metal</h2>
+    <p>A real experiment rarely hands you all the charges. It hands you a metal plate, a grounded sphere, or a set of potentials.</p>
+    <p>The induced charge on the metal is unknown, so Coulomb's law alone cannot be used.</p>
+    <div class="idea">Three tools solve these problems: the <b>uniqueness theorem</b>, the <b>method of images</b>, and the <b>multipole expansion</b>.</div>
+    <p>CSIR asks about all three almost every session.</p>
   </section>
 
-  <section class="step" data-title="Uniqueness & method of images">
-    <h2>Step 2 · Uniqueness &amp; method of images</h2>
-    <div class="idea"><b>Uniqueness theorem:</b> The solution to $\nabla^2 V = -\rho/\varepsilon_0$ in a volume $\mathcal{V}$ is uniquely determined if $V$ (Dirichlet) or $\partial V/\partial n$ (Neumann) is specified on the boundary.<br>• <b>Point charge $q$ at distance $d$ from a grounded conducting plane:</b> Image charge $q' = -q$ at $-d$. Force $F = -\dfrac{q^2}{4\pi\varepsilon_0 (2d)^2}$.<br>• <b>Point charge $q$ at distance $d &gt; R$ from a grounded conducting sphere of radius $R$:</b> Image charge $q' = -\dfrac{R}{d}q$ at $d' = \dfrac{R^2}{d}$ from the centre.</div>
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write Poisson's equation and Laplace's equation.<br>(2) State the electric field inside the material of a conductor in equilibrium.<br>(3) Write the Legendre polynomials $P_0$, $P_1$ and $P_2$.<br>(4) Write the force between two point charges $q$ and $-q$ separated by a distance $2d$.
+      <div class="walk">
+        <div class="ln">(1) $\nabla^2V = -\rho/\varepsilon_0$, and where $\rho = 0$ this becomes $\nabla^2V = 0$.</div>
+        <div class="ln">(2) The field is zero, so the whole conductor is at one potential.</div>
+        <div class="ln">(3) $P_0 = 1$, $P_1 = \cos\theta$, $P_2 = \tfrac12(3\cos^2\theta - 1)$.</div>
+        <div class="ln">(4) $F = \dfrac{q^2}{4\pi\varepsilon_0(2d)^2}$, and it is attractive.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Uniqueness">
+    <h2>Step 3 · The uniqueness theorem</h2>
+    <div class="idea">If $\rho$ is given inside a region, and $V$ is given on its whole boundary, then there is only one solution for $V$.</div>
+    <p>So any function that satisfies the equation and the boundary values is <b>the</b> answer, however you guessed it.</p>
+    <div class="example"><span class="tagline">Worked example: Why is the solution unique?</span>
+      <div class="walk">
+        <div class="ln">Suppose two solutions $V_1$ and $V_2$ both fit. Their difference $U = V_1 - V_2$ obeys $\nabla^2U = 0$.</div>
+        <div class="ln">On the boundary both have the same values, so $U = 0$ there.</div>
+        <div class="ln">A solution of Laplace's equation has no maximum or minimum inside the region. Its value at any point is the average over a sphere around that point.</div>
+        <div class="ln">So $U$ is zero everywhere, and $V_1 = V_2$.</div>
+      </div>
+    </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      A charge $q$ is placed at distance $2R$ from the centre of a grounded conducting sphere of radius $R$. Find the magnitude and position of the image charge.
+      Can a charge be held in stable equilibrium by electrostatic forces alone in empty space? Give the reason.
+      <p class="hint">Stable equilibrium needs a minimum of the potential energy.</p>
       <div class="walk">
-        <div class="ln">$q' = -\dfrac{R}{2R}q = -\dfrac{q}{2}$ at $d' = \dfrac{R^2}{2R} = \dfrac{R}{2}$ from the centre.</div>
+        <div class="ln">The potential obeys $\nabla^2V = 0$ in empty space, so it has no local minimum.</div>
+        <div class="ln">Therefore no stable equilibrium exists. This is Earnshaw's theorem.</div>
+      </div>
+    </div>
+    <div class="remember">Any solution of Poisson's equation that fits the boundary values is the only solution.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Image charge: the plane">
+    <h2>Step 4 · A point charge above a grounded plane</h2>
+    <div class="idea">Replace the metal plane by an imaginary charge $-q$ as far behind the plane as $q$ is in front of it.</div>
+    <p>The two charges give $V = 0$ on the plane, which is the boundary condition. By uniqueness this is correct in the region above the plane only.</p>
+    <div class="example"><span class="tagline">Worked example: Find the induced surface charge for a charge $q$ at height $d$</span>
+      <div class="walk">
+        <div class="ln">At a point on the plane, a distance $s$ from the foot of the charge, each charge gives a downward field component $\dfrac{kqd}{(s^2+d^2)^{3/2}}$.</div>
+        <div class="ln">The total is $E_z = -\dfrac{2kqd}{(s^2+d^2)^{3/2}}$.</div>
+        <div class="ln">$\sigma = \varepsilon_0E_z = -\dfrac{qd}{2\pi(s^2+d^2)^{3/2}}$.</div>
+        <div class="ln">Total induced charge: $\int_0^\infty\sigma\,2\pi s\,ds = -qd\int_0^\infty\dfrac{s\,ds}{(s^2+d^2)^{3/2}} = -qd\cdot\dfrac1d = -q$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A point charge $q$ is at a distance $d$ from a grounded infinite conducting plane. Find the work needed to remove it to infinity.
+      <p class="hint">The force at distance $z$ is that between charges separated by $2z$.</p>
+      <div class="walk">
+        <div class="ln">$F(z) = \dfrac{kq^2}{4z^2}$, directed towards the plane.</div>
+        <div class="ln">$W = \int_d^\infty\dfrac{kq^2}{4z^2}dz = \dfrac{kq^2}{4d}$.</div>
+        <div class="ln">This is half of $\dfrac{kq^2}{2d}$, the value for two real charges, because the image moves too and no work is done on it.</div>
+      </div>
+    </div>
+    <div class="remember">Image $-q$ at depth $d$; force $kq^2/4d^2$ towards the plane; induced charge $-q$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Image charge: the sphere">
+    <h2>Step 5 · A point charge outside a grounded sphere</h2>
+    <div class="idea">For a charge $q$ at distance $a$ from the centre of a grounded sphere of radius $R \lt a$, the image is $q' = -qR/a$ at distance $b = R^2/a$ from the centre.</div>
+    <p>For an <b>isolated neutral</b> sphere, add a second image $+qR/a$ at the centre. It keeps the surface an equipotential and makes the net charge zero.</p>
+    <div class="example"><span class="tagline">Worked example: Force on the charge near a grounded sphere</span>
+      <div class="walk">
+        <div class="ln">The separation of $q$ and its image is $a - b = \dfrac{a^2 - R^2}{a}$.</div>
+        <div class="ln">$F = \dfrac{kq\cdot qR/a}{(a-b)^2} = \dfrac{kq^2Ra}{(a^2-R^2)^2}$, towards the sphere.</div>
+        <div class="ln">Far away ($a \gg R$) this falls as $1/a^3$, because the induced charge $-qR/a$ itself falls as $1/a$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge of $1\ \mu$C is $30$ cm from the centre of a grounded conducting sphere of radius $10$ cm. Find the image charge, its position, and the force. (Take $k = 9\times10^9$ SI units.)
+      <div class="walk">
+        <div class="ln">$q' = -\dfrac{10}{30}\times1 = -\tfrac13\ \mu$C at $b = \dfrac{10^2}{30} = 3.33$ cm.</div>
+        <div class="ln">The separation is $30 - 3.33 = 26.67$ cm.</div>
+        <div class="ln">$F = \dfrac{9\times10^9\times10^{-6}\times\tfrac13\times10^{-6}}{(0.2667)^2} = 0.042$ N.</div>
+      </div>
+    </div>
+    <div class="remember">$q' = -qR/a$ at $b = R^2/a$; an isolated neutral sphere needs an extra $+qR/a$ at the centre.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Corners">
+    <h2>Step 6 · Two planes meeting at an angle</h2>
+    <div class="idea">For grounded planes meeting at an angle $\pi/n$, with $n$ a whole number, you need $2n - 1$ image charges.</div>
+    <div class="example"><span class="tagline">Worked example: A charge $q$ at $(a, b)$ inside a right-angled corner</span>
+      <div class="walk">
+        <div class="ln">Reflect in the plane $x = 0$: a charge $-q$ at $(-a, b)$.</div>
+        <div class="ln">Reflect in the plane $y = 0$: a charge $-q$ at $(a, -b)$.</div>
+        <div class="ln">Each of these spoils the other plane, so add $+q$ at $(-a, -b)$.</div>
+        <div class="ln">Now the pairs cancel on both planes. That is $3 = 2\times2 - 1$ images.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many image charges are needed when the two grounded planes meet at $60^\circ$?
+      <div class="walk">
+        <div class="ln">$60^\circ = \pi/3$, so $n = 3$.</div>
+        <div class="ln">The number is $2\times3 - 1 = 5$, with alternating signs on a circle through the real charge.</div>
+      </div>
+    </div>
+    <div class="remember">$2n - 1$ images, with alternating signs.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Separation: Cartesian">
+    <h2>Step 7 · Separating variables in Cartesian coordinates</h2>
+    <div class="idea">When the boundaries are planes, try $V(x,y) = X(x)\,Y(y)$. Then $X''/X = -Y''/Y = $ a constant.</div>
+    <div class="example"><span class="tagline">Worked example: A slot: $V = 0$ on the plates $y = 0$ and $y = a$, $V = V_0(y)$ on the end $x = 0$, and $V \to 0$ as $x \to \infty$</span>
+      <div class="walk">
+        <div class="ln">$Y$ must vanish twice, so $Y = \sin(n\pi y/a)$.</div>
+        <div class="ln">Then $X'' = (n\pi/a)^2X$, and $V \to 0$ picks $X = e^{-n\pi x/a}$.</div>
+        <div class="ln">$V = \sum_n C_n\,e^{-n\pi x/a}\sin\dfrac{n\pi y}{a}$.</div>
+        <div class="ln">Fourier's trick: $C_n = \dfrac2a\int_0^aV_0(y)\sin\dfrac{n\pi y}{a}dy$. For constant $V_0$ this gives $C_n = \dfrac{4V_0}{n\pi}$ for odd $n$, and zero for even $n$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the slot above, the end face is held at $V_0(y) = V_1\sin(3\pi y/a)$. Write $V(x,y)$.
+      <div class="walk">
+        <div class="ln">The boundary value is already a single term, $n = 3$.</div>
+        <div class="ln">$V = V_1\,e^{-3\pi x/a}\sin(3\pi y/a)$.</div>
+      </div>
+    </div>
+    <div class="remember">$V = \sum C_ne^{-n\pi x/a}\sin(n\pi y/a)$, with $C_n$ from Fourier's trick.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Separation: spherical">
+    <h2>Step 8 · Spherical boundaries</h2>
+    <div class="idea">With symmetry about the $z$ axis, $V(r,\theta) = \sum_\ell\left(A_\ell r^\ell + \dfrac{B_\ell}{r^{\ell+1}}\right)P_\ell(\cos\theta)$.</div>
+    <p>Inside a sphere every $B_\ell = 0$. Outside, with no external field, every $A_\ell = 0$.</p>
+    <div class="example"><span class="tagline">Worked example: The surface of a sphere of radius $R$ is held at $V_0\cos^2\theta$. Find $V$ inside and outside</span>
+      <div class="walk">
+        <div class="ln">Rewrite the boundary value: $\cos^2\theta = \tfrac13 + \tfrac23P_2$.</div>
+        <div class="ln">Inside: $V = \dfrac{V_0}{3} + \dfrac{2V_0}{3}\left(\dfrac rR\right)^2P_2$.</div>
+        <div class="ln">Outside: $V = \dfrac{V_0}{3}\dfrac Rr + \dfrac{2V_0}{3}\left(\dfrac Rr\right)^3P_2$.</div>
+        <div class="ln">Check: both give $V_0\cos^2\theta$ at $r = R$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The surface of a sphere of radius $R$ is held at $V_0\cos\theta$. There are no charges elsewhere. Find $V$ outside.
+      <div class="walk">
+        <div class="ln">Only $\ell = 1$ appears, and it must decay.</div>
+        <div class="ln">$V = V_0\,(R/r)^2\cos\theta$, which is a pure dipole field.</div>
+      </div>
+    </div>
+    <div class="remember">Inside keep $r^\ell$; outside keep $r^{-(\ell+1)}$; match each $P_\ell$ separately.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Sphere in a uniform field">
+    <h2>Step 9 · A conducting sphere in a uniform field</h2>
+    <div class="idea">The field at infinity adds the term $-E_0r\cos\theta$. The sphere answers with a dipole.</div>
+    <div class="example"><span class="tagline">Worked example: Uncharged conducting sphere of radius $R$ in $\mathbf E_0 = E_0\hat z$ (Griffiths EM §3.3)</span>
+      <div class="walk">
+        <div class="ln">The conditions are $V \to -E_0r\cos\theta$ far away, and $V = 0$ on $r = R$.</div>
+        <div class="ln">Only $\ell = 1$ is driven, so $V = \left(-E_0r + \dfrac{B}{r^2}\right)\cos\theta$.</div>
+        <div class="ln">At $r = R$: $-E_0R + B/R^2 = 0$, so $B = E_0R^3$.</div>
+        <div class="ln">$V = -E_0\left(r - \dfrac{R^3}{r^2}\right)\cos\theta$.</div>
+        <div class="ln">$\sigma = -\varepsilon_0\,\partial V/\partial r\,|_R = 3\varepsilon_0E_0\cos\theta$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      From the potential above, find the induced dipole moment of the sphere.
+      <p class="hint">Compare the extra term with the dipole potential $p\cos\theta/(4\pi\varepsilon_0r^2)$.</p>
+      <div class="walk">
+        <div class="ln">$\dfrac{p}{4\pi\varepsilon_0} = E_0R^3$.</div>
+        <div class="ln">$p = 4\pi\varepsilon_0R^3E_0$, so the polarisability is $4\pi\varepsilon_0R^3$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma = 3\varepsilon_0E_0\cos\theta$ and $p = 4\pi\varepsilon_0R^3E_0$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Multipoles: monopole and dipole">
+    <h2>Step 10 · Far from a charge distribution</h2>
+    <div class="idea">Expand $\dfrac{1}{|\mathbf r - \mathbf r'|} = \sum_\ell\dfrac{r'^\ell}{r^{\ell+1}}P_\ell(\cos\alpha)$, where $\alpha$ is the angle between $\mathbf r$ and $\mathbf r'$.</div>
+    <p>$\ell = 0$ gives the monopole $Q = \int\rho\,d\tau'$, with $V = kQ/r$.</p>
+    <p>$\ell = 1$ gives the dipole $\mathbf p = \int\mathbf r'\rho\,d\tau'$, with $V = k\,\mathbf p\cdot\hat r/r^2$.</p>
+    <div class="example"><span class="tagline">Worked example: The field of a dipole along $z$</span>
+      <div class="walk">
+        <div class="ln">$V = kp\cos\theta/r^2$.</div>
+        <div class="ln">$E_r = -\partial V/\partial r = 2kp\cos\theta/r^3$.</div>
+        <div class="ln">$E_\theta = -\dfrac1r\partial V/\partial\theta = kp\sin\theta/r^3$.</div>
+        <div class="ln">On the axis the field is twice as large as on the equator, at the same distance.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that the dipole moment does not depend on the choice of origin when the total charge is zero.
+      <div class="walk">
+        <div class="ln">Shift the origin by $\mathbf a$: $\mathbf p' = \int(\mathbf r' - \mathbf a)\rho\,d\tau' = \mathbf p - \mathbf aQ$.</div>
+        <div class="ln">With $Q = 0$ this gives $\mathbf p' = \mathbf p$.</div>
+      </div>
+    </div>
+    <div class="remember">Monopole: $V \propto 1/r$, $E \propto 1/r^2$. Dipole: $V \propto 1/r^2$, $E \propto 1/r^3$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Multipoles: quadrupole">
+    <h2>Step 11 · The quadrupole term</h2>
+    <div class="idea">$\ell = 2$ gives $V = \dfrac{k}{2r^3}\sum Q_{ij}\hat r_i\hat r_j$, with $Q_{ij} = \int(3x_i'x_j' - r'^2\delta_{ij})\rho\,d\tau'$.</div>
+    <p>The tensor is symmetric and traceless, so it has 5 independent components.</p>
+    <div class="example"><span class="tagline">Worked example: Charges $+q$ at $z = \pm d$ and $-2q$ at the origin</span>
+      <div class="walk">
+        <div class="ln">$Q = q + q - 2q = 0$, and $\mathbf p = qd - qd = 0$.</div>
+        <div class="ln">Each $+q$ gives $\dfrac{kq}{r}\left[1 \pm \dfrac dr P_1 + \dfrac{d^2}{r^2}P_2\right]$.</div>
+        <div class="ln">Add them and subtract $2kq/r$: $V = \dfrac{2kqd^2}{r^3}P_2 = \dfrac{kqd^2(3\cos^2\theta - 1)}{r^3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Four charges $+q, -q, +q, -q$ sit in order at the corners of a square. Which is the first multipole that does not vanish?
+      <div class="walk">
+        <div class="ln">The total charge is $0$.</div>
+        <div class="ln">The dipole moment is $0$, because opposite corners carry equal charges placed symmetrically.</div>
+        <div class="ln">The first non-zero term is the quadrupole, so $V \propto 1/r^3$ in a general direction.</div>
+      </div>
+    </div>
+    <div class="remember">The quadrupole term, with $V \propto 1/r^3$ (or faster if it vanishes too).</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Three favourites: an image force balancing gravity, the order of the leading multipole, and finding $\rho$ from a given potential.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q33</span>
+      A point charge $q$ of mass $m$ is held at a distance $d$ below a grounded infinite conducting sheet lying in the $xy$ plane. For what value of $d$ does the charge remain stationary?<br>(A) $\dfrac{q}{4\sqrt{\pi\varepsilon_0mg}}$ &nbsp; (B) $\dfrac{q}{\sqrt{\pi\varepsilon_0mg}}$ &nbsp; (C) no finite $d$ &nbsp; (D) $\dfrac{\sqrt{mg\pi\varepsilon_0}}{q}$
+      <div class="walk">
+        <div class="ln">The image force pulls the charge up towards the sheet: $F = \dfrac{q^2}{4\pi\varepsilon_0(2d)^2} = \dfrac{q^2}{16\pi\varepsilon_0d^2}$.</div>
+        <div class="ln">Balance: $\dfrac{q^2}{16\pi\varepsilon_0d^2} = mg$.</div>
+        <div class="ln">$d = \dfrac{q}{4\sqrt{\pi\varepsilon_0mg}}$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q43</span>
+      The electrostatic potential in spherical polar coordinates is $\phi(r) = \phi_0e^{-r/r_0}$, where $\phi_0$ and $r_0$ are constants. Find the charge density at $r = r_0$.
+      <div class="walk">
+        <div class="ln">$\nabla^2\phi = \dfrac1{r^2}\dfrac{d}{dr}\left(r^2\dfrac{d\phi}{dr}\right) = \phi_0e^{-r/r_0}\left(\dfrac1{r_0^2} - \dfrac{2}{rr_0}\right)$.</div>
+        <div class="ln">At $r = r_0$: $\nabla^2\phi = -\dfrac{\phi_0}{er_0^2}$.</div>
+        <div class="ln">$\rho = -\varepsilon_0\nabla^2\phi = \dfrac{\varepsilon_0\phi_0}{er_0^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q32 (read with care)</span>
+      Charges $+q$ (top left), $-q$ (top right), $-q$ (bottom left) and $+q$ (bottom right) are fixed at the corners of a square of side $a$. How does the potential behave at a point P at distance $R \gg a$ from the centre, on the horizontal line through the centre?
+      <p class="hint">Compare the distances from P to the two left-hand charges.</p>
+      <div class="walk">
+        <div class="ln">The intended answer is $V \propto 1/R^3$, since $Q = 0$ and $\mathbf p = 0$.</div>
+        <div class="ln">But P lies on a symmetry line. The top and bottom charges on each side are equidistant from P and have opposite signs.</div>
+        <div class="ln">So at this P the potential is <b>exactly zero</b> at every $R$. The $1/R^3$ law holds in a general direction.</div>
+      </div>
+    </div>
+    <div class="remember">Yes: always check the symmetry of the field point before quoting a power law.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the force on a charge of $2\ \mu$C placed $10$ cm from a grounded conducting plane. (Take $k = 9\times10^9$ SI units.)
+      <div class="walk">
+        <div class="ln">$F = \dfrac{kq^2}{4d^2} = \dfrac{9\times10^9\times4\times10^{-12}}{4\times0.01} = 0.9$ N.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A dipole $\mathbf p$ points away from a grounded conducting plane, at distance $d$ from it, with $\mathbf p$ normal to the plane. In which direction does the image dipole point?
+      <div class="walk">
+        <div class="ln">Reflect both charges and reverse their signs.</div>
+        <div class="ln">The image dipole points in the <b>same</b> direction as $\mathbf p$, so the dipole is attracted to the plane.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the total force pulling apart the two halves of the conducting sphere in the uniform field $E_0$, using $\sigma = 3\varepsilon_0E_0\cos\theta$.
+      <p class="hint">The outward force per unit area on a conductor is $\sigma^2/2\varepsilon_0$; take its $z$ component.</p>
+      <div class="walk">
+        <div class="ln">Pressure $= \tfrac92\varepsilon_0E_0^2\cos^2\theta$.</div>
+        <div class="ln">$F_z = \int_0^{\pi/2}\tfrac92\varepsilon_0E_0^2\cos^3\theta\,2\pi R^2\sin\theta\,d\theta$.</div>
+        <div class="ln">The integral of $\cos^3\theta\sin\theta$ is $\tfrac14$, so $F_z = \tfrac94\pi\varepsilon_0R^2E_0^2$.</div>
       </div>
     </div>
   </section>
 
-  <section class="step" data-title="Separation of variables">
-    <h2>Step 3 · Separation of variables in spherical coordinates</h2>
-    <div class="idea">For azimuthal symmetry, $\nabla^2 V = 0$ has general solution:
-    $$V(r, \theta) = \sum_{\ell=0}^\infty \left(A_\ell r^\ell + \frac{B_\ell}{r^{\ell+1}}\right) P_\ell(\cos\theta).$$
-    • Inside a sphere ($r=0$ included): $B_\ell = 0$.<br>• Outside a sphere ($r\to\infty$): $A_\ell = 0$ (unless there is a uniform external field $\mathbf{E}_0 = E_0\hat{z}$, which gives $A_1 = -E_0$).</div>
-  </section>
-
-  <section class="step" data-title="Multipole expansion">
-    <h2>Step 4 · Multipole expansion</h2>
-    <div class="idea">Far from a localised charge distribution ($r \gg r'$):
-    $$V(\mathbf{r}) = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r} + \frac{\mathbf{p}\cdot\hat{r}}{r^2} + \frac{1}{2r^3}\sum_{i,j} Q_{ij}\hat{r}_i\hat{r}_j + \dots\right]$$
-    • <b>Monopole</b> $Q = \int \rho\,d^3r'$ ($V \propto 1/r$, $E \propto 1/r^2$).<br>• <b>Dipole</b> $\mathbf{p} = \int \mathbf{r}'\rho\,d^3r'$ ($V \propto 1/r^2$, $E \propto 1/r^3$).<br>• Here $Q_{ij} = \displaystyle\int (3x_i' x_j' - r'^2\delta_{ij})\,\rho\,d^3r'$.<br>• <b>Quadrupole</b> ($V \propto 1/r^3$, $E \propto 1/r^4$).</div>
-    <div class="remember">If $Q = 0$ and $\mathbf{p} = 0$, the leading far-field potential falls off as $1/r^3$ (quadrupole), or faster if the quadrupole moment also vanishes.</div>
-  </section>
-
-  <section class="step" data-title="Textbook Part C problems">
-    <h2>Step 5 · Textbook Part C problem (Griffiths EM §3.3, p. 143)</h2>
-    <div class="example"><span class="tagline">Worked Part C: Uncharged conducting sphere of radius $R$ in uniform field $\mathbf{E}_0 = E_0\hat{z}$</span>
-      <div class="walk">
-        <div class="ln">Outside the sphere, $\nabla^2 V = 0$ with $V \to -E_0 r\cos\theta$ as $r \to \infty$ and $V(R, \theta) = 0$.</div>
-        <div class="ln">Write $V(r,\theta) = \sum_{\ell=0}^\infty (A_\ell r^\ell + B_\ell/r^{\ell+1})P_\ell(\cos\theta)$.</div>
-        <div class="ln">Boundary at $\infty$: $A_1 = -E_0$ and all other $A_\ell = 0$.</div>
-        <div class="ln">Boundary at $r = R$: $(-E_0 R + B_1/R^2)\cos\theta = 0 \implies B_1 = E_0 R^3$ (and all other $B_\ell = 0$).</div>
-        <div class="ln">Result: $V(r,\theta) = -E_0\left(r - \dfrac{R^3}{r^2}\right)\cos\theta$, and induced surface charge $\sigma = -\varepsilon_0 \left.\dfrac{\partial V}{\partial r}\right|_{R} = 3\varepsilon_0 E_0\cos\theta$.</div>
-      </div>
-    </div>
-  </section>
-
+  <!-- STEP 14 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 6 · Explain it back</h2>
-    <ol>
-      <li>Where is the image charge located for a point charge outside a grounded sphere?</li>
-      <li>What is the far-field $r$-dependence of $V$ and $E$ for a pure electric dipole?</li>
-    </ol>
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why may an image charge never be placed inside the region where you want the potential?<br>(2) Why is the energy of a charge near a grounded plane half that of the two-charge system?
       <div class="walk">
-        <div class="ln">1. At $d' = R^2/d$ from the centre, with $q' = -(R/d)q$.</div>
-        <div class="ln">2. $V \propto 1/r^2$ and $E \propto 1/r^3$.</div>
+        <div class="ln">(1) It would change $\rho$ in that region, so Poisson's equation would no longer be the original one.</div>
+        <div class="ln">(2) The field fills only half of space, and no work is needed to move the image.</div>
       </div>
     </div>
   </section>

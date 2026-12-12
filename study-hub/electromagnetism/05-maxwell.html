@@ -32,31 +32,228 @@
   <p class="meta">Module 3 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Faraday's law">
-    <h2>Step 1 · Faraday's law of induction</h2>
-    <div class="idea">A changing magnetic flux $\Phi = \int \mathbf{B}\cdot d\mathbf{a}$ induces an EMF:
-    $$\mathcal{E} = -\frac{d\Phi}{dt} \iff \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}.$$
-    <b>Lenz's law:</b> the induced current opposes the change in flux.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Fields that change</h2>
+    <p>Faraday found that a changing magnetic field drives a current. Maxwell saw that the reverse must also hold.</p>
+    <div class="idea">Once both are included, the equations predict waves that travel at the speed of light.</div>
   </section>
 
-  <section class="step" data-title="Maxwell's equations">
-    <h2>Step 2 · Displacement current &amp; Maxwell's equations</h2>
-    <div class="idea">Maxwell added the <b>displacement current</b> $\mathbf{J}_d = \varepsilon_0 \dfrac{\partial\mathbf{E}}{\partial t}$ to Ampère's law so that $\nabla\cdot(\nabla\times\mathbf{B}) = 0$ is consistent with charge conservation ($\nabla\cdot\mathbf{J} + \partial\rho/\partial t = 0$).<br><br>
-    <b>Maxwell's equations (vacuum):</b><br>
-    1. $\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$<br>
-    2. $\nabla\cdot\mathbf{B} = 0$<br>
-    3. $\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t$<br>
-    4. $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial\mathbf{E}/\partial t$.</div>
-  </section>
-
-  <section class="step" data-title="Poynting vector & energy">
-    <h2>Step 3 · Energy density &amp; the Poynting vector</h2>
-    <div class="idea">• <b>Energy density:</b> $u = \frac{1}{2}\left(\varepsilon_0 E^2 + \frac{B^2}{\mu_0}\right)$.<br>• <b>Poynting vector</b> (energy flux, $\text{W/m}^2$): $\mathbf{S} = \dfrac{1}{\mu_0}(\mathbf{E}\times\mathbf{B})$.<br>• <b>Poynting's theorem:</b> $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      A cylindrical resistor of radius $a$, length $L$, and resistance $R$ carries a steady current $I$. Find $\mathbf{S}$ at its surface.
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Define magnetic flux.<br>(2) State Faraday's law for the emf in a circuit.<br>(3) Write the energy stored in a capacitor and in an inductor.<br>(4) Write the continuity equation.
       <div class="walk">
-        <div class="ln">$E = V/L = IR/L$ (along the wire), $B = \mu_0 I / (2\pi a)$ (azimuthal).</div>
-        <div class="ln">$S = EB/\mu_0 = \dfrac{I^2 R}{2\pi a L}$ pointing <b>radially inward</b>; integrating over the surface area $2\pi a L$ gives $I^2 R$!</div>
+        <div class="ln">(1) $\Phi = \int\mathbf B\cdot d\mathbf a$.</div>
+        <div class="ln">(2) $\mathcal E = -d\Phi/dt$.</div>
+        <div class="ln">(3) $\tfrac12CV^2$ and $\tfrac12LI^2$.</div>
+        <div class="ln">(4) $\partial\rho/\partial t + \nabla\cdot\mathbf J = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Motional emf">
+    <h2>Step 3 · Faraday's law and motional emf</h2>
+    <div class="idea">The emf is $\mathcal E = -d\Phi/dt$, whether the field changes or the circuit moves. Lenz's law gives the sign: the current opposes the change.</div>
+    <div class="example"><span class="tagline">Worked example: A rod of length $L$ rotates about one end with angular speed $\omega$ in a perpendicular field $B$</span>
+      <div class="walk">
+        <div class="ln">An element at radius $r$ moves at speed $\omega r$.</div>
+        <div class="ln">$d\mathcal E = B\omega r\,dr$.</div>
+        <div class="ln">$\mathcal E = \int_0^LB\omega r\,dr = \tfrac12B\omega L^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A square loop of side $a$ and resistance $R$ is pulled at speed $v$ out of a uniform field $B$ perpendicular to it. Find the force needed.
+      <div class="walk">
+        <div class="ln">The emf is $Bav$, and the current is $Bav/R$.</div>
+        <div class="ln">The force on the side still in the field is $IaB$.</div>
+        <div class="ln">$F = B^2a^2v/R$. The power $Fv$ equals $I^2R$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathcal E = -d\Phi/dt$; a rod rotating about one end gives $\tfrac12B\omega L^2$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Induced electric field">
+    <h2>Step 4 · The induced electric field</h2>
+    <div class="idea">$\nabla\times\mathbf E = -\partial\mathbf B/\partial t$. The induced field forms closed loops, so it has no potential.</div>
+    <div class="example"><span class="tagline">Worked example: A long solenoid of radius $R$ whose field changes at rate $\dot B$</span>
+      <div class="walk">
+        <div class="ln">Inside: $E\,2\pi s = \pi s^2\dot B$, so $E = s\dot B/2$.</div>
+        <div class="ln">Outside: $E\,2\pi s = \pi R^2\dot B$, so $E = R^2\dot B/2s$.</div>
+        <div class="ln">The direction opposes the change in flux.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge $q$ sits on a ring of radius $b \gt R$ round that solenoid. The field is switched off from $B_0$. Find the angular momentum the ring gains.
+      <p class="hint">Integrate the torque $qEb$ over time.</p>
+      <div class="walk">
+        <div class="ln">$\tau = qEb = qR^2\dot B/2$.</div>
+        <div class="ln">$L = \int\tau\,dt = qR^2B_0/2$, independent of $b$ and of how fast the field dies.</div>
+      </div>
+    </div>
+    <div class="remember">Inside $s\dot B/2$; outside $R^2\dot B/2s$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Inductance">
+    <h2>Step 5 · Inductance and magnetic energy</h2>
+    <div class="idea">$\Phi = LI$ defines the self-inductance. The stored energy is $\tfrac12LI^2$, with density $B^2/2\mu_0$.</div>
+    <div class="example"><span class="tagline">Worked example: The inductance of a solenoid of length $l$, area $A$ and $n$ turns per unit length</span>
+      <div class="walk">
+        <div class="ln">$B = \mu_0nI$.</div>
+        <div class="ln">The flux linkage is $(nl)(BA) = \mu_0n^2AlI$.</div>
+        <div class="ln">$L = \mu_0n^2Al$.</div>
+        <div class="ln">Check the energy: $\tfrac12LI^2 = \dfrac{B^2}{2\mu_0}Al$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the inductance per unit length of a coaxial cable with inner radius $a$ and outer radius $b$, with surface currents.
+      <div class="walk">
+        <div class="ln">$B = \mu_0I/2\pi s$ between the conductors.</div>
+        <div class="ln">The flux per unit length is $\int_a^bB\,ds = \dfrac{\mu_0I}{2\pi}\ln\dfrac ba$.</div>
+        <div class="ln">$L' = \dfrac{\mu_0}{2\pi}\ln\dfrac ba$.</div>
+      </div>
+    </div>
+    <div class="remember">$L = \mu_0n^2Al$ and $u_B = B^2/2\mu_0$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Displacement current">
+    <h2>Step 6 · Maxwell's correction</h2>
+    <div class="idea">Ampère's law $\nabla\times\mathbf B = \mu_0\mathbf J$ forces $\nabla\cdot\mathbf J = 0$. To allow charge to pile up, add $\mathbf J_d = \varepsilon_0\partial\mathbf E/\partial t$.</div>
+    <div class="example"><span class="tagline">Worked example: Charging a capacitor with circular plates of radius $R$ with current $I$</span>
+      <div class="walk">
+        <div class="ln">$E = Q/\varepsilon_0\pi R^2$, so $\varepsilon_0\,\partial E/\partial t = I/\pi R^2$.</div>
+        <div class="ln">Inside the gap: $B\,2\pi s = \mu_0\dfrac{I}{\pi R^2}\pi s^2$.</div>
+        <div class="ln">$B = \mu_0Is/2\pi R^2$, the same as inside a thick wire.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the total displacement current in the gap, and compare it with $I$.
+      <div class="walk">
+        <div class="ln">$I_d = \varepsilon_0\dfrac{\partial E}{\partial t}\pi R^2 = I$.</div>
+        <div class="ln">The current is continuous around the circuit.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf J_d = \varepsilon_0\,\partial\mathbf E/\partial t$, which makes Ampère's law consistent with charge conservation.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Maxwell's equations">
+    <h2>Step 7 · The four equations</h2>
+    <div class="idea">$\nabla\cdot\mathbf E = \rho/\varepsilon_0$<br>$\nabla\cdot\mathbf B = 0$<br>$\nabla\times\mathbf E = -\partial\mathbf B/\partial t$<br>$\nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\,\partial\mathbf E/\partial t$</div>
+    <p>In matter: $\nabla\cdot\mathbf D = \rho_f$ and $\nabla\times\mathbf H = \mathbf J_f + \partial\mathbf D/\partial t$; the other two are unchanged.</p>
+    <div class="example"><span class="tagline">Worked example: Charge conservation follows from them</span>
+      <div class="walk">
+        <div class="ln">Take the divergence of the fourth equation: $0 = \mu_0\nabla\cdot\mathbf J + \mu_0\varepsilon_0\,\partial(\nabla\cdot\mathbf E)/\partial t$.</div>
+        <div class="ln">Insert the first: $\nabla\cdot\mathbf J + \partial\rho/\partial t = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If magnetic charge density $\rho_m$ and current $\mathbf J_m$ existed, which two equations would change?
+      <div class="walk">
+        <div class="ln">$\nabla\cdot\mathbf B = \mu_0\rho_m$.</div>
+        <div class="ln">$\nabla\times\mathbf E = -\mu_0\mathbf J_m - \partial\mathbf B/\partial t$.</div>
+      </div>
+    </div>
+    <div class="remember">$\nabla\cdot\mathbf D = \rho_f$ and $\nabla\times\mathbf H = \mathbf J_f + \partial\mathbf D/\partial t$, with $\nabla\cdot\mathbf B = 0$ and Faraday's law unchanged.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Poynting's theorem">
+    <h2>Step 8 · Energy flow</h2>
+    <div class="idea">Energy density $u = \tfrac12(\varepsilon_0E^2 + B^2/\mu_0)$ flows with the Poynting vector $\mathbf S = \mathbf E\times\mathbf B/\mu_0$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive $\partial u/\partial t + \nabla\cdot\mathbf S = -\mathbf J\cdot\mathbf E$</span>
+      <div class="walk">
+        <div class="ln">$\nabla\cdot(\mathbf E\times\mathbf B) = \mathbf B\cdot(\nabla\times\mathbf E) - \mathbf E\cdot(\nabla\times\mathbf B)$.</div>
+        <div class="ln">Insert Maxwell: $= -\mathbf B\cdot\partial_t\mathbf B - \mu_0\mathbf E\cdot\mathbf J - \mu_0\varepsilon_0\mathbf E\cdot\partial_t\mathbf E$.</div>
+        <div class="ln">Divide by $\mu_0$: $\nabla\cdot\mathbf S = -\partial u/\partial t - \mathbf J\cdot\mathbf E$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A cylindrical resistor of radius $a$, length $L$ and resistance $R$ carries a steady current $I$. Find $\mathbf S$ at its surface and the total power entering it.
+      <div class="walk">
+        <div class="ln">$E = IR/L$ along the wire, and $B = \mu_0I/2\pi a$ around it.</div>
+        <div class="ln">$S = EB/\mu_0 = I^2R/2\pi aL$, pointing radially inward.</div>
+        <div class="ln">Times the area $2\pi aL$, this is $I^2R$. The energy enters from the sides.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf S = \mathbf E\times\mathbf B/\mu_0$ and $\partial u/\partial t + \nabla\cdot\mathbf S = -\mathbf J\cdot\mathbf E$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Momentum">
+    <h2>Step 9 · Momentum and stress</h2>
+    <div class="idea">Fields carry momentum density $\mathbf g = \mathbf S/c^2$. The force on a surface follows from the Maxwell stress tensor.</div>
+    <p>$T_{ij} = \varepsilon_0(E_iE_j - \tfrac12\delta_{ij}E^2) + \dfrac1{\mu_0}(B_iB_j - \tfrac12\delta_{ij}B^2)$.</p>
+    <div class="example"><span class="tagline">Worked example: The force per unit area on a capacitor plate</span>
+      <div class="walk">
+        <div class="ln">Between the plates $E = \sigma/\varepsilon_0$, normal to them.</div>
+        <div class="ln">$T_{zz} = \varepsilon_0(E^2 - \tfrac12E^2) = \tfrac12\varepsilon_0E^2$.</div>
+        <div class="ln">The pull per unit area is $\sigma^2/2\varepsilon_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Sunlight of intensity $1400$ W/m² is absorbed by a black sheet. Find the pressure. (Take $c = 3\times10^8$ m/s.)
+      <div class="walk">
+        <div class="ln">$P = I/c = 1400/(3\times10^8) = 4.7\times10^{-6}$ Pa.</div>
+      </div>
+    </div>
+    <div class="remember">Momentum density $\mathbf S/c^2$; an absorbed wave exerts pressure $I/c$, a reflected one $2I/c$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · How the exam asks about this</h2>
+    <div class="idea">A common question combines the fields of a line of charge and a current to get $\mathbf S$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part B, Q33</span>
+      A current $I$ is carried by a narrow beam of protons moving in vacuum with constant velocity $\mathbf u$. Find the direction and magnitude of the Poynting vector at a distance $r$ from the axis, much larger than the beam width.<br>(A) $\perp\mathbf u$, $I^2/4\pi^2\varepsilon_0ur^2$ &nbsp; (B) $\parallel -\mathbf u$, $I^2/4\pi^2\varepsilon_0ur^4$<br>(C) $\parallel\mathbf u$, $I^2/4\pi^2\varepsilon_0ur^2$ &nbsp; (D) $\parallel\mathbf u$, $I^2/4\pi^2\varepsilon_0ur^4$
+      <div class="walk">
+        <div class="ln">The line charge density is $\lambda = I/u$, so $E = \dfrac{I}{2\pi\varepsilon_0ur}$, radially outward.</div>
+        <div class="ln">The current gives $B = \mu_0I/2\pi r$, around the beam.</div>
+        <div class="ln">$S = EB/\mu_0 = \dfrac{I^2}{4\pi^2\varepsilon_0ur^2}$, along $\mathbf u$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$E = I/2\pi\varepsilon_0ur$, $B = \mu_0I/2\pi r$, and $\mathbf S$ points along the motion.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the emf induced when the flux through a 50-turn coil changes from $4$ mWb to $1$ mWb in $0.01$ s.
+      <div class="walk">
+        <div class="ln">$\mathcal E = N\,\Delta\Phi/\Delta t = 50\times3\times10^{-3}/0.01 = 15$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A metal rod of mass $m$ slides on frictionless rails a distance $L$ apart, closed by a resistor $R$, in a perpendicular field $B$. It is given speed $v_0$. Find how far it travels.
+      <div class="walk">
+        <div class="ln">$m\,dv/dt = -B^2L^2v/R$.</div>
+        <div class="ln">$m\,dv = -(B^2L^2/R)\,dx$, so the distance is $mRv_0/B^2L^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the energy flowing into the charging capacitor above equals the rate of increase of the field energy.
+      <div class="walk">
+        <div class="ln">At the edge $s = R$: $E = Q/\varepsilon_0\pi R^2$ and $B = \mu_0I/2\pi R$, with $\mathbf S$ radially inward.</div>
+        <div class="ln">Power in $= \dfrac{EB}{\mu_0}2\pi Rd = \dfrac{QId}{\varepsilon_0\pi R^2} = \dfrac{d}{dt}\left(\dfrac{Q^2}{2C}\right)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why was Ampère's law incomplete?<br>(2) Where does the energy of a resistor come from, according to Poynting?
+      <div class="walk">
+        <div class="ln">(1) It made $\nabla\cdot\mathbf J = 0$ always, which contradicts charge conservation when charge accumulates.</div>
+        <div class="ln">(2) From the fields outside the wire, flowing in through its surface.</div>
       </div>
     </div>
   </section>
