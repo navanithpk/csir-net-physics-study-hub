@@ -507,5 +507,137 @@ window.LIBRARY = {
       11: [{ book: "kittel", where: "Ch 10: Occurrence of superconductivity; high-temperature superconductors", pages: [260, 261] },
            { book: "kittel", where: "Ch 10: High-temperature superconductors", pages: [293, 294] }],
     },
+    "math-10": {
+      2:  [{ book: "boas", where: "Ch 10: Tensor analysis (index notation, Kronecker delta)", pages: [498, 512] }],
+      3:  [{ book: "boas", where: "Ch 10: Covariant and contravariant tensors", pages: [513, 525] }],
+    },
+    "math-11": {
+      2:  [{ book: "boas", where: "Ch 15: Probability & Bayes' theorem", pages: [722, 735] }],
+      3:  [{ book: "boas", where: "Ch 15: Mean, variance & standard deviation", pages: [736, 745] }],
+      4:  [{ book: "boas", where: "Ch 15: Binomial, Poisson & Normal distributions", pages: [746, 762] }],
+    },
+    "math-12": {
+      2:  [{ book: "boas", where: "§1.15–1.16 Numerical root finding", pages: [40, 45] }],
+    },
+    "mech-05": {
+      1:  [{ book: "taylor", where: "Ch 11: Coupled oscillators & normal modes", pages: [417, 445] },
+           { book: "goldstein", where: "Ch 6: Oscillations", pages: [238, 255] }],
+    },
+    "mech-06": {
+      1:  [{ book: "taylor", where: "Ch 10: Rotational motion of rigid bodies", pages: [367, 405] },
+           { book: "goldstein", where: "Ch 5: Rigid body equations of motion", pages: [184, 210] }],
+      2:  [{ book: "taylor", where: "Ch 9: Mechanics in noninertial frames", pages: [327, 355] }],
+    },
+    "mech-07": {
+      1:  [{ book: "taylor", where: "Ch 15: Special relativity (Lorentz transformations)", pages: [611, 640] }],
+      2:  [{ book: "taylor", where: "Ch 15: Relativistic energy & momentum", pages: [641, 665] }],
+    },
+    "em-02": {
+      1:  [{ book: "griffithsEM", where: "Ch 3: Laplace's equation & uniqueness", pages: [113, 125] }],
+      2:  [{ book: "griffithsEM", where: "§3.2 The method of images", pages: [125, 134] }],
+      3:  [{ book: "griffithsEM", where: "§3.3 Separation of variables (spherical)", pages: [135, 150] }],
+      4:  [{ book: "griffithsEM", where: "§3.4 Multipole expansion", pages: [151, 162] }],
+    },
+    "em-03": {
+      1:  [{ book: "griffithsEM", where: "Ch 5: Magnetostatics (Biot–Savart & Ampère)", pages: [210, 238] }],
+      2:  [{ book: "griffithsEM", where: "§5.4 Magnetic vector potential", pages: [239, 252] }],
+    },
+    "em-04": {
+      1:  [{ book: "griffithsEM", where: "Ch 4: Electric fields in matter (P & D)", pages: [167, 195] }],
+      2:  [{ book: "griffithsEM", where: "Ch 6: Magnetic fields in matter (M & H)", pages: [263, 288] }],
+    },
+    "em-05": {
+      1:  [{ book: "griffithsEM", where: "Ch 7: Electrodynamics (Faraday & Maxwell)", pages: [296, 338] }],
+      3:  [{ book: "griffithsEM", where: "§8.1 Poynting's theorem", pages: [356, 365] }],
+    },
+    "em-06": {
+      1:  [{ book: "griffithsEM", where: "Ch 9: Electromagnetic waves in vacuum & media", pages: [382, 412] }],
+      3:  [{ book: "griffithsEM", where: "§9.4 Absorption and dispersion (skin depth)", pages: [412, 425] }],
+    },
+    "em-07": {
+      1:  [{ book: "griffithsEM", where: "§9.5 Guided waves (rectangular waveguides)", pages: [425, 435] }],
+    },
+    "em-08": {
+      1:  [{ book: "griffithsEM", where: "Ch 10: Potentials and fields (gauges)", pages: [436, 455] }],
+      2:  [{ book: "griffithsEM", where: "Ch 11: Radiation (dipole & Larmor)", pages: [466, 495] }],
+    },
+    "em-09": {
+      1:  [{ book: "griffithsEM", where: "Ch 12: Electrodynamics and relativity", pages: [525, 565] }],
+    },
+    "qm-07": {
+      1:  [{ book: "griffithsQM1e", where: "§4.1–4.2 The hydrogen atom", pages: [131, 155] },
+           { book: "zettili", where: "Ch 6: Three-dimensional problems & hydrogen", pages: [330, 368] }],
+    },
+    "qm-08": {
+      1:  [{ book: "griffithsQM1e", where: "Ch 6: Time-independent perturbation theory", pages: [221, 248] }],
+      4:  [{ book: "griffithsQM1e", where: "Ch 7: The variational principle", pages: [257, 270] }],
+    },
+    "qm-09": {
+      1:  [{ book: "griffithsQM1e", where: "Ch 9: Time-dependent perturbation theory", pages: [298, 320] }],
+      3:  [{ book: "griffithsQM1e", where: "Ch 8: The WKB approximation", pages: [274, 295] }],
+    },
+    "qm-10": {
+      1:  [{ book: "griffithsQM1e", where: "Ch 11: Scattering (Born & partial waves)", pages: [353, 380] }],
+      4:  [{ book: "griffithsQM1e", where: "Ch 5: Identical particles", pages: [179, 200] }],
+    },
+    "th-03": {
+      1:  [{ book: "schroeder", where: "Ch 2: The second law & microstates", pages: [49, 84] }],
+    },
+    "th-04": {
+      1:  [{ book: "schroeder", where: "Ch 6: Boltzmann statistics & partition function", pages: [220, 256] }],
+    },
+    "th-05": {
+      1:  [{ book: "schroeder", where: "Ch 7: Quantum statistics (MB, BE, FD)", pages: [257, 278] },
+           { book: "pathria", where: "Ch 4: Grand canonical ensemble", pages: [91, 112] }],
+    },
+    "th-06": {
+      1:  [{ book: "schroeder", where: "§7.3–7.6 Fermi gas, blackbody & BEC", pages: [279, 326] }],
+    },
+    "th-07": {
+      1:  [{ book: "schroeder", where: "Ch 5 & Ch 8: Phase transformations & Ising", pages: [166, 185] },
+           { book: "pathria", where: "Ch 12: Phase transitions & Ising model", pages: [407, 435] }],
+    },
+    "th-08": {
+      1:  [{ book: "schroeder", where: "§1.7 Transport processes & diffusion", pages: [37, 47] }],
+    },
+    "elec-01": {
+      1:  [{ book: "boylestad", where: "Ch 1–2: Semiconductor diodes & Zener", pages: [1, 85] }],
+      2:  [{ book: "boylestad", where: "Ch 3–4: Bipolar junction transistors (BJTs)", pages: [131, 195] }],
+    },
+    "elec-02": {
+      1:  [{ book: "boylestad", where: "Ch 10: Operational amplifiers", pages: [600, 645] }],
+    },
+    "amo-01": {
+      1:  [{ book: "griffithsQM1e", where: "§6.3 Fine structure of hydrogen", pages: [235, 248] }],
+    },
+    "amo-02": {
+      1:  [{ book: "griffithsQM1e", where: "§6.4 The Zeeman effect", pages: [248, 254] }],
+    },
+    "amo-04": {
+      1:  [{ book: "banwell", where: "Ch 2: Microwave spectroscopy (rotational)", pages: [31, 54] }],
+      2:  [{ book: "banwell", where: "Ch 3: Infrared spectroscopy (vibrational)", pages: [55, 88] }],
+    },
+    "amo-05": {
+      1:  [{ book: "banwell", where: "Ch 6: Electronic spectroscopy (Franck–Condon)", pages: [162, 182] }],
+      2:  [{ book: "banwell", where: "Ch 4: Raman spectroscopy", pages: [100, 128] }],
+    },
+    "np-03": {
+      1:  [{ book: "krane", where: "Ch 5: Nuclear models (shell & collective)", pages: [116, 155] }],
+    },
+    "np-04": {
+      1:  [{ book: "krane", where: "Ch 6: Radioactive decay", pages: [160, 188] }],
+    },
+    "np-05": {
+      1:  [{ book: "krane", where: "Ch 8–10: Alpha, beta & gamma decay", pages: [246, 345] }],
+    },
+    "np-06": {
+      1:  [{ book: "krane", where: "Ch 11, 13–14: Nuclear reactions, fission & fusion", pages: [378, 410] }],
+    },
+    "np-07": {
+      1:  [{ book: "griffithsPP", where: "Ch 1 & Ch 4: Particles & conservation laws", pages: [1, 45] }],
+    },
+    "np-08": {
+      1:  [{ book: "griffithsPP", where: "Ch 5: Bound states & the quark model", pages: [155, 190] }],
+    },
   },
 };
