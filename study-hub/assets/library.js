@@ -627,18 +627,36 @@ window.LIBRARY = {
       11: [{ book: "boylestad", where: "§10.6–10.9 Op-amp specifications", pages: [628, 642] }],
     },
     "amo-01": {
-      1:  [{ book: "griffithsQM1e", where: "§6.3 Fine structure of hydrogen", pages: [235, 244] }],
+      3: [{ book: "banwell", where: "§5.1.3 Orbital energies and the hydrogen spectrum", pages: [130, 133] }],
+      4: [{ book: "banwell", where: "§5.2 Electronic angular momentum", pages: [133, 139] }],
+      5: [{ book: "griffithsQM1e", where: "§6.3 Fine structure of hydrogen", pages: [235, 244] }],
+      9: [{ book: "banwell", where: "§5.3.2 Lithium and hydrogen-like species", pages: [140, 142] },
+           { book: "banwell", where: "§5.4.5 Helium and the alkaline earths", pages: [146, 149] }],
     },
     "amo-02": {
-      1:  [{ book: "griffithsQM1e", where: "§6.4 The Zeeman effect", pages: [244, 250] }],
+      4: [{ book: "griffithsQM1e", where: "§6.4 The Zeeman effect", pages: [244, 250] }],
+      5: [{ book: "banwell", where: "§5.6 The Zeeman effect", pages: [156, 159] }],
+    },
+    "amo-03": {
+      3: [{ book: "banwell", where: "§5.4 Angular momentum of many-electron atoms", pages: [142, 152] }],
+    },
+    "amo-06": {
+      3: [{ book: "banwell", where: "§1.10 Stimulated emission and lasers", pages: [26, 29] }],
     },
     "amo-04": {
-      1:  [{ book: "banwell", where: "Ch 2: Microwave spectroscopy (rotational)", pages: [31, 54] }],
-      2:  [{ book: "banwell", where: "Ch 3: Infrared spectroscopy (vibrational)", pages: [55, 88] }],
+      3: [{ book: "banwell", where: "§6.1.1 The Born–Oppenheimer approximation", pages: [162, 163] }],
+      4: [{ book: "banwell", where: "§2.1–2.3 Rotational spectra of diatomics", pages: [31, 40] }],
+      6: [{ book: "banwell", where: "§2.3.3–2.3.5 Isotopes and the non-rigid rotator", pages: [40, 47] }],
+      7: [{ book: "banwell", where: "§3.1 The vibrating diatomic molecule", pages: [55, 63] }],
+      9: [{ book: "banwell", where: "§3.2–3.3 The diatomic vibrating rotator and CO", pages: [63, 69] }],
+      10: [{ book: "banwell", where: "§3.5 Vibrations of polyatomic molecules", pages: [71, 75] }],
     },
     "amo-05": {
-      1:  [{ book: "banwell", where: "Ch 6: Electronic spectroscopy (Franck–Condon)", pages: [162, 182] }],
-      2:  [{ book: "banwell", where: "Ch 4: Raman spectroscopy", pages: [100, 128] }],
+      3: [{ book: "banwell", where: "§6.1 Electronic spectra of diatomics; Franck–Condon", pages: [162, 170] }],
+      4: [{ book: "banwell", where: "§6.3.3 Fluorescence and phosphorescence", pages: [192, 194] }],
+      5: [{ book: "banwell", where: "§4.1 Raman scattering", pages: [100, 105] }],
+      6: [{ book: "banwell", where: "§4.2 Pure rotational Raman spectra", pages: [105, 108] }],
+      8: [{ book: "banwell", where: "§4.3 Vibrational Raman spectra", pages: [108, 116] }],
     },
     "np-03": {
       1:  [{ book: "krane", where: "Ch 5: Nuclear models (shell & collective)", pages: [116, 155] }],

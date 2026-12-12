@@ -32,19 +32,198 @@
   <p class="meta">Module 7 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Term symbols & Hund's rules">
-    <h2>Step 1 · Spectroscopic term symbols $^{2S+1}L_J$</h2>
-    <div class="idea">In $LS$ (Russell–Saunders) coupling, $\mathbf{L} = \sum \mathbf{l}_i$, $\mathbf{S} = \sum \mathbf{s}_i$, and $\mathbf{J} = \mathbf{L} + \mathbf{S}$ ($|L-S| \le J \le L+S$).<br>
-    <b>Hund's rules</b> for the ground-state term of a partially filled subshell:<br>
-    1. Maximise total spin $S$ (multiplicity $2S+1$).<br>
-    2. Maximise total orbital $L$ (consistent with step 1).<br>
-    3. $J = |L - S|$ if less than half-filled; $J = L + S$ if more than half-filled.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Find the ground-state term symbol for Carbon ($1s^2 2s^2 2p^2$).
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Naming the states of an atom</h2>
+    <p>Carbon's two outer electrons can be arranged in fifteen ways, with three different energies.</p>
+    <div class="idea">The term symbol $^{2S+1}L_J$ names each group.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) What are the letters for $L = 0, 1, 2, 3$?<br>(2) State the Pauli principle.<br>(3) Add two angular momenta of $1$.
       <div class="walk">
-        <div class="ln">Two $p$-electrons ($\ell = 1$): maximise $S \implies$ both spins up, $S = 1$ ($2S+1 = 3$).</div>
-        <div class="ln">Maximise $L$ with $m_\ell = +1, 0 \implies L = 1$ ($P$).</div>
-        <div class="ln">Subshell $p^2$ is less than half-filled ($&lt; 3$), so $J = |L - S| = 0$. Ground term: $^3P_0$.</div>
+        <div class="ln">(1) S, P, D, F.</div>
+        <div class="ln">(2) No two electrons share all four quantum numbers.</div>
+        <div class="ln">(3) $0$, $1$ or $2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Term symbols & Hund's rules">
+    <h2>Step 3 · Term symbols and Hund's rules</h2>
+    <div class="idea">In LS coupling $\mathbf L = \sum\mathbf l_i$, $\mathbf S = \sum\mathbf s_i$ and $\mathbf J = \mathbf L + \mathbf S$. Hund: largest $S$, then largest $L$, then $J = |L - S|$ if less than half filled, and $L + S$ if more.</div>
+    <div class="example"><span class="tagline">Worked example: Carbon, $2p^2$</span>
+      <div class="walk">
+        <div class="ln">Both spins up: $S = 1$.</div>
+        <div class="ln">$m_\ell = 1, 0$: $L = 1$.</div>
+        <div class="ln">Less than half filled: $J = 0$. The ground term is $^3P_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ground term of oxygen, $2p^4$.
+      <div class="walk">
+        <div class="ln">$S = 1$ and $L = 1$.</div>
+        <div class="ln">More than half filled: $J = 2$. It is $^3P_2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Quick ground terms">
+    <h2>Step 4 · The box method</h2>
+    <div class="idea">Fill the $m_\ell$ boxes from the highest value, one spin up in each before pairing.</div>
+    <div class="example"><span class="tagline">Worked example: Iron, $3d^6$</span>
+      <div class="walk">
+        <div class="ln">Five spins up and one down: $S = 2$.</div>
+        <div class="ln">$L = m_\ell$ of the paired electron $= 2$.</div>
+        <div class="ln">More than half filled: $J = 4$. The term is $^5D_4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ground term of nitrogen, $2p^3$.
+      <div class="walk">
+        <div class="ln">$S = 3/2$ and $L = 0$.</div>
+        <div class="ln">$^4S_{3/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">Fill boxes singly first; $S = \sum m_s$, $L = \sum m_\ell$, then Hund's third rule.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Equivalent electrons">
+    <h2>Step 5 · Equivalent electrons</h2>
+    <div class="idea">Electrons in the same subshell cannot take every $L$–$S$ combination. For two of them, $L + S$ must be even.</div>
+    <div class="example"><span class="tagline">Worked example: The terms of $p^2$</span>
+      <div class="walk">
+        <div class="ln">$^1S$, $^3P$ and $^1D$.</div>
+        <div class="ln">The states number $1 + 9 + 5 = 15 = \binom62$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      List the terms of $d^2$.
+      <div class="walk">
+        <div class="ln">$^1S$, $^3P$, $^1D$, $^3F$, $^1G$.</div>
+      </div>
+    </div>
+    <div class="remember">Those with $L+S$ even.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Non-equivalent electrons">
+    <h2>Step 6 · Electrons in different subshells</h2>
+    <div class="idea">Every combination of $L$ and $S$ is allowed.</div>
+    <div class="example"><span class="tagline">Worked example: The configuration $2p\,3p$</span>
+      <div class="walk">
+        <div class="ln">$L = 0, 1, 2$ and $S = 0, 1$.</div>
+        <div class="ln">There are six terms: $^{1,3}S$, $^{1,3}P$, $^{1,3}D$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the terms of $1s\,2p$.
+      <div class="walk">
+        <div class="ln">$^1P_1$ and $^3P_{0,1,2}$.</div>
+      </div>
+    </div>
+    <div class="remember">All combinations of L and S occur.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Degeneracy">
+    <h2>Step 7 · Counting states</h2>
+    <div class="idea">A term has $(2S+1)(2L+1)$ states, and a level $J$ has $2J+1$.</div>
+    <div class="example"><span class="tagline">Worked example: The term $^3F$</span>
+      <div class="walk">
+        <div class="ln">$3\times7 = 21$ states.</div>
+        <div class="ln">Levels $J = 2, 3, 4$ give $5 + 7 + 9 = 21$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many microstates has $d^3$?
+      <div class="walk">
+        <div class="ln">$\binom{10}{3} = 120$.</div>
+      </div>
+    </div>
+    <div class="remember">$(2S+1)(2L+1) = \sum_J(2J+1)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="jj coupling">
+    <h2>Step 8 · jj coupling</h2>
+    <div class="idea">In heavy atoms spin–orbit coupling is strong: each electron forms $j_i$ first, and then $\mathbf J = \sum\mathbf j_i$.</div>
+    <div class="example"><span class="tagline">Worked example: Two electrons, $p$ and $s$</span>
+      <div class="walk">
+        <div class="ln">$j_1 = 1/2$ or $3/2$, and $j_2 = 1/2$.</div>
+        <div class="ln">$J = 0, 1$ and $1, 2$: four levels.</div>
+        <div class="ln">LS coupling also gives four.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does the number of levels agree in both schemes?
+      <div class="walk">
+        <div class="ln">They are two bases for the same set of states.</div>
+      </div>
+    </div>
+    <div class="remember">For heavy atoms, where spin-orbit exceeds the electrostatic interaction.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How the exam asks about this</h2>
+    <div class="idea">Expect a ground term, a forbidden term or a level count. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      Which term is not allowed for the configuration $np^2$?<br>(A) $^1S$ &nbsp; (B) $^3P$ &nbsp; (C) $^1D$ &nbsp; (D) $^3D$
+      <div class="walk">
+        <div class="ln">For $^3D$, $L + S = 3$ is odd.</div>
+        <div class="ln">The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      Find the ground term of Cr, $3d^5 4s^1$.
+      <div class="walk">
+        <div class="ln">All six spins are parallel: $S = 3$, $L = 0$.</div>
+        <div class="ln">$^7S_3$.</div>
+      </div>
+    </div>
+    <div class="remember">$L = 0$ with maximum S.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $S$, $L$ and $J$ for $^4F_{9/2}$.
+      <div class="walk">
+        <div class="ln">$3/2$, $3$, $9/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the ground term of $3d^2$.
+      <div class="walk">
+        <div class="ln">$^3F_2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) A hole and an electron give the same terms. Use this to find the terms of $p^4$.
+      <div class="walk">
+        <div class="ln">They match $p^2$: $^1S$, $^3P$, $^1D$.</div>
+        <div class="ln">The order of $J$ is inverted.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does the largest $S$ lie lowest?<br>(2) Why is a closed subshell $^1S_0$?
+      <div class="walk">
+        <div class="ln">(1) Parallel spins keep the electrons apart, which lowers their repulsion.</div>
+        <div class="ln">(2) Every $m_\ell$ and $m_s$ cancels.</div>
       </div>
     </div>
   </section>

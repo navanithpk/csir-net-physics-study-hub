@@ -33,32 +33,120 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Fine structure of hydrogen">
-    <h2>Step 1 · Fine structure ($\alpha^2 \text{Ry}$ corrections)</h2>
-    <div class="idea">Three corrections of order $\alpha^2 E_n$ ($\alpha = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137$) combine into the <b>fine structure</b>:<br>
-    1. <b>Relativistic kinetic energy</b> ($-\frac{p^4}{8m^3c^2}$)<br>
-    2. <b>Spin–orbit coupling</b> ($H_{\text{SO}} \propto \mathbf{L}\cdot\mathbf{S} = \frac{1}{2}[J(J+1) - L(L+1) - S(S+1)]\hbar^2$)<br>
-    3. <b>Darwin term</b> (only for $\ell = 0$, $s$-states).<br>
-    Together they give:
-    $$E_{nj} = E_n\left[1 + \frac{\alpha^2}{n^2}\left(\frac{n}{j + 1/2} - \frac{3}{4}\right)\right].$$</div>
-    <div class="remember">Fine structure depends only on $n$ and $j$, so $2S_{1/2}$ and $2P_{1/2}$ remain degenerate! The <b>Lamb shift</b> (QED) lifts that degeneracy.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Lines that are not single</h2>
+    <p>A good spectrometer shows that one hydrogen line is really several close lines.</p>
+    <div class="idea">Each finer splitting reveals a weaker interaction inside the atom.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Hyperfine splitting">
-    <h2>Step 2 · Hyperfine splitting ($\mathbf{I}\cdot\mathbf{S}$)</h2>
-    <div class="idea">Interaction between electron spin $\mathbf{S}$ and nuclear spin $\mathbf{I}$ gives $\mathbf{F} = \mathbf{I} + \mathbf{S}$ and splits $1S_{1/2}$ into $F = 1$ (triplet) and $F = 0$ (singlet). In hydrogen, the $F=1 \to F=0$ transition produces the famous <b>21 cm</b> ($1420\text{ MHz}$) radio line.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Into how many fine-structure levels does the $n = 3$ level of hydrogen split?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the hydrogen energy levels.<br>(2) Which values can $j$ take for one electron with orbital number $\ell$?<br>(3) Express $\mathbf L\cdot\mathbf S$ through $J^2$, $L^2$ and $S^2$.<br>(4) Give the approximate value of the fine-structure constant.
       <div class="walk">
-        <div class="ln">Possible $j$ values for $n=3$: $j = 1/2, 3/2, 5/2$ — so <b>3</b> distinct fine-structure levels.</div>
+        <div class="ln">(1) $E_n = -13.6/n^2$ eV.</div>
+        <div class="ln">(2) $j = \ell \pm \tfrac12$, and only $\tfrac12$ for $\ell = 0$.</div>
+        <div class="ln">(3) $\tfrac12(J^2 - L^2 - S^2)$.</div>
+        <div class="ln">(4) $1/137$.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
+  <section class="step" data-title="Hydrogen spectrum">
+    <h2>Step 3 · The gross structure</h2>
+    <div class="idea">$\dfrac1\lambda = R\left(\dfrac1{n_1^2} - \dfrac1{n_2^2}\right)$ with $R = 1.097\times10^7$ m⁻¹. For a nuclear charge $Z$, multiply by $Z^2$.</div>
+    <div class="example"><span class="tagline">Worked example: The first Balmer line</span>
+      <div class="walk">
+        <div class="ln">$1/\lambda = R(1/4 - 1/9) = 5R/36$.</div>
+        <div class="ln">$\lambda = 656$ nm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ionisation energy of He⁺.
+      <div class="walk">
+        <div class="ln">$13.6\times4 = 54.4$ eV.</div>
+      </div>
+    </div>
+    <div class="remember">$1/\lambda = RZ^2(1/n_1^2 - 1/n_2^2)$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Spin-orbit coupling">
+    <h2>Step 4 · Spin–orbit coupling</h2>
+    <div class="idea">$H = a\,\mathbf L\cdot\mathbf S$ gives $E = \dfrac{a\hbar^2}{2}\left[j(j+1) - \ell(\ell+1) - s(s+1)\right]$.</div>
+    <p>Neighbouring levels differ by $a\hbar^2J$, the larger $J$. This is the Landé interval rule.</p>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q68</span>
+      The spin–orbit interaction of an atom is $H = a\,\mathbf L\cdot\mathbf S$. The splitting between the levels $^2P_{3/2}$ and $^2P_{1/2}$ is<br>(A) $\tfrac32a\hbar^2$ &nbsp; (B) $\tfrac12a\hbar^2$ &nbsp; (C) $3a\hbar^2$ &nbsp; (D) $\tfrac52a\hbar^2$
+      <div class="walk">
+        <div class="ln">The interval rule gives $a\hbar^2J$ with $J = 3/2$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$E_J - E_{J-1} = a\hbar^2J$ for $a\,\mathbf L\cdot\mathbf S$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Fine structure of hydrogen">
+    <h2>Step 5 · Fine structure of hydrogen</h2>
+    <div class="idea">Three corrections of order $\alpha^2E_n$: relativistic kinetic energy, spin–orbit coupling, and the Darwin term for $s$ states.</div>
+    <p>Together: $E_{nj} = E_n\left[1 + \dfrac{\alpha^2}{n^2}\left(\dfrac{n}{j + \frac12} - \dfrac34\right)\right]$. It depends only on $n$ and $j$.</p>
+    <div class="example"><span class="tagline">Worked example: The splitting of $n = 2$</span>
+      <div class="walk">
+        <div class="ln">For $j = 1/2$ the bracket term is $2 - 3/4 = 5/4$.</div>
+        <div class="ln">For $j = 3/2$ it is $1 - 3/4 = 1/4$.</div>
+        <div class="ln">The difference is $1\times3.4\times\alpha^2/4 = 4.5\times10^{-5}$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many fine-structure levels does $n = 3$ split?
+      <div class="walk">
+        <div class="ln">$j = \tfrac12, \tfrac32, \tfrac52$: three levels.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Lamb shift">
+    <h2>Step 6 · The Lamb shift</h2>
+    <div class="idea">Dirac theory makes $2s_{1/2}$ and $2p_{1/2}$ equal. Fluctuations of the electromagnetic field raise $2s_{1/2}$ by about $1.06$ GHz.</div>
+    <div class="example"><span class="tagline">Worked example: Why mainly the $s$ state?</span>
+      <div class="walk">
+        <div class="ln">The effect smears the electron's position.</div>
+        <div class="ln">It matters most where the Coulomb field is strongest.</div>
+        <div class="ln">Only $s$ states reach the nucleus.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which is higher, $2s_{1/2}$ or $2p_{1/2}$?
+      <div class="walk">
+        <div class="ln">$2s_{1/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">A quantum-electrodynamic lifting of $2s_{1/2}$ above $2p_{1/2}$, about 1 GHz.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Hyperfine splitting">
+    <h2>Step 7 · Hyperfine structure</h2>
+    <div class="idea">The nuclear spin $\mathbf I$ couples to $\mathbf J$, giving $\mathbf F = \mathbf I + \mathbf J$ with $F$ from $|I - J|$ to $I + J$.</div>
+    <p>The hydrogen ground state splits into $F = 1$ and $F = 0$. The transition between them is the $21$ cm line at $1420$ MHz.</p>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q72</span>
+      The spin interaction in the hydrogen ground state is $H' = a\,\mathbf S_e\cdot\mathbf S_p$. The energy levels split by<br>(A) $\tfrac12a\hbar^2$ &nbsp; (B) $2a\hbar^2$ &nbsp; (C) $a\hbar^2$ &nbsp; (D) $\tfrac32a\hbar^2$
+      <div class="walk">
+        <div class="ln">$\mathbf S_e\cdot\mathbf S_p$ is $\hbar^2/4$ for total spin $1$.</div>
+        <div class="ln">It is $-3\hbar^2/4$ for total spin $0$.</div>
+        <div class="ln">The difference is $a\hbar^2$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">By $F$, from $|I-J|$ to $I+J$; hydrogen's 1s splitting is the 21 cm line.</div>
+  </section>
+
+  <!-- STEP 8 -->
   <section class="step" data-title="Isotope shift">
-    <h2>Step 3 · The isotope shift</h2>
+    <h2>Step 8 · The isotope shift</h2>
     <div class="idea">Isotopes differ in nuclear mass and size. The mass changes the reduced mass, important in light atoms. The size changes the energy of s electrons, important in heavy atoms.</div>
     <div class="example"><span class="tagline">Worked example: The H-α line of deuterium compared with hydrogen, $\lambda = 656.3$ nm</span>
       <div class="walk">
@@ -73,12 +161,11 @@
         <div class="ln">Only they have a non-zero density $|\psi(0)|^2$ at the nucleus.</div>
       </div>
     </div>
-    <div class="remember">Reduced-mass change in light atoms and nuclear-volume change (mainly s states) in heavy atoms.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 9 -->
   <section class="step" data-title="Alkali and helium spectra">
-    <h2>Step 4 · Spectra of alkali atoms and helium</h2>
+    <h2>Step 9 · Spectra of alkali atoms and helium</h2>
     <div class="idea">In an alkali atom $E_{n\ell} = -\dfrac{13.6\text{ eV}}{(n - \delta_\ell)^2}$. The quantum defect $\delta_\ell$ is large for penetrating s orbits.</div>
     <p>Helium splits into singlets (para) and triplets (ortho), which barely combine because $\Delta S = 0$. The $2\,{}^3S_1$ state is metastable, and each triplet lies below the matching singlet.</p>
     <div class="example"><span class="tagline">Worked example: The 3s level of sodium is at $-5.14$ eV</span>
@@ -94,7 +181,76 @@
         <div class="ln">$\delta_p = 0.88$.</div>
       </div>
     </div>
-    <div class="remember">$E = -13.6/(n-\delta_\ell)^2$ eV; singlets and triplets with $\Delta S = 0$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Selection rules">
+    <h2>Step 10 · Electric dipole selection rules</h2>
+    <div class="idea">$\Delta\ell = \pm1$, $\Delta j = 0, \pm1$ (not $0\to0$), $\Delta m_j = 0, \pm1$. For many electrons, $\Delta S = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: The sodium D lines</span>
+      <div class="walk">
+        <div class="ln">$3p_{1/2} \to 3s_{1/2}$ is D₁.</div>
+        <div class="ln">$3p_{3/2} \to 3s_{1/2}$ is D₂.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why is $2s \to 1s$ in hydrogen forbidden as a dipole transition?
+      <div class="walk">
+        <div class="ln">$\Delta\ell = 0$. The $2s$ state is metastable.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta\ell=\pm1$, $\Delta j = 0,\pm1$ (not $0\to0$), $\Delta S = 0$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect an interval, a level count or an allowed transition.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      An atomic term $^3D$ splits by $a\,\mathbf L\cdot\mathbf S$ into three levels. Find the ratio of the two intervals.
+      <div class="walk">
+        <div class="ln">$J = 1, 2, 3$.</div>
+        <div class="ln">The intervals are $2a\hbar^2$ and $3a\hbar^2$, a ratio of $2:3$.</div>
+      </div>
+    </div>
+    <div class="remember">Successive intervals are proportional to the larger J of each pair.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the wavelength ratio of corresponding lines in He⁺ and H, ignoring the reduced mass.
+      <div class="walk">
+        <div class="ln">$1/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the number of hyperfine levels for $I = 3/2$ and $J = 1/2$.
+      <div class="walk">
+        <div class="ln">$F = 1, 2$: two levels.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Estimate the ground-state energy of positronium.
+      <div class="walk">
+        <div class="ln">The reduced mass is $m_e/2$.</div>
+        <div class="ln">$E = -6.8$ eV.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is hyperfine structure so much smaller than fine structure?<br>(2) Why is the 3s level of sodium below the 3p level?
+      <div class="walk">
+        <div class="ln">(1) The nuclear magnetic moment is about a thousand times smaller than the electron's.</div>
+        <div class="ln">(2) The s electron penetrates the core and feels more of the nuclear charge.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

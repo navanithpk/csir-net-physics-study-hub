@@ -32,14 +32,189 @@
   <p class="meta">Module 7 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Franck–Condon principle">
-    <h2>Step 1 · Franck–Condon principle</h2>
-    <div class="idea">Electronic transitions happen so fast ($\sim 10^{-15}\text{ s}$) compared to nuclear motion ($\sim 10^{-13}\text{ s}$) that the internuclear distance $R$ stays fixed—a <b>vertical transition</b> on the potential energy diagram. The transition intensity is proportional to the <b>Franck–Condon factor</b> $|\langle v' | v'' \rangle|^2$ (overlap of vibrational wave functions).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Colour and scattered light</h2>
+    <p>The colour of a dye comes from electronic transitions. Raman scattering reveals vibrations using visible light.</p>
+    <div class="idea">Each has its own selection rule.</div>
   </section>
 
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Compare electronic and nuclear time scales.<br>(2) Define polarisability.<br>(3) Write the rotor levels.
+      <div class="walk">
+        <div class="ln">(1) Electrons move far faster.</div>
+        <div class="ln">(2) The induced dipole per unit field.</div>
+        <div class="ln">(3) $BJ(J+1)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Franck–Condon principle">
+    <h2>Step 3 · The Franck–Condon principle</h2>
+    <div class="idea">An electronic transition is so fast that the nuclear separation does not change: it is vertical on the energy diagram. Intensity is proportional to $|\langle v'|v''\rangle|^2$.</div>
+    <div class="example"><span class="tagline">Worked example: If the upper state has the same bond length</span>
+      <div class="walk">
+        <div class="ln">The overlap is largest for $v' = 0$.</div>
+        <div class="ln">The $0 \to 0$ band dominates.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is seen if the upper state has a much longer bond?
+      <div class="walk">
+        <div class="ln">A long progression with its maximum at a high $v'$.</div>
+      </div>
+    </div>
+    <div class="remember">Transitions are vertical; intensity follows the vibrational overlap squared.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Fluorescence and phosphorescence">
+    <h2>Step 4 · Fluorescence and phosphorescence</h2>
+    <div class="idea">The molecule first loses vibrational energy without radiating, so it emits at a longer wavelength. Fluorescence is spin allowed and fast. Phosphorescence is from a triplet and slow.</div>
+    <div class="example"><span class="tagline">Worked example: Typical lifetimes</span>
+      <div class="walk">
+        <div class="ln">Fluorescence: about $10^{-8}$ s.</div>
+        <div class="ln">Phosphorescence: $10^{-3}$ s or longer.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why is phosphorescence slow?
+      <div class="walk">
+        <div class="ln">It needs $\Delta S \ne 0$, which is only weakly allowed.</div>
+      </div>
+    </div>
+    <div class="remember">Spin-allowed and fast versus spin-forbidden (triplet) and slow.</div>
+  </section>
+
+  <!-- STEP 5 -->
   <section class="step" data-title="Raman scattering">
-    <h2>Step 2 · Raman scattering</h2>
-    <div class="idea">Inelastic scattering of photons ($\bar{\nu}_0$) by molecules:<br>• <b>Stokes lines:</b> $\bar{\nu}_0 - \Delta\bar{\nu}$ (molecule gains energy; more intense).<br>• <b>Anti-Stokes lines:</b> $\bar{\nu}_0 + \Delta\bar{\nu}$ (molecule loses energy; intensity $\propto e^{-\Delta E / k_B T}$).<br>• <b>Selection rule:</b> requires a change in <b>polarisability</b> $\alpha$ (so homonuclear diatomics like $\text{H}_2, \text{N}_2$ <i>are</i> Raman-active!).<br>• <b>Pure rotational Raman:</b> $\Delta J = 0, \pm 2$. First Stokes line is at $\bar{\nu}_0 - 6B$, and subsequent lines are spaced by $4B$.</div>
+    <h2>Step 5 · Raman scattering</h2>
+    <div class="idea">A photon scatters inelastically. Stokes lines are at $\bar\nu_0 - \Delta\bar\nu$ and anti-Stokes at $\bar\nu_0 + \Delta\bar\nu$. It needs a change of polarisability.</div>
+    <div class="example"><span class="tagline">Worked example: Why are Stokes lines stronger?</span>
+      <div class="walk">
+        <div class="ln">Anti-Stokes scattering starts from an excited level.</div>
+        <div class="ln">Its population is smaller by about $e^{-hc\Delta\bar\nu/kT}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is H₂ Raman active?
+      <div class="walk">
+        <div class="ln">Yes. Its polarisability changes as it rotates and vibrates.</div>
+      </div>
+    </div>
+    <div class="remember">A change in polarisability; Stokes lines exceed anti-Stokes by a Boltzmann factor.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Rotational Raman">
+    <h2>Step 6 · Pure rotational Raman spectra</h2>
+    <div class="idea">$\Delta J = 0, \pm2$. The shifts are $B(4J + 6)$: the first line is $6B$ from the exciting line, and the others are $4B$ apart.</div>
+    <div class="example"><span class="tagline">Worked example: The first Stokes line is $12$ cm⁻¹ from the source</span>
+      <div class="walk">
+        <div class="ln">$6B = 12$.</div>
+        <div class="ln">$B = 2$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the line spacing for this molecule after the first line?
+      <div class="walk">
+        <div class="ln">$4B = 8$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta J = \pm2$: shifts $6B, 10B, 14B, \dots$</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Nuclear spin statistics">
+    <h2>Step 7 · Alternating intensities</h2>
+    <div class="idea">In a homonuclear molecule, nuclear spin $I$ makes even and odd $J$ lines differ in the ratio $(I+1) : I$.</div>
+    <div class="example"><span class="tagline">Worked example: H₂ and N₂</span>
+      <div class="walk">
+        <div class="ln">H₂ has $I = \tfrac12$: odd to even is $3 : 1$.</div>
+        <div class="ln">N₂ has $I = 1$: even to odd is $2 : 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      O₂ has $I = 0$. What happens to its spectrum?
+      <div class="walk">
+        <div class="ln">Every other line is missing.</div>
+      </div>
+    </div>
+    <div class="remember">$(I+1):I$; for $I = 0$ alternate lines vanish.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Mutual exclusion">
+    <h2>Step 8 · The rule of mutual exclusion</h2>
+    <div class="idea">If a molecule has a centre of inversion, no vibration is both infrared and Raman active.</div>
+    <div class="example"><span class="tagline">Worked example: Carbon dioxide</span>
+      <div class="walk">
+        <div class="ln">The symmetric stretch is Raman active only.</div>
+        <div class="ln">The antisymmetric stretch is infrared active only.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A molecule shows the same band in both spectra. What follows?
+      <div class="walk">
+        <div class="ln">It has no centre of inversion.</div>
+      </div>
+    </div>
+    <div class="remember">With a centre of symmetry, IR-active modes are Raman-inactive and vice versa.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How the exam asks about this</h2>
+    <div class="idea">Expect activity rules and line positions. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A sample excited at $20000$ cm⁻¹ shows a vibrational Stokes line at $18000$ cm⁻¹. Where is the anti-Stokes line?
+      <div class="walk">
+        <div class="ln">The shift is $2000$ cm⁻¹.</div>
+        <div class="ln">The line is at $22000$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">Symmetrically at $\bar\nu_0 \pm \Delta\bar\nu$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Which scattering keeps the frequency unchanged?
+      <div class="walk">
+        <div class="ln">Rayleigh scattering.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $B$ if rotational Raman lines are $6$ cm⁻¹ apart.
+      <div class="walk">
+        <div class="ln">$B = 1.5$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Explain classically why Raman lines appear.
+      <div class="walk">
+        <div class="ln">$p = \alpha E$ with $\alpha = \alpha_0 + \alpha_1\cos\omega_vt$ and $E = E_0\cos\omega t$.</div>
+        <div class="ln">The product contains $\omega \pm \omega_v$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the rotational Raman selection rule $\pm2$?<br>(2) Why is emission shifted to longer wavelength than absorption?
+      <div class="walk">
+        <div class="ln">(1) The polarisability repeats itself twice in each rotation.</div>
+        <div class="ln">(2) Energy is lost to vibration before and after emission.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

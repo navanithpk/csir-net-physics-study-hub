@@ -32,29 +32,182 @@
   <p class="meta">Module 7 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Zeeman effect">
-    <h2>Step 1 · Normal &amp; anomalous Zeeman effect</h2>
-    <div class="idea">In a weak magnetic field $\mathbf{B} = B\hat{z}$ ($\mu_B B \ll \Delta E_{\text{SO}}$):<br>
-    $$\Delta E = g_J \mu_B B\, m_J, \qquad g_J = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}.$$
-    • <b>Normal Zeeman</b> ($S = 0 \implies g_J = 1$): every spectral line splits into <b>3</b> components ($\Delta m = 0, \pm 1$).<br>• <b>Anomalous Zeeman</b> ($S \neq 0$): $g_J$ differs between upper and lower levels, giving more than 3 lines (e.g. Na D-lines).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Splitting a line with a field</h2>
+    <p>Astronomers measure the magnetic field of a sunspot from the splitting of spectral lines.</p>
+    <div class="idea">A field removes the degeneracy in $m$, and the pattern identifies the levels.</div>
   </section>
 
-  <section class="step" data-title="Paschen–Back & Stark">
-    <h2>Step 2 · Paschen–Back &amp; Stark effects</h2>
-    <div class="idea">• <b>Paschen–Back</b> (strong $B$: $\mu_B B \gg \Delta E_{\text{SO}}$): $\mathbf{L}$ and $\mathbf{S}$ decouple; $\Delta E = \mu_B B(m_L + 2m_S)$.<br>• <b>Stark effect</b> (electric field $\mathbf{E} = E\hat{z}$):<br>
-    – Non-degenerate states (e.g. $1s$ of H): first-order shift is $0$ by parity; second-order shift is $\Delta E^{(2)} \propto -E^2$ (<b>quadratic Stark</b>).<br>
-    – Degenerate states (e.g. $n=2$ of H, mixing $2s$ and $2p$): <b>linear Stark</b> shift $\Delta E^{(1)} = \pm 3 e a_0 E$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Compute the Landé $g$-factor $g_J$ for a $^2P_{1/2}$ state ($S=1/2, L=1, J=1/2$).
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the Bohr magneton.<br>(2) How many $m_J$ values has a level $J$?<br>(3) State the parity of the $\mathbf r$ operator.
       <div class="walk">
-        <div class="ln">$g_J = 1 + \dfrac{\frac{1}{2}\cdot\frac{3}{2} + \frac{1}{2}\cdot\frac{3}{2} - 1\cdot 2}{2 \cdot \frac{1}{2}\cdot\frac{3}{2}} = 1 + \dfrac{3/2 - 2}{3/2} = 1 - \dfrac{1}{3} = \dfrac{2}{3}$.</div>
+        <div class="ln">(1) $\mu_B = e\hbar/2m_e$.</div>
+        <div class="ln">(2) $2J + 1$.</div>
+        <div class="ln">(3) Odd.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked Part C (Griffiths 1e §6.4): Zeeman splitting of $^2P_{3/2}$ in a weak field $B$</span>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The Lande factor">
+    <h2>Step 3 · The Landé g factor</h2>
+    <div class="idea">$g_J = 1 + \dfrac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}$.</div>
+    <div class="example"><span class="tagline">Worked example: Three quick cases</span>
       <div class="walk">
-        <div class="ln">Here $S = 1/2$, $L = 1$, $J = 3/2$, giving $2J + 1 = 4$ sublevels ($m_J = \pm 3/2, \pm 1/2$).</div>
-        <div class="ln">$g_J = 1 + \dfrac{\frac{3}{2}\cdot\frac{5}{2} + \frac{1}{2}\cdot\frac{3}{2} - 1\cdot 2}{2\cdot\frac{3}{2}\cdot\frac{5}{2}} = 1 + \dfrac{5/2}{15/2} = \dfrac{4}{3}$.</div>
-        <div class="ln">Sublevel shifts: $\Delta E = \frac{4}{3}\mu_B B\, m_J$, with adjacent spacing $\frac{4}{3}\mu_B B$.</div>
+        <div class="ln">$S = 0$ gives $g_J = 1$.</div>
+        <div class="ln">$L = 0$ gives $g_J = 2$.</div>
+        <div class="ln">$^2P_{3/2}$ gives $4/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Compute $g_J$ for $^2P_{1/2}$.
+      <div class="walk">
+        <div class="ln">$g_J = 1 + \dfrac{3/4 + 3/4 - 2}{3/2} = \dfrac23$.</div>
+      </div>
+    </div>
+    <div class="remember">$g_J = 1 + \dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Zeeman effect">
+    <h2>Step 4 · The weak-field Zeeman effect</h2>
+    <div class="idea">For $\mu_BB$ much smaller than the fine structure, $\Delta E = g_J\mu_BBm_J$.</div>
+    <p>Allowed lines have $\Delta m = 0$ (π) and $\pm1$ (σ).</p>
+    <div class="example"><span class="tagline">Worked example: The sodium D lines</span>
+      <div class="walk">
+        <div class="ln">D₁, $^2P_{1/2} \to {}^2S_{1/2}$, shows $4$ components.</div>
+        <div class="ln">D₂, $^2P_{3/2} \to {}^2S_{1/2}$, shows $6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many sublevels does $^2P_{3/2}$ split, and with what spacing?
+      <div class="walk">
+        <div class="ln">$4$ sublevels, spaced $\tfrac43\mu_BB$.</div>
+      </div>
+    </div>
+    <div class="remember">$g_J\mu_BBm_J$; $\Delta m = 0$ (π), $\pm1$ (σ).</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Normal Zeeman">
+    <h2>Step 5 · The normal pattern and a g measurement</h2>
+    <div class="idea">When $S = 0$, or when both levels have the same $g$, a line splits into three, spaced $\mu_BBg/h$.</div>
+    <p>Viewed along the field, only the two circularly polarised σ lines are seen.</p>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q69</span>
+      A line from a $J = 1$ to $J = 0$ transition splits in a field of $1$ kG into three components separated by $1.6\times10^{-3}$ Å. The zero-field wavelength is $1849$ Å. Find the $g$ factor of the $J = 1$ state. (You may use $hc/\mu_B \approx 2\times10^4$ G cm.)<br>(A) $2$ &nbsp; (B) $3/2$ &nbsp; (C) $1$ &nbsp; (D) $1/2$
+      <div class="walk">
+        <div class="ln">The wavenumber shift is $gB/(2\times10^4) = 0.05g$ cm⁻¹.</div>
+        <div class="ln">$\Delta\lambda = \lambda^2\Delta\bar\nu = (1.849\times10^{-5})^2\times0.05g$ cm.</div>
+        <div class="ln">That is $1.71\times10^{-3}g$ Å, so $g \approx 1$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta\lambda = \lambda^2\,\Delta\bar\nu$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Paschen-Back">
+    <h2>Step 6 · The strong-field limit</h2>
+    <div class="idea">When $\mu_BB$ far exceeds the fine structure, $\mathbf L$ and $\mathbf S$ decouple: $\Delta E = \mu_BB(m_L + 2m_S)$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q69</span>
+      The ground state of aluminium is $^2P_{1/2}$. In a strong magnetic field, where the L–S coupling can be neglected, the ground-state level splits into<br>(A) $3$ levels &nbsp; (B) $4$ levels &nbsp; (C) $5$ levels &nbsp; (D) $6$ levels
+      <div class="walk">
+        <div class="ln">$m_L = -1, 0, 1$ and $m_S = \pm\tfrac12$.</div>
+        <div class="ln">$m_L + 2m_S$ takes $-2, -1, 0, 1, 2$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">By $\mu_BB(m_L + 2m_S)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Paschen–Back & Stark">
+    <h2>Step 7 · The Stark effect</h2>
+    <div class="idea">A state of definite parity has no first-order shift, so the ground state of hydrogen shifts as $-E^2$. The degenerate $2s$ and $2p$ states mix and shift linearly.</div>
+    <div class="example"><span class="tagline">Worked example: The $n = 2$ level of hydrogen</span>
+      <div class="walk">
+        <div class="ln">Only $2s$ and $2p_{m=0}$ are coupled.</div>
+        <div class="ln">The shifts are $\pm3ea_0E$.</div>
+        <div class="ln">The states with $m = \pm1$ do not move at first order.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many levels does $n = 2$ split at first order, ignoring spin?
+      <div class="walk">
+        <div class="ln">Three: $+3ea_0E$, $0$ (twice) and $-3ea_0E$.</div>
+      </div>
+    </div>
+    <div class="remember">When degenerate states of opposite parity mix, as for hydrogen $n=2$: $\pm3ea_0E$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Polarisability">
+    <h2>Step 8 · The quadratic Stark effect</h2>
+    <div class="idea">$\Delta E = -\tfrac12\alpha E^2$, where $\alpha$ is the polarisability. For hydrogen $1s$, $\alpha = \tfrac92(4\pi\epsilon_0)a_0^3$.</div>
+    <div class="example"><span class="tagline">Worked example: The induced dipole moment</span>
+      <div class="walk">
+        <div class="ln">$p = -\partial\,\Delta E/\partial E$.</div>
+        <div class="ln">$p = \alpha E$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does the quadratic shift grow when the field triples?
+      <div class="walk">
+        <div class="ln">$9$.</div>
+      </div>
+    </div>
+    <div class="remember">$-\frac12\alpha E^2$, with an induced dipole $\alpha E$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How the exam asks about this</h2>
+    <div class="idea">Count states, then apply the selection rules.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A $^3S_1$ level decays to a $^3P_0$ level in a weak field. How many components appear?
+      <div class="walk">
+        <div class="ln">The upper level has $m = -1, 0, 1$ and the lower only $m = 0$.</div>
+        <div class="ln">There are $3$ components.</div>
+      </div>
+    </div>
+    <div class="remember">List all $m$ pairs with $\Delta m = 0,\pm1$, and merge equal frequencies.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $g_J$ for $^3P_1$.
+      <div class="walk">
+        <div class="ln">$3/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the frequency spacing of a normal Zeeman triplet at $1$ T. (Take $\mu_B/h = 14$ GHz/T.)
+      <div class="walk">
+        <div class="ln">$14$ GHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Why does a $^4D_{1/2}$ level not split in a weak field?
+      <div class="walk">
+        <div class="ln">$g_J = 1 + \dfrac{3/4 + 15/4 - 6}{3/2} = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does the anomalous pattern have more than three lines?<br>(2) Why does the hydrogen ground state have no linear Stark shift?
+      <div class="walk">
+        <div class="ln">(1) The upper and lower levels have different $g$ factors.</div>
+        <div class="ln">(2) It has definite parity, and $\mathbf r$ is odd.</div>
       </div>
     </div>
   </section>

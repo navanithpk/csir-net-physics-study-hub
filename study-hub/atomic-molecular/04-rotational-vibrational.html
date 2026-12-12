@@ -33,24 +33,22 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Rigid rotor">
-    <h2>Step 1 · Rotational spectrum (microwave)</h2>
-    <div class="idea">Energy levels of a rigid diatomic rotor with moment of inertia $I = \mu r_0^2$:
-    $$F(J) = \frac{E_J}{hc} = B J(J+1), \qquad B = \frac{h}{8\pi^2 I c}\ (\text{cm}^{-1}).$$
-    • <b>Selection rule:</b> $\Delta J = \pm 1$ (requires a <b>permanent electric dipole moment</b>, so $\text{H}_2, \text{N}_2, \text{O}_2$ are microwave-inactive!).<br>
-    • <b>Transition wavenumbers:</b> $\bar{\nu}(J \to J+1) = 2B(J+1)$ — equally spaced by $2B$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Molecules as tiny rotors and springs</h2>
+    <p>A microwave oven, and the warming of the air by carbon dioxide, both come from molecular motion.</p>
+    <div class="idea">The line positions give bond lengths and bond strengths.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Vibrational & rovibrational">
-    <h2>Step 2 · Vibrational &amp; rovibrational spectra (IR)</h2>
-    <div class="idea">• <b>Harmonic oscillator:</b> $G(v) = \bar{\nu}_e (v + \frac{1}{2})$, $\Delta v = \pm 1$ (requires dipole moment to <i>change</i> during vibration).<br>• <b>Anharmonicity:</b> $G(v) = \bar{\nu}_e(v+\frac{1}{2}) - \bar{\nu}_e x_e (v+\frac{1}{2})^2$ (allows overtones $\Delta v = \pm 2, \pm 3$).<br>• <b>Rovibrational P and R branches:</b> $\Delta v = +1, \Delta J = \pm 1$:<br>
-    – <b>R branch</b> ($\Delta J = +1$): $\bar{\nu}_R = \bar{\nu}_0 + 2B(J+1)$<br>
-    – <b>P branch</b> ($\Delta J = -1$): $\bar{\nu}_P = \bar{\nu}_0 - 2BJ$ (no Q branch $\Delta J = 0$ for $\Sigma$ states).</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      In a pure rotational spectrum, the spacing between adjacent lines is $20\text{ cm}^{-1}$. What is the rotational constant $B$?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the reduced mass of two atoms.<br>(2) Write the energy levels of a harmonic oscillator.<br>(3) What is the unit cm⁻¹?
       <div class="walk">
-        <div class="ln">Line spacing $= 2B = 20\text{ cm}^{-1} \implies B = 10\text{ cm}^{-1}$.</div>
+        <div class="ln">(1) $m_1m_2/(m_1 + m_2)$.</div>
+        <div class="ln">(2) $(v + \tfrac12)\hbar\omega$.</div>
+        <div class="ln">(3) A wavenumber, $1/\lambda$.</div>
       </div>
     </div>
   </section>
@@ -73,7 +71,188 @@
         <div class="ln">The reduced mass doubles, so the quantum is $0.54/\sqrt2 = 0.38$ eV.</div>
       </div>
     </div>
-    <div class="remember">Separate fast electrons from slow nuclei; energies scale as $1 : \sqrt{m/M} : m/M$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Rigid rotor">
+    <h2>Step 4 · The rigid rotor</h2>
+    <div class="idea">$F(J) = BJ(J+1)$ with $B = h/8\pi^2Ic$ in cm⁻¹. A pure rotational spectrum needs a permanent dipole, with $\Delta J = \pm1$. The lines are at $2B(J+1)$, spaced by $2B$.</div>
+    <div class="example"><span class="tagline">Worked example: Adjacent lines are $20$ cm⁻¹ apart</span>
+      <div class="walk">
+        <div class="ln">$2B = 20$.</div>
+        <div class="ln">$B = 10$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of HCl, N₂, CO and O₂ show a pure rotational spectrum?
+      <div class="walk">
+        <div class="ln">HCl and CO.</div>
+      </div>
+    </div>
+    <div class="remember">$BJ(J+1)$; lines at $2B(J+1)$, needing a permanent dipole.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Intensities">
+    <h2>Step 5 · Which line is strongest?</h2>
+    <div class="idea">The population is $N_J \propto (2J+1)e^{-hcBJ(J+1)/kT}$. The most populated level is $J \approx \sqrt{kT/2hcB} - \tfrac12$.</div>
+    <div class="example"><span class="tagline">Worked example: $B = 2$ cm⁻¹ at $300$ K, where $kT/hc = 208$ cm⁻¹</span>
+      <div class="walk">
+        <div class="ln">$J = \sqrt{208/4} - 0.5 = 6.7$.</div>
+        <div class="ln">The most populated level is $J = 7$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How does this $J$ change if the temperature is quadrupled?
+      <div class="walk">
+        <div class="ln">It roughly doubles.</div>
+      </div>
+    </div>
+    <div class="remember">$J \approx \sqrt{kT/2hcB} - 1/2$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Isotopes and distortion">
+    <h2>Step 6 · Isotopes and centrifugal distortion</h2>
+    <div class="idea">$B \propto 1/\mu r^2$, so a heavier isotope has a smaller $B$. A real bond stretches: $F(J) = BJ(J+1) - DJ^2(J+1)^2$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q67</span>
+      The first rotational absorption of $^{12}$C$^{16}$O is at $3.842$ cm⁻¹ and that of $^{13}$C$^{16}$O at $3.673$ cm⁻¹. The ratio of their moments of inertia is<br>(A) $1.851$ &nbsp; (B) $1.286$ &nbsp; (C) $1.046$ &nbsp; (D) $1.038$
+      <div class="walk">
+        <div class="ln">The line position is proportional to $1/I$.</div>
+        <div class="ln">$I_{13}/I_{12} = 3.842/3.673 = 1.046$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$B \propto 1/\mu$ at fixed bond length.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Vibrational & rovibrational">
+    <h2>Step 7 · Vibration of a diatomic molecule</h2>
+    <div class="idea">$G(v) = \bar\nu_e(v + \tfrac12)$ with $\bar\nu_e = \dfrac1{2\pi c}\sqrt{k/\mu}$. Infrared absorption needs a dipole moment that changes, with $\Delta v = \pm1$.</div>
+    <div class="example"><span class="tagline">Worked example: The force constant of HCl from $2990$ cm⁻¹, with $\mu = 1.63\times10^{-27}$ kg</span>
+      <div class="walk">
+        <div class="ln">$\omega = 2\pi c\bar\nu = 5.63\times10^{14}$ rad/s.</div>
+        <div class="ln">$k = \mu\omega^2 = 517$ N/m.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does the frequency change on doubling $\mu$?
+      <div class="walk">
+        <div class="ln">It falls by $1/\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="remember">$\bar\nu = \sqrt{k/\mu}/2\pi c$; IR activity needs a changing dipole.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Anharmonicity">
+    <h2>Step 8 · The anharmonic oscillator</h2>
+    <div class="idea">$G(v) = \bar\nu_e(v+\tfrac12) - \bar\nu_ex_e(v+\tfrac12)^2$. The fundamental is $\bar\nu_e(1 - 2x_e)$, the first overtone $2\bar\nu_e(1 - 3x_e)$, and $D_e \approx \bar\nu_e/4x_e$.</div>
+    <div class="example"><span class="tagline">Worked example: $\bar\nu_e = 2000$ cm⁻¹ and $x_e = 0.005$</span>
+      <div class="walk">
+        <div class="ln">Fundamental $= 2000\times0.99 = 1980$ cm⁻¹.</div>
+        <div class="ln">Overtone $= 4000\times0.985 = 3940$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q70</span>
+      The energy of vibrational level $n$ is $(n+\tfrac12)\hbar\omega - x_e(n+\tfrac12)^2\hbar\omega$ with $x_e = 0.001$. The number of levels is approximately<br>(A) $500$ &nbsp; (B) $1000$ &nbsp; (C) $250$ &nbsp; (D) $750$
+      <div class="walk">
+        <div class="ln">The levels stop where $dE/dn = 0$.</div>
+        <div class="ln">$n + \tfrac12 = 1/2x_e = 500$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\bar\nu_e(1-2x_e)$, $2\bar\nu_e(1-3x_e)$, $\bar\nu_e/4x_e$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Rovibrational bands">
+    <h2>Step 9 · P and R branches</h2>
+    <div class="idea">With $\Delta J = \pm1$: R lines at $\bar\nu_0 + 2B(J+1)$ and P lines at $\bar\nu_0 - 2BJ$. There is no Q line for a simple diatomic.</div>
+    <div class="example"><span class="tagline">Worked example: The gap at the band centre</span>
+      <div class="walk">
+        <div class="ln">R(0) is at $\bar\nu_0 + 2B$.</div>
+        <div class="ln">P(1) is at $\bar\nu_0 - 2B$.</div>
+        <div class="ln">The gap is $4B$, twice the usual spacing.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The R(0) and P(1) lines are $8$ cm⁻¹ apart. Find $B$.
+      <div class="walk">
+        <div class="ln">$B = 2$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">R: $\bar\nu_0 + 2B(J+1)$; P: $\bar\nu_0 - 2BJ$; central gap $4B$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Polyatomic vibrations">
+    <h2>Step 10 · Normal modes of polyatomic molecules</h2>
+    <div class="idea">A molecule of $N$ atoms has $3N - 6$ vibrations, or $3N - 5$ if linear.</div>
+    <div class="example"><span class="tagline">Worked example: Carbon dioxide</span>
+      <div class="walk">
+        <div class="ln">It is linear, with $3\times3 - 5 = 4$ modes.</div>
+        <div class="ln">The symmetric stretch is infrared inactive.</div>
+        <div class="ln">The antisymmetric stretch and the two bends are active.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many vibrational modes has water?
+      <div class="walk">
+        <div class="ln">$3$.</div>
+      </div>
+    </div>
+    <div class="remember">$3N-6$, or $3N-5$ for linear molecules.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect isotope ratios and level spacings.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      The fundamental of a diatomic molecule is at $2100$ cm⁻¹ and its first overtone at $4160$ cm⁻¹. Find $\bar\nu_ex_e$.
+      <div class="walk">
+        <div class="ln">$2\times2100 - 4160 = 2\bar\nu_ex_e$.</div>
+        <div class="ln">$\bar\nu_ex_e = 20$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">$2\times$fundamental $-$ overtone $= 2\bar\nu_ex_e$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the wavenumber of the $J = 2 \to 3$ line for $B = 1.5$ cm⁻¹.
+      <div class="walk">
+        <div class="ln">$9$ cm⁻¹.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Estimate the ratio of the $v = 1$ to $v = 0$ populations for $1000$ cm⁻¹ at $300$ K.
+      <div class="walk">
+        <div class="ln">$e^{-1000/208} = 8\times10^{-3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Derive the most populated $J$.
+      <div class="walk">
+        <div class="ln">Differentiate $(2J+1)e^{-aJ(J+1)}$ with $a = hcB/kT$.</div>
+        <div class="ln">$2 = a(2J+1)^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why has N₂ no infrared spectrum?<br>(2) Why do the line spacings in a band change slightly with $J$?
+      <div class="walk">
+        <div class="ln">(1) Its dipole moment stays zero during the vibration.</div>
+        <div class="ln">(2) $B$ differs between the two vibrational states.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

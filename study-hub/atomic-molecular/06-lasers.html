@@ -33,23 +33,70 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Einstein A & B coefficients">
-    <h2>Step 1 · Einstein $A$ and $B$ coefficients</h2>
-    <div class="idea">For two levels $1$ (lower) and $2$ (upper) with $E_2 - E_1 = h\nu$ and $g_1 = g_2$:<br>
-    • $B_{12} = B_{21}$ (stimulated absorption = stimulated emission).<br>
-    • $\dfrac{A_{21}}{B_{21}} = \dfrac{8\pi h \nu^3}{c^3}$ (spontaneous emission grows as $\nu^3$!).<br>
-    • Ratio of spontaneous to stimulated emission at temperature $T$: $\dfrac{A_{21}}{B_{21}\rho(\nu)} = e^{h\nu/k_B T} - 1$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Light in step</h2>
+    <p>A laser beam stays narrow over kilometres and has one sharp colour.</p>
+    <div class="idea">It comes from stimulated emission in a cavity.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Population inversion & linewidths">
-    <h2>Step 2 · Population inversion &amp; line broadening</h2>
-    <div class="idea">• <b>Population inversion:</b> $N_2 &gt; N_1$ (impossible in thermal equilibrium; requires pumping into a 3-level or 4-level system).<br>• <b>Natural linewidth:</b> $\Delta \nu \sim \dfrac{1}{2\pi \tau}$ (Lorentzian, homogeneous).<br>• <b>Doppler broadening:</b> $\Delta \nu_D \propto \nu_0 \sqrt{\dfrac{T}{M}}$ (Gaussian, inhomogeneous).</div>
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Name the three radiative processes between two levels.<br>(2) Write the Boltzmann ratio of two level populations.<br>(3) Write Planck's energy density.
+      <div class="walk">
+        <div class="ln">(1) Absorption, spontaneous emission and stimulated emission.</div>
+        <div class="ln">(2) $N_2/N_1 = e^{-h\nu/kT}$.</div>
+        <div class="ln">(3) $\rho(\nu) = \dfrac{8\pi h\nu^3}{c^3}\dfrac1{e^{h\nu/kT} - 1}$.</div>
+      </div>
+    </div>
   </section>
 
   <!-- STEP 3 -->
+  <section class="step" data-title="Einstein A & B coefficients">
+    <h2>Step 3 · Einstein's coefficients</h2>
+    <div class="idea">For equal degeneracies $B_{12} = B_{21}$ and $\dfrac{A_{21}}{B_{21}} = \dfrac{8\pi h\nu^3}{c^3}$. In equilibrium, spontaneous over stimulated is $e^{h\nu/kT} - 1$.</div>
+    <div class="example"><span class="tagline">Worked example: Derive the ratio</span>
+      <div class="walk">
+        <div class="ln">Balance: $N_1B_{12}\rho = N_2(A_{21} + B_{21}\rho)$.</div>
+        <div class="ln">Solve for $\rho$ with $N_1/N_2 = e^{h\nu/kT}$.</div>
+        <div class="ln">Match it to Planck's law.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q68</span>
+      The $2P \to 1S$ transition of hydrogen releases $10.2$ eV. In a medium of index $1$, the ratio $B_{21}(\omega)/A_{21}(\omega)$ is<br>(A) $0.683\times10^{12}$ m³J⁻¹s⁻¹ &nbsp; (B) $0.146\times10^{-12}$ J s m⁻³<br>(C) $6.83\times10^{12}$ m³J⁻¹s⁻¹ &nbsp; (D) $1.463\times10^{-12}$ J s m⁻³
+      <p class="hint">For the density per unit angular frequency, $B/A = \pi^2c^3/\hbar\omega^3$.</p>
+      <div class="walk">
+        <div class="ln">$\omega = 10.2\times1.6\times10^{-19}/1.055\times10^{-34} = 1.55\times10^{16}$ s⁻¹.</div>
+        <div class="ln">$\pi^2c^3/\hbar\omega^3 = 6.8\times10^{11}$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$B_{12}=B_{21}$; $A/B = 8\pi h\nu^3/c^3$ per unit frequency.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Population inversion & linewidths">
+    <h2>Step 4 · Population inversion and line broadening</h2>
+    <div class="idea">Gain needs $N_2 \gt N_1$. Natural broadening, $\Delta\nu = 1/2\pi\tau$, is Lorentzian. Doppler broadening, $\propto \nu_0\sqrt{T/M}$, is Gaussian.</div>
+    <div class="example"><span class="tagline">Worked example: The natural width for $\tau = 10$ ns</span>
+      <div class="walk">
+        <div class="ln">$\Delta\nu = 1/(2\pi\times10^{-8})$.</div>
+        <div class="ln">$\Delta\nu = 16$ MHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does the Doppler width change if the temperature is quadrupled?
+      <div class="walk">
+        <div class="ln">It doubles.</div>
+      </div>
+    </div>
+    <div class="remember">Natural: Lorentzian, $1/2\pi\tau$; Doppler: Gaussian, $\propto\nu_0\sqrt{T/M}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
   <section class="step" data-title="Pumping and rate equations">
-    <h2>Step 3 · Optical pumping and rate equations</h2>
+    <h2>Step 5 · Optical pumping and rate equations</h2>
     <div class="idea">Light or a discharge lifts atoms so that an upper level holds more than a lower one. Pumping two levels alone can never invert them.</div>
     <p>A three-level laser must move more than half the atoms out of the ground state. A four-level laser empties its lower level fast, so its threshold is low.</p>
     <div class="example"><span class="tagline">Worked example: The two-level rate equation in steady state</span>
@@ -65,12 +112,25 @@
         <div class="ln">It is a three-level system, so more than half of the ions must be pumped at all times.</div>
       </div>
     </div>
-    <div class="remember">Two levels can at most be equalised by pumping.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 6 -->
+  <section class="step" data-title="Steady-state populations">
+    <h2>Step 6 · Level populations under pumping</h2>
+    <div class="idea">In steady state each level is filled as fast as it empties: the population is the feeding rate times the lifetime.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q67</span>
+      In a nitrogen laser, atoms are pumped from level $0$ to level $2$ at $R = 10^{20}$ cm⁻³s⁻¹. Level $2$ decays to level $1$ with $\tau_{21} = 20$ ns, and level $1$ to level $0$ with $\tau_1 = 1\ \mu$s. The steady populations of levels $2$ and $1$ are<br>(A) $10^{14}$ and $2\times10^{12}$ &nbsp; (B) $2\times10^{12}$ and $10^{14}$ &nbsp; (C) $2\times10^{12}$ and $2\times10^{6}$ &nbsp; (D) zero and $10^{20}$ cm⁻³
+      <div class="walk">
+        <div class="ln">$N_2 = R\tau_{21} = 2\times10^{12}$.</div>
+        <div class="ln">$N_1 = R\tau_1 = 10^{14}$. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Feeding rate times lifetime.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="Resonator modes and coherence">
-    <h2>Step 4 · Resonator modes and coherence length</h2>
+    <h2>Step 7 · Resonator modes and coherence length</h2>
     <div class="idea">A cavity of length $L$ supports longitudinal modes spaced by $\Delta\nu = c/2nL$. The coherence length is $l_c \approx c/\delta\nu$, where $\delta\nu$ is the linewidth of the output.</div>
     <div class="example"><span class="tagline">Worked example: A gas laser $30$ cm long</span>
       <div class="walk">
@@ -84,7 +144,106 @@
         <div class="ln">$l_c = 3\times10^8/1.5\times10^9 = 0.2$ m.</div>
       </div>
     </div>
-    <div class="remember">$c/2nL$ and $c/\delta\nu$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Cavity linewidth">
+    <h2>Step 8 · The width of a cavity mode</h2>
+    <div class="idea">The photon lifetime is $\tau \approx 2L/c(1 - R_1R_2)$, and the mode width is $\Delta\nu_p = 1/2\pi\tau$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q69</span>
+      A He–Ne cavity has mirror reflectivities $1$ and $0.98$, separated by $20$ cm, with index $1$ and no absorption. The mode separation and the width of each mode are<br>(A) $75$ kHz, $24$ kHz &nbsp; (B) $100$ kHz, $100$ kHz &nbsp; (C) $750$ MHz, $2.4$ MHz &nbsp; (D) $2.4$ MHz, $750$ MHz
+      <div class="walk">
+        <div class="ln">$\delta\nu = c/2L = 750$ MHz.</div>
+        <div class="ln">$\tau = 0.4/(3\times10^8\times0.02) = 6.7\times10^{-8}$ s.</div>
+        <div class="ln">$\Delta\nu_p = 1/2\pi\tau = 2.4$ MHz. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The photon lifetime $2L/c(1-R_1R_2)$: $\Delta\nu = 1/2\pi\tau$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Tuning the cavity">
+    <h2>Step 9 · Tuning the frequency</h2>
+    <div class="idea">A mode has $\nu = qc/2L$, so $\dfrac{\Delta\nu}{\nu} = -\dfrac{\Delta L}{L}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q68</span>
+      A gas laser at $\lambda = 0.5\ \mu$m has a cavity of length $1$ m. Its frequency is $100$ Hz higher than wanted. The change in effective length needed is<br>(A) $-0.334\times10^{-12}$ m &nbsp; (B) $0.334\times10^{-12}$ m &nbsp; (C) $0.167\times10^{-12}$ m &nbsp; (D) $-0.167\times10^{-12}$ m
+      <div class="walk">
+        <div class="ln">$\nu = c/\lambda = 6\times10^{14}$ Hz.</div>
+        <div class="ln">To lower $\nu$, the cavity must be longer.</div>
+        <div class="ln">$\Delta L = L\times100/6\times10^{14} = 1.67\times10^{-13}$ m. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta\nu/\nu = -\Delta L/L$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Common lasers">
+    <h2>Step 10 · Common lasers</h2>
+    <div class="idea">Ruby: three levels, $694$ nm, pulsed. He–Ne: four levels, $633$ nm, helium pumps neon by collision. CO₂: $10.6\ \mu$m, between vibrational levels. Semiconductor: recombination in a forward-biased junction.</div>
+    <div class="example"><span class="tagline">Worked example: Why helium in a He–Ne laser?</span>
+      <div class="walk">
+        <div class="ln">Its metastable states match neon levels.</div>
+        <div class="ln">Collisions transfer the energy efficiently.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of these lasers works in the far infrared region of $10\ \mu$m?
+      <div class="walk">
+        <div class="ln">The CO₂ laser.</div>
+      </div>
+    </div>
+    <div class="remember">Ruby: flash lamp; He–Ne and CO₂: electric discharge with collisional transfer.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Rates, mode spacing and Einstein ratios cover most questions.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      At what temperature are spontaneous and stimulated emission rates equal for $\lambda = 1\ \mu$m? (Take $hc/k = 0.0144$ m K.)
+      <div class="walk">
+        <div class="ln">We need $e^{h\nu/kT} = 2$.</div>
+        <div class="ln">$T = 0.0144/(10^{-6}\ln2) = 2.1\times10^4$ K.</div>
+      </div>
+    </div>
+    <div class="remember">When $h\nu = kT\ln2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the mode spacing for $L = 1.5$ m.
+      <div class="walk">
+        <div class="ln">$100$ MHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) By what factor does $A/B$ change when the frequency doubles?
+      <div class="walk">
+        <div class="ln">$8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the threshold gain per unit length is $\alpha - \dfrac1{2L}\ln(R_1R_2)$.
+      <div class="walk">
+        <div class="ln">One round trip multiplies the intensity by $R_1R_2e^{2(g - \alpha)L}$.</div>
+        <div class="ln">Threshold makes this equal to $1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is it hard to make an X-ray laser?<br>(2) Why is a cavity needed?
+      <div class="walk">
+        <div class="ln">(1) Spontaneous emission grows as $\nu^3$, which empties the upper level.</div>
+        <div class="ln">(2) It feeds the light back so that it is amplified many times in chosen modes.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">
