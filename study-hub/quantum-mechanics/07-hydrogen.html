@@ -33,65 +33,274 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Why the hydrogen atom?</h2>
-    <p>Hydrogen is the only real atom whose Schrödinger equation we can solve exactly. Its quantum numbers $(n, \ell, m)$, energy levels, and radial wave functions form the vocabulary for all of atomic physics, spectroscopy, and perturbation theory.</p>
-    <div class="idea">In any central potential $V(r)$, the wave function separates into $\psi_{n\ell m}(r,\theta,\phi) = R_{n\ell}(r)\,Y_\ell^m(\theta,\phi)$.<br>• The angular part $Y_\ell^m$ is universal for <b>every</b> central potential.<br>• The radial part $u(r) = r R(r)$ obeys a 1-D Schrödinger equation with an <b>effective potential</b> $V_{\text{eff}}(r) = V(r) + \dfrac{\ell(\ell+1)\hbar^2}{2\mu r^2}$.</div>
+    <h2>Why hydrogen</h2>
+    <p>Hydrogen is the one real atom whose Schrödinger equation can be solved exactly.</p>
+    <div class="idea">Its quantum numbers $n$, $\ell$ and $m$ are the language of atomic physics, spectroscopy and perturbation theory.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Energy levels & degeneracy">
-    <h2>Step 2 · Energy levels, quantum numbers &amp; degeneracy</h2>
-    <div class="idea">For the Coulomb potential $V(r) = -\dfrac{e^2}{4\pi\varepsilon_0 r}$ (or $-Ze^2/(4\pi\varepsilon_0 r)$ for hydrogenic ions):<br>• <b>Energy:</b> $$E_n = -\frac{13.6\text{ eV}\cdot Z^2}{n^2}, \qquad n = 1, 2, 3, \dots$$<br>• <b>Allowed $\ell$ and $m$:</b> $\ell = 0, 1, \dots, n-1$; $m = -\ell, \dots, +\ell$.<br>• <b>Degeneracy:</b> $n^2$ (without spin), or $2n^2$ (with electron spin).<br>• <b>Bohr radius:</b> $a_0 = \dfrac{4\pi\varepsilon_0 \hbar^2}{m_e e^2} \approx 0.529\text{ \AA}$.</div>
-    <div class="remember">The energy $E_n$ depends <b>only</b> on $n$, not on $\ell$ or $m$. Also remember reduced mass: for positronium ($e^+e^-$), $\mu = m_e/2$, so $E_n$ is halved!</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      What is the ground-state energy of $\text{He}^+$ ($Z = 2$), and what is the degeneracy of its $n = 3$ level (ignoring spin)?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the potential energy of the electron in a hydrogen atom.<br>(2) Write the ground-state energy of hydrogen.<br>(3) Write the eigenvalues of $L^2$ and $L_z$.<br>(4) Write the volume element in spherical polar coordinates.
       <div class="walk">
-        <div class="ln">$E_1 = -13.6 \times 2^2 / 1^2 = -54.4\text{ eV}$.</div>
-        <div class="ln">Degeneracy of $n = 3$ (without spin) is $n^2 = 9$.</div>
+        <div class="ln">(1) $V = -e^2/4\pi\varepsilon_0r$.</div>
+        <div class="ln">(2) $-13.6$ eV.</div>
+        <div class="ln">(3) $\ell(\ell+1)\hbar^2$ and $m\hbar$.</div>
+        <div class="ln">(4) $r^2\sin\theta\,dr\,d\theta\,d\phi$.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Radial wave functions & nodes">
-    <h2>Step 3 · Radial wave functions and nodes</h2>
-    <div class="idea">• <b>Ground state ($1s$: $n=1, \ell=0, m=0$):</b> $\psi_{100}(r) = \dfrac{1}{\sqrt{\pi a_0^3}} e^{-r/a_0}$.<br>• <b>Radial probability density:</b> $P(r)\,dr = r^2 |R_{n\ell}(r)|^2\,dr$ for every $\ell$ (for $\ell=0$ this equals $4\pi r^2|\psi_{n00}(r)|^2\,dr$).<br>• <b>Nodes:</b> Total nodes $= n - 1$; angular nodes $= \ell$; radial nodes $= n - \ell - 1$.<br>• <b>Expectation values:</b> $\langle r \rangle = \dfrac{a_0}{2}\big[3n^2 - \ell(\ell+1)\big]$, and $\langle 1/r \rangle = \dfrac{1}{n^2 a_0}$ (virial theorem: $\langle V \rangle = 2E_n$).</div>
-    <div class="example"><span class="tagline">Worked example: find the most probable radius $r_{\text{mp}}$ for the $1s$ state</span>
+  <section class="step" data-title="Central potentials">
+    <h2>Step 3 · Every central potential separates</h2>
+    <div class="idea">For $V(r)$ the wave function is $\psi = R(r)\,Y_\ell^m(\theta,\phi)$. With $u = rR$ the radial equation is one-dimensional.</div>
+    <p>$-\dfrac{\hbar^2}{2\mu}u'' + \left[V(r) + \dfrac{\ell(\ell+1)\hbar^2}{2\mu r^2}\right]u = Eu$, with $u(0) = 0$.</p>
+    <div class="example"><span class="tagline">Worked example: A particle in an infinite spherical well of radius $a$, with $\ell = 0$</span>
       <div class="walk">
-        <div class="ln">$P(r) \propto r^2 e^{-2r/a_0}$.</div>
-        <div class="ln">Set $\dfrac{dP}{dr} = 0$: $\left(2r - \dfrac{2r^2}{a_0}\right) e^{-2r/a_0} = 0 \implies r_{\text{mp}} = a_0$.</div>
-        <div class="ln">Note that $\langle r \rangle_{1s} = \frac{3}{2}a_0 &gt; a_0$ because $P(r)$ has a long tail at large $r$.</div>
+        <div class="ln">Inside, $V = 0$, so $u'' = -k^2u$ with $k^2 = 2\mu E/\hbar^2$.</div>
+        <div class="ln">$u(0) = 0$ picks $u = A\sin kr$.</div>
+        <div class="ln">$u(a) = 0$ gives $ka = n\pi$.</div>
+        <div class="ln">$E_n = \dfrac{n^2\pi^2\hbar^2}{2\mu a^2}$.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle of mass $m$ is inside a sphere of radius $a$ with an impenetrable wall. By what factor does its ground-state energy change if the radius is halved?
+      <div class="walk">
+        <div class="ln">$E_1 \propto 1/a^2$.</div>
+        <div class="ln">It becomes $4$ times larger.</div>
+      </div>
+    </div>
+    <div class="remember">It is a 1-D Schrödinger equation for $u = rR$ with $V_{eff} = V + \ell(\ell+1)\hbar^2/2\mu r^2$ and $u(0) = 0$.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="3-D isotropic harmonic oscillator">
-    <h2>Step 4 · 3-D isotropic harmonic oscillator</h2>
-    <div class="idea">For $V(r) = \frac{1}{2}m\omega^2 r^2$, the problem separates in Cartesian coordinates as three 1-D oscillators:<br>$$E_N = \left(N + \frac{3}{2}\right)\hbar\omega, \qquad N = n_x + n_y + n_z = 0, 1, 2, \dots$$<br>• <b>Degeneracy of level $N$:</b> $\dfrac{(N+1)(N+2)}{2}$ (without spin).<br>• <b>Parity:</b> $(-1)^N = (-1)^\ell$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      What is the degeneracy of the $E = \frac{7}{2}\hbar\omega$ level of a 3-D isotropic harmonic oscillator?
+  <section class="step" data-title="Energy and scaling">
+    <h2>Step 4 · Energies of hydrogen-like atoms</h2>
+    <div class="idea">$E_n = -13.6\text{ eV}\times\dfrac{Z^2}{n^2}\times\dfrac{\mu}{m_e}$, and the Bohr radius scales as $a = a_0\,\dfrac{m_e}{\mu Z}$, with $a_0 = 0.529$ Å.</div>
+    <div class="example"><span class="tagline">Worked example: Positronium, an electron bound to a positron</span>
       <div class="walk">
-        <div class="ln">$N + \frac{3}{2} = \frac{7}{2} \implies N = 2$.</div>
-        <div class="ln">Degeneracy $= \dfrac{(2+1)(2+2)}{2} = 6$.</div>
+        <div class="ln">$\mu = \dfrac{m_em_e}{2m_e} = m_e/2$.</div>
+        <div class="ln">$E_1 = -13.6/2 = -6.8$ eV.</div>
+        <div class="ln">The size doubles: $a = 2a_0 = 1.06$ Å.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the wavelength of the photon emitted in the transition $n = 3 \to 2$ of the He⁺ ion. (Take $hc = 1240$ eV nm.)
+      <div class="walk">
+        <div class="ln">$\Delta E = 13.6\times4\times\left(\tfrac14 - \tfrac19\right) = 54.4\times\tfrac5{36} = 7.56$ eV.</div>
+        <div class="ln">$\lambda = 1240/7.56 = 164$ nm.</div>
+      </div>
+    </div>
+    <div class="remember">$E \propto \mu Z^2/n^2$ and $a \propto 1/\mu Z$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Degeneracy">
+    <h2>Step 5 · Quantum numbers and degeneracy</h2>
+    <div class="idea">For each $n$: $\ell = 0, \dots, n-1$ and $m = -\ell, \dots, \ell$. The degeneracy is $n^2$, or $2n^2$ with spin.</div>
+    <p>The independence of $\ell$ is special to the $1/r$ potential. It comes from the conserved Runge–Lenz vector.</p>
+    <div class="example"><span class="tagline">Worked example: Count the states with $n = 3$</span>
+      <div class="walk">
+        <div class="ln">$\ell = 0$ gives $1$ state, $\ell = 1$ gives $3$, and $\ell = 2$ gives $5$.</div>
+        <div class="ln">The total is $9 = 3^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a many-electron atom the potential is central but not exactly $1/r$. Which degeneracy survives?
+      <div class="walk">
+        <div class="ln">The $(2\ell+1)$-fold degeneracy in $m$ survives, because of rotational symmetry.</div>
+        <div class="ln">Levels with different $\ell$ and the same $n$ split.</div>
+      </div>
+    </div>
+    <div class="remember">$n^2$ without spin; the $1/r$ potential has an extra symmetry (Runge–Lenz vector).</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Ground state">
+    <h2>Step 6 · The ground state</h2>
+    <div class="idea">$\psi_{100} = \dfrac{1}{\sqrt{\pi a^3}}e^{-r/a}$, and the probability of finding the electron between $r$ and $r + dr$ is $P(r)\,dr = \dfrac{4r^2}{a^3}e^{-2r/a}dr$.</div>
+    <div class="example"><span class="tagline">Worked example: The most probable radius</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{d}{dr}\left(r^2e^{-2r/a}\right) = 2r\left(1 - \dfrac ra\right)e^{-2r/a} = 0$.</div>
+        <div class="ln">So $r = a$, the Bohr radius.</div>
+        <div class="ln">The density $|\psi|^2$ itself is largest at $r = 0$. The factor $r^2$ is the area of the shell.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\langle r\rangle$ and $\langle r^2\rangle$ in the ground state of hydrogen.
+      <p class="hint">Use $\int_0^\infty r^ne^{-2r/a}dr = n!\,(a/2)^{n+1}$.</p>
+      <div class="walk">
+        <div class="ln">$\langle r\rangle = \dfrac4{a^3}\cdot 6\left(\dfrac a2\right)^4 = \tfrac32a$.</div>
+        <div class="ln">$\langle r^2\rangle = \dfrac4{a^3}\cdot24\left(\dfrac a2\right)^5 = 3a^2$.</div>
+      </div>
+    </div>
+    <div class="remember">Most probable $a$; mean $\tfrac32a$; $\langle r^2\rangle = 3a^2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Probability in a region">
+    <h2>Step 7 · The chance of being inside a radius</h2>
+    <div class="idea">$P(r \lt b) = \int_0^bP(r)\,dr$. For the ground state it is $1 - e^{-2x}(1 + 2x + 2x^2)$ with $x = b/a$.</div>
+    <div class="example"><span class="tagline">Worked example: Inside one Bohr radius</span>
+      <div class="walk">
+        <div class="ln">Put $x = 1$: $P = 1 - 5e^{-2}$.</div>
+        <div class="ln">$e^{-2} = 0.1353$, so $P = 1 - 0.677 = 0.323$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The ground-state electron of hydrogen is found farther than $2a$ from the proton with what probability? (Take $e^{-4} = 0.0183$.)
+      <div class="walk">
+        <div class="ln">$P(r \gt 2a) = e^{-4}(1 + 4 + 8) = 13e^{-4}$.</div>
+        <div class="ln">This is $0.238$.</div>
+      </div>
+    </div>
+    <div class="remember">$5e^{-2} \approx 0.68$; inside it, $0.32$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Radial functions and nodes">
+    <h2>Step 8 · Radial wave functions and nodes</h2>
+    <div class="idea">$R_{n\ell}$ behaves as $r^\ell$ near the origin and as $e^{-r/na}$ far away. It has $n - \ell - 1$ radial nodes.</div>
+    <p>$R_{20} \propto \left(1 - \dfrac{r}{2a}\right)e^{-r/2a}$ and $R_{21} \propto \dfrac ra\,e^{-r/2a}$.</p>
+    <div class="example"><span class="tagline">Worked example: The most probable radius of the 2p state</span>
+      <div class="walk">
+        <div class="ln">$P(r) \propto r^2R_{21}^2 \propto r^4e^{-r/a}$.</div>
+        <div class="ln">$\dfrac{dP}{dr} = 0$ gives $4r^3 = r^4/a$, so $r = 4a$.</div>
+        <div class="ln">For every state with $\ell = n - 1$ the most probable radius is $n^2a$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Where is the radial node of the 2s state, and how many nodes of each kind has the 4d state?
+      <div class="walk">
+        <div class="ln">$1 - r/2a = 0$ gives $r = 2a$.</div>
+        <div class="ln">4d has $\ell = 2$ angular nodes and $n - \ell - 1 = 1$ radial node.</div>
+      </div>
+    </div>
+    <div class="remember">Radial $n-\ell-1$, angular $\ell$, total $n-1$; only $\ell = 0$ states are non-zero at the origin.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Expectation values and virial">
+    <h2>Step 9 · Expectation values and the virial theorem</h2>
+    <div class="idea">$\langle r\rangle = \dfrac a2\left[3n^2 - \ell(\ell+1)\right]$, $\left\langle\dfrac1r\right\rangle = \dfrac{1}{n^2a}$, $\left\langle\dfrac1{r^2}\right\rangle = \dfrac{1}{n^3a^2(\ell+\frac12)}$.</div>
+    <p>For $V \propto r^k$ the virial theorem gives $2\langle T\rangle = k\langle V\rangle$.</p>
+    <div class="example"><span class="tagline">Worked example: Apply it to hydrogen, $k = -1$</span>
+      <div class="walk">
+        <div class="ln">$2\langle T\rangle = -\langle V\rangle$.</div>
+        <div class="ln">$E = \langle T\rangle + \langle V\rangle = \tfrac12\langle V\rangle$.</div>
+        <div class="ln">So $\langle V\rangle = 2E_n$ and $\langle T\rangle = -E_n$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the uncertainty in the radial momentum, $\Delta p_r$, in the ground state of hydrogen.
+      <p class="hint">For $\ell = 0$ all the kinetic energy is radial.</p>
+      <div class="walk">
+        <div class="ln">$\langle p_r\rangle = 0$ for a bound state.</div>
+        <div class="ln">$\langle p_r^2\rangle = 2\mu\langle T\rangle = 2\mu\cdot\dfrac{\hbar^2}{2\mu a^2} = \dfrac{\hbar^2}{a^2}$.</div>
+        <div class="ln">$\Delta p_r = \hbar/a$.</div>
+      </div>
+    </div>
+    <div class="remember">$\langle T\rangle = -E_n$ and $\langle V\rangle = 2E_n$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="The 3-D oscillator">
+    <h2>Step 10 · The three-dimensional oscillator</h2>
+    <div class="idea">$V = \tfrac12m\omega^2r^2$ is three independent oscillators: $E_N = (N + \tfrac32)\hbar\omega$, degeneracy $\dfrac{(N+1)(N+2)}{2}$, parity $(-1)^N$.</div>
+    <div class="example"><span class="tagline">Worked example: Which $\ell$ values occur at $N = 2$?</span>
+      <div class="walk">
+        <div class="ln">The degeneracy is $6$.</div>
+        <div class="ln">Parity $+1$ allows only even $\ell$.</div>
+        <div class="ln">$\ell = 2$ (five states) and $\ell = 0$ (one state) give $6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle moves in $V = \tfrac12m\omega^2(x^2 + y^2 + 4z^2)$. Find the ground-state energy and the degeneracy of the level $E = 5\hbar\omega$.
+      <div class="walk">
+        <div class="ln">The frequencies are $\omega$, $\omega$ and $2\omega$, so $E_0 = \tfrac12(1 + 1 + 2)\hbar\omega = 2\hbar\omega$.</div>
+        <div class="ln">$E = (n_x + n_y + 2n_z + 2)\hbar\omega = 5\hbar\omega$ needs $n_x + n_y + 2n_z = 3$.</div>
+        <div class="ln">With $n_z = 0$ there are $4$ states, and with $n_z = 1$ there are $2$. The degeneracy is $6$.</div>
+      </div>
+    </div>
+    <div class="remember">$(N+\frac32)\hbar\omega$ with degeneracy $\frac12(N+1)(N+2)$ and $\ell = N, N-2, \dots$</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">The common questions are about degeneracy, probability in a region, and uncertainties in the ground state.</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part B, Q34</span>
+      The energy levels of the electron in a hydrogen atom are $E_{n\ell m} \propto -1/n^2$, with wave functions $\psi_{n\ell m}$. The spin is ignored. Which statement is correct?<br>(A) There are exactly $2\ell + 1$ different wave functions for each $E_{n\ell m}$.<br>(B) There are $\ell(\ell+1)$ different wave functions for each $E_{n\ell m}$.<br>(C) $E_{n\ell m}$ does not depend on $\ell$ and $m$ for the Coulomb potential.<br>(D) There is a unique wave function for each $E_{n\ell m}$.
+      <div class="walk">
+        <div class="ln">The level depends only on $n$, and its degeneracy is $n^2$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q63</span>
+      An electron is in the ground state of the hydrogen atom. The probability that its distance from the proton is more than one Bohr radius is approximately<br>(A) $0.68$ &nbsp; (B) $0.48$ &nbsp; (C) $0.28$ &nbsp; (D) $0.91$
+      <div class="walk">
+        <div class="ln">$P = 5e^{-2} = 0.677$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Q27</span>
+      The radial momentum operator is $\hat p_r = -i\hbar\left(\dfrac{\partial}{\partial r} + \dfrac1r\right)$. Find $\Delta p_r$ in the ground state $\psi_0 = e^{-r/a_0}/\sqrt{\pi a_0^3}$.<br>(A) $\hbar/a_0$ &nbsp; (B) $\sqrt2\hbar/a_0$ &nbsp; (C) $\hbar/2a_0$ &nbsp; (D) $2\hbar/a_0$
+      <div class="walk">
+        <div class="ln">$\langle p_r\rangle = 0$ and $\langle p_r^2\rangle = \hbar^2/a_0^2$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Q25</span>
+      A particle of mass $m$ moves in three dimensions with $V = 0$ for $r \lt a$ and $V = \infty$ for $r \ge a$. Find its ground-state energy.
+      <div class="walk">
+        <div class="ln">The ground state has $\ell = 0$ and $n = 1$.</div>
+        <div class="ln">$E = \dfrac{\pi^2\hbar^2}{2ma^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$E \propto Z^2\mu/n^2$, degeneracy $n^2$, and $\langle V\rangle = 2E_n$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the ionisation energy of the Li²⁺ ion from its ground state.
+      <div class="walk">
+        <div class="ln">$13.6\times9 = 122.4$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A negative muon of mass $207m_e$ is bound to a proton of mass $1836m_e$. Find the ground-state energy.
+      <div class="walk">
+        <div class="ln">$\mu = \dfrac{207\times1836}{2043}m_e = 186m_e$.</div>
+        <div class="ln">$E_1 = -13.6\times186 = -2.53$ keV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that a three-dimensional square well of radius $a$ and depth $V_0$ has no bound state if $V_0a^2 \lt \pi^2\hbar^2/8m$.
+      <p class="hint">The $\ell = 0$ equation is the odd-state problem of a one-dimensional well.</p>
+      <div class="walk">
+        <div class="ln">Inside, $u = \sin kr$; outside, $u \propto e^{-\kappa r}$.</div>
+        <div class="ln">Matching gives $k\cot ka = -\kappa$.</div>
+        <div class="ln">A solution needs $ka \gt \pi/2$, with $k^2 \le 2mV_0/\hbar^2$.</div>
+        <div class="ln">So a bound state needs $V_0a^2 \gt \pi^2\hbar^2/8m$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 5 -->
+  <!-- STEP 13 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 5 · Explain it back</h2>
-    <ol>
-      <li>Why is the ground-state energy of positronium half that of hydrogen?</li>
-      <li>How many radial and angular nodes does a $3p$ ($n=3, \ell=1$) orbital have?</li>
-      <li>What is $\langle V \rangle$ for the $n=2$ state of hydrogen?</li>
-    </ol>
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $|\psi_{100}|^2$ largest at the origin while the most probable radius is $a$?<br>(2) Why do s states feel the nucleus most?
       <div class="walk">
-        <div class="ln">1. Energy is proportional to reduced mass $\mu$; for positronium $\mu = m_e/2$, so $E_1 = -6.8\text{ eV}$.</div>
-        <div class="ln">2. Angular nodes $= \ell = 1$; radial nodes $= n - \ell - 1 = 3 - 1 - 1 = 1$.</div>
-        <div class="ln">3. By the virial theorem, $\langle V \rangle = 2E_2 = 2(-3.4\text{ eV}) = -6.8\text{ eV}$.</div>
+        <div class="ln">(1) The volume of a thin shell grows as $r^2$ and vanishes at the origin.</div>
+        <div class="ln">(2) Only $\ell = 0$ states have no centrifugal barrier and a non-zero value at $r = 0$.</div>
       </div>
     </div>
   </section>

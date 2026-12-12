@@ -562,20 +562,20 @@ window.LIBRARY = {
       3:  [{ book: "griffithsEM", where: "Ch 12: Electrodynamics and relativity", pages: [508, 573] }],
     },
     "qm-07": {
-      1:  [{ book: "griffithsQM1e", where: "§4.1–4.2 The hydrogen atom", pages: [131, 155] },
+      3:  [{ book: "griffithsQM1e", where: "§4.1–4.2 The hydrogen atom", pages: [131, 155] },
            { book: "zettili", where: "Ch 6: Three-dimensional problems & hydrogen", pages: [333, 368] }],
     },
     "qm-08": {
-      1:  [{ book: "griffithsQM1e", where: "Ch 6: Time-independent perturbation theory", pages: [221, 248] }],
-      4:  [{ book: "griffithsQM1e", where: "Ch 7: The variational principle", pages: [257, 270] }],
+      3:  [{ book: "griffithsQM1e", where: "Ch 6: Time-independent perturbation theory", pages: [221, 248] }],
+      9:  [{ book: "griffithsQM1e", where: "Ch 7: The variational principle", pages: [257, 270] }],
     },
     "qm-09": {
-      1:  [{ book: "griffithsQM1e", where: "Ch 9: Time-dependent perturbation theory", pages: [298, 320] }],
-      3:  [{ book: "griffithsQM1e", where: "Ch 8: The WKB approximation", pages: [274, 295] }],
+      3:  [{ book: "griffithsQM1e", where: "Ch 9: Time-dependent perturbation theory", pages: [298, 320] }],
+      10:  [{ book: "griffithsQM1e", where: "Ch 8: The WKB approximation", pages: [274, 295] }],
     },
     "qm-10": {
-      1:  [{ book: "griffithsQM1e", where: "Ch 11: Scattering (Born & partial waves)", pages: [353, 380] }],
-      4:  [{ book: "griffithsQM1e", where: "Ch 5: Identical particles", pages: [179, 200] }],
+      3:  [{ book: "griffithsQM1e", where: "Ch 11: Scattering (Born & partial waves)", pages: [353, 380] }],
+      9:  [{ book: "griffithsQM1e", where: "Ch 5: Identical particles", pages: [179, 200] }],
     },
     "th-03": {
       1:  [{ book: "schroeder", where: "Ch 2: The second law & microstates", pages: [49, 84] }],

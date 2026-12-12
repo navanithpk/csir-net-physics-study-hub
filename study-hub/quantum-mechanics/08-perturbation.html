@@ -33,84 +33,271 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Why approximation methods?</h2>
-    <p>Beyond the infinite well, harmonic oscillator, and hydrogen atom, almost no Hamiltonian can be solved exactly. Perturbation theory handles small tweaks $H = H_0 + H'$ to a known system; the variational method gives an upper bound on the ground-state energy for <i>any</i> Hamiltonian.</p>
+    <h2>When exact solutions run out</h2>
+    <p>Very few Hamiltonians can be solved exactly.</p>
+    <div class="idea">Perturbation theory corrects a solved problem for a small extra term. The variational method bounds the ground-state energy of any Hamiltonian from above.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Non-degenerate perturbation theory">
-    <h2>Step 2 · Non-degenerate perturbation theory</h2>
-    <div class="idea">For $H = H_0 + H'$ where $H_0 |n^{(0)}\rangle = E_n^{(0)} |n^{(0)}\rangle$:<br>• <b>First-order energy shift:</b> $$E_n^{(1)} = \langle n^{(0)} | H' | n^{(0)} \rangle.$$<br>• <b>Second-order energy shift:</b> $$E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | H' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}.$$<br>• <b>First-order state:</b> $$|n^{(1)}\rangle = \sum_{m \neq n} \frac{\langle m^{(0)} | H' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}} |m^{(0)}\rangle.$$</div>
-    <div class="remember">For the ground state ($n = 0$), $E_0^{(0)} - E_m^{(0)} &lt; 0$ for all $m \neq 0$, so $E_0^{(2)} \le 0$ <b>always</b>!</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      A 1-D harmonic oscillator is perturbed by $H' = \lambda x^3$. What is the first-order energy shift $E_n^{(1)}$?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the energies of the harmonic oscillator.<br>(2) Write the normalised eigenfunctions of an infinite well on $0 \lt x \lt a$.<br>(3) When does $\langle\psi|\hat x|\psi\rangle$ vanish by symmetry?<br>(4) Find the eigenvalues of $\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$.
       <div class="walk">
-        <div class="ln">$E_n^{(1)} = \langle n | \lambda x^3 | n \rangle = 0$ by parity ($x^3$ is odd, $|n|^2$ is even).</div>
+        <div class="ln">(1) $(n + \tfrac12)\hbar\omega$.</div>
+        <div class="ln">(2) $\sqrt{2/a}\sin(n\pi x/a)$.</div>
+        <div class="ln">(3) When $\psi$ has definite parity, because $x$ is odd.</div>
+        <div class="ln">(4) $\pm1$.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Degenerate perturbation theory">
-    <h2>Step 3 · Degenerate perturbation theory</h2>
-    <div class="idea">If $E_n^{(0)}$ is $d$-fold degenerate, the denominators $E_n^{(0)} - E_m^{(0)}$ vanish! Instead, form the $d \times d$ matrix $W_{ij} = \langle \psi_i^{(0)} | H' | \psi_j^{(0)} \rangle$ within the degenerate subspace and find its <b>eigenvalues</b>. Those eigenvalues are the first-order energy shifts $E^{(1)}$.</div>
-    <div class="example"><span class="tagline">Worked example: $2\times 2$ degenerate perturbation</span>
+  <section class="step" data-title="First order">
+    <h2>Step 3 · First-order energy</h2>
+    <div class="idea">$E_n^{(1)} = \langle n|H'|n\rangle$: the average of the perturbation in the unperturbed state.</div>
+    <div class="example"><span class="tagline">Worked example: A delta bump $H' = \alpha\,\delta(x - a/2)$ in an infinite well of width $a$</span>
       <div class="walk">
-        <div class="ln">Suppose $H_0$ has two degenerate states $|1\rangle, |2\rangle$ with energy $E_0$, and $H'$ has matrix $W = \begin{pmatrix} 0 & V \\ V & 0 \end{pmatrix}$ in this subspace.</div>
-        <div class="ln">The eigenvalues of $W$ are $\pm V$, so the degeneracy splits into $E_0 + V$ and $E_0 - V$.</div>
+        <div class="ln">$E_n^{(1)} = \alpha|\psi_n(a/2)|^2$.</div>
+        <div class="ln">$= \dfrac{2\alpha}{a}\sin^2\dfrac{n\pi}{2}$.</div>
+        <div class="ln">Odd $n$ shift by $2\alpha/a$. Even $n$ have a node there and do not shift.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A harmonic oscillator is perturbed by $H' = \lambda x^4$. Find the first-order shift of the ground state. (Take $\langle0|x^4|0\rangle = 3\hbar^2/4m^2\omega^2$.)
+      <div class="walk">
+        <div class="ln">$E_0^{(1)} = \lambda\langle0|x^4|0\rangle$.</div>
+        <div class="ln">$= \dfrac{3\lambda\hbar^2}{4m^2\omega^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_n^{(1)} = \langle n|H'|n\rangle$; it vanishes if $H'$ is odd and the state has definite parity.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="Variational method">
-    <h2>Step 4 · The variational principle</h2>
-    <div class="idea">For <b>any</b> normalised trial wave function $|\psi(\alpha)\rangle$:
-    $$E(\alpha) = \frac{\langle \psi(\alpha) | H | \psi(\alpha) \rangle}{\langle \psi(\alpha) | \psi(\alpha) \rangle} \ge E_0.$$
-    Minimise $E(\alpha)$ with respect to the variational parameter(s) $\alpha$ ($\frac{dE}{d\alpha} = 0$) to get the tightest upper bound on the ground-state energy $E_0$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      If a trial function $\psi(x) = e^{-\alpha x^2}$ for $H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + \frac{1}{2}m\omega^2 x^2$ gives $E(\alpha) = \frac{\hbar^2 \alpha}{2m} + \frac{m\omega^2}{8\alpha}$, find the optimal $\alpha$ and minimum $E$.
+  <section class="step" data-title="Second order">
+    <h2>Step 4 · Second-order energy</h2>
+    <div class="idea">$E_n^{(2)} = \sum_{k\ne n}\dfrac{|\langle k|H'|n\rangle|^2}{E_n^{(0)} - E_k^{(0)}}$.</div>
+    <p>Levels push each other apart. The ground state can only move down.</p>
+    <div class="example"><span class="tagline">Worked example: The oscillator with $H' = -fx$, from the ground state</span>
       <div class="walk">
-        <div class="ln">$\dfrac{dE}{d\alpha} = \dfrac{\hbar^2}{2m} - \dfrac{m\omega^2}{8\alpha^2} = 0 \implies \alpha = \dfrac{m\omega}{2\hbar}$.</div>
-        <div class="ln">$E_{\min} = \frac{1}{4}\hbar\omega + \frac{1}{4}\hbar\omega = \frac{1}{2}\hbar\omega$ (exact, because the trial function is the true Gaussian ground state!).</div>
+        <div class="ln">Only $k = 1$ couples, with $\langle1|x|0\rangle = \sqrt{\hbar/2m\omega}$.</div>
+        <div class="ln">$E_0^{(2)} = \dfrac{f^2\hbar/2m\omega}{-\hbar\omega} = -\dfrac{f^2}{2m\omega^2}$.</div>
+        <div class="ln">Completing the square gives exactly this shift, so all higher orders vanish.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A two-level system has $H = \begin{pmatrix}E_1&amp;V\\V&amp;E_2\end{pmatrix}$ with $V \ll E_2 - E_1$. Find both energies to second order.
+      <div class="walk">
+        <div class="ln">The first-order shifts vanish.</div>
+        <div class="ln">$E_- = E_1 - \dfrac{V^2}{E_2 - E_1}$ and $E_+ = E_2 + \dfrac{V^2}{E_2 - E_1}$.</div>
+      </div>
+    </div>
+    <div class="remember">Coupled levels repel, and the ground-state second-order shift is never positive.</div>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Textbook Part C problems">
-    <h2>Step 5 · Textbook Part C problems (Griffiths &amp; Zettili)</h2>
-    <div class="example"><span class="tagline">Worked Part C (method of Griffiths 1e §6.2, pp. 227–235): Linear Stark effect in $n=2$ hydrogen</span>
+  <section class="step" data-title="The corrected state">
+    <h2>Step 5 · The first-order state</h2>
+    <div class="idea">$|n^{(1)}\rangle = \sum_{k\ne n}\dfrac{\langle k|H'|n\rangle}{E_n^{(0)} - E_k^{(0)}}|k\rangle$. The expansion needs each coefficient to be much less than $1$.</div>
+    <div class="example"><span class="tagline">Worked example: The polarisability of the oscillator</span>
       <div class="walk">
-        <div class="ln">Perturbation $H' = e\mathcal{E}z$. For $n=2$, the four degenerate states are $|200\rangle, |211\rangle, |210\rangle, |21-1\rangle$.</div>
-        <div class="ln">Since $[L_z, z] = 0$, $z$ only connects states with the same $m$. And by parity ($z$ is odd), $\langle n\ell m|z|n\ell m\rangle = 0$.</div>
-        <div class="ln">Thus $|21\pm 1\rangle$ have $E^{(1)} = 0$, while in $\{|200\rangle, |210\rangle\}$ we get $W = \begin{pmatrix} 0 & -3ea_0\mathcal{E} \\ -3ea_0\mathcal{E} & 0 \end{pmatrix}$.</div>
-        <div class="ln">Eigenvalues of $W$ are $\pm 3ea_0\mathcal{E}$, so $n=2$ splits into $E_2 + 3ea_0\mathcal{E},\ E_2,\ E_2,\ E_2 - 3ea_0\mathcal{E}$.</div>
+        <div class="ln">With $H' = -qEx$: $|0^{(1)}\rangle = \dfrac{qE\sqrt{\hbar/2m\omega}}{\hbar\omega}|1\rangle$.</div>
+        <div class="ln">$\langle x\rangle = 2\sqrt{\hbar/2m\omega}\times\dfrac{qE\sqrt{\hbar/2m\omega}}{\hbar\omega} = \dfrac{qE}{m\omega^2}$.</div>
+        <div class="ln">The induced dipole is $q\langle x\rangle$, so the polarisability is $q^2/m\omega^2$.</div>
       </div>
     </div>
-    <div class="try"><span class="tagline">✍️ Part C drill (Griffiths 1e §7.1): Variational bound for $V(x) = -\gamma\delta(x)$</span>
-      Using $\psi(x) = e^{-ax^2}$, compute $\langle T\rangle = \frac{\hbar^2 a}{2m}$ and $\langle V\rangle = -\gamma\sqrt{\frac{2a}{\pi}}$, and minimise $E(a)$.
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does a permanent first-order dipole moment vanish for a non-degenerate state of definite parity?
       <div class="walk">
-        <div class="ln">Set $\dfrac{dE}{da} = \dfrac{\hbar^2}{2m} - \dfrac{\gamma}{\sqrt{2\pi a}} = 0 \implies \sqrt{a} = \dfrac{m\gamma}{\hbar^2}\sqrt{\dfrac{2}{\pi}}$.</div>
-        <div class="ln">Substitute back: $E_{\min} = -\dfrac{m\gamma^2}{\pi\hbar^2}$ (within $36\%$ of exact $-\frac{m\gamma^2}{2\hbar^2}$).</div>
+        <div class="ln">$\mathbf r$ is odd and $|\psi|^2$ is even.</div>
+        <div class="ln">So $\langle\psi|\mathbf r|\psi\rangle = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">A sum over other states with coefficient $\langle k|H'|n\rangle/(E_n - E_k)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Degenerate levels">
+    <h2>Step 6 · Degenerate perturbation theory</h2>
+    <div class="idea">Inside a degenerate level, diagonalise the matrix $W_{ij} = \langle i|H'|j\rangle$. Its eigenvalues are the first-order shifts.</div>
+    <div class="example"><span class="tagline">Worked example: $H_0$ has energies $1, 2, 2$ and $H' = \epsilon\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}$</span>
+      <div class="walk">
+        <div class="ln">The degenerate level uses states $2$ and $3$.</div>
+        <div class="ln">Their block is $\epsilon\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$.</div>
+        <div class="ln">The shifts are $\pm\epsilon$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A two-dimensional square box has the degenerate states $(1,2)$ and $(2,1)$. The perturbation gives $W_{11} = W_{22} = A$ and $W_{12} = W_{21} = B$. Find the shifts and the correct zeroth-order states.
+      <div class="walk">
+        <div class="ln">The eigenvalues are $A \pm B$.</div>
+        <div class="ln">The states are $(\psi_{12} \pm \psi_{21})/\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="remember">Diagonalise $H'$ within that level; its eigenvalues are the first-order shifts.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Good states">
+    <h2>Step 7 · Choosing good states</h2>
+    <div class="idea">If a Hermitian operator $A$ commutes with $H_0$ and $H'$, its eigenstates with different eigenvalues do not mix.</div>
+    <div class="example"><span class="tagline">Worked example: A perturbation $H' = aL^2$ on the 2p level of hydrogen</span>
+      <div class="walk">
+        <div class="ln">$L^2$ commutes with $H_0$ and with itself.</div>
+        <div class="ln">The 2p states are already eigenstates, with $L^2 = 2\hbar^2$.</div>
+        <div class="ln">The shift is $2a\hbar^2$, and it is exact. Every higher order vanishes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which operator gives good states for the Stark perturbation $H' = eEz$?
+      <div class="walk">
+        <div class="ln">$L_z$ commutes with $z$.</div>
+        <div class="ln">So states with different $m$ do not mix.</div>
+      </div>
+    </div>
+    <div class="remember">Eigenstates of an operator commuting with both $H_0$ and $H'$, with distinct eigenvalues.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Stark effect">
+    <h2>Step 8 · The linear Stark effect in n = 2</h2>
+    <div class="idea">The $n = 2$ level of hydrogen is four-fold degenerate and mixes states of opposite parity, so it shifts linearly in the field (Griffiths §6.2).</div>
+    <div class="example"><span class="tagline">Worked example: $H' = eEz$ on $|200\rangle, |210\rangle, |211\rangle, |21{-}1\rangle$</span>
+      <div class="walk">
+        <div class="ln">$m$ is conserved, and $z$ is odd.</div>
+        <div class="ln">Only $\langle200|z|210\rangle = -3a$ survives.</div>
+        <div class="ln">The block is $\begin{pmatrix}0&amp;-3eaE\\-3eaE&amp;0\end{pmatrix}$, with eigenvalues $\pm3eaE$.</div>
+        <div class="ln">The level splits into $E_2 + 3eaE$, $E_2$ (twice) and $E_2 - 3eaE$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does the hydrogen ground state have no linear Stark effect?
+      <div class="walk">
+        <div class="ln">It is non-degenerate with even parity, so $\langle100|z|100\rangle = 0$.</div>
+        <div class="ln">Its leading shift is quadratic in $E$.</div>
+      </div>
+    </div>
+    <div class="remember">$\pm3eaE$ for the two $m = 0$ mixtures; $m = \pm1$ do not shift.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Variational principle">
+    <h2>Step 9 · The variational principle</h2>
+    <div class="idea">For any trial state, $\dfrac{\langle\psi|H|\psi\rangle}{\langle\psi|\psi\rangle} \ge E_0$.</div>
+    <div class="example"><span class="tagline">Worked example: Why it holds</span>
+      <div class="walk">
+        <div class="ln">Expand $\psi = \sum c_n\phi_n$ in exact eigenstates.</div>
+        <div class="ln">$\langle H\rangle = \sum|c_n|^2E_n / \sum|c_n|^2$.</div>
+        <div class="ln">Every $E_n \ge E_0$, so the average is at least $E_0$.</div>
+      </div>
+    </div>
+    <p>A trial state orthogonal to the ground state, for example by parity, bounds the first excited energy.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A trial function $e^{-\alpha x^2}$ for the harmonic oscillator gives $E(\alpha) = \dfrac{\hbar^2\alpha}{2m} + \dfrac{m\omega^2}{8\alpha}$. Find the best bound.
+      <div class="walk">
+        <div class="ln">$\dfrac{dE}{d\alpha} = 0$ gives $\alpha = m\omega/2\hbar$.</div>
+        <div class="ln">$E = \tfrac12\hbar\omega$, which is exact because the trial family contains the true state.</div>
+      </div>
+    </div>
+    <div class="remember">Any trial state gives an energy at or above the true ground energy.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Variational calculations">
+    <h2>Step 10 · Two standard trial functions</h2>
+    <div class="idea">Choose a trial function that obeys the boundary conditions and has the right symmetry.</div>
+    <div class="example"><span class="tagline">Worked example: Infinite well on $|x| \lt a$ with $\psi = a^2 - x^2$</span>
+      <div class="walk">
+        <div class="ln">$\int\psi^2dx = \dfrac{16a^5}{15}$.</div>
+        <div class="ln">$\int\psi'^2dx = \dfrac{8a^3}{3}$.</div>
+        <div class="ln">$E = \dfrac{\hbar^2}{2m}\cdot\dfrac{8a^3/3}{16a^5/15} = \dfrac{5\hbar^2}{4ma^2}$.</div>
+        <div class="ln">The exact value is $\pi^2\hbar^2/8ma^2 = 1.234\,\hbar^2/ma^2$, just below $1.25$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $V = -\gamma\delta(x)$ the trial function $e^{-bx^2}$ gives $E(b) = \dfrac{\hbar^2b}{2m} - \gamma\sqrt{\dfrac{2b}{\pi}}$. Minimise it.
+      <div class="walk">
+        <div class="ln">$\dfrac{dE}{db} = 0$ gives $\sqrt b = \dfrac{m\gamma}{\hbar^2}\sqrt{\dfrac2\pi}$.</div>
+        <div class="ln">$E = -\dfrac{m\gamma^2}{\pi\hbar^2}$, above the exact $-m\gamma^2/2\hbar^2$.</div>
+      </div>
+    </div>
+    <p>For helium, using a screened charge $Z_{eff} = 27/16$ gives $-77.5$ eV against the measured $-79.0$ eV.</p>
+    <div class="remember">It is an upper bound, and its error is second order in the error of the trial function.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">CSIR favours one-line first-order shifts and small degenerate matrices.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q54</span>
+      A variational calculation uses the normalised trial function $\psi = \dfrac{\sqrt{15}}{4a^{5/2}}(a^2 - x^2)$ for the infinite well $|x| \le a$. The estimated ground-state energy is<br>(A) $\dfrac{5\hbar^2}{3ma^2}$ &nbsp; (B) $\dfrac{3\hbar^2}{2ma^2}$ &nbsp; (C) $\dfrac{3\hbar^2}{5ma^2}$ &nbsp; (D) $\dfrac{5\hbar^2}{4ma^2}$
+      <div class="walk">
+        <div class="ln">From the worked step above, $E = 5\hbar^2/4ma^2$.</div>
+        <div class="ln">The answer is <b>(D)</b>. The printed paper shows $h$ where $\hbar$ is meant.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q58</span>
+      A particle of mass $m$ is in an infinite well $-a \lt x \lt a$. The perturbation is $H' = b(a - x)$ inside the well. Find the first-order correction to the ground-state energy.<br>(A) $ba/2$ &nbsp; (B) $ba/\sqrt2$ &nbsp; (C) $2ba$ &nbsp; (D) $ba$
+      <div class="walk">
+        <div class="ln">The ground-state density is even, so $\langle x\rangle = 0$.</div>
+        <div class="ln">$E^{(1)} = ba - b\langle x\rangle = ba$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q67</span>
+      A perturbation $V = aL^2$ is added to the hydrogen atom. Spin is neglected. Find the shift of the 2p level up to second order in $a$.<br>(A) $0$ &nbsp; (B) $2a\hbar^2 + a^2\hbar^4$ &nbsp; (C) $2a\hbar^2$ &nbsp; (D) $a\hbar^2 + \tfrac32a^2\hbar^4$
+      <div class="walk">
+        <div class="ln">$L^2 = 2\hbar^2$ exactly, and $V$ does not mix levels.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q64</span>
+      A three-state system has $H_0 = \mathrm{diag}(1, 2, 2)$ and is perturbed by $H' = \epsilon\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}$ with $\epsilon \ll 1$. The first-order shift of the level $E_0 = 2$ is<br>(A) $\epsilon, -2\epsilon$ &nbsp; (B) $-\epsilon, 2\epsilon$ &nbsp; (C) $\pm\epsilon$ &nbsp; (D) $\pm2\epsilon$
+      <div class="walk">
+        <div class="ln">Keep the block of states $2$ and $3$.</div>
+        <div class="ln">Its eigenvalues are $\pm\epsilon$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Whether the level is degenerate, and whether symmetry makes matrix elements vanish.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) A constant $V_0$ is added everywhere. Find the first and second-order shifts.
+      <div class="walk">
+        <div class="ln">The first-order shift is $V_0$.</div>
+        <div class="ln">The second-order shift is $0$, since a constant does not couple different states.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) An infinite well $0 \lt x \lt a$ has $H' = V_0$ for $0 \lt x \lt a/2$. Find the first-order shift of every level.
+      <div class="walk">
+        <div class="ln">Each density puts half its weight in each half.</div>
+        <div class="ln">$E_n^{(1)} = V_0/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the ground-state shift of an oscillator under $H' = \tfrac12\delta k\,x^2$ to second order, and compare with the exact result.
+      <p class="hint">Expand $\tfrac12\hbar\sqrt{(k+\delta k)/m}$.</p>
+      <div class="walk">
+        <div class="ln">Exact: $\tfrac12\hbar\omega\sqrt{1 + \delta k/k}$.</div>
+        <div class="ln">To second order: $\tfrac12\hbar\omega\left[1 + \dfrac{\delta k}{2k} - \dfrac{\delta k^2}{8k^2}\right]$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 13 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 6 · Explain it back</h2>
-    <ol>
-      <li>Why is the second-order perturbation shift to the ground-state energy always $\le 0$?</li>
-      <li>What do you do when the unperturbed level is $d$-fold degenerate?</li>
-      <li>What does the variational principle guarantee about $E(\alpha)$?</li>
-    </ol>
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does the non-degenerate formula fail for a degenerate level?<br>(2) Why can the variational method never go below the true ground state?
       <div class="walk">
-        <div class="ln">1. Every term has a non-negative numerator $|\langle m|H'|0\rangle|^2$ and a negative denominator $E_0^{(0)} - E_m^{(0)} &lt; 0$.</div>
-        <div class="ln">2. Diagonalise the $d\times d$ matrix of $H'$ inside the degenerate subspace; its eigenvalues are the first-order shifts.</div>
-        <div class="ln">3. $E(\alpha)$ is always greater than or equal to the true ground-state energy $E_0$.</div>
+        <div class="ln">(1) Its denominators vanish, and the starting states are not fixed.</div>
+        <div class="ln">(2) Its result is a weighted average of exact energies, all at least $E_0$.</div>
       </div>
     </div>
   </section>

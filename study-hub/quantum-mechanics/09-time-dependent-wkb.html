@@ -33,55 +33,300 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Transitions and semiclassical physics</h2>
-    <p>When a time-dependent field (like light) hits an atom, it drives transitions between stationary states—described by <b>time-dependent perturbation theory</b> and <b>Fermi's Golden Rule</b>. Meanwhile, the <b>WKB approximation</b> bridges quantum mechanics and classical mechanics for slowly varying potentials.</p>
+    <h2>Transitions and slow potentials</h2>
+    <p>Light falling on an atom drives jumps between its levels.</p>
+    <div class="idea">Time-dependent perturbation theory gives the rate of those jumps. The WKB method gives energies and tunnelling rates when the potential varies slowly.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Fermi's Golden Rule">
-    <h2>Step 2 · Time-dependent perturbation &amp; Fermi's Golden Rule</h2>
-    <div class="idea">For a perturbation $V(t)$ turning on at $t = 0$, the first-order transition amplitude from $|i\rangle$ to $|f\rangle$ ($f \neq i$) is:
-    $$c_f(t) = -\frac{i}{\hbar} \int_0^t \langle f | V(t') | i \rangle\, e^{i\omega_{fi} t'}\,dt', \qquad \omega_{fi} = \frac{E_f - E_i}{\hbar}.$$
-    For a harmonic perturbation $V(t) = V_0 e^{-i\omega t}$ into a continuum with density of states $\rho(E_f)$, the transition rate is given by <b>Fermi's Golden Rule</b>:
-    $$\Gamma_{i \to f} = \frac{2\pi}{\hbar} |\langle f | V_0 | i \rangle|^2 \rho(E_f).$$</div>
-    <div class="remember">Electric dipole selection rules ($\mathbf{r}$ is odd, rank-1): $\Delta \ell = \pm 1$ and $\Delta m = 0, \pm 1$.</div>
-  </section>
-
-  <!-- STEP 3 -->
-  <section class="step" data-title="WKB quantisation">
-    <h2>Step 3 · The WKB approximation</h2>
-    <div class="idea">For a slowly varying potential $V(x)$ with local momentum $p(x) = \sqrt{2m(E - V(x))}$:<br>• <b>Two soft turning points</b> (like a smooth well):
-    $$\int_{x_1}^{x_2} p(x)\,dx = \left(n + \frac{1}{2}\right)\pi\hbar, \qquad n = 0, 1, 2, \dots$$
-    • <b>One hard wall + one soft turning point</b>: $(n + \frac{3}{4})\pi\hbar$.<br>• <b>Two hard walls</b>: $(n + 1)\pi\hbar$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Use WKB quantisation to find the energy levels of a particle in a 1-D harmonic oscillator $V(x) = \frac{1}{2}m\omega^2 x^2$.
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the time-dependent Schrödinger equation.<br>(2) How does an energy eigenstate evolve in time?<br>(3) Define the de Broglie wavelength.<br>(4) Write $\int_{-\infty}^\infty e^{-t^2/\tau^2}dt$.
       <div class="walk">
-        <div class="ln">Turning points: $x_{1,2} = \pm \sqrt{2E/(m\omega^2)}$.</div>
-        <div class="ln">$\int_{-x_0}^{x_0} \sqrt{2mE - m^2\omega^2 x^2}\,dx = \dfrac{\pi E}{\omega}$ (area of an ellipse!).</div>
-        <div class="ln">Set $\dfrac{\pi E}{\omega} = (n + \frac{1}{2})\pi\hbar \implies E_n = (n + \frac{1}{2})\hbar\omega$ (exact!).</div>
+        <div class="ln">(1) $i\hbar\,\partial_t\psi = H\psi$.</div>
+        <div class="ln">(2) It is multiplied by $e^{-iEt/\hbar}$.</div>
+        <div class="ln">(3) $\lambda = h/p$.</div>
+        <div class="ln">(4) $\sqrt\pi\,\tau$.</div>
       </div>
     </div>
   </section>
 
+  <!-- STEP 3 -->
+  <section class="step" data-title="Transition amplitude">
+    <h2>Step 3 · The first-order amplitude</h2>
+    <div class="idea">Starting in $|i\rangle$, $c_f(t) = -\dfrac{i}{\hbar}\int_0^t\langle f|V(t')|i\rangle\,e^{i\omega_{fi}t'}dt'$, with $\omega_{fi} = (E_f - E_i)/\hbar$. The probability is $|c_f|^2$.</div>
+    <div class="example"><span class="tagline">Worked example: A perturbation $V_0e^{-t/\tau}$ switched on at $t = 0$, at very late times</span>
+      <div class="walk">
+        <div class="ln">$c_f = -\dfrac{iV_{fi}}{\hbar}\int_0^\infty e^{(i\omega - 1/\tau)t}dt$.</div>
+        <div class="ln">The integral is $\dfrac{1}{1/\tau - i\omega}$.</div>
+        <div class="ln">$P = \dfrac{|V_{fi}|^2}{\hbar^2(\omega^2 + 1/\tau^2)}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An oscillator of mass $m$ and charge $q$ in its ground state sees the field $E(t) = E_0e^{-t^2/\tau^2}$ for all time. Find the probability of ending in the first excited state.
+      <p class="hint">Use $\int e^{-t^2/\tau^2 + i\omega t}dt = \sqrt\pi\,\tau\,e^{-\omega^2\tau^2/4}$.</p>
+      <div class="walk">
+        <div class="ln">$\langle1|V|0\rangle = -qE(t)\sqrt{\hbar/2m\omega}$.</div>
+        <div class="ln">$P = \dfrac{q^2E_0^2}{\hbar^2}\cdot\dfrac{\hbar}{2m\omega}\cdot\pi\tau^2e^{-\omega^2\tau^2/2}$.</div>
+        <div class="ln">$P = \dfrac{\pi q^2E_0^2\tau^2}{2m\hbar\omega}e^{-\omega^2\tau^2/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$c_f = -\frac i\hbar\int V_{fi}(t)e^{i\omega_{fi}t}dt$: the Fourier transform of the perturbation at the transition frequency.</div>
+  </section>
+
   <!-- STEP 4 -->
-  <section class="step" data-title="WKB tunnelling">
-    <h2>Step 4 · WKB barrier tunnelling</h2>
-    <div class="idea">For a barrier $V(x) &gt; E$ between turning points $x_1$ and $x_2$, the transmission probability is:
-    $$T \approx \exp\!\left(-\frac{2}{\hbar}\int_{x_1}^{x_2} \sqrt{2m\big(V(x) - E\big)}\,dx\right).$$</div>
+  <section class="step" data-title="Constant and periodic">
+    <h2>Step 4 · Constant and periodic perturbations</h2>
+    <div class="idea">For a constant $V$ switched on at $t = 0$: $P = \dfrac{|V_{fi}|^2}{\hbar^2}\,\dfrac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}$.</div>
+    <p>For $V\cos\omega t$ the same shape appears, centred on $\omega = \pm\omega_{fi}$. These are absorption and stimulated emission.</p>
+    <div class="example"><span class="tagline">Worked example: Read the sinc-squared shape</span>
+      <div class="walk">
+        <div class="ln">At resonance the height is $|V|^2t^2/\hbar^2$.</div>
+        <div class="ln">The width in frequency is about $2\pi/t$.</div>
+        <div class="ln">The area therefore grows as $t$, which gives a constant rate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a constant perturbation and $\omega_{fi} \ne 0$, what is the largest probability, and when is it first reached?
+      <div class="walk">
+        <div class="ln">The maximum is $4|V_{fi}|^2/\hbar^2\omega_{fi}^2$.</div>
+        <div class="ln">It is first reached at $t = \pi/\omega_{fi}$.</div>
+      </div>
+    </div>
+    <div class="remember">It drives transitions when $\hbar\omega = |E_f - E_i|$: absorption upward, stimulated emission downward.</div>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Explain it back">
-    <h2>Step 5 · Explain it back</h2>
-    <ol>
-      <li>What are the two factors in Fermi's Golden Rule?</li>
-      <li>How does the Maslov phase ($\frac{1}{2}\pi\hbar$ vs $\frac{3}{4}\pi\hbar$ vs $\pi\hbar$) depend on the turning points?</li>
-    </ol>
-    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+  <section class="step" data-title="Rabi oscillation">
+    <h2>Step 5 · The exact two-level answer</h2>
+    <div class="idea">Near resonance, $P(t) = \dfrac{\Omega^2}{\Omega^2 + \Delta^2}\sin^2\dfrac{\sqrt{\Omega^2 + \Delta^2}\,t}{2}$, with Rabi frequency $\Omega$ and detuning $\Delta = \omega - \omega_0$.</div>
+    <div class="example"><span class="tagline">Worked example: At exact resonance</span>
       <div class="walk">
-        <div class="ln">1. The squared matrix element $|\langle f|V_0|i\rangle|^2$ and the final density of states $\rho(E_f)$.</div>
-        <div class="ln">2. Each soft turning point contributes $\frac{1}{4}\pi\hbar$ (so two soft = $\frac{1}{2}\pi\hbar$); each hard wall contributes $\frac{1}{2}\pi\hbar$ (so two hard = $\pi\hbar$).</div>
+        <div class="ln">$P = \sin^2(\Omega t/2)$.</div>
+        <div class="ln">A pulse with $\Omega t = \pi$ transfers the atom completely.</div>
+        <div class="ln">A pulse with $\Omega t = \pi/2$ leaves an equal superposition.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the largest transition probability when the detuning equals the Rabi frequency.
+      <div class="walk">
+        <div class="ln">$\Omega^2/(\Omega^2 + \Delta^2) = 1/2$.</div>
+      </div>
+    </div>
+    <div class="remember">$P = \frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2(\sqrt{\Omega^2+\Delta^2}\,t/2)$; first-order theory is its short-time limit.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Golden Rule">
+    <h2>Step 6 · Fermi's Golden Rule</h2>
+    <div class="idea">Into a continuum, the rate is $\Gamma = \dfrac{2\pi}{\hbar}|\langle f|V|i\rangle|^2\rho(E_f)$.</div>
+    <p>It holds for times long compared with $1/\omega$ scales, but short enough that the initial state is not much depleted.</p>
+    <div class="example"><span class="tagline">Worked example: Density of states for a free particle in a box of volume $L^3$</span>
+      <div class="walk">
+        <div class="ln">States in $k$-space are spaced by $2\pi/L$.</div>
+        <div class="ln">$dN = \left(\dfrac L{2\pi}\right)^3k^2\,dk\,d\Omega$.</div>
+        <div class="ln">With $E = \hbar^2k^2/2m$: $\rho(E) = \left(\dfrac L{2\pi}\right)^3\dfrac{mk}{\hbar^2}d\Omega$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A transition has rate $\Gamma = 5\times10^8$ s⁻¹. Find the lifetime of the upper state and the natural width in eV. (Take $\hbar = 6.6\times10^{-16}$ eV s.)
+      <div class="walk">
+        <div class="ln">$\tau = 1/\Gamma = 2$ ns.</div>
+        <div class="ln">$\hbar\Gamma = 3.3\times10^{-7}$ eV.</div>
+      </div>
+    </div>
+    <div class="remember">Rate $= (2\pi/\hbar)|V_{fi}|^2\rho(E_f)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Selection rules">
+    <h2>Step 7 · Electric dipole selection rules</h2>
+    <div class="idea">A dipole transition needs $\langle f|\mathbf r|i\rangle \ne 0$: $\Delta\ell = \pm1$, $\Delta m = 0, \pm1$, and $\Delta s = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Why $\Delta\ell$ must be odd</span>
+      <div class="walk">
+        <div class="ln">$\mathbf r$ is odd under parity.</div>
+        <div class="ln">The states have parity $(-1)^\ell$.</div>
+        <div class="ln">The integral vanishes unless the two parities differ.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of 2s → 1s, 2p → 1s and 3d → 1s are electric dipole allowed?
+      <div class="walk">
+        <div class="ln">Only 2p → 1s has $\Delta\ell = \pm1$.</div>
+        <div class="ln">So 2s is metastable: it decays by emitting two photons.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta\ell = \pm1$, $\Delta m = 0,\pm1$, $\Delta s = 0$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Radiation">
+    <h2>Step 8 · Semiclassical theory of radiation</h2>
+    <div class="idea">Treat the atom by quantum mechanics and the light as a classical wave. This gives absorption and stimulated emission, with equal coefficients $B$.</div>
+    <p>Spontaneous emission does not follow. Einstein obtained it from thermal equilibrium: $\dfrac{A}{B} = \dfrac{\hbar\omega^3}{\pi^2c^3}$.</p>
+    <p>Its value is $A = \dfrac{\omega^3|\mathbf d_{fi}|^2}{3\pi\varepsilon_0\hbar c^3}$, with $\mathbf d$ the dipole matrix element.</p>
+    <div class="example"><span class="tagline">Worked example: How does the lifetime depend on the transition energy?</span>
+      <div class="walk">
+        <div class="ln">$A \propto \omega^3$ at fixed dipole moment.</div>
+        <div class="ln">Doubling the energy shortens the lifetime by a factor $8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In hydrogen-like ions, how does the 2p → 1s rate scale with $Z$?
+      <p class="hint">$\omega$ and $d$ scale differently with $Z$.</p>
+      <div class="walk">
+        <div class="ln">$\omega \propto Z^2$ and $d \propto 1/Z$.</div>
+        <div class="ln">$A \propto Z^6\cdot Z^{-2} = Z^4$.</div>
+      </div>
+    </div>
+    <div class="remember">$A/B = \hbar\omega^3/\pi^2c^3$; absorption and stimulated emission have equal B (for equal degeneracies).</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Sudden and adiabatic">
+    <h2>Step 9 · Sudden and adiabatic changes</h2>
+    <div class="idea">A <b>sudden</b> change leaves the wave function as it was. A very <b>slow</b> change keeps the system in the corresponding eigenstate.</div>
+    <div class="example"><span class="tagline">Worked example: Tritium beta decay turns a hydrogen atom into a He⁺ ion suddenly</span>
+      <div class="walk">
+        <div class="ln">The overlap of the two 1s states is $\left(\dfrac{2\sqrt{ZZ'}}{Z+Z'}\right)^3 = \left(\dfrac{2\sqrt2}{3}\right)^3$.</div>
+        <div class="ln">The probability of the new ground state is $\left(\dfrac89\right)^3 = \dfrac{512}{729} = 0.70$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle is in the ground state of a well of width $a$. The width is changed to $2a$. Find the final energy if the change is very slow, and the probability of the new ground state if it is sudden.
+      <div class="walk">
+        <div class="ln">Slow: it stays in $n = 1$, so $E = E_1/4$.</div>
+        <div class="ln">Sudden: the overlap is $\dfrac{4\sqrt2}{3\pi}$, so $P = \dfrac{32}{9\pi^2} = 0.36$.</div>
+      </div>
+    </div>
+    <div class="remember">Sudden: the state is unchanged, so expand it in the new basis. Adiabatic: it stays in the same level.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="WKB wave function">
+    <h2>Step 10 · The WKB approximation</h2>
+    <div class="idea">For slowly varying $V$, $\psi \approx \dfrac{C}{\sqrt{p(x)}}\exp\left(\pm\dfrac i\hbar\int p\,dx\right)$, with $p = \sqrt{2m(E - V)}$.</div>
+    <p>It is valid when the wavelength changes little over one wavelength, $|d\lambda/dx| \ll 2\pi$. It fails at turning points.</p>
+    <div class="example"><span class="tagline">Worked example: What does $1/\sqrt p$ mean?</span>
+      <div class="walk">
+        <div class="ln">$|\psi|^2 \propto 1/p$.</div>
+        <div class="ln">A classical particle spends time $\propto 1/v$ in each interval.</div>
+        <div class="ln">So the particle is most likely where it moves slowly.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Where is the WKB wave function largest for an oscillator in a high level?
+      <div class="walk">
+        <div class="ln">Near the turning points, where the classical speed is smallest.</div>
+      </div>
+    </div>
+    <div class="remember">$\psi \approx C p^{-1/2}e^{\pm i\int p\,dx/\hbar}$, valid away from turning points.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="WKB quantisation">
+    <h2>Step 11 · WKB energy levels</h2>
+    <div class="idea">$\int_{x_1}^{x_2}p\,dx = (n + \gamma)\pi\hbar$, with $\gamma = \tfrac12$ for two soft walls, $\tfrac34$ for one hard wall, and $1$ for two hard walls ($n = 0, 1, \dots$).</div>
+    <div class="example"><span class="tagline">Worked example: The harmonic oscillator</span>
+      <div class="walk">
+        <div class="ln">The integral is half the area of the phase-space ellipse.</div>
+        <div class="ln">It equals $\pi E/\omega$.</div>
+        <div class="ln">$E_n = (n + \tfrac12)\hbar\omega$, which is exact here.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A ball of mass $m$ bounces on a hard floor under gravity $g$. Find its WKB energy levels.
+      <p class="hint">There is one hard wall at $x = 0$ and one soft turning point at $x = E/mg$.</p>
+      <div class="walk">
+        <div class="ln">$\int_0^{E/mg}\sqrt{2m(E - mgx)}\,dx = \dfrac{2\sqrt{2m}\,E^{3/2}}{3mg}$.</div>
+        <div class="ln">Set it equal to $(n + \tfrac34)\pi\hbar$.</div>
+        <div class="ln">$E_n = \left[\dfrac{3\pi\hbar g\sqrt m}{2\sqrt2}\left(n + \tfrac34\right)\right]^{2/3}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int p\,dx = (n+\gamma)\pi\hbar$ with $\gamma = \frac12, \frac34, 1$ for zero, one or two hard walls.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="WKB tunnelling">
+    <h2>Step 12 · Tunnelling through a barrier</h2>
+    <div class="idea">$T \approx \exp\left(-\dfrac2\hbar\int_{x_1}^{x_2}\sqrt{2m(V - E)}\,dx\right)$.</div>
+    <div class="example"><span class="tagline">Worked example: A rectangular barrier of width $L$</span>
+      <div class="walk">
+        <div class="ln">The integrand is constant: $\hbar\kappa = \sqrt{2m(V_0 - E)}$.</div>
+        <div class="ln">$T \approx e^{-2\kappa L}$.</div>
+        <div class="ln">This same exponential, applied to the Coulomb barrier, explains the huge range of alpha-decay lifetimes (Gamow).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A barrier has $T = 10^{-4}$. Estimate $T$ if its width is doubled.
+      <div class="walk">
+        <div class="ln">The exponent doubles.</div>
+        <div class="ln">$T = (10^{-4})^2 = 10^{-8}$.</div>
+      </div>
+    </div>
+    <div class="remember">$T \approx \exp(-\frac2\hbar\int|p|\,dx)$ across the forbidden region.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 13 · How the exam asks about this</h2>
+    <div class="idea">Expect a power-law WKB spectrum, a selection rule, or a transition probability for a given pulse.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q57</span>
+      A particle of mass $m$ moves in $V(x) = a|x|$ with $a \gt 0$. The WKB energy eigenvalues $E_n$ are<br>(A) $\left[\dfrac{3a\hbar\pi}{4\sqrt{2m}}(n+\tfrac12)\right]^{1/3}$ &nbsp; (B) $\left[\dfrac{3a\hbar\pi}{4\sqrt{2m}}(n+\tfrac12)\right]^{2/3}$<br>(C) $\dfrac{3a\hbar\pi}{4\sqrt{2m}}(n+\tfrac12)$ &nbsp; (D) $\left[\dfrac{3a\hbar\pi}{4\sqrt{2m}}(n+\tfrac12)\right]^{4/3}$
+      <div class="walk">
+        <div class="ln">There are two soft turning points at $\pm E/a$.</div>
+        <div class="ln">$\int p\,dx = \dfrac{4\sqrt{2m}\,E^{3/2}}{3a} = (n + \tfrac12)\pi\hbar$.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A potential is $V \propto |x|^{k}$. How do the high WKB levels grow with $n$?
+      <p class="hint">The momentum scales as $\sqrt E$ and the turning point as $E^{1/k}$.</p>
+      <div class="walk">
+        <div class="ln">$\int p\,dx \propto E^{1/2 + 1/k} \propto n$.</div>
+        <div class="ln">$E_n \propto n^{2k/(k+2)}$.</div>
+        <div class="ln">Checks: $k = 2$ gives $n$, $k = 1$ gives $n^{2/3}$, and $k \to \infty$ gives $n^2$.</div>
+      </div>
+    </div>
+    <div class="remember">$E_n \propto n^{2k/(k+2)}$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Is the transition 3p → 2s electric dipole allowed?
+      <div class="walk">
+        <div class="ln">Yes, $\Delta\ell = -1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A two-level system has $V = V_0$ between $t = 0$ and $t = T$, with $\omega_{fi}T = 2\pi$. Find the transition probability to first order.
+      <div class="walk">
+        <div class="ln">$P \propto \sin^2(\omega_{fi}T/2) = \sin^2\pi = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Use WKB with two hard walls for a free particle in a box of width $a$.
+      <div class="walk">
+        <div class="ln">$pa = (n+1)\pi\hbar$.</div>
+        <div class="ln">$E_n = \dfrac{(n+1)^2\pi^2\hbar^2}{2ma^2}$, which is exact.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does a slow pulse cause almost no transitions?<br>(2) Why is $2s$ long-lived?
+      <div class="walk">
+        <div class="ln">(1) Its Fourier transform has almost nothing at the transition frequency.</div>
+        <div class="ln">(2) The only lower state is 1s, and $\Delta\ell = 0$ is forbidden for a dipole.</div>
       </div>
     </div>
   </section>

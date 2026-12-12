@@ -33,69 +33,285 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
+  <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
-    <h2>Scattering &amp; exchange symmetry</h2>
-    <p>In particle and nuclear physics, we probe potentials by firing beams at targets and measuring how they scatter. And whenever two identical particles interact, quantum mechanics enforces strict exchange symmetry—giving us the Pauli exclusion principle and Bose condensation.</p>
+    <h2>Probing with beams</h2>
+    <p>Most of what we know about nuclei and particles comes from firing things at other things.</p>
+    <div class="idea">Scattering measures the potential. Exchange symmetry adds rules when the two particles are identical.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Born approximation">
-    <h2>Step 2 · Scattering amplitude &amp; Born approximation</h2>
-    <div class="idea">Asymptotically, $\psi(\mathbf{r}) \sim e^{ikz} + f(\theta,\phi)\dfrac{e^{ikr}}{r}$, and the differential cross-section is $\dfrac{d\sigma}{d\Omega} = |f(\theta,\phi)|^2$.<br>In the <b>first Born approximation</b> (weak potential / high energy):
-    $$f(\mathbf{q}) = -\frac{\mu}{2\pi\hbar^2} \int e^{-i\mathbf{q}\cdot\mathbf{r}'}\,V(\mathbf{r}')\,d^3r', \qquad q = 2k\sin\frac{\theta}{2}.$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      For a central Yukawa potential $V(r) = V_0 \frac{e^{-\alpha r}}{r}$, the Born integral gives $f(\theta) = -\frac{2\mu V_0}{\hbar^2 (q^2 + \alpha^2)}$. What happens in the Coulomb limit $\alpha \to 0$?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Define the total cross-section.<br>(2) Write the energy of a free particle with wave number $k$.<br>(3) What are the total spin states of two spin-½ particles?<br>(4) State the Pauli principle.
       <div class="walk">
-        <div class="ln">With $\alpha = 0$ and $q = 2k\sin(\theta/2)$, $|f(\theta)|^2 \propto \dfrac{1}{q^4} \propto \dfrac{1}{\sin^4(\theta/2)}$ — the Rutherford scattering formula!</div>
+        <div class="ln">(1) The number of particles scattered per second divided by the incident number per unit area per second.</div>
+        <div class="ln">(2) $E = \hbar^2k^2/2m$.</div>
+        <div class="ln">(3) A triplet with $S = 1$ and a singlet with $S = 0$.</div>
+        <div class="ln">(4) No two identical fermions occupy the same single-particle state.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Partial waves & optical theorem">
-    <h2>Step 3 · Partial waves &amp; the optical theorem</h2>
-    <div class="idea">Expanding in angular momentum $\ell$ with phase shifts $\delta_\ell$:<br>• <b>Total cross-section:</b> $$\sigma_{\text{tot}} = \frac{4\pi}{k^2} \sum_{\ell=0}^\infty (2\ell + 1)\sin^2\delta_\ell.$$<br>• <b>Optical theorem:</b> $$\sigma_{\text{tot}} = \frac{4\pi}{k}\,\mathrm{Im}\,f(0).$$<br>At low energy ($ka \ll 1$), only $s$-wave ($\ell = 0$) scattering matters. For a hard sphere of radius $a$, $\delta_0 = -ka$, so $\sigma_{\text{tot}} = 4\pi a^2$ (4 times the classical area!).</div>
+  <section class="step" data-title="Scattering amplitude">
+    <h2>Step 3 · The amplitude and the cross-section</h2>
+    <div class="idea">Far away, $\psi \sim e^{ikz} + f(\theta,\phi)\dfrac{e^{ikr}}{r}$, and $\dfrac{d\sigma}{d\Omega} = |f|^2$.</div>
+    <div class="example"><span class="tagline">Worked example: A classical hard sphere of radius $a$</span>
+      <div class="walk">
+        <div class="ln">A particle with impact parameter $b$ leaves at angle $\theta$ with $b = a\cos(\theta/2)$.</div>
+        <div class="ln">$\dfrac{d\sigma}{d\Omega} = \dfrac{b}{\sin\theta}\left|\dfrac{db}{d\theta}\right| = \dfrac{a^2}{4}$.</div>
+        <div class="ln">$\sigma = \pi a^2$, the geometric area.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What are the dimensions of $f(\theta)$?
+      <div class="walk">
+        <div class="ln">$d\sigma/d\Omega$ is an area, so $f$ is a length.</div>
+      </div>
+    </div>
+    <div class="remember">$d\sigma/d\Omega = |f(\theta,\phi)|^2$, and $f$ has the dimension of length.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="Identical particles">
-    <h2>Step 4 · Bosons, fermions &amp; exchange symmetry</h2>
-    <div class="idea">Under particle exchange $P_{12}$:<br>• <b>Bosons</b> (integer spin): $\Psi(2,1) = +\Psi(1,2)$ (symmetric).<br>• <b>Fermions</b> (half-integer spin): $\Psi(2,1) = -\Psi(1,2)$ (antisymmetric) $\implies$ <b>Pauli exclusion principle</b>.<br>The total state is $\Psi_{\text{total}} = \psi_{\text{space}} \otimes \chi_{\text{spin}}$:<br>• If $\chi_{\text{spin}}$ is <b>antisymmetric</b> (spin singlet, $S=0$), $\psi_{\text{space}}$ must be <b>symmetric</b>.<br>• If $\chi_{\text{spin}}$ is <b>symmetric</b> (spin triplet, $S=1$), $\psi_{\text{space}}$ must be <b>antisymmetric</b>.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Two non-interacting spin-$1/2$ fermions are in a 1-D infinite well. What is the ground-state energy and spin state?
+  <section class="step" data-title="Born approximation">
+    <h2>Step 4 · The first Born approximation</h2>
+    <div class="idea">$f = -\dfrac{m}{2\pi\hbar^2}\int e^{i\mathbf q\cdot\mathbf r}\,V(\mathbf r)\,d^3r$, with $q = 2k\sin(\theta/2)$. It is the Fourier transform of the potential.</div>
+    <p>For a central potential, $f = -\dfrac{2m}{\hbar^2q}\int_0^\infty r\,V(r)\sin qr\,dr$.</p>
+    <div class="example"><span class="tagline">Worked example: A delta potential $V = g\,\delta^3(\mathbf r)$</span>
       <div class="walk">
-        <div class="ln">Both fermions can occupy the $n=1$ spatial ground state (symmetric $\psi_{\text{space}}$) if their spin state is the antisymmetric singlet ($S = 0$).</div>
-        <div class="ln">So $E_0 = 2 E_1$.</div>
+        <div class="ln">The integral is just $g$.</div>
+        <div class="ln">$f = -mg/2\pi\hbar^2$, the same in every direction.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the Born approximation, by what factor does $d\sigma/d\Omega$ change if the strength of the potential is doubled?
+      <div class="walk">
+        <div class="ln">$f \propto V$, so $d\sigma/d\Omega \propto V^2$.</div>
+        <div class="ln">The factor is $4$.</div>
+      </div>
+    </div>
+    <div class="remember">$f = -\frac{2m}{\hbar^2q}\int_0^\infty rV(r)\sin qr\,dr$, with $q = 2k\sin(\theta/2)$.</div>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Textbook Part C problems">
-    <h2>Step 5 · Textbook Part C problem (method of Griffiths 1e §11.3, from p. 363)</h2>
-    <div class="example"><span class="tagline">Worked Part C: First Born scattering off a soft-sphere potential $V(r) = V_0$ for $r \le a$ ($0$ for $r > a$)</span>
+  <section class="step" data-title="Yukawa and Coulomb">
+    <h2>Step 5 · Yukawa, Coulomb and exponential</h2>
+    <div class="idea">The Yukawa potential $V_0e^{-\mu r}/r$ gives $f = -\dfrac{2mV_0}{\hbar^2(q^2 + \mu^2)}$.</div>
+    <div class="example"><span class="tagline">Worked example: Take the Coulomb limit</span>
       <div class="walk">
-        <div class="ln">For any central potential, $f(\mathbf{q}) = -\dfrac{2\mu}{\hbar^2 q}\displaystyle\int_0^\infty r V(r)\sin(qr)\,dr$.</div>
-        <div class="ln">With $V(r) = V_0$ on $[0, a]$: $\displaystyle\int_0^a r\sin(qr)\,dr = \dfrac{\sin(qa) - qa\cos(qa)}{q^2}$.</div>
-        <div class="ln">Hence $f(\theta) = -\dfrac{2\mu V_0}{\hbar^2 q^3}[\sin(qa) - qa\cos(qa)]$, where $q = 2k\sin(\theta/2)$.</div>
-        <div class="ln">In the low-energy limit $qa \ll 1$, $\sin(qa) - qa\cos(qa) \approx \frac{1}{3}(qa)^3$, so $f(\theta) \to -\dfrac{2\mu V_0 a^3}{3\hbar^2}$ (isotropic $s$-wave!).</div>
+        <div class="ln">Set $\mu = 0$ and $V_0 = q_1q_2/4\pi\varepsilon_0$.</div>
+        <div class="ln">$\dfrac{d\sigma}{d\Omega} = \left(\dfrac{q_1q_2}{16\pi\varepsilon_0E\sin^2(\theta/2)}\right)^2$.</div>
+        <div class="ln">This is Rutherford's formula.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the Born amplitude for $V = \beta e^{-\mu r}$.
+      <p class="hint">Use $\int_0^\infty re^{-\mu r}\sin qr\,dr = \dfrac{2q\mu}{(q^2+\mu^2)^2}$.</p>
+      <div class="walk">
+        <div class="ln">$f = -\dfrac{4m\beta\mu}{\hbar^2(q^2 + \mu^2)^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$f = -2mV_0/\hbar^2(q^2+\mu^2)$, reducing to Rutherford as $\mu \to 0$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Soft sphere">
+    <h2>Step 6 · A soft sphere, and when Born works</h2>
+    <div class="idea">For $V = V_0$ inside $r \lt a$: $f = -\dfrac{2mV_0}{\hbar^2q^3}\left[\sin qa - qa\cos qa\right]$.</div>
+    <div class="example"><span class="tagline">Worked example: The low-energy limit</span>
+      <div class="walk">
+        <div class="ln">$\sin qa - qa\cos qa \approx (qa)^3/3$.</div>
+        <div class="ln">$f \approx -\dfrac{2mV_0a^3}{3\hbar^2}$: isotropic.</div>
+        <div class="ln">Born is reliable here if $mV_0a^2/\hbar^2 \ll 1$. At high energy the condition is weaker.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the total cross-section of the soft sphere at low energy.
+      <div class="walk">
+        <div class="ln">$\sigma = 4\pi|f|^2 = \dfrac{16\pi m^2V_0^2a^6}{9\hbar^4}$.</div>
+      </div>
+    </div>
+    <div class="remember">For weak potentials or high energies: at low energy it needs $m|V_0|a^2/\hbar^2 \ll 1$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Partial waves">
+    <h2>Step 7 · Partial waves</h2>
+    <div class="idea">$f(\theta) = \dfrac1k\sum_\ell(2\ell+1)e^{i\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta)$, and $\sigma = \dfrac{4\pi}{k^2}\sum_\ell(2\ell+1)\sin^2\delta_\ell$.</div>
+    <p>Only $\ell \lesssim ka$ matter for a potential of range $a$. An attractive potential tends to give $\delta_\ell \gt 0$.</p>
+    <div class="example"><span class="tagline">Worked example: The optical theorem follows</span>
+      <div class="walk">
+        <div class="ln">$\mathrm{Im}\,f(0) = \dfrac1k\sum(2\ell+1)\sin^2\delta_\ell$.</div>
+        <div class="ln">Comparing with $\sigma$: $\sigma = \dfrac{4\pi}{k}\,\mathrm{Im}\,f(0)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Only s and p waves scatter, with $\delta_0 = 30^\circ$ and $\delta_1 = 30^\circ$. Find $\sigma$ in units of $4\pi/k^2$.
+      <div class="walk">
+        <div class="ln">$\sin^230^\circ + 3\sin^230^\circ = \tfrac14 + \tfrac34$.</div>
+        <div class="ln">$\sigma = 1\times4\pi/k^2$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma = \frac{4\pi}{k^2}\sum(2\ell+1)\sin^2\delta_\ell = \frac{4\pi}{k}\mathrm{Im}f(0)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Low energy">
+    <h2>Step 8 · Low-energy scattering</h2>
+    <div class="idea">When $ka \ll 1$ only $\ell = 0$ survives, and $\delta_0 \approx -ka_s$ defines the scattering length $a_s$. Then $\sigma = 4\pi a_s^2$.</div>
+    <div class="example"><span class="tagline">Worked example: A hard sphere of radius $a$</span>
+      <div class="walk">
+        <div class="ln">$u(r) = \sin(kr + \delta_0)$ must vanish at $r = a$.</div>
+        <div class="ln">So $\delta_0 = -ka$.</div>
+        <div class="ln">$\sigma = 4\pi a^2$, four times the classical area.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the s-wave phase shift of the repulsive shell $V = g\,\delta(r - a)$ in the limit $g \to \infty$.
+      <div class="walk">
+        <div class="ln">The wall becomes impenetrable.</div>
+        <div class="ln">From outside it is a hard sphere: $\delta_0 = -ka$.</div>
+      </div>
+    </div>
+    <div class="remember">$\delta_0 \to -ka_s$ as $k \to 0$, and $\sigma \to 4\pi a_s^2$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exchange symmetry">
+    <h2>Step 9 · Identical particles</h2>
+    <div class="idea">The total wave function is symmetric under exchange for bosons and antisymmetric for fermions.</div>
+    <div class="example"><span class="tagline">Worked example: Two particles and three single-particle states</span>
+      <div class="walk">
+        <div class="ln">Distinguishable particles have $3^2 = 9$ states.</div>
+        <div class="ln">Bosons have $6$.</div>
+        <div class="ln">Fermions have $\binom32 = 3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Three identical spin-½ fermions are distributed in two non-degenerate orbital levels. In how many ways can this be done?
+      <div class="walk">
+        <div class="ln">Each level holds two spin states, giving $4$ single-particle states.</div>
+        <div class="ln">$\binom43 = 4$.</div>
+      </div>
+    </div>
+    <div class="remember">Fermions: choose distinct single-particle states. Bosons: choose with repetition. Include spin.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Space and spin">
+    <h2>Step 10 · Pairing space with spin</h2>
+    <div class="idea">For two spin-½ fermions, a singlet ($S = 0$) goes with a symmetric spatial state, and a triplet ($S = 1$) with an antisymmetric one.</div>
+    <div class="example"><span class="tagline">Worked example: Two such fermions in an infinite well of width $a$</span>
+      <div class="walk">
+        <div class="ln">Ground state: both in $n = 1$, so the spatial part is symmetric and the spin is a singlet. $E = 2E_1$.</div>
+        <div class="ln">First excited: one in $n = 1$ and one in $n = 2$. $E = 5E_1$.</div>
+        <div class="ln">There it may be singlet or triplet: $4$ states.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two non-interacting fermions, with spin ignored, have total energy $5\pi^2\hbar^2/2ma^2$ in a well of width $a$. Write the normalised wave function.
+      <div class="walk">
+        <div class="ln">The levels used are $n = 1$ and $n = 2$.</div>
+        <div class="ln">$\psi = \dfrac{\sqrt2}{a}\left[\sin\dfrac{\pi x_1}{a}\sin\dfrac{2\pi x_2}{a} - \sin\dfrac{2\pi x_1}{a}\sin\dfrac{\pi x_2}{a}\right]$.</div>
+      </div>
+    </div>
+    <div class="remember">Singlet with symmetric space; triplet with antisymmetric space.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exchange effects">
+    <h2>Step 11 · Exchange effects and identical scattering</h2>
+    <div class="idea">Antisymmetric spatial states keep particles apart, which lowers their Coulomb repulsion. This is why a triplet lies below the matching singlet in helium.</div>
+    <p>For identical particles the amplitudes for $\theta$ and $\pi - \theta$ cannot be told apart: use $|f(\theta) \pm f(\pi - \theta)|^2$.</p>
+    <div class="example"><span class="tagline">Worked example: Spin-0 bosons at $90^\circ$</span>
+      <div class="walk">
+        <div class="ln">$|f + f|^2 = 4|f|^2$.</div>
+        <div class="ln">Distinguishable particles counted by either detector give $2|f|^2$.</div>
+        <div class="ln">Interference doubles the rate.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the cross-section at $90^\circ$ for unpolarised identical spin-½ fermions.
+      <p class="hint">Weight the singlet by $1/4$ and the triplet by $3/4$.</p>
+      <div class="walk">
+        <div class="ln">Singlet (symmetric space): $4|f|^2$.</div>
+        <div class="ln">Triplet (antisymmetric space): $0$.</div>
+        <div class="ln">Average: $|f|^2$.</div>
+      </div>
+    </div>
+    <div class="remember">Amplitudes add before squaring: $|f(\theta) \pm f(\pi-\theta)|^2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Born scaling, an exponential potential, and counting fermion states all recur.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q53</span>
+      A plane wave is scattered by $V = V_0$ for $r \le R$ and $0$ outside. If $V_0$ is changed to $2V_0$ with $R$ fixed, then in the Born approximation the differential cross-section<br>(A) increases to four times &nbsp; (B) increases to twice &nbsp; (C) decreases to half &nbsp; (D) decreases to one fourth
+      <div class="walk">
+        <div class="ln">$d\sigma/d\Omega \propto V_0^2$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q71</span>
+      Find the Born scattering amplitude for $V(r) = \beta e^{-\mu r}$, with $b = 2k\sin(\theta/2)$.<br>(A) $-\dfrac{4m\beta\mu}{\hbar^2(b^2+\mu^2)^2}$ &nbsp; (B) $-\dfrac{4m\beta\mu}{\hbar^2b^2(b^2+\mu^2)}$<br>(C) $-\dfrac{4m\beta\mu}{\hbar^2\sqrt{b^2+\mu^2}}$ &nbsp; (D) $-\dfrac{4m\beta\mu}{\hbar^2(b^2+\mu^2)^3}$
+      <div class="walk">
+        <div class="ln">From the Yukawa step, this is $-\partial/\partial\mu$ of $-2m\beta/\hbar^2(b^2+\mu^2)$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Q31</span>
+      Two non-interacting identical fermions of mass $m$, with spin ignored, are in an infinite well of width $a$. Which wave function has total energy $5\pi^2\hbar^2/2ma^2$?
+      <div class="walk">
+        <div class="ln">It must be the antisymmetric combination of $n = 1$ and $n = 2$.</div>
+        <div class="ln">The correct prefactor is $\sqrt2/a$. The printed option uses $2/a$, so it is not normalised.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part B, Q37</span>
+      Three identical spin-½ fermions are to be distributed in two non-degenerate distinct energy levels. The number of ways is<br>(A) $8$ &nbsp; (B) $4$ &nbsp; (C) $3$ &nbsp; (D) $2$
+      <div class="walk">
+        <div class="ln">There are $4$ spin-orbitals and $3$ particles.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Born $\propto V^2$, low energy $\sigma = 4\pi a_s^2$, and $q = 2k\sin(\theta/2)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $q$ for elastic scattering through $60^\circ$ at wave number $k$.
+      <div class="walk">
+        <div class="ln">$q = 2k\sin30^\circ = k$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the largest possible contribution of the d wave to the total cross-section.
+      <div class="walk">
+        <div class="ln">$\sin^2\delta_2 = 1$ gives $\sigma_2 = 20\pi/k^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) A phase shift near a resonance obeys $\tan\delta_\ell = \dfrac{\Gamma/2}{E_r - E}$. Find the shape of $\sigma_\ell$.
+      <div class="walk">
+        <div class="ln">$\sin^2\delta = \dfrac{\Gamma^2/4}{(E - E_r)^2 + \Gamma^2/4}$.</div>
+        <div class="ln">This is the Breit–Wigner form, with full width $\Gamma$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 14 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 6 · Explain it back</h2>
-    <ol>
-      <li>What is the momentum transfer $q$ in elastic scattering?</li>
-      <li>What is the low-energy hard-sphere scattering cross-section?</li>
-      <li>For two spin-$1/2$ fermions in a triplet spin state, what must the symmetry of their spatial wave function be?</li>
-    </ol>
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the low-energy hard-sphere result larger than the geometric area?<br>(2) Why can two electrons with parallel spins not sit at the same point?
       <div class="walk">
-        <div class="ln">1. $q = 2k\sin(\theta/2)$.</div>
-        <div class="ln">2. $\sigma_{\text{tot}} = 4\pi a^2$.</div>
-        <div class="ln">3. Antisymmetric, so that the total wave function is antisymmetric.</div>
+        <div class="ln">(1) The wavelength is much larger than the sphere, so the whole surface diffracts the wave.</div>
+        <div class="ln">(2) Their spatial state is antisymmetric, so it vanishes when $x_1 = x_2$.</div>
       </div>
     </div>
   </section>
