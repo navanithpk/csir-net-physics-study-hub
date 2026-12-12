@@ -203,9 +203,79 @@
   </section>
 
   <!-- STEP 11 -->
+  <section class="step" data-title="X-ray spectra">
+    <h2>Step 11 · X-rays from inner shells</h2>
+    <div class="idea">A fast electron hitting a metal target makes two kinds of X-rays: a continuous band, and sharp lines that belong to the target element.</div>
+    <p>The <b>continuous band</b> comes from electrons slowing down near nuclei. One photon can carry away at most the whole kinetic energy $eV$, so there is a shortest wavelength, $\lambda_{min} = hc/eV$ (the Duane–Hunt limit).</p>
+    <p>The <b>sharp lines</b> appear when an inner electron is knocked out and an outer electron falls into the empty place. The shells are named K ($n = 1$), L ($n = 2$) and M ($n = 3$). The line $K_\alpha$ is L → K, and $K_\beta$ is M → K.</p>
+    <div class="example"><span class="tagline">Worked example: An X-ray tube works at $30$ kV. Find the shortest wavelength it emits. (Take $hc = 1240$ eV·nm.)</span>
+      <div class="walk">
+        <div class="ln">The largest photon energy is $eV = 30{,}000$ eV.</div>
+        <div class="ln">$\lambda_{min} = 1240/30000 = 0.0413$ nm.</div>
+        <div class="ln">The target material does not appear: only the voltage matters.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The shortest wavelength emitted by an X-ray tube is $0.031$ nm. Find the accelerating voltage. (Take $hc = 1240$ eV·nm.)
+      <div class="walk">
+        <div class="ln">$eV = 1240/0.031 = 40{,}000$ eV.</div>
+        <div class="ln">$V = 40$ kV.</div>
+      </div>
+    </div>
+    <div class="remember">$\lambda_{min} = hc/eV$: the voltage fixes the edge of the continuous band, and the target fixes the lines.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Moseley's law">
+    <h2>Step 12 · Moseley's law</h2>
+    <div class="idea">For a given line, $\sqrt\nu$ grows linearly with the atomic number: $\sqrt{\nu} = a\,(Z - \sigma)$. The constant $\sigma$ measures screening by the other electrons.</div>
+    <p>For $K_\alpha$, one electron is left in the K shell, so the falling electron sees a charge of about $Z - 1$. The hydrogen formula with $Z - 1$ gives<br>$E_{K_\alpha} \approx 13.6\,(Z-1)^2\left(\dfrac1{1^2} - \dfrac1{2^2}\right) = 10.2\,(Z-1)^2$ eV.</p>
+    <p>In 1913 Henry Moseley measured these lines element by element. The straight line showed that the atomic number, not the atomic mass, orders the periodic table.</p>
+    <div class="example"><span class="tagline">Worked example: Find the energy and wavelength of the $K_\alpha$ line of copper ($Z = 29$).</span>
+      <div class="walk">
+        <div class="ln">$Z - 1 = 28$, and $28^2 = 784$.</div>
+        <div class="ln">$E = 10.2 \times 784 = 7997$ eV, about $8.0$ keV.</div>
+        <div class="ln">$\lambda = 1240/7997 = 0.155$ nm. (The measured value is $0.154$ nm.)</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The $K_\alpha$ photon of an unknown element has an energy of $6.4$ keV. Identify its atomic number.
+      <div class="walk">
+        <div class="hint">Solve $10.2\,(Z-1)^2 = 6400$.</div>
+        <div class="ln">$(Z-1)^2 = 6400/10.2 = 627$.</div>
+        <div class="ln">$Z - 1 = 25$, so $Z = 26$: iron.</div>
+      </div>
+    </div>
+    <div class="remember">$K_\alpha$: $E \approx 10.2\,(Z-1)^2$ eV, so $\sqrt\nu \propto (Z - 1)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="X-ray doublets and Auger electrons">
+    <h2>Step 13 · Fine structure of the inner shells</h2>
+    <div class="idea">A hole in the $2p$ shell has $j = \tfrac32$ or $\tfrac12$, so $K_\alpha$ is a doublet. Spin–orbit splitting grows roughly as $Z^4$, so the doublet is wide in heavy elements.</div>
+    <p>$K_{\alpha_1}$ is $2p_{3/2} \to 1s$ and $K_{\alpha_2}$ is $2p_{1/2} \to 1s$. The line $2s \to 1s$ is missing because $\Delta\ell = 0$.</p>
+    <p>The hole can also be filled <b>without</b> a photon: the energy ejects a second electron, called an <b>Auger electron</b>. Light elements mostly emit Auger electrons; heavy elements mostly emit X-rays.</p>
+    <div class="example"><span class="tagline">Worked example: Find the expected intensity ratio $K_{\alpha_1} : K_{\alpha_2}$.</span>
+      <div class="walk">
+        <div class="ln">The intensity follows the number of electrons, $2j + 1$, in the starting level.</div>
+        <div class="ln">$j = \tfrac32$ holds $4$ electrons and $j = \tfrac12$ holds $2$.</div>
+        <div class="ln">The ratio is $4 : 2 = 2 : 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many electric-dipole lines connect the M shell ($n = 3$) to the K shell?
+      <div class="walk">
+        <div class="ln">The final state is $1s$, so $\Delta\ell = \pm1$ requires a $3p$ starting state.</div>
+        <div class="ln">$3p_{1/2}$ and $3p_{3/2}$ give two lines. $3s$ and $3d$ give none.</div>
+      </div>
+    </div>
+    <div class="remember">$K_{\alpha_1} : K_{\alpha_2} = 2 : 1$; heavy elements favour X-ray emission and light elements favour Auger emission.</div>
+  </section>
+
+  <!-- STEP 14 -->
   <section class="step" data-title="Exam lens">
-    <h2>Step 11 · How the exam asks about this</h2>
-    <div class="idea">Expect an interval, a level count or an allowed transition.</div>
+    <h2>Step 14 · How the exam asks about this</h2>
+    <div class="idea">Expect an interval, a level count, an allowed transition or a $(Z-1)^2$ scaling.</div>
     <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
       An atomic term $^3D$ splits by $a\,\mathbf L\cdot\mathbf S$ into three levels. Find the ratio of the two intervals.
       <div class="walk">
@@ -216,9 +286,9 @@
     <div class="remember">Successive intervals are proportional to the larger J of each pair.</div>
   </section>
 
-  <!-- STEP 12 -->
+  <!-- STEP 15 -->
   <section class="step" data-title="Practice set">
-    <h2>Step 12 · Practice set: choose your level</h2>
+    <h2>Step 15 · Practice set: choose your level</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
       (1) Find the wavelength ratio of corresponding lines in He⁺ and H, ignoring the reduced mass.
       <div class="walk">
@@ -238,17 +308,25 @@
         <div class="ln">$E = -6.8$ eV.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">🟡 CSIR-style Part B</span>
+      (4) Find the ratio of the $K_\alpha$ wavelengths of two elements with $Z = 31$ and $Z = 41$. Neglect fine structure.
+      <div class="walk">
+        <div class="ln">$\lambda \propto 1/(Z-1)^2$.</div>
+        <div class="ln">$\lambda_{31}/\lambda_{41} = (40/30)^2 = 16/9$.</div>
+      </div>
+    </div>
   </section>
 
-  <!-- STEP 13 -->
+  <!-- STEP 16 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 13 · Explain it back</h2>
+    <h2>Step 16 · Explain it back</h2>
     <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
-      (1) Why is hyperfine structure so much smaller than fine structure?<br>(2) Why is the 3s level of sodium below the 3p level?
+      (1) Why is hyperfine structure so much smaller than fine structure?<br>(2) Why is the 3s level of sodium below the 3p level?<br>(3) Why do X-ray line energies rise smoothly with $Z$, while optical spectra change periodically?
       <div class="walk">
         <div class="ln">(1) The nuclear magnetic moment is about a thousand times smaller than the electron's.</div>
         <div class="ln">(2) The s electron penetrates the core and feels more of the nuclear charge.</div>
+        <div class="ln">(3) X-ray lines involve inner shells, which are full in every heavier atom. Optical lines involve the outer electrons, whose arrangement repeats along the periodic table.</div>
       </div>
     </div>
   </section>

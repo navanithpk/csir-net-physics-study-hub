@@ -632,6 +632,8 @@ window.LIBRARY = {
       11: [{ book: "boylestad", where: "§10.6–10.9 Op-amp specifications", pages: [628, 642] }],
     },
     "amo-01": {
+      12: [{ book: "banwell", where: "§8.2.3 X-ray fluorescence: recognising elements by their lines", pages: [272, 272] }],
+      13: [{ book: "banwell", where: "§8.2.2–8.2.3 Auger emission against X-ray fluorescence", pages: [269, 272] }],
       3: [{ book: "banwell", where: "§5.1.3 Orbital energies and the hydrogen spectrum", pages: [130, 133] }],
       4: [{ book: "banwell", where: "§5.2 Electronic angular momentum", pages: [133, 139] }],
       5: [{ book: "griffithsQM1e", where: "§6.3 Fine structure of hydrogen", pages: [235, 244] }],

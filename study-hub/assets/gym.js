@@ -3272,6 +3272,16 @@
     return out({ A, J, ans }, `In an LS-coupled multiplet with $L = ${L}$ and $S = ${half(S)}$, the spin–orbit energy is $\\frac{A}{2}[J(J+1) - L(L+1) - S(S+1)]$ with $A = ${A}$ cm⁻¹. Find the separation between the levels $J = ${half(J)}$ and $J - 1$.`,
       `The interval rule gives $E_J - E_{J-1} = AJ$.`, `Answer: $${n3(ans)}$ cm⁻¹.`);
   });
+  W("amo-01", "moseley", "Moseley's law for the Kα line", () => {
+    const Z = R(20, 50), ans = (10.2 * (Z - 1) ** 2) / 1000;
+    return out({ Z, ans }, `Find the energy of the $K_\\alpha$ X-ray line of an element with atomic number $${Z}$. (Take the screening constant to be 1 and the Rydberg energy to be 13.6 eV.)`,
+      `$E = 13.6\\,(Z-1)^2(1 - \\tfrac14) = 10.2\\,(Z-1)^2$ eV.`, `$10.2\\times${Z - 1}^2 = ${Math.round(10.2 * (Z - 1) ** 2)}$ eV.`, `Answer: $E ${eq(ans)}$ keV.`);
+  });
+  W("amo-01", "duanehunt", "Shortest wavelength of an X-ray tube", () => {
+    const V = R(10, 100), ans = 1240 / V;
+    return out({ V, ans }, `An X-ray tube is operated at an accelerating voltage of $${V}$ kV. Find the shortest wavelength of the emitted radiation. (Take $hc = 1240$ eV·nm.)`,
+      `$\\lambda_{min} = hc/eV$.`, `$\\lambda_{min} = 1240/(${V}\\times10^3)$ nm.`, `Answer: $\\lambda_{min} ${eq(ans)}$ pm.`);
+  });
   W("amo-02", "zeesplit", "Zeeman splitting in a field", () => {
     const B = tenth(1, 100), g = pick([["2/3", 2 / 3], ["4/3", 4 / 3], ["2", 2], ["4/5", 4 / 5], ["6/5", 6 / 5], ["1", 1], ["3/2", 3 / 2]]), ans = g[1] * 5.788e-5 * B * 1e6;
     return out({ B, g: g[1], ans }, `A level with Landé factor $g_J = ${g[0]}$ is placed in a magnetic field of $${B}$ T. Find the energy separation between adjacent $M_J$ sublevels. (Take $\\mu_B = 5.788\\times10^{-5}$ eV/T.)`,
