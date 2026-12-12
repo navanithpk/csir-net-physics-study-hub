@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Rotational & vibrational spectra · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="amo-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Rotational &amp; vibrational spectra of diatomic molecules</h1>
+  <p class="meta">Module 7 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Rigid rotor">
+    <h2>Step 1 · Rotational spectrum (microwave)</h2>
+    <div class="idea">Energy levels of a rigid diatomic rotor with moment of inertia $I = \mu r_0^2$:
+    $$F(J) = \frac{E_J}{hc} = B J(J+1), \qquad B = \frac{h}{8\pi^2 I c}\ (\text{cm}^{-1}).$$
+    • <b>Selection rule:</b> $\Delta J = \pm 1$ (requires a <b>permanent electric dipole moment</b>, so $\text{H}_2, \text{N}_2, \text{O}_2$ are microwave-inactive!).<br>
+    • <b>Transition wavenumbers:</b> $\bar{\nu}(J \to J+1) = 2B(J+1)$ — equally spaced by $2B$.</div>
+  </section>
+
+  <section class="step" data-title="Vibrational & rovibrational">
+    <h2>Step 2 · Vibrational &amp; rovibrational spectra (IR)</h2>
+    <div class="idea">• <b>Harmonic oscillator:</b> $G(v) = \bar{\nu}_e (v + \frac{1}{2})$, $\Delta v = \pm 1$ (requires dipole moment to <i>change</i> during vibration).<br>• <b>Anharmonicity:</b> $G(v) = \bar{\nu}_e(v+\frac{1}{2}) - \bar{\nu}_e x_e (v+\frac{1}{2})^2$ (allows overtones $\Delta v = \pm 2, \pm 3$).<br>• <b>Rovibrational P and R branches:</b> $\Delta v = +1, \Delta J = \pm 1$:<br>
+    – <b>R branch</b> ($\Delta J = +1$): $\bar{\nu}_R = \bar{\nu}_0 + 2B(J+1)$<br>
+    – <b>P branch</b> ($\Delta J = -1$): $\bar{\nu}_P = \bar{\nu}_0 - 2BJ$ (no Q branch $\Delta J = 0$ for $\Sigma$ states).</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a pure rotational spectrum, the spacing between adjacent lines is $20\text{ cm}^{-1}$. What is the rotational constant $B$?
+      <div class="walk">
+        <div class="ln">Line spacing $= 2B = 20\text{ cm}^{-1} \implies B = 10\text{ cm}^{-1}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 7.04 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['amo-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

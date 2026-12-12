@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Op-amps, feedback & active filters · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="elec-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Op-amps, feedback &amp; active filters</h1>
+  <p class="meta">Module 6 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Ideal op-amp rules">
+    <h2>Step 1 · Golden rules of an ideal op-amp (negative feedback)</h2>
+    <div class="idea">1. <b>Zero input current:</b> $I_+ = I_- = 0$.<br>2. <b>Virtual short:</b> $V_+ = V_-$ (with negative feedback).<br>• <b>Inverting amplifier:</b> $A_v = -\dfrac{R_f}{R_{\text{in}}}$.<br>• <b>Non-inverting amplifier:</b> $A_v = 1 + \dfrac{R_f}{R_1}$.<br>• <b>Integrator:</b> $V_{\text{out}} = -\dfrac{1}{RC}\int V_{\text{in}}\,dt$; <b>Differentiator:</b> $V_{\text{out}} = -RC\dfrac{dV_{\text{in}}}{dt}$.</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 6.02 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['elec-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

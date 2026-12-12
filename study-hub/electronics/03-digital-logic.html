@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Digital electronics, logic gates & flip-flops · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="elec-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Digital electronics, logic gates &amp; flip-flops</h1>
+  <p class="meta">Module 6 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Boolean algebra & gates">
+    <h2>Step 1 · De Morgan's laws &amp; universal gates</h2>
+    <div class="idea">• $\overline{A\cdot B} = \bar{A} + \bar{B}$, &nbsp; $\overline{A + B} = \bar{A}\cdot\bar{B}$.<br>• <b>NAND</b> and <b>NOR</b> are universal gates.<br>• <b>XOR:</b> $A \oplus B = A\bar{B} + \bar{A}B$ (parity checker / half-adder sum).</div>
+  </section>
+
+  <section class="step" data-title="Flip-flops & counters">
+    <h2>Step 2 · Flip-flops &amp; ripple counters</h2>
+    <div class="idea">• <b>D flip-flop:</b> $Q_{n+1} = D$.<br>• <b>JK flip-flop:</b> $J=K=0$ (hold), $J=1, K=0$ (set), $J=0, K=1$ (reset), $J=K=1$ (toggle: $Q_{n+1} = \bar{Q}_n$).<br>• An $N$-bit binary counter has $2^N$ states (mod-$2^N$) and divides the clock frequency by $2^N$.</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 6.03 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['elec-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Laplace's equation, images & multipoles · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Laplace's equation, images &amp; multipoles</h1>
+  <p class="meta">Module 3 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Why this matters">
+    <h2>Boundary value problems in electrostatics</h2>
+    <p>In CSIR NET, electrostatics problems rarely give you all charges directly—instead they give a grounded conducting plane or sphere and ask for the potential, induced charge, or force. Three tools solve all of them: <b>uniqueness</b>, the <b>method of images</b>, and <b>multipole expansion</b>.</p>
+  </section>
+
+  <section class="step" data-title="Uniqueness & method of images">
+    <h2>Step 2 · Uniqueness &amp; method of images</h2>
+    <div class="idea"><b>Uniqueness theorem:</b> The solution to $\nabla^2 V = -\rho/\varepsilon_0$ in a volume $\mathcal{V}$ is uniquely determined if $V$ (Dirichlet) or $\partial V/\partial n$ (Neumann) is specified on the boundary.<br>• <b>Point charge $q$ at distance $d$ from a grounded conducting plane:</b> Image charge $q' = -q$ at $-d$. Force $F = -\dfrac{q^2}{4\pi\varepsilon_0 (2d)^2}$.<br>• <b>Point charge $q$ at distance $d &gt; R$ from a grounded conducting sphere of radius $R$:</b> Image charge $q' = -\dfrac{R}{d}q$ at $d' = \dfrac{R^2}{d}$ from the centre.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A charge $q$ is placed at distance $2R$ from the centre of a grounded conducting sphere of radius $R$. Find the magnitude and position of the image charge.
+      <div class="walk">
+        <div class="ln">$q' = -\dfrac{R}{2R}q = -\dfrac{q}{2}$ at $d' = \dfrac{R^2}{2R} = \dfrac{R}{2}$ from the centre.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-title="Separation of variables">
+    <h2>Step 3 · Separation of variables in spherical coordinates</h2>
+    <div class="idea">For azimuthal symmetry, $\nabla^2 V = 0$ has general solution:
+    $$V(r, \theta) = \sum_{\ell=0}^\infty \left(A_\ell r^\ell + \frac{B_\ell}{r^{\ell+1}}\right) P_\ell(\cos\theta).$$
+    • Inside a sphere ($r=0$ included): $B_\ell = 0$.<br>• Outside a sphere ($r\to\infty$): $A_\ell = 0$ (unless there is a uniform external field $\mathbf{E}_0 = E_0\hat{z}$, which gives $A_1 = -E_0$).</div>
+  </section>
+
+  <section class="step" data-title="Multipole expansion">
+    <h2>Step 4 · Multipole expansion</h2>
+    <div class="idea">Far from a localised charge distribution ($r \gg r'$):
+    $$V(\mathbf{r}) = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r} + \frac{\mathbf{p}\cdot\hat{r}}{r^2} + \frac{1}{2r^3}\sum_{i,j} Q_{ij}\hat{r}_i\hat{r}_j + \dots\right]$$
+    • <b>Monopole</b> $Q = \int \rho\,d^3r'$ ($V \propto 1/r$, $E \propto 1/r^2$).<br>• <b>Dipole</b> $\mathbf{p} = \int \mathbf{r}'\rho\,d^3r'$ ($V \propto 1/r^2$, $E \propto 1/r^3$).<br>• <b>Quadrupole</b> ($V \propto 1/r^3$, $E \propto 1/r^4$).</div>
+    <div class="remember">If $Q = 0$ and $\mathbf{p} = 0$, the leading far-field potential falls off as $1/r^3$ (quadrupole).</div>
+  </section>
+
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <ol>
+      <li>Where is the image charge located for a point charge outside a grounded sphere?</li>
+      <li>What is the far-field $r$-dependence of $V$ and $E$ for a pure electric dipole?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. At $d' = R^2/d$ from the centre, with $q' = -(R/d)q$.</div>
+        <div class="ln">2. $V \propto 1/r^2$ and $E \propto 1/r^3$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.02 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

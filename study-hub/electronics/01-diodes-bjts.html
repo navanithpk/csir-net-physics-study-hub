@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Diodes, rectifiers, Zener & BJTs · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="elec-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Diodes, rectifiers, Zener &amp; BJTs</h1>
+  <p class="meta">Module 6 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Diodes & Zener">
+    <h2>Step 1 · $p$-$n$ junction &amp; Zener voltage regulator</h2>
+    <div class="idea">• <b>Diode equation:</b> $I = I_0(e^{eV/\eta k_B T} - 1)$. Silicon turn-on $\approx 0.7\text{ V}$.<br>• <b>Zener regulator:</b> in reverse breakdown, $V_{\text{out}} = V_Z$ (constant) as long as $I_Z &gt; 0$. Series resistor current $I_S = \dfrac{V_{\text{in}} - V_Z}{R_S} = I_Z + I_L$.</div>
+  </section>
+
+  <section class="step" data-title="BJTs">
+    <h2>Step 2 · Bipolar Junction Transistors (BJTs)</h2>
+    <div class="idea">• $I_E = I_B + I_C$, $I_C = \beta I_B = \alpha I_E$, where $\beta = \dfrac{\alpha}{1-\alpha}$.<br>• <b>Active region:</b> $V_{BE} \approx 0.7\text{ V}$, $V_{CE} &gt; 0.2\text{ V}$.<br>• <b>CE amplifier:</b> $180^\circ$ phase inversion, high voltage &amp; current gain.</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 6.01 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['elec-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

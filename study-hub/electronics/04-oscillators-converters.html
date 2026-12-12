@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Oscillators, 555 timer & ADC/DAC · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="elec-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Oscillators, 555 timer &amp; ADC/DAC</h1>
+  <p class="meta">Module 6 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Barkhausen & 555">
+    <h2>Step 1 · Barkhausen criterion &amp; 555 timer</h2>
+    <div class="idea">• <b>Barkhausen criterion</b> for sustained oscillation: $|A\beta| = 1$ and $\angle(A\beta) = 0^\circ$ (or $360^\circ$).<br>• <b>Wien bridge oscillator:</b> $f_0 = \dfrac{1}{2\pi RC}$, requires non-inverting gain $A_v = 3$.<br>• <b>555 astable multivibrator:</b> $T_{\text{high}} = 0.693(R_A+R_B)C$, $T_{\text{low}} = 0.693 R_B C$, $f = \dfrac{1.44}{(R_A + 2R_B)C}$.</div>
+  </section>
+
+  <section class="step" data-title="ADC & DAC">
+    <h2>Step 2 · ADC &amp; DAC resolution</h2>
+    <div class="idea">For an $N$-bit converter with full-scale voltage $V_{\text{FS}}$: resolution (step size) $= \dfrac{V_{\text{FS}}}{2^N - 1} \approx \dfrac{V_{\text{FS}}}{2^N}$.</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 6.04 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['elec-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Fine structure, spin–orbit & hyperfine · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="amo-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Fine structure, spin–orbit coupling &amp; hyperfine splitting</h1>
+  <p class="meta">Module 7 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Fine structure of hydrogen">
+    <h2>Step 1 · Fine structure ($\alpha^2 \text{Ry}$ corrections)</h2>
+    <div class="idea">Three corrections of order $\alpha^2 E_n$ ($\alpha = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137$) combine into the <b>fine structure</b>:<br>
+    1. <b>Relativistic kinetic energy</b> ($-\frac{p^4}{8m^3c^2}$)<br>
+    2. <b>Spin–orbit coupling</b> ($H_{\text{SO}} \propto \mathbf{L}\cdot\mathbf{S} = \frac{1}{2}[J(J+1) - L(L+1) - S(S+1)]\hbar^2$)<br>
+    3. <b>Darwin term</b> (only for $\ell = 0$, $s$-states).<br>
+    Together they give:
+    $$E_{nj} = E_n\left[1 + \frac{\alpha^2}{n^2}\left(\frac{n}{j + 1/2} - \frac{3}{4}\right)\right].$$</div>
+    <div class="remember">Fine structure depends only on $n$ and $j$, so $2S_{1/2}$ and $2P_{1/2}$ remain degenerate! The <b>Lamb shift</b> (QED) lifts that degeneracy.</div>
+  </section>
+
+  <section class="step" data-title="Hyperfine splitting">
+    <h2>Step 2 · Hyperfine splitting ($\mathbf{I}\cdot\mathbf{S}$)</h2>
+    <div class="idea">Interaction between electron spin $\mathbf{S}$ and nuclear spin $\mathbf{I}$ gives $\mathbf{F} = \mathbf{I} + \mathbf{S}$ and splits $1S_{1/2}$ into $F = 1$ (triplet) and $F = 0$ (singlet). In hydrogen, the $F=1 \to F=0$ transition produces the famous <b>21 cm</b> ($1420\text{ MHz}$) radio line.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many fine-structure levels does the $n = 3$ level of hydrogen split?
+      <div class="walk">
+        <div class="ln">Possible $j$ values for $n=3$: $j = 1/2, 3/2, 5/2$ — so <b>3</b> distinct fine-structure levels.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 7.01 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['amo-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

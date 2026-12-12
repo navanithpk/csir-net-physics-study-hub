@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Potentials, gauges & radiation · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-08" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Potentials, gauges &amp; radiation</h1>
+  <p class="meta">Module 3 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Gauge transformations">
+    <h2>Step 1 · Potentials and gauge invariance</h2>
+    <div class="idea">$\mathbf{B} = \nabla\times\mathbf{A}$ and $\mathbf{E} = -\nabla V - \dfrac{\partial\mathbf{A}}{\partial t}$ are unchanged under a <b>gauge transformation</b>:
+    $$\mathbf{A} \to \mathbf{A} + \nabla\lambda, \qquad V \to V - \frac{\partial\lambda}{\partial t}.$$
+    • <b>Coulomb gauge:</b> $\nabla\cdot\mathbf{A} = 0$.<br>• <b>Lorenz gauge:</b> $\nabla\cdot\mathbf{A} + \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$ (Lorentz invariant, gives $\Box V = -\rho/\varepsilon_0$ and $\Box \mathbf{A} = -\mu_0\mathbf{J}$).</div>
+  </section>
+
+  <section class="step" data-title="Dipole radiation & Larmor formula">
+    <h2>Step 2 · Electric dipole radiation &amp; Larmor formula</h2>
+    <div class="idea">• <b>Oscillating electric dipole</b> $p(t) = p_0\cos(\omega t)$: radiation fields fall off as $1/r$, angular distribution $\dfrac{dP}{d\Omega} \propto \sin^2\theta$, and total radiated power:
+    $$\langle P \rangle = \frac{\mu_0 p_0^2 \omega^4}{12\pi c} \propto \omega^4.$$
+    • <b>Larmor formula</b> (non-relativistic accelerating charge $q$):
+    $$P = \frac{\mu_0 q^2 a^2}{6\pi c} = \frac{q^2 a^2}{6\pi\varepsilon_0 c^3}.$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If the frequency of an oscillating electric dipole is doubled, by what factor does the radiated power increase?
+      <div class="walk">
+        <div class="ln">Since $\langle P \rangle \propto \omega^4$, doubling $\omega$ increases the power by $2^4 = 16$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.08 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-08'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

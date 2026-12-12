@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Zeeman, Paschen–Back & Stark effects · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="amo-02" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Zeeman, Paschen–Back &amp; Stark effects</h1>
+  <p class="meta">Module 7 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Zeeman effect">
+    <h2>Step 1 · Normal &amp; anomalous Zeeman effect</h2>
+    <div class="idea">In a weak magnetic field $\mathbf{B} = B\hat{z}$ ($\mu_B B \ll \Delta E_{\text{SO}}$):<br>
+    $$\Delta E = g_J \mu_B B\, m_J, \qquad g_J = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}.$$
+    • <b>Normal Zeeman</b> ($S = 0 \implies g_J = 1$): every spectral line splits into <b>3</b> components ($\Delta m = 0, \pm 1$).<br>• <b>Anomalous Zeeman</b> ($S \neq 0$): $g_J$ differs between upper and lower levels, giving more than 3 lines (e.g. Na D-lines).</div>
+  </section>
+
+  <section class="step" data-title="Paschen–Back & Stark">
+    <h2>Step 2 · Paschen–Back &amp; Stark effects</h2>
+    <div class="idea">• <b>Paschen–Back</b> (strong $B$: $\mu_B B \gg \Delta E_{\text{SO}}$): $\mathbf{L}$ and $\mathbf{S}$ decouple; $\Delta E = \mu_B B(m_L + 2m_S)$.<br>• <b>Stark effect</b> (electric field $\mathbf{E} = E\hat{z}$):<br>
+    – Non-degenerate states (e.g. $1s$ of H): first-order shift is $0$ by parity; second-order shift is $\Delta E^{(2)} \propto -E^2$ (<b>quadratic Stark</b>).<br>
+    – Degenerate states (e.g. $n=2$ of H, mixing $2s$ and $2p$): <b>linear Stark</b> shift $\Delta E^{(1)} = \pm 3 e a_0 E$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Compute the Landé $g$-factor $g_J$ for a $^2P_{1/2}$ state ($S=1/2, L=1, J=1/2$).
+      <div class="walk">
+        <div class="ln">$g_J = 1 + \dfrac{\frac{1}{2}\cdot\frac{3}{2} + \frac{1}{2}\cdot\frac{3}{2} - 1\cdot 2}{2 \cdot \frac{1}{2}\cdot\frac{3}{2}} = 1 + \dfrac{3/2 - 2}{3/2} = 1 - \dfrac{1}{3} = \dfrac{2}{3}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 7.02 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['amo-02'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

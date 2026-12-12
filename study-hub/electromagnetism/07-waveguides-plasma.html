@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Waveguides & plasmas · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Waveguides &amp; plasmas</h1>
+  <p class="meta">Module 3 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Rectangular waveguides">
+    <h2>Step 1 · Rectangular waveguides (TE &amp; TM modes)</h2>
+    <div class="idea">For a hollow rectangular waveguide of dimensions $a \times b$ ($a &gt; b$), waves propagate along $z$ only above the <b>cut-off frequency</b>:
+    $$\omega_{mn} = c\pi\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}.$$
+    • <b>TE modes</b> ($E_z = 0$): $m, n = 0, 1, 2, \dots$ (not both $0$). Dominant mode is $\text{TE}_{10}$ with $\omega_{10} = \pi c / a$.<br>• <b>TM modes</b> ($B_z = 0$): $m, n \ge 1$ (no $\text{TM}_{10}$ or $\text{TM}_{01}$).<br>• <b>Dispersion:</b> $\omega^2 = \omega_{mn}^2 + c^2 k_z^2$, so $v_p v_g = c^2$ ($v_p &gt; c$, $v_g &lt; c$).</div>
+  </section>
+
+  <section class="step" data-title="Plasma frequency">
+    <h2>Step 2 · Dispersion in a plasma</h2>
+    <div class="idea">In a collisionless plasma with electron density $n_e$, the <b>plasma frequency</b> is:
+    $$\omega_p = \sqrt{\frac{n_e e^2}{m_e \varepsilon_0}}.$$
+    The dispersion relation is $\omega^2 = \omega_p^2 + c^2 k^2$:<br>• For $\omega &lt; \omega_p$: $k$ is imaginary $\implies$ wave is reflected (metals &amp; ionosphere!).<br>• For $\omega &gt; \omega_p$: wave propagates with $n(\omega) = \sqrt{1 - \omega_p^2/\omega^2}$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In a waveguide, if the phase velocity is $v_p = 2c$, what is the group velocity $v_g$?
+      <div class="walk">
+        <div class="ln">$v_p v_g = c^2 \implies v_g = c^2 / (2c) = c/2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.07 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-07'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

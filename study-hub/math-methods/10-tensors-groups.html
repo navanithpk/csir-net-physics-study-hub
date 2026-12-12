@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Tensors & group theory · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-10" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Tensors &amp; group theory</h1>
+  <p class="meta">Module 1 · Lesson 10 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why tensors and groups?</h2>
+    <p>Physics laws cannot depend on which coordinate axes you draw or which way you tilt your lab. <b>Tensors</b> are objects that transform cleanly when you change coordinates, so any equation written with tensors is automatically true in every frame. <b>Groups</b> capture the symmetries themselves—rotations, Lorentz boosts, and internal quantum symmetries like spin.</p>
+    <div class="idea">In CSIR NET, this topic shows up in three places:<br>• <b>Index notation</b> ($\delta_{ij}$ and $\varepsilon_{ijk}$) to simplify vector identities in seconds.<br>• <b>4-vectors &amp; metric</b> ($g_{\mu\nu}$) in special relativity.<br>• <b>$SU(2)$ and $SO(3)$</b> in quantum angular momentum and particle physics.</div>
+    <p>🔗 This lesson builds on lessons 1.01–1.02 (matrices, eigenvalues, unitary &amp; Hermitian matrices) and 1.03 (vector calculus).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Index notation & δ, ε">
+    <h2>Step 2 · Index notation, $\delta_{ij}$ and $\varepsilon_{ijk}$</h2>
+    <div class="idea"><b>Einstein summation convention:</b> any index appearing <i>twice</i> in a single term is summed over $1, 2, 3$.<br>• $\mathbf{A}\cdot\mathbf{B} = A_i B_i$<br>• <b>Kronecker delta:</b> $\delta_{ij} = 1$ if $i=j$, else $0$. Notice $\delta_{ii} = 3$ in 3D, and $\delta_{ij} A_j = A_i$ (index replacement).<br>• <b>Levi-Civita symbol:</b> $\varepsilon_{ijk} = +1$ for even permutations $(123, 231, 312)$, $-1$ for odd permutations $(213, 132, 321)$, and $0$ if any two indices are equal.<br>• $(\mathbf{A}\times\mathbf{B})_i = \varepsilon_{ijk} A_j B_k$ and $(\nabla\times\mathbf{A})_i = \varepsilon_{ijk} \partial_j A_k$.</div>
+    <div class="example"><span class="tagline">Worked example: prove $\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$</span>
+      <div class="walk">
+        <div class="ln">Write the $i$-th component: $[\mathbf{A}\times(\mathbf{B}\times\mathbf{C})]_i = \varepsilon_{ijk} A_j (\mathbf{B}\times\mathbf{C})_k = \varepsilon_{ijk} \varepsilon_{klm} A_j B_l C_m$.</div>
+        <div class="ln">Use the $\varepsilon$-$\delta$ identity (contracted on $k$): $\varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}$.</div>
+        <div class="ln">Substitute: $(\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}) A_j B_l C_m = A_j B_i C_j - A_j B_j C_i$.</div>
+        <div class="ln">Recognize the dot products: $B_i(\mathbf{A}\cdot\mathbf{C}) - C_i(\mathbf{A}\cdot\mathbf{B})$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\varepsilon_{ijk}\varepsilon_{ijl}$ (summed over $i$ and $j$) in 3D.
+      <div class="walk">
+        <div class="ln">Use $\varepsilon_{ijk}\varepsilon_{ijl} = \varepsilon_{kij}\varepsilon_{lij} = \delta_{kl}\delta_{ii} - \delta_{ki}\delta_{il}$.</div>
+        <div class="ln">Here $\delta_{ii} = 3$ and $\delta_{ki}\delta_{il} = \delta_{kl}$, so the result is $3\delta_{kl} - \delta_{kl} = 2\delta_{kl}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}$. Memorise this single identity and you can derive any vector calculus identity on the spot.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Tensors & transformation laws">
+    <h2>Step 3 · Tensors and coordinate transformations</h2>
+    <div class="idea">A tensor is defined by how its components transform under a coordinate change $x^\mu \to x'^\mu$:<br>• <b>Scalar (rank 0):</b> $\phi' = \phi$<br>• <b>Contravariant vector (rank 1, upper index):</b> $A'^\mu = \dfrac{\partial x'^\mu}{\partial x^\nu} A^\nu$<br>• <b>Covariant vector / 1-form (rank 1, lower index):</b> $B'_\mu = \dfrac{\partial x^\nu}{\partial x'^\mu} B_\nu$ (e.g. the gradient $\partial_\mu \phi$)<br>• <b>Rank-2 tensor:</b> $T'^{\mu\nu} = \dfrac{\partial x'^\mu}{\partial x^\alpha}\dfrac{\partial x'^\nu}{\partial x^\beta} T^{\alpha\beta}$.</div>
+    <p>The <b>metric tensor</b> $g_{\mu\nu}$ defines distances $ds^2 = g_{\mu\nu}\,dx^\mu dx^\nu$ and raises/lowers indices: $A_\mu = g_{\mu\nu} A^\nu$ and $A^\mu = g^{\mu\nu} A_\nu$, where $g^{\mu\alpha}g_{\alpha\nu} = \delta^\mu_\nu$. Contracting an upper index with a lower index ($A^\mu B_\mu$) always produces a coordinate-invariant scalar.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In flat 4D spacetime with metric $g_{\mu\nu} = \mathrm{diag}(1, -1, -1, -1)$ and $x^\mu = (ct, x, y, z)$, find $x_\mu$ and $x^\mu x_\mu$.
+      <div class="walk">
+        <div class="ln">$x_\mu = g_{\mu\nu} x^\nu = (ct, -x, -y, -z)$.</div>
+        <div class="ln">$x^\mu x_\mu = c^2 t^2 - x^2 - y^2 - z^2$, the Lorentz-invariant spacetime interval.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Group theory basics">
+    <h2>Step 4 · Group axioms and examples</h2>
+    <div class="idea">A set $G$ with a binary operation $\cdot$ is a <b>group</b> if four axioms hold:<br>1. <b>Closure:</b> $a, b \in G \implies a\cdot b \in G$.<br>2. <b>Associativity:</b> $(a\cdot b)\cdot c = a\cdot (b\cdot c)$.<br>3. <b>Identity:</b> $\exists\, e \in G$ such that $e\cdot a = a\cdot e = a$.<br>4. <b>Inverse:</b> $\forall\, a \in G$, $\exists\, a^{-1} \in G$ such that $a\cdot a^{-1} = a^{-1}\cdot a = e$.<br>If $a\cdot b = b\cdot a$ for all $a,b$, the group is <b>Abelian</b>. The number of elements is its <b>order</b>.</div>
+    <div class="example"><span class="tagline">Worked example: check whether $\{1, -1, i, -i\}$ under multiplication is a group</span>
+      <div class="walk">
+        <div class="ln"><b>Closure:</b> products of any two elements stay in $\{1, -1, i, -i\}$.</div>
+        <div class="ln"><b>Associativity:</b> complex multiplication is associative.</div>
+        <div class="ln"><b>Identity:</b> $e = 1$.</div>
+        <div class="ln"><b>Inverses:</b> $1^{-1}=1$, $(-1)^{-1}=-1$, $i^{-1}=-i$, $(-i)^{-1}=i$.</div>
+        <div class="ln">It is an Abelian (and cyclic, generated by $i$) group of order 4, denoted $\mathbb{Z}_4$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Lie groups: SO(3) and SU(2)">
+    <h2>Step 5 · Continuous groups: $SO(3)$ and $SU(2)$</h2>
+    <div class="idea">• <b>$SO(3)$:</b> $3\times 3$ real orthogonal matrices ($R^T R = I$) with $\det R = +1$. Represents rotations in 3D space. Has 3 generators ($J_x, J_y, J_z$).<br>• <b>$SU(2)$:</b> $2\times 2$ complex unitary matrices ($U^\dagger U = I$) with $\det U = +1$. Any $U \in SU(2)$ has the form $$U = \begin{pmatrix} \alpha & \beta \\ -\beta^* & \alpha^* \end{pmatrix}, \qquad |\alpha|^2 + |\beta|^2 = 1.$$ Its generators are $\frac{1}{2}\sigma_i$, where $\sigma_i$ are the Pauli matrices.</div>
+    <p>Both $SO(3)$ and $SU(2)$ share the same Lie algebra $[J_i, J_j] = i\varepsilon_{ijk} J_k$. However, $U$ and $-U$ in $SU(2)$ map to the <b>same</b> rotation in $SO(3)$ ($SU(2)$ is the double cover of $SO(3)$), which is why spin-$1/2$ states pick up a minus sign under a $2\pi$ rotation!</p>
+    <div class="try"><span class="tagline">✍️ Your turn (CSIR 2011 Part B style)</span>
+      Which of the following is in $SU(2)$? (A) $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ or (B) $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$?
+      <div class="walk">
+        <div class="ln">Check determinant and unitarity for (A): $\det = -1 \neq +1$, so not in $SU(2)$.</div>
+        <div class="ln">Check (B): $U^\dagger U = \begin{pmatrix}-i&0\\0&i\end{pmatrix}\begin{pmatrix}i&0\\0&-i\end{pmatrix} = I$, and $\det = (i)(-i) = +1$. So (B) is in $SU(2)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Mixed practice">
+    <h2>Step 6 · Mixed practice</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Simplify $\delta_{ij}\delta_{jk}\delta_{ki}$ in 3D. <br>(2) For $p^\mu = (E/c, \mathbf{p})$ with $g_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$, what is $p^\mu p_\mu$?
+      <div class="walk">
+        <div class="ln">(1) $\delta_{ij}\delta_{jk} = \delta_{ik}$, then $\delta_{ik}\delta_{ki} = \delta_{ii} = 3$.</div>
+        <div class="ln">(2) $p^\mu p_\mu = (E/c)^2 - |\mathbf{p}|^2 = m^2 c^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (3) Show that $U(\theta) = \exp(-i\frac{\theta}{2}\sigma_z) = \begin{pmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2} \end{pmatrix}$ belongs to $SU(2)$, and find $U(2\pi)$.
+      <div class="walk">
+        <div class="ln">$U^\dagger U = \mathrm{diag}(1,1) = I$ and $\det U = e^{-i\theta/2}e^{i\theta/2} = 1$, so $U \in SU(2)$.</div>
+        <div class="ln">At $\theta = 2\pi$, $U(2\pi) = \begin{pmatrix} e^{-i\pi} & 0 \\ 0 & e^{i\pi} \end{pmatrix} = -I$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <ol>
+      <li>What is the difference between a contravariant and a covariant vector, and how do you form an invariant scalar from them?</li>
+      <li>What two conditions define a matrix in $SU(2)$?</li>
+      <li>Why does a spin-$1/2$ state pick up a minus sign under a $2\pi$ rotation?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Contravariant vectors ($A^\mu$) transform with $\partial x'^\mu/\partial x^\nu$; covariant vectors ($B_\mu$) transform with the inverse Jacobian $\partial x^\nu/\partial x'^\mu$. Contracting one upper and one lower index ($A^\mu B_\mu$) cancels the Jacobians and gives a scalar.</div>
+        <div class="ln">2. It must be $2\times 2$ unitary ($U^\dagger U = I$) and have determinant $+1$.</div>
+        <div class="ln">3. Because $SU(2)$ is a double cover of $SO(3)$: a $2\pi$ rotation in $SO(3)$ corresponds to $U(2\pi) = -I$ in $SU(2)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.10 complete</h2>
+    <p>You can now work with index notation, tensors, and $SO(3)/SU(2)$ symmetries.</p>
+    <p><a href="#" onclick="HUB.S.lessons['math-10'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

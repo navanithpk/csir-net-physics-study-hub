@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Special relativity · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="mech-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Special relativity</h1>
+  <p class="meta">Module 2 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Lorentz transformations">
+    <h2>Step 1 · Lorentz transformations &amp; velocity addition</h2>
+    <div class="idea">With $\beta = v/c$ and $\gamma = 1/\sqrt{1-\beta^2}$:<br>
+    • $x' = \gamma(x - vt)$, &nbsp; $t' = \gamma(t - vx/c^2)$.<br>
+    • <b>Time dilation:</b> $\Delta t = \gamma \Delta \tau$; <b>Length contraction:</b> $L = L_0 / \gamma$.<br>
+    • <b>Velocity addition:</b> $u = \dfrac{u' + v}{1 + u'v/c^2}$.</div>
+  </section>
+
+  <section class="step" data-title="4-momentum & relativistic collisions">
+    <h2>Step 2 · Energy–momentum 4-vector</h2>
+    <div class="idea">• $P^\mu = (E/c, \mathbf{p})$ where $E = \gamma m c^2$ and $\mathbf{p} = \gamma m \mathbf{v}$.<br>• <b>Invariant:</b> $E^2 - p^2 c^2 = m^2 c^4$.<br>• <b>Relativistic Doppler shift:</b> $\nu_{\text{obs}} = \nu_0 \sqrt{\dfrac{1+\beta}{1-\beta}}$ (approaching).</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A pion of mass $M$ at rest decays into a muon of mass $m$ and a massless neutrino ($m_\nu = 0$). Find the energy of the neutrino.
+      <div class="walk">
+        <div class="ln">Conservation of 4-momentum: $(P_\pi - P_\nu)^2 = P_\mu^2 \implies M^2 c^4 - 2 M c^2 E_\nu = m^2 c^4$.</div>
+        <div class="ln">So $E_\nu = \dfrac{M^2 - m^2}{2M}c^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 2.07 complete — Module 2 finished!</h2>
+    <p>You have completed all 7 lessons of Classical Mechanics.</p>
+    <p><a href="#" onclick="HUB.S.lessons['mech-07'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

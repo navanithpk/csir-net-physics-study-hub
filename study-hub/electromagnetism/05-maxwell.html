@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Induction, Maxwell's equations & Poynting vector · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Induction, Maxwell's equations &amp; the Poynting vector</h1>
+  <p class="meta">Module 3 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Faraday's law">
+    <h2>Step 1 · Faraday's law of induction</h2>
+    <div class="idea">A changing magnetic flux $\Phi = \int \mathbf{B}\cdot d\mathbf{a}$ induces an EMF:
+    $$\mathcal{E} = -\frac{d\Phi}{dt} \iff \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}.$$
+    <b>Lenz's law:</b> the induced current opposes the change in flux.</div>
+  </section>
+
+  <section class="step" data-title="Maxwell's equations">
+    <h2>Step 2 · Displacement current &amp; Maxwell's equations</h2>
+    <div class="idea">Maxwell added the <b>displacement current</b> $\mathbf{J}_d = \varepsilon_0 \dfrac{\partial\mathbf{E}}{\partial t}$ to Ampère's law so that $\nabla\cdot(\nabla\times\mathbf{B}) = 0$ is consistent with charge conservation ($\nabla\cdot\mathbf{J} + \partial\rho/\partial t = 0$).<br><br>
+    <b>Maxwell's equations (vacuum):</b><br>
+    1. $\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$<br>
+    2. $\nabla\cdot\mathbf{B} = 0$<br>
+    3. $\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t$<br>
+    4. $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial\mathbf{E}/\partial t$.</div>
+  </section>
+
+  <section class="step" data-title="Poynting vector & energy">
+    <h2>Step 3 · Energy density &amp; the Poynting vector</h2>
+    <div class="idea">• <b>Energy density:</b> $u = \frac{1}{2}\left(\varepsilon_0 E^2 + \frac{B^2}{\mu_0}\right)$.<br>• <b>Poynting vector</b> (energy flux, $\text{W/m}^2$): $\mathbf{S} = \dfrac{1}{\mu_0}(\mathbf{E}\times\mathbf{B})$.<br>• <b>Poynting's theorem:</b> $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A cylindrical resistor of radius $a$, length $L$, and resistance $R$ carries a steady current $I$. Find $\mathbf{S}$ at its surface.
+      <div class="walk">
+        <div class="ln">$E = V/L = IR/L$ (along the wire), $B = \mu_0 I / (2\pi a)$ (azimuthal).</div>
+        <div class="ln">$S = EB/\mu_0 = \dfrac{I^2 R}{2\pi a L}$ pointing <b>radially inward</b>; integrating over the surface area $2\pi a L$ gives $I^2 R$!</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.05 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

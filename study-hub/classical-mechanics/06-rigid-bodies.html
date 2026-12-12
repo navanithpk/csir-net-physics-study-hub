@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Rigid bodies & rotating frames · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="mech-06" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Rigid bodies &amp; rotating frames</h1>
+  <p class="meta">Module 2 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Inertia tensor & Euler's equations">
+    <h2>Step 1 · Inertia tensor &amp; Euler's equations</h2>
+    <div class="idea">• <b>Inertia tensor:</b> $I_{ij} = \sum_\alpha m_\alpha (r_\alpha^2 \delta_{ij} - x_{\alpha,i} x_{\alpha,j})$, $\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$, $T_{\text{rot}} = \frac{1}{2}\boldsymbol{\omega}\cdot\mathbf{L}$.<br>• <b>Principal axes:</b> diagonalise $I_{ij}$ to get $(I_1, I_2, I_3)$.<br>• <b>Euler's equations</b> (in the body frame):
+    $$I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 = \tau_1 \quad (\text{and cyclic}).$$</div>
+  </section>
+
+  <section class="step" data-title="Coriolis & centrifugal forces">
+    <h2>Step 2 · Non-inertial (rotating) frames</h2>
+    <div class="idea">In a frame rotating with angular velocity $\boldsymbol{\omega}$:
+    $$\mathbf{F}_{\text{eff}} = \mathbf{F} - 2m(\boldsymbol{\omega}\times\mathbf{v}') - m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r}').$$
+    • <b>Coriolis force:</b> $-2m(\boldsymbol{\omega}\times\mathbf{v}')$ (deflects moving objects to the right in the Northern Hemisphere; Foucault pendulum).<br>• <b>Centrifugal force:</b> $-m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r}')$ (points radially outward).</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 2.06 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['mech-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

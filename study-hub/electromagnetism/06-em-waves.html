@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · EM waves: reflection, refraction & skin depth · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-06" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>EM waves: reflection, refraction &amp; skin depth</h1>
+  <p class="meta">Module 3 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Plane waves in vacuum & media">
+    <h2>Step 1 · Plane waves in vacuum &amp; dielectrics</h2>
+    <div class="idea">• $\mathbf{E}, \mathbf{B}, \hat{k}$ are mutually perpendicular: $\mathbf{B} = \dfrac{1}{v}(\hat{k}\times\mathbf{E})$, with $v = \dfrac{c}{n}$ and $n = \sqrt{\varepsilon_r\mu_r}$.<br>• Average intensity: $I = \langle S \rangle = \dfrac{1}{2} c\varepsilon_0 E_0^2$ (vacuum).<br>• Radiation pressure: $P = I/c$ (absorbed) or $2I/c$ (reflected).</div>
+  </section>
+
+  <section class="step" data-title="Reflection, Fresnel & Brewster">
+    <h2>Step 2 · Normal incidence, Fresnel &amp; Brewster's angle</h2>
+    <div class="idea">• <b>Normal incidence:</b> $R = \left(\dfrac{n_1 - n_2}{n_1 + n_2}\right)^2$, $T = \dfrac{4n_1 n_2}{(n_1 + n_2)^2} = 1 - R$.<br>• <b>Brewster's angle</b> (zero reflection for $p$-polarised / TM light): $\tan\theta_B = \dfrac{n_2}{n_1}$.<br>• <b>Total internal reflection</b> ($n_1 &gt; n_2$): $\sin\theta_c = \dfrac{n_2}{n_1}$.</div>
+  </section>
+
+  <section class="step" data-title="Conductors & skin depth">
+    <h2>Step 3 · EM waves in conductors &amp; skin depth</h2>
+    <div class="idea">In a good conductor ($\sigma \gg \omega\varepsilon$), the wave decays exponentially as $e^{-z/\delta}$, where the <b>skin depth</b> is:
+    $$\delta = \sqrt{\frac{2}{\mu\omega\sigma}}.$$
+    Inside a good conductor, $\mathbf{B}$ lags $\mathbf{E}$ by $45^\circ$, and most energy is magnetic.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If the frequency $\omega$ of an EM wave is quadrupled, by what factor does the skin depth $\delta$ change?
+      <div class="walk">
+        <div class="ln">Since $\delta \propto 1/\sqrt{\omega}$, quadrupling $\omega$ halves $\delta$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.06 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

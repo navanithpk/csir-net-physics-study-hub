@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Nuclear models · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="np-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Nuclear models: Fermi gas, shell model &amp; collective motion</h1>
+  <p class="meta">Module 9 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Shell model & magic numbers">
+    <h2>Step 1 · Nuclear shell model &amp; magic numbers</h2>
+    <div class="idea">• <b>Magic numbers</b> (closed shells, extra stability): $2, 8, 20, 28, 50, 82, 126$.<br>• Explained by a harmonic/Woods–Saxon potential plus strong <b>spin–orbit coupling</b> ($\mathbf{L}\cdot\mathbf{S}$, with $j = \ell + 1/2$ lying <b>lower</b> in energy than $j = \ell - 1/2$).<br>• <b>Single-particle spin &amp; parity:</b><br>
+    – Even–even nuclei: always $0^+$.<br>
+    – Odd-$A$ nuclei: determined by the last unpaired nucleon's $j$ and parity $(-1)^\ell$.<br>
+    – Ordering of levels: $1s_{1/2} \mid 1p_{3/2}, 1p_{1/2} \mid 1d_{5/2}, 2s_{1/2}, 1d_{3/2} \mid 1f_{7/2} \mid \dots$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Predict the ground-state spin and parity $J^P$ of $^{17}_8\text{O}$ ($Z=8, N=9$).
+      <div class="walk">
+        <div class="ln">$Z=8$ is magic (closed). The 9th neutron enters $1d_{5/2}$ ($\ell = 2, j = 5/2$).</div>
+        <div class="ln">Parity is $(-1)^2 = +$, so $J^P = \frac{5}{2}^+$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-title="Collective rotational model">
+    <h2>Step 2 · Collective rotational levels</h2>
+    <div class="idea">Deformed even–even nuclei rotate with $J^P = 0^+, 2^+, 4^+, 6^+, \dots$ and energies:
+    $$E(J) = \frac{\hbar^2}{2\mathcal{I}} J(J+1) \implies \frac{E(4^+)}{E(2^+)} = \frac{4\cdot 5}{2\cdot 3} = \frac{10}{3} \approx 3.33.$$</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 9.03 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['np-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

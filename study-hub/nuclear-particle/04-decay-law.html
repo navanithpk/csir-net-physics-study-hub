@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Radioactive decay law · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="np-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Radioactive decay: the decay law &amp; decay chains</h1>
+  <p class="meta">Module 9 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Decay law & half-life">
+    <h2>Step 1 · Exponential decay &amp; activity</h2>
+    <div class="idea">• $N(t) = N_0 e^{-\lambda t}$, activity $A(t) = \lambda N(t) = A_0 e^{-\lambda t}$.<br>• Mean lifetime $\tau = 1/\lambda$; half-life $T_{1/2} = \dfrac{\ln 2}{\lambda} \approx \dfrac{0.693}{\lambda}$.<br>• Parallel decay channels: $\lambda_{\text{tot}} = \lambda_1 + \lambda_2 \implies \dfrac{1}{T_{1/2}} = \dfrac{1}{T_1} + \dfrac{1}{T_2}$.</div>
+  </section>
+
+  <section class="step" data-title="Secular equilibrium">
+    <h2>Step 2 · Decay chains &amp; secular equilibrium</h2>
+    <div class="idea">For $A \xrightarrow{\lambda_1} B \xrightarrow{\lambda_2} C$: when $\lambda_1 \ll \lambda_2$ ($T_{1/2, A} \gg T_{1/2, B}$), after several half-lives of $B$, <b>secular equilibrium</b> is reached:
+    $$\lambda_1 N_1 \approx \lambda_2 N_2 \implies A_1 \approx A_2.$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A nucleus decays via two channels with partial half-lives $T_1 = 4\text{ h}$ and $T_2 = 12\text{ h}$. What is its effective half-life?
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{T_{1/2}} = \dfrac{1}{4} + \dfrac{1}{12} = \dfrac{4}{12} = \dfrac{1}{3} \implies T_{1/2} = 3\text{ h}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 9.04 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['np-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

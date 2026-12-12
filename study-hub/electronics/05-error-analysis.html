@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Error analysis, χ² & curve fitting · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="elec-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Error analysis, $\chi^2$ &amp; curve fitting</h1>
+  <p class="meta">Module 6 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Standard error & chi-square">
+    <h2>Step 1 · Standard error of the mean &amp; $\chi^2$</h2>
+    <div class="idea">• <b>Standard error of the mean</b> ($N$ measurements): $\sigma_{\bar{x}} = \dfrac{\sigma}{\sqrt{N}}$.<br>• <b>Chi-square:</b> $\chi^2 = \displaystyle\sum_{i=1}^n \frac{(O_i - E_i)^2}{\sigma_i^2}$ (for counting data, $\sigma_i^2 = E_i$).<br>• <b>Reduced chi-square:</b> $\chi^2_\nu = \chi^2 / \nu$, where $\nu = n - p$ (degrees of freedom). A good fit has $\chi^2_\nu \approx 1$.</div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 6.05 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['elec-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

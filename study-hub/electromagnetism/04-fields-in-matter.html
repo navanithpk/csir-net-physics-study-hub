@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Fields in matter · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Fields in matter: dielectrics &amp; magnetic media</h1>
+  <p class="meta">Module 3 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Dielectrics & D">
+    <h2>Step 1 · Polarisation, bound charges &amp; $\mathbf{D}$</h2>
+    <div class="idea">• <b>Bound charges</b> from polarisation $\mathbf{P}$: $\sigma_b = \mathbf{P}\cdot\hat{n}$ and $\rho_b = -\nabla\cdot\mathbf{P}$.<br>• <b>Electric displacement:</b> $\mathbf{D} = \varepsilon_0 \mathbf{E} + \mathbf{P}$, with $\nabla\cdot\mathbf{D} = \rho_f$ (free charge only!).<br>• <b>Linear dielectric:</b> $\mathbf{P} = \varepsilon_0 \chi_e \mathbf{E}$, so $\mathbf{D} = \varepsilon \mathbf{E}$ where $\varepsilon = \varepsilon_0(1+\chi_e) = \varepsilon_0 \varepsilon_r$.</div>
+  </section>
+
+  <section class="step" data-title="Magnetic media & H">
+    <h2>Step 2 · Magnetisation, bound currents &amp; $\mathbf{H}$</h2>
+    <div class="idea">• <b>Bound currents</b> from magnetisation $\mathbf{M}$: $\mathbf{K}_b = \mathbf{M}\times\hat{n}$ and $\mathbf{J}_b = \nabla\times\mathbf{M}$.<br>• <b>Auxiliary field:</b> $\mathbf{H} = \dfrac{1}{\mu_0}\mathbf{B} - \mathbf{M}$, with $\nabla\times\mathbf{H} = \mathbf{J}_f$ (free current only!).<br>• <b>Linear medium:</b> $\mathbf{M} = \chi_m \mathbf{H}$, so $\mathbf{B} = \mu \mathbf{H}$ where $\mu = \mu_0(1+\chi_m)$.</div>
+  </section>
+
+  <section class="step" data-title="Boundary conditions">
+    <h2>Step 3 · Boundary conditions at an interface</h2>
+    <div class="idea">Across an interface with free surface charge $\sigma_f$ and free surface current $\mathbf{K}_f$:<br>• $D_{1\perp} - D_{2\perp} = \sigma_f$ &nbsp;|&nbsp; $\mathbf{E}_{1\parallel} = \mathbf{E}_{2\parallel}$<br>• $B_{1\perp} = B_{2\perp}$ &nbsp;|&nbsp; $\mathbf{H}_{1\parallel} - \mathbf{H}_{2\parallel} = \mathbf{K}_f \times \hat{n}$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An electric field $\mathbf{E}_1$ in medium $\varepsilon_1$ hits an interface with medium $\varepsilon_2$ (no free charge) at angle $\theta_1$ to the normal. Find the refraction law for $\theta_2$.
+      <div class="walk">
+        <div class="ln">$E_{1\parallel} = E_{2\parallel} \implies E_1\sin\theta_1 = E_2\sin\theta_2$.</div>
+        <div class="ln">$D_{1\perp} = D_{2\perp} \implies \varepsilon_1 E_1\cos\theta_1 = \varepsilon_2 E_2\cos\theta_2$.</div>
+        <div class="ln">Divide: $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.04 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Probability & statistics · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-11" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Probability &amp; statistics</h1>
+  <p class="meta">Module 1 · Lesson 11 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why probability and statistics?</h2>
+    <p>Quantum mechanics predicts probabilities, statistical mechanics averages over $10^{23}$ particles, and every lab measurement comes with an uncertainty bar. CSIR NET tests probability both directly in Part A/B and inside stat-mech and error-analysis questions.</p>
+    <div class="idea">Three core tools carry almost every problem:<br>• <b>Mean &amp; variance:</b> $\langle x \rangle$ and $\sigma^2 = \langle x^2 \rangle - \langle x \rangle^2$.<br>• <b>The big three distributions:</b> Binomial, Poisson, and Gaussian.<br>• <b>Error propagation:</b> how uncertainties in $x, y$ combine into uncertainty in $f(x,y)$.</div>
+    <p>🔗 This lesson feeds directly into Module 5 (Statistical Physics) and Module 6 (Experimental Methods).</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Probability & Bayes' theorem">
+    <h2>Step 2 · Probability rules and Bayes' theorem</h2>
+    <div class="idea">• <b>Addition rule:</b> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.<br>• <b>Conditional probability:</b> $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$. If independent, $P(A \cap B) = P(A)P(B)$.<br>• <b>Bayes' theorem:</b> $$P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}.$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two fair dice are rolled. Given that the sum is $8$, what is the probability that one of the dice shows $3$?
+      <div class="walk">
+        <div class="ln">Outcomes summing to $8$: $(2,6), (3,5), (4,4), (5,3), (6,2)$ — 5 outcomes total.</div>
+        <div class="ln">Of these, $(3,5)$ and $(5,3)$ contain a $3$, so $P = 2/5$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Expectation & variance">
+    <h2>Step 3 · Expectation value and variance</h2>
+    <div class="idea">For a discrete variable $P(x_i)$ or continuous density $p(x)$:<br>• <b>Mean:</b> $\mu = \langle x \rangle = \sum_i x_i P(x_i)$ or $\int x\,p(x)\,dx$.<br>• <b>Variance:</b> $\sigma^2 = \langle (x - \mu)^2 \rangle = \langle x^2 \rangle - \langle x \rangle^2$.<br>• <b>Standard deviation:</b> $\sigma = \sqrt{\sigma^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: $p(x) = \lambda e^{-\lambda x}$ for $x \ge 0$. Find $\langle x \rangle$ and $\sigma$.</span>
+      <div class="walk">
+        <div class="ln">$\langle x \rangle = \int_0^\infty x\,\lambda e^{-\lambda x}\,dx = \dfrac{1}{\lambda}$ (by parts, or $\Gamma(2)/\lambda$).</div>
+        <div class="ln">$\langle x^2 \rangle = \int_0^\infty x^2\,\lambda e^{-\lambda x}\,dx = \dfrac{2}{\lambda^2}$.</div>
+        <div class="ln">$\sigma^2 = \dfrac{2}{\lambda^2} - \left(\dfrac{1}{\lambda}\right)^2 = \dfrac{1}{\lambda^2}$, so $\sigma = \dfrac{1}{\lambda}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Binomial, Poisson & Gaussian">
+    <h2>Step 4 · The three key distributions</h2>
+    <div class="idea"><b>1. Binomial</b> ($n$ independent trials, probability $p$ of success):<br>$$P(k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad \mu = np, \quad \sigma^2 = np(1-p).$$<br><b>2. Poisson</b> (rare events: $n \to \infty$, $p \to 0$ with $\lambda = np$ fixed):<br>$$P(k) = \frac{\lambda^k e^{-\lambda}}{k!}, \qquad \mu = \lambda, \quad \sigma^2 = \lambda \implies \sigma = \sqrt{\lambda}.$$<br><b>3. Gaussian (Normal)</b> (continuous limit, Central Limit Theorem):<br>$$p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).$$</div>
+    <div class="remember">In counting experiments (radioactive decay, photon counting), counts follow a Poisson distribution, so the uncertainty in $N$ counts is always $\sqrt{N}$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A Geiger counter records an average of $3$ counts per minute. What is the probability of recording $0$ counts in a given minute?
+      <div class="walk">
+        <div class="ln">Use Poisson with $\lambda = 3$ and $k = 0$: $P(0) = \dfrac{3^0 e^{-3}}{0!} = e^{-3} \approx 0.0498$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Error propagation">
+    <h2>Step 5 · Propagation of errors</h2>
+    <div class="idea">If $f = f(x, y, \dots)$ and the measurements $x, y$ have independent uncertainties $\sigma_x, \sigma_y$, then:
+    $$\sigma_f^2 = \left(\frac{\partial f}{\partial x}\right)^2 \sigma_x^2 + \left(\frac{\partial f}{\partial y}\right)^2 \sigma_y^2 + \dots$$
+    Special cases to know by heart:<br>• <b>Sum/difference</b> $f = x \pm y$: $\sigma_f = \sqrt{\sigma_x^2 + \sigma_y^2}$.<br>• <b>Product/quotient/power</b> $f = c\, x^a y^b$: $\left(\dfrac{\sigma_f}{f}\right)^2 = \left(a\dfrac{\sigma_x}{x}\right)^2 + \left(b\dfrac{\sigma_y}{y}\right)^2$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The period of a pendulum is $T = 2\pi\sqrt{L/g}$. If $L$ is measured to $1\%$ accuracy and $T$ to $0.5\%$ accuracy, what is the percentage uncertainty in $g = 4\pi^2 L / T^2$?
+      <div class="walk">
+        <div class="ln">$\left(\dfrac{\sigma_g}{g}\right)^2 = \left(\dfrac{\sigma_L}{L}\right)^2 + \left(2\dfrac{\sigma_T}{T}\right)^2 = (1\%)^2 + (2 \times 0.5\%)^2 = 1 + 1 = 2$.</div>
+        <div class="ln">So $\dfrac{\sigma_g}{g} = \sqrt{2}\% \approx 1.41\%$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 6 · Explain it back</h2>
+    <ol>
+      <li>Why is $\sigma = \sqrt{N}$ the standard uncertainty in a counting experiment?</li>
+      <li>When does a Binomial distribution turn into a Poisson distribution?</li>
+      <li>How do relative errors combine in $f = x^2 / y$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Random independent counts follow a Poisson distribution, whose variance equals its mean $\lambda \approx N$, so $\sigma = \sqrt{N}$.</div>
+        <div class="ln">2. When $n \to \infty$ and $p \to 0$ while the average $\lambda = np$ stays finite.</div>
+        <div class="ln">3. $(\sigma_f/f)^2 = (2\sigma_x/x)^2 + (\sigma_y/y)^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.11 complete</h2>
+    <p>You can now compute expectations, apply Binomial/Poisson/Gaussian distributions, and propagate experimental errors.</p>
+    <p><a href="#" onclick="HUB.S.lessons['math-11'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Perturbation theory & variational method · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-08" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Time-independent perturbation theory &amp; variational method</h1>
+  <p class="meta">Module 4 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why approximation methods?</h2>
+    <p>Beyond the infinite well, harmonic oscillator, and hydrogen atom, almost no Hamiltonian can be solved exactly. Perturbation theory handles small tweaks $H = H_0 + H'$ to a known system; the variational method gives an upper bound on the ground-state energy for <i>any</i> Hamiltonian.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Non-degenerate perturbation theory">
+    <h2>Step 2 · Non-degenerate perturbation theory</h2>
+    <div class="idea">For $H = H_0 + H'$ where $H_0 |n^{(0)}\rangle = E_n^{(0)} |n^{(0)}\rangle$:<br>• <b>First-order energy shift:</b> $$E_n^{(1)} = \langle n^{(0)} | H' | n^{(0)} \rangle.$$<br>• <b>Second-order energy shift:</b> $$E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | H' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}.$$<br>• <b>First-order state:</b> $$|n^{(1)}\rangle = \sum_{m \neq n} \frac{\langle m^{(0)} | H' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}} |m^{(0)}\rangle.$$</div>
+    <div class="remember">For the ground state ($n = 0$), $E_0^{(0)} - E_m^{(0)} &lt; 0$ for all $m \neq 0$, so $E_0^{(2)} \le 0$ <b>always</b>!</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A 1-D harmonic oscillator is perturbed by $H' = \lambda x^3$. What is the first-order energy shift $E_n^{(1)}$?
+      <div class="walk">
+        <div class="ln">$E_n^{(1)} = \langle n | \lambda x^3 | n \rangle = 0$ by parity ($x^3$ is odd, $|n|^2$ is even).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Degenerate perturbation theory">
+    <h2>Step 3 · Degenerate perturbation theory</h2>
+    <div class="idea">If $E_n^{(0)}$ is $d$-fold degenerate, the denominators $E_n^{(0)} - E_m^{(0)}$ vanish! Instead, form the $d \times d$ matrix $W_{ij} = \langle \psi_i^{(0)} | H' | \psi_j^{(0)} \rangle$ within the degenerate subspace and find its <b>eigenvalues</b>. Those eigenvalues are the first-order energy shifts $E^{(1)}$.</div>
+    <div class="example"><span class="tagline">Worked example: $2\times 2$ degenerate perturbation</span>
+      <div class="walk">
+        <div class="ln">Suppose $H_0$ has two degenerate states $|1\rangle, |2\rangle$ with energy $E_0$, and $H'$ has matrix $W = \begin{pmatrix} 0 & V \\ V & 0 \end{pmatrix}$ in this subspace.</div>
+        <div class="ln">The eigenvalues of $W$ are $\pm V$, so the degeneracy splits into $E_0 + V$ and $E_0 - V$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Variational method">
+    <h2>Step 4 · The variational principle</h2>
+    <div class="idea">For <b>any</b> normalised trial wave function $|\psi(\alpha)\rangle$:
+    $$E(\alpha) = \frac{\langle \psi(\alpha) | H | \psi(\alpha) \rangle}{\langle \psi(\alpha) | \psi(\alpha) \rangle} \ge E_0.$$
+    Minimise $E(\alpha)$ with respect to the variational parameter(s) $\alpha$ ($\frac{dE}{d\alpha} = 0$) to get the tightest upper bound on the ground-state energy $E_0$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If a trial function $\psi(x) = e^{-\alpha x^2}$ for $H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + \frac{1}{2}m\omega^2 x^2$ gives $E(\alpha) = \frac{\hbar^2 \alpha}{2m} + \frac{m\omega^2}{8\alpha}$, find the optimal $\alpha$ and minimum $E$.
+      <div class="walk">
+        <div class="ln">$\dfrac{dE}{d\alpha} = \dfrac{\hbar^2}{2m} - \dfrac{m\omega^2}{8\alpha^2} = 0 \implies \alpha = \dfrac{m\omega}{2\hbar}$.</div>
+        <div class="ln">$E_{\min} = \frac{1}{4}\hbar\omega + \frac{1}{4}\hbar\omega = \frac{1}{2}\hbar\omega$ (exact, because the trial function is the true Gaussian ground state!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <ol>
+      <li>Why is the second-order perturbation shift to the ground-state energy always $\le 0$?</li>
+      <li>What do you do when the unperturbed level is $d$-fold degenerate?</li>
+      <li>What does the variational principle guarantee about $E(\alpha)$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Every term has a non-negative numerator $|\langle m|H'|0\rangle|^2$ and a negative denominator $E_0^{(0)} - E_m^{(0)} &lt; 0$.</div>
+        <div class="ln">2. Diagonalise the $d\times d$ matrix of $H'$ inside the degenerate subspace; its eigenvalues are the first-order shifts.</div>
+        <div class="ln">3. $E(\alpha)$ is always greater than or equal to the true ground-state energy $E_0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 4.08 complete</h2>
+    <p>You can now apply non-degenerate &amp; degenerate perturbation theory and the variational method.</p>
+    <p><a href="#" onclick="HUB.S.lessons['qm-08'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

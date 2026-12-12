@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 · Numerical methods · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="math-12" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Numerical methods</h1>
+  <p class="meta">Module 1 · Lesson 12 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why numerical methods?</h2>
+    <p>Most real equations in physics—transcendental equations like $\tan x = x$, integrals without closed forms, and nonlinear ODEs—cannot be solved analytically. CSIR NET regularly asks 1–2 questions on root finding, numerical integration, or ODE stepping.</p>
+    <div class="idea">Three algorithms cover almost every CSIR question:<br>• <b>Root finding:</b> Bisection &amp; Newton–Raphson.<br>• <b>Integration:</b> Trapezoidal &amp; Simpson's $1/3$ rule.<br>• <b>ODEs:</b> Euler &amp; Runge–Kutta (RK4).</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Root finding: Bisection & Newton-Raphson">
+    <h2>Step 2 · Root finding: $f(x) = 0$</h2>
+    <div class="idea">• <b>Bisection method:</b> Start with $[a,b]$ where $f(a)f(b) &lt; 0$. Halve the interval repeatedly: $c = (a+b)/2$. Guaranteed to converge, error halves each step (linear convergence).<br>• <b>Newton–Raphson method:</b> Follow the tangent line to the $x$-axis:
+    $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$
+    Converges <b>quadratically</b> (digits of accuracy double each step) if $x_0$ is close to a simple root, but can fail if $f'(x_n) = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: one Newton–Raphson step for $\sqrt{2}$ (solve $x^2 - 2 = 0$) starting at $x_0 = 1.5$</span>
+      <div class="walk">
+        <div class="ln">Here $f(x) = x^2 - 2$ and $f'(x) = 2x$.</div>
+        <div class="ln">$x_1 = 1.5 - \dfrac{1.5^2 - 2}{2(1.5)} = 1.5 - \dfrac{0.25}{3} = 1.5 - 0.0833 = 1.4167$ (already within $0.0025$ of $\sqrt{2} \approx 1.4142$).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write the Newton–Raphson iteration formula for finding $1/a$ without division (solve $f(x) = \frac{1}{x} - a = 0$).
+      <div class="walk">
+        <div class="ln">$f'(x) = -1/x^2$.</div>
+        <div class="ln">$x_{n+1} = x_n - \dfrac{1/x_n - a}{-1/x_n^2} = x_n + x_n - a x_n^2 = x_n(2 - a x_n)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Numerical integration">
+    <h2>Step 3 · Trapezoidal and Simpson's rules</h2>
+    <div class="idea">Divide $[a,b]$ into $n$ equal strips of width $h = (b-a)/n$, with $y_k = f(a + kh)$:<br>• <b>Trapezoidal rule</b> (any $n$, error $O(h^2)$):
+    $$\int_a^b f(x)\,dx \approx \frac{h}{2}\Big[y_0 + 2(y_1 + y_2 + \dots + y_{n-1}) + y_n\Big].$$
+    • <b>Simpson's $1/3$ rule</b> (requires <b>even</b> $n$, error $O(h^4)$, exact for polynomials up to degree 3!):
+    $$\int_a^b f(x)\,dx \approx \frac{h}{3}\Big[y_0 + 4(y_1 + y_3 + \dots) + 2(y_2 + y_4 + \dots) + y_n\Big].$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Estimate $\int_0^2 x^3\,dx$ using Simpson's $1/3$ rule with $n = 2$ ($h = 1$).
+      <div class="walk">
+        <div class="ln">$y_0 = 0^3 = 0$, $y_1 = 1^3 = 1$, $y_2 = 2^3 = 8$.</div>
+        <div class="ln">$\frac{1}{3}[0 + 4(1) + 8] = \frac{12}{3} = 4$, which is exact because Simpson's $1/3$ rule is exact for cubics!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Numerical ODEs: Euler & RK4">
+    <h2>Step 4 · Solving $y' = f(x, y)$ numerically</h2>
+    <div class="idea">• <b>Euler's method</b> (global error $O(h)$):
+    $$y_{n+1} = y_n + h\, f(x_n, y_n).$$
+    • <b>Runge–Kutta 4th order (RK4)</b> (global error $O(h^4)$):
+    $$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
+    where $k_1 = f(x_n, y_n)$, $k_2 = f(x_n + \tfrac{h}{2}, y_n + \tfrac{h}{2}k_1)$, $k_3 = f(x_n + \tfrac{h}{2}, y_n + \tfrac{h}{2}k_2)$, $k_4 = f(x_n + h, y_n + hk_3)$.</div>
+    <div class="remember">Know the error orders for CSIR: Euler is $O(h)$, Trapezoidal is $O(h^2)$, Simpson's $1/3$ and RK4 are $O(h^4)$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use Euler's method with $h = 0.1$ to estimate $y(0.1)$ for $y' = x + y$, $y(0) = 1$.
+      <div class="walk">
+        <div class="ln">$y_1 = y_0 + h\,f(0, 1) = 1 + 0.1(0 + 1) = 1.1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <ol>
+      <li>When does Newton–Raphson fail, and how does Bisection avoid that?</li>
+      <li>Why is Simpson's $1/3$ rule exact for cubics even though it uses parabolas?</li>
+      <li>What are the global error orders of Euler, Trapezoidal, Simpson's $1/3$, and RK4?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Newton–Raphson fails if $f'(x_n) = 0$ or if the initial guess is too far from the root. Bisection only needs a sign change $f(a)f(b) &lt; 0$ and always converges.</div>
+        <div class="ln">2. Because the cubic term $x^3$ is odd around the midpoint of each pair of strips, so its error cancels by symmetry.</div>
+        <div class="ln">3. Euler: $O(h)$; Trapezoidal: $O(h^2)$; Simpson's $1/3$ and RK4: $O(h^4)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 1.12 complete — Module 1 finished!</h2>
+    <p>You have completed all 12 lessons of Mathematical Methods.</p>
+    <p><a href="#" onclick="HUB.S.lessons['math-12'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

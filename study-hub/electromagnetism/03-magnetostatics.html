@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Magnetostatics & the vector potential · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Magnetostatics &amp; the vector potential</h1>
+  <p class="meta">Module 3 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Why this matters">
+    <h2>Steady currents and magnetic fields</h2>
+    <p>Steady currents ($\nabla\cdot\mathbf{J} = 0$) produce static magnetic fields. Because $\nabla\cdot\mathbf{B} = 0$ always, there are no magnetic monopoles, and $\mathbf{B}$ can always be written as the curl of a vector potential $\mathbf{A}$.</p>
+  </section>
+
+  <section class="step" data-title="Biot–Savart & Ampère's law">
+    <h2>Step 2 · Biot–Savart &amp; Ampère's law</h2>
+    <div class="idea">• <b>Lorentz force:</b> $\mathbf{F} = q(\mathbf{E} + \mathbf{v}\times\mathbf{B})$.<br>• <b>Biot–Savart law:</b> $\mathbf{B}(\mathbf{r}) = \dfrac{\mu_0 I}{4\pi} \displaystyle\int \dfrac{d\mathbf{l}' \times \hat{\mathscr{r}}}{\mathscr{r}^2}$.<br>• <b>Ampère's law:</b> $\nabla\times\mathbf{B} = \mu_0 \mathbf{J} \iff \displaystyle\oint \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{enc}}$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\mathbf{B}$ inside and outside a long straight wire of radius $R$ carrying a uniform current $I$.
+      <div class="walk">
+        <div class="ln">Outside ($r &gt; R$): $B(2\pi r) = \mu_0 I \implies B = \dfrac{\mu_0 I}{2\pi r}$.</div>
+        <div class="ln">Inside ($r &lt; R$): $I_{\text{enc}} = I(r^2/R^2) \implies B = \dfrac{\mu_0 I r}{2\pi R^2}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-title="Vector potential & magnetic dipole">
+    <h2>Step 3 · Vector potential $\mathbf{A}$ &amp; magnetic dipole</h2>
+    <div class="idea">• $\mathbf{B} = \nabla\times\mathbf{A}$. In the Coulomb gauge ($\nabla\cdot\mathbf{A} = 0$), $\nabla^2\mathbf{A} = -\mu_0\mathbf{J}$.<br>• <b>Magnetic dipole moment:</b> $\mathbf{m} = I\mathbf{a}$ (current $\times$ area vector).<br>• <b>Dipole vector potential &amp; field:</b> $\mathbf{A}_{\text{dip}} = \dfrac{\mu_0}{4\pi}\dfrac{\mathbf{m}\times\hat{r}}{r^2}$, and torque $\boldsymbol{\tau} = \mathbf{m}\times\mathbf{B}$, energy $U = -\mathbf{m}\cdot\mathbf{B}$.</div>
+  </section>
+
+  <section class="step" data-title="Explain it back">
+    <h2>Step 4 · Explain it back</h2>
+    <ol>
+      <li>Why can $\mathbf{B}$ always be written as $\nabla\times\mathbf{A}$?</li>
+      <li>What is the magnetic dipole moment of a circular loop of radius $R$ carrying current $I$?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. Because $\nabla\cdot\mathbf{B} = 0$, and the divergence of a curl is identically zero.</div>
+        <div class="ln">2. $m = I\pi R^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.03 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

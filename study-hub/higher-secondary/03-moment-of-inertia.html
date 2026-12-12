@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Moment of inertia & the axis theorems · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hs-03" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Moment of inertia &amp; the axis theorems</h1>
+  <p class="meta">Module 0 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Standard moments of inertia">
+    <h2>Step 1 · Standard moments of inertia ($I = Mk^2$)</h2>
+    <div class="idea">• <b>Thin rod</b> (length $L$): $\frac{1}{12}ML^2$ (centre), $\frac{1}{3}ML^2$ (end).<br>• <b>Ring / hollow cylinder</b> (radius $R$): $MR^2$.<br>• <b>Disc / solid cylinder</b> (radius $R$): $\frac{1}{2}MR^2$.<br>• <b>Solid sphere</b>: $\frac{2}{5}MR^2$; <b>Hollow sphere</b>: $\frac{2}{3}MR^2$.</div>
+  </section>
+
+  <section class="step" data-title="Parallel & perpendicular axis theorems">
+    <h2>Step 2 · Parallel &amp; perpendicular axis theorems</h2>
+    <div class="idea">• <b>Parallel axis theorem:</b> $I = I_{\text{cm}} + Md^2$ (any body, $d$ = distance from CM axis).<br>• <b>Perpendicular axis theorem</b> (planar laminae only, in $xy$-plane): $I_z = I_x + I_y$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the moment of inertia of a disc of mass $M$ and radius $R$ about a diameter, and about a tangent in its plane.
+      <div class="walk">
+        <div class="ln">By perpendicular axes, $I_x + I_y = I_z = \frac{1}{2}MR^2 \implies I_{\text{diam}} = \frac{1}{4}MR^2$.</div>
+        <div class="ln">By parallel axes, $I_{\text{tangent}} = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 0.03 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['hs-03'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Small oscillations & normal modes · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="mech-05" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Small oscillations &amp; normal modes</h1>
+  <p class="meta">Module 2 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Equilibrium & normal frequencies">
+    <h2>Step 1 · Small oscillations around equilibrium</h2>
+    <div class="idea">Expand $V(q)$ around a stable minimum $q_0$ ($\partial V/\partial q_i = 0$):
+    $$V \approx \frac{1}{2} \sum_{i,j} V_{ij} \eta_i \eta_j, \qquad T \approx \frac{1}{2} \sum_{i,j} T_{ij} \dot{\eta}_i \dot{\eta}_j,$$
+    where $V_{ij} = \left.\dfrac{\partial^2 V}{\partial q_i \partial q_j}\right|_{q_0}$. The <b>normal frequencies</b> $\omega$ satisfy the secular determinant:
+    $$\det(V - \omega^2 T) = 0.$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two equal masses $m$ are connected by springs of constant $k$ to walls and by a coupling spring $k'$ between them. Find the two normal frequencies.
+      <div class="walk">
+        <div class="ln">$T = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$, $V = \begin{pmatrix} k+k' & -k' \\ -k' & k+k' \end{pmatrix}$.</div>
+        <div class="ln">$\det(V - \omega^2 T) = (k+k'-m\omega^2)^2 - k'^2 = 0 \implies \omega_1 = \sqrt{\dfrac{k}{m}}$ (in-phase), $\omega_2 = \sqrt{\dfrac{k+2k'}{m}}$ (out-of-phase).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 2.05 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['mech-05'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

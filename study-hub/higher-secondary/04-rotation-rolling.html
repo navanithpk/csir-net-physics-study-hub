@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Rigid-body rotation & rolling · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="hs-04" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Rigid-body rotation &amp; rolling</h1>
+  <p class="meta">Module 0 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <section class="step" data-title="Rotation & rolling">
+    <h2>Step 1 · Rolling without slipping ($v = \omega R$)</h2>
+    <div class="idea">• Total kinetic energy: $K = \frac{1}{2}Mv^2\left(1 + \dfrac{I}{MR^2}\right) = \frac{1}{2}Mv^2\left(1 + \dfrac{k^2}{R^2}\right)$.<br>• Acceleration down an incline of angle $\theta$:
+    $$a = \frac{g\sin\theta}{1 + k^2/R^2}.$$
+    Smaller $k^2/R^2$ wins the incline race: solid sphere ($2/5$) beats disc ($1/2$) beats ring ($1$).</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A ring ($I = MR^2$) rolls without slipping from rest down an incline of height $h$. Find its speed at the bottom.
+      <div class="walk">
+        <div class="ln">$Mgh = \frac{1}{2}Mv^2(1 + 1) = Mv^2 \implies v = \sqrt{gh}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 0.04 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['hs-04'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

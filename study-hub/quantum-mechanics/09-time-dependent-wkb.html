@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Time-dependent perturbation & WKB · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-09" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Time-dependent perturbation theory &amp; WKB</h1>
+  <p class="meta">Module 4 · Lesson 09 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Transitions and semiclassical physics</h2>
+    <p>When a time-dependent field (like light) hits an atom, it drives transitions between stationary states—described by <b>time-dependent perturbation theory</b> and <b>Fermi's Golden Rule</b>. Meanwhile, the <b>WKB approximation</b> bridges quantum mechanics and classical mechanics for slowly varying potentials.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Fermi's Golden Rule">
+    <h2>Step 2 · Time-dependent perturbation &amp; Fermi's Golden Rule</h2>
+    <div class="idea">For a perturbation $V(t)$ turning on at $t = 0$, the first-order transition amplitude from $|i\rangle$ to $|f\rangle$ ($f \neq i$) is:
+    $$c_f(t) = -\frac{i}{\hbar} \int_0^t \langle f | V(t') | i \rangle\, e^{i\omega_{fi} t'}\,dt', \qquad \omega_{fi} = \frac{E_f - E_i}{\hbar}.$$
+    For a harmonic perturbation $V(t) = V_0 e^{-i\omega t}$ into a continuum with density of states $\rho(E_f)$, the transition rate is given by <b>Fermi's Golden Rule</b>:
+    $$\Gamma_{i \to f} = \frac{2\pi}{\hbar} |\langle f | V_0 | i \rangle|^2 \rho(E_f).$$</div>
+    <div class="remember">Electric dipole selection rules ($\mathbf{r}$ is odd, rank-1): $\Delta \ell = \pm 1$ and $\Delta m = 0, \pm 1$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="WKB quantisation">
+    <h2>Step 3 · The WKB approximation</h2>
+    <div class="idea">For a slowly varying potential $V(x)$ with local momentum $p(x) = \sqrt{2m(E - V(x))}$:<br>• <b>Two soft turning points</b> (like a smooth well):
+    $$\int_{x_1}^{x_2} p(x)\,dx = \left(n + \frac{1}{2}\right)\pi\hbar, \qquad n = 0, 1, 2, \dots$$
+    • <b>One hard wall + one soft turning point</b>: $(n + \frac{3}{4})\pi\hbar$.<br>• <b>Two hard walls</b>: $(n + 1)\pi\hbar$.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use WKB quantisation to find the energy levels of a particle in a 1-D harmonic oscillator $V(x) = \frac{1}{2}m\omega^2 x^2$.
+      <div class="walk">
+        <div class="ln">Turning points: $x_{1,2} = \pm \sqrt{2E/(m\omega^2)}$.</div>
+        <div class="ln">$\int_{-x_0}^{x_0} \sqrt{2mE - m^2\omega^2 x^2}\,dx = \dfrac{\pi E}{\omega}$ (area of an ellipse!).</div>
+        <div class="ln">Set $\dfrac{\pi E}{\omega} = (n + \frac{1}{2})\pi\hbar \implies E_n = (n + \frac{1}{2})\hbar\omega$ (exact!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="WKB tunnelling">
+    <h2>Step 4 · WKB barrier tunnelling</h2>
+    <div class="idea">For a barrier $V(x) &gt; E$ between turning points $x_1$ and $x_2$, the transmission probability is:
+    $$T \approx \exp\!\left(-\frac{2}{\hbar}\int_{x_1}^{x_2} \sqrt{2m\big(V(x) - E\big)}\,dx\right).$$</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <ol>
+      <li>What are the two factors in Fermi's Golden Rule?</li>
+      <li>How does the Maslov phase ($\frac{1}{2}\pi\hbar$ vs $\frac{3}{4}\pi\hbar$ vs $\pi\hbar$) depend on the turning points?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. The squared matrix element $|\langle f|V_0|i\rangle|^2$ and the final density of states $\rho(E_f)$.</div>
+        <div class="ln">2. Each soft turning point contributes $\frac{1}{4}\pi\hbar$ (so two soft = $\frac{1}{2}\pi\hbar$); each hard wall contributes $\frac{1}{2}\pi\hbar$ (so two hard = $\pi\hbar$).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 4.09 complete</h2>
+    <p>You can now use Fermi's Golden Rule and WKB quantisation &amp; tunnelling.</p>
+    <p><a href="#" onclick="HUB.S.lessons['qm-09'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

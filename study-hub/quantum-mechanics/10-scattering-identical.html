@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Scattering & identical particles · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-10" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Scattering &amp; identical particles</h1>
+  <p class="meta">Module 4 · Lesson 10 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Scattering &amp; exchange symmetry</h2>
+    <p>In particle and nuclear physics, we probe potentials by firing beams at targets and measuring how they scatter. And whenever two identical particles interact, quantum mechanics enforces strict exchange symmetry—giving us the Pauli exclusion principle and Bose condensation.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Born approximation">
+    <h2>Step 2 · Scattering amplitude &amp; Born approximation</h2>
+    <div class="idea">Asymptotically, $\psi(\mathbf{r}) \sim e^{ikz} + f(\theta,\phi)\dfrac{e^{ikr}}{r}$, and the differential cross-section is $\dfrac{d\sigma}{d\Omega} = |f(\theta,\phi)|^2$.<br>In the <b>first Born approximation</b> (weak potential / high energy):
+    $$f(\mathbf{q}) = -\frac{\mu}{2\pi\hbar^2} \int e^{-i\mathbf{q}\cdot\mathbf{r}'}\,V(\mathbf{r}')\,d^3r', \qquad q = 2k\sin\frac{\theta}{2}.$$</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a central Yukawa potential $V(r) = V_0 \frac{e^{-\alpha r}}{r}$, the Born integral gives $f(\theta) = -\frac{2\mu V_0}{\hbar^2 (q^2 + \alpha^2)}$. What happens in the Coulomb limit $\alpha \to 0$?
+      <div class="walk">
+        <div class="ln">With $\alpha = 0$ and $q = 2k\sin(\theta/2)$, $|f(\theta)|^2 \propto \dfrac{1}{q^4} \propto \dfrac{1}{\sin^4(\theta/2)}$ — the Rutherford scattering formula!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Partial waves & optical theorem">
+    <h2>Step 3 · Partial waves &amp; the optical theorem</h2>
+    <div class="idea">Expanding in angular momentum $\ell$ with phase shifts $\delta_\ell$:<br>• <b>Total cross-section:</b> $$\sigma_{\text{tot}} = \frac{4\pi}{k^2} \sum_{\ell=0}^\infty (2\ell + 1)\sin^2\delta_\ell.$$<br>• <b>Optical theorem:</b> $$\sigma_{\text{tot}} = \frac{4\pi}{k}\,\mathrm{Im}\,f(0).$$<br>At low energy ($ka \ll 1$), only $s$-wave ($\ell = 0$) scattering matters. For a hard sphere of radius $a$, $\delta_0 = -ka$, so $\sigma_{\text{tot}} = 4\pi a^2$ (4 times the classical area!).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Identical particles">
+    <h2>Step 4 · Bosons, fermions &amp; exchange symmetry</h2>
+    <div class="idea">Under particle exchange $P_{12}$:<br>• <b>Bosons</b> (integer spin): $\Psi(2,1) = +\Psi(1,2)$ (symmetric).<br>• <b>Fermions</b> (half-integer spin): $\Psi(2,1) = -\Psi(1,2)$ (antisymmetric) $\implies$ <b>Pauli exclusion principle</b>.<br>The total state is $\Psi_{\text{total}} = \psi_{\text{space}} \otimes \chi_{\text{spin}}$:<br>• If $\chi_{\text{spin}}$ is <b>antisymmetric</b> (spin singlet, $S=0$), $\psi_{\text{space}}$ must be <b>symmetric</b>.<br>• If $\chi_{\text{spin}}$ is <b>symmetric</b> (spin triplet, $S=1$), $\psi_{\text{space}}$ must be <b>antisymmetric</b>.</div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two non-interacting spin-$1/2$ fermions are in a 1-D infinite well. What is the ground-state energy and spin state?
+      <div class="walk">
+        <div class="ln">Both fermions can occupy the $n=1$ spatial ground state (symmetric $\psi_{\text{space}}$) if their spin state is the antisymmetric singlet ($S = 0$).</div>
+        <div class="ln">So $E_0 = 2 E_1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <ol>
+      <li>What is the momentum transfer $q$ in elastic scattering?</li>
+      <li>What is the low-energy hard-sphere scattering cross-section?</li>
+      <li>For two spin-$1/2$ fermions in a triplet spin state, what must the symmetry of their spatial wave function be?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. $q = 2k\sin(\theta/2)$.</div>
+        <div class="ln">2. $\sigma_{\text{tot}} = 4\pi a^2$.</div>
+        <div class="ln">3. Antisymmetric, so that the total wave function is antisymmetric.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 4.10 complete — Module 4 finished!</h2>
+    <p>You have completed all 10 lessons of Quantum Mechanics.</p>
+    <p><a href="#" onclick="HUB.S.lessons['qm-10'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
