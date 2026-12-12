@@ -578,24 +578,24 @@ window.LIBRARY = {
       9:  [{ book: "griffithsQM1e", where: "Ch 5: Identical particles", pages: [179, 200] }],
     },
     "th-03": {
-      1:  [{ book: "schroeder", where: "Ch 2: The second law & microstates", pages: [49, 84] }],
+      3:  [{ book: "schroeder", where: "Ch 2: The second law & microstates", pages: [49, 84] }],
     },
     "th-04": {
-      1:  [{ book: "schroeder", where: "Ch 6: Boltzmann statistics & partition function", pages: [220, 256] }],
+      3:  [{ book: "schroeder", where: "Ch 6: Boltzmann statistics & partition function", pages: [220, 256] }],
     },
     "th-05": {
-      1:  [{ book: "schroeder", where: "Ch 7: Quantum statistics (MB, BE, FD)", pages: [257, 278] },
+      3:  [{ book: "schroeder", where: "Ch 7: Quantum statistics (MB, BE, FD)", pages: [257, 278] },
            { book: "pathria", where: "Ch 4: Grand canonical ensemble", pages: [91, 112] }],
     },
     "th-06": {
-      1:  [{ book: "schroeder", where: "§7.3–7.6 Fermi gas, blackbody & BEC", pages: [271, 326] }],
+      3:  [{ book: "schroeder", where: "§7.3–7.6 Fermi gas, blackbody & BEC", pages: [271, 326] }],
     },
     "th-07": {
-      1:  [{ book: "schroeder", where: "§5.3 Phase transformations of pure substances", pages: [166, 185] },
+      3:  [{ book: "schroeder", where: "§5.3 Phase transformations of pure substances", pages: [166, 185] },
            { book: "pathria", where: "Ch 12: Phase transitions & Ising model", pages: [407, 435] }],
     },
     "th-08": {
-      1:  [{ book: "schroeder", where: "§1.7 Transport processes & diffusion", pages: [37, 47] }],
+      6:  [{ book: "schroeder", where: "§1.7 Transport processes & diffusion", pages: [37, 47] }],
     },
     "elec-01": {
       1:  [{ book: "boylestad", where: "Ch 1–2: Semiconductor diodes & Zener", pages: [1, 85] }],

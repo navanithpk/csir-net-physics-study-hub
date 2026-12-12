@@ -32,15 +32,286 @@
   <p class="meta">Module 5 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Boltzmann factor & Z">
-    <h2>Step 1 · Partition function $Z$ &amp; Helmholtz free energy</h2>
-    <div class="idea">System at fixed $N, V, T$ ($\beta = 1/k_B T$):<br>• $P_r = \dfrac{e^{-\beta E_r}}{Z}$, where $Z = \sum_r e^{-\beta E_r}$.<br>• <b>Helmholtz free energy:</b> $F = -k_B T \ln Z$.<br>• <b>Average energy:</b> $\langle E \rangle = -\dfrac{\partial \ln Z}{\partial \beta}$, and $C_V = \left(\dfrac{\partial \langle E \rangle}{\partial T}\right)_V = \dfrac{\langle (\Delta E)^2 \rangle}{k_B T^2}$.<br>• <b>Equipartition theorem:</b> each quadratic degree of freedom contributes $\frac{1}{2}k_B T$ to $\langle E \rangle$.</div>
-    <div class="example"><span class="tagline">Worked Part C (Pathria Ch. 3 / Schroeder Ch. 6): $N$ quantum harmonic oscillators</span>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A system in a heat bath</h2>
+    <p>Most systems exchange energy with their surroundings at a fixed temperature.</p>
+    <div class="idea">One sum, the partition function $Z$, then gives all of the thermodynamics.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the Helmholtz free energy.<br>(2) Write $S$ and $P$ as derivatives of $F$.<br>(3) Sum $1 + x + x^2 + \dots$ for $|x| \lt 1$.<br>(4) Define $\cosh y$.
       <div class="walk">
-        <div class="ln">Single-oscillator energy levels $E_n = (n+\frac{1}{2})\hbar\omega$ give $Z_1 = \sum_{n=0}^\infty e^{-\beta(n+1/2)\hbar\omega} = \dfrac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}} = \dfrac{1}{2\sinh(\beta\hbar\omega/2)}$.</div>
-        <div class="ln">For $N$ distinguishable oscillators, $\ln Z_N = -N\left[\frac{1}{2}\beta\hbar\omega + \ln(1 - e^{-\beta\hbar\omega})\right]$.</div>
-        <div class="ln">Average energy: $\langle E\rangle = -\dfrac{\partial\ln Z_N}{\partial\beta} = N\hbar\omega\left(\dfrac{1}{2} + \dfrac{1}{e^{\beta\hbar\omega} - 1}\right)$.</div>
-        <div class="ln">Heat capacity: $C_V = \dfrac{\partial\langle E\rangle}{\partial T} = N k_B \left(\dfrac{\beta\hbar\omega}{2\sinh(\beta\hbar\omega/2)}\right)^2 \to N k_B$ at high $T$.</div>
+        <div class="ln">(1) $F = U - TS$.</div>
+        <div class="ln">(2) $S = -\partial F/\partial T$ and $P = -\partial F/\partial V$.</div>
+        <div class="ln">(3) $1/(1-x)$.</div>
+        <div class="ln">(4) $(e^y + e^{-y})/2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Boltzmann factor">
+    <h2>Step 3 · The Boltzmann factor</h2>
+    <div class="idea">$P_r = \dfrac{e^{-\beta E_r}}{Z}$ with $Z = \sum_re^{-\beta E_r}$ and $\beta = 1/kT$. The sum is over <b>states</b>, so a level of degeneracy $g$ appears $g$ times.</div>
+    <div class="example"><span class="tagline">Worked example: Levels $0$ and $\epsilon$, the upper one three-fold degenerate</span>
+      <div class="walk">
+        <div class="ln">$Z = 1 + 3e^{-\beta\epsilon}$.</div>
+        <div class="ln">$P(\text{upper}) = \dfrac{3e^{-\beta\epsilon}}{1 + 3e^{-\beta\epsilon}}$.</div>
+        <div class="ln">At high $T$ this tends to $3/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      At what temperature are the two levels of this example equally populated as wholes?
+      <div class="walk">
+        <div class="ln">$3e^{-\beta\epsilon} = 1$.</div>
+        <div class="ln">$T = \epsilon/(k\ln3)$.</div>
+      </div>
+    </div>
+    <div class="remember">$e^{-\beta E}/Z$; multiply by the degeneracy for a level.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Thermodynamics from Z">
+    <h2>Step 4 · Everything from Z</h2>
+    <div class="idea">$F = -kT\ln Z$, $U = -\dfrac{\partial\ln Z}{\partial\beta}$, $S = -\dfrac{\partial F}{\partial T}$, $P = -\dfrac{\partial F}{\partial V}$.</div>
+    <p>For independent distinguishable parts $Z = z^N$. For identical particles in a dilute gas $Z = z^N/N!$.</p>
+    <div class="example"><span class="tagline">Worked example: A level scheme $-\epsilon$, $0$ (twice), $+\epsilon$</span>
+      <div class="walk">
+        <div class="ln">$Z = e^{\beta\epsilon} + 2 + e^{-\beta\epsilon}$.</div>
+        <div class="ln">$U = -\dfrac{\epsilon(e^{\beta\epsilon} - e^{-\beta\epsilon})}{Z}$.</div>
+        <div class="ln">Since $Z = 4\cosh^2(\beta\epsilon/2)$, $U = -\epsilon\tanh(\beta\epsilon/2)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A gas has $F = -NkT\ln\left[a_0V(kT)^{5/2}/N\right]$. Find $U$.
+      <p class="hint">Use $U = -T^2\,\partial(F/T)/\partial T$.</p>
+      <div class="walk">
+        <div class="ln">$F/T = -Nk\left[\tfrac52\ln T + \text{terms without }T\right]$.</div>
+        <div class="ln">$U = \tfrac52NkT$.</div>
+      </div>
+    </div>
+    <div class="remember">$F = -kT\ln Z$ and $U = -\partial\ln Z/\partial\beta$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Two levels and Schottky">
+    <h2>Step 5 · The two-level system</h2>
+    <div class="idea">For levels $0$ and $\epsilon$: $U = \dfrac{N\epsilon}{e^{\beta\epsilon} + 1}$, and the heat capacity has a broad peak, the Schottky anomaly.</div>
+    <div class="example"><span class="tagline">Worked example: The limits</span>
+      <div class="walk">
+        <div class="ln">With $x = \epsilon/kT$: $C = Nk\,\dfrac{x^2e^x}{(e^x+1)^2}$.</div>
+        <div class="ln">At low $T$ it vanishes as $x^2e^{-x}$.</div>
+        <div class="ln">At high $T$ it vanishes as $x^2/4$.</div>
+        <div class="ln">The peak is near $kT = 0.42\,\epsilon$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the entropy per unit of this system at very high temperature?
+      <div class="walk">
+        <div class="ln">Both levels are equally likely.</div>
+        <div class="ln">$S/N = k\ln2$.</div>
+      </div>
+    </div>
+    <div class="remember">It vanishes at both low and high T, with a Schottky peak near $kT \approx 0.42\epsilon$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Paramagnet">
+    <h2>Step 6 · Spins in a magnetic field</h2>
+    <div class="idea">$N$ spins with energies $\mp\mu B$ give $Z = (2\cosh\beta\mu B)^N$ and $M = N\mu\tanh\beta\mu B$.</div>
+    <p>For small fields $M \approx N\mu^2B/kT$, which is Curie's law.</p>
+    <div class="example"><span class="tagline">Worked example: The mean value of one spin</span>
+      <div class="walk">
+        <div class="ln">$\langle s\rangle = \dfrac{e^{x} - e^{-x}}{e^x + e^{-x}}$ with $x = \mu B/kT$.</div>
+        <div class="ln">$\langle s\rangle = \tanh x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the smallest $\mu B/kT$ for which $\langle s\rangle \ge \tfrac13$.
+      <div class="walk">
+        <div class="ln">$\tanh x = \tfrac13$ gives $e^{2x} = \dfrac{1 + 1/3}{1 - 1/3} = 2$.</div>
+        <div class="ln">$x = \tfrac12\ln2$.</div>
+      </div>
+    </div>
+    <div class="remember">$N\mu\tanh(\mu B/kT)$, giving Curie's $1/T$ law in weak fields.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Oscillators">
+    <h2>Step 7 · Quantum oscillators</h2>
+    <div class="idea">One oscillator has $z = \dfrac1{2\sinh(\beta\hbar\omega/2)}$ and $U = \hbar\omega\left(\tfrac12 + \dfrac1{e^{\beta\hbar\omega} - 1}\right)$.</div>
+    <div class="example"><span class="tagline">Worked example: Sum the series</span>
+      <div class="walk">
+        <div class="ln">$z = \sum_{n\ge0}e^{-\beta\hbar\omega(n + 1/2)}$.</div>
+        <div class="ln">This is $\dfrac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}$.</div>
+        <div class="ln">At high $T$, $U \to kT$ and $C \to k$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two modes have frequencies $\omega$ and $2\omega$. Find the probability that the total energy is below $4\hbar\omega$, with $x = e^{-\beta\hbar\omega}$.
+      <p class="hint">$E = \hbar\omega(n_1 + 2n_2 + \tfrac32)$.</p>
+      <div class="walk">
+        <div class="ln">The allowed $(n_1, n_2)$ are $(0,0)$, $(1,0)$, $(2,0)$ and $(0,1)$.</div>
+        <div class="ln">$P = x^{3/2}(1 + x + 2x^2)/Z$.</div>
+      </div>
+    </div>
+    <div class="remember">$z = 1/[2\sinh(\beta\hbar\omega/2)]$; $U = \hbar\omega(\frac12 + 1/(e^{\beta\hbar\omega}-1))$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Classical ideal gas">
+    <h2>Step 8 · The classical ideal gas</h2>
+    <div class="idea">$Z = \dfrac{1}{N!}\left(\dfrac{V}{\lambda^3}\right)^N$, with thermal wavelength $\lambda = h/\sqrt{2\pi mkT}$.</div>
+    <div class="example"><span class="tagline">Worked example: Find the pressure and energy</span>
+      <div class="walk">
+        <div class="ln">$\ln Z = N\ln V + \tfrac{3N}2\ln T - \ln N! + \dots$</div>
+        <div class="ln">$P = kT\,\partial\ln Z/\partial V = NkT/V$.</div>
+        <div class="ln">$U = kT^2\,\partial\ln Z/\partial T = \tfrac32NkT$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does $\lambda$ change when $T$ is raised four times?
+      <div class="walk">
+        <div class="ln">$\lambda \propto T^{-1/2}$, so it halves.</div>
+      </div>
+    </div>
+    <div class="remember">$(V/\lambda^3)^N/N!$ with $\lambda = h/\sqrt{2\pi mkT}$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Equipartition">
+    <h2>Step 9 · Equipartition and traps</h2>
+    <div class="idea">Every quadratic term in the classical Hamiltonian carries $\tfrac12kT$. For a term $\propto |q|^n$ the share is $kT/n$.</div>
+    <div class="example"><span class="tagline">Worked example: Particles in a three-dimensional harmonic trap $V = \tfrac12Ar^2$</span>
+      <div class="walk">
+        <div class="ln">There are $3$ momentum and $3$ position squares.</div>
+        <div class="ln">$U = 6\times\tfrac12NkT = 3NkT$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the mean energy of a particle in one dimension with $H = p^2/2m + \alpha x^4$.
+      <div class="walk">
+        <div class="ln">The kinetic term gives $\tfrac12kT$.</div>
+        <div class="ln">The quartic term gives $\tfrac14kT$.</div>
+        <div class="ln">The total is $\tfrac34kT$.</div>
+      </div>
+    </div>
+    <div class="remember">$\frac12kT$ per quadratic term; $kT/n$ for a term $\propto |q|^n$; classical limit only.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Fluctuations">
+    <h2>Step 10 · Energy fluctuations</h2>
+    <div class="idea">$\langle(\Delta E)^2\rangle = \dfrac{\partial^2\ln Z}{\partial\beta^2} = kT^2C_V$.</div>
+    <div class="example"><span class="tagline">Worked example: The ideal gas</span>
+      <div class="walk">
+        <div class="ln">$C_V = \tfrac32Nk$ and $U = \tfrac32NkT$.</div>
+        <div class="ln">$\Delta E/U = \sqrt{kT^2C_V}/U = \sqrt{2/3N}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why can the heat capacity never be negative in the canonical ensemble?
+      <div class="walk">
+        <div class="ln">It equals a variance divided by $kT^2$, which is never negative.</div>
+      </div>
+    </div>
+    <div class="remember">$\langle\Delta E^2\rangle = kT^2C_V$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Ising chain">
+    <h2>Step 11 · Interacting spins: small Ising systems</h2>
+    <div class="idea">For interacting spins, list the energies of all configurations, or sum over bonds.</div>
+    <div class="example"><span class="tagline">Worked example: Three spins on a ring, $E = -J(s_1s_2 + s_2s_3 + s_3s_1)$</span>
+      <div class="walk">
+        <div class="ln">All aligned: $2$ states with $E = -3J$.</div>
+        <div class="ln">One different: $6$ states with $E = +J$.</div>
+        <div class="ln">$Z = 2e^{3\beta J} + 6e^{-\beta J}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A chain has $N$ independent bonds, each with energy $-J$ or $+J$. Find $Z$.
+      <div class="walk">
+        <div class="ln">One bond gives $2\cosh\beta J$.</div>
+        <div class="ln">$Z = (2\cosh\beta J)^N$.</div>
+      </div>
+    </div>
+    <div class="remember">$(2\cosh\beta J)^N$, up to the boundary factor.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Short partition functions with degeneracy are among the most frequent questions.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q22</span>
+      A system has energies $0$ and $\pm\epsilon$. The level $E = 0$ is doubly degenerate, and the others are non-degenerate. The average energy at inverse temperature $\beta$ is<br>(A) $-\epsilon\tanh\beta\epsilon$ &nbsp; (B) $\dfrac{\epsilon(e^{\beta\epsilon} - e^{-\beta\epsilon})}{1 + e^{\beta\epsilon} + e^{-\beta\epsilon}}$ &nbsp; (C) zero &nbsp; (D) $-\epsilon\tanh\dfrac{\beta\epsilon}2$
+      <div class="walk">
+        <div class="ln">This is the worked example above.</div>
+        <div class="ln">The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q40</span>
+      Three spins $S_i = \pm1$ have $E = -J(S_1S_2 + S_2S_3 + S_3S_1)$ with $J \gt 0$. The minimum energy and the number of such configurations are<br>(A) $J$ and $1$ &nbsp; (B) $-3J$ and $1$ &nbsp; (C) $-3J$ and $2$ &nbsp; (D) $-6J$ and $2$
+      <div class="walk">
+        <div class="ln">All up or all down.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q61</span>
+      $N$ classical non-interacting particles of mass $m$ are confined by $V(r) = \tfrac12Ar^2$ in three dimensions at temperature $T$. The internal energy is<br>(A) $3Nk_BT$ &nbsp; (B) $\tfrac32Nk_BT$ &nbsp; (C) $N(2mA)^{3/2}k_BT$ &nbsp; (D) $N\sqrt{A/m}\,\ln(k_BT/m)$
+      <div class="walk">
+        <div class="ln">Six quadratic terms.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q63 (read with care)</span>
+      A one-dimensional Ising model with $N$ spins has, with $r$ flips, the energy $E = -NJ + 2rJ$ and $\binom Nr$ configurations. Find the partition function.
+      <div class="walk">
+        <div class="ln">$Z = e^{\beta NJ}\sum_r\binom Nr e^{-2\beta Jr} = (2\cosh\beta J)^N$.</div>
+        <div class="ln">The printed options show $(\cosh\beta J)^N$ without the factor $2^N$. That option is the intended one, but it is incomplete.</div>
+      </div>
+    </div>
+    <div class="remember">List each energy with its degeneracy, then differentiate $\ln Z$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $Z$ for two levels $0$ and $\epsilon$ at infinite temperature.
+      <div class="walk">
+        <div class="ln">$Z = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the entropy of one oscillator at high temperature.
+      <div class="walk">
+        <div class="ln">$S \approx k\left[1 + \ln(kT/\hbar\omega)\right]$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) A quantum rigid rotor has $E_J = J(J+1)\epsilon$ with degeneracy $2J+1$. Find $z$ for $kT \gg \epsilon$.
+      <p class="hint">Replace the sum by an integral over $u = J(J+1)$.</p>
+      <div class="walk">
+        <div class="ln">$du = (2J+1)\,dJ$.</div>
+        <div class="ln">$z \approx \int_0^\infty e^{-\beta\epsilon u}du = kT/\epsilon$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the sum in $Z$ over states rather than levels?<br>(2) When does equipartition fail?
+      <div class="walk">
+        <div class="ln">(1) Each microstate has its own equal footing, so degenerate ones are each counted.</div>
+        <div class="ln">(2) When $kT$ is small compared with the level spacing.</div>
       </div>
     </div>
   </section>

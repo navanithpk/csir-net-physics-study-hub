@@ -32,9 +32,275 @@
   <p class="meta">Module 5 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Clausius–Clapeyron & Ising">
-    <h2>Step 1 · First-order vs continuous transitions &amp; Ising model</h2>
-    <div class="idea">• <b>Clausius–Clapeyron</b> (1st order): $\dfrac{dP}{dT} = \dfrac{L}{T\Delta v}$.<br>• <b>Ising model:</b> $H = -J\sum_{\langle ij\rangle} s_i s_j$. No phase transition in 1D ($T_c = 0$); 2D square lattice has $T_c = \dfrac{2J}{k_B \ln(1+\sqrt{2})}$.<br>• <b>Mean-field critical exponents:</b> $\beta = 1/2$ ($m \propto |t|^\beta$), $\gamma = 1$ ($\chi \propto |t|^{-\gamma}$), $\alpha = 0$ (jump in $C_V$), $\delta = 3$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Sudden changes</h2>
+    <p>Water boils at one sharp temperature, and a magnet loses its magnetism at another.</p>
+    <div class="idea">At a transition the free energy stops being a smooth function.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write $dG$ for a simple system.<br>(2) What is equal for two phases in equilibrium?<br>(3) Define latent heat in terms of entropy.
+      <div class="walk">
+        <div class="ln">(1) $dG = -S\,dT + V\,dP + \mu\,dN$.</div>
+        <div class="ln">(2) $T$, $P$ and $\mu$.</div>
+        <div class="ln">(3) $L = T\,\Delta S$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Coexistence and order">
+    <h2>Step 3 · First-order and continuous transitions</h2>
+    <div class="idea">$G$ is always continuous. In a <b>first-order</b> transition its first derivatives, $S$ and $V$, jump. In a <b>continuous</b> one they do not, but the second derivatives are singular.</div>
+    <div class="example"><span class="tagline">Worked example: Classify three transitions</span>
+      <div class="walk">
+        <div class="ln">Boiling at $1$ atm: latent heat, so first order.</div>
+        <div class="ln">A magnet at its Curie point in zero field: continuous.</div>
+        <div class="ln">Liquid–gas exactly at the critical point: continuous.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of $G$, $U$, $S$ and $V$ does not jump when water boils?
+      <div class="walk">
+        <div class="ln">Only $G$: the two phases have equal $\mu$.</div>
+      </div>
+    </div>
+    <div class="remember">First order: first derivatives of G jump (latent heat). Continuous: they do not.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Clausius-Clapeyron">
+    <h2>Step 4 · The Clausius–Clapeyron equation</h2>
+    <div class="idea">Along a coexistence curve $\dfrac{dP}{dT} = \dfrac{L}{T\,\Delta v}$.</div>
+    <div class="example"><span class="tagline">Worked example: Why does ice melt under pressure?</span>
+      <div class="walk">
+        <div class="ln">Water is denser than ice, so $\Delta v \lt 0$ on melting.</div>
+        <div class="ln">$L \gt 0$, so $dP/dT \lt 0$.</div>
+        <div class="ln">Raising $P$ lowers the melting temperature.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For a vapour treated as an ideal gas with constant latent heat $L$ per mole, find $P(T)$.
+      <div class="walk">
+        <div class="ln">$\Delta v \approx RT/P$.</div>
+        <div class="ln">$dP/P = L\,dT/RT^2$.</div>
+        <div class="ln">$P = P_0e^{-L/RT}$.</div>
+      </div>
+    </div>
+    <div class="remember">$dP/dT = L/(T\Delta v)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Van der Waals critical point">
+    <h2>Step 5 · The critical point of a real gas</h2>
+    <div class="idea">For $\left(P + \dfrac a{v^2}\right)(v - b) = RT$: $v_c = 3b$, $P_c = \dfrac a{27b^2}$, $T_c = \dfrac{8a}{27Rb}$.</div>
+    <div class="example"><span class="tagline">Worked example: Find them</span>
+      <div class="walk">
+        <div class="ln">At the critical point $\partial P/\partial v = 0$ and $\partial^2P/\partial v^2 = 0$.</div>
+        <div class="ln">$\dfrac{RT}{(v-b)^2} = \dfrac{2a}{v^3}$ and $\dfrac{2RT}{(v-b)^3} = \dfrac{6a}{v^4}$.</div>
+        <div class="ln">Dividing gives $v - b = 2v/3$, so $v = 3b$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the ratio $P_cv_c/RT_c$.
+      <div class="walk">
+        <div class="ln">$\dfrac{a}{27b^2}\cdot3b = \dfrac a{9b}$.</div>
+        <div class="ln">$RT_c = \dfrac{8a}{27b}$, so the ratio is $3/8$.</div>
+      </div>
+    </div>
+    <div class="remember">$v_c = 3b$, $P_c = a/27b^2$, $T_c = 8a/27Rb$, $P_cv_c/RT_c = 3/8$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Landau theory">
+    <h2>Step 6 · Landau's theory</h2>
+    <div class="idea">Write the free energy as a power series in the order parameter $m$: $F = F_0 + a(T - T_c)m^2 + bm^4 - hm$, with $a, b \gt 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Find $m$ for $h = 0$</span>
+      <div class="walk">
+        <div class="ln">$\partial F/\partial m = 2a(T-T_c)m + 4bm^3 = 0$.</div>
+        <div class="ln">Above $T_c$ only $m = 0$.</div>
+        <div class="ln">Below $T_c$, $m = \pm\sqrt{a(T_c - T)/2b}$.</div>
+        <div class="ln">Choosing one sign breaks the symmetry of $F$ spontaneously.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the susceptibility above $T_c$.
+      <div class="walk">
+        <div class="ln">For small $m$: $2a(T-T_c)m = h$.</div>
+        <div class="ln">$\chi = 1/2a(T-T_c)$.</div>
+      </div>
+    </div>
+    <div class="remember">$m \propto (T_c - T)^{1/2}$ and $\chi \propto 1/|T - T_c|$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="First order in Landau">
+    <h2>Step 7 · First-order transitions in Landau theory</h2>
+    <div class="idea">A negative quartic term, or a cubic term, makes $m$ jump: $F = a(T-T_0)m^2 - bm^4 + cm^6$.</div>
+    <div class="example"><span class="tagline">Worked example: When do the two minima have equal depth? Set $F = 0$ and $F' = 0$ at $m \ne 0$</span>
+      <div class="walk">
+        <div class="ln">$a' - bm^2 + cm^4 = 0$, with $a' = a(T-T_0)$.</div>
+        <div class="ln">$a' - 2bm^2 + 3cm^4 = 0$.</div>
+        <div class="ln">Subtracting gives $m^2 = b/2c$, and then $a' = b^2/4c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By how much does $m^2$ jump at this transition?
+      <div class="walk">
+        <div class="ln">From $0$ to $b/2c$.</div>
+      </div>
+    </div>
+    <div class="remember">A cubic term or a negative quartic term, giving a jump in $m$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Mean-field Ising">
+    <h2>Step 8 · Mean-field theory of the Ising model</h2>
+    <div class="idea">Replace the neighbours by their average: $m = \tanh\left(\dfrac{T_c}Tm + \dfrac h{kT}\right)$, with $kT_c = zJ$.</div>
+    <div class="example"><span class="tagline">Worked example: The zero-field susceptibility</span>
+      <div class="walk">
+        <div class="ln">Differentiate, writing $H = h/k$: $\chi = (1 - m^2)\left(\dfrac{T_c}{T}\chi + \dfrac1T\right)$.</div>
+        <div class="ln">Solve: $\chi = \dfrac{1 - m^2}{T - T_c(1 - m^2)}$.</div>
+        <div class="ln">Above $T_c$, $m = 0$ and $\chi = 1/(T - T_c)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the mean-field $T_c$ of a simple cubic lattice.
+      <div class="walk">
+        <div class="ln">$z = 6$, so $T_c = 6J/k$.</div>
+      </div>
+    </div>
+    <div class="remember">$m = \tanh(zJm/kT + h/kT)$, with $kT_c = zJ$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Ising model exactness">
+    <h2>Step 9 · How good is mean field?</h2>
+    <div class="idea">In one dimension there is no transition at $T \gt 0$. In two dimensions $kT_c = 2J/\ln(1 + \sqrt2)$. Mean field ignores fluctuations.</div>
+    <div class="example"><span class="tagline">Worked example: Why no order in one dimension?</span>
+      <div class="walk">
+        <div class="ln">One broken bond costs $2J$.</div>
+        <div class="ln">It can sit in $N$ places, giving entropy $k\ln N$.</div>
+        <div class="ln">$\Delta F = 2J - kT\ln N$ is negative for a long chain.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $kT_c/J$ for the square lattice and compare with mean field.
+      <div class="walk">
+        <div class="ln">$2/\ln2.414 = 2.27$.</div>
+        <div class="ln">Mean field gives $4$.</div>
+      </div>
+    </div>
+    <div class="remember">No transition in 1-D; in 2-D $kT_c = 2.27J$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Critical exponents">
+    <h2>Step 10 · Critical exponents</h2>
+    <div class="idea">Near $T_c$: $C \sim |t|^{-\alpha}$, $m \sim |t|^\beta$, $\chi \sim |t|^{-\gamma}$, $m \sim h^{1/\delta}$, with $t = (T - T_c)/T_c$.</div>
+    <p>Mean field: $\alpha = 0$, $\beta = \tfrac12$, $\gamma = 1$, $\delta = 3$. Rushbrooke: $\alpha + 2\beta + \gamma = 2$. Widom: $\gamma = \beta(\delta - 1)$.</p>
+    <div class="example"><span class="tagline">Worked example: The 2-D Ising values</span>
+      <div class="walk">
+        <div class="ln">$\beta = 1/8$ and $\gamma = 7/4$, with $\alpha = 0$.</div>
+        <div class="ln">$0 + 1/4 + 7/4 = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Use Widom's relation to find $\delta$ for the 2-D Ising model.
+      <div class="walk">
+        <div class="ln">$7/4 = (\delta - 1)/8$.</div>
+        <div class="ln">$\delta = 15$.</div>
+      </div>
+    </div>
+    <div class="remember">$\alpha=0,\beta=\frac12,\gamma=1,\delta=3$; $\alpha+2\beta+\gamma=2$ and $\gamma=\beta(\delta-1)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Fluctuations and response">
+    <h2>Step 11 · Fluctuations and response</h2>
+    <div class="idea">Response functions measure fluctuations: $\chi = \dfrac{\langle(\Delta M)^2\rangle}{kT}$, $C = \dfrac{\langle(\Delta E)^2\rangle}{kT^2}$. Both diverge or peak at a critical point.</div>
+    <div class="example"><span class="tagline">Worked example: The compressibility</span>
+      <div class="walk">
+        <div class="ln">$\langle(\Delta N)^2\rangle/N = nkT\kappa_T$.</div>
+        <div class="ln">For an ideal gas $\kappa_T = 1/P$, giving $1$.</div>
+        <div class="ln">Near the critical point $\kappa_T$ is huge, and the fluid scatters light strongly: critical opalescence.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does a diverging susceptibility signal large fluctuations?
+      <div class="walk">
+        <div class="ln">$\chi$ is proportional to the variance of $M$.</div>
+      </div>
+    </div>
+    <div class="remember">$\chi = \langle\Delta M^2\rangle/kT$ and $C = \langle\Delta E^2\rangle/kT^2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Expect Landau minima, the van der Waals point and the ferromagnet equation.</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part B, Q36</span>
+      Liquid water boils to steam at $100$ °C under $1$ atmosphere. Which quantity does <b>not</b> change discontinuously?<br>(A) Gibbs free energy &nbsp; (B) internal energy &nbsp; (C) entropy &nbsp; (D) specific volume
+      <div class="walk">
+        <div class="ln">The phases coexist with equal $\mu$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q74</span>
+      For the van der Waals gas $(P + a/v^2)(v - b) = RT$, the volume at the critical point is<br>(A) $a/9b$ &nbsp; (B) $a/27b^2$ &nbsp; (C) $8a/27bR$ &nbsp; (D) $3b$
+      <div class="walk">
+        <div class="ln">The answer is <b>(D)</b>. The other options are $P_c$ and $T_c$ in disguise.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q61</span>
+      A ferromagnet obeys $M = \tanh\left(\dfrac{T_c}{T}M + \dfrac HT\right)$. The zero-field susceptibility, with $M(0)$ the value at $H = 0$, is<br>(A) $\dfrac{1 - M^2(0)}{T - T_c[1 - M^2(0)]}$ &nbsp; (B) $\dfrac{1 - M^2(0)}{T - T_c}$ &nbsp; (C) $\dfrac{1 - M^2(0)}{T + T_c}$ &nbsp; (D) $\dfrac{1 - M^2(0)}{T}$
+      <div class="walk">
+        <div class="ln">Differentiate as in the worked step above.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The first and second derivatives of $P$ with respect to $v$ both vanish.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Does a transition with latent heat count as first order?
+      <div class="walk">
+        <div class="ln">Yes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) For $F = a(T-T_c)m^2 + cm^6$, find the exponent $\beta$.
+      <div class="walk">
+        <div class="ln">$m^4 \propto T_c - T$, so $\beta = 1/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the jump in heat capacity at $T_c$ in the Landau model $F = a(T-T_c)m^2 + bm^4$.
+      <div class="walk">
+        <div class="ln">Below $T_c$, $F = -a^2(T_c-T)^2/4b$.</div>
+        <div class="ln">$C = -T\,\partial^2F/\partial T^2$, so the jump is $a^2T_c/2b$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is Landau theory expanded in even powers for a magnet?<br>(2) Why does mean-field theory overestimate $T_c$?
+      <div class="walk">
+        <div class="ln">(1) Without a field, $F(m) = F(-m)$.</div>
+        <div class="ln">(2) It ignores fluctuations, which destroy order.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

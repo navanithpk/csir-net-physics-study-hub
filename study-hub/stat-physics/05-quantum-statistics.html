@@ -32,10 +32,225 @@
   <p class="meta">Module 5 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="MB, BE & FD distributions">
-    <h2>Step 1 · Grand canonical ensemble &amp; occupation numbers</h2>
-    <div class="idea">At fixed $\mu, V, T$ ($z = e^{\beta\mu}$ is fugacity): $\mathcal{Z} = \sum_{N,r} e^{-\beta(E_r - \mu N)}$, $\Omega = -k_B T \ln \mathcal{Z} = -PV$.<br>Average occupation of a single-particle state $\varepsilon$:
-    $$\langle n(\varepsilon) \rangle = \frac{1}{e^{\beta(\varepsilon - \mu)} + a}, \qquad a = \begin{cases} 0 & \text{Maxwell–Boltzmann} \\ -1 & \text{Bose–Einstein} \\ +1 & \text{Fermi–Dirac.} \end{cases}$$</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Particles can come and go</h2>
+    <p>An electron gas in a metal and radiation in a cavity do not have a fixed particle number in each state.</p>
+    <div class="idea">The grand canonical ensemble lets $N$ vary, and it makes quantum counting easy.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Define the chemical potential from the free energy.<br>(2) How many fermions can occupy one single-particle state?<br>(3) Write $e^{-\beta E}$ for the energy $E = n\epsilon$.
+      <div class="walk">
+        <div class="ln">(1) $\mu = (\partial F/\partial N)_{T,V}$.</div>
+        <div class="ln">(2) At most one.</div>
+        <div class="ln">(3) $(e^{-\beta\epsilon})^n$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The grand canonical ensemble">
+    <h2>Step 3 · The grand partition function</h2>
+    <div class="idea">$P \propto e^{-\beta(E - \mu N)}$, $\mathcal Z = \sum e^{-\beta(E - \mu N)}$ and $\Phi = -kT\ln\mathcal Z = -PV$. Then $\langle N\rangle = kT\,\partial\ln\mathcal Z/\partial\mu$.</div>
+    <div class="example"><span class="tagline">Worked example: One adsorption site, empty (energy $0$) or holding one molecule (energy $-\epsilon$)</span>
+      <div class="walk">
+        <div class="ln">$\mathcal Z = 1 + e^{\beta(\epsilon + \mu)}$.</div>
+        <div class="ln">The occupancy is $\dfrac{1}{e^{-\beta(\epsilon+\mu)} + 1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A site can hold $0$, $1$ or $2$ particles with energies $0$, $\epsilon$ and $2\epsilon$. With $\mu = \epsilon$, find the mean occupancy.
+      <div class="walk">
+        <div class="ln">Each state has $E - \mu N = 0$.</div>
+        <div class="ln">The three are equally likely, so $\langle N\rangle = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Phi = -kT\ln\mathcal Z = -PV$, with $\langle N\rangle = -\partial\Phi/\partial\mu$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Fermi and Bose occupations">
+    <h2>Step 4 · Occupation numbers</h2>
+    <div class="idea">For one state of energy $\epsilon$: fermions give $\langle n\rangle = \dfrac{1}{e^{\beta(\epsilon-\mu)} + 1}$, and bosons $\dfrac{1}{e^{\beta(\epsilon-\mu)} - 1}$.</div>
+    <p>Bosons need $\mu$ below the lowest energy.</p>
+    <div class="example"><span class="tagline">Worked example: Derive both</span>
+      <div class="walk">
+        <div class="ln">Fermions: $\mathcal Z = 1 + x$ with $x = e^{-\beta(\epsilon-\mu)}$, so $\langle n\rangle = x/(1+x)$.</div>
+        <div class="ln">Bosons: $\mathcal Z = \sum x^n = 1/(1-x)$, so $\langle n\rangle = x/(1-x)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the Fermi occupation at $\epsilon = \mu$, and at $\epsilon = \mu + kT\ln3$.
+      <div class="walk">
+        <div class="ln">At $\epsilon = \mu$ it is $1/2$.</div>
+        <div class="ln">At the other energy it is $1/(3+1) = 1/4$.</div>
+      </div>
+    </div>
+    <div class="remember">$1/(e^{\beta(\epsilon-\mu)} \mp 1)$, minus for bosons and plus for fermions.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Classical limit">
+    <h2>Step 5 · The classical limit</h2>
+    <div class="idea">When $\langle n\rangle \ll 1$, both become $e^{-\beta(\epsilon-\mu)}$. This needs $n\lambda^3 \ll 1$.</div>
+    <p>For a classical gas $\mu = kT\ln(n\lambda^3)$, which is negative.</p>
+    <div class="example"><span class="tagline">Worked example: Is nitrogen gas at room conditions classical?</span>
+      <div class="walk">
+        <div class="ln">The spacing between molecules is about $3$ nm.</div>
+        <div class="ln">The thermal wavelength is about $0.02$ nm.</div>
+        <div class="ln">$n\lambda^3 \approx 10^{-7}$: yes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which raises $n\lambda^3$: heating or cooling at fixed density?
+      <div class="walk">
+        <div class="ln">$\lambda \propto T^{-1/2}$, so cooling raises it.</div>
+      </div>
+    </div>
+    <div class="remember">When $n\lambda^3 \gtrsim 1$: high density, low temperature or light particles.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Counting states">
+    <h2>Step 6 · Counting quantum microstates</h2>
+    <div class="idea">Bosons: the number of ways to put $N$ identical particles in $g$ states is $\dbinom{N+g-1}{N}$. Fermions: $\dbinom gN$.</div>
+    <div class="example"><span class="tagline">Worked example: Two particles in three states</span>
+      <div class="walk">
+        <div class="ln">Classical distinguishable: $9$.</div>
+        <div class="ln">Bosons: $\binom42 = 6$.</div>
+        <div class="ln">Fermions: $\binom32 = 3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In how many ways can $N$ identical bosons be distributed in two energy levels?
+      <div class="walk">
+        <div class="ln">$\binom{N+1}{N} = N + 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$\binom{N+g-1}{N}$ and $\binom gN$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Density of states">
+    <h2>Step 7 · The density of states</h2>
+    <div class="idea">Sums over states become $\int g(\epsilon)\,d\epsilon$. For $\epsilon \propto p^s$ in $d$ dimensions, $g(\epsilon) \propto \epsilon^{d/s - 1}$.</div>
+    <div class="example"><span class="tagline">Worked example: Three familiar cases</span>
+      <div class="walk">
+        <div class="ln">Non-relativistic in 3-D: $\sqrt\epsilon$.</div>
+        <div class="ln">Non-relativistic in 2-D: constant.</div>
+        <div class="ln">Photons in 3-D: $\epsilon^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $g(\epsilon)$ for non-relativistic particles on a line.
+      <div class="walk">
+        <div class="ln">$d/s - 1 = -1/2$.</div>
+        <div class="ln">$g \propto \epsilon^{-1/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\epsilon^{d/s-1}$ for $\epsilon \propto p^s$ in $d$ dimensions.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="N and U">
+    <h2>Step 8 · Number and energy</h2>
+    <div class="idea">$N = \int g(\epsilon)\langle n\rangle\,d\epsilon$ fixes $\mu$, and $U = \int\epsilon\,g(\epsilon)\langle n\rangle\,d\epsilon$. For $g \propto \epsilon^{d/s-1}$, $PV = \dfrac sdU$.</div>
+    <div class="example"><span class="tagline">Worked example: Check two gases</span>
+      <div class="walk">
+        <div class="ln">Non-relativistic, $s = 2$ and $d = 3$: $PV = \tfrac23U$.</div>
+        <div class="ln">Photons, $s = 1$: $PV = \tfrac13U$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $PV/U$ for non-relativistic particles in two dimensions.
+      <div class="walk">
+        <div class="ln">$s/d = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$PV = (s/d)\,U$ for $\epsilon \propto p^s$ in $d$ dimensions.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Number fluctuations">
+    <h2>Step 9 · Fluctuations in occupation</h2>
+    <div class="idea">$\langle(\Delta N)^2\rangle = kT\,\partial\langle N\rangle/\partial\mu$. For one state the variance is $\bar n(1 - \bar n)$ for fermions and $\bar n(1 + \bar n)$ for bosons.</div>
+    <div class="example"><span class="tagline">Worked example: Compare them at $\bar n = 1/2$</span>
+      <div class="walk">
+        <div class="ln">Fermions: $1/4$.</div>
+        <div class="ln">Bosons: $3/4$.</div>
+        <div class="ln">Classical: $1/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why do fermion fluctuations vanish for a completely filled state?
+      <div class="walk">
+        <div class="ln">$\bar n = 1$ gives $\bar n(1-\bar n) = 0$: it cannot change.</div>
+      </div>
+    </div>
+    <div class="remember">$\bar n(1-\bar n)$ for fermions, $\bar n(1+\bar n)$ for bosons.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · How the exam asks about this</h2>
+    <div class="idea">Counting questions and the limit of the distributions are the usual forms.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q40</span>
+      The number of ways in which $N$ identical bosons can be distributed in two energy levels is<br>(A) $N+1$ &nbsp; (B) $N(N-1)/2$ &nbsp; (C) $N(N+1)/2$ &nbsp; (D) $N$
+      <div class="walk">
+        <div class="ln">The first level can hold $0, 1, \dots, N$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      Particles with $\epsilon = cp$ move in two dimensions. How does the Fermi energy depend on the number density $n$?
+      <div class="walk">
+        <div class="ln">$g \propto \epsilon$.</div>
+        <div class="ln">$n \propto \epsilon_F^2$, so $\epsilon_F \propto n^{1/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">The condition that the occupations add up to N.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the Bose occupation at $\epsilon - \mu = kT\ln2$.
+      <div class="walk">
+        <div class="ln">$1/(2 - 1) = 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Show that for fermions the probabilities of being occupied at $\mu + \delta$ and empty at $\mu - \delta$ are equal.
+      <div class="walk">
+        <div class="ln">$f(\mu+\delta) = 1/(e^{\beta\delta}+1)$.</div>
+        <div class="ln">$1 - f(\mu-\delta) = 1/(e^{\beta\delta}+1)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the entropy of one fermion state with mean occupation $f$.
+      <div class="walk">
+        <div class="ln">The state is filled with probability $f$ and empty with $1-f$.</div>
+        <div class="ln">$S = -k\left[f\ln f + (1-f)\ln(1-f)\right]$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $\mu = 0$ for photons?<br>(2) Why must $\mu$ lie below the ground state for bosons?
+      <div class="walk">
+        <div class="ln">(1) Their number is not conserved, so $F$ is minimised with respect to $N$.</div>
+        <div class="ln">(2) Otherwise the geometric series diverges and occupations become negative.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

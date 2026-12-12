@@ -33,29 +33,274 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Maxwell speeds & random walks">
-    <h2>Step 1 · Maxwell–Boltzmann speeds, random walks &amp; diffusion</h2>
-    <div class="idea">• <b>Characteristic speeds:</b> $v_{\text{mp}} = \sqrt{\dfrac{2k_B T}{m}}$, $\bar{v} = \sqrt{\dfrac{8k_B T}{\pi m}}$, $v_{\text{rms}} = \sqrt{\dfrac{3k_B T}{m}}$.<br>• <b>Mean free path:</b> $\lambda = \dfrac{1}{\sqrt{2}\,n\sigma}$.<br>• <b>1-D random walk</b> ($N$ steps of length $a$): $\langle x \rangle = 0$, $\langle x^2 \rangle = N a^2 \implies x_{\text{rms}} = \sqrt{N}a$.<br>• <b>Diffusion:</b> $\langle x^2 \rangle = 2Dt$ (1D), $\langle r^2 \rangle = 6Dt$ (3D); Einstein relation $D = \mu k_B T$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>From molecules to transport</h2>
+    <p>Perfume spreads slowly across a room although its molecules move at hundreds of metres per second.</p>
+    <div class="idea">Collisions turn straight flight into a random walk.</div>
   </section>
 
   <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the mean kinetic energy of a gas molecule.<br>(2) Write the normalised Gaussian of variance $\sigma^2$.<br>(3) Write the continuity equation in one dimension.
+      <div class="walk">
+        <div class="ln">(1) $\tfrac32kT$.</div>
+        <div class="ln">(2) $e^{-x^2/2\sigma^2}/\sqrt{2\pi\sigma^2}$.</div>
+        <div class="ln">(3) $\partial_tn + \partial_xj = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Maxwell distribution">
+    <h2>Step 3 · The Maxwell velocity distribution</h2>
+    <div class="idea">Each velocity component is Gaussian with variance $kT/m$. The speed distribution is $f(v) \propto v^2e^{-mv^2/2kT}$.</div>
+    <div class="example"><span class="tagline">Worked example: Find $\langle(\alpha v_x - \beta v_y)^2\rangle$</span>
+      <div class="walk">
+        <div class="ln">Expand: $\alpha^2\langle v_x^2\rangle + \beta^2\langle v_y^2\rangle - 2\alpha\beta\langle v_xv_y\rangle$.</div>
+        <div class="ln">The components are independent with zero mean.</div>
+        <div class="ln">The result is $(\alpha^2 + \beta^2)kT/m$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\langle v_x^2 + v_y^2 + v_z^2\rangle$.
+      <div class="walk">
+        <div class="ln">$3kT/m$.</div>
+      </div>
+    </div>
+    <div class="remember">Gaussian with mean 0 and variance $kT/m$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Characteristic speeds">
+    <h2>Step 4 · Three speeds</h2>
+    <div class="idea">$v_{mp} = \sqrt{2kT/m}$, $\bar v = \sqrt{8kT/\pi m}$, $v_{rms} = \sqrt{3kT/m}$.</div>
+    <div class="example"><span class="tagline">Worked example: Their ratios</span>
+      <div class="walk">
+        <div class="ln">$\sqrt2 : \sqrt{8/\pi} : \sqrt3$.</div>
+        <div class="ln">$= 1 : 1.128 : 1.225$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $v_{rms}$ of nitrogen at $300$ K. (Take $m = 4.65\times10^{-26}$ kg and $k = 1.38\times10^{-23}$ J/K.)
+      <div class="walk">
+        <div class="ln">$3kT/m = 2.67\times10^5$ m²/s².</div>
+        <div class="ln">$v_{rms} = 517$ m/s.</div>
+      </div>
+    </div>
+    <div class="remember">$\sqrt{2kT/m}$, $\sqrt{8kT/\pi m}$, $\sqrt{3kT/m}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Flux and effusion">
+    <h2>Step 5 · Wall collisions and effusion</h2>
+    <div class="idea">The number striking unit area per second is $\tfrac14n\bar v$. The pressure is $P = \tfrac13nm\langle v^2\rangle$.</div>
+    <p>Molecules leaving a small hole are biased towards fast ones: their mean energy is $2kT$.</p>
+    <div class="example"><span class="tagline">Worked example: Two isotopes effusing through a hole</span>
+      <div class="walk">
+        <div class="ln">The rate is $\propto \bar v \propto 1/\sqrt m$.</div>
+        <div class="ln">For masses $349$ and $352$ (uranium hexafluoride) the ratio is $\sqrt{352/349} = 1.0043$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does the collision rate on a wall change if $T$ is quadrupled at fixed density?
+      <div class="walk">
+        <div class="ln">It is proportional to $\sqrt T$, so it doubles.</div>
+      </div>
+    </div>
+    <div class="remember">$\frac14n\bar v$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Mean free path and transport">
+    <h2>Step 6 · Mean free path and transport</h2>
+    <div class="idea">$\lambda = \dfrac1{\sqrt2\,n\sigma}$. Kinetic theory then gives viscosity $\eta \approx \tfrac13nm\bar v\lambda$ and diffusion $D \approx \tfrac13\bar v\lambda$.</div>
+    <div class="example"><span class="tagline">Worked example: Why is the viscosity of a gas independent of its pressure?</span>
+      <div class="walk">
+        <div class="ln">$\lambda \propto 1/n$.</div>
+        <div class="ln">So $\eta \propto n\lambda$ does not depend on $n$.</div>
+        <div class="ln">It rises as $\sqrt T$ through $\bar v$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How does $D$ depend on pressure at fixed temperature?
+      <div class="walk">
+        <div class="ln">$D \propto \lambda \propto 1/P$.</div>
+      </div>
+    </div>
+    <div class="remember">$\lambda = 1/\sqrt2n\sigma$; $\eta$ is independent of $n$, $D \propto 1/n$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Random walk">
+    <h2>Step 7 · The random walk</h2>
+    <div class="idea">$N$ steps of length $a$, to the right with probability $p$: $\langle x\rangle = Na(p - q)$ and $\mathrm{Var}(x) = 4Npqa^2$.</div>
+    <div class="example"><span class="tagline">Worked example: One step</span>
+      <div class="walk">
+        <div class="ln">$\langle s\rangle = a(p - q)$.</div>
+        <div class="ln">$\langle s^2\rangle = a^2$.</div>
+        <div class="ln">The variance is $a^2[1 - (p-q)^2] = 4pqa^2$.</div>
+        <div class="ln">Independent steps add.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A walker takes unit steps with $p = 2/3$ and $q = 1/3$. Find the mean and rms spread after $900$ steps.
+      <div class="walk">
+        <div class="ln">Mean $= 900/3 = 300$.</div>
+        <div class="ln">Spread $= \sqrt{4\times900\times2/9} = 28.3$.</div>
+      </div>
+    </div>
+    <div class="remember">$Na(p-q)$ and $4Npqa^2$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Two dimensions">
+    <h2>Step 8 · Walks in two dimensions</h2>
+    <div class="idea">Average each direction separately: $\langle\mathbf r\rangle = N\langle\mathbf s\rangle$. For an unbiased walk $\langle r^2\rangle = Na^2$.</div>
+    <div class="example"><span class="tagline">Worked example: Probabilities $N\,0.3$, $E\,0.25$, $S\,0.2$, $W\,0.25$</span>
+      <div class="walk">
+        <div class="ln">The mean step along north is $(0.3 - 0.2)a = 0.1a$.</div>
+        <div class="ln">Along east it is $0$.</div>
+        <div class="ln">After $N$ steps the mean position is $0.1Na$ to the north.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For an unbiased walk of $400$ steps of length $1$ m, find the rms distance.
+      <div class="walk">
+        <div class="ln">$\sqrt{400} = 20$ m.</div>
+      </div>
+    </div>
+    <div class="remember">As $\sqrt N$, so as $\sqrt t$; a bias adds a drift proportional to $N$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Diffusion equation">
+    <h2>Step 9 · The diffusion equation</h2>
+    <div class="idea">$\partial_tn = D\,\partial_x^2n$. A point source spreads as $n \propto \dfrac1{\sqrt{4\pi Dt}}e^{-x^2/4Dt}$.</div>
+    <p>$\langle x^2\rangle = 2Dt$ in one dimension, and $\langle r^2\rangle = 6Dt$ in three.</p>
+    <div class="example"><span class="tagline">Worked example: Derive it</span>
+      <div class="walk">
+        <div class="ln">Fick's law: $j = -D\,\partial_xn$.</div>
+        <div class="ln">Continuity: $\partial_tn = -\partial_xj$.</div>
+        <div class="ln">Together they give the equation.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A molecule has $D = 10^{-9}$ m²/s. How long does it take to diffuse an rms distance of $1$ cm in three dimensions?
+      <div class="walk">
+        <div class="ln">$t = r^2/6D = 10^{-4}/6\times10^{-9} = 1.7\times10^4$ s.</div>
+      </div>
+    </div>
+    <div class="remember">As a Gaussian with $\langle x^2\rangle = 2Dt$ per dimension.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Brownian motion">
+    <h2>Step 10 · Brownian motion</h2>
+    <div class="idea">A grain obeys $m\dot v = -\gamma v + \xi(t)$, where $\xi$ is a random force. Einstein's relation is $D = kT/\gamma$, with $\gamma = 6\pi\eta r$ for a sphere.</div>
+    <div class="example"><span class="tagline">Worked example: How does $D$ depend on grain size?</span>
+      <div class="walk">
+        <div class="ln">$D = kT/6\pi\eta r$.</div>
+        <div class="ln">Doubling the radius halves $D$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the mobility $\mu_m$ defined by $v = \mu_mF$, and how is it related to $D$?
+      <div class="walk">
+        <div class="ln">$\mu_m = 1/\gamma$.</div>
+        <div class="ln">$D = \mu_mkT$.</div>
+      </div>
+    </div>
+    <div class="remember">$D = kT/\gamma = \mu_mkT$, with Stokes $\gamma = 6\pi\eta r$.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Detailed balance">
-    <h2>Step 2 · The principle of detailed balance</h2>
+    <h2>Step 11 · The principle of detailed balance</h2>
     <div class="idea">In equilibrium every process is balanced by its own reverse: $P_iW_{i\to j} = P_jW_{j\to i}$.</div>
     <div class="example"><span class="tagline">Worked example: The consequence for thermal transition rates</span>
       <div class="walk">
         <div class="ln">$P_i \propto e^{-E_i/kT}$.</div>
-        <div class="ln">$\dfrac{W_{i\to j}}{W_{j\to i}} = \dfrac{P_j}{P_i} = e^{-(E_j - E_i)/kT}$.</div>
-        <div class="ln">Einstein used this to relate spontaneous and stimulated emission.</div>
+        <div class="ln">$\dfrac{W_{i\to j}}{W_{j\to i}} = e^{-(E_j - E_i)/kT}$.</div>
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
       An upward rate is $2$ s⁻¹ and the level spacing is $kT\ln5$. Find the downward rate.
       <div class="walk">
-        <div class="ln">$W_{down} = W_{up}\,e^{\Delta E/kT} = 10$ s⁻¹.</div>
+        <div class="ln">$W_{down} = 2\times5 = 10$ s⁻¹.</div>
       </div>
     </div>
     <div class="remember">In equilibrium $P_iW_{ij} = P_jW_{ji}$, so rate ratios are Boltzmann factors.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Random-walk drifts and Maxwell averages are short, sure marks.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q63</span>
+      A random walker takes a unit step in the positive direction with probability $2/3$ and in the negative direction with probability $1/3$. The mean displacement after $n$ steps is<br>(A) $n/3$ &nbsp; (B) $n/8$ &nbsp; (C) $2n/3$ &nbsp; (D) $0$
+      <div class="walk">
+        <div class="ln">$n(p - q) = n/3$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part B, Q40</span>
+      Molecules of mass $m$ obey Maxwell's distribution at temperature $T$. The average of $(\alpha v_x - \beta v_y)^2$ is<br>(A) $(\alpha^2 - \beta^2)kT/m$ &nbsp; (B) $(\alpha^2 + \beta^2)kT/m$ &nbsp; (C) $(\alpha + \beta)^2kT/m$ &nbsp; (D) $(\alpha - \beta)^2kT/m$
+      <div class="walk">
+        <div class="ln">The cross term averages to zero.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q62 (contains a misprint)</span>
+      A child walks on a square lattice of spacing $a$, stepping north, east, south or west with probabilities $0.225$, $0.255$, $0.245$ and $0.245$ as printed. Find the expected position after a large number $N$ of steps.<br>(A) $\sqrt2\times10^{-2}Na$, north-east &nbsp; (B) $\sqrt{2N}\times10^{-2}a$, north-east &nbsp; (C) $2\sqrt2\times10^{-2}Na$, south-west &nbsp; (D) $0$
+      <p class="hint">Add the printed probabilities first.</p>
+      <div class="walk">
+        <div class="ln">They add to $0.97$, so one is misprinted. The last should be $0.275$.</div>
+        <div class="ln">East minus west is $-0.02$, and north minus south is $-0.02$.</div>
+        <div class="ln">The position is $2\sqrt2\times10^{-2}Na$ to the south-west: <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Find the mean step along each axis, then multiply by N.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) By what factor does $\bar v$ change when the mass is quadrupled?
+      <div class="walk">
+        <div class="ln">It halves.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the most probable kinetic energy from the speed distribution converted to energy.
+      <div class="walk">
+        <div class="ln">$f(E) \propto \sqrt E\,e^{-E/kT}$.</div>
+        <div class="ln">The maximum is at $E = kT/2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the Gaussian above solves the diffusion equation and find $\langle x^4\rangle$.
+      <div class="walk">
+        <div class="ln">Direct differentiation confirms it.</div>
+        <div class="ln">For a Gaussian, $\langle x^4\rangle = 3\langle x^2\rangle^2 = 12D^2t^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the most probable energy not $\tfrac12m v_{mp}^2$?<br>(2) Why does diffusion take four times longer to go twice as far?
+      <div class="walk">
+        <div class="ln">(1) Changing variable from $v$ to $E$ changes the density by a factor $dv/dE$.</div>
+        <div class="ln">(2) The mean square distance grows linearly with time.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

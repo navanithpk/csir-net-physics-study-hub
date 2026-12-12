@@ -32,9 +32,246 @@
   <p class="meta">Module 5 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Boltzmann entropy & phase space">
-    <h2>Step 1 · Microstates, phase space &amp; Boltzmann entropy</h2>
-    <div class="idea">• Isolated system ($N, V, E$ fixed): all accessible microstates $\Omega(N, V, E)$ are equally likely.<br>• <b>Boltzmann entropy:</b> $S = k_B \ln \Omega$, and $\dfrac{1}{T} = \left(\dfrac{\partial S}{\partial E}\right)_{N,V}$.<br>• <b>Phase space:</b> each degree of freedom occupies area $h$ ($2\pi\hbar$), so $\Omega = \dfrac{1}{N! h^{3N}} \int d^{3N}q\,d^{3N}p$ (the $1/N!$ resolves the Gibbs paradox).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Counting is the whole idea</h2>
+    <p>Heat flows from hot to cold, and never the other way, although each collision is reversible.</p>
+    <div class="idea">Statistical mechanics explains this by counting. The state with the most arrangements is the one you see.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) State the first law of thermodynamics.<br>(2) Write $dS$ for a reversible heat transfer.<br>(3) Write the number of ways of choosing $n$ objects from $N$.<br>(4) Write Stirling's approximation for $\ln N!$.
+      <div class="walk">
+        <div class="ln">(1) $dU = đQ - đW$.</div>
+        <div class="ln">(2) $dS = đQ_{rev}/T$.</div>
+        <div class="ln">(3) $N!/n!\,(N-n)!$.</div>
+        <div class="ln">(4) $N\ln N - N$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Microstates and macrostates">
+    <h2>Step 3 · Microstates and macrostates</h2>
+    <div class="idea">A <b>macrostate</b> is what you measure. A <b>microstate</b> is the full detail. The number of microstates in a macrostate is $\Omega$.</div>
+    <div class="example"><span class="tagline">Worked example: Four coins</span>
+      <div class="walk">
+        <div class="ln">The macrostate "two heads" has $\Omega = 4!/2!\,2! = 6$.</div>
+        <div class="ln">There are $2^4 = 16$ microstates in all.</div>
+        <div class="ln">So the probability of two heads is $6/16$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the probability of exactly three heads in six fair tosses.
+      <div class="walk">
+        <div class="ln">$\Omega = \binom63 = 20$.</div>
+        <div class="ln">The probability is $20/64 = 5/16$.</div>
+      </div>
+    </div>
+    <div class="remember">A microstate specifies every particle; a macrostate fixes only bulk values and contains $\Omega$ microstates.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The postulate and entropy">
+    <h2>Step 4 · Equal probability and Boltzmann's entropy</h2>
+    <div class="idea">In an isolated system in equilibrium, every accessible microstate is equally likely. The entropy is $S = k\ln\Omega$.</div>
+    <div class="example"><span class="tagline">Worked example: Why entropy adds</span>
+      <div class="walk">
+        <div class="ln">Two independent systems have $\Omega = \Omega_1\Omega_2$.</div>
+        <div class="ln">$S = k\ln\Omega_1 + k\ln\Omega_2 = S_1 + S_2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A free expansion doubles the volume of $N$ ideal-gas molecules. Find the entropy change by counting.
+      <div class="walk">
+        <div class="ln">Each molecule has twice as many positions, so $\Omega$ grows by $2^N$.</div>
+        <div class="ln">$\Delta S = Nk\ln2$.</div>
+      </div>
+    </div>
+    <div class="remember">All accessible microstates are equally probable; $S = k\ln\Omega$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Temperature and friends">
+    <h2>Step 5 · Temperature, pressure and chemical potential</h2>
+    <div class="idea">$\dfrac1T = \left(\dfrac{\partial S}{\partial U}\right)_{V,N}$, $\dfrac PT = \left(\dfrac{\partial S}{\partial V}\right)_{U,N}$ and $\dfrac\mu T = -\left(\dfrac{\partial S}{\partial N}\right)_{U,V}$.</div>
+    <div class="example"><span class="tagline">Worked example: Recover the ideal gas law from $\Omega \propto V^N$</span>
+      <div class="walk">
+        <div class="ln">$S = Nk\ln V + $ terms without $V$.</div>
+        <div class="ln">$P/T = Nk/V$.</div>
+        <div class="ln">$PV = NkT$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A system has $\Omega \propto U^{3N/2}$. Find $U(T)$.
+      <div class="walk">
+        <div class="ln">$S = \tfrac32Nk\ln U + $ constant.</div>
+        <div class="ln">$1/T = 3Nk/2U$, so $U = \tfrac32NkT$.</div>
+      </div>
+    </div>
+    <div class="remember">$1/T = \partial S/\partial U$, $P/T = \partial S/\partial V$, $\mu/T = -\partial S/\partial N$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Two-level systems">
+    <h2>Step 6 · Two-level systems</h2>
+    <div class="idea">With $n$ of $N$ units excited by $\epsilon$ each: $\Omega = \binom Nn$ and $U = n\epsilon$.</div>
+    <div class="example"><span class="tagline">Worked example: Find the temperature, with $x = n/N$</span>
+      <div class="walk">
+        <div class="ln">Stirling: $S \approx -Nk\left[x\ln x + (1-x)\ln(1-x)\right]$.</div>
+        <div class="ln">$\dfrac1T = \dfrac1{N\epsilon}\dfrac{dS}{dx} = \dfrac k\epsilon\ln\dfrac{1-x}{x}$.</div>
+        <div class="ln">So $x = \dfrac1{e^{\epsilon/kT} + 1}$.</div>
+        <div class="ln">For $x \gt \tfrac12$ the temperature is <b>negative</b>: hotter than any positive temperature.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      At what temperature, in units of $\epsilon/k$, is one quarter of the units excited?
+      <div class="walk">
+        <div class="ln">$1/T = (k/\epsilon)\ln3$.</div>
+        <div class="ln">$T = 0.91\,\epsilon/k$.</div>
+      </div>
+    </div>
+    <div class="remember">When entropy falls with energy, as in a two-level system with more than half excited.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Einstein solid">
+    <h2>Step 7 · The Einstein solid</h2>
+    <div class="idea">For $N$ oscillators sharing $q$ energy quanta, $\Omega = \dbinom{q + N - 1}{q}$.</div>
+    <div class="example"><span class="tagline">Worked example: Three oscillators with four quanta</span>
+      <div class="walk">
+        <div class="ln">$\Omega = \binom64 = 15$.</div>
+        <div class="ln">The probability that one chosen oscillator holds all four is $1/15$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two Einstein solids of $2$ oscillators each share $2$ quanta. Find the probability that each holds one quantum.
+      <div class="walk">
+        <div class="ln">Each solid with one quantum has $\Omega = 2$, giving $4$ states.</div>
+        <div class="ln">The total is $\binom{5}{2} = 10$.</div>
+        <div class="ln">The probability is $0.4$.</div>
+      </div>
+    </div>
+    <div class="remember">$\binom{q+N-1}{q}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Why one macrostate wins">
+    <h2>Step 8 · Sharp maxima</h2>
+    <div class="idea">For large $N$ the multiplicity is so sharply peaked that fluctuations are negligible. Relative widths are of order $1/\sqrt N$.</div>
+    <div class="example"><span class="tagline">Worked example: The number of heads in $N$ tosses</span>
+      <div class="walk">
+        <div class="ln">The mean is $N/2$ and the standard deviation is $\sqrt N/2$.</div>
+        <div class="ln">The relative width is $1/\sqrt N$.</div>
+        <div class="ln">For $N = 10^{22}$ it is $10^{-11}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the relative width for $N = 10^4$ tosses.
+      <div class="walk">
+        <div class="ln">$1/\sqrt{10^4} = 0.01$.</div>
+      </div>
+    </div>
+    <div class="remember">Of relative size about $1/\sqrt N$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Phase space">
+    <h2>Step 9 · Counting in phase space</h2>
+    <div class="idea">Classically each degree of freedom has one state per area $h$: $\Omega = \dfrac1{N!h^{3N}}\int d^{3N}q\,d^{3N}p$, over the allowed energies.</div>
+    <p>The $1/N!$ removes the relabelling of identical particles.</p>
+    <div class="example"><span class="tagline">Worked example: One oscillator: the number of states below energy $E$</span>
+      <div class="walk">
+        <div class="ln">The orbit is an ellipse of area $2\pi E/\omega$.</div>
+        <div class="ln">Dividing by $h$ gives $E/\hbar\omega$ states.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A free particle moves on a line of length $L$. Count the states with momentum magnitude below $p$.
+      <div class="walk">
+        <div class="ln">The area is $L\times2p$.</div>
+        <div class="ln">The number is $2pL/h$.</div>
+      </div>
+    </div>
+    <div class="remember">Divide by $h^f$ for $f$ degrees of freedom, and by $N!$ for identical particles.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Ideal gas and Gibbs paradox">
+    <h2>Step 10 · The ideal gas entropy</h2>
+    <div class="idea">$S = Nk\left[\ln\left(\dfrac VN\left(\dfrac{4\pi mU}{3Nh^2}\right)^{3/2}\right) + \dfrac52\right]$, the Sackur–Tetrode formula.</div>
+    <p>Without the $1/N!$, mixing two samples of the <b>same</b> gas would seem to raise the entropy. This is the Gibbs paradox.</p>
+    <div class="example"><span class="tagline">Worked example: Mixing two different gases, each of $N$ molecules in volume $V$</span>
+      <div class="walk">
+        <div class="ln">Each gas doubles its volume.</div>
+        <div class="ln">$\Delta S = 2Nk\ln2$.</div>
+        <div class="ln">For identical gases, $V/N$ is unchanged and $\Delta S = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is $S$ above extensive when $U$, $V$ and $N$ are all doubled?
+      <div class="walk">
+        <div class="ln">$V/N$ and $U/N$ are unchanged, so $S$ doubles.</div>
+        <div class="ln">Yes.</div>
+      </div>
+    </div>
+    <div class="remember">It makes entropy extensive and removes the Gibbs paradox.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect the meaning of entropy as a count, and temperature from an $S(U)$ curve.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q38</span>
+      The entropy of a system is related to the accessible phase space volume $\Gamma$ by $S = k_B\ln\Gamma(E, N, V)$. From this one concludes that $\Gamma$<br>(A) does not change during evolution to equilibrium &nbsp; (B) oscillates during evolution to equilibrium<br>(C) is a maximum at equilibrium &nbsp; (D) is a minimum at equilibrium
+      <div class="walk">
+        <div class="ln">Entropy is a maximum at equilibrium, and $\ln$ is increasing.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The number of accessible microstates, and so the entropy.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $S$ for a system with exactly one accessible state.
+      <div class="walk">
+        <div class="ln">$S = k\ln1 = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A system has $S = \alpha\sqrt{U}$. Find $U$ as a function of $T$.
+      <div class="walk">
+        <div class="ln">$1/T = \alpha/2\sqrt U$.</div>
+        <div class="ln">$U = \alpha^2T^2/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that two Einstein solids exchanging energy are most probably found with equal energy per oscillator, for large numbers.
+      <p class="hint">Maximise $\ln\Omega_A + \ln\Omega_B$ with $q_A + q_B$ fixed.</p>
+      <div class="walk">
+        <div class="ln">For $q \gg N$, $\ln\Omega \approx N\ln(q/N) + N$.</div>
+        <div class="ln">The derivative gives $N_A/q_A = N_B/q_B$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does heat flow from hot to cold?<br>(2) Why can a two-level system reach negative temperature but an ideal gas cannot?
+      <div class="walk">
+        <div class="ln">(1) That direction increases the total number of microstates.</div>
+        <div class="ln">(2) Its energy is bounded above, so the entropy can fall with energy.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

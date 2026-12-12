@@ -32,15 +32,256 @@
   <p class="meta">Module 5 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Fermi gas & BEC">
-    <h2>Step 1 · Degenerate Fermi gas &amp; Bose–Einstein condensation</h2>
-    <div class="idea">• <b>Fermi gas ($T=0$):</b> $\varepsilon_F = \dfrac{\hbar^2}{2m}(3\pi^2 n)^{2/3}$ (3D), $U_0 = \frac{3}{5}N\varepsilon_F$, $P_0 = \frac{2}{5}n\varepsilon_F$, $C_V \propto T$.<br>• <b>BEC:</b> Below $T_c \propto n^{2/3}/m$, macroscopic occupation of the ground state: $N_0/N = 1 - (T/T_c)^{3/2}$ (3D), $C_V \propto T^{3/2}$ for $T &lt; T_c$.<br>• <b>Black-body radiation:</b> $u = a T^4$, $P = u/3$, $S \propto T^3$, $C_V \propto T^3$, Stefan–Boltzmann $j = \sigma T^4$.</div>
-    <div class="example"><span class="tagline">Worked Part C (Pathria §8.1 / Schroeder §7.3): Ultra-relativistic 3-D Fermi gas ($T=0$)</span>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Three quantum gases</h2>
+    <p>Electrons in a metal, ultracold atoms and light in an oven look unrelated.</p>
+    <div class="idea">Each is an ideal quantum gas. Only the statistics and the energy–momentum relation differ.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the Fermi and Bose occupation numbers.<br>(2) Write the density of states of non-relativistic particles in three dimensions, up to a constant.<br>(3) State the Stefan–Boltzmann law.
       <div class="walk">
-        <div class="ln">With dispersion $\varepsilon = cp$, the 3-D density of states is $D(\varepsilon) \propto V\,\varepsilon^2$.</div>
-        <div class="ln">Integrating $N = \int_0^{\varepsilon_F} D(\varepsilon)\,d\varepsilon \propto V\,\varepsilon_F^3 \implies \varepsilon_F \propto (N/V)^{1/3}$.</div>
-        <div class="ln">Total ground-state energy $U_0 = \int_0^{\varepsilon_F} \varepsilon\,D(\varepsilon)\,d\varepsilon = \frac{3}{4} N\varepsilon_F \propto V^{-1/3}$.</div>
-        <div class="ln">Pressure $P = -\left(\dfrac{\partial U_0}{\partial V}\right)_N = \dfrac{1}{3}\dfrac{U_0}{V} = \dfrac{1}{3}u$ (same as a photon gas, whereas non-relativistic is $\frac{2}{3}u$).</div>
+        <div class="ln">(1) $1/(e^{\beta(\epsilon-\mu)} \pm 1)$.</div>
+        <div class="ln">(2) $g(\epsilon) \propto V\sqrt\epsilon$.</div>
+        <div class="ln">(3) The emitted power per unit area is $\sigma T^4$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Fermi energy">
+    <h2>Step 3 · The Fermi energy</h2>
+    <div class="idea">At $T = 0$ fermions fill all states up to $\epsilon_F = \dfrac{\hbar^2}{2m}(3\pi^2n)^{2/3}$ in three dimensions, for spin ½.</div>
+    <div class="example"><span class="tagline">Worked example: Derive it</span>
+      <div class="walk">
+        <div class="ln">States up to $k_F$ number $2\times\dfrac{V}{(2\pi)^3}\dfrac{4\pi k_F^3}{3}$.</div>
+        <div class="ln">Setting this to $N$ gives $k_F^3 = 3\pi^2n$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does $\epsilon_F$ change if the density is raised eight times?
+      <div class="walk">
+        <div class="ln">$\epsilon_F \propto n^{2/3}$, so it rises $4$ times.</div>
+      </div>
+    </div>
+    <div class="remember">$\epsilon_F = (\hbar^2/2m)(3\pi^2n)^{2/3}$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Ground-state energy">
+    <h2>Step 4 · Energy and pressure at zero temperature</h2>
+    <div class="idea">$U_0 = \tfrac35N\epsilon_F$ and $P_0 = \tfrac25n\epsilon_F$. In two dimensions $g$ is constant and $U_0 = \tfrac12N\epsilon_F$.</div>
+    <div class="example"><span class="tagline">Worked example: The three-dimensional average</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{U_0}{N} = \dfrac{\int_0^{\epsilon_F}\epsilon^{3/2}d\epsilon}{\int_0^{\epsilon_F}\epsilon^{1/2}d\epsilon}$.</div>
+        <div class="ln">$= \dfrac{2\epsilon_F^{5/2}/5}{2\epsilon_F^{3/2}/3} = \tfrac35\epsilon_F$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Six spin-½ fermions occupy a one-dimensional box whose levels are $n^2E_1$. Find the ground-state energy.
+      <div class="walk">
+        <div class="ln">The levels $n = 1, 2, 3$ each take two.</div>
+        <div class="ln">$U = 2(1 + 4 + 9)E_1 = 28E_1$.</div>
+      </div>
+    </div>
+    <div class="remember">$U_0 = \frac35N\epsilon_F$, $P_0 = \frac25n\epsilon_F$: a pressure even at zero temperature.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Low temperature heat capacity">
+    <h2>Step 5 · The electronic heat capacity</h2>
+    <div class="idea">Only electrons within about $kT$ of $\epsilon_F$ can absorb heat: $C_V = \dfrac{\pi^2}{2}Nk\,\dfrac{kT}{\epsilon_F}$, linear in $T$.</div>
+    <div class="example"><span class="tagline">Worked example: Estimate for a metal with $\epsilon_F = 5$ eV at $300$ K</span>
+      <div class="walk">
+        <div class="ln">$kT/\epsilon_F = 0.026/5 = 0.0052$.</div>
+        <div class="ln">$C_V/Nk = 4.93\times0.0052 = 0.026$.</div>
+        <div class="ln">This is far below the classical $1.5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A metal has $C = \gamma T + AT^3$. Which plot gives $\gamma$ and $A$?
+      <div class="walk">
+        <div class="ln">Plot $C/T$ against $T^2$.</div>
+        <div class="ln">The intercept is $\gamma$ and the slope is $A$.</div>
+      </div>
+    </div>
+    <div class="remember">Linearly: $\frac{\pi^2}{2}Nk(kT/\epsilon_F)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Relativistic Fermi gas">
+    <h2>Step 6 · The ultra-relativistic Fermi gas</h2>
+    <div class="idea">With $\epsilon = cp$ in three dimensions, $\epsilon_F \propto n^{1/3}$, $U_0 = \tfrac34N\epsilon_F$ and $P = U/3V$.</div>
+    <div class="example"><span class="tagline">Worked example: Why the pressure changes</span>
+      <div class="walk">
+        <div class="ln">$U_0 \propto N\epsilon_F \propto V^{-1/3}$.</div>
+        <div class="ln">$P = -\partial U_0/\partial V = U_0/3V$.</div>
+        <div class="ln">This softer pressure leads to the Chandrasekhar mass of white dwarfs.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the average energy per particle of a two-dimensional ultra-relativistic Fermi gas in terms of $\epsilon_F$.
+      <div class="walk">
+        <div class="ln">$g \propto \epsilon$.</div>
+        <div class="ln">$\int\epsilon^2/\int\epsilon = \tfrac23\epsilon_F$.</div>
+      </div>
+    </div>
+    <div class="remember">$\epsilon_F \propto n^{1/3}$, $U = \frac34N\epsilon_F$ and $P = U/3V$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Bose condensation">
+    <h2>Step 7 · Bose–Einstein condensation</h2>
+    <div class="idea">Excited states can hold only a limited number of bosons at a given $T$. The rest go into the ground state below $T_c = \dfrac{h^2}{2\pi mk}\left(\dfrac n{2.612}\right)^{2/3}$.</div>
+    <p>Below $T_c$: $\mu = 0$ and $\dfrac{N_0}{N} = 1 - \left(\dfrac T{T_c}\right)^{3/2}$.</p>
+    <div class="example"><span class="tagline">Worked example: The condensate fraction at $T = T_c/4$</span>
+      <div class="walk">
+        <div class="ln">$(1/4)^{3/2} = 1/8$.</div>
+        <div class="ln">$N_0/N = 7/8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Liquid ⁴He condenses at $2.17$ K. At what temperature would a gas $1000$ times less dense condense, if ideal?
+      <div class="walk">
+        <div class="ln">$T_c \propto n^{2/3}$.</div>
+        <div class="ln">$2.17/1000^{2/3} = 21.7$ mK.</div>
+      </div>
+    </div>
+    <div class="remember">$T_c \propto n^{2/3}/m$; $N_0/N = 1 - (T/T_c)^{3/2}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="When can bosons condense?">
+    <h2>Step 8 · The condition for condensation</h2>
+    <div class="idea">Condensation at $T \gt 0$ needs $\int g(\epsilon)\,d\epsilon/(e^{\beta\epsilon} - 1)$ to be finite, which requires $d/s \gt 1$.</div>
+    <p>Below $T_c$, $U \propto T^{d/s+1}$ and $C \propto T^{d/s}$.</p>
+    <div class="example"><span class="tagline">Worked example: A two-dimensional gas of free particles</span>
+      <div class="walk">
+        <div class="ln">$d/s = 1$, so the integral diverges at small $\epsilon$.</div>
+        <div class="ln">There is no condensation in a uniform two-dimensional gas.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Can bosons in a two-dimensional harmonic trap condense? (There $g(\epsilon) \propto \epsilon$.)
+      <div class="walk">
+        <div class="ln">$\int\epsilon\,d\epsilon/(e^{\beta\epsilon}-1)$ is finite at $0$.</div>
+        <div class="ln">Yes.</div>
+      </div>
+    </div>
+    <div class="remember">When $d/s \gt 1$; then $C \propto T^{d/s}$ below $T_c$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Photon gas">
+    <h2>Step 9 · Black-body radiation</h2>
+    <div class="idea">Photons are bosons with $\mu = 0$. Planck's law is $u(\nu) = \dfrac{8\pi h\nu^3}{c^3}\dfrac1{e^{h\nu/kT} - 1}$.</div>
+    <p>Integrated: $U/V = aT^4$. Wien: $\lambda_{max}T = 2.9\times10^{-3}$ m K.</p>
+    <div class="example"><span class="tagline">Worked example: The two limits of Planck's law</span>
+      <div class="walk">
+        <div class="ln">$h\nu \ll kT$: $u \approx 8\pi\nu^2kT/c^3$ (Rayleigh–Jeans).</div>
+        <div class="ln">$h\nu \gg kT$: $u \approx (8\pi h\nu^3/c^3)e^{-h\nu/kT}$ (Wien).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The Sun's spectrum peaks near $500$ nm. Estimate its surface temperature.
+      <div class="walk">
+        <div class="ln">$T = 2.9\times10^{-3}/500\times10^{-9} = 5800$ K.</div>
+      </div>
+    </div>
+    <div class="remember">$u \propto T^4$, $\lambda_{max}T = 2.9\times10^{-3}$ m K, and classical behaviour for $h\nu \ll kT$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Photon thermodynamics">
+    <h2>Step 10 · Thermodynamics of radiation</h2>
+    <div class="idea">$P = U/3V$, $S = \dfrac43\dfrac UT \propto VT^3$, $C_V \propto T^3$, and the mean photon number is $\propto VT^3$.</div>
+    <div class="example"><span class="tagline">Worked example: An adiabatic expansion of a cavity</span>
+      <div class="walk">
+        <div class="ln">$S \propto VT^3$ is constant.</div>
+        <div class="ln">Doubling the radius makes $V$ eight times larger, so $T$ halves.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A cavity of fixed volume is heated from $T$ to $2T$. By what factor does the entropy of the radiation increase?
+      <div class="walk">
+        <div class="ln">$S \propto T^3$.</div>
+        <div class="ln">The factor is $8$.</div>
+      </div>
+    </div>
+    <div class="remember">$S \propto VT^3$ and $P = U/3V$; adiabatically $VT^3$ is constant.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Scaling laws answer almost every question on quantum gases.</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part B, Q37</span>
+      A cavity holds black-body radiation at temperature $T$, with heat capacity per unit volume $C_V = \gamma T^3$. The cavity is expanded to twice its volume and then allowed to equilibrate at the same temperature $T$. Find the new internal energy per unit volume.
+      <div class="walk">
+        <div class="ln">The energy density depends only on $T$.</div>
+        <div class="ln">$u = \int_0^T\gamma T'^3dT' = \gamma T^4/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q64</span>
+      An ideal Bose gas in three dimensions has $\epsilon \propto p^s$ with $s \gt 0$. The range of $s$ for which it may condense at a non-zero temperature is<br>(A) $1 \lt s \lt 3$ &nbsp; (B) $0 \lt s \lt 2$ &nbsp; (C) $0 \lt s \lt 3$ &nbsp; (D) $0 \lt s \lt \infty$
+      <div class="walk">
+        <div class="ln">We need $3/s \gt 1$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q62</span>
+      Bose condensation occurs in liquid ⁴He at $2.17$ K. At which temperature will it occur in gaseous ⁴He of density $1000$ times smaller, treated as an ideal Bose gas?<br>(A) $2.17$ mK &nbsp; (B) $21.7$ mK &nbsp; (C) $21.7\ \mu$K &nbsp; (D) $2.17\ \mu$K
+      <div class="walk">
+        <div class="ln">From the step above, the answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q63</span>
+      Black-body radiation in a cavity is brought from temperature $T$ to $2T$. The entropy of the radiation increases by a factor of<br>(A) $2$ &nbsp; (B) $4$ &nbsp; (C) $8$ &nbsp; (D) $16$
+      <div class="walk">
+        <div class="ln">$S \propto T^3$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\epsilon_F \propto n^{s/d}$, $T_c \propto n^{s/d}$, photon $U \propto T^4$ and $S \propto T^3$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) By what factor does the radiated power of a black body rise if $T$ doubles?
+      <div class="walk">
+        <div class="ln">$16$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $C_V(T)$ scaling below $T_c$ for free bosons in three dimensions.
+      <div class="walk">
+        <div class="ln">$C \propto T^{3/2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the number of photons in a cavity scales as $VT^3$.
+      <div class="walk">
+        <div class="ln">$N = \int g(\epsilon)\,d\epsilon/(e^{\beta\epsilon}-1)$ with $g \propto V\epsilon^2$.</div>
+        <div class="ln">With $x = \beta\epsilon$, $N \propto V(kT)^3\int x^2dx/(e^x-1)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the electronic heat capacity of a metal so small?<br>(2) Why does a Fermi gas push on its walls at absolute zero?
+      <div class="walk">
+        <div class="ln">(1) The Pauli principle leaves only electrons near $\epsilon_F$ free to change state.</div>
+        <div class="ln">(2) Exclusion forces fermions into states of non-zero momentum.</div>
       </div>
     </div>
   </section>
