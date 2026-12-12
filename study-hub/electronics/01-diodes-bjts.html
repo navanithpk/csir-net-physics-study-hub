@@ -33,20 +33,148 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Diodes & Zener">
-    <h2>Step 1 · $p$-$n$ junction &amp; Zener voltage regulator</h2>
-    <div class="idea">• <b>Diode equation:</b> $I = I_0(e^{eV/\eta k_B T} - 1)$. Silicon turn-on $\approx 0.7\text{ V}$.<br>• <b>Zener regulator:</b> in reverse breakdown, $V_{\text{out}} = V_Z$ (constant) as long as $I_Z &gt; 0$. Series resistor current $I_S = \dfrac{V_{\text{in}} - V_Z}{R_S} = I_Z + I_L$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Devices that steer current</h2>
+    <p>A phone charger, a radio amplifier and a solar panel are all built from junctions between two kinds of semiconductor.</p>
+    <div class="idea">Each device is described by one current–voltage law. The exam asks you to use it.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="BJTs">
-    <h2>Step 2 · Bipolar Junction Transistors (BJTs)</h2>
-    <div class="idea">• $I_E = I_B + I_C$, $I_C = \beta I_B = \alpha I_E$, where $\beta = \dfrac{\alpha}{1-\alpha}$.<br>• <b>Active region:</b> $V_{BE} \approx 0.7\text{ V}$, $V_{CE} &gt; 0.2\text{ V}$.<br>• <b>CE amplifier:</b> $180^\circ$ phase inversion, high voltage &amp; current gain.</div>
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Which carriers are the majority in n-type silicon?<br>(2) State Kirchhoff's current law.<br>(3) Give the value of $kT/q$ at room temperature.<br>(4) Roughly what voltage appears across a conducting silicon diode?
+      <div class="walk">
+        <div class="ln">(1) Electrons.</div>
+        <div class="ln">(2) The currents into a node add to zero.</div>
+        <div class="ln">(3) About $26$ mV.</div>
+        <div class="ln">(4) About $0.7$ V.</div>
+      </div>
+    </div>
   </section>
 
   <!-- STEP 3 -->
+  <section class="step" data-title="The p-n junction">
+    <h2>Step 3 · The p–n junction and the diode law</h2>
+    <div class="idea">$I = I_0(e^{qV/\eta kT} - 1)$. A depletion layer forms at the junction, and forward bias lowers its barrier.</div>
+    <div class="example"><span class="tagline">Worked example: The voltage needed to double a forward current, with $\eta = 1$</span>
+      <div class="walk">
+        <div class="ln">For $V \gg kT/q$, $I \approx I_0e^{qV/kT}$.</div>
+        <div class="ln">$2 = e^{q\,\Delta V/kT}$.</div>
+        <div class="ln">$\Delta V = 26\ln2 = 18$ mV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the dynamic resistance of a diode carrying $2$ mA at room temperature, with $\eta = 1$.
+      <p class="hint">Differentiate the diode law.</p>
+      <div class="walk">
+        <div class="ln">$r = dV/dI = kT/qI$.</div>
+        <div class="ln">$r = 26/2 = 13\ \Omega$.</div>
+      </div>
+    </div>
+    <div class="remember">$I = I_0(e^{qV/\eta kT}-1)$ and $r = \eta kT/qI$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Diode circuits">
+    <h2>Step 4 · Solving a circuit with a diode</h2>
+    <div class="idea">Replace the diode by its law, and combine it with Kirchhoff's law.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part B, Q38</span>
+      A $10$ V battery drives a $1$ kΩ resistor in series with a diode. The diode has $I = (V - 0.7)/500$ amperes for $V \ge 0.7$ V, with $V$ in volts, and zero otherwise. The current in the circuit is<br>(A) $10.0$ mA &nbsp; (B) $9.3$ mA &nbsp; (C) $6.2$ mA &nbsp; (D) $6.7$ mA
+      <div class="walk">
+        <div class="ln">The diode voltage is $V = 0.7 + 500I$.</div>
+        <div class="ln">$10 = 1000I + 0.7 + 500I$.</div>
+        <div class="ln">$I = 9.3/1500 = 6.2$ mA. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Replace it by a voltage source plus a resistance, then apply Kirchhoff's law.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Rectifiers and filters">
+    <h2>Step 5 · Rectifiers and the smoothing capacitor</h2>
+    <div class="idea">A half-wave rectifier gives an average $V_m/\pi$. A full-wave rectifier gives $2V_m/\pi$. A capacitor holds the peak, with ripple $\Delta V \approx I/fC$.</div>
+    <p>Here $f$ is the ripple frequency: the mains frequency for half-wave, and twice it for full-wave.</p>
+    <div class="example"><span class="tagline">Worked example: A full-wave supply at $50$ Hz mains delivers $100$ mA into a $1000\ \mu$F capacitor</span>
+      <div class="walk">
+        <div class="ln">The ripple frequency is $100$ Hz.</div>
+        <div class="ln">$\Delta V = \dfrac{0.1}{100\times10^{-3}} = 1$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the average output of a full-wave rectifier with peak voltage $15.7$ V, without a capacitor.
+      <div class="walk">
+        <div class="ln">$2\times15.7/3.14 = 10$ V.</div>
+      </div>
+    </div>
+    <div class="remember">$V_m/\pi$ half-wave, $2V_m/\pi$ full-wave; ripple $I/fC$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Diodes & Zener">
+    <h2>Step 6 · The Zener regulator</h2>
+    <div class="idea">In reverse breakdown a Zener diode holds $V_Z$, provided its current stays above zero. The series current is $I_S = (V_{in} - V_Z)/R_S = I_Z + I_L$.</div>
+    <div class="example"><span class="tagline">Worked example: $V_{in} = 15$ V, $R_S = 500\ \Omega$, $V_Z = 5$ V and a load of $1$ kΩ</span>
+      <div class="walk">
+        <div class="ln">$I_S = 10/500 = 20$ mA.</div>
+        <div class="ln">$I_L = 5/1000 = 5$ mA.</div>
+        <div class="ln">$I_Z = 15$ mA.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the same circuit, find the smallest load resistance for which regulation continues.
+      <div class="walk">
+        <div class="ln">At the limit $I_Z = 0$, so $I_L = 20$ mA.</div>
+        <div class="ln">$R_L = 5/0.02 = 250\ \Omega$.</div>
+      </div>
+    </div>
+    <div class="remember">$(V_{in}-V_Z)/R_S = I_Z + I_L$, valid while $I_Z \gt 0$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="BJTs">
+    <h2>Step 7 · The bipolar transistor</h2>
+    <div class="idea">$I_E = I_B + I_C$ and $I_C = \beta I_B = \alpha I_E$, so $\beta = \alpha/(1-\alpha)$. In the active region $V_{BE} \approx 0.7$ V and $V_{CE} \gt 0.2$ V.</div>
+    <div class="example"><span class="tagline">Worked example: Find the operating point for $V_{CC} = 12$ V, $R_B = 565$ kΩ, $R_C = 3$ kΩ and $\beta = 100$</span>
+      <div class="walk">
+        <div class="ln">$I_B = (12 - 0.7)/565\text{ k} = 20\ \mu$A.</div>
+        <div class="ln">$I_C = 2$ mA.</div>
+        <div class="ln">$V_{CE} = 12 - 2\times3 = 6$ V, so the transistor is active.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\beta$ for $\alpha = 0.98$.
+      <div class="walk">
+        <div class="ln">$\beta = 0.98/0.02 = 49$.</div>
+      </div>
+    </div>
+    <div class="remember">$\beta = \alpha/(1-\alpha)$; $V_{BE} \approx 0.7$ V and $V_{CE} \gt 0.2$ V.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Small-signal amplifier">
+    <h2>Step 8 · The common-emitter amplifier</h2>
+    <div class="idea">For small signals $r_e = 26\text{ mV}/I_E$, and the voltage gain is about $-R_C/r_e$. The minus sign means phase inversion.</div>
+    <div class="example"><span class="tagline">Worked example: $I_E = 2$ mA and $R_C = 3$ kΩ</span>
+      <div class="walk">
+        <div class="ln">$r_e = 13\ \Omega$.</div>
+        <div class="ln">$A_v = -3000/13 = -231$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q44</span>
+      A common-emitter stage has $h_{fe} = 35$, $h_{ie} = 1000\ \Omega$ and load resistance $R_L = 1000\ \Omega$. The voltage gain and current gain are, respectively,<br>(A) $-35$ and $+35$ &nbsp; (B) $35$ and $-35$ &nbsp; (C) $35$ and $-0.97$ &nbsp; (D) $0.98$ and $-35$
+      <div class="walk">
+        <div class="ln">$A_v = -h_{fe}R_L/h_{ie} = -35$.</div>
+        <div class="ln">The current gain has magnitude $h_{fe} = 35$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$A_v = -h_{fe}R_L/h_{ie} \approx -R_C/r_e$, inverted.</div>
+  </section>
+
+  <!-- STEP 9 -->
   <section class="step" data-title="Field effect transistors">
-    <h2>Step 3 · Field-effect transistors</h2>
+    <h2>Step 9 · Field-effect transistors</h2>
     <div class="idea">In a FET a gate voltage controls the channel current, and almost no gate current flows.</div>
     <p>JFET in saturation: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$. MOSFET: $I_D = \tfrac k2(V_{GS} - V_T)^2$.</p>
     <div class="example"><span class="tagline">Worked example: Transconductance of a JFET</span>
@@ -62,12 +190,26 @@
         <div class="ln">$g_m = \dfrac{24}{4}\times0.5 = 3$ mS.</div>
       </div>
     </div>
-    <div class="remember">$I_D = I_{DSS}(1 - V_{GS}/V_P)^2$; the gate draws almost no current.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 10 -->
+  <section class="step" data-title="Metal-semiconductor junction">
+    <h2>Step 10 · Depletion layers and Schottky contacts</h2>
+    <div class="idea">In an abrupt one-sided junction the depletion width is $W = \sqrt{2\epsilon(V_{bi} - V)/qN}$, the peak field is $qNW/\epsilon$, and the capacitance per area is $\epsilon/W$.</div>
+    <p>A metal on a semiconductor can form a rectifying Schottky barrier. It conducts by majority carriers, so it switches very fast.</p>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part B, Q39</span>
+      A junction is made between a metal and a doped semiconductor. To increase the electric field at the interface by a factor of $3$, at the same barrier voltage, the dopant concentration must be<br>(A) increased $9$ times &nbsp; (B) decreased $3$ times &nbsp; (C) increased $3$ times &nbsp; (D) decreased $\sqrt3$ times
+      <div class="walk">
+        <div class="ln">$E_{max} = qNW/\epsilon$ and $W \propto N^{-1/2}$.</div>
+        <div class="ln">So $E_{max} \propto \sqrt N$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$W \propto \sqrt{V/N}$ and $E_{max} \propto \sqrt{NV}$; $C \propto 1/W$.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Opto-electronic devices">
-    <h2>Step 4 · Solar cells, LEDs and photodiodes</h2>
+    <h2>Step 11 · Solar cells, LEDs and photodiodes</h2>
     <div class="idea">An LED emits near $\lambda = hc/E_g$. A photodiode turns photons into current. A solar cell obeys $I = I_s(e^{qV/kT} - 1) - I_L$.</div>
     <p>Its open-circuit voltage is $V_{oc} = \dfrac{kT}{q}\ln\left(\dfrac{I_L}{I_s} + 1\right)$, and the fill factor is $P_{max}/V_{oc}I_{sc}$.</p>
     <p>A heterojunction joins different band gaps and confines carriers. At high frequencies, junction capacitance limits every device.</p>
@@ -83,7 +225,72 @@
         <div class="ln">$\lambda = 1240/1.42 = 873$ nm, in the infrared.</div>
       </div>
     </div>
-    <div class="remember">$\lambda = hc/E_g$; $V_{oc} = (kT/q)\ln(I_L/I_s + 1)$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Device questions are mostly one-line power or photon-counting calculations.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q43</span>
+      An LED operates at $1.5$ V and $5$ mA in forward bias, with $80\%$ external efficiency. The number of photons emitted per second is<br>(A) $5.0\times10^{16}$ &nbsp; (B) $1.5\times10^{16}$ &nbsp; (C) $0.8\times10^{16}$ &nbsp; (D) $2.5\times10^{16}$
+      <div class="walk">
+        <div class="ln">Electrons per second $= 5\times10^{-3}/1.6\times10^{-19} = 3.1\times10^{16}$.</div>
+        <div class="ln">$80\%$ of this is $2.5\times10^{16}$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q74</span>
+      Sunlight of $100$ mW/cm² falls on a solar cell with short-circuit current density $30$ mA/cm² and open-circuit voltage $0.7$ V. If the fill factor falls from $0.8$ to $0.5$, the percentage efficiency falls from<br>(A) $42.0$ to $26.2$ &nbsp; (B) $24.0$ to $16.8$ &nbsp; (C) $21.0$ to $10.5$ &nbsp; (D) $16.8$ to $10.5$
+      <div class="walk">
+        <div class="ln">$V_{oc}J_{sc} = 21$ mW/cm².</div>
+        <div class="ln">$0.8\times21 = 16.8\%$ and $0.5\times21 = 10.5\%$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q66</span>
+      A solar panel gives about $3$ A at $15$ V on its measured current–voltage curve. It powers a load of $5\ \Omega$. The power drawn by the load is<br>(A) $97$ W &nbsp; (B) $73$ W &nbsp; (C) $50$ W &nbsp; (D) $45$ W
+      <p class="hint">The operating point lies on both the curve and the load line $I = V/5$.</p>
+      <div class="walk">
+        <div class="ln">At $15$ V the load line gives $3$ A, which matches the curve.</div>
+        <div class="ln">$P = 15\times3 = 45$ W. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Intersect the curve with $I = V/R$; then $P = VI$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $I_C$ when $I_B = 30\ \mu$A and $\beta = 200$.
+      <div class="walk">
+        <div class="ln">$6$ mA.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A $12$ V supply, a $1$ kΩ series resistor and a $6$ V Zener feed a $2$ kΩ load. Find $I_Z$.
+      <div class="walk">
+        <div class="ln">$I_S = 6$ mA and $I_L = 3$ mA, so $I_Z = 3$ mA.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the maximum-power point of a solar cell satisfies $(1 + qV/kT)e^{qV/kT} = 1 + I_L/I_s$.
+      <div class="walk">
+        <div class="ln">$P = V[I_L - I_s(e^{qV/kT} - 1)]$.</div>
+        <div class="ln">Setting $dP/dV = 0$ gives the result.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does a Schottky diode switch faster than a p–n diode?<br>(2) Why does a FET have a very high input resistance?
+      <div class="walk">
+        <div class="ln">(1) It has no stored minority charge to remove.</div>
+        <div class="ln">(2) Its gate is reverse biased or insulated, so almost no current enters.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

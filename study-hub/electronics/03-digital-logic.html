@@ -33,20 +33,143 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Boolean algebra & gates">
-    <h2>Step 1 · De Morgan's laws &amp; universal gates</h2>
-    <div class="idea">• $\overline{A\cdot B} = \bar{A} + \bar{B}$, &nbsp; $\overline{A + B} = \bar{A}\cdot\bar{B}$.<br>• <b>NAND</b> and <b>NOR</b> are universal gates.<br>• <b>XOR:</b> $A \oplus B = A\bar{B} + \bar{A}B$ (parity checker / half-adder sum).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Logic with switches</h2>
+    <p>Every computer is built from gates that output only $0$ or $1$.</p>
+    <div class="idea">A few Boolean rules simplify any circuit.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Flip-flops & counters">
-    <h2>Step 2 · Flip-flops &amp; ripple counters</h2>
-    <div class="idea">• <b>D flip-flop:</b> $Q_{n+1} = D$.<br>• <b>JK flip-flop:</b> $J=K=0$ (hold), $J=1, K=0$ (set), $J=0, K=1$ (reset), $J=K=1$ (toggle: $Q_{n+1} = \bar{Q}_n$).<br>• An $N$-bit binary counter has $2^N$ states (mod-$2^N$) and divides the clock frequency by $2^N$.</div>
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write $13$ in binary.<br>(2) Give the output of a two-input AND for inputs $1$ and $0$.<br>(3) How many values can $4$ bits represent?
+      <div class="walk">
+        <div class="ln">(1) $1101$.</div>
+        <div class="ln">(2) $0$.</div>
+        <div class="ln">(3) $16$.</div>
+      </div>
+    </div>
   </section>
 
   <!-- STEP 3 -->
+  <section class="step" data-title="Number systems">
+    <h2>Step 3 · Binary, hexadecimal and two's complement</h2>
+    <div class="idea">In $n$ bits, two's complement covers $-2^{n-1}$ to $2^{n-1} - 1$. To negate, invert every bit and add $1$.</div>
+    <div class="example"><span class="tagline">Worked example: Write $-5$ in $8$ bits</span>
+      <div class="walk">
+        <div class="ln">$5 = 00000101$.</div>
+        <div class="ln">Inverted: $11111010$.</div>
+        <div class="ln">Add $1$: $11111011$, which is FB in hexadecimal.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Convert $2$F from hexadecimal to decimal.
+      <div class="walk">
+        <div class="ln">$2\times16 + 15 = 47$.</div>
+      </div>
+    </div>
+    <div class="remember">$-2^{n-1}$ to $2^{n-1}-1$; negate by inverting and adding 1.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Boolean algebra & gates">
+    <h2>Step 4 · Gates and De Morgan's laws</h2>
+    <div class="idea">$\overline{A\cdot B} = \bar A + \bar B$ and $\overline{A+B} = \bar A\cdot\bar B$. NAND and NOR are universal. XOR is $A\bar B + \bar AB$.</div>
+    <div class="example"><span class="tagline">Worked example: Make an inverter and an AND from NAND gates</span>
+      <div class="walk">
+        <div class="ln">Joining both inputs gives $\overline{A}$.</div>
+        <div class="ln">Inverting the output of a NAND gives AND.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many two-input NAND gates make an OR gate?
+      <div class="walk">
+        <div class="ln">$A + B = \overline{\bar A\cdot\bar B}$.</div>
+        <div class="ln">Two as inverters and one more: three.</div>
+      </div>
+    </div>
+    <div class="remember">$\overline{AB} = \bar A + \bar B$; $\overline{A+B} = \bar A\bar B$; NAND and NOR are universal.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Following a circuit">
+    <h2>Step 5 · Tracing signals through gates</h2>
+    <div class="idea">Work from the inputs to the output, one gate at a time.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q64</span>
+      $A$ and $B$ feed a NAND gate, and $C$ and $D$ feed an AND gate. Their outputs go to an OR gate. That output and $E$ feed an AND gate, whose output and $F$ feed an OR gate. That output and $G$ feed a NAND gate with output $O$. Case I: $A = B = 1$, $C = D = 0$, $E = F = 1$, $G = 0$. Case II: $A = B = C = D = E = F = 0$, $G = 1$. The values of $O$ are<br>(A) $1, 0$ &nbsp; (B) $0, 1$ &nbsp; (C) $0, 0$ &nbsp; (D) $1, 1$
+      <div class="walk">
+        <div class="ln">Case I: the first OR gives $0$, the AND gives $0$, the next OR gives $1$, and NAND$(1, 0) = 1$.</div>
+        <div class="ln">Case II: the first OR gives $1$, the AND gives $0$, the next OR gives $0$, and NAND$(0, 1) = 1$.</div>
+        <div class="ln">The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">A NAND outputs 0 only when all inputs are 1.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Karnaugh maps">
+    <h2>Step 6 · Simplifying with Karnaugh maps</h2>
+    <div class="idea">Group adjacent $1$s in blocks of $2$, $4$ or $8$. Variables that change inside a block drop out.</div>
+    <div class="example"><span class="tagline">Worked example: Simplify $F = AB + A\bar B + \bar AB$</span>
+      <div class="walk">
+        <div class="ln">$AB + A\bar B = A$.</div>
+        <div class="ln">$F = A + \bar AB$.</div>
+        <div class="ln">$F = A + B$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Simplify $F = \bar A\bar B C + \bar ABC + A\bar BC + ABC$.
+      <div class="walk">
+        <div class="ln">$C$ is common, and the other two variables take every value.</div>
+        <div class="ln">$F = C$.</div>
+      </div>
+    </div>
+    <div class="remember">Grouping $2^k$ adjacent ones removes $k$ variables.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Combinational blocks">
+    <h2>Step 7 · Adders and multiplexers</h2>
+    <div class="idea">A half adder has sum $A\oplus B$ and carry $AB$. A multiplexer with $n$ select lines chooses one of $2^n$ inputs.</div>
+    <div class="example"><span class="tagline">Worked example: The full adder</span>
+      <div class="walk">
+        <div class="ln">Sum $= A\oplus B\oplus C$.</div>
+        <div class="ln">Carry $= AB + BC + CA$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many select lines does a $16$-to-$1$ multiplexer need?
+      <div class="walk">
+        <div class="ln">$4$.</div>
+      </div>
+    </div>
+    <div class="remember">Sum $A\oplus B$, carry $AB$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Flip-flops & counters">
+    <h2>Step 8 · Flip-flops and counters</h2>
+    <div class="idea">D: $Q_{next} = D$. JK: hold, set, reset, or toggle when $J = K = 1$. A $n$-bit ripple counter has $2^n$ states and divides the clock by $2^n$.</div>
+    <div class="example"><span class="tagline">Worked example: A mod-$10$ counter</span>
+      <div class="walk">
+        <div class="ln">It needs $4$ flip-flops, since $2^3 \lt 10 \le 2^4$.</div>
+        <div class="ln">It is reset when it reaches $1010$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A $3$-bit ripple counter is driven at $8$ MHz. Find the frequency at the last stage.
+      <div class="walk">
+        <div class="ln">$8/2^3 = 1$ MHz.</div>
+      </div>
+    </div>
+    <div class="remember">$J=K=1$ toggles; $n$ stages divide by $2^n$.</div>
+  </section>
+
+  <!-- STEP 9 -->
   <section class="step" data-title="Registers and comparators">
-    <h2>Step 3 · Registers and comparators</h2>
+    <h2>Step 9 · Registers and comparators</h2>
     <div class="idea">A register is a row of flip-flops that stores a word. A shift register moves it one place per clock pulse.</div>
     <p>An $n$-bit ring counter has $n$ states, and a Johnson counter has $2n$.</p>
     <div class="example"><span class="tagline">Worked example: A one-bit magnitude comparator</span>
@@ -57,18 +180,17 @@
       </div>
     </div>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      How many clock pulses load a $8$-bit word serially, and how many states has a $4$-stage Johnson counter?
+      How many clock pulses load an $8$-bit word serially, and how many states has a $4$-stage Johnson counter?
       <div class="walk">
         <div class="ln">$8$ pulses.</div>
         <div class="ln">$2\times4 = 8$ states.</div>
       </div>
     </div>
-    <div class="remember">$n$ and $2n$ for $n$ flip-flops.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 10 -->
   <section class="step" data-title="Microprocessors">
-    <h2>Step 4 · Microprocessor and microcontroller basics</h2>
+    <h2>Step 10 · Microprocessor and microcontroller basics</h2>
     <div class="idea">A microprocessor has an arithmetic unit, registers and a control unit. A microcontroller adds memory and input–output on the same chip.</div>
     <p>It repeats fetch, decode and execute. With $n$ address lines it can address $2^n$ locations.</p>
     <div class="example"><span class="tagline">Worked example: A processor with $16$ address lines</span>
@@ -83,7 +205,57 @@
         <div class="ln">$2^{20} = 1$ MB, so $20$ lines.</div>
       </div>
     </div>
-    <div class="remember">$2^n$ memory locations.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect a gate trace, a Boolean simplification or a counter frequency.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      Simplify $F = (A + B)(A + \bar B)$.
+      <div class="walk">
+        <div class="ln">$F = A + B\bar B$.</div>
+        <div class="ln">$F = A$.</div>
+      </div>
+    </div>
+    <div class="remember">$(A+B)(A+\bar B) = A$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Write $25$ in binary.
+      <div class="walk">
+        <div class="ln">$11001$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $A\oplus A\oplus B$.
+      <div class="walk">
+        <div class="ln">$A\oplus A = 0$, so the result is $B$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Build XOR from four NAND gates.
+      <div class="walk">
+        <div class="ln">Let $X = \overline{AB}$.</div>
+        <div class="ln">The output is $\overline{\overline{AX}\cdot\overline{BX}}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) What is the difference between combinational and sequential logic?<br>(2) Why is a ripple counter slow?
+      <div class="walk">
+        <div class="ln">(1) Sequential output depends on the stored past as well as the present inputs.</div>
+        <div class="ln">(2) Each flip-flop waits for the one before it.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

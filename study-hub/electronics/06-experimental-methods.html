@@ -33,17 +33,72 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Detectors & signal recovery">
-    <h2>Step 1 · Radiation detectors, lock-in &amp; Nyquist</h2>
-    <div class="idea">• <b>GM counter:</b> operates in the Geiger plateau; cannot measure energy; has dead time $\tau_d$ ($n_{\text{true}} = \dfrac{n_{\text{obs}}}{1 - n_{\text{obs}}\tau_d}$).<br>• <b>Lock-in amplifier:</b> phase-sensitive detection that extracts a tiny AC signal at reference frequency $\omega_0$ buried in $1/f$ noise.<br>• <b>Nyquist sampling theorem:</b> to avoid aliasing, sample at $f_s \ge 2 f_{\max}$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Getting a weak signal out of noise</h2>
+    <p>Many experiments measure a signal far smaller than the noise around it.</p>
+    <div class="idea">The right sensor, detector and averaging method make it visible.</div>
   </section>
 
   <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) What is the energy of one photon of frequency $\nu$?<br>(2) What is Ohm's law?<br>(3) By what factor does averaging $100$ readings reduce random error?
+      <div class="walk">
+        <div class="ln">(1) $h\nu$.</div>
+        <div class="ln">(2) $V = IR$.</div>
+        <div class="ln">(3) $10$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Detectors & signal recovery">
+    <h2>Step 3 · Gas detectors and dead time</h2>
+    <div class="idea">As the voltage rises, a gas tube works as an ionisation chamber, then a proportional counter, then a Geiger–Müller counter. A GM pulse does not measure energy.</div>
+    <p>With dead time $\tau$: $n_{true} = \dfrac{n_{obs}}{1 - n_{obs}\tau}$.</p>
+    <div class="example"><span class="tagline">Worked example: $1000$ counts per second with $\tau = 100\ \mu$s</span>
+      <div class="walk">
+        <div class="ln">$n_{obs}\tau = 0.1$.</div>
+        <div class="ln">$n_{true} = 1000/0.9 = 1111$ per second.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the true rate for $500$ per second with $\tau = 200\ \mu$s.
+      <div class="walk">
+        <div class="ln">$n\tau = 0.1$.</div>
+        <div class="ln">$500/0.9 = 556$ per second.</div>
+      </div>
+    </div>
+    <div class="remember">$n = m/(1 - m\tau)$; a GM counter cannot give energy.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Scintillators and semiconductors">
+    <h2>Step 4 · Scintillators and semiconductor detectors</h2>
+    <div class="idea">A NaI(Tl) scintillator with a photomultiplier is efficient for gamma rays. A germanium detector has far better energy resolution, because each electron–hole pair costs only about $3$ eV.</div>
+    <div class="example"><span class="tagline">Worked example: Pairs made by a $600$ keV gamma ray stopped in germanium</span>
+      <div class="walk">
+        <div class="ln">$600000/3 = 2\times10^5$ pairs.</div>
+        <div class="ln">The statistical spread is about $1/\sqrt{2\times10^5} = 0.2\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why must germanium detectors be cooled?
+      <div class="walk">
+        <div class="ln">Its small band gap gives a large thermal current at room temperature.</div>
+      </div>
+    </div>
+    <div class="remember">NaI: high efficiency, poor resolution; Ge: excellent resolution, needs cooling.</div>
+  </section>
+
+  <!-- STEP 5 -->
   <section class="step" data-title="Transducers">
-    <h2>Step 2 · Transducers</h2>
+    <h2>Step 5 · Transducers</h2>
     <div class="idea">A transducer turns a physical quantity into an electrical signal.</div>
     <p>Temperature: thermocouple (Seebeck voltage), platinum resistance $R = R_0(1 + \alpha T)$, thermistor $R = R_0e^{B(1/T - 1/T_0)}$.</p>
-    <p>Vacuum: Pirani gauge for roughly $10^{-3}$ mbar upwards, ionisation gauge below that. Magnetic field: Hall probe. Vibration: piezoelectric crystal. Strain: gauge factor $(\Delta R/R)/\varepsilon \approx 2$.</p>
+    <p>Vacuum: Pirani gauge for roughly $10^{-3}$ mbar upwards, ionisation gauge below that. Magnetic field: Hall probe. Vibration: piezoelectric crystal.</p>
     <div class="example"><span class="tagline">Worked example: A Pt100 sensor, $R_0 = 100\ \Omega$ and $\alpha = 0.00385$ /°C, reads $119.25\ \Omega$</span>
       <div class="walk">
         <div class="ln">$\Delta R = 19.25\ \Omega$.</div>
@@ -56,12 +111,32 @@
         <div class="ln">An ionisation gauge: there is too little gas for a Pirani gauge to sense by heat loss.</div>
       </div>
     </div>
-    <div class="remember">Thermocouple, RTD or thermistor; Pirani or ionisation gauge; Hall probe.</div>
   </section>
 
-  <!-- STEP 3 -->
+  <!-- STEP 6 -->
+  <section class="step" data-title="Strain and Hall sensors">
+    <h2>Step 6 · Strain gauges and Hall probes</h2>
+    <div class="idea">Gauge factor $G = (\Delta R/R)/(\Delta L/L)$. A Hall plate of thickness $t$ gives $V_H = IB/net$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q65</span>
+      A strain gauge of gauge factor $3$ is fixed to steel under a stress of $1000$ kg/m². The modulus of elasticity is $2\times10^{10}$ kg/m². The fractional change in resistance is<br>(A) $1.5\times10^{-7}$ &nbsp; (B) $3.0\times10^{-7}$ &nbsp; (C) $0.16\times10^{-10}$ &nbsp; (D) $0.5\times10^{-7}$
+      <div class="walk">
+        <div class="ln">The strain is $1000/2\times10^{10} = 5\times10^{-8}$.</div>
+        <div class="ln">$\Delta R/R = 3\times5\times10^{-8} = 1.5\times10^{-7}$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q64</span>
+      A Hall sensor is made from a doped silicon film $1\ \mu$m thick. It must give $500$ mV per tesla at a current of $1$ mA. The required carrier density is<br>(A) $1.25\times10^{26}$ &nbsp; (B) $1.25\times10^{22}$ &nbsp; (C) $4.1\times10^{21}$ &nbsp; (D) $4.1\times10^{20}$ m⁻³
+      <div class="walk">
+        <div class="ln">$n = I/(e\,t\,V_H/B)$.</div>
+        <div class="ln">$n = 10^{-3}/(1.6\times10^{-19}\times10^{-6}\times0.5) = 1.25\times10^{22}$. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta R/R = G\,\epsilon$; $V_H = IB/net$.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="Matching and noise">
-    <h2>Step 3 · Impedance matching, noise and shielding</h2>
+    <h2>Step 7 · Impedance matching, noise and shielding</h2>
     <div class="idea">Maximum power passes when the load matches the source. Thermal noise has $v_{rms} = \sqrt{4kTR\,\Delta f}$, and shot noise has $i_{rms} = \sqrt{2qI\,\Delta f}$.</div>
     <p>Narrow the bandwidth, shield the cables, use a single ground point, and use an instrumentation amplifier to reject common-mode pickup.</p>
     <div class="example"><span class="tagline">Worked example: Thermal noise of $1$ MΩ over $10$ kHz at $300$ K</span>
@@ -76,14 +151,32 @@
         <div class="ln">$v \propto \sqrt{\Delta f}$, so by $10$.</div>
       </div>
     </div>
-    <div class="remember">$\sqrt{4kTR\Delta f}$ volts and $\sqrt{2qI\Delta f}$ amperes.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 8 -->
+  <section class="step" data-title="Lock-in detection">
+    <h2>Step 8 · The lock-in amplifier</h2>
+    <div class="idea">Multiply the signal by a reference of the same frequency and average. Only the component at that frequency, with the right phase, survives.</div>
+    <div class="example"><span class="tagline">Worked example: Multiply $A\cos(\omega t + \phi)$ by $\cos\omega t$</span>
+      <div class="walk">
+        <div class="ln">The product is $\tfrac A2[\cos\phi + \cos(2\omega t + \phi)]$.</div>
+        <div class="ln">A low-pass filter leaves $\tfrac A2\cos\phi$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the output when the signal is $90^\circ$ out of phase with the reference?
+      <div class="walk">
+        <div class="ln">Zero.</div>
+      </div>
+    </div>
+    <div class="remember">The in-phase amplitude, proportional to $A\cos\phi$, at the reference frequency.</div>
+  </section>
+
+  <!-- STEP 9 -->
   <section class="step" data-title="Box-car and modulation">
-    <h2>Step 4 · The box-car integrator and modulation</h2>
+    <h2>Step 9 · The box-car integrator</h2>
     <div class="idea">A box-car integrator opens a short gate at a fixed delay after each trigger and averages many repeats.</div>
-    <p>Averaging $N$ repeats improves signal-to-noise by $\sqrt N$. Chopping a signal moves it away from $1/f$ noise, and a lock-in amplifier then recovers it.</p>
+    <p>Averaging $N$ repeats improves signal-to-noise by $\sqrt N$. Chopping a signal moves it away from $1/f$ noise.</p>
     <div class="example"><span class="tagline">Worked example: $400$ laser pulses are averaged</span>
       <div class="walk">
         <div class="ln">The improvement is $\sqrt{400} = 20$.</div>
@@ -95,7 +188,76 @@
         <div class="ln">$N = 10^4$.</div>
       </div>
     </div>
-    <div class="remember">Gates and averages a repetitive signal, improving SNR as $\sqrt N$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Fourier analysis of signals">
+    <h2>Step 10 · Spectra and sampling</h2>
+    <div class="idea">A square wave contains only odd harmonics, with amplitudes falling as $1/n$. A recording of length $T$ resolves frequencies $1/T$ apart.</div>
+    <div class="example"><span class="tagline">Worked example: A record lasts $2$ s and is sampled $1000$ times per second</span>
+      <div class="walk">
+        <div class="ln">The frequency resolution is $0.5$ Hz.</div>
+        <div class="ln">The highest frequency without aliasing is $500$ Hz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the amplitude of the third harmonic of a square wave relative to the first.
+      <div class="walk">
+        <div class="ln">$1/3$.</div>
+      </div>
+    </div>
+    <div class="remember">Resolution $1/T$; maximum frequency $f_s/2$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect a dead-time correction, a sensor choice or a signal-to-noise estimate.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A detector with dead time $50\ \mu$s records $4000$ counts per second. Find the fraction of events lost.
+      <div class="walk">
+        <div class="ln">$m\tau = 0.2$.</div>
+        <div class="ln">The true rate is $5000$, so $20\%$ are lost.</div>
+      </div>
+    </div>
+    <div class="remember">$m\tau$, where $m$ is the recorded rate.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Which detector measures gamma energies most precisely?
+      <div class="walk">
+        <div class="ln">Germanium.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the shot noise current for $1$ mA over $1$ MHz. (Take $q = 1.6\times10^{-19}$ C.)
+      <div class="walk">
+        <div class="ln">$\sqrt{2\times1.6\times10^{-19}\times10^{-3}\times10^6} = 1.8\times10^{-8}$ A.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that maximum power goes to a load equal to the source resistance.
+      <div class="walk">
+        <div class="ln">$P = V^2R/(R + r)^2$.</div>
+        <div class="ln">$dP/dR = 0$ gives $R = r$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does chopping the signal help?<br>(2) Why can a GM counter not measure energy?
+      <div class="walk">
+        <div class="ln">(1) It moves the measurement to a frequency where $1/f$ noise is small.</div>
+        <div class="ln">(2) Every event triggers the same full discharge.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

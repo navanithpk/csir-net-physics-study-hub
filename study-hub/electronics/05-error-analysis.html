@@ -32,9 +32,240 @@
   <p class="meta">Module 6 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A number needs its uncertainty</h2>
+    <p>A measurement without an error bar cannot test a theory.</p>
+    <div class="idea">CSIR asks an error-analysis question in most papers, and it is quick marks.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Find the mean of $4$, $6$ and $8$.<br>(2) Differentiate $\ln x^n$.<br>(3) Define the variance.
+      <div class="walk">
+        <div class="ln">(1) $6$.</div>
+        <div class="ln">(2) $n/x$.</div>
+        <div class="ln">(3) The mean square deviation from the mean.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Kinds of error">
+    <h2>Step 3 · Random and systematic errors</h2>
+    <div class="idea">Random errors scatter the readings, and averaging reduces them. Systematic errors shift them all, and averaging does not help.</div>
+    <div class="example"><span class="tagline">Worked example: A scale that reads $2$ g high</span>
+      <div class="walk">
+        <div class="ln">Every reading is shifted by $+2$ g.</div>
+        <div class="ln">This is systematic.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is the scatter in timing by hand mainly random or systematic?
+      <div class="walk">
+        <div class="ln">Mainly random.</div>
+      </div>
+    </div>
+    <div class="remember">Random errors only, not systematic ones.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Mean and standard error">
+    <h2>Step 4 · Mean, standard deviation and standard error</h2>
+    <div class="idea">$s^2 = \dfrac{1}{N-1}\sum(x_i - \bar x)^2$, and the standard error of the mean is $s/\sqrt N$.</div>
+    <div class="example"><span class="tagline">Worked example: Readings $9$, $10$, $11$</span>
+      <div class="walk">
+        <div class="ln">$\bar x = 10$.</div>
+        <div class="ln">$s^2 = (1 + 0 + 1)/2 = 1$.</div>
+        <div class="ln">The standard error is $1/\sqrt3 = 0.58$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many times more readings halve the standard error?
+      <div class="walk">
+        <div class="ln">Four times.</div>
+      </div>
+    </div>
+    <div class="remember">$s/\sqrt N$, with $N-1$ in $s^2$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Propagation">
+    <h2>Step 5 · Propagating errors</h2>
+    <div class="idea">For independent errors $\sigma_f^2 = \sum\left(\dfrac{\partial f}{\partial x_i}\right)^2\sigma_i^2$. For $f = x^ay^b$: $\left(\dfrac{\sigma_f}{f}\right)^2 = a^2\left(\dfrac{\sigma_x}x\right)^2 + b^2\left(\dfrac{\sigma_y}y\right)^2$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part B, Q40</span>
+      The drag force on a particle is proportional to $V^{1/3}$, where $V$ is its volume. $V$ is measured as $30$ mm³ with uncertainty $2.7$ mm³. The relative percentage uncertainty in the force is<br>(A) $2.08$ &nbsp; (B) $0.09$ &nbsp; (C) $6$ &nbsp; (D) $3$
+      <div class="walk">
+        <div class="ln">$\sigma_V/V = 9\%$.</div>
+        <div class="ln">$\sigma_F/F = \tfrac13\times9\% = 3\%$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">In quadrature, each weighted by its power.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Several variables">
+    <h2>Step 6 · Several measured quantities</h2>
+    <div class="idea">Only the largest terms matter, because they are added as squares.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q21</span>
+      One gram of salt is dissolved in water filled to a height of $5$ cm in a beaker of diameter $10$ cm. Lengths are measured to $0.01$ cm and mass to $0.01$ mg. The fractional error in the concentration is<br>(A) $0.8\%$ &nbsp; (B) $0.14\%$ &nbsp; (C) $0.5\%$ &nbsp; (D) $0.28\%$
+      <div class="walk">
+        <div class="ln">$C \propto m/d^2h$.</div>
+        <div class="ln">$2\sigma_d/d = 0.2\%$, $\sigma_h/h = 0.2\%$, and the mass term is negligible.</div>
+        <div class="ln">$\sqrt{0.2^2 + 0.2^2} = 0.28\%$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">No: add them in quadrature.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Weighted mean">
+    <h2>Step 7 · Combining measurements</h2>
+    <div class="idea">Weight each value by $1/\sigma_i^2$: $\bar x = \dfrac{\sum x_i/\sigma_i^2}{\sum1/\sigma_i^2}$, with $\dfrac1{\sigma^2} = \sum\dfrac1{\sigma_i^2}$.</div>
+    <div class="example"><span class="tagline">Worked example: Combine $10 \pm 1$ and $13 \pm 2$</span>
+      <div class="walk">
+        <div class="ln">The weights are $1$ and $1/4$.</div>
+        <div class="ln">$\bar x = (10 + 3.25)/1.25 = 10.6$.</div>
+        <div class="ln">$\sigma = 1/\sqrt{1.25} = 0.89$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Combine two equal-precision values $5 \pm 2$ and $7 \pm 2$.
+      <div class="walk">
+        <div class="ln">$\bar x = 6$ and $\sigma = 2/\sqrt2 = 1.4$.</div>
+      </div>
+    </div>
+    <div class="remember">Weights $1/\sigma^2$; the inverse variances add.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Poisson statistics">
+    <h2>Step 8 · Counting experiments</h2>
+    <div class="idea">$P(n) = \mu^ne^{-\mu}/n!$, with variance equal to the mean. A count $N$ has uncertainty $\sqrt N$.</div>
+    <div class="example"><span class="tagline">Worked example: A counter records $400$ counts in $100$ s</span>
+      <div class="walk">
+        <div class="ln">The uncertainty is $20$ counts.</div>
+        <div class="ln">The rate is $4.0 \pm 0.2$ per second.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many counts give a $1\%$ uncertainty?
+      <div class="walk">
+        <div class="ln">$1/\sqrt N = 0.01$, so $N = 10^4$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sqrt N$, since Poisson variance equals the mean.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Gaussian">
+    <h2>Step 9 · The normal distribution</h2>
+    <div class="idea">About $68\%$ of values lie within $1\sigma$, $95\%$ within $2\sigma$, and $99.7\%$ within $3\sigma$.</div>
+    <div class="example"><span class="tagline">Worked example: Heights with mean $170$ cm and $\sigma = 10$ cm</span>
+      <div class="walk">
+        <div class="ln">$160$ to $180$ cm holds $68\%$.</div>
+        <div class="ln">Above $190$ cm lies about $2.5\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What fraction lies above the mean plus one $\sigma$?
+      <div class="walk">
+        <div class="ln">$(100 - 68)/2 = 16\%$.</div>
+      </div>
+    </div>
+    <div class="remember">Fractions within 1, 2 and 3 standard deviations of a Gaussian.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Least squares">
+    <h2>Step 10 · Fitting a straight line</h2>
+    <div class="idea">For $y = mx + c$: $m = \dfrac{\sum(x - \bar x)(y - \bar y)}{\sum(x - \bar x)^2}$ and $c = \bar y - m\bar x$.</div>
+    <div class="example"><span class="tagline">Worked example: Points $(0,1)$, $(1,3)$, $(2,4)$</span>
+      <div class="walk">
+        <div class="ln">$\bar x = 1$ and $\bar y = 8/3$.</div>
+        <div class="ln">$m = 3/2$.</div>
+        <div class="ln">$c = 8/3 - 3/2 = 7/6$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $y = ae^{bx}$, what should be plotted to obtain a straight line?
+      <div class="walk">
+        <div class="ln">$\ln y$ against $x$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sum\Delta x\,\Delta y/\sum\Delta x^2$; the line passes through the means.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Standard error & chi-square">
-    <h2>Step 1 · Standard error of the mean &amp; $\chi^2$</h2>
-    <div class="idea">• <b>Standard error of the mean</b> ($N$ measurements): $\sigma_{\bar{x}} = \dfrac{\sigma}{\sqrt{N}}$.<br>• <b>Chi-square:</b> $\chi^2 = \displaystyle\sum_{i=1}^n \frac{(O_i - E_i)^2}{\sigma_i^2}$ (for counting data, $\sigma_i^2 = E_i$).<br>• <b>Reduced chi-square:</b> $\chi^2_\nu = \chi^2 / \nu$, where $\nu = n - p$ (degrees of freedom). A good fit has $\chi^2_\nu \approx 1$.</div>
+    <h2>Step 11 · Goodness of fit</h2>
+    <div class="idea">$\chi^2 = \sum\dfrac{(O_i - E_i)^2}{\sigma_i^2}$. With $\nu = n - p$ degrees of freedom, a good fit has $\chi^2/\nu \approx 1$.</div>
+    <div class="example"><span class="tagline">Worked example: Ten points fitted by a straight line give $\chi^2 = 8$</span>
+      <div class="walk">
+        <div class="ln">$\nu = 10 - 2 = 8$.</div>
+        <div class="ln">$\chi^2/\nu = 1$: a good fit.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What does $\chi^2/\nu = 0.05$ suggest?
+      <div class="walk">
+        <div class="ln">The error bars have probably been overestimated.</div>
+      </div>
+    </div>
+    <div class="remember">$\chi^2/\nu \approx 1$ is good; much larger is a bad fit, much smaller means errors overestimated.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Take logarithms first, then differentiate. These shortcuts answer most questions.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      $g$ is found from $T = 2\pi\sqrt{l/g}$, with $l$ known to $1\%$ and $T$ to $1\%$. Find the uncertainty in $g$.
+      <div class="walk">
+        <div class="ln">$g \propto l/T^2$.</div>
+        <div class="ln">$\sqrt{1 + 4} = 2.2\%$.</div>
+      </div>
+    </div>
+    <div class="remember">Take the logarithm, differentiate, and add the terms in quadrature.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the uncertainty of $25$ counts.
+      <div class="walk">
+        <div class="ln">$5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) $R = V/I$ with $2\%$ error in $V$ and $3\%$ in $I$. Find the error in $R$.
+      <div class="walk">
+        <div class="ln">$\sqrt{13} = 3.6\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) A source gives $400$ counts and the background gives $100$ counts in equal times. Find the net count and its error.
+      <div class="walk">
+        <div class="ln">$300$.</div>
+        <div class="ln">$\sqrt{400 + 100} = 22$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $N-1$ used in the sample variance?<br>(2) Why do errors add in quadrature?
+      <div class="walk">
+        <div class="ln">(1) The mean was estimated from the same data, which uses one degree of freedom.</div>
+        <div class="ln">(2) Independent random errors partly cancel, so their variances add.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

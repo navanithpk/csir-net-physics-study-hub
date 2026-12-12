@@ -597,12 +597,34 @@ window.LIBRARY = {
     "th-08": {
       6:  [{ book: "schroeder", where: "§1.7 Transport processes & diffusion", pages: [37, 47] }],
     },
+    "elec-03": {
+      4: [{ book: "boylestad", where: "§2.5 AND/OR gates with diodes", pages: [70, 71] }],
+    },
+    "elec-04": {
+      3: [{ book: "boylestad", where: "§14.5 Oscillator operation", pages: [766, 766] }],
+      4: [{ book: "boylestad", where: "§14.6–14.9 Phase-shift, Wien bridge, tuned and crystal oscillators", pages: [767, 776] }],
+      5: [{ book: "boylestad", where: "§13.4 Timer IC operation", pages: [732, 735] }],
+      8: [{ book: "boylestad", where: "§13.3 Digital–analog converters", pages: [729, 731] }],
+    },
+    "elec-06": {
+      5: [{ book: "boylestad", where: "§16.9 Thermistors", pages: [831, 832] }],
+    },
     "elec-01": {
-      1:  [{ book: "boylestad", where: "Ch 1–2: Semiconductor diodes & Zener", pages: [1, 85] }],
-      2:  [{ book: "boylestad", where: "Ch 3–4: Bipolar junction transistors (BJTs)", pages: [131, 195] }],
+      3: [{ book: "boylestad", where: "§1.6–1.9 The semiconductor diode", pages: [10, 29] }],
+      5: [{ book: "boylestad", where: "§2.6–2.7 Half- and full-wave rectification", pages: [72, 77] }],
+      6: [{ book: "boylestad", where: "§2.11 Zener diode regulators", pages: [91, 97] }],
+      7: [{ book: "boylestad", where: "§3.2–3.5 Transistor operation and configurations", pages: [130, 142] }],
+      8: [{ book: "boylestad", where: "§5.4–5.6 The re model and the CE amplifier", pages: [257, 267] }],
+      9: [{ book: "boylestad", where: "§6.2–6.3 JFET construction and characteristics", pages: [379, 389] }],
+      10: [{ book: "boylestad", where: "§16.2–16.3 Schottky and varactor diodes", pages: [811, 818] }],
+      11: [{ book: "boylestad", where: "§16.4–16.5 Solar cells and photodiodes", pages: [819, 825] }],
     },
     "elec-02": {
-      1:  [{ book: "boylestad", where: "Ch 10: Operational amplifiers", pages: [607, 645] }],
+      3: [{ book: "boylestad", where: "§10.4–10.5 Op-amp basics and practical circuits", pages: [620, 627] }],
+      4: [{ book: "boylestad", where: "§11.1–11.3 Gain, summing and buffer circuits", pages: [653, 660] }],
+      8: [{ book: "boylestad", where: "§11.6 Active filters", pages: [667, 669] }],
+      10: [{ book: "boylestad", where: "§13.2 Comparator operation", pages: [722, 728] }],
+      11: [{ book: "boylestad", where: "§10.6–10.9 Op-amp specifications", pages: [628, 642] }],
     },
     "amo-01": {
       1:  [{ book: "griffithsQM1e", where: "§6.3 Fine structure of hydrogen", pages: [235, 244] }],

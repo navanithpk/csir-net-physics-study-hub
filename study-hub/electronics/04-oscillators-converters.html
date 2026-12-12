@@ -32,14 +32,232 @@
   <p class="meta">Module 6 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Barkhausen & 555">
-    <h2>Step 1 · Barkhausen criterion &amp; 555 timer</h2>
-    <div class="idea">• <b>Barkhausen criterion</b> for sustained oscillation: $|A\beta| = 1$ and $\angle(A\beta) = 0^\circ$ (or $360^\circ$).<br>• <b>Wien bridge oscillator:</b> $f_0 = \dfrac{1}{2\pi RC}$, requires non-inverting gain $A_v = 3$.<br>• <b>555 astable multivibrator:</b> $T_{\text{high}} = 0.693(R_A+R_B)C$, $T_{\text{low}} = 0.693 R_B C$, $f = \dfrac{1.44}{(R_A + 2R_B)C}$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Making clocks and reading voltages</h2>
+    <p>A watch needs a steady oscillation, and a digital meter must turn a voltage into a number.</p>
+    <div class="idea">Both rest on a few short formulas.</div>
   </section>
 
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) How long does a capacitor take to charge to half the supply through $R$?<br>(2) State the gain of a non-inverting amplifier.<br>(3) How many levels has an $8$-bit number?
+      <div class="walk">
+        <div class="ln">(1) $RC\ln2$.</div>
+        <div class="ln">(2) $1 + R_f/R_1$.</div>
+        <div class="ln">(3) $256$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Barkhausen & 555">
+    <h2>Step 3 · The Barkhausen criterion</h2>
+    <div class="idea">An amplifier $A$ with feedback $\beta$ oscillates steadily when $|A\beta| = 1$ and the loop phase is $0^\circ$ or $360^\circ$.</div>
+    <div class="example"><span class="tagline">Worked example: A feedback network passes one third of the output with zero phase at $f_0$</span>
+      <div class="walk">
+        <div class="ln">$\beta = 1/3$.</div>
+        <div class="ln">The amplifier needs $A = 3$ with no inversion.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A network inverts and passes $1/29$ of the signal. What amplifier is needed?
+      <div class="walk">
+        <div class="ln">An inverting amplifier with gain $29$.</div>
+      </div>
+    </div>
+    <div class="remember">$|A\beta| = 1$ and total loop phase $0^\circ$ (mod $360^\circ$).</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Sine oscillators">
+    <h2>Step 4 · Wien bridge, phase shift and LC</h2>
+    <div class="idea">Wien bridge: $f_0 = 1/2\pi RC$, gain $3$. Phase-shift with three RC sections: $f_0 = 1/2\pi\sqrt6RC$, gain $29$. LC: $f_0 = 1/2\pi\sqrt{LC}$.</div>
+    <p>A quartz crystal gives a very sharp resonance, so its frequency is very stable.</p>
+    <div class="example"><span class="tagline">Worked example: A Wien bridge with $R = 1.6$ kΩ and $C = 0.1\ \mu$F</span>
+      <div class="walk">
+        <div class="ln">$RC = 1.6\times10^{-4}$ s.</div>
+        <div class="ln">$f_0 = 1/(2\pi\times1.6\times10^{-4}) = 995$ Hz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does an LC frequency change if $C$ is made four times larger?
+      <div class="walk">
+        <div class="ln">It is halved.</div>
+      </div>
+    </div>
+    <div class="remember">Wien $1/2\pi RC$ (gain 3); phase shift $1/2\pi\sqrt6RC$ (gain 29); LC $1/2\pi\sqrt{LC}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The 555 astable">
+    <h2>Step 5 · The 555 timer as a clock</h2>
+    <div class="idea">The capacitor charges through $R_A + R_B$ and discharges through $R_B$, between $V_{CC}/3$ and $2V_{CC}/3$.</div>
+    <p>$T_H = 0.693(R_A + R_B)C$, $T_L = 0.693R_BC$, and $f = 1.44/(R_A + 2R_B)C$.</p>
+    <div class="example"><span class="tagline">Worked example: $R_A = R_B = 10$ kΩ and $C = 0.1\ \mu$F</span>
+      <div class="walk">
+        <div class="ln">$f = 1.44/(30\times10^3\times10^{-7}) = 480$ Hz.</div>
+        <div class="ln">The duty cycle is $20/30 = 67\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why can this basic circuit not give a duty cycle of $50\%$?
+      <div class="walk">
+        <div class="ln">$T_H \gt T_L$ whenever $R_A \gt 0$.</div>
+      </div>
+    </div>
+    <div class="remember">$f = 1.44/(R_A+2R_B)C$; duty $(R_A+R_B)/(R_A+2R_B)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Monostable">
+    <h2>Step 6 · The monostable pulse</h2>
+    <div class="idea">One trigger gives one pulse of width $T = 1.1RC$.</div>
+    <div class="example"><span class="tagline">Worked example: $R = 100$ kΩ and $C = 10\ \mu$F</span>
+      <div class="walk">
+        <div class="ln">$RC = 1$ s.</div>
+        <div class="ln">$T = 1.1$ s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Where does the factor $1.1$ come from?
+      <p class="hint">The capacitor charges from $0$ to $2V_{CC}/3$.</p>
+      <div class="walk">
+        <div class="ln">$1 - e^{-T/RC} = 2/3$.</div>
+        <div class="ln">$T = RC\ln3 = 1.1RC$.</div>
+      </div>
+    </div>
+    <div class="remember">$1.1RC = RC\ln3$.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="ADC & DAC">
-    <h2>Step 2 · ADC &amp; DAC resolution</h2>
-    <div class="idea">For an $N$-bit converter with full-scale voltage $V_{\text{FS}}$: resolution (step size) $= \dfrac{V_{\text{FS}}}{2^N - 1} \approx \dfrac{V_{\text{FS}}}{2^N}$.</div>
+    <h2>Step 7 · Resolution of converters</h2>
+    <div class="idea">For $N$ bits and full scale $V_{FS}$, the step is $V_{FS}/(2^N - 1) \approx V_{FS}/2^N$.</div>
+    <div class="example"><span class="tagline">Worked example: An $8$-bit converter with $5.1$ V full scale</span>
+      <div class="walk">
+        <div class="ln">There are $255$ steps.</div>
+        <div class="ln">The step is $20$ mV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many bits are needed to resolve $1$ mV in $10$ V?
+      <div class="walk">
+        <div class="ln">We need $2^N \ge 10^4$.</div>
+        <div class="ln">$N = 14$.</div>
+      </div>
+    </div>
+    <div class="remember">$V_{FS}/(2^N-1)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="DAC circuits">
+    <h2>Step 8 · How a DAC works</h2>
+    <div class="idea">A weighted-resistor DAC uses resistors $R, 2R, 4R, \dots$ into a summing amplifier. The R–2R ladder needs only two values.</div>
+    <div class="example"><span class="tagline">Worked example: A $4$-bit DAC with $1$ V step receives $1011$</span>
+      <div class="walk">
+        <div class="ln">$1011$ is $11$ in decimal.</div>
+        <div class="ln">The output is $11$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A $4$-bit weighted DAC has its largest resistor equal to $80$ kΩ. What is the smallest?
+      <div class="walk">
+        <div class="ln">The ratio is $2^3 = 8$, so $10$ kΩ.</div>
+      </div>
+    </div>
+    <div class="remember">It needs only two resistor values, so matching is easy.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="ADC types">
+    <h2>Step 9 · Kinds of ADC</h2>
+    <div class="idea">Flash: $2^N - 1$ comparators, fastest. Successive approximation: $N$ clock steps. Dual slope: slow, accurate, rejects mains noise. Counting type: up to $2^N$ steps.</div>
+    <div class="example"><span class="tagline">Worked example: A $10$-bit successive-approximation ADC with a $1$ MHz clock</span>
+      <div class="walk">
+        <div class="ln">It needs $10$ clock periods.</div>
+        <div class="ln">The conversion takes $10\ \mu$s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many comparators does a $6$-bit flash ADC need?
+      <div class="walk">
+        <div class="ln">$63$.</div>
+      </div>
+    </div>
+    <div class="remember">Flash: $2^N-1$ comparators; SAR: $N$ steps; dual slope: slow, noise-rejecting.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Sampling and modulation">
+    <h2>Step 10 · Sampling and amplitude modulation</h2>
+    <div class="idea">Sample at more than twice the highest frequency, or a high frequency appears as a lower one (aliasing). AM of a carrier $f_c$ by a signal up to $f_m$ occupies $f_c - f_m$ to $f_c + f_m$.</div>
+    <div class="example"><span class="tagline">Worked example: A $7$ kHz tone sampled at $10$ kHz</span>
+      <div class="walk">
+        <div class="ln">It appears at $10 - 7 = 3$ kHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q42</span>
+      A $7$ MHz radio wave is amplitude-modulated by a microphone signal with highest frequency $10$ kHz. The spectrum of the output is zero outside<br>(A) $7.00$ to $7.01$ MHz &nbsp; (B) $6.99$ to $7.01$ MHz &nbsp; (C) $6.99$ to $7.00$ MHz &nbsp; (D) $6.995$ to $7.005$ MHz
+      <div class="walk">
+        <div class="ln">The sidebands lie $10$ kHz on each side.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$f_s \gt 2f_{max}$; AM occupies $f_c \pm f_m$, width $2f_m$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect a frequency, a resolution or a bit count. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A $12$-bit ADC has full scale $4.095$ V. What code, in decimal, represents $1.000$ V?
+      <div class="walk">
+        <div class="ln">The step is $1$ mV.</div>
+        <div class="ln">The code is $1000$.</div>
+      </div>
+    </div>
+    <div class="remember">Divide the input by the step size.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the monostable width for $RC = 2$ ms.
+      <div class="walk">
+        <div class="ln">$2.2$ ms.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) A 555 astable has $R_A = 2$ kΩ and $R_B = 1$ kΩ. Find the duty cycle.
+      <div class="walk">
+        <div class="ln">$3/4 = 75\%$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Derive $T_L = R_BC\ln2$ for the astable.
+      <div class="walk">
+        <div class="ln">The capacitor falls from $2V_{CC}/3$ to $V_{CC}/3$ as $e^{-t/R_BC}$.</div>
+        <div class="ln">$e^{-T_L/R_BC} = 1/2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) How does an oscillator start with no input?<br>(2) Why does a dual-slope ADC reject mains hum?
+      <div class="walk">
+        <div class="ln">(1) Noise is amplified while $|A\beta| \gt 1$, until the gain settles to give $1$.</div>
+        <div class="ln">(2) Integrating over whole mains periods averages the hum to zero.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

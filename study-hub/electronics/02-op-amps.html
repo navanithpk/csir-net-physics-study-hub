@@ -32,9 +32,249 @@
   <p class="meta">Module 6 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>One chip, many jobs</h2>
+    <p>The same small amplifier adds, integrates, filters and compares signals.</p>
+    <div class="idea">Two rules solve nearly every exam circuit.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the impedance of a capacitor at angular frequency $\omega$.<br>(2) State the voltage-divider formula.<br>(3) Find the magnitude of $1/(1+j)$.
+      <div class="walk">
+        <div class="ln">(1) $1/j\omega C$.</div>
+        <div class="ln">(2) $V_{out} = VR_2/(R_1 + R_2)$.</div>
+        <div class="ln">(3) $1/\sqrt2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
   <section class="step" data-title="Ideal op-amp rules">
-    <h2>Step 1 · Golden rules of an ideal op-amp (negative feedback)</h2>
-    <div class="idea">1. <b>Zero input current:</b> $I_+ = I_- = 0$.<br>2. <b>Virtual short:</b> $V_+ = V_-$ (with negative feedback).<br>• <b>Inverting amplifier:</b> $A_v = -\dfrac{R_f}{R_{\text{in}}}$.<br>• <b>Non-inverting amplifier:</b> $A_v = 1 + \dfrac{R_f}{R_1}$.<br>• <b>Integrator:</b> $V_{\text{out}} = -\dfrac{1}{RC}\int V_{\text{in}}\,dt$; <b>Differentiator:</b> $V_{\text{out}} = -RC\dfrac{dV_{\text{in}}}{dt}$.</div>
+    <h2>Step 3 · The two golden rules</h2>
+    <div class="idea">With negative feedback: no current enters either input, and the two inputs sit at the same voltage.</div>
+    <div class="example"><span class="tagline">Worked example: The inverting amplifier</span>
+      <div class="walk">
+        <div class="ln">$V_- = V_+ = 0$, a virtual ground.</div>
+        <div class="ln">$V_{in}/R_{in} = -V_{out}/R_f$.</div>
+        <div class="ln">$A_v = -R_f/R_{in}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Derive the gain of the non-inverting amplifier with feedback resistor $R_f$ and resistor $R_1$ to ground.
+      <div class="walk">
+        <div class="ln">$V_- = V_{in} = V_{out}R_1/(R_1 + R_f)$.</div>
+        <div class="ln">$A_v = 1 + R_f/R_1$.</div>
+      </div>
+    </div>
+    <div class="remember">$I_\pm = 0$, $V_+ = V_-$; gains $-R_f/R_{in}$ and $1 + R_f/R_1$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Follower, adder, subtractor">
+    <h2>Step 4 · Follower, adder and difference amplifier</h2>
+    <div class="idea">A follower has gain $1$, huge input resistance and tiny output resistance. An adder gives $V_{out} = -R_f\sum V_i/R_i$. A difference amplifier gives $\dfrac{R_f}{R}(V_2 - V_1)$.</div>
+    <div class="example"><span class="tagline">Worked example: Add $1$ V through $10$ kΩ and $2$ V through $20$ kΩ, with $R_f = 40$ kΩ</span>
+      <div class="walk">
+        <div class="ln">$V_{out} = -40\left(\dfrac1{10} + \dfrac2{20}\right)$.</div>
+        <div class="ln">$V_{out} = -8$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q24</span>
+      An op-amp voltage follower<br>(A) converts a low-impedance source into a high-impedance source &nbsp; (B) converts a high-impedance source into a low-impedance source<br>(C) has infinitely high closed-loop output impedance &nbsp; (D) has infinitely high closed-loop gain
+      <div class="walk">
+        <div class="ln">It draws no current and drives the load from a low output resistance.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Unity gain buffering: high input impedance, low output impedance.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Feedback from anywhere">
+    <h2>Step 5 · Where the feedback is taken from matters</h2>
+    <div class="idea">The golden rules hold wherever the feedback resistor starts. Write the current balance at the inverting input.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q42</span>
+      The input $V_1 = 1$ V reaches the inverting input through $1$ kΩ. The op-amp output passes through $1$ kΩ to the terminal $V_0$, and $1$ kΩ joins $V_0$ to ground. The feedback resistor of $1$ kΩ joins $V_0$ to the inverting input. The non-inverting input is grounded. The value of $V_0$ is<br>(A) $-0.33$ V &nbsp; (B) $-0.50$ V &nbsp; (C) $-1.00$ V &nbsp; (D) $-0.25$ V
+      <div class="walk">
+        <div class="ln">The inverting input is at $0$ V.</div>
+        <div class="ln">$1/1\text{ k} + V_0/1\text{ k} = 0$.</div>
+        <div class="ln">$V_0 = -1$ V. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Use the voltage at the point the feedback starts; the op-amp output adjusts itself.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Integrator and differentiator">
+    <h2>Step 6 · Integrator and differentiator</h2>
+    <div class="idea">$V_{out} = -\dfrac1{RC}\int V_{in}\,dt$, and $V_{out} = -RC\,\dfrac{dV_{in}}{dt}$.</div>
+    <div class="example"><span class="tagline">Worked example: A square wave into an integrator</span>
+      <div class="walk">
+        <div class="ln">A constant positive input gives a falling straight line.</div>
+        <div class="ln">A constant negative input gives a rising one.</div>
+        <div class="ln">The output is a triangular wave.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An integrator has $R = 10$ kΩ and $C = 1\ \mu$F. A steady $1$ V is applied. Find the output after $20$ ms.
+      <div class="walk">
+        <div class="ln">$RC = 10$ ms.</div>
+        <div class="ln">$V_{out} = -1\times20/10 = -2$ V.</div>
+      </div>
+    </div>
+    <div class="remember">$-\frac1{RC}\int V\,dt$ and $-RC\,dV/dt$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Frequency response">
+    <h2>Step 7 · Complex impedances</h2>
+    <div class="idea">With capacitors, the gain is $-Z_f/Z_{in}$. A resistor in parallel with a capacitor gives $Z_f = \dfrac{R}{1 + j\omega RC}$: a low-pass filter.</div>
+    <div class="example"><span class="tagline">Worked example: A $10$ kΩ resistor with $0.01\ \mu$F in feedback and $1$ kΩ at the input, at $10$ Hz</span>
+      <div class="walk">
+        <div class="ln">$f_c = 1/2\pi RC = 1.6$ kHz.</div>
+        <div class="ln">$10$ Hz is far below $f_c$.</div>
+        <div class="ln">The gain is about $-10$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part B, Q44</span>
+      An inverting amplifier has $1$ kΩ at the input, and $1$ kΩ in parallel with $1\ \mu$F in the feedback path. The input is $5\sin1000t$ volts. The amplitude of the output is<br>(A) $5/2$ &nbsp; (B) $5$ &nbsp; (C) $5\sqrt2/2$ &nbsp; (D) $5\sqrt2$
+      <div class="walk">
+        <div class="ln">$\omega RC = 1000\times10^3\times10^{-6} = 1$.</div>
+        <div class="ln">$|Z_f/R| = 1/\sqrt2$.</div>
+        <div class="ln">The amplitude is $5/\sqrt2$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$-\dfrac{R_f/R_{in}}{1 + j\omega R_fC}$, falling by $1/\sqrt2$ at $\omega = 1/R_fC$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Active filters">
+    <h2>Step 8 · Active filters</h2>
+    <div class="idea">Low-pass and high-pass stages in <b>series</b> give a band-pass if $f_{HP} \lt f_{LP}$. In <b>parallel</b> they give a band-reject if $f_{HP} \gt f_{LP}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q65</span>
+      The conditions on the cut-off frequencies for a band-pass (series) and a band-reject (parallel) filter are, respectively,<br>(A) $\omega_{HP} \lt \omega_{LP}$ and $\omega_{HP} \lt \omega_{LP}$ &nbsp; (B) $\omega_{HP} \lt \omega_{LP}$ and $\omega_{HP} \gt \omega_{LP}$<br>(C) $\omega_{HP} \gt \omega_{LP}$ and $\omega_{HP} \lt \omega_{LP}$ &nbsp; (D) $\omega_{HP} \gt \omega_{LP}$ and $\omega_{HP} \gt \omega_{LP}$
+      <div class="walk">
+        <div class="ln">A band-pass needs a window passed by both.</div>
+        <div class="ln">A band-reject needs a gap passed by neither.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn (CSIR December 2014, Part C, Q60, in short)</span>
+      A high-pass with $f_{HP}$ and a low-pass with $f_{LP} \gt f_{HP}$ are connected in parallel, and their outputs are added. What happens?
+      <div class="walk">
+        <div class="ln">Every frequency passes at least one branch.</div>
+        <div class="ln">The signal is passed without filtering.</div>
+      </div>
+    </div>
+    <div class="remember">Series with $f_{HP} \lt f_{LP}$ passes a band; parallel with $f_{HP} \gt f_{LP}$ rejects one.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Integrator in the loop">
+    <h2>Step 9 · An integrator in the feedback path</h2>
+    <div class="idea">An integrator that feeds back the output removes slow signals, so the whole circuit is a high-pass.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q65</span>
+      An op-amp has $10$ kΩ from output to inverting input and $1$ kΩ from that input to ground. The signal reaches the non-inverting input through $1$ kΩ. A second op-amp integrates the output with $10$ kΩ and $1\ \mu$F, and its output returns to the non-inverting input through $10$ kΩ. The circuit is a<br>(A) high pass, $16$ Hz &nbsp; (B) high pass, $100$ Hz &nbsp; (C) low pass, $16$ Hz &nbsp; (D) low pass, $100$ Hz
+      <p class="hint">Write $V_+$ by superposition, with $V_i = -V_0/j\omega\tau$ and $\tau = 10$ ms.</p>
+      <div class="walk">
+        <div class="ln">$V_+ = (10V_{in} + V_i)/11$ and $V_0 = 11V_+$.</div>
+        <div class="ln">$V_0\left(1 + \dfrac1{j\omega\tau}\right) = 10V_{in}$.</div>
+        <div class="ln">High pass with $f_c = 1/2\pi\tau = 16$ Hz. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">It cancels the low frequencies, giving a high-pass with $f_c = 1/2\pi\tau$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Comparators and Schmitt trigger">
+    <h2>Step 10 · Without negative feedback</h2>
+    <div class="idea">Open loop, the output saturates at $\pm V_{sat}$: a comparator. With positive feedback it is a Schmitt trigger with thresholds $\pm\beta V_{sat}$.</div>
+    <div class="example"><span class="tagline">Worked example: $R_1 = 1$ kΩ to ground and $R_2 = 9$ kΩ from output to the non-inverting input, $V_{sat} = 12$ V</span>
+      <div class="walk">
+        <div class="ln">$\beta = 1/10$.</div>
+        <div class="ln">The thresholds are $\pm1.2$ V.</div>
+        <div class="ln">The hysteresis width is $2.4$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does hysteresis help with a noisy input?
+      <div class="walk">
+        <div class="ln">Noise smaller than the width cannot make the output switch back and forth.</div>
+      </div>
+    </div>
+    <div class="remember">$\pm\beta V_{sat}$ with $\beta = R_1/(R_1 + R_2)$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Real op-amps">
+    <h2>Step 11 · Real op-amps</h2>
+    <div class="idea">Gain times bandwidth is constant. The slew rate limits the output speed, so $f_{max} = SR/2\pi V_p$. CMRR measures rejection of a common signal.</div>
+    <div class="example"><span class="tagline">Worked example: A gain-bandwidth product of $1$ MHz with a closed-loop gain of $100$</span>
+      <div class="walk">
+        <div class="ln">The bandwidth is $10$ kHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the largest frequency for a $5$ V amplitude sine wave with slew rate $0.5$ V/µs.
+      <div class="walk">
+        <div class="ln">$f = 0.5\times10^6/(2\pi\times5) = 16$ kHz.</div>
+      </div>
+    </div>
+    <div class="remember">Gain × bandwidth is constant and $f_{max} = SR/2\pi V_p$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How to attack any op-amp circuit</h2>
+    <div class="idea">Label the node voltages, use $V_+ = V_-$, then write one current equation at each input.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      In a difference amplifier all four resistors are equal, $V_1 = 2$ V on the inverting side and $V_2 = 5$ V on the other. Find the output.
+      <div class="walk">
+        <div class="ln">$V_{out} = V_2 - V_1 = 3$ V.</div>
+      </div>
+    </div>
+    <div class="remember">Set $V_- = V_+$ and apply current balance at the inputs.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the gain for $R_f = 100$ kΩ and $R_{in} = 5$ kΩ in the inverting circuit.
+      <div class="walk">
+        <div class="ln">$-20$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the cut-off of a low-pass with $R_f = 100$ kΩ and $C = 1.59$ nF.
+      <div class="walk">
+        <div class="ln">$f_c = 1/2\pi RC = 1.0$ kHz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the gain of an inverting amplifier with finite open-loop gain $A$.
+      <div class="walk">
+        <div class="ln">$V_- = -V_{out}/A$.</div>
+        <div class="ln">$\dfrac{V_{out}}{V_{in}} = -\dfrac{R_f/R}{1 + (1 + R_f/R)/A}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why are the two inputs at the same voltage?<br>(2) Why is a practical integrator given a resistor across the capacitor?
+      <div class="walk">
+        <div class="ln">(1) The huge gain and negative feedback drive the difference towards zero.</div>
+        <div class="ln">(2) It limits the gain at DC, so small offsets do not saturate the output.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">
