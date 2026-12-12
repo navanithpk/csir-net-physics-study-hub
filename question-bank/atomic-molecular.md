@@ -16,6 +16,7 @@
 | Dec 2013 | C | 69 | 02 | Paschen–Back splitting of aluminium | 🟢 | C | ✔ | 79L | 02 step 6 |
 | Dec 2014 | C | 70 | 04 | Number of anharmonic vibrational levels | 🟢 | A | ✔ | 123L | 04 step 8 |
 | Dec 2014 | C | 72 | 01 | Hyperfine splitting of hydrogen | 🟢 | C | ✔ | 123L | 01 step 7 |
+| June 2014 | C | 50 | 03 | Change in ground-state J from Cr (printed 3d⁶) to Cr²⁺ (3d⁴); the printed configuration of Cr is wrong | 🟡 | C | ✅ | 92L | 03 step 9 |
 | June 2019 | C | 69 | 06 | Coupling angular momenta on neutralisation | 🔴 | option 4 | ✅ | paper p. 22 | mock: June 2019 |
 | June 2019 | C | 70 | 07 | Temperature for s-wave scattering | 🔴 | option 3 | ✅ | paper p. 22 | mock: June 2019 |
 | June 2019 | C | 71 | 05 | Rotational Raman separation | 🟢 | option 2 | ✅ | paper p. 22 | mock: June 2019 |

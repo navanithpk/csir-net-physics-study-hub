@@ -56,7 +56,7 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | Dec 2013 | B | 23 | 04 | Given ∫dx/(y² + x²), find ∫dx/(y² + x²)² | 🟡 | B (π/4y³) | ✅ | 73L | 04 step 17 |
 | Dec 2013 | B | 24 | 11 | Loaded die thrown twice: P(sum even) | 🟢 | B (225/441) | ✅ | 73L | |
 | Dec 2013 | B | 25 | 08 | Which can't be the real part of an analytic function | 🟢 | A (x²y) | ✅ | 73L | 08 step 14 |
-| Dec 2013 | C | 46 | 10 | Tensor product AᵢBⱼ under rotation | 🔴 | — | 🔎 | 76L | |
+| Dec 2013 | C | 46 | 10 | Tensor product AᵢBⱼ under rotation | 🔴 | C | ✅ | 76L | 10 step 3 |
 | Dec 2013 | C | 47 | 07 | Fourier transform of δ′(x) | 🟢 | D (ik) | ✅ | 76L | 07 step 15 |
 | Dec 2013 | C | 48 | 03 | ∮A·dl around a rectangle (Stokes) | 🟡 | D (0) | ✅ | 76L | 03 step 15 |
 | Dec 2013 | C | 49 | 01–02 | n×n matrix Aᵢⱼ = ij: degeneracy | 🟡 | — | 🔎 | 76L–R | |
@@ -75,9 +75,10 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | Dec 2014 | B | 26 | 08 | Principal value integral | 🟡 | — | 🔎 | 116R | |
 | Dec 2014 | B | 27 | 11 | Two Poisson variables, r = m − n | 🟡 | C | ✔ | 116R | 11 step 8 |
 | Dec 2014 | B | 28 | 08 | Laurent series of eᶻ + e^{1/z} | 🟡 | — | 🔎 | 116R | |
-| Dec 2014 | C | 49 | 10 | Which set of matrices forms a group | 🟡 | — | 🔎 | 119R | |
+| Dec 2014 | C | 49 | 10 | Which set of matrices forms a group | 🟡 | D | ✅ | 119R | 10 step 7 |
 | Dec 2014 | C | 53 | 08 | Singularities of −ln(1 − z)/z | 🔴 | B (book) | 🔎 | 120L–R | |
 | Dec 2014 | C | 54 | 06 | Series = J₁: which ODE does it satisfy | 🟡 | C | ✅ | 120R | 06 step 13 |
+| 2011 | C | 51 | 10 | Character table of C3v and decomposition of a representation | 🟡 | B; B | ✅ (part A checked with the book; part B solved) | 9L | 10 step 9 |
 | June 2019 | B | 34 | 01 | Eigenvalues of A = ij | 🟢 | option 3 | ✅ | paper p. 12 | mock: June 2019 |
 | June 2019 | B | 35 | 11 | Probability that a circuit conducts | 🟢 | option 4 | ✅ | paper p. 12 | mock: June 2019 |
 | June 2019 | B | 36 | 05 | First-order linear equation | 🟢 | option 1 | ✅ | paper p. 12 | mock: June 2019 |

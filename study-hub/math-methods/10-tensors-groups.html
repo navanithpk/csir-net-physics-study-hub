@@ -74,6 +74,17 @@
         <div class="ln">$x^\mu x_\mu = c^2 t^2 - x^2 - y^2 - z^2$, the Lorentz-invariant spacetime interval.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q46</span>
+      Let $\mathbf A$ and $\mathbf B$ be two vectors in three-dimensional Euclidean space. Under rotations, how does the tensor product $T_{ij} = A_iB_j$ reduce?<br>(A) Into three 3-dimensional representations. &nbsp; (B) It is an irreducible 9-dimensional representation. &nbsp; (C) Into irreducible representations of dimensions 1, 3 and 5. &nbsp; (D) Into irreducible representations of dimensions 1 and 8.
+      <p class="hint">Split $T_{ij}$ into its trace, its antisymmetric part, and what is left over. A rotation never mixes these three pieces.</p>
+      <div class="walk">
+        <div class="ln">$T_{ij}$ has $3\times3 = 9$ components.</div>
+        <div class="ln">The trace $T_{ii} = \mathbf A\cdot\mathbf B$ is a scalar. It is $1$ number.</div>
+        <div class="ln">The antisymmetric part $\tfrac12(T_{ij}-T_{ji})$ carries $\tfrac12(\mathbf A\times\mathbf B)$. It is $3$ numbers.</div>
+        <div class="ln">The symmetric traceless part $\tfrac12(T_{ij}+T_{ji}) - \tfrac13\delta_{ij}T_{kk}$ has $6 - 1 = 5$ numbers.</div>
+        <div class="ln">Check the count: $1+3+5 = 9$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
   </section>
 
   <!-- STEP 4 -->
@@ -189,6 +200,17 @@
         <div class="ln">So $D$ is in $SL(2,\mathbb R)$ only. It stretches one axis and squeezes the other.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q49</span>
+      Let $\alpha$ and $\beta$ be complex numbers. Which of the following sets of matrices forms a group under matrix multiplication?<br>(A) $\begin{pmatrix} \alpha &amp; \beta \\ 0 &amp; 0 \end{pmatrix}$ &nbsp; (B) $\begin{pmatrix} 1 &amp; \alpha \\ \beta &amp; 1 \end{pmatrix}$ with $\alpha\beta \ne 1$ &nbsp; (C) $\begin{pmatrix} \alpha &amp; \alpha^* \\ \beta &amp; \beta^* \end{pmatrix}$ with $\alpha\beta^*$ real &nbsp; (D) $\begin{pmatrix} \alpha &amp; \beta \\ -\beta^* &amp; \alpha^* \end{pmatrix}$ with $|\alpha|^2+|\beta|^2 = 1$
+      <p class="hint">Look for the form you met in the lesson on $SU(2)$. Then find one axiom that each of the other sets breaks.</p>
+      <div class="walk">
+        <div class="ln">(A) Every such matrix has determinant $0$. The identity is not in the set, so there is no usual inverse.</div>
+        <div class="ln">(A) A different identity would need $Me = M$ for every $M$ with one fixed $e$, and no fixed $e$ does that.</div>
+        <div class="ln">(B) The product of two members has diagonal entry $1 + \alpha_1\beta_2$, which is not $1$. Closure fails.</div>
+        <div class="ln">(C) With $\alpha = \beta = 1$ the two columns are equal, so there is no inverse, although $\alpha\beta^* = 1$ is real.</div>
+        <div class="ln">(D) This is $SU(2)$, with $\beta$ standing for $-b^*$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
     <div class="remember">Identify a matrix group by size, real or complex, $M^\dagger M = I$, and $\det$.</div>
   </section>
 
@@ -209,8 +231,34 @@
   </section>
 
   <!-- STEP 9 -->
+  <section class="step" data-title="Character tables">
+    <h2>Step 9 · Character tables of finite groups</h2>
+    <div class="idea">A <b>representation</b> replaces each group element by a matrix, so that products are preserved.<br>The <b>character</b> $\chi$ of an element is the trace of its matrix.<br>Elements of the same class have the same character.<br>The identity has $\chi$ equal to the <b>dimension</b> of the representation.</div>
+    <p>An <b>irreducible</b> representation cannot be split into smaller blocks.</p>
+    <p>The characters of irreducible representations are orthogonal. With $N_c$ elements in class $c$ and $|G|$ elements in all, the number of times irreducible representation $i$ occurs in a representation with character $\chi$ is $$n_i = \frac{1}{|G|}\sum_c N_c\,\chi_i(c)^*\,\chi(c).$$</p>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q51</span>
+      The group $C_{3v}$ of symmetries of an equilateral triangle has classes of $1$, $3$ and $2$ elements, labelled $1C_1$, $3C_2$ and $2C_3$. Its three irreducible representations have characters, listed in that order of classes, $\Gamma^{(0)} = (1,1,1)$, $\Gamma^{(1)} = (1,a,1)$ and $\Gamma^{(2)} = (b,c,d)$.<br>(i) The values of $a, b, c, d$ are: (A) $2,1,-1,0$ &nbsp; (B) $-1,2,0,-1$ &nbsp; (C) $-1,1,0,-1$ &nbsp; (D) $-1,1,1,-1$<br>(ii) A representation with character $(4,0,1)$ decomposes as: (A) $2\Gamma^{(0)}+2\Gamma^{(1)}$ &nbsp; (B) $\Gamma^{(0)}+\Gamma^{(1)}+\Gamma^{(2)}$ &nbsp; (C) $\Gamma^{(0)}+3\Gamma^{(1)}$ &nbsp; (D) $2\Gamma^{(2)}$
+      <p class="hint">The squares of the dimensions add up to the order of the group. Each row must be orthogonal to the row of ones, with each class weighted by its size.</p>
+      <div class="walk">
+        <div class="ln">The order is $1+3+2 = 6$.</div>
+        <div class="ln">Dimensions: $1^2 + 1^2 + b^2 = 6$, so $b = 2$.</div>
+        <div class="ln">$\Gamma^{(1)}$ against the ones: $1 + 3a + 2 = 0$, so $a = -1$.</div>
+        <div class="ln">$\Gamma^{(2)}$ against the ones: $2 + 3c + 2d = 0$.</div>
+        <div class="ln">$\Gamma^{(2)}$ against $\Gamma^{(1)}$: $2 - 3c + 2d = 0$.</div>
+        <div class="ln">Subtract: $6c = 0$, so $c = 0$. Then $2d = -2$, so $d = -1$. Part (i): <b>(B)</b>.</div>
+        <div class="ln">$n_0 = \tfrac16[1\cdot4 + 3\cdot0 + 2\cdot1] = 1$.</div>
+        <div class="ln">$n_1 = \tfrac16[1\cdot4 + 3\cdot(-1)\cdot0 + 2\cdot1] = 1$.</div>
+        <div class="ln">$n_2 = \tfrac16[1\cdot2\cdot4 + 3\cdot0 + 2\cdot(-1)\cdot1] = 1$.</div>
+        <div class="ln">Check the dimension: $1+1+2 = 4$. Part (ii): <b>(B)</b>.</div>
+      </div>
+    </div>
+    <p>The paper calls the three-element class $C_2$. In $C_{3v}$ these three elements are mirror reflections.</p>
+    <div class="remember">$n_i = \frac{1}{|G|}\sum_c N_c\,\chi_i^*\chi$, and the squares of the irreducible dimensions add to $|G|$.</div>
+  </section>
+
+  <!-- STEP 10 -->
   <section class="step" data-title="Mixed practice">
-    <h2>Step 9 · Mixed practice</h2>
+    <h2>Step 10 · Mixed practice</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
       (1) Simplify $\delta_{ij}\delta_{jk}\delta_{ki}$ in 3D. <br>(2) For $p^\mu = (E/c, \mathbf{p})$ with $g_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$, what is $p^\mu p_\mu$?
       <div class="walk">
@@ -227,9 +275,9 @@
     </div>
   </section>
 
-  <!-- STEP 10 -->
+  <!-- STEP 11 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 10 · Explain it back</h2>
+    <h2>Step 11 · Explain it back</h2>
     <ol>
       <li>What is the difference between a contravariant and a covariant vector, and how do you form an invariant scalar from them?</li>
       <li>What two conditions define a matrix in $SU(2)$?</li>
