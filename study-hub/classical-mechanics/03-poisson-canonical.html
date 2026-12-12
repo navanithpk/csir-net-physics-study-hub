@@ -226,8 +226,31 @@
   </section>
 
   <!-- STEP 10 -->
+  <section class="step" data-title="Hamilton-Jacobi theory">
+    <h2>Step 10 · The Hamilton–Jacobi equation</h2>
+    <div class="idea">Choose a generating function $S(q, P, t)$ that makes the new Hamiltonian zero: $H\left(q, \dfrac{\partial S}{\partial q}, t\right) + \dfrac{\partial S}{\partial t} = 0$.</div>
+    <p>If $H$ has no explicit time dependence, $S = W(q) - Et$.</p>
+    <div class="example"><span class="tagline">Worked example: The free particle</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{2m}(dW/dq)^2 = E$ gives $W = \sqrt{2mE}\,q$.</div>
+        <div class="ln">The new coordinate $\beta = \partial S/\partial E = \sqrt{m/2E}\,q - t$ is constant.</div>
+        <div class="ln">So $q = \sqrt{2E/m}\,(t + \beta)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write $dW/dz$ for a particle of mass $m$ moving vertically under gravity $g$.
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{2m}(dW/dz)^2 + mgz = E$.</div>
+        <div class="ln">$dW/dz = \sqrt{2m(E - mgz)}$.</div>
+      </div>
+    </div>
+    <p>For periodic motion the action variable is $J = \oint p\,dq$, and the frequency is $\nu = \partial H/\partial J$. For the oscillator $J = 2\pi E/\omega$.</p>
+    <div class="remember">$H(q, \partial S/\partial q, t) + \partial S/\partial t = 0$.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Exam lens: real CSIR questions">
-    <h2>Step 10 · Exam lens: real CSIR questions</h2>
+    <h2>Step 11 · Exam lens: real CSIR questions</h2>
     <div class="try"><span class="tagline">✍️ 2012, Part C, Q50</span>
       The Poisson bracket $\{|\vec r|, |\vec p|\}$ equals: (A) $|\vec r||\vec p|$, (B) $\bar r\cdot\bar p$, (C) $3$, (D) $1$.
       <div class="walk">
@@ -273,9 +296,9 @@
     <div class="remember">For a generating-function question, identify the type from its variables ($F_1$ uses $q$ and $Q$; $F_2$ uses $q$ and $P$), then apply its two derivative rules.</div>
   </section>
 
-  <!-- STEP 11 -->
+  <!-- STEP 12 -->
   <section class="step" data-title="Practice set">
-    <h2>Step 11 · Practice set (choose your level)</h2>
+    <h2>Step 12 · Practice set (choose your level)</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
       (1) Evaluate the Poisson bracket $\{p, q^2\}$. <br>(2) Determine whether the transformation $Q = q + p$, $P = p$ is canonical.
       <div class="walk">
@@ -300,9 +323,9 @@
     </div>
   </section>
 
-  <!-- STEP 12 -->
+  <!-- STEP 13 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 12 · Explain it back</h2>
+    <h2>Step 13 · Explain it back</h2>
     <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
       <li>What does $\{f, H\}$ tell you about $f$?</li>

@@ -32,14 +32,58 @@
   <p class="meta">Module 6 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Diodes & Zener">
     <h2>Step 1 · $p$-$n$ junction &amp; Zener voltage regulator</h2>
     <div class="idea">• <b>Diode equation:</b> $I = I_0(e^{eV/\eta k_B T} - 1)$. Silicon turn-on $\approx 0.7\text{ V}$.<br>• <b>Zener regulator:</b> in reverse breakdown, $V_{\text{out}} = V_Z$ (constant) as long as $I_Z &gt; 0$. Series resistor current $I_S = \dfrac{V_{\text{in}} - V_Z}{R_S} = I_Z + I_L$.</div>
   </section>
 
+  <!-- STEP 2 -->
   <section class="step" data-title="BJTs">
     <h2>Step 2 · Bipolar Junction Transistors (BJTs)</h2>
     <div class="idea">• $I_E = I_B + I_C$, $I_C = \beta I_B = \alpha I_E$, where $\beta = \dfrac{\alpha}{1-\alpha}$.<br>• <b>Active region:</b> $V_{BE} \approx 0.7\text{ V}$, $V_{CE} &gt; 0.2\text{ V}$.<br>• <b>CE amplifier:</b> $180^\circ$ phase inversion, high voltage &amp; current gain.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Field effect transistors">
+    <h2>Step 3 · Field-effect transistors</h2>
+    <div class="idea">In a FET a gate voltage controls the channel current, and almost no gate current flows.</div>
+    <p>JFET in saturation: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$. MOSFET: $I_D = \tfrac k2(V_{GS} - V_T)^2$.</p>
+    <div class="example"><span class="tagline">Worked example: Transconductance of a JFET</span>
+      <div class="walk">
+        <div class="ln">$g_m = \dfrac{dI_D}{dV_{GS}}$.</div>
+        <div class="ln">$g_m = \dfrac{2I_{DSS}}{|V_P|}\left(1 - \dfrac{V_{GS}}{V_P}\right)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $I_{DSS} = 12$ mA and $V_P = -4$ V, find $I_D$ and $g_m$ at $V_{GS} = -2$ V.
+      <div class="walk">
+        <div class="ln">$I_D = 12\times(0.5)^2 = 3$ mA.</div>
+        <div class="ln">$g_m = \dfrac{24}{4}\times0.5 = 3$ mS.</div>
+      </div>
+    </div>
+    <div class="remember">$I_D = I_{DSS}(1 - V_{GS}/V_P)^2$; the gate draws almost no current.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Opto-electronic devices">
+    <h2>Step 4 · Solar cells, LEDs and photodiodes</h2>
+    <div class="idea">An LED emits near $\lambda = hc/E_g$. A photodiode turns photons into current. A solar cell obeys $I = I_s(e^{qV/kT} - 1) - I_L$.</div>
+    <p>Its open-circuit voltage is $V_{oc} = \dfrac{kT}{q}\ln\left(\dfrac{I_L}{I_s} + 1\right)$, and the fill factor is $P_{max}/V_{oc}I_{sc}$.</p>
+    <p>A heterojunction joins different band gaps and confines carriers. At high frequencies, junction capacitance limits every device.</p>
+    <div class="example"><span class="tagline">Worked example: Open-circuit voltage for $I_L/I_s = 10^9$ with $kT/q = 25.9$ mV</span>
+      <div class="walk">
+        <div class="ln">$\ln10^9 = 20.7$.</div>
+        <div class="ln">$V_{oc} = 25.9\times20.7 = 537$ mV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the emission wavelength of a GaAs LED with $E_g = 1.42$ eV. (Take $hc = 1240$ eV nm.)
+      <div class="walk">
+        <div class="ln">$\lambda = 1240/1.42 = 873$ nm, in the infrared.</div>
+      </div>
+    </div>
+    <div class="remember">$\lambda = hc/E_g$; $V_{oc} = (kT/q)\ln(I_L/I_s + 1)$.</div>
   </section>
 
   <section id="finished" style="display:none">

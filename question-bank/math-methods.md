@@ -36,14 +36,14 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | 2012 | B | 26 | 05 | sin x y″ + cos x y′ = δ(x − π/2): jump in y′ | 🟡 | D (jump of 1) | ✅ | 24L–R | 05 step 14 |
 | 2012 | B | 27 | 11 | Ball from one of two boxes: P(white) | 🟢 | B (41/70) | ✅ | 24R | |
 | 2012 | C | 46 | 02 | Eigenvalues of an antisymmetric matrix from a unit vector | 🟡 | A (0, ±i) | ✅ (read) | 26R | |
-| 2012 | C | 47 | 04 | Which limit exists (harmonic sum − ln N) | 🟡 | B | ✅ | 26R | 04 step 16 |
+| 2012 | C | 47 | 04 | Which limit exists (harmonic sum − ln N) | 🟡 | B | ✅ | 26R | 04 step 17 |
 | 2012 | C | 48 | 11 | Bag with n balls numbered n: mean | 🟡 | A ((2N+1)/3) | ✅ | 26R | |
 | 2012 | C | 49 | 08 | ∫ cos(rt/2R)/(t² − R²) dt (principal value) | 🟡 | A (book) | ✅ (read) | 27L | |
 | Dec 2012 | B | 21 | 02 | Eigenvalues e^{iπ/5}, e^{iπ/6}: smallest n with Aⁿ = I | 🟡 | C (60) | ✅ | 39R | 02 step 15 |
 | Dec 2012 | B | 22 | 06 | Graph: identify the Bessel function J₀ | 🟢 | A | ✅ | 39R | 06 step 13 |
 | Dec 2012 | B | 23 | 11 | Toss five times: P(3 wins, 2 losses) | 🟢 | D (5/16) | ✅ | 39R | |
 | Dec 2012 | B | 24 | 03 | Unit normal to an ellipsoid | 🟡 | A (misprinted normalisation) | ✅ | 40L | 03 step 15 |
-| Dec 2012 | C | 46 | 04 | Taylor expansion of ln(cosh x) | 🟡 | B | ✅ | 42R | 04 step 16 |
+| Dec 2012 | C | 46 | 04 | Taylor expansion of ln(cosh x) | 🟡 | B | ✅ | 42R | 04 step 17 |
 | Dec 2012 | C | 47 | 02 | Make U unitary with det 1 | 🟡 | A | ✅ | 42R–43L | 02 step 15 |
 | Dec 2012 | C | 48 | 08 | ∮ z³/(z² − 5z + 6) dz | 🟡 | A (−16πi) | ✅ | 43L | 08 step 14 |
 | June 2013 | C | ~ | 08 | Which f(x, y) is not analytic | 🟡 | — | 🔎 | 60L | |
@@ -53,7 +53,7 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | June 2013 | C | 61 | 07 | Inverse Laplace transform of 1/(s²(s+1)) | 🟡 | C (t − 1 + e^{−t}) | ✅ | 62R | 07 step 15 |
 | Dec 2013 | B | 21 | 02 | Hermitian A, B, C: which relation must be false | 🟡 | — | ✅ (read) | 73L | |
 | Dec 2013 | B | 22 | 03/09 | 4-D Laplacian of 1/(x₁² + … + x₄²) | 🔴 | B (∝ δ⁴) | ✅ | 73L | 09 step 11 |
-| Dec 2013 | B | 23 | 04 | Given ∫dx/(y² + x²), find ∫dx/(y² + x²)² | 🟡 | B (π/4y³) | ✅ | 73L | 04 step 16 |
+| Dec 2013 | B | 23 | 04 | Given ∫dx/(y² + x²), find ∫dx/(y² + x²)² | 🟡 | B (π/4y³) | ✅ | 73L | 04 step 17 |
 | Dec 2013 | B | 24 | 11 | Loaded die thrown twice: P(sum even) | 🟢 | B (225/441) | ✅ | 73L | |
 | Dec 2013 | B | 25 | 08 | Which can't be the real part of an analytic function | 🟢 | A (x²y) | ✅ | 73L | 08 step 14 |
 | Dec 2013 | C | 46 | 10 | Tensor product AᵢBⱼ under rotation | 🔴 | — | 🔎 | 76L | |

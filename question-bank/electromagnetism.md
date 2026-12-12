@@ -31,7 +31,7 @@ Format and status marks as in `math-methods.md`:
 | Dec 2012 | B | 31 | 06 | Interference of two perpendicular coherent fields: total intensity | 🟢 | ⚠️ $\varepsilon_0E_0^2/2$, not among the options | ✔ | 40R | 06 step 11 |
 | June 2014 | C | 70 | 06 | Reflection from a dielectric–metal interface ($n(1 + i\rho)$): phase change | 🔴 | — | 🔎 | 94R | |
 | Dec 2014 | B | 46 | 06 | Plane wave at normal incidence: reflected to incident intensity | 🟢 | A ($4/9$), printed as Part C | ✔ | 119L | 06 step 11 |
-| 2011 | C | — | 07 | Rectangular waveguide $a \times b$: cut-off and modes | 🟡 | A, D (Q52) | ✔ | 13L/13R | 07 step 10 |
+| 2011 | C | — | 07 | Rectangular waveguide $a \times b$: cut-off and modes | 🟡 | A, D (Q52) | ✔ | 13L/13R | 07 step 11 |
 | 2011 | B | 30 | 08 | Uniform $\vec E_0$, $\vec B_0$: gauge with $\phi$ and $\vec A$ | 🟢 | — | 🔎 | 9R | |
 | Dec 2014 | B | 47 | 08 | Scalar and vector potentials $\phi(x, t)$, $\vec A(x, t)$: the fields | 🟡 | D, printed as Part C | ✔ | 119R | 08 step 11 |
 | Dec 2014 | C | — | 08 | Accelerated charge emits intensity $I$: Larmor scaling | 🟢 | A ($16I$), Q48 | ✔ | 119R | 08 step 11 |

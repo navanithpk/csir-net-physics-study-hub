@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Magnetic resonance: ESR, NMR &amp; chemical shift · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="amo-07" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Magnetic resonance: ESR, NMR &amp; chemical shift</h1>
+  <p class="meta">Module 7 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Flipping spins with radio waves</h2>
+    <p>A hospital MRI scanner and a chemist's spectrometer use the same physics.</p>
+    <div class="idea">A magnetic field splits spin states, and radiation at the matching frequency drives transitions between them.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the energy of a magnetic moment in a field.<br>(2) How many $m$ values has a spin $I$?<br>(3) Write the Boltzmann population ratio.<br>(4) Define parts per million.
+      <div class="walk">
+        <div class="ln">(1) $U = -\boldsymbol\mu\cdot\mathbf B$.</div>
+        <div class="ln">(2) $2I + 1$.</div>
+        <div class="ln">(3) $N_2/N_1 = e^{-\Delta E/kT}$.</div>
+        <div class="ln">(4) One part in $10^6$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The resonance condition">
+    <h2>Step 3 · The resonance condition</h2>
+    <div class="idea">The spacing is $\Delta E = g\mu B$, so resonance is at $h\nu = g\mu B$. Use $\mu_B$ for electrons and $\mu_N = \mu_B/1836$ for nuclei.</div>
+    <p>Handy values: $42.6$ MHz per tesla for a proton, and $28.0$ GHz per tesla for a free electron.</p>
+    <div class="example"><span class="tagline">Worked example: The field for ESR at $9.5$ GHz</span>
+      <div class="walk">
+        <div class="ln">$B = 9.5/28.0$ T.</div>
+        <div class="ln">$B = 0.34$ T.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the proton resonance frequency at $9.4$ T.
+      <div class="walk">
+        <div class="ln">$\nu = 42.6\times9.4 = 400$ MHz.</div>
+      </div>
+    </div>
+    <div class="remember">42.6 MHz/T and 28.0 GHz/T, from $h\nu = g\mu B$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Larmor precession">
+    <h2>Step 4 · Larmor precession</h2>
+    <div class="idea">A moment precesses about $\mathbf B$ at $\omega_0 = \gamma B$. A small rotating field at $\omega_0$, at right angles to $\mathbf B$, tips it over. The selection rule is $\Delta m = \pm1$.</div>
+    <div class="example"><span class="tagline">Worked example: Why at right angles?</span>
+      <div class="walk">
+        <div class="ln">The transition needs a matrix element of $S_x$ or $S_y$.</div>
+        <div class="ln">A field along $\mathbf B$ only involves $S_z$, which cannot change $m$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For how long must a resonant field of amplitude $B_1$ be applied to rotate the magnetisation by $90^\circ$?
+      <div class="walk">
+        <div class="ln">The rotation rate is $\gamma B_1$.</div>
+        <div class="ln">$t = \pi/(2\gamma B_1)$.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega_0 = \gamma B$; $\Delta m = \pm1$ driven by a field perpendicular to $B$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Populations">
+    <h2>Step 5 · Why the signal is weak</h2>
+    <div class="idea">The net absorption depends on the population difference, $\dfrac{\Delta N}{N} \approx \dfrac{h\nu}{2kT}$ for spin ½.</div>
+    <div class="example"><span class="tagline">Worked example: Protons at $1$ T and $300$ K</span>
+      <div class="walk">
+        <div class="ln">$h\nu = 6.63\times10^{-34}\times42.6\times10^6 = 2.82\times10^{-26}$ J.</div>
+        <div class="ln">$2kT = 8.28\times10^{-21}$ J.</div>
+        <div class="ln">$\Delta N/N = 3.4\times10^{-6}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why do high-field magnets and low temperatures improve the signal?
+      <div class="walk">
+        <div class="ln">$\Delta N/N \propto B/T$.</div>
+      </div>
+    </div>
+    <div class="remember">About $h\nu/2kT$, only a few parts per million for protons at 1 T and room temperature.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Relaxation">
+    <h2>Step 6 · Relaxation times</h2>
+    <div class="idea">$T_1$ returns the magnetisation along $\mathbf B$ by giving energy to the lattice. $T_2$ destroys the transverse part by dephasing. The linewidth is about $\Delta\nu = 1/\pi T_2$.</div>
+    <div class="example"><span class="tagline">Worked example: A line with $T_2 = 0.5$ s</span>
+      <div class="walk">
+        <div class="ln">$\Delta\nu = 1/(3.14\times0.5)$.</div>
+        <div class="ln">$\Delta\nu = 0.64$ Hz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A line has full width $10$ Hz. Estimate $T_2$.
+      <div class="walk">
+        <div class="ln">$T_2 = 1/(\pi\times10) = 32$ ms.</div>
+      </div>
+    </div>
+    <div class="remember">$T_1$: spin–lattice, longitudinal; $T_2$: spin–spin, transverse; linewidth $1/\pi T_2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Chemical shift">
+    <h2>Step 7 · The chemical shift</h2>
+    <div class="idea">Electrons shield a nucleus: $B_{loc} = B(1 - \sigma)$. The shift is $\delta = \dfrac{\nu - \nu_{ref}}{\nu_{spec}}\times10^6$ ppm, usually measured from TMS.</div>
+    <p>$\delta$ does not depend on the spectrometer field. The splitting in hertz does.</p>
+    <div class="example"><span class="tagline">Worked example: A proton resonates $1440$ Hz above TMS on a $400$ MHz instrument</span>
+      <div class="walk">
+        <div class="ln">$\delta = 1440/400 = 3.6$ ppm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The same proton is measured on a $600$ MHz instrument. Find $\delta$ and the offset in hertz.
+      <div class="walk">
+        <div class="ln">$\delta$ stays $3.6$ ppm.</div>
+        <div class="ln">The offset is $3.6\times600 = 2160$ Hz.</div>
+      </div>
+    </div>
+    <div class="remember">The fractional frequency offset from a reference in ppm; it is independent of the applied field.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Spin-spin splitting">
+    <h2>Step 8 · Spin–spin coupling</h2>
+    <div class="idea">$n$ equivalent neighbouring spin-½ nuclei split a line into $n + 1$ components with binomial intensities. The spacing $J$ does not depend on $B$.</div>
+    <div class="example"><span class="tagline">Worked example: Ethyl group CH₃CH₂</span>
+      <div class="walk">
+        <div class="ln">CH₃ has two neighbours: a triplet $1:2:1$.</div>
+        <div class="ln">CH₂ has three neighbours: a quartet $1:3:3:1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many lines is a proton split by two equivalent spin-1 nuclei?
+      <div class="walk">
+        <div class="ln">The total spin projection runs from $-2$ to $2$.</div>
+        <div class="ln">There are $2nI + 1 = 5$ lines.</div>
+      </div>
+    </div>
+    <div class="remember">$2nI + 1$, which is $n+1$ for spin half.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="ESR">
+    <h2>Step 9 · Electron spin resonance</h2>
+    <div class="idea">ESR needs unpaired electrons. It measures $g = h\nu/\mu_BB$ and the hyperfine splitting from nearby nuclei.</div>
+    <p>Instruments fix the microwave frequency and sweep the field.</p>
+    <div class="example"><span class="tagline">Worked example: Hydrogen atom</span>
+      <div class="walk">
+        <div class="ln">One electron couples to a proton with $I = \tfrac12$.</div>
+        <div class="ln">The spectrum has two lines, about $50$ mT apart.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the number of ESR lines and their intensities for an electron coupled to three equivalent protons.
+      <div class="walk">
+        <div class="ln">$3 + 1 = 4$ lines.</div>
+        <div class="ln">Their intensities are $1:3:3:1$.</div>
+      </div>
+    </div>
+    <div class="remember">The $g$ factor and hyperfine splitting of unpaired electrons, giving $2nI+1$ lines.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · How the exam asks about this</h2>
+    <div class="idea">Expect a frequency-to-field conversion, a ppm calculation or a line count. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A free radical shows ESR at $9.40$ GHz in a field of $0.335$ T. Find $g$. (Take $h = 6.63\times10^{-34}$ J s and $\mu_B = 9.27\times10^{-24}$ J/T.)
+      <div class="walk">
+        <div class="ln">$g = h\nu/\mu_BB$.</div>
+        <div class="ln">$g = \dfrac{6.63\times10^{-34}\times9.40\times10^9}{9.27\times10^{-24}\times0.335} = 2.01$.</div>
+      </div>
+    </div>
+    <div class="remember">$g = h\nu/\mu_BB$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) How many levels has a nucleus with $I = 3/2$ in a magnetic field?
+      <div class="walk">
+        <div class="ln">$4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Two protons differ by $2$ ppm. Find their separation on a $300$ MHz instrument.
+      <div class="walk">
+        <div class="ln">$2\times300 = 600$ Hz.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Estimate the temperature at which free electrons in $3$ T have $h\nu = kT$.
+      <div class="walk">
+        <div class="ln">$\nu = 84$ GHz.</div>
+        <div class="ln">$T = h\nu/k = 4.0$ K.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the chemical shift quoted in ppm?<br>(2) Why does ESR work at much higher frequencies than NMR?
+      <div class="walk">
+        <div class="ln">(1) The shielding scales with $B$, so the ratio is the same on every instrument.</div>
+        <div class="ln">(2) The electron's magnetic moment is far larger than a nuclear one.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 7.07 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['amo-07'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

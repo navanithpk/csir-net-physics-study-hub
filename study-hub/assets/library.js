@@ -71,7 +71,7 @@ window.LIBRARY = {
            { book: "griffithsQM", where: "§3.2.1 Hermitian operators: why observables must be Hermitian (starts near the bottom of p. 96)", pages: [96, 98] },
            { book: "griffithsQM", where: "§3.3 Eigenfunctions of a Hermitian operator: real eigenvalues, orthogonal eigenvectors (starts mid-p. 100)", pages: [100, 103] },
            { book: "shankar", where: "Chapter 1 (Mathematical Introduction): Hermitian and unitary operators", pages: null }],
-      15: [{ book: "taylor", where: "Where eigenvalues show up in physics: §10.4–10.5 principal axes of a spinning body", pages: [387, 391] }],
+      16: [{ book: "taylor", where: "Where eigenvalues show up in physics: §10.4–10.5 principal axes of a spinning body", pages: [387, 391] }],
     },
     "math-02": {
       2:  [{ book: "boas", where: "§3.9 Table (9.1): transpose, conjugate, dagger, and the special-matrix names", pages: [137, 138] }],

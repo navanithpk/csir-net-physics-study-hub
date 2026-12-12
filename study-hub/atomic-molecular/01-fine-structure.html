@@ -32,6 +32,7 @@
   <p class="meta">Module 7 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Fine structure of hydrogen">
     <h2>Step 1 · Fine structure ($\alpha^2 \text{Ry}$ corrections)</h2>
     <div class="idea">Three corrections of order $\alpha^2 E_n$ ($\alpha = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137$) combine into the <b>fine structure</b>:<br>
@@ -43,6 +44,7 @@
     <div class="remember">Fine structure depends only on $n$ and $j$, so $2S_{1/2}$ and $2P_{1/2}$ remain degenerate! The <b>Lamb shift</b> (QED) lifts that degeneracy.</div>
   </section>
 
+  <!-- STEP 2 -->
   <section class="step" data-title="Hyperfine splitting">
     <h2>Step 2 · Hyperfine splitting ($\mathbf{I}\cdot\mathbf{S}$)</h2>
     <div class="idea">Interaction between electron spin $\mathbf{S}$ and nuclear spin $\mathbf{I}$ gives $\mathbf{F} = \mathbf{I} + \mathbf{S}$ and splits $1S_{1/2}$ into $F = 1$ (triplet) and $F = 0$ (singlet). In hydrogen, the $F=1 \to F=0$ transition produces the famous <b>21 cm</b> ($1420\text{ MHz}$) radio line.</div>
@@ -52,6 +54,47 @@
         <div class="ln">Possible $j$ values for $n=3$: $j = 1/2, 3/2, 5/2$ — so <b>3</b> distinct fine-structure levels.</div>
       </div>
     </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Isotope shift">
+    <h2>Step 3 · The isotope shift</h2>
+    <div class="idea">Isotopes differ in nuclear mass and size. The mass changes the reduced mass, important in light atoms. The size changes the energy of s electrons, important in heavy atoms.</div>
+    <div class="example"><span class="tagline">Worked example: The H-α line of deuterium compared with hydrogen, $\lambda = 656.3$ nm</span>
+      <div class="walk">
+        <div class="ln">$\Delta\mu/\mu \approx m_e/2M_p = 1/3672$.</div>
+        <div class="ln">$\Delta\lambda = 656.3/3672 = 0.179$ nm.</div>
+        <div class="ln">Deuterium is shifted to the shorter wavelength.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does the finite size of the nucleus affect s states most?
+      <div class="walk">
+        <div class="ln">Only they have a non-zero density $|\psi(0)|^2$ at the nucleus.</div>
+      </div>
+    </div>
+    <div class="remember">Reduced-mass change in light atoms and nuclear-volume change (mainly s states) in heavy atoms.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Alkali and helium spectra">
+    <h2>Step 4 · Spectra of alkali atoms and helium</h2>
+    <div class="idea">In an alkali atom $E_{n\ell} = -\dfrac{13.6\text{ eV}}{(n - \delta_\ell)^2}$. The quantum defect $\delta_\ell$ is large for penetrating s orbits.</div>
+    <p>Helium splits into singlets (para) and triplets (ortho), which barely combine because $\Delta S = 0$. The $2\,{}^3S_1$ state is metastable, and each triplet lies below the matching singlet.</p>
+    <div class="example"><span class="tagline">Worked example: The 3s level of sodium is at $-5.14$ eV</span>
+      <div class="walk">
+        <div class="ln">$n^* = \sqrt{13.6/5.14} = 1.63$.</div>
+        <div class="ln">$\delta_s = 3 - 1.63 = 1.37$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The 3p level of sodium is at $-3.04$ eV. Find $\delta_p$.
+      <div class="walk">
+        <div class="ln">$n^* = \sqrt{13.6/3.04} = 2.12$.</div>
+        <div class="ln">$\delta_p = 0.88$.</div>
+      </div>
+    </div>
+    <div class="remember">$E = -13.6/(n-\delta_\ell)^2$ eV; singlets and triplets with $\Delta S = 0$.</div>
   </section>
 
   <section id="finished" style="display:none">

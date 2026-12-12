@@ -32,9 +32,30 @@
   <p class="meta">Module 5 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Maxwell speeds & random walks">
     <h2>Step 1 · Maxwell–Boltzmann speeds, random walks &amp; diffusion</h2>
     <div class="idea">• <b>Characteristic speeds:</b> $v_{\text{mp}} = \sqrt{\dfrac{2k_B T}{m}}$, $\bar{v} = \sqrt{\dfrac{8k_B T}{\pi m}}$, $v_{\text{rms}} = \sqrt{\dfrac{3k_B T}{m}}$.<br>• <b>Mean free path:</b> $\lambda = \dfrac{1}{\sqrt{2}\,n\sigma}$.<br>• <b>1-D random walk</b> ($N$ steps of length $a$): $\langle x \rangle = 0$, $\langle x^2 \rangle = N a^2 \implies x_{\text{rms}} = \sqrt{N}a$.<br>• <b>Diffusion:</b> $\langle x^2 \rangle = 2Dt$ (1D), $\langle r^2 \rangle = 6Dt$ (3D); Einstein relation $D = \mu k_B T$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Detailed balance">
+    <h2>Step 2 · The principle of detailed balance</h2>
+    <div class="idea">In equilibrium every process is balanced by its own reverse: $P_iW_{i\to j} = P_jW_{j\to i}$.</div>
+    <div class="example"><span class="tagline">Worked example: The consequence for thermal transition rates</span>
+      <div class="walk">
+        <div class="ln">$P_i \propto e^{-E_i/kT}$.</div>
+        <div class="ln">$\dfrac{W_{i\to j}}{W_{j\to i}} = \dfrac{P_j}{P_i} = e^{-(E_j - E_i)/kT}$.</div>
+        <div class="ln">Einstein used this to relate spontaneous and stimulated emission.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      An upward rate is $2$ s⁻¹ and the level spacing is $kT\ln5$. Find the downward rate.
+      <div class="walk">
+        <div class="ln">$W_{down} = W_{up}\,e^{\Delta E/kT} = 10$ s⁻¹.</div>
+      </div>
+    </div>
+    <div class="remember">In equilibrium $P_iW_{ij} = P_jW_{ji}$, so rate ratios are Boltzmann factors.</div>
   </section>
 
   <section id="finished" style="display:none">

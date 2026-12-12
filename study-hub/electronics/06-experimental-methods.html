@@ -32,9 +32,70 @@
   <p class="meta">Module 6 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Detectors & signal recovery">
     <h2>Step 1 · Radiation detectors, lock-in &amp; Nyquist</h2>
     <div class="idea">• <b>GM counter:</b> operates in the Geiger plateau; cannot measure energy; has dead time $\tau_d$ ($n_{\text{true}} = \dfrac{n_{\text{obs}}}{1 - n_{\text{obs}}\tau_d}$).<br>• <b>Lock-in amplifier:</b> phase-sensitive detection that extracts a tiny AC signal at reference frequency $\omega_0$ buried in $1/f$ noise.<br>• <b>Nyquist sampling theorem:</b> to avoid aliasing, sample at $f_s \ge 2 f_{\max}$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Transducers">
+    <h2>Step 2 · Transducers</h2>
+    <div class="idea">A transducer turns a physical quantity into an electrical signal.</div>
+    <p>Temperature: thermocouple (Seebeck voltage), platinum resistance $R = R_0(1 + \alpha T)$, thermistor $R = R_0e^{B(1/T - 1/T_0)}$.</p>
+    <p>Vacuum: Pirani gauge for roughly $10^{-3}$ mbar upwards, ionisation gauge below that. Magnetic field: Hall probe. Vibration: piezoelectric crystal. Strain: gauge factor $(\Delta R/R)/\varepsilon \approx 2$.</p>
+    <div class="example"><span class="tagline">Worked example: A Pt100 sensor, $R_0 = 100\ \Omega$ and $\alpha = 0.00385$ /°C, reads $119.25\ \Omega$</span>
+      <div class="walk">
+        <div class="ln">$\Delta R = 19.25\ \Omega$.</div>
+        <div class="ln">$T = 19.25/0.385 = 50$ °C.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which gauge would you use at $10^{-7}$ mbar, and why?
+      <div class="walk">
+        <div class="ln">An ionisation gauge: there is too little gas for a Pirani gauge to sense by heat loss.</div>
+      </div>
+    </div>
+    <div class="remember">Thermocouple, RTD or thermistor; Pirani or ionisation gauge; Hall probe.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Matching and noise">
+    <h2>Step 3 · Impedance matching, noise and shielding</h2>
+    <div class="idea">Maximum power passes when the load matches the source. Thermal noise has $v_{rms} = \sqrt{4kTR\,\Delta f}$, and shot noise has $i_{rms} = \sqrt{2qI\,\Delta f}$.</div>
+    <p>Narrow the bandwidth, shield the cables, use a single ground point, and use an instrumentation amplifier to reject common-mode pickup.</p>
+    <div class="example"><span class="tagline">Worked example: Thermal noise of $1$ MΩ over $10$ kHz at $300$ K</span>
+      <div class="walk">
+        <div class="ln">$4kTR\,\Delta f = 4\times1.38\times10^{-23}\times300\times10^6\times10^4 = 1.66\times10^{-10}$.</div>
+        <div class="ln">$v_{rms} = 1.29\times10^{-5}$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does thermal noise fall if the bandwidth is reduced $100$ times?
+      <div class="walk">
+        <div class="ln">$v \propto \sqrt{\Delta f}$, so by $10$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sqrt{4kTR\Delta f}$ volts and $\sqrt{2qI\Delta f}$ amperes.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Box-car and modulation">
+    <h2>Step 4 · The box-car integrator and modulation</h2>
+    <div class="idea">A box-car integrator opens a short gate at a fixed delay after each trigger and averages many repeats.</div>
+    <p>Averaging $N$ repeats improves signal-to-noise by $\sqrt N$. Chopping a signal moves it away from $1/f$ noise, and a lock-in amplifier then recovers it.</p>
+    <div class="example"><span class="tagline">Worked example: $400$ laser pulses are averaged</span>
+      <div class="walk">
+        <div class="ln">The improvement is $\sqrt{400} = 20$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many pulses improve the signal-to-noise ratio $100$ times?
+      <div class="walk">
+        <div class="ln">$N = 10^4$.</div>
+      </div>
+    </div>
+    <div class="remember">Gates and averages a repetitive signal, improving SNR as $\sqrt N$.</div>
   </section>
 
   <section id="finished" style="display:none">

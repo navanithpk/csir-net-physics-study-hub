@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Wave optics: interference, coherence &amp; diffraction · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="em-10" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Wave optics: interference, coherence &amp; diffraction</h1>
+  <p class="meta">Module 3 · Lesson 10 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Light adding to light</h2>
+    <p>Soap films show colours, a CD splits white light, and a telescope cannot separate two very close stars.</p>
+    <div class="idea">All three follow from one rule: add the fields first, and square afterwards.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the phase difference produced by a path difference $\Delta$.<br>(2) State the condition for constructive interference.<br>(3) Write the relation between intensity and field amplitude.<br>(4) Write $1 + \cos\delta$ as a square.
+      <div class="walk">
+        <div class="ln">(1) $\delta = 2\pi\Delta/\lambda$.</div>
+        <div class="ln">(2) $\Delta = m\lambda$, with $m$ a whole number.</div>
+        <div class="ln">(3) $I \propto E_0^2$.</div>
+        <div class="ln">(4) $1 + \cos\delta = 2\cos^2(\delta/2)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Superposition">
+    <h2>Step 3 · Adding two waves</h2>
+    <div class="idea">Two coherent waves give $I = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\delta$.</div>
+    <p>The visibility of the fringes is $\mathcal V = \dfrac{I_{max} - I_{min}}{I_{max} + I_{min}}$.</p>
+    <div class="example"><span class="tagline">Worked example: Unequal beams with $I_1 = 4I_0$ and $I_2 = I_0$</span>
+      <div class="walk">
+        <div class="ln">$I_{max} = (2 + 1)^2I_0 = 9I_0$.</div>
+        <div class="ln">$I_{min} = (2 - 1)^2I_0 = I_0$.</div>
+        <div class="ln">$\mathcal V = 8/10 = 0.8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the visibility when one coherent beam is nine times as intense as the other.
+      <div class="walk">
+        <div class="ln">The amplitudes are in the ratio $3:1$, so $I_{max} : I_{min} = 16 : 4$.</div>
+        <div class="ln">$\mathcal V = 12/20 = 0.6$.</div>
+      </div>
+    </div>
+    <div class="remember">$I = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\delta$; equal beams give $4I_0\cos^2(\delta/2)$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Young's experiment">
+    <h2>Step 4 · Young's double slit</h2>
+    <div class="idea">Slits a distance $d$ apart, screen at distance $D$: the path difference is $d\sin\theta$, and the fringe width is $\beta = \lambda D/d$.</div>
+    <div class="example"><span class="tagline">Worked example: Find the fringe width for $\lambda = 600$ nm, $d = 0.30$ mm and $D = 1.5$ m</span>
+      <div class="walk">
+        <div class="ln">$\beta = \dfrac{600\times10^{-9}\times1.5}{0.30\times10^{-3}}$.</div>
+        <div class="ln">$\beta = 3.0\times10^{-3}$ m, which is $3.0$ mm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A film of thickness $t$ and refractive index $n$ covers one slit. By how many fringes does the pattern shift?
+      <div class="walk">
+        <div class="ln">The extra optical path is $(n - 1)t$.</div>
+        <div class="ln">The shift is $(n-1)t/\lambda$ fringes, towards the covered slit.</div>
+      </div>
+    </div>
+    <div class="remember">$\beta = \lambda D/d$; a film shifts the pattern by $(n-1)t/\lambda$ fringes towards its slit.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Coherence">
+    <h2>Step 5 · Temporal and spatial coherence</h2>
+    <div class="idea">A source of linewidth $\Delta\nu$ keeps a steady phase for $\tau_c \approx 1/\Delta\nu$. The coherence length is $l_c = c\tau_c \approx \lambda^2/\Delta\lambda$.</div>
+    <p>A source of angular size $\alpha$ is coherent across a distance of about $\lambda/\alpha$. This is spatial coherence.</p>
+    <div class="example"><span class="tagline">Worked example: White light with $\lambda = 550$ nm and $\Delta\lambda = 300$ nm</span>
+      <div class="walk">
+        <div class="ln">$l_c = 550^2/300$ nm.</div>
+        <div class="ln">$l_c \approx 1000$ nm, only about two wavelengths.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A sodium lamp has $\lambda = 589$ nm and $\Delta\lambda = 0.01$ nm. Find its coherence length.
+      <div class="walk">
+        <div class="ln">$l_c = 589^2/0.01$ nm $= 3.5\times10^7$ nm.</div>
+        <div class="ln">That is $3.5$ cm.</div>
+      </div>
+    </div>
+    <div class="remember">$l_c = c/\Delta\nu \approx \lambda^2/\Delta\lambda$; fringes vanish when the path difference exceeds it.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Thin films">
+    <h2>Step 6 · Thin films and Newton's rings</h2>
+    <div class="idea">A film gives a path difference $2nt\cos\theta_t$. Reflection from a denser medium adds a phase of $\pi$.</div>
+    <p>For a film in air, reflected light is dark when $2nt\cos\theta_t = m\lambda$.</p>
+    <div class="example"><span class="tagline">Worked example: Newton's rings with a lens of radius $R$</span>
+      <div class="walk">
+        <div class="ln">The air gap at radius $r$ is $t = r^2/2R$.</div>
+        <div class="ln">Dark rings need $2t = m\lambda$.</div>
+        <div class="ln">So $r_m^2 = m\lambda R$, and the centre is dark.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the smallest thickness of a soap film of index $1.33$ that reflects $532$ nm light strongly at normal incidence.
+      <div class="walk">
+        <div class="ln">Bright in reflection needs $2nt = (m + \tfrac12)\lambda$.</div>
+        <div class="ln">$t = \lambda/4n = 532/5.32 = 100$ nm.</div>
+      </div>
+    </div>
+    <div class="remember">$2nt\cos\theta = m\lambda$; $r_m^2 = m\lambda R$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Interferometers">
+    <h2>Step 7 · Michelson and Fabry–Perot</h2>
+    <div class="idea">In a Michelson interferometer, moving a mirror by $x$ passes $N = 2x/\lambda$ fringes. A Fabry–Perot cavity adds many beams and gives very sharp peaks.</div>
+    <p>A cavity of length $L$ and index $n$ has transmission peaks spaced by $\Delta\nu = c/2nL$.</p>
+    <div class="example"><span class="tagline">Worked example: $1000$ fringes pass when a Michelson mirror moves $0.3$ mm</span>
+      <div class="walk">
+        <div class="ln">$\lambda = 2x/N$.</div>
+        <div class="ln">$\lambda = 2\times0.3\times10^{-3}/1000 = 600$ nm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the peak spacing of a Fabry–Perot cavity of length $1$ cm in air.
+      <div class="walk">
+        <div class="ln">$\Delta\nu = 3\times10^8/0.02 = 15$ GHz.</div>
+      </div>
+    </div>
+    <div class="remember">$N = 2x/\lambda$; $\Delta\nu = c/2nL$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Single slit">
+    <h2>Step 8 · Diffraction by a slit and a hole</h2>
+    <div class="idea">A slit of width $a$ gives $I = I_0\left(\dfrac{\sin\beta}{\beta}\right)^2$ with $\beta = \pi a\sin\theta/\lambda$. Minima are at $a\sin\theta = m\lambda$, $m \ne 0$.</div>
+    <p>A circular aperture of diameter $D$ has its first minimum at $\sin\theta = 1.22\lambda/D$.</p>
+    <div class="example"><span class="tagline">Worked example: The width of the central maximum on a screen at distance $L$</span>
+      <div class="walk">
+        <div class="ln">The first minima are at $\sin\theta = \pm\lambda/a$.</div>
+        <div class="ln">The width is $2\lambda L/a$, twice that of the other maxima.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the smallest angle a $10$ cm telescope can resolve at $550$ nm.
+      <div class="walk">
+        <div class="ln">$\theta = 1.22\times550\times10^{-9}/0.10$.</div>
+        <div class="ln">$\theta = 6.7\times10^{-6}$ rad.</div>
+      </div>
+    </div>
+    <div class="remember">$a\sin\theta = m\lambda$; $\sin\theta = 1.22\lambda/D$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Gratings">
+    <h2>Step 9 · The diffraction grating</h2>
+    <div class="idea">Principal maxima obey $d(\sin\theta - \sin\theta_i) = m\lambda$. The resolving power is $\lambda/\Delta\lambda = mN$.</div>
+    <div class="example"><span class="tagline">Worked example: Can a grating of $N$ lines separate the sodium lines at $589.0$ and $589.6$ nm in first order?</span>
+      <div class="walk">
+        <div class="ln">The needed resolving power is $589.3/0.6 \approx 982$.</div>
+        <div class="ln">So it needs about $1000$ illuminated lines.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A grating has $600$ lines per mm. What is the highest order seen for $500$ nm at normal incidence?
+      <div class="walk">
+        <div class="ln">$d = 1/600$ mm $= 1667$ nm.</div>
+        <div class="ln">$m_{max} = \lfloor 1667/500\rfloor = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">$d\sin\theta = m\lambda$ at normal incidence; $R = mN$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Fresnel diffraction">
+    <h2>Step 10 · Fresnel zones and the zone plate</h2>
+    <div class="idea">For a plane wave and a point a distance $b$ ahead, the zone radii are $r_n \approx \sqrt{n\lambda b}$. Adjacent zones cancel.</div>
+    <p>A zone plate that blocks alternate zones focuses light, with principal focal length $f = r_1^2/\lambda$.</p>
+    <div class="example"><span class="tagline">Worked example: Why is there a bright spot behind a small disc?</span>
+      <div class="walk">
+        <div class="ln">All points on the disc's rim are equally far from the axis point.</div>
+        <div class="ln">Their waves arrive in phase, giving the Arago spot.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A zone plate has $r_1 = 0.50$ mm. Find its focal length at $500$ nm.
+      <div class="walk">
+        <div class="ln">$f = (0.5\times10^{-3})^2/500\times10^{-9} = 0.50$ m.</div>
+      </div>
+    </div>
+    <div class="remember">$r_n = \sqrt{n\lambda b}$ and $f = r_1^2/\lambda$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect a fringe shift, a resolving-power estimate, or a grating used at grazing incidence.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q58</span>
+      Laser light of wavelength $\lambda$ falls at grazing incidence on a metal scale with engravings spaced $1$ mm apart. The first-order diffraction spot appears at $5^\circ$. If the wavelength is increased by $200$ nm, the angle of that spot becomes<br>(A) $6.60^\circ$ &nbsp; (B) $5.14^\circ$ &nbsp; (C) $5.018^\circ$ &nbsp; (D) $5.21^\circ$
+      <p class="hint">At grazing incidence the grating equation is $d(1 - \cos\theta) = \lambda$.</p>
+      <div class="walk">
+        <div class="ln">$\lambda = 1\text{ mm}\times(1 - \cos5^\circ) = 3805$ nm.</div>
+        <div class="ln">$\cos\theta' = 1 - 4005/10^6 = 0.995995$.</div>
+        <div class="ln">$\theta' = 5.13^\circ$. The nearest option is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$d(1 - \cos\theta) = m\lambda$, with $\theta$ measured from the surface.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the phase difference for a path difference of $\lambda/3$.
+      <div class="walk">
+        <div class="ln">$\delta = 2\pi/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Three identical equally spaced slits each give intensity $I_0$ alone. Find the intensity of a principal maximum.
+      <div class="walk">
+        <div class="ln">The three amplitudes add: $I = 9I_0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) In a double slit with slit width $a$ and separation $d = 4a$, which interference orders are missing?
+      <div class="walk">
+        <div class="ln">Missing orders satisfy $d\sin\theta = m\lambda$ and $a\sin\theta = p\lambda$ together.</div>
+        <div class="ln">So $m = 4p$: the orders $\pm4, \pm8, \dots$ are missing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why do two separate lamps produce no fringes?<br>(2) Why does a wider grating resolve closer wavelengths?
+      <div class="walk">
+        <div class="ln">(1) Their relative phase changes randomly, so the cross term averages to zero.</div>
+        <div class="ln">(2) More lines make each principal maximum narrower.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 3.10 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['em-10'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

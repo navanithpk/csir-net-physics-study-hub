@@ -32,6 +32,7 @@
   <p class="meta">Module 7 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Rigid rotor">
     <h2>Step 1 · Rotational spectrum (microwave)</h2>
     <div class="idea">Energy levels of a rigid diatomic rotor with moment of inertia $I = \mu r_0^2$:
@@ -40,6 +41,7 @@
     • <b>Transition wavenumbers:</b> $\bar{\nu}(J \to J+1) = 2B(J+1)$ — equally spaced by $2B$.</div>
   </section>
 
+  <!-- STEP 2 -->
   <section class="step" data-title="Vibrational & rovibrational">
     <h2>Step 2 · Vibrational &amp; rovibrational spectra (IR)</h2>
     <div class="idea">• <b>Harmonic oscillator:</b> $G(v) = \bar{\nu}_e (v + \frac{1}{2})$, $\Delta v = \pm 1$ (requires dipole moment to <i>change</i> during vibration).<br>• <b>Anharmonicity:</b> $G(v) = \bar{\nu}_e(v+\frac{1}{2}) - \bar{\nu}_e x_e (v+\frac{1}{2})^2$ (allows overtones $\Delta v = \pm 2, \pm 3$).<br>• <b>Rovibrational P and R branches:</b> $\Delta v = +1, \Delta J = \pm 1$:<br>
@@ -51,6 +53,27 @@
         <div class="ln">Line spacing $= 2B = 20\text{ cm}^{-1} \implies B = 10\text{ cm}^{-1}$.</div>
       </div>
     </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Born-Oppenheimer approximation">
+    <h2>Step 3 · The Born–Oppenheimer approximation</h2>
+    <div class="idea">Nuclei are thousands of times heavier than electrons, so solve for the electrons with the nuclei held still. That energy is the potential in which the nuclei move.</div>
+    <p>$\psi \approx \psi_{el}\,\chi_{vib}\,Y_{rot}$, and $E_{el} : E_{vib} : E_{rot} \approx 1 : \sqrt{m/M} : m/M$.</p>
+    <div class="example"><span class="tagline">Worked example: Estimate the scales for $E_{el} \approx 5$ eV and $m/M = 10^{-4}$</span>
+      <div class="walk">
+        <div class="ln">$E_{vib} \approx 5\times10^{-2}$ eV.</div>
+        <div class="ln">$E_{rot} \approx 5\times10^{-4}$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      H₂ has a vibrational quantum of $0.54$ eV. Estimate it for D₂.
+      <div class="walk">
+        <div class="ln">The force constant is the same, because the electrons are unchanged.</div>
+        <div class="ln">The reduced mass doubles, so the quantum is $0.54/\sqrt2 = 0.38$ eV.</div>
+      </div>
+    </div>
+    <div class="remember">Separate fast electrons from slow nuclei; energies scale as $1 : \sqrt{m/M} : m/M$.</div>
   </section>
 
   <section id="finished" style="display:none">

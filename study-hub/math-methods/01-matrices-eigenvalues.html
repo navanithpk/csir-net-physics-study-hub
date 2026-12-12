@@ -399,8 +399,29 @@
   </section>
 
   <!-- STEP 14 -->
+  <section class="step" data-title="Cayley-Hamilton theorem">
+    <h2>Step 14 · The Cayley–Hamilton theorem</h2>
+    <div class="idea">Every square matrix satisfies its own characteristic equation. For $2\times2$: $A^2 - (\mathrm{tr}A)\,A + (\det A)\,I = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Find $A^{-1}$ for $A = \begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}$</span>
+      <div class="walk">
+        <div class="ln">$\mathrm{tr}A = 4$ and $\det A = 3$, so $A^2 - 4A + 3I = 0$.</div>
+        <div class="ln">Multiply by $A^{-1}$: $A - 4I + 3A^{-1} = 0$.</div>
+        <div class="ln">$A^{-1} = (4I - A)/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $A = \begin{pmatrix}1&amp;1\\0&amp;2\end{pmatrix}$, write $A^3$ in the form $pA + qI$.
+      <div class="walk">
+        <div class="ln">$A^2 = 3A - 2I$.</div>
+        <div class="ln">$A^3 = 3A^2 - 2A = 7A - 6I$.</div>
+      </div>
+    </div>
+    <div class="remember">A matrix satisfies its own characteristic equation, so high powers and the inverse reduce to low powers.</div>
+  </section>
+
+  <!-- STEP 15 -->
   <section class="step" data-title="Real exam question">
-    <h2>Step 14 · A real CSIR question (2011, Part B, Q23)</h2>
+    <h2>Step 15 · A real CSIR question (2011, Part B, Q23)</h2>
     <p>Which one of the following matrices is an element of the group SU(2)?</p>
     $$\text{(A)}\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1\end{pmatrix}\quad
       \text{(B)}\tfrac{1}{\sqrt3}\begin{pmatrix} 1+i &amp; -1 \\ 1 &amp; 1-i\end{pmatrix}\quad
@@ -421,9 +442,9 @@
     <div class="remember">In questions about SU(2) and similar groups, check the determinant first, because it eliminates wrong options most quickly.</div>
   </section>
 
-  <!-- STEP 15 -->
+  <!-- STEP 16 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 15 · Explain it back</h2>
+    <h2>Step 16 · Explain it back</h2>
     <p>Close your notes and answer these on paper, in your own words.</p>
     <ol>
       <li>What is an eigenvector? Answer in one sentence.</li>

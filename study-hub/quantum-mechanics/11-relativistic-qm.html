@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Relativistic quantum mechanics: Klein–Gordon &amp; Dirac · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="qm-11" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Relativistic quantum mechanics: Klein–Gordon &amp; Dirac</h1>
+  <p class="meta">Module 4 · Lesson 11 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Quantum mechanics meets relativity</h2>
+    <p>The Schrödinger equation treats time and space differently, so it cannot be relativistic.</p>
+    <div class="idea">Repairing it predicts electron spin, the factor $g = 2$ and antiparticles.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions, without notes</span>
+      (1) Write the relativistic energy–momentum relation.<br>(2) Write the operators for $E$ and $\mathbf p$.<br>(3) Write the anticommutator of two Pauli matrices.<br>(4) Write the continuity equation.
+      <div class="walk">
+        <div class="ln">(1) $E^2 = p^2c^2 + m^2c^4$.</div>
+        <div class="ln">(2) $i\hbar\,\partial_t$ and $-i\hbar\nabla$.</div>
+        <div class="ln">(3) $\{\sigma_i, \sigma_j\} = 2\delta_{ij}$.</div>
+        <div class="ln">(4) $\partial_t\rho + \nabla\cdot\mathbf J = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Klein-Gordon equation">
+    <h2>Step 3 · The Klein–Gordon equation</h2>
+    <div class="idea">Put the operators into $E^2 = p^2c^2 + m^2c^4$: $\left(\dfrac1{c^2}\partial_t^2 - \nabla^2 + \dfrac{m^2c^2}{\hbar^2}\right)\phi = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Try a plane wave $\phi = e^{i(\mathbf k\cdot\mathbf r - \omega t)}$</span>
+      <div class="walk">
+        <div class="ln">Substituting gives $-\omega^2/c^2 + k^2 + m^2c^2/\hbar^2 = 0$.</div>
+        <div class="ln">$\hbar\omega = \pm\sqrt{\hbar^2k^2c^2 + m^2c^4}$.</div>
+        <div class="ln">Both signs solve the equation.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the static spherically symmetric solution of the Klein–Gordon equation away from the origin.
+      <p class="hint">Use $\nabla^2(u(r)/r) = u''/r$.</p>
+      <div class="walk">
+        <div class="ln">$u'' = (mc/\hbar)^2u$.</div>
+        <div class="ln">$\phi \propto e^{-mcr/\hbar}/r$: the Yukawa potential, with range $\hbar/mc$.</div>
+      </div>
+    </div>
+    <div class="remember">$(\Box_{rel} + m^2c^2/\hbar^2)\phi = 0$, the wave equation for spin-0 particles.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The density problem">
+    <h2>Step 4 · Why Klein–Gordon is not a one-particle theory</h2>
+    <div class="idea">Its conserved density is $\rho \propto \dfrac{i\hbar}{2mc^2}\left(\phi^*\partial_t\phi - \phi\,\partial_t\phi^*\right)$, which can be negative.</div>
+    <div class="example"><span class="tagline">Worked example: Evaluate it for a plane wave of energy $E$</span>
+      <div class="walk">
+        <div class="ln">$\partial_t\phi = -iE\phi/\hbar$.</div>
+        <div class="ln">$\rho = \dfrac{E}{mc^2}|\phi|^2$.</div>
+        <div class="ln">It is negative for the negative-energy solutions.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How is this difficulty resolved?
+      <div class="walk">
+        <div class="ln">$q\rho$ is read as a charge density, which may have either sign.</div>
+        <div class="ln">$\phi$ becomes a quantum field describing particles and antiparticles.</div>
+      </div>
+    </div>
+    <div class="remember">It involves a time derivative and can be negative; it is interpreted as charge density.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Dirac's idea">
+    <h2>Step 5 · The Dirac Hamiltonian</h2>
+    <div class="idea">Ask for an equation first order in time and space: $H = c\,\boldsymbol\alpha\cdot\mathbf p + \beta mc^2$.</div>
+    <p>$H^2 = p^2c^2 + m^2c^4$ requires $\{\alpha_i, \alpha_j\} = 2\delta_{ij}$, $\{\alpha_i, \beta\} = 0$ and $\beta^2 = 1$.</p>
+    <div class="example"><span class="tagline">Worked example: Why the matrices are at least $4\times4$</span>
+      <div class="walk">
+        <div class="ln">Each squares to $1$, so its eigenvalues are $\pm1$.</div>
+        <div class="ln">$\alpha_i = -\beta\alpha_i\beta$, so its trace is zero.</div>
+        <div class="ln">A traceless matrix with eigenvalues $\pm1$ has even dimension.</div>
+        <div class="ln">Only three anticommuting $2\times2$ matrices exist, and four are needed.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In the standard form $\beta = \begin{pmatrix}I&amp;0\\0&amp;-I\end{pmatrix}$ and $\alpha_i = \begin{pmatrix}0&amp;\sigma_i\\\sigma_i&amp;0\end{pmatrix}$, find the energies of a particle at rest.
+      <div class="walk">
+        <div class="ln">$H = \beta mc^2$.</div>
+        <div class="ln">$E = +mc^2$ twice and $-mc^2$ twice.</div>
+      </div>
+    </div>
+    <div class="remember">$\{\alpha_i,\alpha_j\} = 2\delta_{ij}$, $\{\alpha_i,\beta\} = 0$, $\beta^2 = 1$; they are 4 by 4 and traceless.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Free solutions">
+    <h2>Step 6 · Free-particle solutions</h2>
+    <div class="idea">The energies are $E = \pm\sqrt{p^2c^2 + m^2c^4}$, each doubly degenerate for the two spin states. There is a gap of $2mc^2$.</div>
+    <p>The density $\rho = \psi^\dagger\psi$ is never negative, with current $\mathbf J = c\,\psi^\dagger\boldsymbol\alpha\psi$.</p>
+    <div class="example"><span class="tagline">Worked example: The small component for positive energy</span>
+      <div class="walk">
+        <div class="ln">Write $\psi = (\chi, \eta)$. The lower equation is $c\,\boldsymbol\sigma\cdot\mathbf p\,\chi = (E + mc^2)\eta$.</div>
+        <div class="ln">So $\eta = \dfrac{c\,\boldsymbol\sigma\cdot\mathbf p}{E + mc^2}\chi$.</div>
+        <div class="ln">For slow particles $\eta \approx (v/2c)\chi$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the least energy needed to create an electron–positron pair from the vacuum?
+      <div class="walk">
+        <div class="ln">The gap is $2mc^2 = 1.022$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">$E = \pm\sqrt{p^2c^2+m^2c^4}$, each twice, with a gap $2mc^2$; $\rho = \psi^\dagger\psi \ge 0$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Spin">
+    <h2>Step 7 · Spin comes out</h2>
+    <div class="idea">$[H, \mathbf L] \ne 0$ for the free Dirac particle. The conserved total is $\mathbf J = \mathbf L + \dfrac\hbar2\boldsymbol\Sigma$, with $\boldsymbol\Sigma = \mathrm{diag}(\boldsymbol\sigma, \boldsymbol\sigma)$.</div>
+    <div class="example"><span class="tagline">Worked example: Show that $L_z$ is not conserved</span>
+      <div class="walk">
+        <div class="ln">$[p_x, L_z] = -i\hbar p_y$ and $[p_y, L_z] = i\hbar p_x$.</div>
+        <div class="ln">$[H, L_z] = i\hbar c\,(\alpha_yp_x - \alpha_xp_y)$.</div>
+        <div class="ln">The commutator of $H$ with $\tfrac\hbar2\Sigma_z$ is exactly the negative of this.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which spin component commutes with the free Dirac Hamiltonian even without $\mathbf L$?
+      <div class="walk">
+        <div class="ln">The helicity, $\boldsymbol\Sigma\cdot\hat{\mathbf p}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf J = \mathbf L + \mathbf S$ and the helicity; $\mathbf L$ and $\mathbf S$ separately are not.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Velocity">
+    <h2>Step 8 · The velocity operator</h2>
+    <div class="idea">$\dot x = \dfrac i\hbar[H, x] = c\,\alpha_x$, whose eigenvalues are $\pm c$.</div>
+    <p>The average velocity of a positive-energy wave packet is still $c^2p/E$. The rapid interference with negative energies is called Zitterbewegung.</p>
+    <div class="example"><span class="tagline">Worked example: Compute the commutator</span>
+      <div class="walk">
+        <div class="ln">$[p_x, x] = -i\hbar$.</div>
+        <div class="ln">$[H, x] = -i\hbar c\,\alpha_x$.</div>
+        <div class="ln">Multiplying by $i/\hbar$ gives $c\,\alpha_x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the average speed of an electron with $pc = 0.3$ MeV and $mc^2 = 0.4$ MeV.
+      <div class="walk">
+        <div class="ln">$E = \sqrt{0.09 + 0.16} = 0.5$ MeV.</div>
+        <div class="ln">$v = pc^2/E = 0.6c$.</div>
+      </div>
+    </div>
+    <div class="remember">$c\boldsymbol\alpha$, with eigenvalues $\pm c$; the mean velocity is $c^2\mathbf p/E$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Covariant form and g">
+    <h2>Step 9 · Covariant form and the magnetic moment</h2>
+    <div class="idea">$(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$, with $\{\gamma^\mu, \gamma^\nu\} = 2g^{\mu\nu}$, $\gamma^0 = \beta$ and $\gamma^i = \beta\alpha_i$.</div>
+    <p>Coupling to a field and taking the slow limit gives the Pauli equation with $g = 2$.</p>
+    <div class="example"><span class="tagline">Worked example: The identity that produces the spin term</span>
+      <div class="walk">
+        <div class="ln">$(\boldsymbol\sigma\cdot\boldsymbol\pi)^2 = \pi^2 - q\hbar\,\boldsymbol\sigma\cdot\mathbf B$, with $\boldsymbol\pi = \mathbf p - q\mathbf A$.</div>
+        <div class="ln">Divide by $2m$ for the slow Hamiltonian.</div>
+        <div class="ln">The last term is $-\boldsymbol\mu\cdot\mathbf B$ with $\boldsymbol\mu = (q\hbar/2m)\boldsymbol\sigma = 2(q/2m)\mathbf S$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $(\gamma^0)^2$ and $(\gamma^1)^2$.
+      <div class="walk">
+        <div class="ln">$(\gamma^0)^2 = g^{00} = 1$.</div>
+        <div class="ln">$(\gamma^1)^2 = g^{11} = -1$.</div>
+      </div>
+    </div>
+    <div class="remember">$g = 2$ for a charged spin-half particle.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Hydrogen">
+    <h2>Step 10 · Dirac hydrogen</h2>
+    <div class="idea">The exact Dirac levels depend only on $n$ and $j$. Expanded in $\alpha$, they reproduce the fine structure.</div>
+    <p>$E_{nj} \approx -\dfrac{13.6}{n^2}\left[1 + \dfrac{\alpha^2}{n^2}\left(\dfrac{n}{j + \frac12} - \dfrac34\right)\right]$ eV.</p>
+    <div class="example"><span class="tagline">Worked example: Which $n = 2$ states are degenerate?</span>
+      <div class="walk">
+        <div class="ln">$2s_{1/2}$ and $2p_{1/2}$ have the same $n$ and $j$.</div>
+        <div class="ln">$2p_{3/2}$ lies above them.</div>
+        <div class="ln">The observed splitting of $2s_{1/2}$ from $2p_{1/2}$ is the Lamb shift, which needs quantum electrodynamics.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Into how many fine-structure levels does $n = 3$ split in Dirac theory?
+      <div class="walk">
+        <div class="ln">$j$ can be $1/2$, $3/2$ or $5/2$.</div>
+        <div class="ln">There are $3$ levels.</div>
+      </div>
+    </div>
+    <div class="remember">Only on $n$ and $j$; the Lamb shift lies outside the Dirac equation.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Typical questions test the anticommutators, the conserved quantities and the velocity operator. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      For $H = c\,\boldsymbol\alpha\cdot\mathbf p + \beta mc^2$, which of the following commutes with $H$?<br>(A) $L_z$ &nbsp; (B) $S_z$ &nbsp; (C) $L_z + S_z$ &nbsp; (D) $\beta$
+      <div class="walk">
+        <div class="ln">$L_z$ and $S_z$ fail separately, and $\beta$ does not commute with $\boldsymbol\alpha$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      The Hamiltonian $H = v_F(\sigma_xp_x + \sigma_yp_y) + \Delta\sigma_z$ describes a two-dimensional Dirac material. Find its energies.
+      <p class="hint">Square $H$ and use the anticommutators.</p>
+      <div class="walk">
+        <div class="ln">The cross terms cancel.</div>
+        <div class="ln">$E = \pm\sqrt{v_F^2p^2 + \Delta^2}$, with a gap of $2\Delta$.</div>
+      </div>
+    </div>
+    <div class="remember">Square it; anticommuting matrices make the cross terms cancel.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the trace of $\beta$.
+      <div class="walk">
+        <div class="ln">It is zero.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the reduced Compton wavelength range of a force carried by a particle of rest energy $140$ MeV. (Take $\hbar c = 197$ MeV fm.)
+      <div class="walk">
+        <div class="ln">$\hbar/mc = 197/140 = 1.4$ fm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Derive the continuity equation from the Dirac equation.
+      <div class="walk">
+        <div class="ln">Take $\psi^\dagger\times$ the equation and subtract its Hermitian conjugate.</div>
+        <div class="ln">The mass terms cancel, leaving $\partial_t(\psi^\dagger\psi) + \nabla\cdot(c\,\psi^\dagger\boldsymbol\alpha\psi) = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why must Dirac's $\alpha_i$ be matrices and not numbers?<br>(2) What do the negative-energy solutions mean today?
+      <div class="walk">
+        <div class="ln">(1) Numbers commute, so they cannot anticommute to remove the cross terms.</div>
+        <div class="ln">(2) After quantising the field they describe antiparticles with positive energy.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 4.11 complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['qm-11'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

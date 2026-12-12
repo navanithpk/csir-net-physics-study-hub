@@ -3017,6 +3017,36 @@
     return out({ I, ans }, `A plane electromagnetic wave in vacuum has a time-averaged intensity of $${I}$ W/m². Find the amplitude of its electric field. (Take $c = 3.00\\times10^8$ m/s and $\\varepsilon_0 = 8.854\\times10^{-12}$ F/m.)`,
       `$I = \\tfrac12 c\\varepsilon_0 E_0^2$.`, `Answer: $E_0 = \\sqrt{2I/(c\\varepsilon_0)} ${eq(ans)}$ V/m.`);
   });
+  W("em-10", "fringewidth", "Fringe width in Young's experiment", () => {
+    const lam = 10 * R(40, 70), d = tenth(1, 9), D = tenth(10, 30), ans = (lam * D) / d / 1000;
+    return out({ lam, d, D, ans }, `In a Young double-slit experiment the slits are $${d}$ mm apart and the screen is $${D}$ m away. Light of wavelength $${lam}$ nm is used. Find the fringe width.`,
+      `$\\beta = \\lambda D/d$.`, `Answer: $\\beta ${eq(ans)}$ mm.`);
+  });
+  W("em-10", "gratingorder", "Diffraction angle of a grating", () => {
+    const N = 100 * R(2, 5), lam = 10 * R(40, 65), m = R(1, 2), s = m * lam * N * 1e-6, ans = (Math.asin(s) * 180) / Math.PI;
+    return out({ N, lam, m, ans }, `A diffraction grating has $${N}$ lines per millimetre. Light of wavelength $${lam}$ nm falls on it at normal incidence. Find the angle of the order $m = ${m}$ maximum.`,
+      `$\\sin\\theta = m\\lambda/d = ${n3(s)}$.`, `Answer: $\\theta ${eq(ans)}^\\circ$.`);
+  });
+  W("qm-11", "diracspeed", "Speed from relativistic momentum", () => {
+    const pc = tenth(2, 30), mc = tenth(2, 30), E = Math.hypot(pc, mc), ans = pc / E;
+    return out({ pc, mc, ans }, `A free Dirac particle of rest energy $${mc}$ MeV has momentum $p$ with $pc = ${pc}$ MeV. Find the mean speed of a positive-energy wave packet as a fraction of $c$.`,
+      `$E = \\sqrt{(pc)^2 + (mc^2)^2} ${eq(E)}$ MeV.`, `$v/c = pc/E$.`, `Answer: $v ${eq(ans)}\\,c$.`);
+  });
+  W("qm-11", "yukawarange", "Range from the Klein-Gordon mass", () => {
+    const M = R(100, 900), ans = 197.3 / M;
+    return out({ M, ans }, `A force is carried by a spin-zero particle of rest energy $${M}$ MeV. Find the range $\\hbar/mc$ of the force in femtometres. (Take $\\hbar c = 197.3$ MeV fm.)`,
+      `Range $= \\hbar c/mc^2$.`, `Answer: $${n3(ans)}$ fm.`);
+  });
+  W("amo-07", "nmrfreq", "Proton resonance frequency", () => {
+    const B = tenth(5, 180), ans = 42.58 * B;
+    return out({ B, ans }, `Find the NMR frequency of a proton in a magnetic field of $${B}$ T. (The proton resonates at $42.58$ MHz per tesla.)`,
+      `$\\nu = 42.58 \\times B$.`, `Answer: $\\nu ${eq(ans)}$ MHz.`);
+  });
+  W("amo-07", "chemshift", "Chemical shift in ppm", () => {
+    const f = 100 * R(2, 8), off = 10 * R(20, 400), ans = off / f;
+    return out({ f, off, ans }, `A proton resonates $${off}$ Hz above the TMS reference in a spectrometer operating at $${f}$ MHz. Find its chemical shift in ppm.`,
+      `$\\delta = \\Delta\\nu / \\nu_{spec} \\times 10^6$.`, `Answer: $\\delta ${eq(ans)}$ ppm.`);
+  });
   W("em-05", "radpress", "Force due to radiation pressure", () => {
     const P = R(1, 200), Rf = tenth(0, 10), ans = ((1 + Rf) * P) / 2.998e8 * 1e9;
     return out({ P, Rf, ans }, `A laser beam of power $${P}$ W falls normally on a surface which reflects a fraction $${Rf}$ of the energy and absorbs the rest. Find the force on the surface. (Take $c = 3.00\\times10^8$ m/s.)`,

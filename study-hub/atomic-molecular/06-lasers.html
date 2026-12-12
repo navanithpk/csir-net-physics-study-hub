@@ -32,6 +32,7 @@
   <p class="meta">Module 7 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Einstein A & B coefficients">
     <h2>Step 1 · Einstein $A$ and $B$ coefficients</h2>
     <div class="idea">For two levels $1$ (lower) and $2$ (upper) with $E_2 - E_1 = h\nu$ and $g_1 = g_2$:<br>
@@ -40,14 +41,54 @@
     • Ratio of spontaneous to stimulated emission at temperature $T$: $\dfrac{A_{21}}{B_{21}\rho(\nu)} = e^{h\nu/k_B T} - 1$.</div>
   </section>
 
+  <!-- STEP 2 -->
   <section class="step" data-title="Population inversion & linewidths">
     <h2>Step 2 · Population inversion &amp; line broadening</h2>
     <div class="idea">• <b>Population inversion:</b> $N_2 &gt; N_1$ (impossible in thermal equilibrium; requires pumping into a 3-level or 4-level system).<br>• <b>Natural linewidth:</b> $\Delta \nu \sim \dfrac{1}{2\pi \tau}$ (Lorentzian, homogeneous).<br>• <b>Doppler broadening:</b> $\Delta \nu_D \propto \nu_0 \sqrt{\dfrac{T}{M}}$ (Gaussian, inhomogeneous).</div>
   </section>
 
+  <!-- STEP 3 -->
+  <section class="step" data-title="Pumping and rate equations">
+    <h2>Step 3 · Optical pumping and rate equations</h2>
+    <div class="idea">Light or a discharge lifts atoms so that an upper level holds more than a lower one. Pumping two levels alone can never invert them.</div>
+    <p>A three-level laser must move more than half the atoms out of the ground state. A four-level laser empties its lower level fast, so its threshold is low.</p>
+    <div class="example"><span class="tagline">Worked example: The two-level rate equation in steady state</span>
+      <div class="walk">
+        <div class="ln">$\dot N_2 = W(N_1 - N_2) - N_2/\tau = 0$.</div>
+        <div class="ln">$\dfrac{N_2}{N_1} = \dfrac{W\tau}{1 + W\tau}$.</div>
+        <div class="ln">This stays below $1$ for any pump rate $W$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why is the ruby laser hard to run continuously?
+      <div class="walk">
+        <div class="ln">It is a three-level system, so more than half of the ions must be pumped at all times.</div>
+      </div>
+    </div>
+    <div class="remember">Two levels can at most be equalised by pumping.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Resonator modes and coherence">
+    <h2>Step 4 · Resonator modes and coherence length</h2>
+    <div class="idea">A cavity of length $L$ supports longitudinal modes spaced by $\Delta\nu = c/2nL$. The coherence length is $l_c \approx c/\delta\nu$, where $\delta\nu$ is the linewidth of the output.</div>
+    <div class="example"><span class="tagline">Worked example: A gas laser $30$ cm long</span>
+      <div class="walk">
+        <div class="ln">$\Delta\nu = 3\times10^8/0.60 = 500$ MHz.</div>
+        <div class="ln">A gain width of $1.5$ GHz allows about three modes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the coherence length for a total spectral width of $1.5$ GHz.
+      <div class="walk">
+        <div class="ln">$l_c = 3\times10^8/1.5\times10^9 = 0.2$ m.</div>
+      </div>
+    </div>
+    <div class="remember">$c/2nL$ and $c/\delta\nu$.</div>
+  </section>
+
   <section id="finished" style="display:none">
-    <h2>Lesson 7.06 complete — Module 7 finished!</h2>
-    <p>You have completed all 6 lessons of Atomic &amp; Molecular Physics.</p>
+    <h2>Lesson 7.06 complete</h2>
     <p><a href="#" onclick="HUB.S.lessons['amo-06'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
   </section>
 </main>

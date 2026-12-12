@@ -32,14 +32,58 @@
   <p class="meta">Module 6 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
   <section class="step" data-title="Boolean algebra & gates">
     <h2>Step 1 · De Morgan's laws &amp; universal gates</h2>
     <div class="idea">• $\overline{A\cdot B} = \bar{A} + \bar{B}$, &nbsp; $\overline{A + B} = \bar{A}\cdot\bar{B}$.<br>• <b>NAND</b> and <b>NOR</b> are universal gates.<br>• <b>XOR:</b> $A \oplus B = A\bar{B} + \bar{A}B$ (parity checker / half-adder sum).</div>
   </section>
 
+  <!-- STEP 2 -->
   <section class="step" data-title="Flip-flops & counters">
     <h2>Step 2 · Flip-flops &amp; ripple counters</h2>
     <div class="idea">• <b>D flip-flop:</b> $Q_{n+1} = D$.<br>• <b>JK flip-flop:</b> $J=K=0$ (hold), $J=1, K=0$ (set), $J=0, K=1$ (reset), $J=K=1$ (toggle: $Q_{n+1} = \bar{Q}_n$).<br>• An $N$-bit binary counter has $2^N$ states (mod-$2^N$) and divides the clock frequency by $2^N$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Registers and comparators">
+    <h2>Step 3 · Registers and comparators</h2>
+    <div class="idea">A register is a row of flip-flops that stores a word. A shift register moves it one place per clock pulse.</div>
+    <p>An $n$-bit ring counter has $n$ states, and a Johnson counter has $2n$.</p>
+    <div class="example"><span class="tagline">Worked example: A one-bit magnitude comparator</span>
+      <div class="walk">
+        <div class="ln">$A = B$ is the XNOR of $A$ and $B$.</div>
+        <div class="ln">$A \gt B$ is $A\bar B$.</div>
+        <div class="ln">$A \lt B$ is $\bar AB$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many clock pulses load a $8$-bit word serially, and how many states has a $4$-stage Johnson counter?
+      <div class="walk">
+        <div class="ln">$8$ pulses.</div>
+        <div class="ln">$2\times4 = 8$ states.</div>
+      </div>
+    </div>
+    <div class="remember">$n$ and $2n$ for $n$ flip-flops.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Microprocessors">
+    <h2>Step 4 · Microprocessor and microcontroller basics</h2>
+    <div class="idea">A microprocessor has an arithmetic unit, registers and a control unit. A microcontroller adds memory and input–output on the same chip.</div>
+    <p>It repeats fetch, decode and execute. With $n$ address lines it can address $2^n$ locations.</p>
+    <div class="example"><span class="tagline">Worked example: A processor with $16$ address lines</span>
+      <div class="walk">
+        <div class="ln">$2^{16} = 65536$ locations.</div>
+        <div class="ln">With one byte each this is $64$ KB.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many address lines are needed for $1$ MB of byte-wide memory?
+      <div class="walk">
+        <div class="ln">$2^{20} = 1$ MB, so $20$ lines.</div>
+      </div>
+    </div>
+    <div class="remember">$2^n$ memory locations.</div>
   </section>
 
   <section id="finished" style="display:none">

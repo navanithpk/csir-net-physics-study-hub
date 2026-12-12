@@ -205,8 +205,30 @@
   </section>
 
   <!-- STEP 10 -->
+  <section class="step" data-title="Transmission lines">
+    <h2>Step 10 · Transmission lines</h2>
+    <div class="idea">A lossless line with inductance $L'$ and capacitance $C'$ per unit length carries waves at $v = 1/\sqrt{L'C'}$, with characteristic impedance $Z_0 = \sqrt{L'/C'}$.</div>
+    <p>A load $Z_L$ reflects $\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}$, and the standing wave ratio is $\dfrac{1 + |\Gamma|}{1 - |\Gamma|}$.</p>
+    <div class="example"><span class="tagline">Worked example: A $50\ \Omega$ line ends in $150\ \Omega$</span>
+      <div class="walk">
+        <div class="ln">$\Gamma = 100/200 = 0.5$.</div>
+        <div class="ln">The standing wave ratio is $1.5/0.5 = 3$.</div>
+        <div class="ln">A quarter-wave section has input impedance $Z_1^2/Z_L$, so $Z_1 = \sqrt{50\times150} = 86.6\ \Omega$ matches it.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A line has $L' = 250$ nH/m and $C' = 100$ pF/m. Find $Z_0$ and $v$.
+      <div class="walk">
+        <div class="ln">$Z_0 = \sqrt{250\times10^{-9}/10^{-10}} = 50\ \Omega$.</div>
+        <div class="ln">$v = 1/\sqrt{2.5\times10^{-17}} = 2\times10^8$ m/s.</div>
+      </div>
+    </div>
+    <div class="remember">$Z_0 = \sqrt{L'/C'}$, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, $Z_{in} = Z_0^2/Z_L$.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Exam lens">
-    <h2>Step 10 · How the exam asks about this</h2>
+    <h2>Step 11 · How the exam asks about this</h2>
     <div class="idea">CSIR gives the field pattern and asks you to read off the dimensions and the cut-off.</div>
     <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q52</span>
       The TE$_{11}$ mode of a rectangular waveguide of sides $a$ and $b$ has $H_z = H_0\cos(0.3\pi x)\cos(0.4\pi y)$, with $x$ and $y$ in cm. (i) Find $a$ and $b$. (ii) Find the entire range of frequencies for which this mode propagates.<br>(i) (A) $3.33$, $2.50$ cm &nbsp; (B) $0.40$, $0.30$ cm &nbsp; (C) $0.80$, $0.60$ cm &nbsp; (D) $1.66$, $1.25$ cm<br>(ii) (A) $6.0$–$7.5$ GHz &nbsp; (B) $7.5$–$9.0$ GHz &nbsp; (C) $7.5$–$12$ GHz &nbsp; (D) $f \gt 7.5$ GHz
@@ -219,9 +241,9 @@
     <div class="remember">The coefficient of x equals $m\pi/a$, and of y equals $n\pi/b$.</div>
   </section>
 
-  <!-- STEP 11 -->
+  <!-- STEP 12 -->
   <section class="step" data-title="Practice set">
-    <h2>Step 11 · Practice set: choose your level</h2>
+    <h2>Step 12 · Practice set: choose your level</h2>
     <div class="try"><span class="tagline">🟢 Warm-up</span>
       (1) Find the cut-off of TE$_{20}$ for $a = 4$ cm.
       <div class="walk">
@@ -243,9 +265,9 @@
     </div>
   </section>
 
-  <!-- STEP 12 -->
+  <!-- STEP 13 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 12 · Explain it back</h2>
+    <h2>Step 13 · Explain it back</h2>
     <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) Why does a phase velocity above $c$ not break relativity?<br>(2) Why can you hear distant short-wave stations?
