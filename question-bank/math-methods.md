@@ -31,7 +31,7 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | 2012 | B | 21 | 03 | Vector perpendicular to the plane x + y + z = 5 | 🟢 | C | ✅ | 24L | 03 step 15 |
 | 2012 | B | 22 | 01 | Eigenvalues of [[1,2,3],[2,4,6],[3,6,9]] | 🟢 | D (0, 0, 14) | ✅ (read) | 24L | |
 | 2012 | B | 23 | 08 | Laurent series of 1/((z−1)(z−2)) in 1 < \|z\| < 2 | 🟡 | — (printed options garbled; method worked) | ✅ (read) | 24L | 08 step 9 |
-| 2012 | B | 24 | 11 | Poisson counting: time for 1% relative error | 🟡 | C (book) | 🔎 | 24L | |
+| 2012 | B | 24 | 11 | Poisson counting: time for 1% relative error | 🟡 | C | ✔ | 24L | 11 step 7 |
 | 2012 | B | 25 | 08 | Imaginary part of f(z) with u = x + ½(x² − y²) | 🟢 | A (y + xy) | ✅ | 24L | 08 step 14 |
 | 2012 | B | 26 | 05 | sin x y″ + cos x y′ = δ(x − π/2): jump in y′ | 🟡 | D (jump of 1) | ✅ | 24L–R | 05 step 14 |
 | 2012 | B | 27 | 11 | Ball from one of two boxes: P(white) | 🟢 | B (41/70) | ✅ | 24R | |
@@ -67,13 +67,13 @@ Format: `paper | part | Q# | lesson | sub-topic | difficulty | answer | status`
 | June 2014 | C | 40 | 08 | ∮ dz/sin²z around \|z\| = ½ | 🟡 | C (0; residue 0) | ✅ | 91L | 08 step 14 |
 | June 2014 | C | 62 | 07 | Graph: real part of the Fourier transform of a pure (cosine) wave | 🟢 | B (two equal positive spikes) | ✅ | 93R–94L | 07 step 15 |
 | 2012 | C | 66 | 07 | Sampling a sinusoid at 1/(2f₀) | 🟡 | — (options garbled in the scan) | 🔎 | 28R | |
-| June 2014 | C | ~ | 12 | Simpson's 3-point rule on [0, 1], 4 intervals | 🟡 | — | 🔎 | 93R | |
-| June 2014 | C | ~ | 11 | Gaussian random variables ⟨y⁴⟩/σ⁴ | 🔴 | — | 🔎 | 93R | |
+| June 2014 | C | 59 | 12 | Simpson's 3-point rule on [0, 1], 4 intervals | 🟡 | C | ✔ | 93R | 12 step 8 |
+| June 2014 | C | 61 | 11 | Gaussian random variables ⟨y⁴⟩/σ⁴ | 🟡 | B | ✔ | 93R | 11 step 9 |
 | June 2014 | C | 63 | 01–02 | Matrices A, B, C (commuting?) | 🟡 | — | 🔎 | 94L | |
 | Dec 2014 | B | 24 | 03 | ∇·r, ∇×r, ∇²r | 🟢 | D | ✅ | 116L | 03 step 15 |
 | Dec 2014 | B | 25 | 02 | Simultaneous eigenvector of A and B | 🟡 | — | 🔎 | 116R | |
 | Dec 2014 | B | 26 | 08 | Principal value integral | 🟡 | — | 🔎 | 116R | |
-| Dec 2014 | B | 27 | 11 | Two Poisson variables, r = m − n | 🟡 | — | 🔎 | 116R | |
+| Dec 2014 | B | 27 | 11 | Two Poisson variables, r = m − n | 🟡 | C | ✔ | 116R | 11 step 8 |
 | Dec 2014 | B | 28 | 08 | Laurent series of eᶻ + e^{1/z} | 🟡 | — | 🔎 | 116R | |
 | Dec 2014 | C | 49 | 10 | Which set of matrices forms a group | 🟡 | — | 🔎 | 119R | |
 | Dec 2014 | C | 53 | 08 | Singularities of −ln(1 − z)/z | 🔴 | B (book) | 🔎 | 120L–R | |

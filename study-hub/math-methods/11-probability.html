@@ -35,78 +35,225 @@
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
     <h2>Why probability and statistics?</h2>
-    <p>Quantum mechanics predicts probabilities, statistical mechanics averages over $10^{23}$ particles, and every lab measurement comes with an uncertainty bar. CSIR NET tests probability both directly in Part A/B and inside stat-mech and error-analysis questions.</p>
-    <div class="idea">Three core tools carry almost every problem:<br>• <b>Mean &amp; variance:</b> $\langle x \rangle$ and $\sigma^2 = \langle x^2 \rangle - \langle x \rangle^2$.<br>• <b>The big three distributions:</b> Binomial, Poisson, and Gaussian.<br>• <b>Error propagation:</b> how uncertainties in $x, y$ combine into uncertainty in $f(x,y)$.</div>
-    <p>🔗 This lesson feeds directly into Module 5 (Statistical Physics) and Module 6 (Experimental Methods).</p>
+    <p>Quantum mechanics predicts probabilities, statistical mechanics averages over $10^{23}$ particles, and every measurement carries an uncertainty.</p>
+    <div class="idea">Three tools do most of the work: mean and variance, three distributions, and error propagation.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Probability & Bayes' theorem">
-    <h2>Step 2 · Probability rules and Bayes' theorem</h2>
-    <div class="idea">• <b>Addition rule:</b> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.<br>• <b>Conditional probability:</b> $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$. If independent, $P(A \cap B) = P(A)P(B)$.<br>• <b>Bayes' theorem:</b> $$P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}.$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Two fair dice are rolled. Given that the sum is $8$, what is the probability that one of the dice shows $3$?
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Find the probability of two heads in two tosses of a fair coin.<br>(2) Find the mean of $1, 2, 6$.<br>(3) Find $\binom42$.
       <div class="walk">
-        <div class="ln">Outcomes summing to $8$: $(2,6), (3,5), (4,4), (5,3), (6,2)$ — 5 outcomes total.</div>
-        <div class="ln">Of these, $(3,5)$ and $(5,3)$ contain a $3$, so $P = 2/5$.</div>
+        <div class="ln">(1) $1/4$.</div>
+        <div class="ln">(2) $3$.</div>
+        <div class="ln">(3) $6$.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Expectation & variance">
-    <h2>Step 3 · Expectation value and variance</h2>
-    <div class="idea">For a discrete variable $P(x_i)$ or continuous density $p(x)$:<br>• <b>Mean:</b> $\mu = \langle x \rangle = \sum_i x_i P(x_i)$ or $\int x\,p(x)\,dx$.<br>• <b>Variance:</b> $\sigma^2 = \langle (x - \mu)^2 \rangle = \langle x^2 \rangle - \langle x \rangle^2$.<br>• <b>Standard deviation:</b> $\sigma = \sqrt{\sigma^2}$.</div>
-    <div class="example"><span class="tagline">Worked example: $p(x) = \lambda e^{-\lambda x}$ for $x \ge 0$. Find $\langle x \rangle$ and $\sigma$.</span>
+  <section class="step" data-title="Probability & Bayes' theorem">
+    <h2>Step 3 · Probability rules and Bayes' theorem</h2>
+    <div class="idea">$P(A\cup B) = P(A) + P(B) - P(A\cap B)$, $P(A|B) = \dfrac{P(A\cap B)}{P(B)}$, and Bayes: $P(A|B) = \dfrac{P(B|A)P(A)}{P(B)}$.</div>
+    <div class="example"><span class="tagline">Worked example: Two dice show a sum of $8$. Find the probability that one die shows $3$.</span>
       <div class="walk">
-        <div class="ln">$\langle x \rangle = \int_0^\infty x\,\lambda e^{-\lambda x}\,dx = \dfrac{1}{\lambda}$ (by parts, or $\Gamma(2)/\lambda$).</div>
-        <div class="ln">$\langle x^2 \rangle = \int_0^\infty x^2\,\lambda e^{-\lambda x}\,dx = \dfrac{2}{\lambda^2}$.</div>
-        <div class="ln">$\sigma^2 = \dfrac{2}{\lambda^2} - \left(\dfrac{1}{\lambda}\right)^2 = \dfrac{1}{\lambda^2}$, so $\sigma = \dfrac{1}{\lambda}$.</div>
+        <div class="ln">The outcomes are $(2,6), (3,5), (4,4), (5,3), (6,2)$.</div>
+        <div class="ln">Two contain a $3$, so the probability is $2/5$.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A test for a condition found in $1$% of people is positive for $99$% of those who have it and for $5$% of those who do not. Find the probability that a person with a positive result has it.
+      <div class="walk">
+        <div class="ln">$P(+) = 0.01\times0.99 + 0.99\times0.05 = 0.0594$.</div>
+        <div class="ln">$P = 0.0099/0.0594 = 1/6$.</div>
+      </div>
+    </div>
+    <div class="remember">$P(A|B) = P(B|A)P(A)/P(B)$.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="Binomial, Poisson & Gaussian">
-    <h2>Step 4 · The three key distributions</h2>
-    <div class="idea"><b>1. Binomial</b> ($n$ independent trials, probability $p$ of success):<br>$$P(k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad \mu = np, \quad \sigma^2 = np(1-p).$$<br><b>2. Poisson</b> (rare events: $n \to \infty$, $p \to 0$ with $\lambda = np$ fixed):<br>$$P(k) = \frac{\lambda^k e^{-\lambda}}{k!}, \qquad \mu = \lambda, \quad \sigma^2 = \lambda \implies \sigma = \sqrt{\lambda}.$$<br><b>3. Gaussian (Normal)</b> (continuous limit, Central Limit Theorem):<br>$$p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).$$</div>
-    <div class="remember">In counting experiments (radioactive decay, photon counting), counts follow a Poisson distribution, so the uncertainty in $N$ counts is always $\sqrt{N}$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      A Geiger counter records an average of $3$ counts per minute. What is the probability of recording $0$ counts in a given minute?
+  <section class="step" data-title="Expectation & variance">
+    <h2>Step 4 · Mean and variance</h2>
+    <div class="idea">$\mu = \langle x\rangle$ and $\sigma^2 = \langle x^2\rangle - \mu^2$. For independent variables, means add and variances add.</div>
+    <div class="example"><span class="tagline">Worked example: $p(x) = \lambda e^{-\lambda x}$ for $x \ge 0$</span>
       <div class="walk">
-        <div class="ln">Use Poisson with $\lambda = 3$ and $k = 0$: $P(0) = \dfrac{3^0 e^{-3}}{0!} = e^{-3} \approx 0.0498$.</div>
+        <div class="ln">$\langle x\rangle = 1/\lambda$.</div>
+        <div class="ln">$\langle x^2\rangle = 2/\lambda^2$.</div>
+        <div class="ln">$\sigma = 1/\lambda$.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the mean and variance of one fair die.
+      <div class="walk">
+        <div class="ln">$\mu = 7/2$.</div>
+        <div class="ln">$\sigma^2 = 91/6 - 49/4 = 35/12$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma^2 = \langle x^2\rangle - \langle x\rangle^2$; variances of independent variables add.</div>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Error propagation">
-    <h2>Step 5 · Propagation of errors</h2>
-    <div class="idea">If $f = f(x, y, \dots)$ and the measurements $x, y$ have independent uncertainties $\sigma_x, \sigma_y$, then:
-    $$\sigma_f^2 = \left(\frac{\partial f}{\partial x}\right)^2 \sigma_x^2 + \left(\frac{\partial f}{\partial y}\right)^2 \sigma_y^2 + \dots$$
-    Special cases to know by heart:<br>• <b>Sum/difference</b> $f = x \pm y$: $\sigma_f = \sqrt{\sigma_x^2 + \sigma_y^2}$.<br>• <b>Product/quotient/power</b> $f = c\, x^a y^b$: $\left(\dfrac{\sigma_f}{f}\right)^2 = \left(a\dfrac{\sigma_x}{x}\right)^2 + \left(b\dfrac{\sigma_y}{y}\right)^2$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      The period of a pendulum is $T = 2\pi\sqrt{L/g}$. If $L$ is measured to $1\%$ accuracy and $T$ to $0.5\%$ accuracy, what is the percentage uncertainty in $g = 4\pi^2 L / T^2$?
+  <section class="step" data-title="Binomial">
+    <h2>Step 5 · The binomial distribution</h2>
+    <div class="idea">For $n$ independent trials with success probability $p$: $P(k) = \binom nk p^k(1-p)^{n-k}$, with mean $np$ and variance $np(1-p)$.</div>
+    <div class="example"><span class="tagline">Worked example: Ten tosses of a fair coin</span>
       <div class="walk">
-        <div class="ln">$\left(\dfrac{\sigma_g}{g}\right)^2 = \left(\dfrac{\sigma_L}{L}\right)^2 + \left(2\dfrac{\sigma_T}{T}\right)^2 = (1\%)^2 + (2 \times 0.5\%)^2 = 1 + 1 = 2$.</div>
-        <div class="ln">So $\dfrac{\sigma_g}{g} = \sqrt{2}\% \approx 1.41\%$.</div>
+        <div class="ln">The mean is $5$.</div>
+        <div class="ln">The variance is $2.5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A die is thrown $4$ times. Find the probability of exactly one six.
+      <div class="walk">
+        <div class="ln">$4\times\tfrac16\times(\tfrac56)^3 = 0.386$.</div>
+      </div>
+    </div>
+    <div class="remember">$np$ and $np(1-p)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Random walk">
+    <h2>Step 6 · The random walk</h2>
+    <div class="idea">Each step is $+1$ with probability $p$ and $-1$ with probability $q = 1-p$. After $n$ steps the mean is $n(p - q)$ and the variance is $4npq$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q63</span>
+      A random walker takes a step of unit length in the positive direction with probability $2/3$ and in the negative direction with probability $1/3$. The mean displacement after $n$ steps is<br>(A) $n/3$ &nbsp; (B) $n/8$ &nbsp; (C) $2n/3$ &nbsp; (D) $0$
+      <div class="walk">
+        <div class="ln">One step has mean $2/3 - 1/3 = 1/3$.</div>
+        <div class="ln">The mean is $n/3$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Mean $n(p-q)$, variance $4npq$: the width grows as $\sqrt n$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Poisson">
+    <h2>Step 7 · The Poisson distribution</h2>
+    <div class="idea">For rare events with mean $\lambda$: $P(k) = \dfrac{\lambda^ke^{-\lambda}}{k!}$, with mean and variance both $\lambda$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part B, Q24</span>
+      Radioactive decay satisfies Poisson statistics with mean rate $\lambda$ per second. The minimum counting time, in seconds, for the relative error to be less than $1$% is<br>(A) $100/\lambda$ &nbsp; (B) $10^4/\lambda^2$ &nbsp; (C) $10^4/\lambda$ &nbsp; (D) $1/\lambda$
+      <div class="walk">
+        <div class="ln">The expected count is $N = \lambda t$.</div>
+        <div class="ln">The relative error is $1/\sqrt N \lt 0.01$.</div>
+        <div class="ln">$N \gt 10^4$, so $t = 10^4/\lambda$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\sqrt N$ for $N$ counts.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Sums of variables">
+    <h2>Step 8 · Adding random variables</h2>
+    <div class="idea">The sum of independent Poisson variables is Poisson. The difference is not, because it can be negative.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part B, Q27</span>
+      $m$ and $n$ are independent Poisson variables with distinct means $\mu$ and $\nu$. Then<br>(A) $l = m + n$ is binomial &nbsp; (B) $r = m - n$ is Poisson<br>(C) the variance of $l = m + n$ is $\mu + \nu$ &nbsp; (D) the mean of $r = m - n$ is $0$
+      <div class="walk">
+        <div class="ln">Variances of independent variables add.</div>
+        <div class="ln">The mean of $r$ is $\mu - \nu \ne 0$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Poisson with mean $\mu+\nu$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Gaussian">
+    <h2>Step 9 · The Gaussian distribution</h2>
+    <div class="idea">$p(x) = \dfrac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$. About $68$% lies within $1\sigma$ and $95$% within $2\sigma$. The fourth central moment is $3\sigma^4$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q61</span>
+      Let $y = \tfrac12(x_1 + x_2) - \mu$, where $x_1, x_2$ are independent Gaussian variables of mean $\mu$ and standard deviation $\sigma$. Then $\langle y^4\rangle/\sigma^4$ is<br>(A) $1$ &nbsp; (B) $3/4$ &nbsp; (C) $1/2$ &nbsp; (D) $1/4$
+      <div class="walk">
+        <div class="ln">$y$ is Gaussian with variance $\sigma^2/2$.</div>
+        <div class="ln">$\langle y^4\rangle = 3(\sigma^2/2)^2 = 3\sigma^4/4$.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$3\sigma^4$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Central limit theorem">
+    <h2>Step 10 · Why the Gaussian appears everywhere</h2>
+    <div class="idea">The mean of $N$ independent measurements of standard deviation $\sigma$ is nearly Gaussian with width $\sigma/\sqrt N$.</div>
+    <div class="example"><span class="tagline">Worked example: One hundred readings with $\sigma = 0.5$ mm</span>
+      <div class="walk">
+        <div class="ln">The standard error is $0.5/10 = 0.05$ mm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many readings halve the standard error?
+      <div class="walk">
+        <div class="ln">Four times as many.</div>
+      </div>
+    </div>
+    <div class="remember">$\sigma/\sqrt N$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Error propagation">
+    <h2>Step 11 · Propagation of errors</h2>
+    <div class="idea">For independent errors: $\sigma_f^2 = \sum (\partial f/\partial x_i)^2\sigma_i^2$. For $f = cx^ay^b$: $(\sigma_f/f)^2 = (a\,\sigma_x/x)^2 + (b\,\sigma_y/y)^2$.</div>
+    <div class="example"><span class="tagline">Worked example: $g = 4\pi^2L/T^2$ with $L$ to $1$% and $T$ to $0.5$%</span>
+      <div class="walk">
+        <div class="ln">$(1)^2 + (2\times0.5)^2 = 2$.</div>
+        <div class="ln">The error is $1.41$%.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the percentage error in the volume of a sphere whose radius is known to $2$%.
+      <div class="walk">
+        <div class="ln">$3\times2 = 6$%.</div>
+      </div>
+    </div>
+    <div class="remember">In quadrature, each multiplied by its power.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Recognise the distribution first. This is a CSIR-style question written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      A source gives a mean of $2$ counts per second. Find the probability of at least one count in one second.
+      <div class="walk">
+        <div class="ln">$1 - e^{-2} = 0.865$.</div>
+      </div>
+    </div>
+    <div class="remember">$1 - e^{-\lambda}$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the standard deviation of a Poisson variable of mean $16$.
+      <div class="walk">
+        <div class="ln">$4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $\langle x^2\rangle$ for a uniform variable on $[0, 1]$.
+      <div class="walk">
+        <div class="ln">$1/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the Poisson distribution has mean $\lambda$.
+      <div class="walk">
+        <div class="ln">$\sum k\,\lambda^ke^{-\lambda}/k! = \lambda\sum\lambda^{k-1}e^{-\lambda}/(k-1)!$.</div>
+        <div class="ln">The sum is $1$.</div>
       </div>
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 14 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 6 · Explain it back</h2>
-    <ol>
-      <li>Why is $\sigma = \sqrt{N}$ the standard uncertainty in a counting experiment?</li>
-      <li>When does a Binomial distribution turn into a Poisson distribution?</li>
-      <li>How do relative errors combine in $f = x^2 / y$?</li>
-    </ol>
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $\sqrt N$ the uncertainty of $N$ counts?<br>(2) When does a binomial become a Poisson distribution?
       <div class="walk">
-        <div class="ln">1. Random independent counts follow a Poisson distribution, whose variance equals its mean $\lambda \approx N$, so $\sigma = \sqrt{N}$.</div>
-        <div class="ln">2. When $n \to \infty$ and $p \to 0$ while the average $\lambda = np$ stays finite.</div>
-        <div class="ln">3. $(\sigma_f/f)^2 = (2\sigma_x/x)^2 + (\sigma_y/y)^2$.</div>
+        <div class="ln">(1) Counts are Poisson, whose variance equals its mean.</div>
+        <div class="ln">(2) When $n$ is large and $p$ small with $np$ fixed.</div>
       </div>
     </div>
   </section>

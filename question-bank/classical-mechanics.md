@@ -7,25 +7,25 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | 2011 | B | 27 | 02 | Time-dependent H: which statement holds (Liouville) | 🟡 | D | ✅ | 9L–R | 02 step 13 |
 | 2011 | C | 43 | 01 | Charged-particle L: momentum, H, gauge change | 🟡 | D | ✅ | 11R | 01 step 14 |
 | 2011 | C | 62 | 04 | Circular orbit, adiabatic mass loss: R ∝ ? | 🟡 | **B** (1/m²) ⚠️ book says C | ✅ | 15R / 18R | 04 step 18 |
-| 2011 | C | 48 | 06 | Rigid body | 🟡 | — | 🔎 | 12L | |
+| 2011 | C | 48 | 06 | Free rigid body: equilibria and constants of motion | 🟡 | C, B | ✔ | 12L–R | 06 step 9 |
 | 2012 | B | 28 | 02 | Damped (in water) pendulum: phase-space picture | 🟢 | D (inward spiral) | ✅ | 24R | 02 step 13 |
 | 2012 | B | 30 | 02 | L = ẋ²/2x − V → H | 🟢 | A (½xp² + V) | ✅ | 25L | 02 step 12 |
 | 2012 | C | 50 | 03 | Poisson bracket {\|r\|, \|p\|} | 🟡 | B (= r̂·p̂; book prints r̄·p̄) | ✅ | 27L | 03 step 11 |
-| 2012 | C | 60 | 05 | Normal modes | 🟡 | — | 🔎 | 28L | |
+| 2012 | C | 60 | 05 | Normal modes | 🟡 | D | ✔ | 28L | 05 step 11 |
 | Dec 2012 | B | 28 | 04 | Binary star (m, 2m): speed ratio | 🟢 | D (2) | ✅ | 40R | 04 step 17 |
 | Dec 2012 | C | 50 | 04 | Planet's L from "a, b" | 🟡 | D (√(2GMm²ab/(a+b))) ⚠️ only if a, b are the nearest/farthest distances, not semi-axes | ✅ | 43L | 04 step 17 |
 | Dec 2012 | C | 51 | 02 | Pendulum H given: find dL/dt | 🟡 | A (−(2g/l)p_θ sin θ) | ✅ | 43L | 02 step 12 |
 | Dec 2012 | C | 52 | 02 | Phase-space trajectory | 🟡 | — | 🔎 | 43L | |
 | June 2013 | B | 43 | 04 | Radial oscillation frequency about a circular orbit, V = −k/r | 🟡 | B (mk²/L³) | ✅ | 60R | 04 step 17 |
 | June 2013 | B | 44 | 01 | L = ½mẋ² − bx: find x(t) | 🟢 | A | ✅ | 60R | 01 step 14 |
-| June 2013 | B | 45 | 06 | Cylinder vs sphere rolling down an incline | 🟡 | D (book) | ✅ (read) | 60R | |
+| June 2013 | B | 45 | 06 | Cylinder vs sphere rolling down an incline | 🟡 | D | ✔ | 60R | 06 step 7 |
 | June 2013 | C | 62 | 01 | DoF of a rigid body in d dimensions | 🟢 | C (d(d+1)/2) | ✅ | 62R | 01 step 14 |
 | June 2013 | C | ~ | 07 | Muon lifetime / time dilation | 🟢 | — | 🔎 | 63R | |
 | Dec 2013 | B | 27 | 03 | {A,{B,C}} − {{A,B},C} = ? (Jacobi) | 🟡 | D ({{C,A},B}) | ✅ | 73R | 03 step 11 |
 | Dec 2013 | B | 28 | 02 | Relativistic H = √(p² + m²) + V → L | 🟡 | B (−m√(1 − ẋ²) − V) | ✅ | 73R | 02 step 12 |
-| Dec 2013 | C | ~ | 05 | Ring pendulum with springs | 🔴 | — | 🔎 | 76R | |
+| Dec 2013 | C | 50 | 05 | Ring pendulum on a rod | 🔴 | C | ✔ | 76R | 05 step 5 |
 | June 2014 | C | 33 | 02 | L = ½mq̇² − (λ/2)qq̇² → H | 🟢 | B (p²/2(m − λq)) | ✅ | 90R | 02 step 12 |
-| June 2014 | C | 41 | 01 | Pendulum with extra acceleration | 🟡 | — | 🔎 | 91L | |
+| June 2014 | B | 41 | 05 | Pendulum with extra acceleration | 🟡 | C | ✔ | 91L | 05 step 6 |
 | June 2014 | C | 66 | 03 | Generating function for Q = q², P = p/2q | 🟢 | B (q²P) | ✅ | 94R | 03 step 11 |
 | Dec 2014 | B | 29 | 01 | L = e^{γt}[½mẋ² − V]: equation of motion | 🟢 | A | ✅ | 117L | 01 step 14 |
 | Dec 2014 | C | 50 | 03 | Σ ε_ijk {x_i, {p_j, L_k}} | 🔴 | B (6) | ✅ | 120L | 03 step 11 |
@@ -33,3 +33,6 @@ Format and status marks as in `math-methods.md`: ✅ read from the page image, s
 | Dec 2014 | C | 36 | — | (classical mechanics, not read yet) | — | — | 🔎 | 118L | |
 | Dec 2014 | C | 42 | — | (classical mechanics, not read yet) | — | — | 🔎 | 118R | |
 | Dec 2014 | C | 55 | 04 | Mangalyaan transfer orbit: vis-viva | 🟡 | B | ✅ | 120R | 04 step 18 |
+| 2011 | C | 60 | 07 | τ → πν: pion energy and speed (energy option misprinted) | 🟡 | see lesson | ✔ | 15L | 07 step 10 |
+| Dec 2013 | C | 52 | 05 | Two transverse springs: equation of motion | 🟡 | A | ✔ | 77L | 05 step 7 |
+| June 2014 | B | 39 | 07 | Switching frequency seen by a moving observer | 🟢 | D | ✔ | 91L | 07 step 5 |

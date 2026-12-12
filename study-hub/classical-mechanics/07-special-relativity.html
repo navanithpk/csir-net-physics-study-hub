@@ -32,30 +32,259 @@
   <p class="meta">Module 2 · Lesson 07 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Lorentz transformations">
-    <h2>Step 1 · Lorentz transformations &amp; velocity addition</h2>
-    <div class="idea">With $\beta = v/c$ and $\gamma = 1/\sqrt{1-\beta^2}$:<br>
-    • $x' = \gamma(x - vt)$, &nbsp; $t' = \gamma(t - vx/c^2)$.<br>
-    • <b>Time dilation:</b> $\Delta t = \gamma \Delta \tau$; <b>Length contraction:</b> $L = L_0 / \gamma$.<br>
-    • <b>Velocity addition:</b> $u = \dfrac{u' + v}{1 + u'v/c^2}$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A clock on the move</h2>
+    <p>Muons made high in the atmosphere reach the ground although they should decay on the way.</p>
+    <div class="idea">The speed of light is the same for all inertial observers, so space and time must mix.</div>
   </section>
 
-  <section class="step" data-title="4-momentum & relativistic collisions">
-    <h2>Step 2 · Energy–momentum 4-vector</h2>
-    <div class="idea">• $P^\mu = (E/c, \mathbf{p})$ where $E = \gamma m c^2$ and $\mathbf{p} = \gamma m \mathbf{v}$.<br>• <b>Invariant:</b> $E^2 - p^2 c^2 = m^2 c^4$.<br>• <b>Relativistic Doppler shift:</b> $\nu_{\text{obs}} = \nu_0 \sqrt{\dfrac{1+\beta}{1-\beta}}$ (approaching).</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      A pion of mass $M$ at rest decays into a muon of mass $m$ and a massless neutrino ($m_\nu = 0$). Find the energy of the neutrino.
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write $\gamma$.<br>(2) Find $\gamma$ for $v = 0.6c$.<br>(3) State the rest energy of a mass $m$.
       <div class="walk">
-        <div class="ln">Conservation of 4-momentum: $(P_\pi - P_\nu)^2 = P_\mu^2 \implies M^2 c^4 - 2 M c^2 E_\nu = m^2 c^4$.</div>
-        <div class="ln">So $E_\nu = \dfrac{M^2 - m^2}{2M}c^2$.</div>
+        <div class="ln">(1) $\gamma = 1/\sqrt{1 - v^2/c^2}$.</div>
+        <div class="ln">(2) $1.25$.</div>
+        <div class="ln">(3) $mc^2$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked Part C (Taylor Ch. 15 / Griffiths PP): Threshold kinetic energy for $p + p \to p + p + p + \bar{p}$</span>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Postulates">
+    <h2>Step 3 · Two postulates</h2>
+    <div class="idea">The laws of physics are the same in all inertial frames, and light in vacuum has speed $c$ in all of them.</div>
+    <div class="example"><span class="tagline">Worked example: Simultaneity is relative</span>
       <div class="walk">
-        <div class="ln">Before collision (lab frame, target at rest): $s = (P_1 + P_2)^2 = 2m_p^2 c^2 + 2E_1 m_p$.</div>
-        <div class="ln">At threshold in CM frame, all $4$ particles sit at rest: $s_{\text{th}} = (4m_p c)^2 = 16 m_p^2 c^2$.</div>
-        <div class="ln">Equating: $2m_p^2 c^2 + 2E_1 m_p = 16 m_p^2 c^2 \implies E_1 = 7m_p c^2$.</div>
-        <div class="ln">Threshold kinetic energy: $K_{\text{th}} = E_1 - m_p c^2 = 6m_p c^2 \approx 5.63\text{ GeV}$.</div>
+        <div class="ln">Flashes reach the middle of a moving train at different times for a ground observer.</div>
+        <div class="ln">Events simultaneous in one frame need not be so in another.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Can two observers disagree on the order of cause and effect?
+      <div class="walk">
+        <div class="ln">No. Causally connected events keep their order.</div>
+      </div>
+    </div>
+    <div class="remember">Same laws in all inertial frames; same speed of light.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Lorentz transformations">
+    <h2>Step 4 · Lorentz transformations</h2>
+    <div class="idea">$x' = \gamma(x - vt)$, $t' = \gamma(t - vx/c^2)$, with $y' = y$ and $z' = z$.</div>
+    <div class="example"><span class="tagline">Worked example: $v = 0.6c$, event at $t = 0$, $x = 300$ m</span>
+      <div class="walk">
+        <div class="ln">$\gamma = 1.25$.</div>
+        <div class="ln">$x' = 1.25\times300 = 375$ m.</div>
+        <div class="ln">$t' = -1.25\times0.6\times300/c = -7.5\times10^{-7}$ s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Show that $c^2t'^2 - x'^2$ equals $c^2t^2 - x^2$ for this event.
+      <div class="walk">
+        <div class="ln">$(225)^2 - 375^2 = -90000 = -300^2$.</div>
+      </div>
+    </div>
+    <div class="remember">$x' = \gamma(x-vt)$, $t' = \gamma(t - vx/c^2)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Time and length">
+    <h2>Step 5 · Time dilation and length contraction</h2>
+    <div class="idea">A moving clock runs slow, $\Delta t = \gamma\Delta\tau$. A moving rod is shortened along its motion, $L = L_0/\gamma$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q39</span>
+      A light source is switched on and off at a constant frequency $f$. An observer moving with velocity $u$ relative to the source observes the switching frequency to be<br>(A) $f(1-u^2/c^2)^{-1}$ &nbsp; (B) $f(1-u^2/c^2)^{-1/2}$ &nbsp; (C) $f(1-u^2/c^2)$ &nbsp; (D) $f(1-u^2/c^2)^{1/2}$
+      <div class="walk">
+        <div class="ln">The intended effect is time dilation alone.</div>
+        <div class="ln">The period is longer by $\gamma$. The answer is <b>(D)</b>.</div>
+        <div class="ln">The question ignores the changing travel time of the flashes, which gives the Doppler effect.</div>
+      </div>
+    </div>
+    <div class="remember">$\Delta t = \gamma\Delta\tau$; $L = L_0/\gamma$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Velocity addition">
+    <h2>Step 6 · Adding velocities</h2>
+    <div class="idea">$u = \dfrac{u' + v}{1 + u'v/c^2}$. The result never exceeds $c$.</div>
+    <div class="example"><span class="tagline">Worked example: Two speeds of $0.5c$</span>
+      <div class="walk">
+        <div class="ln">$u = 1.0c/1.25 = 0.8c$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Add $0.8c$ and $0.8c$.
+      <div class="walk">
+        <div class="ln">$1.6/1.64 = 0.976c$.</div>
+      </div>
+    </div>
+    <div class="remember">$u = (u'+v)/(1+u'v/c^2)$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Invariant interval">
+    <h2>Step 7 · Four-vectors and the interval</h2>
+    <div class="idea">$s^2 = c^2\Delta t^2 - |\Delta\mathbf r|^2$ is the same in all frames: timelike if positive, spacelike if negative.</div>
+    <div class="example"><span class="tagline">Worked example: Events $5$ ns apart in time and $0.9$ m apart in space</span>
+      <div class="walk">
+        <div class="ln">$c\Delta t = 1.5$ m.</div>
+        <div class="ln">$s^2 = 2.25 - 0.81 = 1.44$ m², timelike.</div>
+        <div class="ln">The proper time is $1.2/c = 4$ ns.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Can a signal join events $3$ ns apart and $2$ m apart?
+      <div class="walk">
+        <div class="ln">$c\Delta t = 0.9 \lt 2$: spacelike, so no.</div>
+      </div>
+    </div>
+    <div class="remember">Timelike events can be causally linked; spacelike cannot.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Doppler effect">
+    <h2>Step 8 · The relativistic Doppler effect</h2>
+    <div class="idea">For a source approaching head on: $\nu = \nu_0\sqrt{\dfrac{1+\beta}{1-\beta}}$. At right angles only time dilation remains, $\nu = \nu_0/\gamma$.</div>
+    <div class="example"><span class="tagline">Worked example: $\beta = 0.6$, approaching</span>
+      <div class="walk">
+        <div class="ln">$\sqrt{1.6/0.4} = 2$.</div>
+        <div class="ln">The frequency doubles.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the factor when the same source recedes.
+      <div class="walk">
+        <div class="ln">$1/2$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sqrt{(1+\beta)/(1-\beta)}$ on approach.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="4-momentum & relativistic collisions">
+    <h2>Step 9 · Energy and momentum</h2>
+    <div class="idea">$E = \gamma mc^2$, $\mathbf p = \gamma m\mathbf v$, $E^2 = p^2c^2 + m^2c^4$ and $\mathbf v = c^2\mathbf p/E$.</div>
+    <div class="example"><span class="tagline">Worked example: Kinetic energy equal to the rest energy</span>
+      <div class="walk">
+        <div class="ln">$\gamma = 2$.</div>
+        <div class="ln">$\beta = \sqrt{3}/2 = 0.866$.</div>
+        <div class="ln">$pc = \sqrt3 mc^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\beta$ for a muon of total energy $315$ MeV and rest energy $105$ MeV.
+      <div class="walk">
+        <div class="ln">$\gamma = 3$, so $\beta = \sqrt8/3 = 0.943$.</div>
+      </div>
+    </div>
+    <div class="remember">$E^2 = p^2c^2+m^2c^4$; $v = c^2p/E$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Two-body decay">
+    <h2>Step 10 · A decay at rest</h2>
+    <div class="idea">In the rest frame of $M$ the two products have equal and opposite momenta: $E_1 = \dfrac{(M^2 + m_1^2 - m_2^2)c^2}{2M}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2011, Part C, Q60</span>
+      Consider $\tau^- \to \pi^- + \nu_\tau$ in the rest frame of the $\tau$. The masses are $M_\tau$, $M_\pi$ and zero. Find the energy and the speed of the pion.
+      <div class="walk">
+        <div class="ln">$E_\pi = \dfrac{(M_\tau^2 + M_\pi^2)c^2}{2M_\tau}$.</div>
+        <div class="ln">$p_\pi c = \dfrac{(M_\tau^2 - M_\pi^2)c^2}{2M_\tau}$.</div>
+        <div class="ln">$v = c^2p/E = \dfrac{M_\tau^2 - M_\pi^2}{M_\tau^2 + M_\pi^2}c$.</div>
+        <div class="ln">In our copy of the book the matching energy option is printed with $M_\pi$ in the denominator, a misprint.</div>
+      </div>
+    </div>
+    <div class="remember">$E_1 = (M^2+m_1^2-m_2^2)c^2/2M$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Threshold energy">
+    <h2>Step 11 · Threshold in a collision</h2>
+    <div class="idea">$(\sum E)^2 - (\sum p)^2c^2$ is invariant, and at threshold the products move together. So $T_{th} = \dfrac{(\sum m_f)^2 - (m_1 + m_2)^2}{2m_2}c^2$.</div>
+    <div class="example"><span class="tagline">Worked example: $p + p \to p + p + p + \bar p$</span>
+      <div class="walk">
+        <div class="ln">$T = (16 - 4)m_p/2 = 6m_p$.</div>
+        <div class="ln">$T = 5.6$ GeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the photon threshold for $\gamma + e^- \to e^- + e^- + e^+$ on an electron at rest.
+      <div class="walk">
+        <div class="ln">$(9 - 1)m_e/2 = 4m_e$.</div>
+        <div class="ln">$2.04$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">Use the invariant mass, with all products at rest in the CM frame.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Fields and potentials">
+    <h2>Step 12 · Relativity and electromagnetism</h2>
+    <div class="idea">$(\phi/c, \mathbf A)$ and $(c\rho, \mathbf J)$ are four-vectors, and $\mathbf E\cdot\mathbf B$ and $E^2 - c^2B^2$ are invariant.</div>
+    <div class="example"><span class="tagline">Worked example: A pure electric field in one frame</span>
+      <div class="walk">
+        <div class="ln">$\mathbf E\cdot\mathbf B = 0$ and $E^2 - c^2B^2 \gt 0$.</div>
+        <div class="ln">No frame can turn it into a pure magnetic field.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Can a plane light wave be turned into a field with $\mathbf B = 0$?
+      <div class="walk">
+        <div class="ln">No. Both invariants are zero in every frame.</div>
+      </div>
+    </div>
+    <div class="remember">$\mathbf E\cdot\mathbf B$ and $E^2 - c^2B^2$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 13 · How the exam asks about this</h2>
+    <div class="idea">Write the invariant first; it often removes the need for a transformation.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A particle of mass $m$ and energy $E = 2mc^2$ strikes an identical particle at rest and they stick. Find the mass of the composite.
+      <div class="walk">
+        <div class="ln">$M^2 = 2m^2 + 2mE/c^2 = 6m^2$.</div>
+        <div class="ln">$M = \sqrt6 m$.</div>
+      </div>
+    </div>
+    <div class="remember">$M^2c^4 = (E_1+E_2)^2 - p^2c^2$.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 14 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the length of a $1$ m rod moving at $0.8c$.
+      <div class="walk">
+        <div class="ln">$0.6$ m.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the speed at which the momentum is $mc$.
+      <div class="walk">
+        <div class="ln">$\gamma\beta = 1$, so $\beta = 1/\sqrt2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that a free electron cannot absorb a photon.
+      <div class="walk">
+        <div class="ln">$(p_e + p_\gamma)^2 = m^2$ would need $p_e\cdot p_\gamma = 0$.</div>
+        <div class="ln">That is impossible for a massive particle and a photon of non-zero energy.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 15 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why do atmospheric muons reach the ground?<br>(2) Why is the threshold more than the mass that is created?
+      <div class="walk">
+        <div class="ln">(1) Their lifetime is dilated, or in their frame the atmosphere is contracted.</div>
+        <div class="ln">(2) The products must carry the initial momentum.</div>
       </div>
     </div>
   </section>

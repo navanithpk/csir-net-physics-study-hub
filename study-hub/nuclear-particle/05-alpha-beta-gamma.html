@@ -32,16 +32,206 @@
   <p class="meta">Module 9 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Alpha decay">
-    <h2>Step 1 · Alpha decay &amp; Gamow tunnelling</h2>
-    <div class="idea">• ${}^A_Z X \to {}^{A-4}_{Z-2} Y + {}^4_2\text{He}$.<br>• Kinetic energy of $\alpha$: $K_\alpha = \dfrac{A-4}{A} Q_\alpha$.<br>• <b>Geiger–Nuttall law:</b> $\ln \lambda \propto -Z/\sqrt{Q_\alpha}$ (from WKB tunnelling through the Coulomb barrier).</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Three ways to settle down</h2>
+    <p>An unstable nucleus can throw out a helium nucleus, turn a neutron into a proton, or emit a photon.</p>
+    <div class="idea">Energy, angular momentum and parity decide which happens, and how fast.</div>
   </section>
 
-  <section class="step" data-title="Beta & gamma decay">
-    <h2>Step 2 · Beta &amp; gamma decay selection rules</h2>
-    <div class="idea">• <b>$\beta^-$ decay:</b> $n \to p + e^- + \bar{\nu}_e$ (continuous $e^-$ spectrum up to $Q$).<br>• <b>$\beta^+$ decay:</b> $p \to n + e^+ + \nu_e$ (requires $(M_i - M_f)c^2 &gt; 2m_e c^2$, where $M_i$ and $M_f$ are <b>atomic</b> masses).<br>• <b>Allowed $\beta$ transitions</b> ($L = 0$):<br>
-    – <b>Fermi:</b> $\Delta J = 0$, no parity change.<br>
-    – <b>Gamow–Teller:</b> $\Delta J = 0, \pm 1$ ($0 \not\to 0$), no parity change.<br>• <b>Gamma decay:</b> $E\lambda$ has parity $(-1)^\lambda$; $M\lambda$ has parity $(-1)^{\lambda+1}$. ($0 \to 0$ single-photon $\gamma$ is strictly forbidden!).</div>
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) How do $Z$ and $A$ change in alpha decay?<br>(2) Name the particles emitted in $\beta^-$ decay.<br>(3) What spin has a photon?
+      <div class="walk">
+        <div class="ln">(1) $Z$ falls by $2$ and $A$ by $4$.</div>
+        <div class="ln">(2) An electron and an electron antineutrino.</div>
+        <div class="ln">(3) $1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Alpha energetics">
+    <h2>Step 3 · Energy sharing in alpha decay</h2>
+    <div class="idea">The two products have equal momenta, so $K_\alpha = \dfrac{A-4}{A}Q$.</div>
+    <div class="example"><span class="tagline">Worked example: $^{238}$U with $Q = 4.27$ MeV</span>
+      <div class="walk">
+        <div class="ln">$K_\alpha = 4.27\times234/238$.</div>
+        <div class="ln">$K_\alpha = 4.20$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the recoil energy of the daughter.
+      <div class="walk">
+        <div class="ln">$4.27 - 4.20 = 0.07$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">$K_\alpha = Q(A-4)/A$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Tunnelling">
+    <h2>Step 4 · Gamow's tunnelling theory</h2>
+    <div class="idea">The alpha particle tunnels through the Coulomb barrier, so $\ln\lambda \approx a - b\,Z/\sqrt Q$. This is the Geiger–Nuttall law.</div>
+    <div class="example"><span class="tagline">Worked example: Why the range of half-lives is enormous</span>
+      <div class="walk">
+        <div class="ln">$Q$ appears inside an exponent.</div>
+        <div class="ln">A change from $4$ to $9$ MeV changes the half-life by over twenty powers of ten.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which alpha emitter lives longer, one with a small or a large $Q$?
+      <div class="walk">
+        <div class="ln">The one with the small $Q$.</div>
+      </div>
+    </div>
+    <div class="remember">$\ln\lambda$ falls linearly with $Z/\sqrt Q$, from barrier tunnelling.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Beta spectrum">
+    <h2>Step 5 · The three kinds of beta decay</h2>
+    <div class="idea">$\beta^-$: $n \to pe^-\bar\nu_e$. $\beta^+$: $p \to ne^+\nu_e$. Electron capture: $pe^- \to n\nu_e$. The electron spectrum is continuous because three bodies share the energy.</div>
+    <p>In atomic masses, $\beta^-$ needs $M_i \gt M_f$, capture needs $M_i \gt M_f$ plus the electron's binding energy, and $\beta^+$ needs $(M_i - M_f)c^2 \gt 2m_ec^2$.</p>
+    <div class="example"><span class="tagline">Worked example: An atomic mass difference of $0.6$ MeV</span>
+      <div class="walk">
+        <div class="ln">Electron capture is possible.</div>
+        <div class="ln">$\beta^+$ is not, since $0.6 \lt 1.02$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Is the emitted neutrino spectrum in electron capture continuous?
+      <div class="walk">
+        <div class="ln">No. It is a two-body final state with a single energy.</div>
+      </div>
+    </div>
+    <div class="remember">$\beta^-$: $\Delta M \gt 0$; $\beta^+$: $\Delta M c^2 \gt 2m_ec^2$; capture: just above the binding energy.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Beta selection rules">
+    <h2>Step 6 · Allowed transitions</h2>
+    <div class="idea">Allowed decays carry no orbital angular momentum and do not change parity. Fermi: $\Delta J = 0$. Gamow–Teller: $\Delta J = 0, \pm1$, but not $0 \to 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Classify $0^+ \to 0^+$ and $1^+ \to 0^+$</span>
+      <div class="walk">
+        <div class="ln">$0^+ \to 0^+$ is pure Fermi.</div>
+        <div class="ln">$1^+ \to 0^+$ is pure Gamow–Teller.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Classify the decay of the free neutron, $\tfrac12^+ \to \tfrac12^+$.
+      <div class="walk">
+        <div class="ln">It is mixed Fermi and Gamow–Teller.</div>
+      </div>
+    </div>
+    <div class="remember">No parity change; Fermi $\Delta J=0$; Gamow–Teller $\Delta J = 0,\pm1$, not $0\to0$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Parity violation">
+    <h2>Step 7 · Parity is violated</h2>
+    <div class="idea">In the decay of polarised cobalt-60, Wu found more electrons emitted opposite to the nuclear spin. The weak interaction distinguishes left from right.</div>
+    <div class="example"><span class="tagline">Worked example: Why this shows it</span>
+      <div class="walk">
+        <div class="ln">Spin is unchanged by reflection.</div>
+        <div class="ln">The electron momentum reverses.</div>
+        <div class="ln">An asymmetry along the spin therefore breaks parity.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the helicity of the neutrino?
+      <div class="walk">
+        <div class="ln">Left-handed, $-1$.</div>
+      </div>
+    </div>
+    <div class="remember">Parity is violated in weak decays.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Gamma multipoles">
+    <h2>Step 8 · Gamma decay</h2>
+    <div class="idea">$|J_i - J_f| \le \lambda \le J_i + J_f$ with $\lambda \ge 1$. Electric $E\lambda$ changes parity by $(-1)^\lambda$, magnetic $M\lambda$ by $(-1)^{\lambda+1}$. There is no single-photon $0 \to 0$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q73</span>
+      The ground state of $^{207}$Pb is $\tfrac12^-$ and its first excited state is $\tfrac52^-$. The radiation emitted in the transition to the ground state is<br>(A) E2 and E3 &nbsp; (B) M2 and E3 &nbsp; (C) E2 and M3 &nbsp; (D) M2 and M3
+      <div class="walk">
+        <div class="ln">$\lambda$ is $2$ or $3$.</div>
+        <div class="ln">There is no parity change, which allows E2 and M3.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$E\lambda$: $(-1)^\lambda$; $M\lambda$: $(-1)^{\lambda+1}$; no $0\to0$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Recoil and Mossbauer">
+    <h2>Step 9 · Recoil and the Mössbauer effect</h2>
+    <div class="idea">A free nucleus recoils with $E_R = E_\gamma^2/2Mc^2$. In a crystal the whole lattice can take the recoil, so emission and resonant absorption are recoil free.</div>
+    <div class="example"><span class="tagline">Worked example: $E_\gamma = 1$ MeV with $A = 100$</span>
+      <div class="walk">
+        <div class="ln">$Mc^2 = 93100$ MeV.</div>
+        <div class="ln">$E_R = 5.4$ eV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By what factor does the recoil energy change if $E_\gamma$ is ten times smaller?
+      <div class="walk">
+        <div class="ln">It is $100$ times smaller.</div>
+      </div>
+    </div>
+    <div class="remember">$E_\gamma^2/2Mc^2$; the Mössbauer effect removes it.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 10 · How the exam asks about this</h2>
+    <div class="idea">Selection rules decide most questions. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      Name the lowest multipole in the transition $2^+ \to 0^+$.
+      <div class="walk">
+        <div class="ln">$\lambda = 2$ with no parity change.</div>
+        <div class="ln">E2.</div>
+      </div>
+    </div>
+    <div class="remember">Take the lowest allowed $\lambda$ with the right parity.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 11 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) What is the daughter of $^{14}$C after $\beta^-$ decay?
+      <div class="walk">
+        <div class="ln">$^{14}$N.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the multipoles for $1^- \to 0^+$.
+      <div class="walk">
+        <div class="ln">$\lambda = 1$ with a parity change: E1.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Derive $K_\alpha = Q(A-4)/A$.
+      <div class="walk">
+        <div class="ln">Equal momenta give $K_\alpha/K_d = M_d/M_\alpha$.</div>
+        <div class="ln">With $K_\alpha + K_d = Q$ the result follows.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 12 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why was the neutrino proposed?<br>(2) Why can a $0^+ \to 0^+$ transition not emit one photon?
+      <div class="walk">
+        <div class="ln">(1) To conserve energy and angular momentum in the continuous beta spectrum.</div>
+        <div class="ln">(2) A photon carries at least one unit of angular momentum.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

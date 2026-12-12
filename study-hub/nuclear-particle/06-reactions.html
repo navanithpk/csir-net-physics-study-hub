@@ -33,24 +33,106 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
-  <section class="step" data-title="Q-value & threshold">
-    <h2>Step 1 · $Q$-value and threshold energy</h2>
-    <div class="idea">For $a + X \to Y + b$:<br>
-    • $Q = (M_a + M_X - M_Y - M_b)c^2$. If $Q &gt; 0$, exothermic; if $Q &lt; 0$, endothermic.<br>
-    • <b>Threshold kinetic energy</b> (non-relativistic, target $X$ at rest):
-    $$K_{\text{th}} = -Q\left(1 + \frac{m_a}{M_X}\right).$$
-    • <b>Relativistic threshold</b> (using invariant mass $s = (P_a + P_X)^2$): $E_{\text{th}} = \dfrac{(\sum M_{\text{final}})^2 - m_a^2 - M_X^2}{2 M_X}c^2$.</div>
+  <section class="step" data-title="Why this matters">
+    <h2>Energy from the nucleus</h2>
+    <p>The Sun shines by fusing hydrogen, and a reactor runs on splitting uranium.</p>
+    <div class="idea">Masses fix the energy released, and cross-sections fix the rate.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Fission & fusion">
-    <h2>Step 2 · Fission, fusion &amp; cross-sections</h2>
-    <div class="idea">• <b>Fission:</b> heavy nucleus ($A \sim 235$) splits into two medium nuclei ($A \sim 100$–$140$), releasing $\sim 200\text{ MeV}$ per fission.<br>• <b>Fusion:</b> light nuclei ($^2\text{H} + {}^3\text{H} \to {}^4\text{He} + n + 17.6\text{ MeV}$) combine; requires overcoming the Coulomb barrier.<br>• <b>Reaction rate:</b> $R = n\,\sigma\,\Phi$ (1 barn $= 10^{-28}\text{ m}^2$).</div>
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Define the $Q$ value.<br>(2) What is one barn?<br>(3) Roughly what is the binding energy per nucleon of iron?
+      <div class="walk">
+        <div class="ln">(1) The initial rest energy minus the final rest energy.</div>
+        <div class="ln">(2) $10^{-28}$ m².</div>
+        <div class="ln">(3) About $8.8$ MeV.</div>
+      </div>
+    </div>
   </section>
 
   <!-- STEP 3 -->
+  <section class="step" data-title="Q-value & threshold">
+    <h2>Step 3 · Q value and threshold</h2>
+    <div class="idea">$Q = (M_a + M_X - M_Y - M_b)c^2$. For $Q \lt 0$ the threshold is $K_{th} = -Q\left(1 + \dfrac{m_a}{M_X}\right)$, non-relativistically.</div>
+    <div class="example"><span class="tagline">Worked example: $p + {}^7\text{Li} \to {}^7\text{Be} + n$ with $Q = -1.644$ MeV</span>
+      <div class="walk">
+        <div class="ln">$K_{th} = 1.644\times(1 + 1/7)$.</div>
+        <div class="ln">$K_{th} = 1.88$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In $d + t \to \alpha + n$ with $Q = 17.6$ MeV from rest, find the neutron energy.
+      <div class="walk">
+        <div class="ln">Momenta are equal, so the lighter particle takes $4/5$.</div>
+        <div class="ln">$14.1$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">$-Q(1 + m_a/M_X)$, non-relativistically.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Relativistic threshold">
+    <h2>Step 4 · Relativistic thresholds</h2>
+    <div class="idea">At threshold the products move together, so $T_{th} = \dfrac{(\sum m_f)^2 - (m_a + m_X)^2}{2m_X}c^2$.</div>
+    <div class="example"><span class="tagline">Worked example: $p + p \to p + p + \pi^0$, with $m_p = 938$ and $m_\pi = 135$ MeV</span>
+      <div class="walk">
+        <div class="ln">$T = 2m_\pi + m_\pi^2/2m_p$.</div>
+        <div class="ln">$T = 270 + 9.7 = 280$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the threshold for $p + p \to p + p + p + \bar p$ on a proton at rest.
+      <div class="walk">
+        <div class="ln">$T = (16 - 4)m_p/2 = 6m_p$.</div>
+        <div class="ln">$5.6$ GeV.</div>
+      </div>
+    </div>
+    <div class="remember">$T = [(\sum m_f)^2 - (m_a+m_X)^2]/2m_X$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Coulomb barrier">
+    <h2>Step 5 · The Coulomb barrier</h2>
+    <div class="idea">$V = \dfrac{1.44\,Z_1Z_2}{R}$ MeV, with $R = R_1 + R_2$ in fm.</div>
+    <div class="example"><span class="tagline">Worked example: A proton on $^{12}$C, with $R_0 = 1.2$ fm</span>
+      <div class="walk">
+        <div class="ln">$R = 1.2(1 + 2.29) = 3.95$ fm.</div>
+        <div class="ln">$V = 1.44\times6/3.95 = 2.2$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why can fusion occur in the Sun at only about $1$ keV per particle?
+      <div class="walk">
+        <div class="ln">Protons tunnel through the barrier, and the fast tail of the distribution helps.</div>
+      </div>
+    </div>
+    <div class="remember">$1.44Z_1Z_2/R$ MeV with R in fm.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Cross-sections">
+    <h2>Step 6 · Cross-sections and attenuation</h2>
+    <div class="idea">The reaction rate per target is $\sigma\Phi$. A beam is attenuated as $e^{-n\sigma x}$, with mean free path $1/n\sigma$.</div>
+    <div class="example"><span class="tagline">Worked example: $n = 5\times10^{28}$ m⁻³ and $\sigma = 2$ barn</span>
+      <div class="walk">
+        <div class="ln">$n\sigma = 10$ m⁻¹.</div>
+        <div class="ln">The mean free path is $0.1$ m.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What fraction of the beam survives a $20$ cm thick target?
+      <div class="walk">
+        <div class="ln">$e^{-2} = 0.135$.</div>
+      </div>
+    </div>
+    <div class="remember">$I = I_0e^{-n\sigma x}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="Compound nucleus and direct reactions">
-    <h2>Step 3 · Reaction mechanisms</h2>
+    <h2>Step 7 · Reaction mechanisms</h2>
     <div class="idea">In a compound-nucleus reaction the projectile is absorbed and the energy is shared, over about $10^{-16}$ s. A direct reaction happens in one step, over about $10^{-22}$ s.</div>
     <p>The compound nucleus forgets how it was formed (Bohr), and its angular distribution is symmetric about $90^\circ$. Direct reactions, such as $(d,p)$ stripping, are peaked forward.</p>
     <div class="example"><span class="tagline">Worked example: The lifetime of a resonance of width $\Gamma = 0.1$ eV</span>
@@ -65,7 +147,134 @@
         <div class="ln">A long-lived intermediate state, so a compound nucleus.</div>
       </div>
     </div>
-    <div class="remember">Compound: slow, symmetric about 90°, independent of formation; direct: fast and forward peaked.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Resonances">
+    <h2>Step 8 · The Breit–Wigner shape</h2>
+    <div class="idea">$\sigma(E) \propto \dfrac{\Gamma_{in}\Gamma_{out}}{(E - E_0)^2 + \Gamma^2/4}$, with $\Gamma$ the total width.</div>
+    <div class="example"><span class="tagline">Worked example: At $E = E_0 \pm \Gamma/2$</span>
+      <div class="walk">
+        <div class="ln">The denominator becomes $\Gamma^2/2$.</div>
+        <div class="ln">The cross-section is half its peak: $\Gamma$ is the full width at half maximum.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Partial widths of $0.6$ and $0.4$ eV make up the total. What fraction decays by the first?
+      <div class="walk">
+        <div class="ln">$0.6$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Gamma_{in}\Gamma_{out}/[(E-E_0)^2+\Gamma^2/4]$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Fission">
+    <h2>Step 9 · Fission</h2>
+    <div class="idea">A heavy nucleus splits into two medium ones, releasing about $200$ MeV. The surface energy resists, and the Coulomb energy drives it.</div>
+    <p>Thermal neutrons fission $^{235}$U, because pairing makes the absorbed neutron release more energy than the barrier. $^{238}$U needs fast neutrons.</p>
+    <div class="example"><span class="tagline">Worked example: Estimate the energy release</span>
+      <div class="walk">
+        <div class="ln">Binding per nucleon rises from about $7.6$ to $8.5$ MeV.</div>
+        <div class="ln">$235\times0.9 = 210$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many fissions per second give $1$ MW? (Take $200$ MeV each.)
+      <div class="walk">
+        <div class="ln">$200$ MeV $= 3.2\times10^{-11}$ J.</div>
+        <div class="ln">$3.1\times10^{16}$ per second.</div>
+      </div>
+    </div>
+    <div class="remember">Pairing energy gained on capture exceeds the fission barrier.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Chain reaction">
+    <h2>Step 10 · The chain reaction</h2>
+    <div class="idea">The multiplication factor $k$ is the number of fissions caused by one fission. $k = 1$ is critical. A moderator slows neutrons, and control rods absorb them.</div>
+    <div class="example"><span class="tagline">Worked example: Why is hydrogen a good moderator?</span>
+      <div class="walk">
+        <div class="ln">A neutron can lose all its energy to a proton in one head-on collision.</div>
+        <div class="ln">But hydrogen also absorbs neutrons, so heavy water or graphite is used with natural uranium.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What makes a reactor controllable?
+      <div class="walk">
+        <div class="ln">A small fraction of neutrons is delayed by seconds.</div>
+      </div>
+    </div>
+    <div class="remember">Slow neutrons, absorb them, and make control slow enough.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Fusion">
+    <h2>Step 11 · Fusion</h2>
+    <div class="idea">Light nuclei release energy on joining. In the Sun four protons make one helium nucleus and release $26.7$ MeV.</div>
+    <div class="example"><span class="tagline">Worked example: $d + t$</span>
+      <div class="walk">
+        <div class="ln">$^2\text H + {}^3\text H \to {}^4\text{He} + n$.</div>
+        <div class="ln">$Q = 17.6$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why does energy come from both fusion of light nuclei and fission of heavy ones?
+      <div class="walk">
+        <div class="ln">Both move towards the peak of the binding curve near iron.</div>
+      </div>
+    </div>
+    <div class="remember">About 26.7 MeV per helium-4.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Expect a threshold or a kinematic share. These are CSIR-style questions written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part C</span>
+      A $\gamma$ ray splits a deuteron at rest, whose binding energy is $2.22$ MeV. Find the threshold, to the first correction. (Take $M_dc^2 = 1876$ MeV.)
+      <div class="walk">
+        <div class="ln">$E_{th} = B\left(1 + B/2M_dc^2\right)$.</div>
+        <div class="ln">$E_{th} = 2.2213$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">Momentum conservation forces the products to recoil.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Is a reaction with $Q = +3$ MeV exothermic?
+      <div class="walk">
+        <div class="ln">Yes.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the barrier for two deuterons with $R = 3$ fm.
+      <div class="walk">
+        <div class="ln">$0.48$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the largest energy fraction a neutron loses on carbon.
+      <div class="walk">
+        <div class="ln">$4\times12/13^2 = 0.28$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the threshold larger than $|Q|$?<br>(2) Why is symmetry about $90^\circ$ a sign of a compound nucleus?
+      <div class="walk">
+        <div class="ln">(1) Part of the energy stays in the motion of the centre of mass.</div>
+        <div class="ln">(2) The nucleus has forgotten the beam direction, apart from angular momentum.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

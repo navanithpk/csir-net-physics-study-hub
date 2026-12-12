@@ -32,17 +32,232 @@
   <p class="meta">Module 2 · Lesson 06 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Inertia tensor & Euler's equations">
-    <h2>Step 1 · Inertia tensor &amp; Euler's equations</h2>
-    <div class="idea">• <b>Inertia tensor:</b> $I_{ij} = \sum_\alpha m_\alpha (r_\alpha^2 \delta_{ij} - x_{\alpha,i} x_{\alpha,j})$, $\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$, $T_{\text{rot}} = \frac{1}{2}\boldsymbol{\omega}\cdot\mathbf{L}$.<br>• <b>Principal axes:</b> diagonalise $I_{ij}$ to get $(I_1, I_2, I_3)$.<br>• <b>Euler's equations</b> (in the body frame):
-    $$I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 = \tau_1 \quad (\text{and cyclic}).$$</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Why a thrown phone tumbles</h2>
+    <p>Toss a phone about its middle axis and it flips over, again and again.</p>
+    <div class="idea">Rotation of a rigid body is governed by three moments of inertia, not one.</div>
   </section>
 
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the moment of inertia of a disc about its axis.<br>(2) State the parallel-axis theorem.<br>(3) Which way does the Coriolis force point for a moving object in a rotating frame?
+      <div class="walk">
+        <div class="ln">(1) $\tfrac12MR^2$.</div>
+        <div class="ln">(2) $I = I_{cm} + Md^2$.</div>
+        <div class="ln">(3) Along $-\boldsymbol\omega\times\mathbf v$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Degrees of freedom">
+    <h2>Step 3 · Coordinates of a rigid body</h2>
+    <div class="idea">A rigid body in $3$ dimensions has $6$ degrees of freedom: $3$ of position and $3$ of orientation, for example Euler angles.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part C, Q62</span>
+      The number of degrees of freedom of a rigid body in $d$ space dimensions is<br>(A) $2d$ &nbsp; (B) $6$ &nbsp; (C) $d(d+1)/2$ &nbsp; (D) $d!$
+      <div class="walk">
+        <div class="ln">Translations give $d$.</div>
+        <div class="ln">Rotations are planes: $d(d-1)/2$.</div>
+        <div class="ln">The sum is $d(d+1)/2$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$d(d+1)/2$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Inertia tensor">
+    <h2>Step 4 · The inertia tensor</h2>
+    <div class="idea">$I_{ij} = \sum m(r^2\delta_{ij} - x_ix_j)$, with $L_i = I_{ij}\omega_j$ and $T = \tfrac12\boldsymbol\omega\cdot\mathbf L$. In general $\mathbf L$ is not parallel to $\boldsymbol\omega$.</div>
+    <div class="example"><span class="tagline">Worked example: A single mass $m$ at $(a, a, 0)$</span>
+      <div class="walk">
+        <div class="ln">$I_{xx} = I_{yy} = ma^2$ and $I_{zz} = 2ma^2$.</div>
+        <div class="ln">$I_{xy} = -ma^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\mathbf L$ for this mass when $\boldsymbol\omega = \omega\hat x$.
+      <div class="walk">
+        <div class="ln">$L_x = ma^2\omega$ and $L_y = -ma^2\omega$.</div>
+      </div>
+    </div>
+    <div class="remember">$I_{ij} = \sum m(r^2\delta_{ij} - x_ix_j)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Principal axes">
+    <h2>Step 5 · Principal axes</h2>
+    <div class="idea">The eigenvectors of $I_{ij}$ are principal axes, where $\mathbf L \parallel \boldsymbol\omega$. A symmetry axis is always one of them.</div>
+    <div class="example"><span class="tagline">Worked example: Diagonalise the example above</span>
+      <div class="walk">
+        <div class="ln">In the $xy$ block: $ma^2\begin{pmatrix}1 &amp; -1\\ -1 &amp; 1\end{pmatrix}$.</div>
+        <div class="ln">Its eigenvalues are $0$ and $2ma^2$.</div>
+        <div class="ln">The zero belongs to the axis through the mass.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write the principal moments of a thin square plate of mass $M$ and side $a$ about its centre.
+      <div class="walk">
+        <div class="ln">$Ma^2/12$, $Ma^2/12$ and $Ma^2/6$.</div>
+      </div>
+    </div>
+    <div class="remember">Eigenvectors of the inertia tensor, where L is parallel to ω.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Standard moments">
+    <h2>Step 6 · Moments you should know</h2>
+    <div class="idea">About the centre: rod $ML^2/12$, disc $MR^2/2$, solid sphere $\tfrac25MR^2$, hollow sphere $\tfrac23MR^2$, ring $MR^2$.</div>
+    <div class="example"><span class="tagline">Worked example: A disc about a diameter</span>
+      <div class="walk">
+        <div class="ln">The perpendicular-axis theorem gives $I_z = I_x + I_y$.</div>
+        <div class="ln">So $I_x = MR^2/4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the moment of inertia of a rod about one end.
+      <div class="walk">
+        <div class="ln">$ML^2/12 + M(L/2)^2 = ML^2/3$.</div>
+      </div>
+    </div>
+    <div class="remember">Parallel: $I = I_{cm} + Md^2$; perpendicular (flat body): $I_z = I_x + I_y$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Rolling">
+    <h2>Step 7 · Rolling without slipping</h2>
+    <div class="idea">With $I = kMR^2$, the kinetic energy is $\tfrac12Mv^2(1 + k)$, so down a height $h$: $v^2 = \dfrac{2gh}{1+k}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part B, Q45</span>
+      A uniform cylinder of radius $r$ and a uniform sphere of radius $R$ are released on an inclined plane with their centres of mass at the same height, and roll without slipping. If the sphere reaches the bottom with speed $V$, the speed of the cylinder there is<br>(A) $V\sqrt{14rl/15R^2}$ &nbsp; (B) $4V\sqrt{r/15R}$ &nbsp; (C) $4V/\sqrt{15}$ &nbsp; (D) $V\sqrt{14/15}$
+      <div class="walk">
+        <div class="ln">Sphere: $V^2 = 10gh/7$.</div>
+        <div class="ln">Cylinder: $v^2 = 4gh/3$.</div>
+        <div class="ln">$v^2/V^2 = 14/15$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$v^2 = 2gh/(1+k)$ with $I = kMR^2$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Euler's equations">
+    <h2>Step 8 · Euler's equations</h2>
+    <div class="idea">In the body frame along principal axes: $I_1\dot\omega_1 - (I_2 - I_3)\omega_2\omega_3 = \tau_1$, and cyclically.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2011, Part C, Q48 (first part)</span>
+      A rigid body with distinct principal moments $I_1, I_2, I_3$ rotates freely about a fixed point. The equilibrium points in $(\omega_1, \omega_2, \omega_3)$ space include<br>(A) $(1,-1,0), (-1,0,1), (0,-1,1)$ &nbsp; (B) $(1,1,0), (1,0,1), (0,1,1)$<br>(C) $(1,0,0), (0,1,0), (0,0,1)$ &nbsp; (D) $(1,1,1), (-1,-1,-1), (0,0,0)$
+      <div class="walk">
+        <div class="ln">All $\dot\omega_i$ vanish only if at most one $\omega_i$ is non-zero.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$I_1\dot\omega_1 - (I_2-I_3)\omega_2\omega_3 = \tau_1$ and cyclic.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Constants and stability">
+    <h2>Step 9 · Conserved quantities and stability</h2>
+    <div class="idea">With no torque, $2T = \sum I_i\omega_i^2$ and $L^2 = \sum I_i^2\omega_i^2$ are constant. Rotation about the intermediate axis is unstable.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2011, Part C, Q48 (second part)</span>
+      For the same free body, the constants of motion are<br>(A) $\sum\omega_i^2$ and $\sum I_i\omega_i$ &nbsp; (B) $\sum I_i\omega_i^2$ and $\sum I_i^2\omega_i^2$<br>(C) $\sum I_i\omega_i^2$ and $\sum\omega_i$ &nbsp; (D) $\sum\omega_i^2$ and $\sum I_i^2\omega_i^2$
+      <div class="walk">
+        <div class="ln">These are twice the kinetic energy and $L^2$.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The one with the intermediate moment of inertia.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Symmetric top">
+    <h2>Step 10 · Free precession of a symmetric body</h2>
+    <div class="idea">For $I_1 = I_2$, $\omega_3$ is constant and $(\omega_1, \omega_2)$ rotate at $\Omega = \dfrac{I_3 - I_1}{I_1}\omega_3$.</div>
+    <div class="example"><span class="tagline">Worked example: The Earth, with $(I_3 - I_1)/I_1 \approx 1/305$</span>
+      <div class="walk">
+        <div class="ln">$\Omega = \omega_3/305$.</div>
+        <div class="ln">The predicted period is $305$ days.</div>
+        <div class="ln">The observed Chandler wobble is about $430$ days, because the Earth is not rigid.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A fast top of spin $\omega_s$ has weight $Mg$ acting at a distance $d$. Find the precession rate.
+      <div class="walk">
+        <div class="ln">$\Omega = \tau/L = Mgd/I_3\omega_s$.</div>
+      </div>
+    </div>
+    <div class="remember">$\Omega = Mgd/I_3\omega_s$.</div>
+  </section>
+
+  <!-- STEP 11 -->
   <section class="step" data-title="Coriolis & centrifugal forces">
-    <h2>Step 2 · Non-inertial (rotating) frames</h2>
-    <div class="idea">In a frame rotating with angular velocity $\boldsymbol{\omega}$:
-    $$\mathbf{F}_{\text{eff}} = \mathbf{F} - 2m(\boldsymbol{\omega}\times\mathbf{v}') - m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r}').$$
-    • <b>Coriolis force:</b> $-2m(\boldsymbol{\omega}\times\mathbf{v}')$ (deflects moving objects to the right in the Northern Hemisphere; Foucault pendulum).<br>• <b>Centrifugal force:</b> $-m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r}')$ (points radially outward).</div>
+    <h2>Step 11 · Rotating frames</h2>
+    <div class="idea">In a frame rotating at constant $\boldsymbol\omega$: $\mathbf F_{eff} = \mathbf F - 2m\,\boldsymbol\omega\times\mathbf v - m\,\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$.</div>
+    <p>The second term is the Coriolis force and the third is the centrifugal force. In the northern hemisphere a moving object is deflected to the right.</p>
+    <div class="example"><span class="tagline">Worked example: Apparent weight at the equator</span>
+      <div class="walk">
+        <div class="ln">$g_{eff} = g - \omega^2R$.</div>
+        <div class="ln">$\omega^2R = (7.29\times10^{-5})^2\times6.37\times10^6 = 0.034$ m/s².</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      At latitude $\lambda$, how long does a Foucault pendulum's plane take to turn once?
+      <div class="walk">
+        <div class="ln">$24/\sin\lambda$ hours.</div>
+      </div>
+    </div>
+    <div class="remember">Coriolis $-2m\boldsymbol\omega\times\mathbf v$; centrifugal $-m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Expect a moment of inertia, an energy share, or a property of free rotation. This is a CSIR-style question written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      What fraction of the kinetic energy of a rolling solid sphere is rotational?
+      <div class="walk">
+        <div class="ln">$k/(1+k)$ with $k = 2/5$.</div>
+        <div class="ln">$2/7$.</div>
+      </div>
+    </div>
+    <div class="remember">$k/(1+k)$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $I$ of a $2$ kg disc of radius $0.5$ m about its axis.
+      <div class="walk">
+        <div class="ln">$0.25$ kg m².</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Which reaches the bottom of an incline first: a ring, a disc or a solid sphere?
+      <div class="walk">
+        <div class="ln">The sphere, then the disc, then the ring.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that rotation about axis $2$ is unstable for $I_1 \lt I_2 \lt I_3$.
+      <div class="walk">
+        <div class="ln">Linearise for small $\omega_1, \omega_3$ with $\omega_2 = \Omega$.</div>
+        <div class="ln">$\ddot\omega_1 = \dfrac{(I_2 - I_3)(I_1 - I_2)}{I_1I_3}\Omega^2\omega_1$.</div>
+        <div class="ln">The coefficient is positive, so $\omega_1$ grows.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why can $\mathbf L$ and $\boldsymbol\omega$ point in different directions?<br>(2) Why does the Coriolis force do no work?
+      <div class="walk">
+        <div class="ln">(1) The mass is not distributed evenly about the axis of rotation.</div>
+        <div class="ln">(2) It is always perpendicular to the velocity.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

@@ -32,17 +32,229 @@
   <p class="meta">Module 2 · Lesson 05 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Equilibrium & normal frequencies">
-    <h2>Step 1 · Small oscillations around equilibrium</h2>
-    <div class="idea">Expand $V(q)$ around a stable minimum $q_0$ ($\partial V/\partial q_i = 0$):
-    $$V \approx \frac{1}{2} \sum_{i,j} V_{ij} \eta_i \eta_j, \qquad T \approx \frac{1}{2} \sum_{i,j} T_{ij} \dot{\eta}_i \dot{\eta}_j,$$
-    where $V_{ij} = \left.\dfrac{\partial^2 V}{\partial q_i \partial q_j}\right|_{q_0}$. The <b>normal frequencies</b> $\omega$ satisfy the secular determinant:
-    $$\det(V - \omega^2 T) = 0.$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Two equal masses $m$ are connected by springs of constant $k$ to walls and by a coupling spring $k'$ between them. Find the two normal frequencies.
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Everything wobbles like a spring</h2>
+    <p>A molecule, a bridge and a crystal all vibrate with a few special frequencies.</p>
+    <div class="idea">Near a stable equilibrium almost every system behaves like a set of independent harmonic oscillators.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the angular frequency of a mass $m$ on a spring of constant $k$.<br>(2) State the condition for a stable equilibrium of $V(x)$.<br>(3) Write the period of a simple pendulum of length $l$.
       <div class="walk">
-        <div class="ln">$T = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$, $V = \begin{pmatrix} k+k' & -k' \\ -k' & k+k' \end{pmatrix}$.</div>
-        <div class="ln">$\det(V - \omega^2 T) = (k+k'-m\omega^2)^2 - k'^2 = 0 \implies \omega_1 = \sqrt{\dfrac{k}{m}}$ (in-phase), $\omega_2 = \sqrt{\dfrac{k+2k'}{m}}$ (out-of-phase).</div>
+        <div class="ln">(1) $\omega = \sqrt{k/m}$.</div>
+        <div class="ln">(2) $V' = 0$ and $V'' \gt 0$.</div>
+        <div class="ln">(3) $T = 2\pi\sqrt{l/g}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="One coordinate">
+    <h2>Step 3 · Frequency from the potential</h2>
+    <div class="idea">Expand about the minimum $x_0$: $V \approx V_0 + \tfrac12V''(x_0)(x - x_0)^2$, so $\omega^2 = V''(x_0)/m$.</div>
+    <div class="example"><span class="tagline">Worked example: A mass $1$ kg in $V = 2x + \dfrac{8}{x}$ joules, $x \gt 0$</span>
+      <div class="walk">
+        <div class="ln">$V' = 2 - 8/x^2 = 0$ gives $x_0 = 2$ m.</div>
+        <div class="ln">$V'' = 16/x^3 = 2$ N/m.</div>
+        <div class="ln">$\omega = \sqrt{2/1} = 1.41$ rad/s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A particle of mass $m$ moves in $V = \dfrac{a}{x^2} - \dfrac{b}{x}$ with $a, b \gt 0$. Find the equilibrium point and the frequency.
+      <div class="walk">
+        <div class="ln">$x_0 = 2a/b$.</div>
+        <div class="ln">$V''(x_0) = 6a/x_0^4 - 2b/x_0^3 = b^4/8a^3$.</div>
+        <div class="ln">$\omega^2 = b^4/8a^3m$.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega^2 = V''(x_0)/m$ at the stable minimum.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Effective mass">
+    <h2>Step 4 · When the kinetic term has a coefficient</h2>
+    <div class="idea">If $L = \tfrac12 M\dot q^2 - \tfrac12 Kq^2$ for any coordinate $q$, then $\omega^2 = K/M$.</div>
+    <div class="example"><span class="tagline">Worked example: A bead on a parabolic wire $y = ax^2$ under gravity</span>
+      <div class="walk">
+        <div class="ln">$T = \tfrac12 m(1 + 4a^2x^2)\dot x^2 \approx \tfrac12 m\dot x^2$.</div>
+        <div class="ln">$V = mgax^2$.</div>
+        <div class="ln">$\omega^2 = 2ga$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A uniform cylinder of mass $m$ rolls without slipping while a horizontal spring of constant $k$ pulls its axis. Find the frequency.
+      <div class="walk">
+        <div class="ln">$T = \tfrac12 m v^2 + \tfrac14 mv^2 = \tfrac34 mv^2$.</div>
+        <div class="ln">$M = \tfrac32 m$, so $\omega^2 = 2k/3m$.</div>
+      </div>
+    </div>
+    <div class="remember">Write $T = \frac12M\dot q^2$, $V = \frac12Kq^2$; then $\omega^2 = K/M$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Physical pendulum">
+    <h2>Step 5 · The physical pendulum</h2>
+    <div class="idea">A rigid body swinging about a pivot has $\omega^2 = \dfrac{mgd}{I}$, where $d$ is the distance from pivot to centre of mass.</div>
+    <div class="example"><span class="tagline">Worked example: A uniform rod of length $L$ pivoted at one end</span>
+      <div class="walk">
+        <div class="ln">$I = mL^2/3$ and $d = L/2$.</div>
+        <div class="ln">$\omega^2 = 3g/2L$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q50</span>
+      A pendulum consists of a ring of mass $M$ and radius $R$ suspended by a massless rigid rod of length $l$ attached to its rim. When it oscillates in the plane of the ring, the time period is<br>(A) $2\pi\sqrt{\dfrac{l+R}{g}}$ &nbsp; (B) $\dfrac{2\pi}{\sqrt g}(l^2+R^2)^{1/4}$<br>(C) $2\pi\sqrt{\dfrac{2R^2+2Rl+l^2}{g(R+l)}}$ &nbsp; (D) $\dfrac{2\pi}{\sqrt g}(2R^2+2Rl+l^2)^{1/4}$
+      <div class="walk">
+        <div class="ln">$d = l + R$.</div>
+        <div class="ln">$I = MR^2 + M(l+R)^2 = M(2R^2 + 2Rl + l^2)$.</div>
+        <div class="ln">$T = 2\pi\sqrt{I/Mgd}$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\omega^2 = mgd/I$, with $I$ about the pivot.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Effective gravity">
+    <h2>Step 6 · A change of effective gravity</h2>
+    <div class="idea">A uniform extra acceleration adds to gravity as a vector. The bob rests along $\mathbf g_{eff}$, and $T = 2\pi\sqrt{l/g_{eff}}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part B, Q41</span>
+      A simple pendulum has period $T$ under gravity $g$. The bob is given an additional acceleration of magnitude $\sqrt3 g$ in the horizontal direction. For small oscillations, the mean position and the period are<br>(A) $0^\circ$ to the vertical and $\sqrt3T$ &nbsp; (B) $30^\circ$ and $T/2$<br>(C) $60^\circ$ and $T/\sqrt2$ &nbsp; (D) $0^\circ$ and $T/\sqrt3$
+      <div class="walk">
+        <div class="ln">$\tan\theta = \sqrt3$, so $\theta = 60$°.</div>
+        <div class="ln">$g_{eff} = \sqrt{g^2 + 3g^2} = 2g$.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Replace $g$ by the vector sum $g_{eff}$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="No quadratic term">
+    <h2>Step 7 · When the frequency depends on amplitude</h2>
+    <div class="idea">If $V''(x_0) = 0$, the motion is not simple harmonic. The leading term of $V$ must be kept.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q52</span>
+      A particle of mass $m$ is attached to two identical springs, each of natural length $l$ and constant $k$, stretched in a straight line along $y$. The springs are unstretched at equilibrium. For a small displacement along $x$, the equation of motion is<br>(A) $m\ddot x + kx^3/l^2 = 0$ &nbsp; (B) $m\ddot x + kx = 0$<br>(C) $m\ddot x + 2kx = 0$ &nbsp; (D) $m\ddot x + kx^3/l = 0$
+      <div class="walk">
+        <div class="ln">Each spring stretches by $\sqrt{l^2+x^2} - l \approx x^2/2l$.</div>
+        <div class="ln">$V = 2\times\tfrac12k(x^2/2l)^2 = kx^4/4l^2$.</div>
+        <div class="ln">$m\ddot x = -kx^3/l^2$. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The motion is anharmonic; keep the leading power.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Coupled systems">
+    <h2>Step 8 · The general method</h2>
+    <div class="idea">Write $T = \tfrac12\sum T_{ij}\dot\eta_i\dot\eta_j$ and $V = \tfrac12\sum V_{ij}\eta_i\eta_j$. The normal frequencies satisfy $\det(V - \omega^2 T) = 0$.</div>
+    <div class="example"><span class="tagline">Worked example: Two equal masses $m$, springs $k, k', k$ between two walls</span>
+      <div class="walk">
+        <div class="ln">$V = \begin{pmatrix}k+k' &amp; -k'\\ -k' &amp; k+k'\end{pmatrix}$ and $T = m\,\mathbb 1$.</div>
+        <div class="ln">$(k + k' - m\omega^2)^2 = k'^2$.</div>
+        <div class="ln">$\omega_1^2 = k/m$ and $\omega_2^2 = (k+2k')/m$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Describe the motion in each mode.
+      <div class="walk">
+        <div class="ln">In phase: the middle spring is not stretched.</div>
+        <div class="ln">Out of phase: the middle spring is stretched twice as much.</div>
+      </div>
+    </div>
+    <div class="remember">Solve $\det(V - \omega^2T) = 0$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Free systems">
+    <h2>Step 9 · Zero modes</h2>
+    <div class="idea">If the whole system can translate or rotate with no change in $V$, one frequency is zero.</div>
+    <div class="example"><span class="tagline">Worked example: A linear $O{-}C{-}O$ molecule, masses $m, M, m$, bonds of constant $k$</span>
+      <div class="walk">
+        <div class="ln">$\omega = 0$: the whole molecule drifts.</div>
+        <div class="ln">Symmetric stretch: $C$ is at rest, so $\omega^2 = k/m$.</div>
+        <div class="ln">Antisymmetric stretch: $\omega^2 = \dfrac{k}{m}\left(1 + \dfrac{2m}{M}\right)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Two masses $m_1$ and $m_2$ are joined by a spring and are free. Find the frequencies.
+      <div class="walk">
+        <div class="ln">$\omega = 0$ and $\omega^2 = k/\mu$ with $\mu = m_1m_2/(m_1+m_2)$.</div>
+      </div>
+    </div>
+    <div class="remember">When there is a free translation or rotation.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Normal coordinates">
+    <h2>Step 10 · Normal coordinates and beats</h2>
+    <div class="idea">The normal coordinates $\eta_1 \pm \eta_2$ oscillate independently. A general motion is a sum of modes.</div>
+    <div class="example"><span class="tagline">Worked example: Push only one of two weakly coupled pendulums</span>
+      <div class="walk">
+        <div class="ln">Both modes are excited equally.</div>
+        <div class="ln">The energy moves back and forth at the beat frequency $\omega_2 - \omega_1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      For $k' = 0.1k$, find $\omega_2/\omega_1$.
+      <div class="walk">
+        <div class="ln">$\sqrt{1.2} = 1.095$.</div>
+      </div>
+    </div>
+    <div class="remember">Energy exchange at the difference of the normal frequencies.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · Normal modes meet statistical physics</h2>
+    <div class="idea">Each normal mode is an independent oscillator, with levels $(n + \tfrac12)\hbar\omega$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2012, Part C, Q60</span>
+      A system has two normal modes with frequencies $\omega_1$ and $\omega_2 = 2\omega_1$. With $x = e^{-\beta\hbar\omega_1}$, the probability that at temperature $T$ its energy is less than $4\hbar\omega_1$ is<br>(A) $x^{3/2}(x + 2x^2)/Z$ &nbsp; (B) $x^{3/2}(1 + x + x^2)/Z$<br>(C) $x^{3/2}(1 + 2x^2)/Z$ &nbsp; (D) $x^{3/2}(1 + x + 2x^2)/Z$
+      <div class="walk">
+        <div class="ln">$E/\hbar\omega_1 = n_1 + 2n_2 + \tfrac32 \lt 4$.</div>
+        <div class="ln">So $n_1 + 2n_2 = 0, 1$ or $2$.</div>
+        <div class="ln">The value $2$ occurs in two ways: $(2,0)$ and $(0,1)$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\sum (n_i + \frac12)\hbar\omega_i$, one oscillator per mode.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find $\omega$ for $V = 8x^2$ J and $m = 4$ kg.
+      <div class="walk">
+        <div class="ln">$V'' = 16$, so $\omega = 2$ rad/s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the period of a ring of radius $R$ hung on a nail at its rim.
+      <div class="walk">
+        <div class="ln">$I = 2MR^2$ and $d = R$.</div>
+        <div class="ln">$T = 2\pi\sqrt{2R/g}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Three equal masses on a circle are joined by three equal springs. Find the frequencies.
+      <div class="walk">
+        <div class="ln">One zero mode.</div>
+        <div class="ln">A degenerate pair with $\omega^2 = 3k/m$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why are small oscillations almost always harmonic?<br>(2) What is a normal mode?
+      <div class="walk">
+        <div class="ln">(1) The first non-constant term of $V$ at a minimum is usually quadratic.</div>
+        <div class="ln">(2) A motion in which every part oscillates with one frequency and fixed phase.</div>
       </div>
     </div>
   </section>

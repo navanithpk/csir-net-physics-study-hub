@@ -32,26 +32,188 @@
   <p class="meta">Module 9 · Lesson 04 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Decay law & half-life">
-    <h2>Step 1 · Exponential decay &amp; activity</h2>
-    <div class="idea">• $N(t) = N_0 e^{-\lambda t}$, activity $A(t) = \lambda N(t) = A_0 e^{-\lambda t}$.<br>• Mean lifetime $\tau = 1/\lambda$; half-life $T_{1/2} = \dfrac{\ln 2}{\lambda} \approx \dfrac{0.693}{\lambda}$.<br>• Parallel decay channels: $\lambda_{\text{tot}} = \lambda_1 + \lambda_2 \implies \dfrac{1}{T_{1/2}} = \dfrac{1}{T_1} + \dfrac{1}{T_2}$.</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A clock in every nucleus</h2>
+    <p>Carbon dating reads the age of an old bone from how much carbon-14 is left.</p>
+    <div class="idea">Each nucleus decays with a fixed probability per second.</div>
   </section>
 
-  <section class="step" data-title="Secular equilibrium">
-    <h2>Step 2 · Decay chains &amp; secular equilibrium</h2>
-    <div class="idea">For $A \xrightarrow{\lambda_1} B \xrightarrow{\lambda_2} C$: when $\lambda_1 \ll \lambda_2$ ($T_{1/2, A} \gg T_{1/2, B}$), after several half-lives of $B$, <b>secular equilibrium</b> is reached:
-    $$\lambda_1 N_1 \approx \lambda_2 N_2 \implies A_1 \approx A_2.$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      A nucleus decays via two channels with partial half-lives $T_1 = 4\text{ h}$ and $T_2 = 12\text{ h}$. What is its effective half-life?
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Solve $dN/dt = -\lambda N$.<br>(2) Write $\ln 2$.<br>(3) Find $e^{-\ln 4}$.
       <div class="walk">
-        <div class="ln">$\dfrac{1}{T_{1/2}} = \dfrac{1}{4} + \dfrac{1}{12} = \dfrac{4}{12} = \dfrac{1}{3} \implies T_{1/2} = 3\text{ h}$.</div>
+        <div class="ln">(1) $N = N_0e^{-\lambda t}$.</div>
+        <div class="ln">(2) $0.693$.</div>
+        <div class="ln">(3) $1/4$.</div>
       </div>
     </div>
-    <div class="example"><span class="tagline">Worked Part C (Krane Ch. 6): Maximum daughter population in $A \to B \to C$</span>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Law and half-life">
+    <h2>Step 3 · Half-life and mean life</h2>
+    <div class="idea">$N = N_0e^{-\lambda t}$, activity $A = \lambda N$, half-life $T = \ln2/\lambda$, mean life $\tau = 1/\lambda$.</div>
+    <div class="example"><span class="tagline">Worked example: A carbon-14 sample shows one quarter of the living activity, with $T = 5730$ years</span>
       <div class="walk">
-        <div class="ln">Solving $\dot{N}_B = \lambda_A N_A - \lambda_B N_B$ with $N_A = N_0 e^{-\lambda_A t}$ and $N_B(0)=0$ gives $N_B(t) = N_0\dfrac{\lambda_A}{\lambda_B - \lambda_A}(e^{-\lambda_A t} - e^{-\lambda_B t})$.</div>
-        <div class="ln">Set $\dfrac{dN_B}{dt} = 0$: $\lambda_A e^{-\lambda_A t^*} = \lambda_B e^{-\lambda_B t^*}$.</div>
-        <div class="ln">Take $\ln$: $t^* = \dfrac{\ln(\lambda_B/\lambda_A)}{\lambda_B - \lambda_A}$ (and at $t^*$, the daughter activity equals the parent activity: $\lambda_B N_B = \lambda_A N_A$).</div>
+        <div class="ln">Two half-lives have passed.</div>
+        <div class="ln">The age is $11460$ years.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What fraction remains after one mean life?
+      <div class="walk">
+        <div class="ln">$e^{-1} = 0.37$.</div>
+      </div>
+    </div>
+    <div class="remember">$T = \ln2/\lambda = 0.693\tau$; $A = \lambda N$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Parallel channels">
+    <h2>Step 4 · Two ways to decay</h2>
+    <div class="idea">Decay constants add: $\lambda = \lambda_1 + \lambda_2$, so $1/T = 1/T_1 + 1/T_2$. The branching ratio is $\lambda_1/\lambda$.</div>
+    <div class="example"><span class="tagline">Worked example: Partial half-lives of $4$ h and $12$ h</span>
+      <div class="walk">
+        <div class="ln">$1/T = 1/4 + 1/12 = 1/3$.</div>
+        <div class="ln">$T = 3$ h.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What fraction decays by the first channel?
+      <div class="walk">
+        <div class="ln">$\dfrac{1/4}{1/3} = \tfrac34$.</div>
+      </div>
+    </div>
+    <div class="remember">$1/T = \sum 1/T_i$; branching fraction $\lambda_i/\lambda$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Chains">
+    <h2>Step 5 · A parent and its daughter</h2>
+    <div class="idea">$\dot N_B = \lambda_AN_A - \lambda_BN_B$ gives $N_B = N_0\dfrac{\lambda_A}{\lambda_B - \lambda_A}(e^{-\lambda_At} - e^{-\lambda_Bt})$.</div>
+    <div class="example"><span class="tagline">Worked example: When is the daughter largest?</span>
+      <div class="walk">
+        <div class="ln">Set $\dot N_B = 0$.</div>
+        <div class="ln">$\lambda_Ae^{-\lambda_At} = \lambda_Be^{-\lambda_Bt}$.</div>
+        <div class="ln">$t^* = \dfrac{\ln(\lambda_B/\lambda_A)}{\lambda_B - \lambda_A}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A parent of half-life $66$ h feeds a daughter of half-life $6$ h. When is the daughter activity largest?
+      <div class="walk">
+        <div class="ln">$\lambda_A = 0.0105$ and $\lambda_B = 0.1155$ h⁻¹.</div>
+        <div class="ln">$t^* = \ln11/0.105 = 23$ h.</div>
+      </div>
+    </div>
+    <div class="remember">$t^* = \ln(\lambda_B/\lambda_A)/(\lambda_B-\lambda_A)$, where the two activities are equal.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Secular equilibrium">
+    <h2>Step 6 · Equilibrium in a chain</h2>
+    <div class="idea">If the parent lives much longer than the daughter, after a few daughter half-lives $\lambda_AN_A = \lambda_BN_B$.</div>
+    <p>If the parent is only somewhat longer lived, the activity ratio settles at $\lambda_B/(\lambda_B - \lambda_A)$: transient equilibrium.</p>
+    <div class="example"><span class="tagline">Worked example: Radium of half-life $1600$ years with radon of $3.8$ days</span>
+      <div class="walk">
+        <div class="ln">The activities become equal.</div>
+        <div class="ln">$N_{Rn}/N_{Ra} = 3.8/(1600\times365) = 6.5\times10^{-6}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the transient activity ratio for half-lives of $66$ h and $6$ h.
+      <div class="walk">
+        <div class="ln">$\lambda_B/(\lambda_B - \lambda_A) = 66/60 = 1.1$.</div>
+      </div>
+    </div>
+    <div class="remember">$\lambda_1N_1 = \lambda_2N_2$, when the parent is much longer lived.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Production">
+    <h2>Step 7 · Building up a radioisotope</h2>
+    <div class="idea">With a constant production rate $R$: $A(t) = R(1 - e^{-\lambda t})$.</div>
+    <div class="example"><span class="tagline">Worked example: Irradiation for one half-life</span>
+      <div class="walk">
+        <div class="ln">$A = R(1 - \tfrac12) = R/2$.</div>
+        <div class="ln">Three half-lives give $7R/8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What is the largest activity that can be reached?
+      <div class="walk">
+        <div class="ln">$R$, the production rate.</div>
+      </div>
+    </div>
+    <div class="remember">$A = R(1-e^{-\lambda t})$, saturating at R.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Short lifetimes">
+    <h2>Step 8 · Lifetimes and energy widths</h2>
+    <div class="idea">A state of lifetime $\tau$ has a width $\Gamma = \hbar/\tau$. Fast particles also live longer in the laboratory, by the factor $\gamma$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q73</span>
+      A muon of rest energy $105$ MeV and proper lifetime $2.2\ \mu$s has a total energy of $315$ MeV. The mean distance it travels before decaying is approximately<br>(A) $3\times10^5$ km &nbsp; (B) $2.2$ cm &nbsp; (C) $6.6\ \mu$m &nbsp; (D) $1.98$ km
+      <div class="walk">
+        <div class="ln">$\gamma = 3$ and $\gamma\beta = \sqrt8 = 2.83$.</div>
+        <div class="ln">$d = 2.83\times3\times10^8\times2.2\times10^{-6} = 1.87$ km.</div>
+        <div class="ln">The nearest option is <b>(D)</b>, which takes $\beta = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$\gamma\beta c\tau$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 9 · How the exam asks about this</h2>
+    <div class="idea">Expect a decay fraction over a distance or a time.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part C, Q69</span>
+      Muons are produced in $a + \bar a \to \mu^+ + \mu^-$ at centre-of-mass energy $2.1$ GeV in the laboratory frame. The muon rest energy is $105$ MeV and its proper lifetime $2\ \mu$s. The fraction of muons that decay before reaching a detector $6$ km away is<br>(A) $e^{-1}$ &nbsp; (B) $1 - e^{-1}$ &nbsp; (C) $1 - e^{-2}$ &nbsp; (D) $e^{-10}$
+      <div class="walk">
+        <div class="ln">Each muon has $1.05$ GeV, so $\gamma = 10$.</div>
+        <div class="ln">The decay length is $10\times3\times10^8\times2\times10^{-6} = 6$ km.</div>
+        <div class="ln">The fraction decayed is $1 - e^{-1}$. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$1 - e^{-d/\gamma\beta c\tau}$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 10 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) What fraction remains after three half-lives?
+      <div class="walk">
+        <div class="ln">$1/8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the activity of $1\ \mu$g of a nuclide with $A = 100$ and $\lambda = 10^{-6}$ s⁻¹.
+      <div class="walk">
+        <div class="ln">$N = 6.0\times10^{15}$.</div>
+        <div class="ln">$A = 6.0\times10^9$ Bq.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the mean life is $1/\lambda$.
+      <div class="walk">
+        <div class="ln">$\tau = \int_0^\infty t\,\lambda e^{-\lambda t}dt$.</div>
+        <div class="ln">$= 1/\lambda$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is the decay law exponential?<br>(2) Why do equal activities not mean equal numbers?
+      <div class="walk">
+        <div class="ln">(1) The decay probability does not depend on the age of the nucleus.</div>
+        <div class="ln">(2) Activity is $\lambda N$, and the decay constants differ.</div>
       </div>
     </div>
   </section>

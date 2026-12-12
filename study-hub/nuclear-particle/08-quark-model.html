@@ -32,17 +32,218 @@
   <p class="meta">Module 9 · Lesson 08 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Quark model & SU(3)">
-    <h2>Step 1 · Quarks, colour &amp; $SU(3)$ multiplets</h2>
-    <div class="idea">• <b>Six quarks:</b> $(u, c, t)$ have $Q = +2/3$; $(d, s, b)$ have $Q = -1/3$. All have $B = 1/3$, spin $1/2$, and 3 <b>colours</b> (R, G, B).<br>• <b>Light hadrons ($u, d, s$):</b><br>
-    – Meson octet ($J^P = 0^-$: $\pi, K, \eta$) and nonet.<br>
-    – Baryon octet ($J^P = \frac{1}{2}^+$: $p, n, \Lambda, \Sigma, \Xi$) and decuplet ($J^P = \frac{3}{2}^+$: $\Delta, \Sigma^*, \Xi^*, \Omega^-$).<br>
-    – $\Omega^- = sss$ required <b>colour</b> so the total wave function is antisymmetric!</div>
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Order in the particle zoo</h2>
+    <p>Gell-Mann and Zweig explained hundreds of hadrons with a few constituents.</p>
+    <div class="idea">Three quarks or a quark–antiquark pair build them.</div>
   </section>
 
-  <section class="step" data-title="The Standard Model">
-    <h2>Step 2 · Gauge bosons &amp; the Standard Model</h2>
-    <div class="idea">• <b>Gauge group:</b> $SU(3)_C \times SU(2)_L \times U(1)_Y$.<br>• <b>Force carriers (spin 1):</b> 8 gluons (strong), $\gamma$ (EM), $W^\pm, Z^0$ (weak).<br>• <b>Higgs boson (spin 0):</b> gives mass to $W^\pm, Z^0$ and fermions via spontaneous symmetry breaking.</div>
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the quark content of the proton.<br>(2) What is the charge of the $s$ quark?<br>(3) Name the carrier of the electromagnetic force.
+      <div class="walk">
+        <div class="ln">(1) $uud$.</div>
+        <div class="ln">(2) $-\tfrac13$.</div>
+        <div class="ln">(3) The photon.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Quarks">
+    <h2>Step 3 · The six quarks</h2>
+    <div class="idea">$u, c, t$ have charge $+\tfrac23$, and $d, s, b$ have $-\tfrac13$. All have spin $\tfrac12$ and baryon number $\tfrac13$.</div>
+    <div class="example"><span class="tagline">Worked example: Check the neutron and $\pi^+$</span>
+      <div class="walk">
+        <div class="ln">$udd$: $\tfrac23 - \tfrac13 - \tfrac13 = 0$.</div>
+        <div class="ln">$u\bar d$: $\tfrac23 + \tfrac13 = 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Give the quark content of $K^+$ and $\Lambda^0$.
+      <div class="walk">
+        <div class="ln">$u\bar s$ and $uds$.</div>
+      </div>
+    </div>
+    <div class="remember">$u,c,t$: $+2/3$; $d,s,b$: $-1/3$; baryon number $1/3$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Multiplets">
+    <h2>Step 4 · SU(3) multiplets</h2>
+    <div class="idea">$3\otimes\bar3 = 8 \oplus 1$ for mesons, and $3\otimes3\otimes3 = 10 \oplus 8 \oplus 8 \oplus 1$ for baryons.</div>
+    <div class="example"><span class="tagline">Worked example: The ground-state baryons</span>
+      <div class="walk">
+        <div class="ln">The octet has $J^P = \tfrac12^+$: $N, \Lambda, \Sigma, \Xi$.</div>
+        <div class="ln">The decuplet has $J^P = \tfrac32^+$: $\Delta, \Sigma^*, \Xi^*, \Omega^-$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Count the states of the decuplet by strangeness.
+      <div class="walk">
+        <div class="ln">$4 + 3 + 2 + 1 = 10$.</div>
+      </div>
+    </div>
+    <div class="remember">Meson octet and singlet; baryon singlet, two octets and a decuplet.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Colour">
+    <h2>Step 5 · Why colour is needed</h2>
+    <div class="idea">$\Delta^{++} = uuu$ with all spins parallel is symmetric in space, spin and flavour. An antisymmetric colour factor restores the Pauli principle.</div>
+    <div class="example"><span class="tagline">Worked example: Count colour evidence</span>
+      <div class="walk">
+        <div class="ln">$R = \dfrac{\sigma(e^+e^- \to \text{hadrons})}{\sigma(e^+e^- \to \mu^+\mu^-)} = 3\sum Q_q^2$.</div>
+        <div class="ln">For $u, d, s$: $3\times\tfrac23 = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $R$ above the $b$ threshold.
+      <div class="walk">
+        <div class="ln">$\sum Q^2 = \tfrac49 + \tfrac19 + \tfrac19 + \tfrac49 + \tfrac19 = \tfrac{11}{9}$.</div>
+        <div class="ln">$R = \tfrac{11}3$.</div>
+      </div>
+    </div>
+    <div class="remember">$R = 3\sum Q_q^2$ over accessible quarks, evidence for three colours.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Quark model moments">
+    <h2>Step 6 · A test: magnetic moments</h2>
+    <div class="idea">Adding quark spins gives $\mu_p/\mu_n = -\tfrac32$, close to the measured $-1.46$.</div>
+    <div class="example"><span class="tagline">Worked example: The proton</span>
+      <div class="walk">
+        <div class="ln">$\mu_p = \tfrac13(4\mu_u - \mu_d)$.</div>
+        <div class="ln">With $\mu_u = -2\mu_d$ this is $-3\mu_d$.</div>
+        <div class="ln">The neutron is $\tfrac13(4\mu_d - \mu_u) = 2\mu_d$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Why is $\mu_u = -2\mu_d$ for equal quark masses?
+      <div class="walk">
+        <div class="ln">The moment is proportional to charge.</div>
+      </div>
+    </div>
+    <div class="remember">$-3/2$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Hadron masses">
+    <h2>Step 7 · A classical estimate for mesons</h2>
+    <div class="idea">A linear term in the potential keeps quarks confined: $V = ar + b/r$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q60</span>
+      A scalar meson is modelled classically as a quark and antiquark of negligible mass in the potential $V = ar + b/r$, with $a = 200$ MeV fm⁻¹ and $b = 100$ MeV fm. The meson mass is approximately<br>(A) $141$ &nbsp; (B) $283$ &nbsp; (C) $353$ &nbsp; (D) $425$ MeV/c²
+      <div class="walk">
+        <div class="ln">A classical model takes the minimum of $V$.</div>
+        <div class="ln">$V_{min} = 2\sqrt{ab} = 2\sqrt{20000} = 283$ MeV. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The potential grows linearly with separation, so quarks are never isolated.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Probing structure">
+    <h2>Step 8 · Looking inside the proton</h2>
+    <div class="idea">A probe resolves a size of about its wavelength, $hc/E$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q73</span>
+      Electrons are scattered off protons to find whether the proton has internal structure. The electron energy must be at least<br>(A) $1.25\times10^9$ eV &nbsp; (B) $1.25\times10^{12}$ eV &nbsp; (C) $1.25\times10^6$ eV &nbsp; (D) $1.25\times10^8$ eV
+      <div class="walk">
+        <div class="ln">We need a wavelength of about $1$ fm.</div>
+        <div class="ln">$E = 1240$ MeV fm $/1$ fm $= 1.24$ GeV. The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">About $hc/1$ fm, roughly 1 GeV.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Gauge bosons and the Standard Model">
+    <h2>Step 9 · Forces of the Standard Model</h2>
+    <div class="idea">The gauge group is $SU(3)_C\times SU(2)_L\times U(1)_Y$: eight gluons, the photon, $W^\pm$ and $Z^0$. The Higgs field gives mass.</div>
+    <div class="example"><span class="tagline">Worked example: The weak mixing angle from $M_W = 80.4$ and $M_Z = 91.2$ GeV</span>
+      <div class="walk">
+        <div class="ln">$\cos\theta_W = M_W/M_Z = 0.882$.</div>
+        <div class="ln">$\sin^2\theta_W = 0.22$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of the gauge bosons carry colour charge?
+      <div class="walk">
+        <div class="ln">The gluons.</div>
+      </div>
+    </div>
+    <div class="remember">$SU(3)\times SU(2)\times U(1)$: 8 gluons, $\gamma$, $W^\pm$, $Z^0$; spin-0 Higgs.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Weak mixing">
+    <h2>Step 10 · Generations and mixing</h2>
+    <div class="idea">There are three generations. Quarks mix through the CKM matrix, and neutrinos oscillate because they have small masses.</div>
+    <div class="example"><span class="tagline">Worked example: Why is $K^+ \to \mu^+\nu$ slower per unit phase space than $\pi^+ \to \mu^+\nu$?</span>
+      <div class="walk">
+        <div class="ln">It needs the transition $s \to u$.</div>
+        <div class="ln">That carries $\sin\theta_C \approx 0.22$, so the rate has $\sin^2\theta_C \approx 0.05$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many light neutrino species does the width of the $Z$ allow?
+      <div class="walk">
+        <div class="ln">Three.</div>
+      </div>
+    </div>
+    <div class="remember">Strangeness-changing rates carry $\sin^2\theta_C \approx 0.05$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Expect quark content, a charge or a ratio.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      Which quark combination has $Q = 2$, $B = 1$ and $S = 0$ from light quarks?
+      <div class="walk">
+        <div class="ln">$uuu$, the $\Delta^{++}$.</div>
+      </div>
+    </div>
+    <div class="remember">The $\Delta^{++}$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give the content of $\Omega^-$.
+      <div class="walk">
+        <div class="ln">$sss$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $R$ for $u, d, s, c$.
+      <div class="walk">
+        <div class="ln">$10/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Minimise $E = 2\hbar c/r + ar$ for $a = 200$ MeV fm⁻¹.
+      <div class="walk">
+        <div class="ln">$r^2 = 2\times197/200$.</div>
+        <div class="ln">$E = 2\sqrt{2\times197\times200} = 561$ MeV.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why are free quarks never seen?<br>(2) Why is the weak force short ranged?
+      <div class="walk">
+        <div class="ln">(1) Pulling them apart creates new pairs before they separate.</div>
+        <div class="ln">(2) The $W$ and $Z$ are very massive.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

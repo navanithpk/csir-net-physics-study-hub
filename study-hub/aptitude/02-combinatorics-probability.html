@@ -32,9 +32,217 @@
   <p class="meta">Module 10 · Lesson 02 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Counting without listing</h2>
+    <p>A small grid already hides a hundred rectangles.</p>
+    <div class="idea">Decide first whether order matters and whether repetition is allowed.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Find $4!$.<br>(2) Find $\binom{5}{2}$.<br>(3) Find the probability of a six on one fair die.
+      <div class="walk">
+        <div class="ln">(1) $24$.</div>
+        <div class="ln">(2) $10$.</div>
+        <div class="ln">(3) $1/6$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Multiplication rule">
+    <h2>Step 3 · The multiplication rule</h2>
+    <div class="idea">Independent choices multiply; alternative cases add.</div>
+    <div class="example"><span class="tagline">Worked example: Three shirts and four trousers</span>
+      <div class="walk">
+        <div class="ln">$3\times4 = 12$ outfits.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many three-digit numbers have all digits different?
+      <div class="walk">
+        <div class="ln">$9\times9\times8 = 648$.</div>
+      </div>
+    </div>
+    <div class="remember">Multiply successive choices; add separate cases.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Permutations">
+    <h2>Step 4 · Arrangements</h2>
+    <div class="idea">$n$ distinct objects in a row: $n!$. Around a circle: $(n-1)!$. Repeated letters: divide by the factorial of each repeat.</div>
+    <div class="example"><span class="tagline">Worked example: The letters of LEVEL</span>
+      <div class="walk">
+        <div class="ln">$5!/(2!\,2!) = 30$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      In how many ways can $6$ people sit at a round table?
+      <div class="walk">
+        <div class="ln">$5! = 120$.</div>
+      </div>
+    </div>
+    <div class="remember">$(n-1)!$; $n!/(p!\,q!\dots)$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Combinations">
+    <h2>Step 5 · Selections</h2>
+    <div class="idea">When order does not matter, choose $\binom nr = \dfrac{n!}{r!(n-r)!}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part A, Q19</span>
+      Of $20$ friends, each wrote a letter to each of the others. The total number of letters written was<br>(A) $20$ &nbsp; (B) $400$ &nbsp; (C) $200$ &nbsp; (D) $380$
+      <div class="walk">
+        <div class="ln">Order matters: a letter from $A$ to $B$ differs from one from $B$ to $A$.</div>
+        <div class="ln">$20\times19 = 380$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Ordered pairs $n(n-1)$; unordered $n(n-1)/2$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Counting figures">
+    <h2>Step 6 · Rectangles in a grid</h2>
+    <div class="idea">A rectangle is fixed by two vertical and two horizontal lines.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part A, Q9</span>
+      A square is divided into a $4\times4$ grid. The number of rectangles that are not squares is<br>(A) $56$ &nbsp; (B) $70$ &nbsp; (C) $86$ &nbsp; (D) $100$
+      <div class="walk">
+        <div class="ln">All rectangles: $\binom52\times\binom52 = 100$.</div>
+        <div class="ln">Squares: $16 + 9 + 4 + 1 = 30$.</div>
+        <div class="ln">$100 - 30 = 70$. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\binom{n+1}{2}^2$, of which $\sum k^2$ are squares.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Divisors">
+    <h2>Step 7 · GCD and LCM</h2>
+    <div class="idea">$\gcd(a,b)\times\text{lcm}(a,b) = ab$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part A, Q13</span>
+      How many pairs of positive integers have gcd $20$ and lcm $600$?<br>(A) $4$ &nbsp; (B) $0$ &nbsp; (C) $1$ &nbsp; (D) $7$
+      <div class="walk">
+        <div class="ln">Write $a = 20m$, $b = 20n$ with $m, n$ coprime and $mn = 30$.</div>
+        <div class="ln">The pairs are $(1,30), (2,15), (3,10), (5,6)$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\gcd\times\text{lcm} = ab$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Degrees in networks">
+    <h2>Step 8 · Handshakes and roads</h2>
+    <div class="idea">The sum of the number of links at all points is twice the number of links, so the number of points with an odd number of links is even.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part A, Q6</span>
+      Cities are joined by roads. A city joined directly to an odd number of cities is an odd city, otherwise an even city. Which is impossible?<br>(A) an even number of odd cities &nbsp; (B) an odd number of odd cities<br>(C) an even number of even cities &nbsp; (D) an odd number of even cities
+      <div class="walk">
+        <div class="ln">Odd cities come in an even number.</div>
+        <div class="ln">The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">The number of vertices of odd degree is even.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Wire and paths">
+    <h2>Step 9 · Drawing without lifting the pen</h2>
+    <div class="idea">A connected figure with $2k$ odd points, $k \ge 1$, needs $k$ strands.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part A, Q11</span>
+      A square pyramid is made from wire with only one strand along each edge. The minimum number of cuts needed is<br>(A) $3$ &nbsp; (B) $7$ &nbsp; (C) $2$ &nbsp; (D) $1$
+      <div class="walk">
+        <div class="ln">The four base corners have three edges each.</div>
+        <div class="ln">Four odd points need two strands.</div>
+        <div class="ln">One cut makes two strands. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Half the number of odd points, or one if there are none.</div>
+  </section>
+
+  <!-- STEP 10 -->
   <section class="step" data-title="Counting, Venn & pigeonhole">
-    <h2>Step 1 · Counting shortcuts &amp; Venn diagrams</h2>
-    <div class="idea">• <b>Handshakes / chords</b> among $n$ items: $\binom{n}{2} = \dfrac{n(n-1)}{2}$.<br>• <b>Circular permutations</b> of $n$ distinct objects: $(n-1)!$.<br>• <b>Inclusion–exclusion (Venn):</b> $|A \cup B| = |A| + |B| - |A \cap B|$.<br>• <b>Pigeonhole principle:</b> to guarantee at least $2$ items in one of $k$ boxes, you need $k + 1$ items.</div>
+    <h2>Step 10 · Venn diagrams and pigeonholes</h2>
+    <div class="idea">$|A\cup B| = |A| + |B| - |A\cap B|$. With $k$ boxes, $k + 1$ objects force two into one box.</div>
+    <div class="example"><span class="tagline">Worked example: $60$ students, $35$ play chess, $30$ play carrom and $5$ play neither</span>
+      <div class="walk">
+        <div class="ln">$A\cup B = 55$.</div>
+        <div class="ln">Both: $35 + 30 - 55 = 10$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A drawer has socks of $3$ colours. How many must you take to be sure of a pair?
+      <div class="walk">
+        <div class="ln">$4$.</div>
+      </div>
+    </div>
+    <div class="remember">$|A\cup B| = |A|+|B|-|A\cap B|$; $k+1$ objects in $k$ boxes give a pair.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Probability">
+    <h2>Step 11 · Probability as counting</h2>
+    <div class="idea">Probability is favourable cases divided by all equally likely cases.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part A, Q15</span>
+      Two integers are picked at random without replacement from the first $15$ positive integers. The probability that their sum is $20$ is<br>(A) $3/4$ &nbsp; (B) $1/21$ &nbsp; (C) $1/105$ &nbsp; (D) $1/20$
+      <div class="walk">
+        <div class="ln">There are $\binom{15}2 = 105$ pairs.</div>
+        <div class="ln">$(5,15), (6,14), (7,13), (8,12), (9,11)$ give $5$.</div>
+        <div class="ln">$5/105 = 1/21$. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">Favourable over total.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · Repeated trials</h2>
+    <div class="idea">For $n$ independent trials: $P(r) = \binom nr p^r(1-p)^{n-r}$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part B, Q23</span>
+      In a series of five cricket matches, one captain calls heads at every toss. The probability that the captain wins the toss $3$ times and loses $2$ times is<br>(A) $1/8$ &nbsp; (B) $5/8$ &nbsp; (C) $3/16$ &nbsp; (D) $5/16$
+      <div class="walk">
+        <div class="ln">$\binom53 = 10$.</div>
+        <div class="ln">$10/32 = 5/16$. The answer is <b>(D)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\binom nr p^r(1-p)^{n-r}$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the number of diagonals of a hexagon.
+      <div class="walk">
+        <div class="ln">$\binom62 - 6 = 9$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find the probability that two dice give a sum of $8$.
+      <div class="walk">
+        <div class="ln">$5/36$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Find the probability of at least one six in four throws.
+      <div class="walk">
+        <div class="ln">$1 - (5/6)^4 = 671/1296$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) When is it easier to count the complement?<br>(2) Why is $\binom nr = \binom n{n-r}$?
+      <div class="walk">
+        <div class="ln">(1) When the question says "at least one".</div>
+        <div class="ln">(2) Choosing what to take is the same as choosing what to leave.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

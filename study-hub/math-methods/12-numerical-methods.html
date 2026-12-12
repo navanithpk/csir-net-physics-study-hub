@@ -35,99 +35,238 @@
   <!-- STEP 1 -->
   <section class="step" data-title="Why this matters">
     <h2>Why numerical methods?</h2>
-    <p>Most real equations in physics—transcendental equations like $\tan x = x$, integrals without closed forms, and nonlinear ODEs—cannot be solved analytically. CSIR NET regularly asks 1–2 questions on root finding, numerical integration, or ODE stepping.</p>
-    <div class="idea">Three algorithms cover almost every CSIR question:<br>• <b>Root finding:</b> Bisection &amp; Newton–Raphson.<br>• <b>Integration:</b> Trapezoidal &amp; Simpson's $1/3$ rule.<br>• <b>ODEs:</b> Euler &amp; Runge–Kutta (RK4).</div>
+    <p>Equations such as $\tan x = x$, many integrals and most nonlinear differential equations have no closed-form solution.</p>
+    <div class="idea">Each method replaces a curve by something simpler, and the error shows how good the replacement is.</div>
   </section>
 
   <!-- STEP 2 -->
-  <section class="step" data-title="Root finding: Bisection & Newton-Raphson">
-    <h2>Step 2 · Root finding: $f(x) = 0$</h2>
-    <div class="idea">• <b>Bisection method:</b> Start with $[a,b]$ where $f(a)f(b) &lt; 0$. Halve the interval repeatedly: $c = (a+b)/2$. Guaranteed to converge, error halves each step (linear convergence).<br>• <b>Newton–Raphson method:</b> Follow the tangent line to the $x$-axis:
-    $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$
-    Converges <b>quadratically</b> (digits of accuracy double each step) if $x_0$ is close to a simple root, but can fail if $f'(x_n) = 0$.</div>
-    <div class="example"><span class="tagline">Worked example: one Newton–Raphson step for $\sqrt{2}$ (solve $x^2 - 2 = 0$) starting at $x_0 = 1.5$</span>
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the Taylor series of $f(x+h)$ to second order.<br>(2) Find the slope of $x^2$ at $x = 3$.<br>(3) Find the area of a trapezium with parallel sides $2, 4$ and width $1$.
       <div class="walk">
-        <div class="ln">Here $f(x) = x^2 - 2$ and $f'(x) = 2x$.</div>
-        <div class="ln">$x_1 = 1.5 - \dfrac{1.5^2 - 2}{2(1.5)} = 1.5 - \dfrac{0.25}{3} = 1.5 - 0.0833 = 1.4167$ (already within $0.0025$ of $\sqrt{2} \approx 1.4142$).</div>
-      </div>
-    </div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Write the Newton–Raphson iteration formula for finding $1/a$ without division (solve $f(x) = \frac{1}{x} - a = 0$).
-      <div class="walk">
-        <div class="ln">$f'(x) = -1/x^2$.</div>
-        <div class="ln">$x_{n+1} = x_n - \dfrac{1/x_n - a}{-1/x_n^2} = x_n + x_n - a x_n^2 = x_n(2 - a x_n)$.</div>
+        <div class="ln">(1) $f + hf' + \tfrac12h^2f''$.</div>
+        <div class="ln">(2) $6$.</div>
+        <div class="ln">(3) $3$.</div>
       </div>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step" data-title="Numerical integration">
-    <h2>Step 3 · Trapezoidal and Simpson's rules</h2>
-    <div class="idea">Divide $[a,b]$ into $n$ equal strips of width $h = (b-a)/n$, with $y_k = f(a + kh)$:<br>• <b>Trapezoidal rule</b> (any $n$, error $O(h^2)$):
-    $$\int_a^b f(x)\,dx \approx \frac{h}{2}\Big[y_0 + 2(y_1 + y_2 + \dots + y_{n-1}) + y_n\Big].$$
-    • <b>Simpson's $1/3$ rule</b> (requires <b>even</b> $n$, error $O(h^4)$, exact for polynomials up to degree 3!):
-    $$\int_a^b f(x)\,dx \approx \frac{h}{3}\Big[y_0 + 4(y_1 + y_3 + \dots) + 2(y_2 + y_4 + \dots) + y_n\Big].$$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Estimate $\int_0^2 x^3\,dx$ using Simpson's $1/3$ rule with $n = 2$ ($h = 1$).
+  <section class="step" data-title="Bisection">
+    <h2>Step 3 · Bisection</h2>
+    <div class="idea">If $f(a)f(b) \lt 0$, a root lies between them. Halve the interval and keep the half with the sign change.</div>
+    <div class="example"><span class="tagline">Worked example: $x^2 - 2$ on $[1, 2]$</span>
       <div class="walk">
-        <div class="ln">$y_0 = 0^3 = 0$, $y_1 = 1^3 = 1$, $y_2 = 2^3 = 8$.</div>
-        <div class="ln">$\frac{1}{3}[0 + 4(1) + 8] = \frac{12}{3} = 4$, which is exact because Simpson's $1/3$ rule is exact for cubics!</div>
+        <div class="ln">$f(1.5) = 0.25$, so keep $[1, 1.5]$.</div>
+        <div class="ln">$f(1.25) = -0.44$, so keep $[1.25, 1.5]$.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How many halvings reduce an interval of length $1$ below $10^{-3}$?
+      <div class="walk">
+        <div class="ln">$2^{10} = 1024$, so $10$.</div>
+      </div>
+    </div>
+    <div class="remember">Whenever $f$ is continuous and changes sign; one binary digit per step.</div>
   </section>
 
   <!-- STEP 4 -->
-  <section class="step" data-title="Numerical ODEs: Euler & RK4">
-    <h2>Step 4 · Solving $y' = f(x, y)$ numerically</h2>
-    <div class="idea">• <b>Euler's method</b> (global error $O(h)$):
-    $$y_{n+1} = y_n + h\, f(x_n, y_n).$$
-    • <b>Runge–Kutta 4th order (RK4)</b> (global error $O(h^4)$):
-    $$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
-    where $k_1 = f(x_n, y_n)$, $k_2 = f(x_n + \tfrac{h}{2}, y_n + \tfrac{h}{2}k_1)$, $k_3 = f(x_n + \tfrac{h}{2}, y_n + \tfrac{h}{2}k_2)$, $k_4 = f(x_n + h, y_n + hk_3)$.</div>
-    <div class="remember">Know the error orders for CSIR: Euler is $O(h)$, Trapezoidal is $O(h^2)$, Simpson's $1/3$ and RK4 are $O(h^4)$.</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Use Euler's method with $h = 0.1$ to estimate $y(0.1)$ for $y' = x + y$, $y(0) = 1$.
+  <section class="step" data-title="Newton-Raphson">
+    <h2>Step 4 · Newton–Raphson</h2>
+    <div class="idea">Follow the tangent: $x_{n+1} = x_n - f(x_n)/f'(x_n)$. Near a simple root the number of correct digits doubles each step.</div>
+    <div class="example"><span class="tagline">Worked example: $x^2 = 2$ from $x_0 = 1.5$</span>
       <div class="walk">
-        <div class="ln">$y_1 = y_0 + h\,f(0, 1) = 1 + 0.1(0 + 1) = 1.1$.</div>
+        <div class="ln">$x_1 = 1.5 - 0.25/3 = 1.4167$.</div>
+        <div class="ln">$\sqrt2 = 1.4142$.</div>
       </div>
     </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Write the iteration that finds $1/a$ without division.
+      <div class="walk">
+        <div class="ln">Take $f = 1/x - a$.</div>
+        <div class="ln">$x_{n+1} = x_n(2 - ax_n)$.</div>
+      </div>
+    </div>
+    <div class="remember">$x_{n+1} = x_n - f(x_n)/f'(x_n)$.</div>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step" data-title="Finite differences">
-    <h2>Step 5 · Finite difference methods</h2>
-    <div class="idea">Replace derivatives by differences on a grid: $f' \approx \dfrac{f(x+h) - f(x-h)}{2h}$ and $f'' \approx \dfrac{f(x+h) - 2f(x) + f(x-h)}{h^2}$, both with error of order $h^2$.</div>
-    <p>For Laplace's equation on a square grid, each value is the average of its four neighbours.</p>
-    <div class="example"><span class="tagline">Worked example: A square with the top side at $100$ V and the other sides at $0$, with one interior point</span>
+  <section class="step" data-title="Convergence">
+    <h2>Step 5 · Order of convergence</h2>
+    <div class="idea">If the error obeys $e_{n+1} \approx Ce_n^p$, the method has order $p$. Bisection is $1$, the secant method about $1.62$, and Newton–Raphson $2$. At a double root Newton–Raphson falls to $1$.</div>
+    <div class="example"><span class="tagline">Worked example: $f = x^2$, with a double root at $0$</span>
       <div class="walk">
-        <div class="ln">$V = (100 + 0 + 0 + 0)/4$.</div>
-        <div class="ln">$V = 25$ V.</div>
+        <div class="ln">$x_{n+1} = x_n/2$.</div>
+        <div class="ln">The error only halves.</div>
       </div>
     </div>
-    <p>The explicit scheme for the heat equation is stable only if $\alpha\,\Delta t/\Delta x^2 \le \tfrac12$.</p>
     <div class="try"><span class="tagline">✍️ Your turn</span>
-      Estimate $f''(1)$ for $f = x^4$ with $h = 0.1$, and find the error.
+      An error is $10^{-2}$ with $C = 1$ and order $2$. Find the error two steps later.
       <div class="walk">
-        <div class="ln">$(1.4641 - 2 + 0.6561)/0.01 = 12.02$.</div>
-        <div class="ln">The exact value is $12$, so the error is $0.02 = 2h^2$.</div>
+        <div class="ln">$10^{-4}$, then $10^{-8}$.</div>
       </div>
     </div>
-    <div class="remember">$f' \approx (f_+ - f_-)/2h$, $f'' \approx (f_+ - 2f + f_-)/h^2$, error $O(h^2)$.</div>
+    <div class="remember">Bisection 1, secant 1.62, Newton 2 (1 at a multiple root).</div>
   </section>
 
   <!-- STEP 6 -->
-  <section class="step" data-title="Explain it back">
-    <h2>Step 6 · Explain it back</h2>
-    <ol>
-      <li>When does Newton–Raphson fail, and how does Bisection avoid that?</li>
-      <li>Why is Simpson's $1/3$ rule exact for cubics even though it uses parabolas?</li>
-      <li>What are the global error orders of Euler, Trapezoidal, Simpson's $1/3$, and RK4?</li>
-    </ol>
-    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+  <section class="step" data-title="Interpolation">
+    <h2>Step 6 · Interpolation</h2>
+    <div class="idea">Through $n + 1$ points passes exactly one polynomial of degree at most $n$.</div>
+    <div class="example"><span class="tagline">Worked example: Points $(0, 1), (1, 3), (2, 7)$</span>
       <div class="walk">
-        <div class="ln">1. Newton–Raphson fails if $f'(x_n) = 0$ or if the initial guess is too far from the root. Bisection only needs a sign change $f(a)f(b) &lt; 0$ and always converges.</div>
-        <div class="ln">2. Because the cubic term $x^3$ is odd around the midpoint of each pair of strips, so its error cancels by symmetry.</div>
-        <div class="ln">3. Euler: $O(h)$; Trapezoidal: $O(h^2)$; Simpson's $1/3$ and RK4: $O(h^4)$.</div>
+        <div class="ln">First differences are $2, 4$; the second difference is $2$.</div>
+        <div class="ln">$y = 1 + x + x^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Estimate $y(1.5)$.
+      <div class="walk">
+        <div class="ln">$1 + 1.5 + 2.25 = 4.75$.</div>
+      </div>
+    </div>
+    <div class="remember">$n+1$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Trapezoidal rule">
+    <h2>Step 7 · The trapezoidal rule</h2>
+    <div class="idea">With strips of width $h$: $\int \approx \dfrac h2\left[y_0 + 2(y_1 + \dots + y_{n-1}) + y_n\right]$, with error of order $h^2$.</div>
+    <div class="example"><span class="tagline">Worked example: $\int_0^2 x^2dx$ with $h = 1$</span>
+      <div class="walk">
+        <div class="ln">$\tfrac12(0 + 2 + 4) = 3$.</div>
+        <div class="ln">The exact value is $8/3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      How does the error change when $h$ is halved?
+      <div class="walk">
+        <div class="ln">It falls by a factor of $4$.</div>
+      </div>
+    </div>
+    <div class="remember">$\frac h2[y_0 + 2\sum y_i + y_n]$, error $O(h^2)$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Simpson's rule">
+    <h2>Step 8 · Simpson's one-third rule</h2>
+    <div class="idea">With an even number of strips: $\int \approx \dfrac h3\left[y_0 + 4(\text{odd}) + 2(\text{even}) + y_n\right]$. It has error of order $h^4$ and is exact for cubics.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q59</span>
+      The integral $\int_0^1\sqrt x\,dx$ is evaluated to three decimal places by Simpson's rule with $[0, 1]$ divided into $4$ equal parts. The result is<br>(A) $0.683$ &nbsp; (B) $0.667$ &nbsp; (C) $0.657$ &nbsp; (D) $0.638$
+      <div class="walk">
+        <div class="ln">$h = 0.25$ and $y = 0,\ 0.5,\ 0.7071,\ 0.8660,\ 1$.</div>
+        <div class="ln">$4(0.5 + 0.8660) = 5.4641$ and $2(0.7071) = 1.4142$.</div>
+        <div class="ln">$(0 + 5.4641 + 1.4142 + 1)/12 = 0.657$. The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$\frac h3[y_0 + 4\,\text{odd} + 2\,\text{even} + y_n]$, error $O(h^4)$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Euler method">
+    <h2>Step 9 · Euler's method</h2>
+    <div class="idea">For $y' = f(x, y)$: $y_{n+1} = y_n + hf(x_n, y_n)$. The total error is of order $h$.</div>
+    <div class="example"><span class="tagline">Worked example: $y' = x + y$, $y(0) = 1$, $h = 0.1$</span>
+      <div class="walk">
+        <div class="ln">$y_1 = 1.1$.</div>
+        <div class="ln">$y_2 = 1.1 + 0.1\times1.2 = 1.22$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Apply one Euler step of size $h$ to $y' = -ky$.
+      <div class="walk">
+        <div class="ln">$y_1 = (1 - hk)y_0$, which is stable for $hk \lt 2$.</div>
+      </div>
+    </div>
+    <div class="remember">Global error $O(h)$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Runge-Kutta">
+    <h2>Step 10 · Runge–Kutta methods</h2>
+    <div class="idea">RK2 uses the slope at the midpoint. RK4 averages four slopes, $\dfrac h6(k_1 + 2k_2 + 2k_3 + k_4)$, with total error of order $h^4$.</div>
+    <div class="example"><span class="tagline">Worked example: RK2 for $y' = y$, $y_0 = 1$, $h = 0.2$</span>
+      <div class="walk">
+        <div class="ln">The midpoint value is $1.1$.</div>
+        <div class="ln">$y_1 = 1 + 0.2\times1.1 = 1.22$.</div>
+        <div class="ln">The exact value is $1.2214$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      What does RK4 give for $y' = f(x)$ alone?
+      <div class="walk">
+        <div class="ln">Simpson's rule.</div>
+      </div>
+    </div>
+    <div class="remember">Euler $h$, trapezoidal $h^2$, Simpson and RK4 $h^4$.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Finite differences">
+    <h2>Step 11 · Finite differences</h2>
+    <div class="idea">$f' \approx \dfrac{f_+ - f_-}{2h}$ and $f'' \approx \dfrac{f_+ - 2f + f_-}{h^2}$, both with error of order $h^2$. For Laplace's equation each grid value is the average of its four neighbours.</div>
+    <div class="example"><span class="tagline">Worked example: A square with the top side at $100$ V, the others at $0$, and one interior point</span>
+      <div class="walk">
+        <div class="ln">$V = (100 + 0 + 0 + 0)/4 = 25$ V.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Estimate $f''(1)$ for $f = x^4$ with $h = 0.1$.
+      <div class="walk">
+        <div class="ln">$(1.4641 - 2 + 0.6561)/0.01 = 12.02$.</div>
+        <div class="ln">The exact value is $12$.</div>
+      </div>
+    </div>
+    <div class="remember">$f' \approx (f_+-f_-)/2h$; $f'' \approx (f_+-2f+f_-)/h^2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 12 · How the exam asks about this</h2>
+    <div class="idea">Expect one step of a method, or an error order. This is a CSIR-style question written for this hub.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      Find one Newton–Raphson step for $x^3 = 10$ from $x_0 = 2$.
+      <div class="walk">
+        <div class="ln">$x_1 = 2 - (8 - 10)/12 = 2.167$.</div>
+      </div>
+    </div>
+    <div class="remember">$x_{n+1} = (2x_n + a/x_n^2)/3$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 13 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Apply one Euler step to $y' = 2x$, $y(0) = 0$, $h = 0.5$.
+      <div class="walk">
+        <div class="ln">$0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Apply Simpson's rule to $\int_0^2 x^3dx$ with $h = 1$.
+      <div class="walk">
+        <div class="ln">$(0 + 4 + 8)/3 = 4$, exact.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Show that the central difference has error of order $h^2$.
+      <div class="walk">
+        <div class="ln">$f_\pm = f \pm hf' + h^2f''/2 \pm h^3f'''/6$.</div>
+        <div class="ln">Subtracting gives $f' + h^2f'''/6$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 14 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) When can Newton–Raphson fail?<br>(2) Why is Simpson's rule exact for cubics?
+      <div class="walk">
+        <div class="ln">(1) When $f' \approx 0$ or the start is far from the root.</div>
+        <div class="ln">(2) The cubic error cancels by symmetry about the middle point.</div>
       </div>
     </div>
   </section>

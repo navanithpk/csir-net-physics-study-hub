@@ -32,25 +32,219 @@
   <p class="meta">Module 9 · Lesson 03 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
   <div class="stepbar"><div></div></div>
 
-  <section class="step" data-title="Shell model & magic numbers">
-    <h2>Step 1 · Nuclear shell model &amp; magic numbers</h2>
-    <div class="idea">• <b>Magic numbers</b> (closed shells, extra stability): $2, 8, 20, 28, 50, 82, 126$.<br>• Explained by a harmonic/Woods–Saxon potential plus strong <b>spin–orbit coupling</b> ($\mathbf{L}\cdot\mathbf{S}$, with $j = \ell + 1/2$ lying <b>lower</b> in energy than $j = \ell - 1/2$).<br>• <b>Single-particle spin &amp; parity:</b><br>
-    – Even–even nuclei: always $0^+$.<br>
-    – Odd-$A$ nuclei: determined by the last unpaired nucleon's $j$ and parity $(-1)^\ell$.<br>
-    – Ordering of levels: $1s_{1/2} \mid 1p_{3/2}, 1p_{1/2} \mid 1d_{5/2}, 2s_{1/2}, 1d_{3/2} \mid 1f_{7/2} \mid \dots$</div>
-    <div class="try"><span class="tagline">✍️ Your turn</span>
-      Predict the ground-state spin and parity $J^P$ of $^{17}_8\text{O}$ ($Z=8, N=9$).
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Some nuclei are special</h2>
+    <p>Nuclei with certain numbers of protons or neutrons are unusually stable.</p>
+    <div class="idea">Two models explain nuclear spins and excited states: independent nucleons in shells, and the collective motion of all of them.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions, without notes</span>
+      (1) Write the radius of a nucleus of mass number $A$.<br>(2) How many protons fit in a level of angular momentum $j$?<br>(3) Write the parity of a state of orbital number $\ell$.
       <div class="walk">
-        <div class="ln">$Z=8$ is magic (closed). The 9th neutron enters $1d_{5/2}$ ($\ell = 2, j = 5/2$).</div>
-        <div class="ln">Parity is $(-1)^2 = +$, so $J^P = \frac{5}{2}^+$.</div>
+        <div class="ln">(1) $R \approx 1.2\,A^{1/3}$ fm.</div>
+        <div class="ln">(2) $2j + 1$.</div>
+        <div class="ln">(3) $(-1)^\ell$.</div>
       </div>
     </div>
   </section>
 
-  <section class="step" data-title="Collective rotational model">
-    <h2>Step 2 · Collective rotational levels</h2>
-    <div class="idea">Deformed even–even nuclei rotate with $J^P = 0^+, 2^+, 4^+, 6^+, \dots$ and energies:
-    $$E(J) = \frac{\hbar^2}{2\mathcal{I}} J(J+1) \implies \frac{E(4^+)}{E(2^+)} = \frac{4\cdot 5}{2\cdot 3} = \frac{10}{3} \approx 3.33.$$</div>
+  <!-- STEP 3 -->
+  <section class="step" data-title="Magic numbers">
+    <h2>Step 3 · Magic numbers</h2>
+    <div class="idea">Extra stability appears at $N$ or $Z = 2, 8, 20, 28, 50, 82, 126$.</div>
+    <p>Signs: a large energy to remove the next nucleon, a high first excited state, and many stable isotopes or isotones.</p>
+    <div class="example"><span class="tagline">Worked example: The nucleus $^{208}_{82}$Pb</span>
+      <div class="walk">
+        <div class="ln">$Z = 82$ and $N = 126$.</div>
+        <div class="ln">Both are magic: it is doubly magic.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Which of $^{16}$O, $^{40}$Ca and $^{56}$Fe are doubly magic?
+      <div class="walk">
+        <div class="ln">$^{16}$O has $8, 8$ and $^{40}$Ca has $20, 20$.</div>
+        <div class="ln">$^{56}$Fe has $26, 30$ and is not.</div>
+      </div>
+    </div>
+    <div class="remember">2, 8, 20, 28, 50, 82, 126.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Level ordering">
+    <h2>Step 4 · The shell model</h2>
+    <div class="idea">A smooth central potential plus a strong spin–orbit term, with $j = \ell + \tfrac12$ lying <b>lower</b>, gives the magic numbers.</div>
+    <p>Order: $1s_{1/2}$ | $1p_{3/2}, 1p_{1/2}$ | $1d_{5/2}, 2s_{1/2}, 1d_{3/2}$ | $1f_{7/2}$ | $2p_{3/2}, 1f_{5/2}, 2p_{1/2}, 1g_{9/2}$.</p>
+    <div class="example"><span class="tagline">Worked example: Count the nucleons up to each gap</span>
+      <div class="walk">
+        <div class="ln">The first shell holds $2$.</div>
+        <div class="ln">Adding $4 + 2$ gives $8$.</div>
+        <div class="ln">Adding $6 + 2 + 4$ gives $20$.</div>
+        <div class="ln">The $1f_{7/2}$ level adds $8$, giving $28$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      By how much is a level with orbital number $\ell$ split by spin–orbit coupling, relative to $\ell = 1$?
+      <div class="walk">
+        <div class="ln">The splitting is proportional to $2\ell + 1$.</div>
+        <div class="ln">The ratio is $(2\ell+1)/3$.</div>
+      </div>
+    </div>
+    <div class="remember">$j=\ell+1/2$ is lower; the splitting is proportional to $2\ell+1$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Splitting example">
+    <h2>Step 5 · A spin–orbit splitting</h2>
+    <div class="try"><span class="tagline">📝 CSIR December 2012, Part C, Q75</span>
+      The single-particle energy difference between the $p$ orbitals $p_{3/2}$ and $p_{1/2}$ of $^{114}_{50}$Sn is $3$ MeV. The energy difference between the states of its $1f$ orbital is<br>(A) $-7$ MeV &nbsp; (B) $7$ MeV &nbsp; (C) $5$ MeV &nbsp; (D) $-5$ MeV
+      <div class="walk">
+        <div class="ln">The splitting is proportional to $2\ell + 1$.</div>
+        <div class="ln">For $\ell = 3$ it is $3\times7/3 = 7$ MeV in size.</div>
+        <div class="ln">The intended answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">7 MeV.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Spin and parity">
+    <h2>Step 6 · Ground-state spin and parity</h2>
+    <div class="idea">Even–even nuclei are $0^+$. For odd $A$, the last unpaired nucleon gives $J = j$ and parity $(-1)^\ell$.</div>
+    <div class="example"><span class="tagline">Worked example: $^{17}_8$O</span>
+      <div class="walk">
+        <div class="ln">$Z = 8$ is closed.</div>
+        <div class="ln">The ninth neutron is in $1d_{5/2}$.</div>
+        <div class="ln">$J^P = \tfrac52^+$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q75</span>
+      According to the shell model, the angular momentum and parity of the ground state of $^7_3$Li are<br>(A) $\tfrac32^-$ &nbsp; (B) $\tfrac32^+$ &nbsp; (C) $\tfrac12^+$ &nbsp; (D) $\tfrac72^-$
+      <div class="walk">
+        <div class="ln">The third proton is in $1p_{3/2}$.</div>
+        <div class="ln">The answer is <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">From the unpaired nucleon: $J=j$, parity $(-1)^\ell$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Magnetic moments">
+    <h2>Step 7 · Schmidt values</h2>
+    <div class="idea">For an odd neutron with $j = \ell + \tfrac12$, the single-particle moment is $\mu_n = -1.91\,\mu_N$. For an odd proton it is $(j - \tfrac12 + 2.79)\,\mu_N$.</div>
+    <div class="example"><span class="tagline">Worked example: $^{17}$O with a $d_{5/2}$ neutron</span>
+      <div class="walk">
+        <div class="ln">The prediction is $-1.91\,\mu_N$.</div>
+        <div class="ln">The measured value is $-1.89\,\mu_N$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Predict the moment for an odd proton in $1p_{3/2}$.
+      <div class="walk">
+        <div class="ln">$\mu = (1 + 2.79)\,\mu_N = 3.79\,\mu_N$.</div>
+      </div>
+    </div>
+    <div class="remember">Neutron: $-1.91\mu_N$; proton: $(j-\frac12+2.79)\mu_N$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Static moments">
+    <h2>Step 8 · Electric moments</h2>
+    <div class="idea">A nucleus in a state of definite parity has no electric dipole moment. A quadrupole moment needs $J \ge 1$.</div>
+    <div class="try"><span class="tagline">📝 CSIR December 2013, Part C, Q74</span>
+      The intrinsic electric dipole moment of a nucleus $^A_Z$X<br>(A) increases with $Z$, independent of $A$ &nbsp; (B) decreases with $Z$, independent of $A$<br>(C) is always zero &nbsp; (D) increases with $Z$ and $A$
+      <div class="walk">
+        <div class="ln">The dipole operator is odd under parity.</div>
+        <div class="ln">The answer is <b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">No electric dipole; a quadrupole only if $J \ge 1$.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Collective rotation">
+    <h2>Step 9 · Rotational bands</h2>
+    <div class="idea">A deformed even–even nucleus rotates: $E(J) = \dfrac{\hbar^2}{2\mathcal I}J(J+1)$ with $J = 0, 2, 4, \dots$, so $E(4^+)/E(2^+) = 10/3$.</div>
+    <div class="try"><span class="tagline">📝 CSIR June 2014, Part C, Q49</span>
+      A permanently deformed even–even nucleus has a $2^+$ rotational state at $93$ keV. The energy of the next excited state is<br>(A) $372$ keV &nbsp; (B) $310$ keV &nbsp; (C) $273$ keV &nbsp; (D) $186$ keV
+      <div class="walk">
+        <div class="ln">The next state is $4^+$.</div>
+        <div class="ln">$93\times20/6 = 310$ keV. The answer is <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="remember">$10/3$ for a deformed even-even nucleus.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Vibrations">
+    <h2>Step 10 · Vibrational nuclei</h2>
+    <div class="idea">A spherical even–even nucleus vibrates. Its quadrupole phonons give equally spaced levels: $2^+$, then a triplet $0^+, 2^+, 4^+$ at twice the energy.</div>
+    <div class="example"><span class="tagline">Worked example: The signature</span>
+      <div class="walk">
+        <div class="ln">$E(4^+)/E(2^+) \approx 2$ for vibration.</div>
+        <div class="ln">It is $\approx 3.33$ for rotation.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A nucleus has $2^+$ at $500$ keV and $4^+$ at $1050$ keV. Which model fits?
+      <div class="walk">
+        <div class="ln">The ratio is $2.1$: vibrational.</div>
+      </div>
+    </div>
+    <div class="remember">$E(4^+)/E(2^+)$ near 2 or near 3.33.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 11 · How the exam asks about this</h2>
+    <div class="idea">Identify the unpaired nucleon, or take an energy ratio.</div>
+    <div class="try"><span class="tagline">✍️ CSIR-style Part B</span>
+      Find the ground-state spin and parity of $^{41}_{20}$Ca.
+      <div class="walk">
+        <div class="ln">The twenty-first neutron is in $1f_{7/2}$.</div>
+        <div class="ln">$J^P = \tfrac72^-$.</div>
+      </div>
+    </div>
+    <div class="remember">$1f_{7/2}$, closing at 28.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 12 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Give $J^P$ for $^{12}$C.
+      <div class="walk">
+        <div class="ln">$0^+$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (2) Find $J^P$ of $^{39}_{19}$K.
+      <div class="walk">
+        <div class="ln">The nineteenth proton is in $1d_{3/2}$: $\tfrac32^+$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (3) Predict $E(6^+)$ for a rotor with $E(2^+) = 93$ keV.
+      <div class="walk">
+        <div class="ln">$93\times42/6 = 651$ keV.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 13 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why can nucleons move almost freely in a dense nucleus?<br>(2) Why do even–even nuclei have spin zero?
+      <div class="walk">
+        <div class="ln">(1) The Pauli principle leaves no empty states to scatter into.</div>
+        <div class="ln">(2) Like nucleons pair to zero angular momentum.</div>
+      </div>
+    </div>
   </section>
 
   <section id="finished" style="display:none">

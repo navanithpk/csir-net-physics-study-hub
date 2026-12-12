@@ -2,6 +2,7 @@
 
 Format and status marks as in `math-methods.md`:
 - ✅ read from the page image, solved, and checked against the book's answer.
+- ✔ read from the page image, solved independently and used in a lesson; the book's answer key has not been checked.
 - 🔎 found by text search, not read yet.
 
 "Book page" is the PDF page of the Upkar book (L/R = column). "Lesson" is the planned Module 9 lesson (`np-NN`).
@@ -13,17 +14,21 @@ Format and status marks as in `math-methods.md`:
 | June 2013 | C | 68 | 01 | Most stable isobar from the semi-empirical formula (printed with sign misprints; corrected result $\frac A2\bigl(1 + A^{2/3}/160\bigr)^{-1}$) | 🟡 | A | ✅ (misprint) | 63R | 01 step 13 |
 | Dec 2014 | C | 66 | 01 | Most stable isobar for $A = 216$ with $a_v = 16$, $a_s = 16$, $a_{sym} = 24$, $a_c = 0.75$ MeV: $Z = 84$ | 🟡 | C | ✅ | 122R | 01 step 13 |
 | 2011 | C | 59 | 07 | $\pi^+p \to n + \pi^+ + \pi^+$ by strong interaction: isospin $I$ and $I_3$ of the decay products | 🟡 | A | 🔎 | 14R–15L | |
-| 2012 | C | 73 | 05 | $^{207}$Pb: $J^P$ of the ground and first excited state, the multipole of the photon emitted | 🟡 | — | 🔎 | 29R | |
-| Dec 2012 | C | — | 07 | Mean distance of a muon of energy 315 MeV (mass 105 MeV/$c^2$) before decaying | 🟢 | — | 🔎 | 46L | |
+| June 2012 | C | 73 | 05 | $^{207}$Pb: $J^P$ of the ground and first excited state, the multipole of the photon emitted | 🟡 | C | ✔ | 29R | 05 step 8 |
+| Dec 2012 | C | 73 | 07 | Mean distance of a muon of energy 315 MeV (mass 105 MeV/$c^2$) before decaying | 🟢 | D | ✔ | 46L | 04 step 8 |
 | June 2013 | B | — | 02/07 | A cosmic-ray muon captured by a proton: longest Lyman-type wavelength (reduced-mass scaling) | 🟡 | — | 🔎 | 60L | |
-| June 2013 | C | 69 | 07 | $a + \bar a \to \mu^+ + \mu^-$ at $\sqrt s = 2.1$ GeV: fraction of muons decaying within 6 km | 🟡 | — | 🔎 | 63R | |
-| Dec 2013 | C | — | 03 | Intrinsic electric dipole moment of a nucleus is always zero | 🟢 | — | 🔎 | 79R | |
-| Dec 2013 | C | — | 03 | Shell model: total angular momentum and parity of the ground state of $^7_3$Li | 🟡 | — | 🔎 | 79R | |
-| June 2014 | C | 49 | 03 | Permanently deformed even–even nucleus, $J^P = 2^+$ at 93 keV: energy of the next excited state | 🟡 | — | 🔎 | 92L | |
-| June 2014 | C | — | 08 | Classical meson: quark–antiquark potential $V = ar + b/r$ with $a = 200$ MeV fm⁻¹, $b = 100$ MeV fm: mass of the meson | 🔴 | — | 🔎 | 93R | |
-| June 2014 | C | — | 08 | Higgs decay to photon plus a particle: photon energy | 🟡 | — | 🔎 | 92L | |
-| Dec 2014 | C | — | 08 | Deep inelastic scattering of electrons: what it shows about the proton | 🟢 | — | 🔎 | 123L | |
+| June 2013 | C | 69 | 07 | $a + \bar a \to \mu^+ + \mu^-$ at $\sqrt s = 2.1$ GeV: fraction of muons decaying within 6 km | 🟡 | B | ✔ | 63R | 04 step 9 |
+| Dec 2013 | C | 74 | 03 | Intrinsic electric dipole moment of a nucleus is always zero | 🟢 | C | ✔ | 79R | 03 step 8 |
+| Dec 2013 | C | 75 | 03 | Shell model: total angular momentum and parity of the ground state of $^7_3$Li | 🟡 | A | ✔ | 79R | 03 step 6 |
+| June 2014 | C | 49 | 03 | Permanently deformed even–even nucleus, $J^P = 2^+$ at 93 keV: energy of the next excited state | 🟡 | B | ✔ | 92L | 03 step 9 |
+| June 2014 | C | 60 | 08 | Classical meson: quark–antiquark potential $V = ar + b/r$ with $a = 200$ MeV fm⁻¹, $b = 100$ MeV fm: mass of the meson | 🔴 | B | ✔ | 93R | 08 step 7 |
+| June 2014 | C | 48 | 08 | Higgs decay to photon plus a particle: photon energy | 🟡 | C | ✔ | 92L | 07 step 9 |
+| Dec 2014 | C | 73 | 08 | Minimum electron energy needed to probe the structure of the proton | 🟢 | A | ✔ | 123L | 08 step 8 |
 | 2012 | A | 18 | 04 | Radioactive isotope P decays to a stable D: ratio of numbers after a given time | 🟢 | — | 🔎 | 23R | |
-| Dec 2012 | B | — | 07 | Lifetimes in decreasing order: proton, neutron, $\mu$, $\Delta$ | 🟢 | — | 🔎 | 53R | |
+| Dec 2012 | C | 74 | 07 | Lifetimes in decreasing order: proton, neutron, $\pi^0$, $\Delta^+$ | 🟢 | C | ✔ | 46L | 07 step 3 |
+| Dec 2012 | C | 75 | 03 | Spin–orbit splitting of 1f from 1p | 🟡 | B | ✔ | 46L | 03 step 5 |
+| Dec 2014 | C | 75 | 07 | Forbidden free-particle processes | 🟡 | D | ✔ | 123R | 07 step 4 |
+| Dec 2013 | C | 73 | 07 | Isospin ratios of decay widths | 🟡 | D | ✔ | 79R | 07 step 6 |
+| June 2012 | C | 75 | 07 | Invariant mass of a photon pair | 🟢 | B | ✔ | 29R | 07 step 10 |
 
 > Lesson 9.02 (deuteron, nuclear force): no direct deuteron question was found in the OCR of the solved papers; the 2011 C Q59 pion-proton isospin question belongs to lesson 9.07. The Exam lens uses three original practice questions, labelled as such.
