@@ -28,7 +28,6 @@
   <h4>Coming up</h4>
   <span class="soon">6 · Electronics</span>
   <span class="soon">7 · Atomic &amp; Molecular</span>
-  <span class="soon">9 · Nuclear &amp; Particle</span>
 </nav>
 <main>
   <h1>Welcome back 👋</h1>
@@ -54,7 +53,7 @@
     <div class="card"><b>6 · Electronics &amp; Experimental</b>Devices, op-amps, digital logic, error analysis<div class="st">🔴 rebuild</div></div>
     <div class="card"><b>7 · Atomic &amp; Molecular</b>Spectra, Zeeman effect, rotational &amp; vibrational spectroscopy, lasers<div class="st">🔴 rebuild</div></div>
     <a class="card" id="c-mod8" href="condensed-matter/01-crystal-structure.html"><b>8 · Condensed Matter</b>Crystals, band theory, phonons, magnetism, superconductivity<div class="st" id="s-mod8">🟡 in progress</div></a>
-    <div class="card"><b>9 · Nuclear &amp; Particle</b>Nuclear models, decays, quark model, conservation laws<div class="st">🟡 partly there</div></div>
+    <a class="card" id="c-mod9" href="nuclear-particle/01-nuclear-properties.html"><b>9 · Nuclear &amp; Particle</b>Nuclear models, decays, quark model, conservation laws<div class="st" id="s-mod9">🟡 in progress</div></a>
   </div>
 
   <h2>How to use a lesson</h2>
@@ -92,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const num = next.module !== 1 ? `${next.module}.${next.n}` : next.n;
     tl.textContent = L ? `Lesson ${num} · ${next.title} · resume at step ${L.at + 1} of ${L.total}` : `Lesson ${num} · ${next.title} · start`;
   } else tl.textContent = "All written lessons done ✓ · the next one is on its way";
-  for (const m of [0, 1, 2, 3, 4, 5, 8]) {
+  for (const m of [0, 1, 2, 3, 4, 5, 8, 9]) {
     const ml = LESSONS.filter((l) => l.module === m), fin = ml.filter((l) => LS[l.id] && LS[l.id].finished).length;
     document.getElementById("s-mod" + m).textContent = `🟡 ${fin} of ${ml.length} lessons done · ${ml.filter((l) => l.ready).length} written`;
     const nm = ml.find((l) => l.ready && !(LS[l.id] && LS[l.id].finished));

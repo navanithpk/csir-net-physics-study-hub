@@ -358,7 +358,7 @@ window.LIBRARY = {
            { book: "schroeder", where: "§3.2 Heat flow between bodies; the Clausius inequality", pages: [95, 96] }],
     },
     "th-02": {
-      3:  [{ book: "schroeder", where: "§5.1 The four potentials: H, F and G (Figures 5.1 and 5.2)", pages: [149, 151] }],
+      3:  [{ book: "schroeder", where: "§5.1 The four potentials: H, F and G (Figures 5.1 and 5.2)", pages: [150, 151] }],
       4:  [{ book: "schroeder", where: "§5.1 Thermodynamic identities for H, F and G", pages: [157, 158] }],
       5:  [{ book: "schroeder", where: "§5.1 Maxwell relations (derived in Problem 5.12)", pages: [158, 159] }],
       9:  [{ book: "schroeder", where: "§5.1 Free energy as available work: ΔF ≤ W and ΔG ≤ W_other", pages: [150, 151] },
@@ -366,6 +366,18 @@ window.LIBRARY = {
            { book: "schroeder", where: "§5.2 Free energy as a force toward equilibrium", pages: [161, 162] }],
       10: [{ book: "schroeder", where: "§5.2 Gibbs free energy and the chemical potential: G = Nμ", pages: [163, 164] }],
       11: [{ book: "schroeder", where: "§5.3 The Clausius–Clapeyron relation", pages: [172, 174] }],
+    },
+    "np-01": {
+      4:  [{ book: "krane", where: "§3.1 The nuclear radius: R = R₀A^(1/3), R₀ ≈ 1.2 fm and the skin thickness", pages: [48, 49] }],
+      5:  [{ book: "krane", where: "§3.1 The distribution of nuclear matter and the constant central density", pages: [57, 58] }],
+      6:  [{ book: "krane", where: "§3.3 Nuclear binding energy and the mass defect (Eqs. 3.23–3.25)", pages: [65, 65] }],
+      7:  [{ book: "krane", where: "§3.3 The binding energy per nucleon (Figure 3.16) and fusion and fission", pages: [66, 67] }],
+      8:  [{ book: "krane", where: "§3.3 Neutron and proton separation energies (Eqs. 3.26–3.27, Table 3.1)", pages: [65, 66] }],
+      9:  [{ book: "krane", where: "§3.3 The volume, surface and Coulomb terms", pages: [66, 67] }],
+      10: [{ book: "krane", where: "§3.3 The symmetry and pairing terms", pages: [67, 68] }],
+      11: [{ book: "krane", where: "§3.3 The semi-empirical mass formula (Eqs. 3.28–3.29, Figure 3.17)", pages: [68, 69] }],
+      12: [{ book: "krane", where: "§3.3 The most stable isobar Z_min (Eq. 3.30)", pages: [68, 69] }],
+      13: [{ book: "krane", where: "§3.3 Mass parabolas for A = 125 and A = 128 (Figure 3.18)", pages: [68, 69] }],
     },
     "mech-04": {
       3:  [{ book: "taylor", where: "§8.2 CM and relative coordinates; reduced mass", pages: [295, 297] },

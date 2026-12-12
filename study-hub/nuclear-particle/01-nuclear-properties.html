@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Nuclear properties · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="np-01" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Nuclear properties: size, mass &amp; binding energy</h1>
+  <p class="meta">Module 9 · Lesson 01 · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>A teaspoon that weighs a billion tonnes</h2>
+    <p>In 1911, Ernest Rutherford fired alpha particles at a thin gold foil. Almost all of them passed straight through. A few bounced back.</p>
+    <p>His conclusion was that an atom is mostly empty space, with all its positive charge and almost all its mass packed into a tiny nucleus at the centre.</p>
+    <p>How tiny? An atom is about $10^{-10}$ m across and its nucleus about $10^{-15}$ m, so the nucleus is $10^5$ times smaller. If the nucleus were a pea (1 cm), the atom would be a sphere 1 km across.</p>
+    <p>The matter inside is extremely dense. A teaspoon of nuclear matter (5 cm³) would have a mass of about $1.2\times10^{12}$ kg, roughly a billion tonnes.</p>
+    <div class="idea">A nucleus is described by a few numbers: its size, its mass, and its <b>binding energy</b>. The binding energy, the energy needed to pull the nucleus apart, explains why some nuclei are stable, why fusion and fission release energy, and which isobar of a given mass number is stable.</div>
+    <p>This lesson opens Module 9. CSIR sets a question on nuclear radius, binding energy or the semi-empirical mass formula in roughly every second paper.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember? A five-question check</h2>
+    <div class="idea">Answer each question on paper before you open the solutions.</div>
+    <div class="try"><span class="tagline">✍️ Five short questions, without notes</span>
+      (1) How many MeV correspond to a mass of 1 atomic mass unit (1 u)? <br>
+      (2) Find the volume of a sphere of radius 2 fm. (Leave $\pi$ in your answer.) <br>
+      (3) Evaluate $\dfrac{3}{5}\cdot\dfrac{1.44}{1.2}$. <br>
+      (4) Find $125^{1/3}$ and $125^{2/3}$. <br>
+      (5) Find the value of $Z$ that minimises $f(Z) = 0.02Z^2 - 1.0\,Z$.
+      <div class="walk">
+        <div class="ln">(1) $1\ \text{u}\cdot c^2 = 931.5$ MeV.</div>
+        <div class="ln">(2) $V = \tfrac43\pi R^3 = \tfrac43\pi\cdot2^3 = \tfrac{32}{3}\pi \approx 33.5\ \text{fm}^3$.</div>
+        <div class="ln">(3) $\dfrac35 = 0.6$ and $0.6\cdot\dfrac{1.44}{1.2} = 0.6\cdot1.2 = 0.72$.</div>
+        <div class="ln">(4) $125^{1/3} = 5$ and $125^{2/3} = 5^2 = 25$.</div>
+        <div class="ln">(5) $f'(Z) = 0.04Z - 1.0 = 0$, so $Z = 25$. (It is a minimum, since $f'' = 0.04 \gt 0$.)</div>
+      </div>
+    </div>
+    <div class="remember">Working values: $1\ \text{u} = 931.5\ \text{MeV}/c^2$; the minimum of $aZ^2 - bZ$ is at $Z = b/2a$; perfect cubes ($8, 27, 64, 125, 216$) make $A^{1/3}$ and $A^{2/3}$ easy.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Notation, units & constants">
+    <h2>Step 3 · Notation, units and constants</h2>
+    <div class="idea">A nuclide ${}^A_ZX_N$ has $Z$ protons, $N$ neutrons and mass number $A = Z + N$. Nuclides with the same $Z$ are <b>isotopes</b>, the same $N$ are <b>isotones</b>, and the same $A$ are <b>isobars</b>. Useful constants: $$1\ \text{fm} = 10^{-15}\ \text{m},\quad \frac{e^2}{4\pi\varepsilon_0} = 1.44\ \text{MeV fm},\quad \hbar c = 197.3\ \text{MeV fm},\quad 1\ \text{u} = 931.5\ \text{MeV}/c^2.$$ Rest energies: $m_pc^2 = 938.3$ MeV and $m_nc^2 = 939.6$ MeV.</div>
+    <div class="example"><span class="tagline">Worked example: find $Z$ and $N$ for ${}^{238}$U (uranium has $Z = 92$), and name the relationship between ${}^{40}$K ($Z = 19$) and ${}^{40}$Ar ($Z = 18$)</span>
+      <div class="walk">
+        <div class="ln">$N = A - Z = 238 - 92 = 146$.</div>
+        <div class="ln">Both ${}^{40}$K and ${}^{40}$Ar have $A = 40$ but different $Z$, so they are isobars.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Carbon has $Z = 6$, nitrogen $Z = 7$ and oxygen $Z = 8$. For the nuclides ${}^{13}$C, ${}^{14}$C, ${}^{13}$N, ${}^{14}$N and ${}^{15}$N, find $N$ for each, and identify one pair of isotopes, one pair of isobars and one pair of isotones.
+      <div class="walk">
+        <div class="ln">$N$: ${}^{13}$C: $13 - 6 = 7$. ${}^{14}$C: $14 - 6 = 8$. ${}^{13}$N: $13 - 7 = 6$. ${}^{14}$N: $14 - 7 = 7$. ${}^{15}$N: $15 - 7 = 8$.</div>
+        <div class="ln">Isotopes (same $Z$): ${}^{13}$C and ${}^{14}$C.</div>
+        <div class="ln">Isobars (same $A$): ${}^{13}$C and ${}^{13}$N (also ${}^{14}$C and ${}^{14}$N).</div>
+        <div class="ln">Isotones (same $N$): ${}^{14}$C and ${}^{15}$N (both $N = 8$), or ${}^{13}$C and ${}^{14}$N ($N = 7$).</div>
+      </div>
+    </div>
+    <div class="remember">${}^A_ZX_N$ with $A = Z + N$. Isotopes: same $Z$. Isotones: same $N$. Isobars: same $A$. Constants: $e^2/4\pi\varepsilon_0 = 1.44$ MeV fm, $\hbar c = 197.3$ MeV fm, $1\ \text{u} = 931.5$ MeV/$c^2$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Nuclear radius">
+    <h2>Step 4 · The nuclear radius</h2>
+    <div class="idea">Scattering experiments show that the nuclear radius grows as the cube root of the mass number: $$R = R_0A^{1/3},\qquad R_0 \approx 1.2\ \text{fm}.$$ The nuclear edge is not sharp: the density falls from nearly its full value to nearly zero over a "skin" about 2.3 fm thick. The formula gives the radius at half the central density.</div>
+    <div class="example"><span class="tagline">Worked example: find the radius of a nucleus with $A = 216$</span>
+      <div class="walk">
+        <div class="ln">$216^{1/3} = 6$, because $6^3 = 216$.</div>
+        <div class="ln">$R = 1.2\cdot6 = 7.2$ fm.</div>
+        <div class="ln">For comparison, ${}^{208}$Pb has $A^{1/3} = 5.93$, so $R = 7.1$ fm.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the radii of nuclei with $A = 8$ and $A = 125$, and the ratio of the second radius to the first.
+      <div class="walk">
+        <div class="ln">$8^{1/3} = 2$, so $R = 1.2\cdot2 = 2.4$ fm.</div>
+        <div class="ln">$125^{1/3} = 5$, so $R = 1.2\cdot5 = 6.0$ fm.</div>
+        <div class="ln">Ratio: $\dfrac{6.0}{2.4} = 2.5 = \left(\dfrac{125}{8}\right)^{1/3}$. The ratio of radii is the cube root of the ratio of mass numbers.</div>
+      </div>
+    </div>
+    <div class="remember">$R = R_0A^{1/3}$ with $R_0 \approx 1.2$ fm. For two nuclei, $R_2/R_1 = (A_2/A_1)^{1/3}$. The skin thickness (10% to 90% density) is about 2.3 fm for all nuclei.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Nuclear density">
+    <h2>Step 5 · Nuclear density is the same for every nucleus</h2>
+    <div class="idea">Since $R^3 \propto A$, the volume is proportional to the number of nucleons, so every nucleus has the same density: $$\rho = \frac{A\,m_N}{\tfrac43\pi R_0^3A} = \frac{3m_N}{4\pi R_0^3} \approx 2.3\times10^{17}\ \text{kg/m}^3.$$ In nucleons per unit volume, $\dfrac{3}{4\pi R_0^3} \approx 0.138\ \text{fm}^{-3}$. Nuclear matter is therefore <b>incompressible</b> and behaves like a liquid drop.</div>
+    <div class="example"><span class="tagline">Worked example: derive $\rho$ using $m_N = 1.67\times10^{-27}$ kg and $R_0 = 1.2\times10^{-15}$ m</span>
+      <div class="walk">
+        <div class="ln">$R_0^3 = (1.2\times10^{-15})^3 = 1.728\times10^{-45}\ \text{m}^3$.</div>
+        <div class="ln">$\tfrac43\pi R_0^3 = 4.189\cdot1.728\times10^{-45} = 7.24\times10^{-45}\ \text{m}^3$.</div>
+        <div class="ln">$\rho = \dfrac{1.67\times10^{-27}}{7.24\times10^{-45}} = 2.31\times10^{17}\ \text{kg/m}^3$.</div>
+        <div class="ln">Mass of 5 cm³: $2.31\times10^{17}\cdot5\times10^{-6} = 1.15\times10^{12}$ kg ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A star of mass $2.0\times10^{30}$ kg (about the mass of the Sun) collapses until its density equals nuclear density, $2.3\times10^{17}\ \text{kg/m}^3$. Find its radius.
+      <div class="hint">Find the volume $V = M/\rho$, then use $V = \tfrac43\pi R^3$.</div>
+      <div class="walk">
+        <div class="ln">$V = \dfrac{2.0\times10^{30}}{2.3\times10^{17}} = 8.7\times10^{12}\ \text{m}^3$.</div>
+        <div class="ln">$R^3 = \dfrac{3V}{4\pi} = \dfrac{3\cdot8.7\times10^{12}}{12.57} = 2.08\times10^{12}\ \text{m}^3$.</div>
+        <div class="ln">$R = (2.08\times10^{12})^{1/3} \approx 1.27\times10^4$ m $= 12.7$ km. This is the size of a neutron star.</div>
+      </div>
+    </div>
+    <div class="remember">Nuclear density: $\rho \approx 2.3\times10^{17}$ kg/m³ ($0.14$ nucleons/fm³), the same for all nuclei because $R \propto A^{1/3}$. Nuclear matter is incompressible.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Mass defect & binding energy">
+    <h2>Step 6 · Mass defect and binding energy</h2>
+    <div class="idea">A nucleus weighs less than its separate nucleons. The difference, expressed as energy, is the <b>binding energy</b>: $$B = \left[Z\,m({}^1\text{H}) + N\,m_n - m({}^A\text{X})\right]c^2,\qquad c^2 = 931.5\ \text{MeV/u}.$$ Using the atomic mass of hydrogen $m({}^1\text{H}) = 1.007825$ u (rather than $m_p$) automatically accounts for the $Z$ electrons. The neutron mass is $m_n = 1.008665$ u.</div>
+    <div class="example"><span class="tagline">Worked example: the deuteron. $m({}^2\text{H}) = 2.014102$ u. Find $B$.</span>
+      <div class="walk">
+        <div class="ln">The separate parts: $1.007825 + 1.008665 = 2.016490$ u.</div>
+        <div class="ln">Mass defect: $2.016490 - 2.014102 = 0.002388$ u.</div>
+        <div class="ln">$B = 0.002388\cdot931.5 = 2.224$ MeV.</div>
+        <div class="ln">$B/A = 1.11$ MeV per nucleon. The deuteron is very weakly bound.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the binding energy and the binding energy per nucleon of ${}^4$He, with $m({}^4\text{He}) = 4.002603$ u.
+      <div class="walk">
+        <div class="ln">Protons: $2\cdot1.007825 = 2.015650$ u. Neutrons: $2\cdot1.008665 = 2.017330$ u.</div>
+        <div class="ln">Sum: $2.015650 + 2.017330 = 4.032980$ u.</div>
+        <div class="ln">Mass defect: $4.032980 - 4.002603 = 0.030377$ u.</div>
+        <div class="ln">$B = 0.030377\cdot931.5 = 28.30$ MeV, and $B/A = \dfrac{28.30}{4} = 7.07$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">$B = [Z\,m({}^1\text{H}) + N\,m_n - m(A, Z)]c^2$, with $m({}^1\text{H}) = 1.007825$ u, $m_n = 1.008665$ u and $1\ \text{u} = 931.5$ MeV/$c^2$. ${}^2$H: $B = 2.22$ MeV; ${}^4$He: $B = 28.30$ MeV.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Binding energy per nucleon">
+    <h2>Step 7 · The curve of binding energy per nucleon</h2>
+    <div class="idea">Plot $B/A$ against $A$. The curve rises steeply for light nuclei, is nearly flat at about 8 MeV per nucleon for most nuclei, and peaks near $A = 56$ (${}^{56}$Fe, $B/A = 8.79$ MeV). It then falls slowly, to about 7.6 MeV for uranium. <br>• <b>Fusion</b> of light nuclei moves up the curve and releases energy. <br>• <b>Fission</b> of heavy nuclei moves up the curve from the other side and also releases energy.</div>
+    <div class="example"><span class="tagline">Worked example: the fusion ${}^2\text{H} + {}^2\text{H} \to {}^4\text{He}$. Use $B({}^2\text{H}) = 2.224$ MeV and $B({}^4\text{He}) = 28.296$ MeV. Find the energy released.</span>
+      <div class="walk">
+        <div class="ln">Energy released = binding energy after minus binding energy before.</div>
+        <div class="ln">Before: $2\cdot2.224 = 4.448$ MeV. After: $28.296$ MeV.</div>
+        <div class="ln">$Q = 28.296 - 4.448 = 23.85$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A ${}^{238}$U nucleus ($B/A \approx 7.6$ MeV) splits into two equal nuclei with $A = 119$ ($B/A \approx 8.5$ MeV). Estimate the energy released.
+      <div class="walk">
+        <div class="ln">Before: $B = 238\cdot7.6 = 1808.8$ MeV.</div>
+        <div class="ln">After: $B = 238\cdot8.5 = 2023$ MeV (the two fragments together still have 238 nucleons).</div>
+        <div class="ln">$Q = 2023 - 1808.8 = 214$ MeV. This agrees with the roughly 200 MeV released per fission.</div>
+      </div>
+    </div>
+    <div class="remember">$B/A \approx 8$ MeV for most nuclei, with a maximum near $A = 56$ (${}^{56}$Fe, $8.79$ MeV). Fusion (light nuclei) and fission (heavy nuclei) both release energy by moving towards the peak: $Q = B_{\text{after}} - B_{\text{before}}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Separation energies">
+    <h2>Step 8 · Separation energies</h2>
+    <div class="idea">The <b>neutron separation energy</b> is the energy needed to remove one neutron: $$S_n = B({}^A_ZX_N) - B({}^{A-1}_ZX_{N-1}) = \left[m({}^{A-1}_ZX_{N-1}) + m_n - m({}^A_ZX_N)\right]c^2.$$ The proton separation energy $S_p$ is defined the same way, with the hydrogen mass in place of $m_n$. Separation energies change abruptly at certain $N$ and $Z$, which is evidence for shells in the nucleus (lesson 03).</div>
+    <div class="example"><span class="tagline">Worked example: find $S_n$ of ${}^4$He from $B({}^4\text{He}) = 28.296$ MeV and $B({}^3\text{He}) = 7.718$ MeV</span>
+      <div class="walk">
+        <div class="ln">Removing a neutron from ${}^4$He leaves ${}^3$He.</div>
+        <div class="ln">$S_n = 28.296 - 7.718 = 20.58$ MeV.</div>
+        <div class="ln">This is far above the typical 8 MeV: ${}^4$He is exceptionally tightly bound.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $S_n$ of ${}^{16}$O, given $m({}^{16}\text{O}) = 15.994915$ u and $m({}^{15}\text{O}) = 15.003065$ u. Table 3.1 of Krane gives $S_n({}^{17}\text{O}) = 4.14$ MeV; compare the two values.
+      <div class="walk">
+        <div class="ln">$S_n = [m({}^{15}\text{O}) + m_n - m({}^{16}\text{O})]c^2$.</div>
+        <div class="ln">$15.003065 + 1.008665 - 15.994915 = 0.016815$ u.</div>
+        <div class="ln">$S_n = 0.016815\cdot931.5 = 15.66$ MeV.</div>
+        <div class="ln">The neutron in ${}^{17}$O is bound by only 4.14 MeV, far less than 15.66 MeV: the 9th neutron starts a new shell, just as a new electron does after a closed atomic shell.</div>
+      </div>
+    </div>
+    <div class="remember">$S_n = B(A, Z) - B(A - 1, Z)$ and $S_p = B(A, Z) - B(A - 1, Z - 1)$. A sudden drop in $S_n$ marks a closed shell: $S_n({}^{16}\text{O}) = 15.66$ MeV but $S_n({}^{17}\text{O}) = 4.14$ MeV.</div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Semi-empirical mass formula: volume, surface, Coulomb">
+    <h2>Step 9 · The semi-empirical mass formula, part 1: volume, surface and Coulomb terms</h2>
+    <div class="idea">Treat the nucleus as a charged liquid drop. Three terms follow from its physical properties. <br>• <b>Volume:</b> each nucleon is bound only by its neighbours, so $B \propto A$: $\ a_vA$. <br>• <b>Surface:</b> nucleons on the surface have fewer neighbours, so the surface area $\propto R^2 \propto A^{2/3}$ reduces $B$: $\ -a_sA^{2/3}$. <br>• <b>Coulomb:</b> the proton repulsion energy of a uniform sphere is $\tfrac35\dfrac{(Ze)^2}{4\pi\varepsilon_0R}$, which gives $\ -a_c\dfrac{Z^2}{A^{1/3}}$, with $$a_c = \frac35\cdot\frac{e^2}{4\pi\varepsilon_0R_0} = \frac35\cdot\frac{1.44}{1.2} = 0.72\ \text{MeV}.$$ (More exactly, $Z(Z - 1)$ replaces $Z^2$, since a proton does not repel itself.)</div>
+    <div class="example"><span class="tagline">Worked example: find the Coulomb energy of ${}^{208}$Pb ($Z = 82$, $A^{1/3} = 5.925$) using $Z(Z - 1)$</span>
+      <div class="walk">
+        <div class="ln">$Z(Z - 1) = 82\cdot81 = 6642$.</div>
+        <div class="ln">$E_C = 0.72\cdot\dfrac{6642}{5.925} = \dfrac{4782}{5.925} = 807$ MeV.</div>
+        <div class="ln">Per nucleon: $\dfrac{807}{208} = 3.9$ MeV. For lead, Coulomb repulsion removes nearly half of the roughly 8 MeV per nucleon.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Using $a_c = 0.72$ MeV and $Z(Z - 1)$, find the Coulomb term for ${}^{125}$Te ($Z = 52$, $A = 125$).
+      <div class="walk">
+        <div class="ln">$A^{1/3} = 125^{1/3} = 5$.</div>
+        <div class="ln">$Z(Z - 1) = 52\cdot51 = 2652$.</div>
+        <div class="ln">$E_C = 0.72\cdot\dfrac{2652}{5} = 0.72\cdot530.4 = 381.9$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">Volume $+a_vA$ ($15.5$ MeV); surface $-a_sA^{2/3}$ ($16.8$ MeV); Coulomb $-a_cZ(Z - 1)/A^{1/3}$ with $a_c = \frac35\cdot\frac{1.44}{1.2} = 0.72$ MeV. Surface and Coulomb both reduce $B$.</div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Symmetry and pairing terms">
+    <h2>Step 10 · The semi-empirical mass formula, part 2: symmetry and pairing</h2>
+    <div class="idea">Two quantum effects complete the formula. <br>• <b>Symmetry:</b> protons and neutrons fill separate sets of levels (Pauli principle), so nuclei with $N = Z$ are the most tightly bound. The penalty is $-a_{\text{sym}}\dfrac{(A - 2Z)^2}{A}$, equivalent to $-a_{\text{sym}}(N - Z)^2/A$. <br>• <b>Pairing:</b> like nucleons bind in pairs, so $\delta = +a_pA^{-3/4}$ for even $Z$, even $N$; $\ \delta = -a_pA^{-3/4}$ for odd $Z$, odd $N$; and $\delta = 0$ for odd $A$. Typical values are $a_{\text{sym}} = 23$ MeV and $a_p = 34$ MeV.</div>
+    <div class="example"><span class="tagline">Worked example: the symmetry term for ${}^{64}$Ni ($Z = 28$) and ${}^{64}$Zn ($Z = 30$)</span>
+      <div class="walk">
+        <div class="ln">${}^{64}$Ni: $A - 2Z = 64 - 56 = 8$, so $a_{\text{sym}}\dfrac{8^2}{64} = 23\cdot1 = 23$ MeV.</div>
+        <div class="ln">${}^{64}$Zn: $A - 2Z = 64 - 60 = 4$, so $23\cdot\dfrac{16}{64} = 5.75$ MeV.</div>
+        <div class="ln">${}^{64}$Zn has a smaller penalty because it is more nearly symmetric. Its larger Coulomb term (30 protons) compensates.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the pairing term $\delta$ for ${}^{56}$Fe ($Z = 26$, $N = 30$) and for ${}^{14}$N ($Z = 7$, $N = 7$), using $a_p = 34$ MeV, $56^{3/4} = 20.5$ and $14^{3/4} = 7.24$.
+      <div class="walk">
+        <div class="ln">${}^{56}$Fe: both $Z$ and $N$ are even, so $\delta = +\dfrac{34}{20.5} = +1.66$ MeV.</div>
+        <div class="ln">${}^{14}$N: both $Z$ and $N$ are odd, so $\delta = -\dfrac{34}{7.24} = -4.70$ MeV.</div>
+        <div class="ln">For odd $A$, such as ${}^{125}$Te, $\delta = 0$.</div>
+      </div>
+    </div>
+    <div class="remember">Symmetry: $-a_{\text{sym}}(A - 2Z)^2/A$ with $a_{\text{sym}} = 23$ MeV. Pairing: $\delta = +a_pA^{-3/4}$ (even–even), $-a_pA^{-3/4}$ (odd–odd), $0$ (odd $A$), with $a_p = 34$ MeV.</div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="The full formula">
+    <h2>Step 11 · The full semi-empirical mass formula</h2>
+    <div class="idea">Combine the five terms: $$B = a_vA - a_sA^{2/3} - a_c\frac{Z(Z - 1)}{A^{1/3}} - a_{\text{sym}}\frac{(A - 2Z)^2}{A} + \delta,$$ with $a_v = 15.5$, $a_s = 16.8$, $a_c = 0.72$, $a_{\text{sym}} = 23$ and $a_p = 34$ (all in MeV). It reproduces measured binding energies to within about 1%.</div>
+    <div class="example"><span class="tagline">Worked example: the binding energy of ${}^{56}$Fe ($Z = 26$, $A = 56$; $A^{1/3} = 3.826$, $A^{2/3} = 14.64$, $A^{3/4} = 20.5$)</span>
+      <div class="walk">
+        <div class="ln">Volume: $15.5\cdot56 = 868.0$ MeV.</div>
+        <div class="ln">Surface: $16.8\cdot14.64 = 245.9$ MeV.</div>
+        <div class="ln">Coulomb: $0.72\cdot\dfrac{26\cdot25}{3.826} = 0.72\cdot169.9 = 122.3$ MeV.</div>
+        <div class="ln">Symmetry: $23\cdot\dfrac{(56 - 52)^2}{56} = 23\cdot\dfrac{16}{56} = 6.57$ MeV.</div>
+        <div class="ln">Pairing (even–even): $+34/20.5 = +1.66$ MeV.</div>
+        <div class="ln">$B = 868.0 - 245.9 - 122.3 - 6.57 + 1.66 = 494.9$ MeV, so $B/A = 8.84$ MeV. The measured value is $B = 492.3$ MeV ($B/A = 8.79$ MeV) ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $B$ and $B/A$ for ${}^{64}$Ni ($Z = 28$) with the same constants. Use $A^{1/3} = 4$, $A^{2/3} = 16$ and $64^{3/4} = 22.6$.
+      <div class="walk">
+        <div class="ln">Volume: $15.5\cdot64 = 992.0$ MeV.</div>
+        <div class="ln">Surface: $16.8\cdot16 = 268.8$ MeV.</div>
+        <div class="ln">Coulomb: $0.72\cdot\dfrac{28\cdot27}{4} = 0.72\cdot189 = 136.1$ MeV.</div>
+        <div class="ln">Symmetry: $23\cdot\dfrac{8^2}{64} = 23.0$ MeV.</div>
+        <div class="ln">Pairing (even–even): $+34/22.6 = +1.50$ MeV.</div>
+        <div class="ln">$B = 992.0 - 268.8 - 136.1 - 23.0 + 1.5 = 565.6$ MeV, so $B/A = \dfrac{565.6}{64} = 8.84$ MeV.</div>
+      </div>
+    </div>
+    <div class="remember">$B = a_vA - a_sA^{2/3} - a_cZ(Z - 1)A^{-1/3} - a_{\text{sym}}(A - 2Z)^2/A + \delta$, with $(a_v, a_s, a_c, a_{\text{sym}}, a_p) = (15.5, 16.8, 0.72, 23, 34)$ MeV. The mass is $M(Z, A) = Zm({}^1\text{H}) + Nm_n - B/c^2$.</div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section class="step" data-title="The most stable isobar">
+    <h2>Step 12 · The most stable isobar</h2>
+    <div class="idea">For a fixed mass number $A$, the most stable nucleus is the one with the largest $B$. Differentiate with respect to $Z$ (use $Z^2$ for the Coulomb term, and neglect the small pairing term): $$\frac{\partial B}{\partial Z} = -2a_cZA^{-1/3} + 4a_{\text{sym}}\frac{A - 2Z}{A} = 0\ \Longrightarrow\ \boxed{Z_{\min} = \frac{A/2}{1 + \dfrac{a_cA^{2/3}}{4a_{\text{sym}}}}}.$$ Without the Coulomb term, $Z_{\min} = A/2$. Coulomb repulsion pushes $Z_{\min}$ below $A/2$, so heavy nuclei are neutron-rich.</div>
+    <div class="example"><span class="tagline">Worked example: find the most stable isobar for $A = 125$ with $a_c = 0.72$ MeV and $a_{\text{sym}} = 23$ MeV</span>
+      <div class="walk">
+        <div class="ln">$A^{2/3} = 25$, so $\dfrac{a_cA^{2/3}}{4a_{\text{sym}}} = \dfrac{0.72\cdot25}{92} = \dfrac{18}{92} = 0.196$.</div>
+        <div class="ln">$Z_{\min} = \dfrac{62.5}{1.196} = 52.3$.</div>
+        <div class="ln">The nearest integer is 52, tellurium. And ${}^{125}$Te is indeed the stable isobar ✓.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $Z_{\min}$ for $A = 27$ with the same constants. Which element is it, and what is the ratio $N/Z$ for it?
+      <div class="walk">
+        <div class="ln">$A^{2/3} = 9$, so $\dfrac{0.72\cdot9}{92} = 0.0704$.</div>
+        <div class="ln">$Z_{\min} = \dfrac{13.5}{1.0704} = 12.6$, nearest integer 13: aluminium, and ${}^{27}$Al is the stable isobar ✓.</div>
+        <div class="ln">$N = 27 - 13 = 14$, so $N/Z = 14/13 = 1.08$. For ${}^{208}$Pb the ratio is $126/82 = 1.54$: the neutron excess grows with $A$.</div>
+      </div>
+    </div>
+    <div class="remember">Most stable isobar: $Z_{\min} = \dfrac{A/2}{1 + a_cA^{2/3}/4a_{\text{sym}}}$ (from $\partial B/\partial Z = 0$). It is below $A/2$ and the ratio $N/Z$ grows with $A$, because Coulomb repulsion increases as $Z^2$.</div>
+  </section>
+
+  <!-- STEP 13 -->
+  <section class="step" data-title="The valley of stability">
+    <h2>Step 13 · The valley of stability and the direction of beta decay</h2>
+    <div class="idea">For fixed $A$, the atomic mass $M(Z)$ is a parabola in $Z$ with its minimum at $Z_{\min}$. Nuclei on either side of the minimum decay towards it: <br>• $Z \lt Z_{\min}$ (too many neutrons): $\beta^-$ decay, $n \to p + e^- + \bar\nu_e$, raises $Z$ by 1. <br>• $Z \gt Z_{\min}$ (too many protons): $\beta^+$ decay or electron capture lowers $Z$ by 1. <br>For odd $A$ there is one parabola; for even $A$ pairing splits the even–even and odd–odd nuclei onto two parabolas.</div>
+    <div class="example"><span class="tagline">Worked example: $A = 125$ has $Z_{\min} = 52.3$. State how ${}^{125}$Sn ($Z = 50$) and ${}^{125}$Cs ($Z = 55$) decay.</span>
+      <div class="walk">
+        <div class="ln">${}^{125}$Sn: $Z = 50 \lt 52.3$, so it has too many neutrons: $\beta^-$ decay, towards $Z = 51$ (Sb), then 52 (Te).</div>
+        <div class="ln">${}^{125}$Cs: $Z = 55 \gt 52.3$, so it has too many protons: $\beta^+$ decay or electron capture, towards $Z = 54$ (Xe), $53$ (I), $52$ (Te).</div>
+        <div class="ln">Both chains end at the stable ${}^{125}$Te.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Using $Z_{\min} = 12.6$ for $A = 27$, state how ${}^{27}$Mg ($Z = 12$) and ${}^{27}$Si ($Z = 14$) decay, and write the nuclear equation for each.
+      <div class="walk">
+        <div class="ln">${}^{27}$Mg: $Z = 12 \lt 12.6$, so $\beta^-$ decay: ${}^{27}\text{Mg} \to {}^{27}\text{Al} + e^- + \bar\nu_e$.</div>
+        <div class="ln">${}^{27}$Si: $Z = 14 \gt 12.6$, so $\beta^+$ decay: ${}^{27}\text{Si} \to {}^{27}\text{Al} + e^+ + \nu_e$.</div>
+        <div class="ln">$A$ is unchanged in both, and charge is conserved ($12 \to 13 - 1$, and $14 \to 13 + 1$).</div>
+      </div>
+    </div>
+    <div class="remember">At fixed $A$: $Z \lt Z_{\min} \Rightarrow \beta^-$ (raises $Z$); $Z \gt Z_{\min} \Rightarrow \beta^+$ or electron capture (lowers $Z$). Odd $A$: one mass parabola. Even $A$: two parabolas, so some nuclei can decay in both directions.</div>
+  </section>
+
+  <!-- STEP 14 -->
+  <section class="step" data-title="Exam lens">
+    <h2>Step 14 · How the exam asks about this</h2>
+    <div class="idea">CSIR tests this lesson in three ways: the $A^{1/3}$ scaling of radii, minimising the mass formula over $Z$, and finding the most stable isobar. The three questions below are real past-paper questions, restated in our own words. Each answer agrees with the book's.</div>
+    <div class="try"><span class="tagline">📝 CSIR 2011, Part C, Q58 (first part)</span>
+      The radius of a ${}^{64}_{29}$Cu nucleus is measured to be $4.8\times10^{-13}$ cm. Estimate the radius of a ${}^{27}_{12}$Mg nucleus. <br>
+      (A) $2.86\times10^{-13}$ cm &nbsp; (B) $5.2\times10^{-13}$ cm &nbsp; (C) $3.6\times10^{-13}$ cm &nbsp; (D) $8.6\times10^{-13}$ cm
+      <div class="walk">
+        <div class="ln">$R \propto A^{1/3}$, so $\dfrac{R_{\text{Mg}}}{R_{\text{Cu}}} = \left(\dfrac{27}{64}\right)^{1/3} = \dfrac34$, since $27^{1/3} = 3$ and $64^{1/3} = 4$.</div>
+        <div class="ln">$R_{\text{Mg}} = \dfrac34\cdot4.8\times10^{-13} = 3.6\times10^{-13}$ cm. The answer is <b>(C)</b> (book: C ✓).</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR December 2014, Part C, Q66</span>
+      The binding energy of a nucleus of mass number $A$ and charge $Z$ is $B = a_vA - a_sA^{2/3} - a_{\text{sym}}\dfrac{(2Z - A)^2}{A} - a_c\dfrac{Z^2}{A^{1/3}}$, with $a_v = 16$ MeV, $a_s = 16$ MeV, $a_{\text{sym}} = 24$ MeV and $a_c = 0.75$ MeV. Find $Z$ for the most stable isobar with $A = 216$. <br>
+      (A) 68 &nbsp; (B) 72 &nbsp; (C) 84 &nbsp; (D) 92
+      <div class="hint">Set $\partial B/\partial Z = 0$, or use the formula of step 12.</div>
+      <div class="walk">
+        <div class="ln">$\dfrac{\partial B}{\partial Z} = -a_{\text{sym}}\dfrac{4(2Z - A)}{A} - \dfrac{2a_cZ}{A^{1/3}} = 0$.</div>
+        <div class="ln">Solving for $Z$: $Z_{\min} = \dfrac{A/2}{1 + \dfrac{a_cA^{2/3}}{4a_{\text{sym}}}}$.</div>
+        <div class="ln">$A^{2/3} = 216^{2/3} = 36$, so $\dfrac{a_cA^{2/3}}{4a_{\text{sym}}} = \dfrac{0.75\cdot36}{96} = \dfrac{27}{96} = 0.281$.</div>
+        <div class="ln">$Z_{\min} = \dfrac{108}{1.281} = 84.3$. The nearest integer is 84. The answer is <b>(C)</b> (book: C ✓).</div>
+        <div class="ln">Check by elimination: $A/2 = 108$ is an upper bound, and a stable $A = 216$ nucleus is neutron-rich, so $Z \lt 108$. The answers 68 and 72 would give $N/Z$ of about 2.2 and 2.0, far too neutron-rich.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">📝 CSIR June 2013, Part C, Q68</span>
+      The binding energy of a light nucleus $(Z, A)$ in MeV is given by the approximate formula $B(A, Z) \approx 16A - 20A^{2/3} - \dfrac34Z^2A^{-1/3} + 30\dfrac{(N - Z)^2}{A}$, where $N = A - Z$. Find the value of $Z$ of the most stable isobar for a given $A$. <br>
+      (A) $\dfrac A2\left(1 - \dfrac{A^{2/3}}{160}\right)^{-1}$ &nbsp; (B) $\dfrac A2$ &nbsp; (C) $\dfrac A2\left(1 - \dfrac{A^{2/3}}{120}\right)^{-1}$ &nbsp; (D) $\dfrac A2\left(1 + \dfrac{A^{4/3}}{64}\right)$
+      <div class="walk">
+        <div class="ln">$N - Z = A - 2Z$, so $\dfrac{\partial}{\partial Z}\left[30\dfrac{(A - 2Z)^2}{A}\right] = -\dfrac{120(A - 2Z)}{A}$.</div>
+        <div class="ln">$\dfrac{\partial B}{\partial Z} = -\dfrac32ZA^{-1/3} - \dfrac{120(A - 2Z)}{A} = 0$.</div>
+        <div class="ln">Multiply out: $Z\left(\dfrac{240}{A} - \dfrac32A^{-1/3}\right) = 120$.</div>
+        <div class="ln">$Z = \dfrac{120}{\dfrac{240}{A}\left(1 - \dfrac{A^{2/3}}{160}\right)} = \dfrac A2\left(1 - \dfrac{A^{2/3}}{160}\right)^{-1}$, since $\dfrac{3/2}{240} = \dfrac1{160}$. The answer is <b>(A)</b> (book: A ✓).</div>
+        <div class="ln">A note on the sign. The printed formula has $+30$ for the symmetry term, which is the unphysical sign: it makes the stationary point a minimum of $B$. The physical formula has $-30$ and gives $\dfrac A2\left(1 + \dfrac{A^{2/3}}{160}\right)^{-1}$, as in the Dec 2014 question above. The 160 identifies the intended answer in either case.</div>
+      </div>
+    </div>
+    <div class="remember">Exam patterns: $R_2/R_1 = (A_2/A_1)^{1/3}$ (pick perfect cubes); the stable isobar comes from $\partial B/\partial Z = 0$, with $Z_{\min} = \dfrac{A/2}{1 + a_cA^{2/3}/4a_{\text{sym}}}$; check the sign of each term before differentiating.</div>
+  </section>
+
+  <!-- STEP 15 -->
+  <section class="step" data-title="Practice set">
+    <h2>Step 15 · Practice set: choose your level</h2>
+    <div class="try"><span class="tagline">🟢 Warm-up</span>
+      (1) Find the radius of a nucleus with $A = 27$, taking $R_0 = 1.2$ fm. <br>
+      (2) The mass of a nucleus is 0.0305 u less than the sum of the masses of its free nucleons. Find its binding energy. <br>
+      (3) Find the numbers of protons and neutrons in ${}^{235}$U ($Z = 92$).
+      <div class="walk">
+        <div class="ln">(1) $27^{1/3} = 3$, so $R = 1.2\cdot3 = 3.6$ fm.</div>
+        <div class="ln">(2) $B = 0.0305\cdot931.5 = 28.4$ MeV.</div>
+        <div class="ln">(3) $Z = 92$ and $N = 235 - 92 = 143$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Exam level</span>
+      (4) Find $B$ and $B/A$ of ${}^{125}$Te ($Z = 52$) from the semi-empirical formula with the constants of step 11. Use $A^{1/3} = 5$, $A^{2/3} = 25$. <br>
+      (5) Estimate $Z_{\min}$ for $A = 216$ with $a_c = 0.72$ MeV and $a_{\text{sym}} = 23$ MeV. <br>
+      (6) Find the energy released in ${}^2\text{H} + {}^3\text{H} \to {}^4\text{He} + n$, given $B({}^2\text{H}) = 2.224$ MeV, $B({}^3\text{H}) = 8.482$ MeV and $B({}^4\text{He}) = 28.296$ MeV.
+      <div class="walk">
+        <div class="ln">(4) $A$ is odd, so $\delta = 0$. Volume $15.5\cdot125 = 1937.5$; surface $16.8\cdot25 = 420.0$; Coulomb $0.72\cdot\dfrac{52\cdot51}{5} = 381.9$; symmetry $23\cdot\dfrac{21^2}{125} = 23\cdot\dfrac{441}{125} = 81.1$ (since $A - 2Z = 21$). $B = 1937.5 - 420.0 - 381.9 - 81.1 = 1054.5$ MeV, and $B/A = 8.44$ MeV.</div>
+        <div class="ln">(5) $A^{2/3} = 36$: $\dfrac{0.72\cdot36}{92} = 0.282$, so $Z_{\min} = \dfrac{108}{1.282} = 84.3$.</div>
+        <div class="ln">(6) The neutron has no binding energy. $Q = 28.296 - 8.482 - 2.224 = 17.59$ MeV.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Deep dive</span>
+      (7) Derive the Coulomb coefficient $a_c = 0.72$ MeV by computing the electrostatic self-energy of a uniform sphere of charge $Ze$ and radius $R_0A^{1/3}$. <br>
+      (8) Show that, for large $A$, a stable nucleus has $N/Z = A/Z - 1 \gt 1$, and explain in one sentence why the neutron excess must grow with $A$.
+      <div class="hint">For (7), build the sphere shell by shell: the energy to add a shell of charge $dq$ to a sphere of charge $q(r)$ and radius $r$ is $\dfrac{q\,dq}{4\pi\varepsilon_0r}$.</div>
+      <div class="walk">
+        <div class="ln">(7) Charge inside radius $r$: $q = Ze\dfrac{r^3}{R^3}$, and $dq = 3Ze\dfrac{r^2}{R^3}dr$. Then $U = \displaystyle\int_0^R\frac{q\,dq}{4\pi\varepsilon_0r} = \frac{3(Ze)^2}{4\pi\varepsilon_0R^6}\int_0^Rr^4dr = \frac35\frac{(Ze)^2}{4\pi\varepsilon_0R}$.</div>
+        <div class="ln">With $R = R_0A^{1/3}$: $U = \dfrac35\dfrac{e^2}{4\pi\varepsilon_0R_0}\dfrac{Z^2}{A^{1/3}} = 0.72\dfrac{Z^2}{A^{1/3}}$ MeV, using $e^2/4\pi\varepsilon_0 = 1.44$ MeV fm and $R_0 = 1.2$ fm.</div>
+        <div class="ln">(8) Since $Z_{\min} \lt A/2$, $N/Z = A/Z_{\min} - 1 \gt 1$. The Coulomb energy grows as $Z^2/A^{1/3}$, faster than the symmetry penalty at fixed $N/Z$, so heavier nuclei buy lower Coulomb energy by holding extra neutrons, which feel only the nuclear force. (Lead: $126/82 = 1.54$.)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 16 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 16 · Explain it back</h2>
+    <p>Close your notes and answer these on paper, in your own words.</p>
+    <ol>
+      <li>Why is the binding energy of a nucleus proportional to $A$ and not to $A^2$?</li>
+      <li>Why does the surface term reduce the binding energy, and why does it matter more for light nuclei?</li>
+      <li>Why does the stable isobar of a heavy nucleus have more neutrons than protons?</li>
+    </ol>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      <div class="walk">
+        <div class="ln">1. The nuclear force is short-ranged and saturates: each nucleon is attracted only by its few nearest neighbours, so it adds a roughly constant amount to $B$. If every nucleon attracted all the others, $B$ would grow as $A(A - 1)/2 \approx A^2$.</div>
+        <div class="ln">2. A nucleon on the surface has fewer neighbours, so it is less tightly bound. The fraction of nucleons on the surface is about $A^{2/3}/A = A^{-1/3}$, which is larger for small $A$.</div>
+        <div class="ln">3. Protons repel each other with a long-range force: the Coulomb energy grows as $Z^2$ and cannot saturate. Neutrons feel only the short-range nuclear attraction, so replacing protons by neutrons lowers the Coulomb cost. The symmetry term limits how far this can go.</div>
+      </div>
+    </div>
+    <p>Press <b>Finish lesson</b>, then go to <a href="../review.html">Review cards</a> and the <a href="../gym.html">Gym</a>. The Gym now has problems on nuclear radius and density, binding energy from masses, the mass formula, and the most stable isobar.</p>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 9.01 complete</h2>
+    <p>You can now estimate nuclear sizes and densities, compute binding energies from masses, use the semi-empirical mass formula, find the most stable isobar, and say which way beta decay will go. To consolidate what you have learnt:</p>
+    <ol>
+      <li><b>Today:</b> solve 5 problems in the <a href="../gym.html">Gym</a>.</li>
+      <li><b>Tomorrow:</b> go through the <a href="../review.html">Review cards</a>.</li>
+      <li><b>In three days:</b> derive $Z_{\min}$ (step 12) again from memory.</li>
+    </ol>
+    <p><a href="#" onclick="HUB.S.lessons['np-01'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

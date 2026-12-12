@@ -2065,6 +2065,71 @@
     } },
   });
 
+  // ---- Module 9: nuclear & particle physics ----
+  Object.assign(GEN, {
+    nradius: { lesson: "np-01", name: "Nuclear radius from the A^(1/3) law", make() {
+      const cubes = [8, 27, 64, 125, 216, 343];
+      const a1 = pick(cubes), a2 = pick(cubes.filter(c => c !== a1));
+      const k1 = Math.round(Math.cbrt(a1)), k2 = Math.round(Math.cbrt(a2));
+      const R1 = r2(1.2 * k1), R2 = r2(1.2 * k2);
+      return { prompt: `The radius of a nucleus of mass number $A = ${a1}$ is $${R1}\\ \\text{fm}$. Assuming that the nuclear radius varies as $R = R_0A^{1/3}$, find the radius of a nucleus of mass number $A = ${a2}$, and the value of $R_0$.`, steps: [
+        `The nuclear radius law is $R = R_0A^{1/3}$.`,
+        `$${a1}^{1/3} = ${k1}$, because $${k1}^3 = ${a1}$.`,
+        `$R_0 = \\dfrac{${R1}}{${k1}} = ${r2(R1 / k1)}$ fm.`,
+        `$${a2}^{1/3} = ${k2}$, because $${k2}^3 = ${a2}$.`,
+        `$R = ${r2(R1 / k1)}\\cdot${k2} = ${R2}$ fm.`,
+        `Answer: $R_0 = ${r2(R1 / k1)}$ fm, $\\ R = ${R2}$ fm`] };
+    } },
+    nbind: { lesson: "np-01", name: "Binding energy and binding energy per nucleon from atomic masses", make() {
+      const tab = [["{}^2\\text{H}", 1, 1, 2.014102], ["{}^3\\text{H}", 1, 2, 3.016049], ["{}^3\\text{He}", 2, 1, 3.016029], ["{}^4\\text{He}", 2, 2, 4.002603], ["{}^7\\text{Li}", 3, 4, 7.016003], ["{}^{16}\\text{O}", 8, 8, 15.994915]];
+      const [nm, Z, N, M] = pick(tab), A = Z + N;
+      const mH = 1.007825, mn = 1.008665;
+      const p = Z * mH, n = N * mn, sum = p + n, d = sum - M, B = d * 931.5;
+      const f = (x) => x.toFixed(6);
+      return { prompt: `The atomic mass of $${nm}$ is $${M.toFixed(6)}\\ \\text{u}$. Given $m({}^1\\text{H}) = 1.007825\\ \\text{u}$, $m_n = 1.008665\\ \\text{u}$ and $1\\ \\text{u} = 931.5\\ \\text{MeV}/c^2$, find the binding energy of this nucleus and its binding energy per nucleon.`, steps: [
+        `The nucleus has $Z = ${Z}$ and $N = ${N}$, so $A = ${A}$.`,
+        `$Z\\,m({}^1\\text{H}) = ${Z}\\cdot1.007825 = ${f(p)}$ u.`,
+        `$N\\,m_n = ${N}\\cdot1.008665 = ${f(n)}$ u.`,
+        `Sum of the parts: $${f(p)} + ${f(n)} = ${f(sum)}$ u.`,
+        `Mass defect: $${f(sum)} - ${M.toFixed(6)} = ${f(d)}$ u.`,
+        `$B = ${f(d)}\\cdot931.5 = ${sig(B)}$ MeV.`,
+        `$B/A = \\dfrac{${sig(B)}}{${A}} = ${sig(B / A)}$ MeV.`,
+        `Answer: $B = ${sig(B)}$ MeV, $\\ B/A = ${sig(B / A)}$ MeV per nucleon`] };
+    } },
+    nsemf: { lesson: "np-01", name: "Semi-empirical mass formula: binding energy of a nucleus", make() {
+      const A = pick([27, 64, 125, 216]), k = Math.round(Math.cbrt(A));
+      const Zs = { 27: [12, 13, 14], 64: [26, 28, 30], 125: [50, 52, 54], 216: [82, 84, 86] }[A];
+      const Z = pick(Zs), N = A - Z;
+      const vol = 15.5 * A, sur = 16.8 * k * k, cou = 0.72 * Z * (Z - 1) / k, sym = 23 * (A - 2 * Z) ** 2 / A;
+      const B = vol - sur - cou - sym;
+      return { prompt: `Use the semi-empirical mass formula $B = a_vA - a_sA^{2/3} - a_cZ(Z-1)A^{-1/3} - a_{\\text{sym}}(A-2Z)^2/A$ with $a_v = 15.5$ MeV, $a_s = 16.8$ MeV, $a_c = 0.72$ MeV and $a_{\\text{sym}} = 23$ MeV (neglect the pairing term) to estimate the binding energy and the binding energy per nucleon of the nucleus with $A = ${A}$ and $Z = ${Z}$.`, steps: [
+        `$A^{1/3} = ${k}$ and $A^{2/3} = ${k * k}$. Also $A - 2Z = ${A} - ${2 * Z} = ${A - 2 * Z}$.`,
+        `Volume: $15.5\\cdot${A} = ${sig(vol)}$ MeV.`,
+        `Surface: $16.8\\cdot${k * k} = ${sig(sur)}$ MeV.`,
+        `Coulomb: $0.72\\cdot\\dfrac{${Z}\\cdot${Z - 1}}{${k}} = 0.72\\cdot${sig(Z * (Z - 1) / k)} = ${sig(cou)}$ MeV.`,
+        `Symmetry: $23\\cdot\\dfrac{${A - 2 * Z}^2}{${A}} = ${sig(sym)}$ MeV.`,
+        `$B = ${sig(vol)} - ${sig(sur)} - ${sig(cou)} - ${sig(sym)} = ${sig(B)}$ MeV.`,
+        `$B/A = \\dfrac{${sig(B)}}{${A}} = ${sig(B / A)}$ MeV.`,
+        `Answer: $B \\approx ${sig(B)}$ MeV, $\\ B/A \\approx ${sig(B / A)}$ MeV per nucleon`] };
+    } },
+    nstable: { lesson: "np-01", name: "Most stable isobar from the mass formula", make() {
+      let A, ac, asym, z;
+      do {
+        A = pick([8, 27, 64, 125, 216, 343]); ac = pick([0.7, 0.72, 0.75, 0.8]); asym = pick([20, 23, 24, 25]);
+        const k2 = Math.round(Math.cbrt(A)) ** 2;
+        z = (A / 2) / (1 + ac * k2 / (4 * asym));
+      } while (Math.abs((z % 1) - 0.5) < 0.08);
+      const k2 = Math.round(Math.cbrt(A)) ** 2, x = ac * k2 / (4 * asym);
+      return { prompt: `In the binding energy formula $B = a_vA - a_sA^{2/3} - a_{\\text{sym}}(A-2Z)^2/A - a_cZ^2A^{-1/3}$, take $a_c = ${ac}$ MeV and $a_{\\text{sym}} = ${asym}$ MeV. Find the value of $Z$ of the most stable isobar for $A = ${A}$, correct to the nearest integer.`, steps: [
+        `Set $\\dfrac{\\partial B}{\\partial Z} = 0$. This gives $Z_{\\min} = \\dfrac{A/2}{1 + a_cA^{2/3}/(4a_{\\text{sym}})}$.`,
+        `$A^{2/3} = ${k2}$.`,
+        `$\\dfrac{a_cA^{2/3}}{4a_{\\text{sym}}} = \\dfrac{${ac}\\cdot${k2}}{${4 * asym}} = ${x.toFixed(3)}$.`,
+        `$A/2 = ${A / 2}$.`,
+        `$Z_{\\min} = \\dfrac{${A / 2}}{${(1 + x).toFixed(3)}} = ${z.toFixed(1)}$.`,
+        `Answer: $Z \\approx ${Math.round(z)}$`] };
+    } },
+  });
+
   // Every generator belongs to a lesson (default: lesson 01). "Mixed" draws only from lessons you've started.
   for (const k of Object.keys(GEN)) GEN[k].lesson = GEN[k].lesson || "math-01";
   const started = () => {

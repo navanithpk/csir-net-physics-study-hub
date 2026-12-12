@@ -41,10 +41,11 @@
   <a href="#em-stat">3.01 · Electrostatics</a>
   <a href="#th-laws">5.01 · Laws of thermodynamics</a>
   <a href="#th-pot">5.02 · Thermodynamic potentials</a>
+  <a href="#np-prop">9.01 · Nuclear properties</a>
 </nav>
 <main class="sheet">
   <h1>📄 Formula sheets</h1>
-  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials).</p>
+  <p class="meta">One line per fact. Print with Ctrl+P (each sheet starts on a new page). Lessons: 0.01–0.02 (friction, torque, net acceleration), 04 (calculus), 07 (Laplace and Fourier), 08 (complex analysis), 09 (PDEs), 3.01 (electrostatics), 5.01 (laws of thermodynamics), 5.02 (thermodynamic potentials), 9.01 (nuclear properties).</p>
 
   <h2 id="hs-mech">0 · Friction, torque &amp; net acceleration</h2>
   <p>Higher Secondary lessons 0.01–0.02. $g = 10\ \text{m/s}^2$; $\sin37° = \cos53° = 0.6$, $\cos37° = \sin53° = 0.8$.</p>
@@ -292,11 +293,29 @@
     <tr><td>Maxwell relations</td><td>$\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V$, $\ \left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P$, $\ \left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V$, $\ \left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P$</td></tr>
     <tr><td>Energy equation</td><td>$\left(\frac{\partial U}{\partial V}\right)_T = T\left(\frac{\partial P}{\partial T}\right)_V - P$: $0$ (ideal gas), $\frac{an^2}{V^2}$ (van der Waals)</td></tr>
     <tr><td>Response functions</td><td>$\beta = \frac1V\left(\frac{\partial V}{\partial T}\right)_P$, $\kappa_T = -\frac1V\left(\frac{\partial V}{\partial P}\right)_T$; $C_P - C_V = \frac{TV\beta^2}{\kappa_T} \ge 0$ ($= nR$ for an ideal gas)</td></tr>
-    <tr><td>Equilibrium</td><td>Isolated: $S$ max. Fixed $T, V$: $F$ min. Fixed $T, P$: $G$ min. $W_{\max} = -\Delta F$ ($T$ fixed); $W_{	ext{other,max}} = -\Delta G$ ($T, P$ fixed)</td></tr>
+    <tr><td>Equilibrium</td><td>Isolated: $S$ max. Fixed $T, V$: $F$ min. Fixed $T, P$: $G$ min. $W_{\max} = -\Delta F$ ($T$ fixed); $W_{\text{other,max}} = -\Delta G$ ($T, P$ fixed)</td></tr>
     <tr><td>Chemical potential</td><td>$dG = -S\,dT + V\,dP + \mu\,dN$, $\mu = G/N$; $d\mu = -s\,dT + v\,dP$; ideal gas $\mu = \mu_0 + kT\ln\frac{P}{P_0}$</td></tr>
     <tr><td>Clausius–Clapeyron</td><td>$\frac{dP}{dT} = \frac{L}{T\,\Delta v}$; negative for ice melting. First-order transition: $G$ continuous; $S$, $V$, $U$, $F$ jump</td></tr>
     <tr><td>Throttling</td><td>$H$ constant; $\mu_{JT} = \frac1{C_P}\left[T\left(\frac{\partial V}{\partial T}\right)_P - V\right]$, zero for an ideal gas</td></tr>
     <tr><td>Reading $S(U,V)$</td><td>$\frac1T = \frac{\partial S}{\partial U}$, $\ \frac PT = \frac{\partial S}{\partial V}$; extensive $S$ gives $U = TS - PV$, so $G = 0$</td></tr>
+  </table>
+
+  <h2 id="np-prop">9.01 · Nuclear properties, binding energy &amp; the mass formula</h2>
+  <table>
+    <tr><th>Item</th><th>Formula</th></tr>
+    <tr><td>Notation</td><td>${}^A_ZX_N$, $A = Z + N$. Isotopes: same $Z$; isotones: same $N$; isobars: same $A$</td></tr>
+    <tr><td>Constants</td><td>$1\ \text{fm} = 10^{-15}$ m, $\ \frac{e^2}{4\pi\varepsilon_0} = 1.44$ MeV fm, $\ \hbar c = 197.3$ MeV fm, $\ 1\ \text{u} = 931.5$ MeV/$c^2$, $\ m_pc^2 = 938.3$ MeV, $\ m_nc^2 = 939.6$ MeV</td></tr>
+    <tr><td>Radius</td><td>$R = R_0A^{1/3}$, $R_0 \approx 1.2$ fm; $\ R_2/R_1 = (A_2/A_1)^{1/3}$; skin thickness about 2.3 fm</td></tr>
+    <tr><td>Density</td><td>$\rho = \frac{3m_N}{4\pi R_0^3} \approx 2.3\times10^{17}$ kg/m³ $\approx 0.14$ nucleons/fm³, the same for all nuclei</td></tr>
+    <tr><td>Binding energy</td><td>$B = [Z\,m({}^1\text{H}) + N\,m_n - m(A, Z)]c^2$; $\ m({}^1\text{H}) = 1.007825$ u, $\ m_n = 1.008665$ u</td></tr>
+    <tr><td>Values</td><td>${}^2$H: $2.22$ MeV; ${}^4$He: $28.30$ MeV ($7.07$ per nucleon); ${}^{56}$Fe: $8.79$ MeV per nucleon (peak); U: about $7.6$ MeV per nucleon</td></tr>
+    <tr><td>Energy release</td><td>$Q = B_{\text{after}} - B_{\text{before}}$ (fusion and fission both climb towards $A \approx 56$); fission of U about 200 MeV</td></tr>
+    <tr><td>Separation energies</td><td>$S_n = B(A, Z) - B(A-1, Z)$; $\ S_p = B(A, Z) - B(A-1, Z-1)$; drops after closed shells</td></tr>
+    <tr><td>Mass formula</td><td>$B = a_vA - a_sA^{2/3} - a_c\frac{Z(Z-1)}{A^{1/3}} - a_{\text{sym}}\frac{(A-2Z)^2}{A} + \delta$</td></tr>
+    <tr><td>Constants (MeV)</td><td>$a_v = 15.5$, $a_s = 16.8$, $a_c = 0.72 = \frac35\cdot\frac{1.44}{1.2}$, $a_{\text{sym}} = 23$, $a_p = 34$</td></tr>
+    <tr><td>Pairing</td><td>$\delta = +a_pA^{-3/4}$ (even $Z$, even $N$); $-a_pA^{-3/4}$ (odd, odd); $0$ (odd $A$)</td></tr>
+    <tr><td>Most stable isobar</td><td>$Z_{\min} = \dfrac{A/2}{1 + a_cA^{2/3}/(4a_{\text{sym}})}$ from $\frac{\partial B}{\partial Z} = 0$; below $A/2$, so heavy nuclei are neutron-rich</td></tr>
+    <tr><td>Direction of decay</td><td>At fixed $A$: $Z \lt Z_{\min} \Rightarrow \beta^-$; $Z \gt Z_{\min} \Rightarrow \beta^+$ or electron capture</td></tr>
   </table>
 </main>
 </div>
