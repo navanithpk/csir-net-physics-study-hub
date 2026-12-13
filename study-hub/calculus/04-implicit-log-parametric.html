@@ -33,8 +33,36 @@
   <div class="stepbar"><div></div></div>
 
   <!-- STEP 1 -->
+  <section class="step" data-title="The relation between dy/dx and dx/dy">
+    <h2>Step 1 · Turning a derivative upside down</h2>
+    <div class="idea">If $y$ is a differentiable function of $x$ with $\dfrac{dy}{dx} \ne 0$, then $\dfrac{dy}{dx}\cdot\dfrac{dx}{dy} = 1$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">For small changes, $\dfrac{\delta y}{\delta x}\cdot\dfrac{\delta x}{\delta y} = 1$.</div>
+        <div class="ln">Let $\delta x \to 0$; then $\delta y \to 0$ as well.</div>
+        <div class="ln">The limit of the product is the product of the limits.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Find $\dfrac{dy}{dx}$ if $x = y^3 + y$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dx}{dy} = 3y^2 + 1$.</div>
+        <div class="ln">$\dfrac{dy}{dx} = \dfrac{1}{3y^2+1}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\dfrac{dy}{dx}$ if $x = y + \sin y$, where $\cos y \ne -1$.
+      <div class="walk">
+        <div class="ln">$\dfrac{dx}{dy} = 1 + \cos y$.</div>
+        <div class="ln">$\dfrac{dy}{dx} = \dfrac{1}{1+\cos y}$.</div>
+      </div>
+    </div>
+    <p>This rule is for first derivatives only. In general $\dfrac{d^2x}{dy^2}$ is not the reciprocal of $\dfrac{d^2y}{dx^2}$.</p>
+    <div class="remember">$dy/dx = 1/(dx/dy)$, when the derivative is not zero.</div>
+  </section>
+
+  <!-- STEP 2 -->
   <section class="step" data-title="Implicit functions">
-    <h2>Step 1 · When y is not alone</h2>
+    <h2>Step 2 · When y is not alone</h2>
     <div class="idea">Differentiate both sides with respect to $x$, treat $y$ as a function of $x$, then solve for $\dfrac{dy}{dx}$.</div>
     <div class="example"><span class="tagline">Worked example: Find $\dfrac{dy}{dx}$ if $x^2 + 3xy + y^2 = 11$.</span>
       <div class="walk">
@@ -54,9 +82,9 @@
     <div class="remember">Every time you differentiate a term in $y$, multiply by $dy/dx$.</div>
   </section>
 
-  <!-- STEP 2 -->
+  <!-- STEP 3 -->
   <section class="step" data-title="An implicit proof">
-    <h2>Step 2 · Use the equation to simplify the answer</h2>
+    <h2>Step 3 · Use the equation to simplify the answer</h2>
     <div class="idea">The original equation may be used to tidy the derivative.</div>
     <div class="example"><span class="tagline">Worked example: If $\sqrt{1-x^2} + \sqrt{1-y^2} = k\,(x - y)$, where $k$ is a constant, prove that $\dfrac{dy}{dx} = \sqrt{\dfrac{1-y^2}{1-x^2}}$.</span>
       <div class="walk">
@@ -79,9 +107,9 @@
     </div>
   </section>
 
-  <!-- STEP 3 -->
+  <!-- STEP 4 -->
   <section class="step" data-title="Logarithmic differentiation">
-    <h2>Step 3 · Variable base and variable power</h2>
+    <h2>Step 4 · Variable base and variable power</h2>
     <div class="idea">For $y = u^v$, take logarithms first: $\log y = v\log u$.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $x^x$ with respect to $x$, for $x \gt 0$.</span>
       <div class="walk">
@@ -101,9 +129,9 @@
     <div class="remember">$\dfrac{d}{dx}u^v = u^v\left(v'\log u + \dfrac{vu'}{u}\right)$.</div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 5 -->
   <section class="step" data-title="Sums of powers and long products">
-    <h2>Step 4 · Two more uses of logarithms</h2>
+    <h2>Step 5 · Two more uses of logarithms</h2>
     <div class="idea">The logarithm of a sum does not split, so differentiate each power separately.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $x^{\sin x} + (\log x)^x$ with respect to $x$, for $x \gt 1$.</span>
       <div class="walk">
@@ -125,9 +153,9 @@
     </div>
   </section>
 
-  <!-- STEP 5 -->
+  <!-- STEP 6 -->
   <section class="step" data-title="Infinite series">
-    <h2>Step 5 · A function that contains itself</h2>
+    <h2>Step 6 · A function that contains itself</h2>
     <div class="idea">If an expression repeats forever, the repeating part equals $y$ itself.</div>
     <div class="example"><span class="tagline">Worked example: If $y = \sqrt{x + \sqrt{x + \sqrt{x + \cdots}}}$ with $x \gt 0$, find $\dfrac{dy}{dx}$.</span>
       <div class="walk">
@@ -147,9 +175,9 @@
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 7 -->
   <section class="step" data-title="Parametric functions">
-    <h2>Step 6 · Both variables depend on a third</h2>
+    <h2>Step 7 · Both variables depend on a third</h2>
     <div class="idea">If $x = f(t)$ and $y = g(t)$, then $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$, where $dx/dt \ne 0$.</div>
     <div class="example"><span class="tagline">Worked example: Find $\dfrac{dy}{dx}$ if $x = a(\theta - \sin\theta)$ and $y = a(1 - \cos\theta)$.</span>
       <div class="walk">
@@ -169,9 +197,9 @@
     <div class="remember">$dy/dx = (dy/dt)/(dx/dt)$.</div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 8 -->
   <section class="step" data-title="One function against another">
-    <h2>Step 7 · Derivative with respect to a function</h2>
+    <h2>Step 8 · Derivative with respect to a function</h2>
     <div class="idea">The derivative of $u$ with respect to $v$ is $\dfrac{du/dx}{dv/dx}$.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $\log(1+x^2)$ with respect to $\tan^{-1}x$.</span>
       <div class="walk">
@@ -190,9 +218,9 @@
     </div>
   </section>
 
-  <!-- STEP 8 -->
+  <!-- STEP 9 -->
   <section class="step" data-title="Differentiating a determinant">
-    <h2>Step 8 · One row at a time</h2>
+    <h2>Step 9 · One row at a time</h2>
     <div class="idea">The derivative of a determinant is a sum of determinants, each with one row differentiated.</div>
     <div class="example"><span class="tagline">Worked example: Find $\dfrac{d}{dx}\begin{vmatrix} x &amp; x^2 \\ 1 &amp; e^x \end{vmatrix}$.</span>
       <div class="walk">
@@ -210,9 +238,9 @@
     </div>
   </section>
 
-  <!-- STEP 9 -->
+  <!-- STEP 10 -->
   <section class="step" data-title="Very short answer questions">
-    <h2>Step 9 · Very short answer questions</h2>
+    <h2>Step 10 · Very short answer questions</h2>
     <p>One or two lines each.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Find the derivative of $\log_{10}x$ with respect to $x$.
@@ -246,9 +274,9 @@
     </div>
   </section>
 
-  <!-- STEP 10 -->
+  <!-- STEP 11 -->
   <section class="step" data-title="Multiple choice">
-    <h2>Step 10 · Multiple choice questions</h2>
+    <h2>Step 11 · Multiple choice questions</h2>
     <p>Choose one option and write your working before you open the answer.</p>
     <div class="try"><span class="tagline">🟡 Question 1</span>
       (1) If $y = x^{1/x}$ with $x \gt 0$, then $\dfrac{dy}{dx}$ vanishes at<br>(A) $x = 1$ &nbsp; (B) $x = e$ &nbsp; (C) $x = 1/e$ &nbsp; (D) no value of $x$.
@@ -279,9 +307,9 @@
     </div>
   </section>
 
-  <!-- STEP 11 -->
+  <!-- STEP 12 -->
   <section class="step" data-title="Exercise 11.4">
-    <h2>Step 11 · Exercise 11.4: mixed methods</h2>
+    <h2>Step 12 · Exercise 11.4: mixed methods</h2>
     <p>Decide which method applies before you start: implicit, logarithmic or parametric.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Find $\dfrac{dy}{dx}$ if $x^3 + y^3 = 3axy$.
@@ -332,16 +360,16 @@
     </div>
   </section>
 
-  <!-- STEP 12 -->
+  <!-- STEP 13 -->
   <section class="step" data-title="Chapter summary">
-    <h2>Step 12 · Chapter 11 on one page</h2>
+    <h2>Step 13 · Chapter 11 on one page</h2>
     <table><tr><th>Situation</th><th>Method</th></tr><tr><td>Sum, product, quotient</td><td>$(u\pm v)' = u'\pm v'$; $(uv)' = u'v + uv'$; $(u/v)' = (u'v - uv')/v^2$</td></tr><tr><td>Function inside a function</td><td>Chain rule, outside to inside</td></tr><tr><td>Inverse trigonometric expression</td><td>Substitute, check the range, then differentiate</td></tr><tr><td>$y$ not solved for</td><td>Differentiate both sides; solve for $y'$</td></tr><tr><td>$u^v$, long products</td><td>Take logarithms</td></tr><tr><td>Infinite series</td><td>Replace the repeating part by $y$</td></tr><tr><td>Parameter $t$</td><td>$(dy/dt)/(dx/dt)$</td></tr></table>
     <div class="idea">Look at the shape of the function first. The shape chooses the method.</div>
   </section>
 
-  <!-- STEP 13 -->
+  <!-- STEP 14 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 13 · Explain it back</h2>
+    <h2>Step 14 · Explain it back</h2>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) Why is $\dfrac{d}{dx}x^x$ not $x\cdot x^{x-1}$?<br>(2) In implicit differentiation, why does a factor $\dfrac{dy}{dx}$ appear?
       <div class="walk">

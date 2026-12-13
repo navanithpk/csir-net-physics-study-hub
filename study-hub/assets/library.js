@@ -635,7 +635,7 @@ window.LIBRARY = {
       4: [{ book: "boas", where: "§4.5 Chain rule: differentiating a function of a function", pages: [199, 201] }],
     },
     "cal-11d": {
-      1: [{ book: "boas", where: "§4.6 Implicit differentiation", pages: [202, 203] }],
+      2: [{ book: "boas", where: "§4.6 Implicit differentiation", pages: [202, 203] }],
     },
     "amo-01": {
       12: [{ book: "banwell", where: "§8.2.3 X-ray fluorescence: recognising elements by their lines", pages: [272, 272] }],

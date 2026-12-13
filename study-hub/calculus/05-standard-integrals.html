@@ -77,16 +77,32 @@
   </section>
 
   <!-- STEP 4 -->
+  <section class="step" data-title="Meaning on a graph">
+    <h2>Step 4 · A family of curves</h2>
+    <div class="idea">$\int f(x)\,dx = F(x) + C$ is a whole family of curves. Each value of $C$ shifts the curve up or down.</div>
+    <p>At the same $x$, all the curves have the same slope $f(x)$, so their tangents are parallel.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the member of the family $\displaystyle\int 2x\,dx$ that passes through $(2, 1)$.
+      <div class="walk">
+        <div class="ln">$y = x^2 + C$.</div>
+        <div class="ln">$1 = 4 + C$, so $y = x^2 - 3$.</div>
+      </div>
+    </div>
+    <p><b>Integration compared with differentiation.</b></p>
+    <table><tr><th>Question</th><th>Differentiation</th><th>Integration</th></tr><tr><td>Is it linear?</td><td>Yes</td><td>Yes</td></tr><tr><td>Is the answer unique?</td><td>Yes</td><td>Only up to a constant</td></tr><tr><td>Is there a product rule?</td><td>Yes</td><td>No; parts is a method, not a rule that always works</td></tr><tr><td>Elementary input gives elementary output?</td><td>Always</td><td>Not always, for example $\int e^{-x^2}dx$</td></tr><tr><td>On the graph</td><td>Slope of the tangent</td><td>A curve with a given slope</td></tr></table>
+  </section>
+
+  <!-- STEP 5 -->
   <section class="step" data-title="The basic formulae">
-    <h2>Step 4 · Read the derivative table backwards</h2>
+    <h2>Step 5 · Read the derivative table backwards</h2>
     <div class="idea">Each line of the derivative table gives one integral.</div>
     <table><tr><th>Integral</th><th>Value (add $C$)</th></tr><tr><td>$\int x^n dx$, $n \ne -1$</td><td>$\dfrac{x^{n+1}}{n+1}$</td></tr><tr><td>$\int \dfrac{dx}{x}$</td><td>$\log|x|$</td></tr><tr><td>$\int e^x dx$, $\int a^x dx$</td><td>$e^x$, $\dfrac{a^x}{\log a}$</td></tr><tr><td>$\int \sin x\,dx$, $\int \cos x\,dx$</td><td>$-\cos x$, $\sin x$</td></tr><tr><td>$\int \sec^2 x\,dx$, $\int \operatorname{cosec}^2 x\,dx$</td><td>$\tan x$, $-\cot x$</td></tr><tr><td>$\int \sec x\tan x\,dx$, $\int \operatorname{cosec}x\cot x\,dx$</td><td>$\sec x$, $-\operatorname{cosec}x$</td></tr><tr><td>$\int \dfrac{dx}{\sqrt{1-x^2}}$, $\int \dfrac{dx}{1+x^2}$</td><td>$\sin^{-1}x$, $\tan^{-1}x$</td></tr></table>
     <div class="remember">$\int x^n dx = x^{n+1}/(n+1) + C$ for $n \ne -1$; for $n = -1$ it is $\log|x| + C$.</div>
   </section>
 
-  <!-- STEP 5 -->
+  <!-- STEP 6 -->
   <section class="step" data-title="Term by term">
-    <h2>Step 5 · Sums and constant multiples</h2>
+    <h2>Step 6 · Sums and constant multiples</h2>
     <div class="idea">$\int (af + bg)\,dx = a\int f\,dx + b\int g\,dx$. There is <b>no</b> such rule for products.</div>
     <div class="example"><span class="tagline">Evaluate $\displaystyle\int \left(3x^2 - \dfrac{4}{x} + 2\sqrt x\right)\,dx$.</span>
       <div class="walk">
@@ -104,9 +120,9 @@
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 7 -->
   <section class="step" data-title="Trigonometric simplification">
-    <h2>Step 6 · Use identities before integrating</h2>
+    <h2>Step 7 · Use identities before integrating</h2>
     <div class="idea">Rewrite the integrand as a sum of entries from the table.</div>
     <div class="example"><span class="tagline">Evaluate $\displaystyle\int \tan^2 x\,dx$.</span>
       <div class="walk">
@@ -132,9 +148,9 @@
     <div class="remember">Squares of sine and cosine are reduced with $\cos 2x$ before integrating.</div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 8 -->
   <section class="step" data-title="Linear inside">
-    <h2>Step 7 · Replacing x by ax + b</h2>
+    <h2>Step 8 · Replacing x by ax + b</h2>
     <div class="idea">If $\int f(x)\,dx = F(x) + C$, then $\int f(ax+b)\,dx = \dfrac1a F(ax+b) + C$.</div>
     <div class="example"><span class="tagline">Evaluate $\displaystyle\int (3x - 2)^5\,dx$.</span>
       <div class="walk">
@@ -151,9 +167,9 @@
     <div class="remember">This shortcut works only when the inside is linear.</div>
   </section>
 
-  <!-- STEP 8 -->
+  <!-- STEP 9 -->
   <section class="step" data-title="Exercise 19.1">
-    <h2>Step 8 · Exercise 19.1: standard forms</h2>
+    <h2>Step 9 · Exercise 19.1: standard forms</h2>
     <p>Differentiate your answer to check it before you open the solution.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Evaluate $\displaystyle\int \left(x^{2/3} + \dfrac{5}{x^2}\right)\,dx$.
@@ -202,9 +218,9 @@
     </div>
   </section>
 
-  <!-- STEP 9 -->
+  <!-- STEP 10 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 9 · Explain it back</h2>
+    <h2>Step 10 · Explain it back</h2>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) Why is $\int \dfrac{dx}{x} = \log|x|$ and not $\log x$?<br>(2) How can two different-looking answers both be correct?
       <div class="walk">

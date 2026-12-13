@@ -154,8 +154,41 @@
   </section>
 
   <!-- STEP 6 -->
+  <section class="step" data-title="Trigonometric substitutions">
+    <h2>Step 6 · Substituting an angle</h2>
+    <div class="idea">A substitution by a trigonometric function removes a sum or difference of squares.</div>
+    <table><tr><th>If you see</th><th>Put</th></tr><tr><td>$a^2 - x^2$</td><td>$x = a\sin\theta$</td></tr><tr><td>$a^2 + x^2$</td><td>$x = a\tan\theta$</td></tr><tr><td>$x^2 - a^2$</td><td>$x = a\sec\theta$</td></tr><tr><td>$\sqrt{\dfrac{a-x}{a+x}}$</td><td>$x = a\cos2\theta$</td></tr></table>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{(a^2-x^2)^{3/2}}\,dx$. Take $|x| \lt a$.</span>
+      <div class="walk">
+        <div class="ln">$x = a\sin\theta$, $dx = a\cos\theta\,d\theta$.</div>
+        <div class="ln">$\dfrac{1}{a^2}\int\sec^2\theta\,d\theta = \dfrac{\tan\theta}{a^2}$.</div>
+        <div class="ln">$\dfrac{x}{a^2\sqrt{a^2-x^2}} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{x^2\sqrt{x^2+4}}\,dx$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="hint">Which form is x squared plus four?</div>
+        <div class="ln">$x = 2\tan\theta$.</div>
+        <div class="ln">$\displaystyle\int\dfrac{\cos\theta}{4\sin^2\theta}\,d\theta = -\dfrac{1}{4\sin\theta}$.</div>
+        <div class="ln">$-\dfrac{\sqrt{x^2+4}}{4x} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \sqrt{\dfrac{a-x}{a+x}}\,dx$. Take $|x| \lt a$.
+      <div class="walk">
+        <div class="hint">Use the last row of the table.</div>
+        <div class="ln">$x = a\cos 2\theta$ turns the root into $\tan\theta$.</div>
+        <div class="ln">The integral is $-4a\int\sin^2\theta\,d\theta = -2a\theta + a\sin2\theta$.</div>
+        <div class="ln">$\sqrt{a^2-x^2} - a\cos^{-1}\dfrac xa + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Match the expression to a squared trigonometric identity, and draw a right triangle to return to x.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="Exercise 19.2">
-    <h2>Step 6 · Exercise 19.2: substitution</h2>
+    <h2>Step 7 · Exercise 19.2: substitution</h2>
     <p>Write the substitution first, then the new integral.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Evaluate $\displaystyle\int \dfrac{\cos\sqrt x}{\sqrt x}\,dx$.
@@ -230,9 +263,9 @@
     </div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 8 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 7 · Explain it back</h2>
+    <h2>Step 8 · Explain it back</h2>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) How do you choose what to call $t$?<br>(2) Why is $\int\cos(x^2)\,dx$ not $\sin(x^2)/2x$?
       <div class="walk">

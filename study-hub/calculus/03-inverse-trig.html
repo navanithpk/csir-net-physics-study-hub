@@ -56,8 +56,31 @@
   </section>
 
   <!-- STEP 2 -->
+  <section class="step" data-title="Inverse functions from first principles">
+    <h2>Step 2 · The same results from the definition</h2>
+    <div class="idea">Name the angle $\theta = \sin^{-1}x$ and its change $k$. Then $h = \sin(\theta+k) - \sin\theta$, and the derivative is $\lim k/h$.</div>
+    <p>The inverse function is continuous, so $k \to 0$ as $h \to 0$.</p>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sin^{-1}x$ from first principles, for $-1 \lt x \lt 1$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{k}{h} = \dfrac{k}{\sin(\theta+k) - \sin\theta}$.</div>
+        <div class="ln">The denominator divided by $k$ tends to $\cos\theta$.</div>
+        <div class="ln">So the derivative is $\dfrac{1}{\cos\theta} = \dfrac{1}{\sqrt{1-x^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\tan^{-1}x$ from first principles.
+      <div class="walk">
+        <div class="hint">Write $h$ as a single fraction with $\sin k$ on top.</div>
+        <div class="ln">With $x = \tan\theta$: $h = \tan(\theta+k) - \tan\theta = \dfrac{\sin k}{\cos(\theta+k)\cos\theta}$.</div>
+        <div class="ln">$\dfrac kh = \dfrac{k}{\sin k}\cos(\theta+k)\cos\theta \to \cos^2\theta$.</div>
+        <div class="ln">$\cos^2\theta = \dfrac{1}{1+x^2}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
   <section class="step" data-title="Inverse tangent and secant">
-    <h2>Step 2 · The other inverse functions</h2>
+    <h2>Step 3 · The other inverse functions</h2>
     <div class="idea">$(\tan^{-1}x)' = \dfrac{1}{1+x^2}$ and $(\sec^{-1}x)' = \dfrac{1}{|x|\sqrt{x^2-1}}$ for $|x| \gt 1$.</div>
     <div class="example"><span class="tagline">Proofs</span>
       <div class="walk">
@@ -76,9 +99,9 @@
     <div class="remember">$(\tan^{-1}x)' = 1/(1+x^2)$; the 'co' inverses carry a minus sign.</div>
   </section>
 
-  <!-- STEP 3 -->
+  <!-- STEP 4 -->
   <section class="step" data-title="Inverse functions with the chain rule">
-    <h2>Step 3 · Chains containing inverse functions</h2>
+    <h2>Step 4 · Chains containing inverse functions</h2>
     <div class="idea">Treat the inverse function as one more layer.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $\sin^{-1}(2x - 1)$ with respect to $x$, for $0 \lt x \lt 1$.</span>
       <div class="walk">
@@ -96,9 +119,9 @@
     </div>
   </section>
 
-  <!-- STEP 4 -->
+  <!-- STEP 5 -->
   <section class="step" data-title="Trigonometric substitution">
-    <h2>Step 4 · Simplify first, then differentiate</h2>
+    <h2>Step 5 · Simplify first, then differentiate</h2>
     <div class="idea">A substitution can turn a complicated inverse expression into a multiple of an angle.</div>
     <table><tr><th>If you see</th><th>Try</th></tr><tr><td>$\sqrt{a^2 - x^2}$</td><td>$x = a\sin\theta$ or $a\cos\theta$</td></tr><tr><td>$\sqrt{a^2 + x^2}$</td><td>$x = a\tan\theta$</td></tr><tr><td>$\sqrt{x^2 - a^2}$</td><td>$x = a\sec\theta$</td></tr><tr><td>$\sqrt{\dfrac{a - x}{a + x}}$</td><td>$x = a\cos 2\theta$</td></tr></table>
     <div class="example"><span class="tagline">Worked example: Differentiate $\tan^{-1}\left(\dfrac{\sqrt{1+x^2} - 1}{x}\right)$ with respect to $x$, for $x \ne 0$.</span>
@@ -121,9 +144,9 @@
     <div class="remember">After substituting, check that the new angle lies in the range of the inverse function before cancelling.</div>
   </section>
 
-  <!-- STEP 5 -->
+  <!-- STEP 6 -->
   <section class="step" data-title="The range matters">
-    <h2>Step 5 · One formula, three answers</h2>
+    <h2>Step 6 · One formula, three answers</h2>
     <div class="idea">$\sin^{-1}\left(\dfrac{2x}{1+x^2}\right)$ equals $2\tan^{-1}x$ only for $-1 \le x \le 1$.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $y = \sin^{-1}\left(\dfrac{2x}{1+x^2}\right)$ with respect to $x$.</span>
       <div class="walk">
@@ -146,9 +169,9 @@
     <div class="remember">$\sin^{-1}(\sin\alpha) = \alpha$ only when $-\tfrac\pi2 \le \alpha \le \tfrac\pi2$.</div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 7 -->
   <section class="step" data-title="The sum and difference forms">
-    <h2>Step 6 · Recognising tan of a sum</h2>
+    <h2>Step 7 · Recognising tan of a sum</h2>
     <div class="idea">$\tan^{-1}\dfrac{a + b}{1 - ab} = \tan^{-1}a + \tan^{-1}b$, when $ab \lt 1$.</div>
     <div class="example"><span class="tagline">Worked example: Differentiate $\tan^{-1}\left(\dfrac{5x}{1 - 6x^2}\right)$ with respect to $x$, for $6x^2 \lt 1$.</span>
       <div class="walk">
@@ -168,9 +191,9 @@
     </div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 8 -->
   <section class="step" data-title="Exercise 11.3">
-    <h2>Step 7 · Exercise 11.3: inverse trigonometric functions</h2>
+    <h2>Step 8 · Exercise 11.3: inverse trigonometric functions</h2>
     <p>State your substitution and the range of the angle each time.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Differentiate $\cos^{-1}(x^2)$ with respect to $x$, for $|x| \lt 1$.
@@ -233,9 +256,9 @@
     </div>
   </section>
 
-  <!-- STEP 8 -->
+  <!-- STEP 9 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 8 · Explain it back</h2>
+    <h2>Step 9 · Explain it back</h2>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) Why does $\sin^{-1}x$ have no finite derivative at $x = 1$?<br>(2) Why can one expression have different derivatives on different intervals?
       <div class="walk">

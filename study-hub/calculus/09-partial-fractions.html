@@ -104,8 +104,62 @@
   </section>
 
   <!-- STEP 5 -->
+  <section class="step" data-title="A constant over a fourth-degree denominator">
+    <h2>Step 5 · Splitting the numerator</h2>
+    <div class="idea">For $\dfrac{1}{x^4+\lambda x^2+1}$ write $1 = \tfrac12\left[(x^2+1) - (x^2-1)\right]$. Each part is then the fourth-power form.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{x^4+1}\,dx$. Take $x \ne 0$.</span>
+      <div class="walk">
+        <div class="ln">$\tfrac12\int\dfrac{x^2+1}{x^4+1}\,dx - \tfrac12\int\dfrac{x^2-1}{x^4+1}\,dx$.</div>
+        <div class="ln">First part: $t = x - \tfrac1x$. Second part: $u = x + \tfrac1x$.</div>
+        <div class="ln">$\dfrac{1}{2\sqrt2}\tan^{-1}\dfrac{x^2-1}{\sqrt2 x} - \dfrac{1}{4\sqrt2}\log\dfrac{x^2-\sqrt2x+1}{x^2+\sqrt2x+1} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x^2}{x^4+1}\,dx$. Take $x \ne 0$.
+      <div class="walk">
+        <div class="hint">Write x squared as a sum of the two standard numerators.</div>
+        <div class="ln">$x^2 = \tfrac12\left[(x^2+1) + (x^2-1)\right]$.</div>
+        <div class="ln">$\dfrac{1}{2\sqrt2}\tan^{-1}\dfrac{x^2-1}{\sqrt2 x} + \dfrac{1}{4\sqrt2}\log\dfrac{x^2-\sqrt2x+1}{x^2+\sqrt2x+1} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Special irrational integrals">
+    <h2>Step 6 · A factor outside a square root</h2>
+    <div class="idea">The shape of the factor outside and of the expression under the root decides the substitution.</div>
+    <table><tr><th>Outside, in the denominator</th><th>Under the root</th><th>Put</th></tr><tr><td>Linear</td><td>Linear</td><td>$t^2 =$ the expression under the root</td></tr><tr><td>Quadratic</td><td>Linear</td><td>$t^2 =$ the expression under the root</td></tr><tr><td>Linear</td><td>Quadratic</td><td>the linear factor $= 1/t$</td></tr><tr><td>$ax^2+b$</td><td>$cx^2+d$</td><td>$x = 1/t$</td></tr></table>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{(x-1)\sqrt{x+3}}\,dx$. Take $x \gt 1$.</span>
+      <div class="walk">
+        <div class="ln">$t^2 = x+3$, so $x - 1 = t^2 - 4$.</div>
+        <div class="ln">$\displaystyle\int\dfrac{2\,dt}{t^2-4}$.</div>
+        <div class="ln">$\dfrac12\log\dfrac{\sqrt{x+3}-2}{\sqrt{x+3}+2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{(x+1)\sqrt{x^2-1}}\,dx$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="hint">The factor outside is linear.</div>
+        <div class="ln">Put $x + 1 = 1/t$.</div>
+        <div class="ln">The integral becomes $\displaystyle -\int\dfrac{dt}{\sqrt{1-2t}} = \sqrt{1-2t}$.</div>
+        <div class="ln">$\sqrt{\dfrac{x-1}{x+1}} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{(1+x^2)\sqrt{1-x^2}}\,dx$. Take $0 \lt x \lt 1$.
+      <div class="walk">
+        <div class="hint">Both expressions contain only x squared.</div>
+        <div class="ln">Put $x = 1/t$, and then $u^2 = t^2 - 1$.</div>
+        <div class="ln">The integral becomes $-\displaystyle\int\dfrac{du}{u^2+2}$.</div>
+        <div class="ln">$-\dfrac{1}{\sqrt2}\tan^{-1}\dfrac{\sqrt{1-x^2}}{\sqrt2\,x} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Root of a linear term: substitute the root. Linear factor with a quadratic root: substitute its reciprocal.</div>
+  </section>
+
+  <!-- STEP 7 -->
   <section class="step" data-title="Exercise 19.5">
-    <h2>Step 5 · Exercise 19.5: partial fractions</h2>
+    <h2>Step 7 · Exercise 19.5: partial fractions</h2>
     <p>Write the form of the decomposition before finding the constants.</p>
     <div class="try"><span class="tagline">🟢 Question 1</span>
       (1) Evaluate $\displaystyle\int \dfrac{1}{(x+1)(x+2)}\,dx$.
@@ -152,9 +206,9 @@
     </div>
   </section>
 
-  <!-- STEP 6 -->
+  <!-- STEP 8 -->
   <section class="step" data-title="Multiple choice">
-    <h2>Step 6 · Multiple choice questions</h2>
+    <h2>Step 8 · Multiple choice questions</h2>
     <p>Differentiating the options is a fair method. Write your working first.</p>
     <div class="try"><span class="tagline">🟡 Question 1</span>
       (1) $\int e^x(\tan x + \sec^2 x)\,dx$ equals<br>(A) $e^x\sec^2 x + C$ &nbsp; (B) $e^x\tan x + C$ &nbsp; (C) $e^x\sec x + C$ &nbsp; (D) $\tan x + C$.
@@ -182,16 +236,70 @@
     </div>
   </section>
 
-  <!-- STEP 7 -->
+  <!-- STEP 9 -->
+  <section class="step" data-title="Fill in the blanks and very short answers">
+    <h2>Step 9 · Quick questions on the whole chapter</h2>
+    <p>Answer each in one or two lines.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Fill in the blank: $\displaystyle\int \dfrac{d}{dx}\left[f(x)\right]dx = $ ______ .
+      <div class="walk">
+        <div class="ln">$f(x) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Fill in the blank: $\displaystyle\dfrac{d}{dx}\int f(x)\,dx = $ ______ .
+      <div class="walk">
+        <div class="ln">$f(x)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Fill in the blank: for $x \gt 0$, $\displaystyle\int e^{\log x}\,dx = $ ______ .
+      <div class="walk">
+        <div class="ln">$\dfrac{x^2}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 4</span>
+      (4) Fill in the blank: if $\displaystyle\int f(x)\,dx = \log|\sin x| + C$, then $f(x) = $ ______ .
+      <div class="walk">
+        <div class="ln">$\cot x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 5</span>
+      (5) Evaluate $\displaystyle\int \sec x\,(\sec x + \tan x)\,dx$.
+      <div class="walk">
+        <div class="ln">$\tan x + \sec x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 6</span>
+      (6) Evaluate $\displaystyle\int \dfrac{1-\sin x}{\cos^2 x}\,dx$.
+      <div class="walk">
+        <div class="ln">$\tan x - \sec x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) Evaluate $\displaystyle\int \dfrac{1}{x + x\log x}\,dx$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="ln">$\log(1+\log x) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 8</span>
+      (8) Evaluate $\displaystyle\int a^x e^x\,dx$. Here $a \gt 0$ and $ae \ne 1$.
+      <div class="walk">
+        <div class="ln">$\dfrac{(ae)^x}{\log(ae)} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 10 -->
   <section class="step" data-title="Chapter summary">
-    <h2>Step 7 · Choosing a method</h2>
+    <h2>Step 10 · Choosing a method</h2>
     <table><tr><th>What you see</th><th>Method</th></tr><tr><td>A function beside its derivative</td><td>Substitution</td></tr><tr><td>Quadratic in the denominator or under a root</td><td>Complete the square; six standard forms</td></tr><tr><td>Trigonometric denominator</td><td>$t = \tan x$ or $t = \tan\frac x2$</td></tr><tr><td>Product of different types</td><td>By parts, in ILATE order</td></tr><tr><td>$e^x$ times a sum</td><td>Look for $f + f'$</td></tr><tr><td>Ratio of polynomials</td><td>Divide, then partial fractions</td></tr></table>
     <div class="idea">Spend a few seconds naming the form before writing anything.</div>
   </section>
 
-  <!-- STEP 8 -->
+  <!-- STEP 11 -->
   <section class="step" data-title="Explain it back">
-    <h2>Step 8 · Explain it back</h2>
+    <h2>Step 11 · Explain it back</h2>
     <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
       (1) Why must an improper fraction be divided before using partial fractions?
       <div class="walk">
