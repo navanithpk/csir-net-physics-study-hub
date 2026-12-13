@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22A · Differential equations: order, degree and formation · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-22a" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Differential equations: order, degree and formation</h1>
+  <p class="meta">Module 11 · Chapter 22, lesson 22A · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Laws of physics are written this way</h2>
+    <p>Physics rarely tells us where a particle is. It tells us how fast the position or the velocity is changing.</p>
+    <div class="idea">A differential equation is an equation that contains derivatives of an unknown function. Solving it means finding the function.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions</span>
+      Without notes, answer: (1) What is the order of $y'' + y = 0$? (2) Solve $\dfrac{dy}{dx} = 2x$. (3) Solve $\dfrac{dy}{dx} = y$.
+      <div class="walk">
+        <div class="ln">(1) Second order.</div>
+        <div class="ln">(2) $y = x^2 + C$.</div>
+        <div class="ln">(3) $y = Ce^x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Order and degree">
+    <h2>Step 3 · Two labels for every equation</h2>
+    <div class="idea">The <b>order</b> is the order of the highest derivative. The <b>degree</b> is the power of that derivative, once the equation is a polynomial in the derivatives.</div>
+    <table><tr><th>Equation</th><th>Order</th><th>Degree</th></tr><tr><td>$(y'')^3 + (y')^4 + y = 0$</td><td>2</td><td>3</td></tr><tr><td>$\sqrt{1+(y')^2} = y''$</td><td>2</td><td>2 (square first)</td></tr><tr><td>$y'' + \sin(y') = 0$</td><td>2</td><td>not defined</td></tr></table>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the order and the degree of $\left(\dfrac{d^3y}{dx^3}\right)^2 + \left(\dfrac{dy}{dx}\right)^5 = x$.
+      <div class="walk">
+        <div class="ln">The highest derivative is the third, so the order is $3$.</div>
+        <div class="ln">Its power is $2$, so the degree is $2$.</div>
+      </div>
+    </div>
+    <div class="remember">Order: highest derivative. Degree: its power after radicals and fractions are cleared.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Forming an equation">
+    <h2>Step 4 · Remove the arbitrary constants</h2>
+    <div class="idea">A family with $n$ independent constants gives an equation of order $n$: differentiate $n$ times and eliminate the constants.</div>
+    <div class="example"><span class="tagline">Worked example: Form the differential equation of the family $y = A\cos x + B\sin x$.</span>
+      <div class="walk">
+        <div class="ln">$y' = -A\sin x + B\cos x$.</div>
+        <div class="ln">$y'' = -A\cos x - B\sin x$.</div>
+        <div class="ln">So $y'' = -y$, that is, $y'' + y = 0$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Form the differential equation of the circles $x^2 + y^2 = r^2$.</span>
+      <div class="walk">
+        <div class="ln">Differentiate once: $2x + 2yy' = 0$.</div>
+        <div class="ln">$x + yy' = 0$. The constant $r$ has gone.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Form the differential equation of the family of parabolas $y^2 = 4ax$.
+      <div class="walk">
+        <div class="hint">Use the original equation to replace a.</div>
+        <div class="ln">$2yy' = 4a$.</div>
+        <div class="ln">Substitute $4a = y^2/x$.</div>
+        <div class="ln">$y = 2xy'$.</div>
+      </div>
+    </div>
+    <div class="remember">Differentiate as many times as there are constants, then eliminate them.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Solutions">
+    <h2>Step 5 · General, particular and verification</h2>
+    <div class="idea">The <b>general solution</b> has as many arbitrary constants as the order. A <b>particular solution</b> fixes them with given conditions.</div>
+    <div class="example"><span class="tagline">Worked example: Verify that $y = e^{-3x}$ satisfies $y'' + y' - 6y = 0$.</span>
+      <div class="walk">
+        <div class="ln">$y' = -3e^{-3x}$ and $y'' = 9e^{-3x}$.</div>
+        <div class="ln">$(9 - 3 - 6)e^{-3x} = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Verify that $y = x\sin x$ satisfies $xy' = y + x^2\cos x$.
+      <div class="walk">
+        <div class="ln">$y' = \sin x + x\cos x$.</div>
+        <div class="ln">$xy' = x\sin x + x^2\cos x = y + x^2\cos x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Exercise 22.1">
+    <h2>Step 6 · Exercise 22.1: order, degree and formation</h2>
+    <p>Count the arbitrary constants before you differentiate.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Find the order and degree of $y''' + 2(y')^5 = x$.
+      <div class="walk">
+        <div class="ln">Order $3$, degree $1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) Find the order and degree of $\left(1 + (y')^2\right)^{3/2} = 5y''$.
+      <div class="walk">
+        <div class="hint">Remove the fractional power first.</div>
+        <div class="ln">Square both sides: $(1+(y')^2)^3 = 25(y'')^2$.</div>
+        <div class="ln">Order $2$, degree $2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Form the differential equation of the family $y = cx^3$.
+      <div class="walk">
+        <div class="ln">$y' = 3cx^2$, so $xy' = 3y$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 4</span>
+      (4) Form the differential equation of the family $y = mx + c$, with $m$ and $c$ arbitrary.
+      <div class="walk">
+        <div class="ln">$y'' = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Form the differential equation of the family $y = Ae^{x} + Be^{2x}$.
+      <div class="walk">
+        <div class="hint">Differentiate twice and eliminate A and B.</div>
+        <div class="ln">Each exponential satisfies $(D-1)(D-2)y = 0$.</div>
+        <div class="ln">$y'' - 3y' + 2y = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 6</span>
+      (6) Verify that $y = \dfrac{C}{x}$ satisfies $xy' + y = 0$ for $x \ne 0$.
+      <div class="walk">
+        <div class="ln">$y' = -C/x^2$, so $xy' = -C/x = -y$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Form the differential equation of all circles that touch the $y$-axis at the origin.
+      <div class="walk">
+        <div class="hint">Write the equation of such a circle first.</div>
+        <div class="ln">The family is $x^2 + y^2 = 2ax$.</div>
+        <div class="ln">$2x + 2yy' = 2a = \dfrac{x^2+y^2}{x}$.</div>
+        <div class="ln">$x^2 - y^2 + 2xyy' = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does a second-order equation need two conditions?
+      <div class="walk">
+        <div class="ln">Two integrations are needed, and each adds a constant. In mechanics these are fixed by the initial position and velocity.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 22A complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-22a'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11C · Differentiation of inverse trigonometric functions · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-11c" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Differentiation of inverse trigonometric functions</h1>
+  <p class="meta">Module 11 · Chapter 11, lesson 11C · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Inverse sine and cosine">
+    <h2>Step 1 · Differentiating inverse sine</h2>
+    <div class="idea">$\dfrac{d}{dx}\sin^{-1}x = \dfrac{1}{\sqrt{1-x^2}}$ and $\dfrac{d}{dx}\cos^{-1}x = -\dfrac{1}{\sqrt{1-x^2}}$, for $-1 \lt x \lt 1$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">Let $y = \sin^{-1}x$, so $x = \sin y$ with $-\tfrac\pi2 \lt y \lt \tfrac\pi2$.</div>
+        <div class="ln">Differentiate both sides with respect to $x$: $1 = \cos y\,\dfrac{dy}{dx}$.</div>
+        <div class="ln">On this interval $\cos y \gt 0$, so $\cos y = +\sqrt{1 - x^2}$.</div>
+        <div class="ln">Therefore $\dfrac{dy}{dx} = \dfrac{1}{\sqrt{1-x^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Prove the result for $\cos^{-1}x$ without repeating the whole argument.
+      <div class="walk">
+        <div class="hint">Use the identity linking the two inverses.</div>
+        <div class="ln">$\sin^{-1}x + \cos^{-1}x = \tfrac\pi2$.</div>
+        <div class="ln">Differentiate: the two derivatives are equal and opposite.</div>
+      </div>
+    </div>
+    <div class="remember">$(\sin^{-1}x)' = 1/\sqrt{1-x^2} = -(\cos^{-1}x)'$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Inverse tangent and secant">
+    <h2>Step 2 · The other inverse functions</h2>
+    <div class="idea">$(\tan^{-1}x)' = \dfrac{1}{1+x^2}$ and $(\sec^{-1}x)' = \dfrac{1}{|x|\sqrt{x^2-1}}$ for $|x| \gt 1$.</div>
+    <div class="example"><span class="tagline">Proofs</span>
+      <div class="walk">
+        <div class="ln">$x = \tan y$ gives $1 = \sec^2 y\,y'$, so $y' = \dfrac{1}{1+x^2}$.</div>
+        <div class="ln">$x = \sec y$ gives $1 = \sec y\tan y\,y'$.</div>
+        <div class="ln">On the range of $\sec^{-1}$ the product $\sec y\tan y$ is positive, so it equals $|x|\sqrt{x^2-1}$.</div>
+      </div>
+    </div>
+    <p>$\cot^{-1}x$ and $\operatorname{cosec}^{-1}x$ have the same derivatives with a minus sign.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\tan^{-1}(e^x)$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$\dfrac{e^x}{1 + e^{2x}}$.</div>
+      </div>
+    </div>
+    <div class="remember">$(\tan^{-1}x)' = 1/(1+x^2)$; the 'co' inverses carry a minus sign.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Inverse functions with the chain rule">
+    <h2>Step 3 · Chains containing inverse functions</h2>
+    <div class="idea">Treat the inverse function as one more layer.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sin^{-1}(2x - 1)$ with respect to $x$, for $0 \lt x \lt 1$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{2}{\sqrt{1 - (2x-1)^2}}$.</div>
+        <div class="ln">$1 - (2x-1)^2 = 4x - 4x^2$.</div>
+        <div class="ln">Answer: $\dfrac{1}{\sqrt{x - x^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\left(\tan^{-1}\sqrt x\right)^2$ with respect to $x$, for $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$2\tan^{-1}\sqrt x\cdot\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt x}$.</div>
+        <div class="ln">Answer: $\dfrac{\tan^{-1}\sqrt x}{\sqrt x\,(1+x)}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Trigonometric substitution">
+    <h2>Step 4 · Simplify first, then differentiate</h2>
+    <div class="idea">A substitution can turn a complicated inverse expression into a multiple of an angle.</div>
+    <table><tr><th>If you see</th><th>Try</th></tr><tr><td>$\sqrt{a^2 - x^2}$</td><td>$x = a\sin\theta$ or $a\cos\theta$</td></tr><tr><td>$\sqrt{a^2 + x^2}$</td><td>$x = a\tan\theta$</td></tr><tr><td>$\sqrt{x^2 - a^2}$</td><td>$x = a\sec\theta$</td></tr><tr><td>$\sqrt{\dfrac{a - x}{a + x}}$</td><td>$x = a\cos 2\theta$</td></tr></table>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\tan^{-1}\left(\dfrac{\sqrt{1+x^2} - 1}{x}\right)$ with respect to $x$, for $x \ne 0$.</span>
+      <div class="walk">
+        <div class="ln">Put $x = \tan\theta$ with $-\tfrac\pi2 \lt \theta \lt \tfrac\pi2$.</div>
+        <div class="ln">The bracket is $\dfrac{\sec\theta - 1}{\tan\theta} = \dfrac{1 - \cos\theta}{\sin\theta} = \tan\dfrac\theta2$.</div>
+        <div class="ln">Since $\theta/2$ is in the range of $\tan^{-1}$, the function is $\tfrac12\tan^{-1}x$.</div>
+        <div class="ln">Answer: $\dfrac{1}{2(1+x^2)}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\tan^{-1}\left(\dfrac{x}{\sqrt{a^2 - x^2}}\right)$ with respect to $x$, for $|x| \lt a$.
+      <div class="walk">
+        <div class="hint">Which substitution does the square root suggest?</div>
+        <div class="ln">Put $x = a\sin\theta$. The bracket is $\tan\theta$.</div>
+        <div class="ln">The function is $\sin^{-1}(x/a)$.</div>
+        <div class="ln">Answer: $\dfrac{1}{\sqrt{a^2 - x^2}}$.</div>
+      </div>
+    </div>
+    <div class="remember">After substituting, check that the new angle lies in the range of the inverse function before cancelling.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The range matters">
+    <h2>Step 5 · One formula, three answers</h2>
+    <div class="idea">$\sin^{-1}\left(\dfrac{2x}{1+x^2}\right)$ equals $2\tan^{-1}x$ only for $-1 \le x \le 1$.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $y = \sin^{-1}\left(\dfrac{2x}{1+x^2}\right)$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">With $x = \tan\theta$, the bracket is $\sin 2\theta$.</div>
+        <div class="ln">If $|x| \lt 1$: $2\theta$ is in range, $y = 2\tan^{-1}x$, $y' = \dfrac{2}{1+x^2}$.</div>
+        <div class="ln">If $x \gt 1$: $y = \pi - 2\tan^{-1}x$, $y' = -\dfrac{2}{1+x^2}$.</div>
+        <div class="ln">If $x \lt -1$: $y = -\pi - 2\tan^{-1}x$, $y' = -\dfrac{2}{1+x^2}$.</div>
+        <div class="ln">At $x = \pm1$ the two sides disagree, so $y$ is not differentiable there.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\sin^{-1}(3x - 4x^3)$ with respect to $x$, for $-\tfrac12 \lt x \lt \tfrac12$.
+      <div class="walk">
+        <div class="hint">Recall $\sin 3\theta$.</div>
+        <div class="ln">Put $x = \sin\theta$, so $|\theta| \lt \tfrac\pi6$.</div>
+        <div class="ln">The bracket is $\sin 3\theta$ and $3\theta$ is in range.</div>
+        <div class="ln">$y = 3\sin^{-1}x$, so $y' = \dfrac{3}{\sqrt{1-x^2}}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\sin^{-1}(\sin\alpha) = \alpha$ only when $-\tfrac\pi2 \le \alpha \le \tfrac\pi2$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="The sum and difference forms">
+    <h2>Step 6 · Recognising tan of a sum</h2>
+    <div class="idea">$\tan^{-1}\dfrac{a + b}{1 - ab} = \tan^{-1}a + \tan^{-1}b$, when $ab \lt 1$.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\tan^{-1}\left(\dfrac{5x}{1 - 6x^2}\right)$ with respect to $x$, for $6x^2 \lt 1$.</span>
+      <div class="walk">
+        <div class="ln">$5x = 3x + 2x$ and $6x^2 = 3x\cdot 2x$.</div>
+        <div class="ln">So the function is $\tan^{-1}3x + \tan^{-1}2x$.</div>
+        <div class="ln">Answer: $\dfrac{3}{1+9x^2} + \dfrac{2}{1+4x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\tan^{-1}\left(\dfrac{\cos x - \sin x}{\cos x + \sin x}\right)$ with respect to $x$, for $-\tfrac\pi4 \lt x \lt \tfrac{3\pi}4$.
+      <div class="walk">
+        <div class="hint">Divide above and below by $\cos x$.</div>
+        <div class="ln">Divide by $\cos x$: $\dfrac{1 - \tan x}{1 + \tan x} = \tan\left(\tfrac\pi4 - x\right)$.</div>
+        <div class="ln">The function is $\tfrac\pi4 - x$.</div>
+        <div class="ln">Answer: $-1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Exercise 11.3">
+    <h2>Step 7 · Exercise 11.3: inverse trigonometric functions</h2>
+    <p>State your substitution and the range of the angle each time.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Differentiate $\cos^{-1}(x^2)$ with respect to $x$, for $|x| \lt 1$.
+      <div class="walk">
+        <div class="ln">Answer: $\dfrac{-2x}{\sqrt{1-x^4}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Differentiate $\cot^{-1}\sqrt x$ with respect to $x$, for $x \gt 0$.
+      <div class="walk">
+        <div class="ln">Answer: $\dfrac{-1}{2\sqrt x\,(1+x)}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Differentiate $x\sin^{-1}x + \sqrt{1-x^2}$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$\sin^{-1}x + \dfrac{x}{\sqrt{1-x^2}} - \dfrac{x}{\sqrt{1-x^2}}$.</div>
+        <div class="ln">Answer: $\sin^{-1}x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Differentiate $\tan^{-1}\sqrt{\dfrac{1-\cos x}{1+\cos x}}$ with respect to $x$, for $0 \lt x \lt \pi$.
+      <div class="walk">
+        <div class="hint">Use the half-angle formulae.</div>
+        <div class="ln">The root is $\tan(x/2)$.</div>
+        <div class="ln">Answer: $\tfrac12$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Differentiate $\cos^{-1}\left(\dfrac{1-x^2}{1+x^2}\right)$ with respect to $x$, for $x \gt 0$.
+      <div class="walk">
+        <div class="ln">With $x = \tan\theta$ it is $2\tan^{-1}x$.</div>
+        <div class="ln">Answer: $\dfrac{2}{1+x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Differentiate $\sin^{-1}\left(2x\sqrt{1-x^2}\right)$ with respect to $x$, for $|x| \lt \tfrac1{\sqrt2}$.
+      <div class="walk">
+        <div class="ln">With $x = \sin\theta$ it is $2\sin^{-1}x$.</div>
+        <div class="ln">Answer: $\dfrac{2}{\sqrt{1-x^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) Differentiate $\tan^{-1}\left(\dfrac{a + bx}{b - ax}\right)$ with respect to $x$, where $a$ and $b$ are positive constants and $ax \lt b$.
+      <div class="walk">
+        <div class="hint">Divide above and below by $b$.</div>
+        <div class="ln">Divide by $b$: it is $\tan^{-1}(a/b) + \tan^{-1}x$.</div>
+        <div class="ln">Answer: $\dfrac{1}{1+x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Differentiate $\sin^{-1}\left(\dfrac{\sqrt{1+x} + \sqrt{1-x}}{2}\right)$ with respect to $x$, for $0 \lt x \lt 1$.
+      <div class="walk">
+        <div class="hint">Try $x = \cos 2\theta$.</div>
+        <div class="ln">Put $x = \cos 2\theta$ with $0 \lt \theta \lt \tfrac\pi4$.</div>
+        <div class="ln">The bracket is $\dfrac{\cos\theta + \sin\theta}{\sqrt2} = \sin\left(\theta + \tfrac\pi4\right)$.</div>
+        <div class="ln">$y = \tfrac12\cos^{-1}x + \tfrac\pi4$.</div>
+        <div class="ln">Answer: $\dfrac{-1}{2\sqrt{1-x^2}}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 8 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does $\sin^{-1}x$ have no finite derivative at $x = 1$?<br>(2) Why can one expression have different derivatives on different intervals?
+      <div class="walk">
+        <div class="ln">(1) The graph of $\sin y$ is flat at $y = \tfrac\pi2$, so the inverse graph is vertical there.</div>
+        <div class="ln">(2) The inverse function returns an angle from a fixed range, so the simplified formula changes from interval to interval.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 11C complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-11c'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

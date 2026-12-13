@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20A · Definite integrals and the fundamental theorem · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-20a" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Definite integrals and the fundamental theorem</h1>
+  <p class="meta">Module 11 · Chapter 20, lesson 20A · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Adding up infinitely many small pieces</h2>
+    <p>The speed of a car changes all the time. The distance covered is a sum of very many small products of speed and time.</p>
+    <div class="idea">The definite integral $\int_a^b f(x)\,dx$ is the signed area between the graph of $f$ and the $x$-axis, from $a$ to $b$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Three short questions</span>
+      Without notes, evaluate: (1) $\int_0^2 3x^2\,dx$; (2) $\int_0^{\pi/2}\cos x\,dx$; (3) $\int_1^e \dfrac{dx}{x}$.
+      <div class="walk">
+        <div class="ln">(1) $8$.</div>
+        <div class="ln">(2) $1$.</div>
+        <div class="ln">(3) $1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The fundamental theorem">
+    <h2>Step 3 · Area from a primitive</h2>
+    <div class="idea">If $f$ is continuous on $[a,b]$ and $F' = f$, then $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$.</div>
+    <div class="example"><span class="tagline">Why it is true</span>
+      <div class="walk">
+        <div class="ln">Let $A(x)$ be the area under $f$ from $a$ to $x$.</div>
+        <div class="ln">Widening by $h$ adds $A(x+h) - A(x) \approx f(x)\,h$.</div>
+        <div class="ln">So $A'(x) = f(x)$: the area is a primitive.</div>
+        <div class="ln">$A(x) = F(x) + C$, and $A(a) = 0$ gives $C = -F(a)$.</div>
+      </div>
+    </div>
+    <p>The constant of integration cancels, so it is never written in a definite integral.</p>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{1}^{3} (x^2 + 2x)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$F = \dfrac{x^3}{3} + x^2$.</div>
+        <div class="ln">$F(3) = 18$ and $F(1) = \tfrac43$.</div>
+        <div class="ln">Value: $\tfrac{50}{3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{\pi/4} \sec^2 x\,dx$.
+      <div class="walk">
+        <div class="ln">$[\tan x]_0^{\pi/4} = 1$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int_a^b f = F(b) - F(a)$; no constant is needed.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Using the indefinite methods">
+    <h2>Step 4 · Every Chapter 19 method still works</h2>
+    <div class="idea">Find the primitive by any method, then put in the limits.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{1} \dfrac{dx}{x^2 + 3x + 2}$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{(x+1)(x+2)} = \dfrac1{x+1} - \dfrac1{x+2}$.</div>
+        <div class="ln">$\left[\log\dfrac{x+1}{x+2}\right]_0^1$.</div>
+        <div class="ln">$\log\tfrac23 - \log\tfrac12 = \log\tfrac43$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{1} x e^x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">By parts, $F = e^x(x-1)$.</div>
+        <div class="ln">$F(1) - F(0) = 0 - (-1) = 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{\pi/2} \sin^2 x\,dx$.
+      <div class="walk">
+        <div class="ln">$\tfrac12\int(1 - \cos 2x)\,dx$.</div>
+        <div class="ln">Value: $\dfrac\pi4$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Differentiating an integral">
+    <h2>Step 5 · The limit as a variable</h2>
+    <div class="idea">$\dfrac{d}{dx}\displaystyle\int_{u(x)}^{v(x)} f(t)\,dt = f(v)\,v' - f(u)\,u'$.</div>
+    <div class="example"><span class="tagline">Worked example: Find $\dfrac{d}{dx}\displaystyle\int_0^{x^2}\sin\sqrt t\,dt$ for $x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">The upper limit is $v = x^2$, with $v' = 2x$.</div>
+        <div class="ln">$f(v) = \sin x$.</div>
+        <div class="ln">Answer: $2x\sin x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\displaystyle\lim_{x\to0}\dfrac{1}{x^3}\int_0^x \sin(t^2)\,dt$.
+      <div class="walk">
+        <div class="hint">Use L'Hôpital's rule.</div>
+        <div class="ln">This is $0/0$, so differentiate above and below.</div>
+        <div class="ln">$\dfrac{\sin(x^2)}{3x^2} \to \tfrac13$.</div>
+      </div>
+    </div>
+    <div class="remember">Differentiating an integral: integrand at the upper limit times its derivative, minus the same at the lower limit.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Exercise 20.1">
+    <h2>Step 6 · Exercise 20.1: direct evaluation</h2>
+    <p>Write the primitive before you substitute the limits.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int_{1}^{4} \sqrt x\,dx$.
+      <div class="walk">
+        <div class="ln">$\tfrac23(8 - 1) = \tfrac{14}{3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int_{0}^{1} \dfrac{1}{1+x^2}\,dx$.
+      <div class="walk">
+        <div class="ln">$\tan^{-1}1 = \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Evaluate $\displaystyle\int_{0}^{\pi/4} \tan^2 x\,dx$.
+      <div class="walk">
+        <div class="ln">$[\tan x - x]_0^{\pi/4} = 1 - \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int_{1}^{2} \dfrac{1}{x(x+1)}\,dx$.
+      <div class="walk">
+        <div class="ln">$\left[\log\dfrac{x}{x+1}\right]_1^2 = \log\tfrac43$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int_{0}^{\pi/2} x\cos x\,dx$.
+      <div class="walk">
+        <div class="ln">$[x\sin x + \cos x]_0^{\pi/2} = \dfrac\pi2 - 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Evaluate $\displaystyle\int_{1}^{e} \log x\,dx$.
+      <div class="walk">
+        <div class="ln">$[x\log x - x]_1^e = 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) If $\displaystyle\int_0^a 3x^2\,dx = 8$, find $a$.
+      <div class="walk">
+        <div class="ln">$a^3 = 8$, so $a = 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Find $f(2)$ if $f$ is continuous and $\displaystyle\int_0^{x} f(t)\,dt = x^2(1+x)$.
+      <div class="walk">
+        <div class="hint">Differentiate both sides.</div>
+        <div class="ln">$f(x) = 2x + 3x^2$.</div>
+        <div class="ln">$f(2) = 16$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $\int_{-1}^{1}\dfrac{dx}{x^2} = -2$ wrong?
+      <div class="walk">
+        <div class="ln">The integrand is not continuous at $0$, so the theorem does not apply. A positive function cannot have a negative integral; here the integral diverges.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 20A complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-20a'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

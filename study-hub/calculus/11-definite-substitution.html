@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20B · Definite integrals by substitution · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-20b" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Definite integrals by substitution</h1>
+  <p class="meta">Module 11 · Chapter 20, lesson 20B · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Changing the limits">
+    <h2>Step 1 · Substitution in a definite integral</h2>
+    <div class="idea">With $x = g(t)$, change the limits to values of $t$. Then there is no need to return to $x$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{2} x\sqrt{x^2+5}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$t = x^2+5$: when $x = 0$, $t = 5$; when $x = 2$, $t = 9$.</div>
+        <div class="ln">$\tfrac12\int_5^9\sqrt t\,dt$.</div>
+        <div class="ln">$\tfrac13\left(27 - 5\sqrt5\right)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{1}^{e} \dfrac{(\log x)^2}{x}\,dx$.
+      <div class="walk">
+        <div class="hint">Change the limits together with the variable.</div>
+        <div class="ln">$t = \log x$ runs from $0$ to $1$.</div>
+        <div class="ln">$\int_0^1 t^2\,dt = \tfrac13$.</div>
+      </div>
+    </div>
+    <div class="remember">New variable, new limits.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Trigonometric substitution">
+    <h2>Step 2 · Removing square roots</h2>
+    <div class="idea">For $\sqrt{a^2-x^2}$ put $x = a\sin\theta$ and take $\theta$ in $[-\pi/2, \pi/2]$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{a} \sqrt{a^2-x^2}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$x = a\sin\theta$, $\theta$ from $0$ to $\pi/2$.</div>
+        <div class="ln">$a^2\int_0^{\pi/2}\cos^2\theta\,d\theta$.</div>
+        <div class="ln">$\dfrac{\pi a^2}{4}$: a quarter of a circle.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{1} \dfrac{1}{(1+x^2)^{2}}\,dx$.
+      <div class="walk">
+        <div class="hint">Which substitution simplifies 1 + x squared?</div>
+        <div class="ln">$x = \tan\theta$, $\theta$ from $0$ to $\pi/4$.</div>
+        <div class="ln">$\int_0^{\pi/4}\cos^2\theta\,d\theta = \dfrac\pi8 + \dfrac14$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Half-angle substitution">
+    <h2>Step 3 · Trigonometric denominators</h2>
+    <div class="idea">$t = \tan\frac x2$ maps $[0, \pi/2]$ to $[0, 1]$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{1}{1 + \sin x + \cos x}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">The denominator becomes $\dfrac{2(1+t)}{1+t^2}$.</div>
+        <div class="ln">The integral is $\int_0^1\dfrac{dt}{1+t}$.</div>
+        <div class="ln">Value: $\log 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{1}{5+3\cos x}\,dx$.
+      <div class="walk">
+        <div class="ln">$\displaystyle\int_0^1\dfrac{2\,dt}{8 + 2t^2} = \int_0^1\dfrac{dt}{t^2+4}$.</div>
+        <div class="ln">$\tfrac12\tan^{-1}\tfrac12$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Exercise 20.2">
+    <h2>Step 4 · Exercise 20.2: substitution</h2>
+    <p>Change the limits as soon as you change the variable.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int_{0}^{1} \dfrac{2x}{1+x^4}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = x^2$: $\tan^{-1}1 = \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int_{0}^{\pi/2} \sin^3 x\cos x\,dx$.
+      <div class="walk">
+        <div class="ln">$t = \sin x$: $\tfrac14$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int_{0}^{1} \dfrac{e^x}{1+e^{2x}}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = e^x$ runs from $1$ to $e$.</div>
+        <div class="ln">$\tan^{-1}e - \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int_{0}^{4} \dfrac{1}{1+\sqrt x}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = \sqrt x$: $\int_0^2\dfrac{2t}{1+t}\,dt$.</div>
+        <div class="ln">$4 - 2\log 3$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int_{0}^{1} x^2\sqrt{1-x^2}\,dx$.
+      <div class="walk">
+        <div class="ln">$x = \sin\theta$: $\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta$.</div>
+        <div class="ln">$\dfrac{\pi}{16}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Evaluate $\displaystyle\int_{0}^{\pi/4} \dfrac{\sin x + \cos x}{9 + 16\sin 2x}\,dx$.
+      <div class="walk">
+        <div class="hint">Take t = sin x - cos x.</div>
+        <div class="ln">Put $t = \sin x - \cos x$, so $\sin 2x = 1 - t^2$.</div>
+        <div class="ln">$\int_{-1}^{0}\dfrac{dt}{25 - 16t^2}$.</div>
+        <div class="ln">$\dfrac{1}{40}\log 9 = \dfrac{\log 3}{20}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{1}{a^2\cos^2 x + b^2\sin^2 x}\,dx$. Here $a$ and $b$ are positive.
+      <div class="walk">
+        <div class="ln">Divide by $\cos^2 x$ and put $t = \tan x$.</div>
+        <div class="ln">$\int_0^\infty\dfrac{dt}{a^2+b^2t^2} = \dfrac{\pi}{2ab}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) What goes wrong if $t = \tan x$ is used straight across $[0, \pi]$?
+      <div class="walk">
+        <div class="ln">$\tan x$ jumps at $\pi/2$. Split the integral there, or use symmetry first.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 20B complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-20b'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11A · Differentiation from first principles · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-11a" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Differentiation from first principles</h1>
+  <p class="meta">Module 11 · Chapter 11, lesson 11A · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · A rate at one instant</h2>
+    <p>A car's speedometer shows $60$ km/h at one instant. No distance is covered in one instant, so what does the number mean?</p>
+    <div class="idea">The derivative is the limit of an average rate, as the interval over which it is measured shrinks to zero.</div>
+    <p>This chapter builds that limit, derives the rules from it, and then uses the rules on harder and harder functions.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions</span>
+      Without notes, write the derivatives of the following functions with respect to $x$: (1) $x^5$; (2) $\sin x$; (3) $e^{3x}$; (4) $\log x$ (the natural logarithm).
+      <div class="walk">
+        <div class="ln">(1) $5x^4$.</div>
+        <div class="ln">(2) $\cos x$.</div>
+        <div class="ln">(3) $3e^{3x}$.</div>
+        <div class="ln">(4) $1/x$, for $x \gt 0$.</div>
+      </div>
+    </div>
+    <p>Throughout this chapter $\log x$ means the natural logarithm, as in school books.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The definition">
+    <h2>Step 3 · Differentiation from first principles</h2>
+    <div class="idea">$f'(x) = \lim\limits_{h \to 0} \dfrac{f(x+h) - f(x)}{h}$, provided the limit exists.</div>
+    <p>Using this limit directly is called differentiating <b>from first principles</b>. The fraction is the slope of a chord. The limit is the slope of the tangent.</p>
+    <div class="example"><span class="tagline">Worked example: Differentiate $3x^2 - 5x$ from first principles.</span>
+      <div class="walk">
+        <div class="ln">$f(x+h) = 3(x+h)^2 - 5(x+h)$.</div>
+        <div class="ln">$f(x+h) - f(x) = 6xh + 3h^2 - 5h$.</div>
+        <div class="ln">Dividing by $h$ gives $6x + 3h - 5$.</div>
+        <div class="ln">As $h \to 0$, $f'(x) = 6x - 5$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\dfrac1x$ from first principles, for $x \ne 0$.
+      <div class="walk">
+        <div class="hint">Take a common denominator before dividing by $h$.</div>
+        <div class="ln">$\dfrac{1}{x+h} - \dfrac1x = \dfrac{-h}{x(x+h)}$.</div>
+        <div class="ln">Dividing by $h$ gives $\dfrac{-1}{x(x+h)}$.</div>
+        <div class="ln">The limit is $-\dfrac{1}{x^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$f'(x) = \lim_{h\to0} [f(x+h) - f(x)]/h$.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The power rule">
+    <h2>Step 4 · The derivative of x to the power n</h2>
+    <div class="idea">$\dfrac{d}{dx}x^n = nx^{n-1}$ for every real number $n$, wherever both sides are defined.</div>
+    <p><b>Proof for a positive integer $n$.</b> The binomial theorem gives $(x+h)^n = x^n + nx^{n-1}h + \dbinom n2 x^{n-2}h^2 + \dots + h^n$.</p>
+    <p>Subtract $x^n$ and divide by $h$. Every term except the first still contains $h$, so the limit is $nx^{n-1}$.</p>
+    <p><b>For any real $n$ and $x \gt 0$</b> the same result follows from $\lim\limits_{y\to x}\dfrac{y^n - x^n}{y - x} = nx^{n-1}$.</p>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sqrt{x}$ from first principles, for $x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\sqrt{x+h} - \sqrt x}{h}$.</div>
+        <div class="ln">Multiply above and below by $\sqrt{x+h} + \sqrt x$.</div>
+        <div class="ln">The fraction becomes $\dfrac{1}{\sqrt{x+h} + \sqrt x}$.</div>
+        <div class="ln">The limit is $\dfrac{1}{2\sqrt x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $x^{-3/2}$ with respect to $x$ by the power rule, for $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$-\tfrac32 x^{-5/2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$\dfrac{d}{dx}x^n = nx^{n-1}$; in particular $\dfrac{d}{dx}\sqrt x = \dfrac1{2\sqrt x}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Exponential and logarithm">
+    <h2>Step 5 · The derivatives of e to the x and log x</h2>
+    <div class="idea">Two standard limits do all the work: $\lim\limits_{t\to0}\dfrac{e^t - 1}{t} = 1$ and $\lim\limits_{t\to0}\dfrac{\log(1+t)}{t} = 1$.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $e^x$ and $\log x$ from first principles.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{e^{x+h} - e^x}{h} = e^x\cdot\dfrac{e^h - 1}{h} \to e^x$.</div>
+        <div class="ln">$\dfrac{\log(x+h) - \log x}{h} = \dfrac{\log(1 + h/x)}{h}$.</div>
+        <div class="ln">Put $t = h/x$. The fraction is $\dfrac1x\cdot\dfrac{\log(1+t)}{t}$.</div>
+        <div class="ln">The limit is $\dfrac1x$, for $x \gt 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $a^x$ with respect to $x$, where $a \gt 0$ is a constant.
+      <div class="walk">
+        <div class="hint">Write $a^x$ as a power of $e$.</div>
+        <div class="ln">$a^x = e^{x\log a}$.</div>
+        <div class="ln">$\dfrac{a^{x+h} - a^x}{h} = a^x\cdot\dfrac{e^{h\log a} - 1}{h\log a}\cdot\log a$.</div>
+        <div class="ln">The limit is $a^x\log a$.</div>
+      </div>
+    </div>
+    <div class="remember">$\dfrac{d}{dx}e^x = e^x$, $\dfrac{d}{dx}a^x = a^x\log a$, $\dfrac{d}{dx}\log x = \dfrac1x$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Sine and cosine">
+    <h2>Step 6 · The derivatives of sin x and cos x</h2>
+    <div class="idea">With $\lim\limits_{t\to0}\dfrac{\sin t}{t} = 1$ (angles in radians), $\dfrac{d}{dx}\sin x = \cos x$.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sin x$ from first principles.</span>
+      <div class="walk">
+        <div class="ln">$\sin(x+h) - \sin x = 2\cos\left(x + \tfrac h2\right)\sin\tfrac h2$.</div>
+        <div class="ln">Dividing by $h$ gives $\cos\left(x + \tfrac h2\right)\cdot\dfrac{\sin(h/2)}{h/2}$.</div>
+        <div class="ln">The first factor tends to $\cos x$ and the second to $1$.</div>
+        <div class="ln">So the derivative is $\cos x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\cos x$ from first principles.
+      <div class="walk">
+        <div class="ln">$\cos(x+h) - \cos x = -2\sin\left(x + \tfrac h2\right)\sin\tfrac h2$.</div>
+        <div class="ln">Dividing by $h$ and taking the limit gives $-\sin x$.</div>
+      </div>
+    </div>
+    <div class="remember">In radians, $\dfrac{d}{dx}\sin x = \cos x$ and $\dfrac{d}{dx}\cos x = -\sin x$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Tangent, secant and friends">
+    <h2>Step 7 · The other four trigonometric functions</h2>
+    <div class="idea">$\tan' = \sec^2$, $\cot' = -\operatorname{cosec}^2$, $\sec' = \sec\tan$, $\operatorname{cosec}' = -\operatorname{cosec}\cot$.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\tan x$ from first principles.</span>
+      <div class="walk">
+        <div class="ln">$\tan(x+h) - \tan x = \dfrac{\sin(x+h)\cos x - \cos(x+h)\sin x}{\cos(x+h)\cos x}$.</div>
+        <div class="ln">The numerator is $\sin h$.</div>
+        <div class="ln">Dividing by $h$ gives $\dfrac{\sin h}{h}\cdot\dfrac{1}{\cos(x+h)\cos x}$.</div>
+        <div class="ln">The limit is $\sec^2 x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\sec x$ from first principles.
+      <div class="walk">
+        <div class="ln">$\sec(x+h) - \sec x = \dfrac{\cos x - \cos(x+h)}{\cos(x+h)\cos x}$.</div>
+        <div class="ln">The numerator is $2\sin\left(x+\tfrac h2\right)\sin\tfrac h2$.</div>
+        <div class="ln">Dividing by $h$ and taking the limit gives $\dfrac{\sin x}{\cos^2 x} = \sec x\tan x$.</div>
+      </div>
+    </div>
+    <div class="remember">The derivatives of the three 'co' functions carry a minus sign: $\cos$, $\cot$ and $\operatorname{cosec}$.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="First principles with a function inside">
+    <h2>Step 8 · Composite functions from first principles</h2>
+    <div class="idea">When the function has something inside it, multiply and divide by the change in the inside.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sqrt{\sin x}$ from first principles, where $\sin x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{\sqrt{\sin(x+h)} - \sqrt{\sin x}}{h} = \dfrac{\sin(x+h) - \sin x}{h\left(\sqrt{\sin(x+h)} + \sqrt{\sin x}\right)}$.</div>
+        <div class="ln">$\dfrac{\sin(x+h) - \sin x}{h} \to \cos x$.</div>
+        <div class="ln">The bracket tends to $2\sqrt{\sin x}$.</div>
+        <div class="ln">The derivative is $\dfrac{\cos x}{2\sqrt{\sin x}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $e^{\sqrt x}$ from first principles, for $x \gt 0$.
+      <div class="walk">
+        <div class="hint">Name the change in the exponent $k$.</div>
+        <div class="ln">Let $k = \sqrt{x+h} - \sqrt x$, so $k \to 0$ as $h \to 0$.</div>
+        <div class="ln">$\dfrac{e^{\sqrt x + k} - e^{\sqrt x}}{h} = e^{\sqrt x}\cdot\dfrac{e^k - 1}{k}\cdot\dfrac{k}{h}$.</div>
+        <div class="ln">$\dfrac{k}{h} \to \dfrac{1}{2\sqrt x}$.</div>
+        <div class="ln">The derivative is $\dfrac{e^{\sqrt x}}{2\sqrt x}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Standard derivatives">
+    <h2>Step 9 · The table to know by heart</h2>
+    <div class="idea">Every later result in this chapter is built from this table and four rules.</div>
+    <table><tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr><tr><td>$c$ (constant)</td><td>$0$</td><td>$x^n$</td><td>$nx^{n-1}$</td></tr><tr><td>$e^x$</td><td>$e^x$</td><td>$a^x$</td><td>$a^x\log a$</td></tr><tr><td>$\log x$</td><td>$1/x$</td><td>$\log_a x$</td><td>$\dfrac{1}{x\log a}$</td></tr><tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr><tr><td>$\tan x$</td><td>$\sec^2 x$</td><td>$\cot x$</td><td>$-\operatorname{cosec}^2 x$</td></tr><tr><td>$\sec x$</td><td>$\sec x\tan x$</td><td>$\operatorname{cosec} x$</td><td>$-\operatorname{cosec} x\cot x$</td></tr></table>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Cover the table and write it out from memory. Then check the signs.
+      <div class="walk">
+        <div class="ln">The minus signs belong to $\cos x$, $\cot x$ and $\operatorname{cosec} x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section class="step" data-title="Exercise 11.1">
+    <h2>Step 10 · Exercise 11.1: first principles</h2>
+    <p>Solve each on paper before you open it. 🟢 is direct, 🟡 is exam level, 🔴 needs an idea.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Differentiate $x^3 + 2x$ from first principles.
+      <div class="walk">
+        <div class="ln">$f(x+h) - f(x) = 3x^2h + 3xh^2 + h^3 + 2h$.</div>
+        <div class="ln">Answer: $3x^2 + 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Differentiate $\sin 3x$ from first principles.
+      <div class="walk">
+        <div class="hint">Use the formula for $\sin C - \sin D$.</div>
+        <div class="ln">$\sin 3(x+h) - \sin 3x = 2\cos\left(3x + \tfrac{3h}2\right)\sin\tfrac{3h}{2}$.</div>
+        <div class="ln">Answer: $3\cos 3x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Differentiate $\dfrac{1}{\sqrt{x}}$ from first principles, for $x \gt 0$.
+      <div class="walk">
+        <div class="hint">Take a common denominator, then rationalise.</div>
+        <div class="ln">The difference is $\dfrac{\sqrt x - \sqrt{x+h}}{\sqrt x\sqrt{x+h}}$.</div>
+        <div class="ln">Rationalise the numerator.</div>
+        <div class="ln">Answer: $-\dfrac12 x^{-3/2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Differentiate $\log(2x+3)$ from first principles, for $x \gt -\tfrac32$.
+      <div class="walk">
+        <div class="ln">The difference is $\log\left(1 + \dfrac{2h}{2x+3}\right)$.</div>
+        <div class="ln">Answer: $\dfrac{2}{2x+3}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 5</span>
+      (5) Differentiate $\tan\sqrt x$ from first principles, where defined.
+      <div class="walk">
+        <div class="hint">Name the change in $\sqrt x$.</div>
+        <div class="ln">Let $k = \sqrt{x+h} - \sqrt x$.</div>
+        <div class="ln">$\tan(\sqrt x + k) - \tan\sqrt x = \dfrac{\sin k}{\cos(\sqrt x + k)\cos\sqrt x}$.</div>
+        <div class="ln">Answer: $\dfrac{\sec^2\sqrt x}{2\sqrt x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Differentiate $x\sin x$ from first principles.
+      <div class="walk">
+        <div class="hint">Add and subtract $x\sin(x+h)$.</div>
+        <div class="ln">$(x+h)\sin(x+h) - x\sin x = x[\sin(x+h) - \sin x] + h\sin(x+h)$.</div>
+        <div class="ln">Answer: $x\cos x + \sin x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 11 · Explain it back</h2>
+    <p>Say these aloud, or write them, before you compare.</p>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why must the angle be in radians for $\dfrac{d}{dx}\sin x = \cos x$?<br>(2) Why can we not simply put $h = 0$ in the definition?
+      <div class="walk">
+        <div class="ln">(1) The limit $\sin t/t = 1$ holds only in radians. In degrees an extra factor $\pi/180$ appears.</div>
+        <div class="ln">(2) Putting $h = 0$ gives $0/0$. The limit asks what the fraction approaches, not its value at $h = 0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 11A complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-11a'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19B · Integration by substitution · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-19b" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Integration by substitution</h1>
+  <p class="meta">Module 11 · Chapter 19, lesson 19B · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Substitution">
+    <h2>Step 1 · The chain rule backwards</h2>
+    <div class="idea">$\int f(g(x))\,g'(x)\,dx = \int f(t)\,dt$ with $t = g(x)$.</div>
+    <p>Look for a function whose derivative also appears as a factor. Call that function $t$.</p>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int 2x\cos(x^2)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$t = x^2$, $dt = 2x\,dx$.</div>
+        <div class="ln">$\int\cos t\,dt = \sin t + C$.</div>
+        <div class="ln">$\sin(x^2) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{(\log x)^3}{x}\,dx$.
+      <div class="walk">
+        <div class="hint">Which factor is the derivative of the other?</div>
+        <div class="ln">$t = \log x$, $dt = dx/x$.</div>
+        <div class="ln">$\dfrac{(\log x)^4}{4} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Substitute the function whose derivative is standing beside it, and return to x at the end.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Derivative over function">
+    <h2>Step 2 · The logarithm form</h2>
+    <div class="idea">$\int\dfrac{f'(x)}{f(x)}\,dx = \log|f(x)| + C$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \tan x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\tan x = \dfrac{\sin x}{\cos x}$, and $(\cos x)' = -\sin x$.</div>
+        <div class="ln">$-\log|\cos x| + C = \log|\sec x| + C$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \sec x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">Multiply above and below by $\sec x + \tan x$.</div>
+        <div class="ln">The numerator is now the derivative of the denominator.</div>
+        <div class="ln">$\log|\sec x + \tan x| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \cot x\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac{\cos x}{\sin x}$ is derivative over function.</div>
+        <div class="ln">$\log|\sin x| + C$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int\tan = \log|\sec x|$, $\int\cot = \log|\sin x|$, $\int\sec = \log|\sec x + \tan x|$, $\int\operatorname{cosec} = \log|\operatorname{cosec}x - \cot x|$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Powers of a function">
+    <h2>Step 3 · The other half of the pattern</h2>
+    <div class="idea">$\int [f(x)]^n f'(x)\,dx = \dfrac{[f(x)]^{n+1}}{n+1} + C$ for $n \ne -1$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int x\sqrt{x^2+5}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$t = x^2 + 5$, $dt = 2x\,dx$.</div>
+        <div class="ln">$\tfrac12\int\sqrt t\,dt = \tfrac13 t^{3/2}$.</div>
+        <div class="ln">$\tfrac13(x^2+5)^{3/2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{e^x}{\sqrt{1 + e^x}}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = 1 + e^x$.</div>
+        <div class="ln">$2\sqrt{1+e^x} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Root of a linear term">
+    <h2>Step 4 · When x itself must be replaced</h2>
+    <div class="idea">For $\sqrt{ax+b}$ put $t^2 = ax + b$ and express everything in $t$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int x\sqrt{x+2}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$t^2 = x + 2$, so $x = t^2 - 2$ and $dx = 2t\,dt$.</div>
+        <div class="ln">$\int (t^2-2)\,t\cdot 2t\,dt = \tfrac25 t^5 - \tfrac43 t^3$.</div>
+        <div class="ln">$\tfrac25(x+2)^{5/2} - \tfrac43(x+2)^{3/2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x}{\sqrt{x - 1}}\,dx$.
+      <div class="walk">
+        <div class="ln">$x = t^2 + 1$, $dx = 2t\,dt$.</div>
+        <div class="ln">$\int 2(t^2+1)\,dt$.</div>
+        <div class="ln">$\tfrac23(x-1)^{3/2} + 2\sqrt{x-1} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Powers of sine and cosine">
+    <h2>Step 5 · Odd and even powers</h2>
+    <div class="idea">If one power of $\sin$ or $\cos$ is odd, keep one factor for $dt$ and convert the rest.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \sin^3 x\cos^2 x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">The sine power is odd. Put $t = \cos x$.</div>
+        <div class="ln">$\sin^3 x\,dx = -(1 - t^2)\,dt$.</div>
+        <div class="ln">$\int (t^4 - t^2)\,dt$.</div>
+        <div class="ln">$\dfrac{\cos^5 x}{5} - \dfrac{\cos^3 x}{3} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \cos^3 x\,dx$.
+      <div class="walk">
+        <div class="ln">$t = \sin x$, $\cos^2 x = 1 - t^2$.</div>
+        <div class="ln">$\sin x - \dfrac{\sin^3 x}{3} + C$.</div>
+      </div>
+    </div>
+    <p>If both powers are even, lower them with $\cos 2x$. For products like $\sin 3x\cos x$, turn the product into a sum.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \sin 3x\cos x\,dx$.
+      <div class="walk">
+        <div class="ln">$\tfrac12(\sin 4x + \sin 2x)$.</div>
+        <div class="ln">$-\dfrac{\cos 4x}{8} - \dfrac{\cos 2x}{4} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Odd power: substitute the other function. Both even: use double angles.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Exercise 19.2">
+    <h2>Step 6 · Exercise 19.2: substitution</h2>
+    <p>Write the substitution first, then the new integral.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int \dfrac{\cos\sqrt x}{\sqrt x}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = \sqrt x$.</div>
+        <div class="ln">$2\sin\sqrt x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int \dfrac{2x+3}{x^2+3x+7}\,dx$.
+      <div class="walk">
+        <div class="ln">$\log(x^2+3x+7) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Evaluate $\displaystyle\int \dfrac{e^{\tan^{-1}x}}{1+x^2}\,dx$.
+      <div class="walk">
+        <div class="ln">$e^{\tan^{-1}x} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 4</span>
+      (4) Evaluate $\displaystyle\int \dfrac{1}{x\log x}\,dx$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="ln">$\log(\log x) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 5</span>
+      (5) Evaluate $\displaystyle\int \dfrac{e^x - e^{-x}}{e^x + e^{-x}}\,dx$.
+      <div class="walk">
+        <div class="ln">$\log(e^x + e^{-x}) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Evaluate $\displaystyle\int \tan^3 x\,dx$.
+      <div class="walk">
+        <div class="hint">Split off a factor of tan squared.</div>
+        <div class="ln">$\tan^3 x = \tan x\sec^2 x - \tan x$.</div>
+        <div class="ln">$\dfrac{\tan^2 x}{2} + \log|\cos x| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) Evaluate $\displaystyle\int \dfrac{1}{1 + e^{x}}\,dx$.
+      <div class="walk">
+        <div class="hint">Multiply above and below by a suitable exponential.</div>
+        <div class="ln">Multiply above and below by $e^{-x}$.</div>
+        <div class="ln">$-\log(1 + e^{-x}) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Evaluate $\displaystyle\int \dfrac{\sin x}{\sin(x-a)}\,dx$. Here $a$ is a constant.
+      <div class="walk">
+        <div class="hint">Let t = x - a.</div>
+        <div class="ln">Put $t = x - a$: $\sin(t+a) = \sin t\cos a + \cos t\sin a$.</div>
+        <div class="ln">$(x-a)\cos a + \sin a\,\log|\sin(x-a)| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 9</span>
+      (9) Evaluate $\displaystyle\int \dfrac{1}{x + \sqrt x}\,dx$.
+      <div class="walk">
+        <div class="ln">$\sqrt x(\sqrt x + 1)$; put $t = \sqrt x + 1$.</div>
+        <div class="ln">$2\log(\sqrt x + 1) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 10</span>
+      (10) Evaluate $\displaystyle\int \dfrac{1}{x\left(x^5 + 1\right)}\,dx$.
+      <div class="walk">
+        <div class="hint">Take x to the fifth out of the bracket.</div>
+        <div class="ln">Write as $\dfrac{x^{-6}}{1 + x^{-5}}$.</div>
+        <div class="ln">$t = 1 + x^{-5}$.</div>
+        <div class="ln">$-\tfrac15\log\left|1 + x^{-5}\right| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) How do you choose what to call $t$?<br>(2) Why is $\int\cos(x^2)\,dx$ not $\sin(x^2)/2x$?
+      <div class="walk">
+        <div class="ln">(1) Choose the inner function whose derivative, up to a constant, is also a factor.</div>
+        <div class="ln">(2) Differentiating $\sin(x^2)/2x$ uses the quotient rule and leaves an extra term. Dividing by the inner derivative works only for a constant derivative.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 19B complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-19b'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19E · Partial fractions and special methods · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-19e" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Partial fractions and special methods</h1>
+  <p class="meta">Module 11 · Chapter 19, lesson 19E · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Partial fractions">
+    <h2>Step 1 · Breaking a rational function apart</h2>
+    <div class="idea">A proper rational function splits into terms that can each be integrated.</div>
+    <table><tr><th>Factor in the denominator</th><th>Terms to write</th></tr><tr><td>$(x - a)$</td><td>$\dfrac{A}{x-a}$</td></tr><tr><td>$(x-a)^2$</td><td>$\dfrac{A}{x-a} + \dfrac{B}{(x-a)^2}$</td></tr><tr><td>$x^2+px+q$ (no real roots)</td><td>$\dfrac{Bx + C}{x^2+px+q}$</td></tr></table>
+    <p>If the degree of the numerator is not smaller than that of the denominator, divide first.</p>
+    <div class="remember">Check the degrees first; divide if the fraction is improper.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Distinct linear factors">
+    <h2>Step 2 · The cover-up method</h2>
+    <div class="idea">For a factor $(x-a)$, cover it and put $x = a$ in the rest to get its constant.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{5x - 1}{(x-1)(x+3)}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$A$: put $x = 1$ in $\dfrac{5x-1}{x+3}$, giving $1$.</div>
+        <div class="ln">$B$: put $x = -3$ in $\dfrac{5x-1}{x-1}$, giving $4$.</div>
+        <div class="ln">$\log|x-1| + 4\log|x+3| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x^2+1}{x(x-1)(x+1)}\,dx$.
+      <div class="walk">
+        <div class="ln">$A = -1$, $B = 1$, $C = 1$.</div>
+        <div class="ln">$-\log|x| + \log|x-1| + \log|x+1| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Repeated and quadratic factors">
+    <h2>Step 3 · Comparing coefficients</h2>
+    <div class="idea">Multiply out and compare coefficients, or substitute convenient values.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{x}{(x-1)^2(x+2)}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$x = A(x-1)(x+2) + B(x+2) + C(x-1)^2$.</div>
+        <div class="ln">$x = 1$: $B = \tfrac13$. $x = -2$: $C = -\tfrac29$.</div>
+        <div class="ln">Coefficient of $x^2$: $A = -C = \tfrac29$.</div>
+        <div class="ln">$\dfrac29\log\left|\dfrac{x-1}{x+2}\right| - \dfrac{1}{3(x-1)} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{x(x^2+1)}\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac1x - \dfrac{x}{x^2+1}$.</div>
+        <div class="ln">$\log|x| - \tfrac12\log(x^2+1) + C$.</div>
+      </div>
+    </div>
+    <div class="remember">A quadratic factor needs a linear numerator.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The fourth-power trick">
+    <h2>Step 4 · Divide by x squared</h2>
+    <div class="idea">For $\dfrac{x^2 \pm 1}{x^4 + kx^2 + 1}$, divide above and below by $x^2$ and put $t = x \mp \dfrac1x$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{x^2+1}{x^4+1}\,dx$. Take $x \ne 0$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{1 + 1/x^2}{x^2 + 1/x^2}$.</div>
+        <div class="ln">$t = x - \dfrac1x$, $dt = \left(1 + \dfrac1{x^2}\right)dx$, $x^2 + \dfrac1{x^2} = t^2 + 2$.</div>
+        <div class="ln">$\dfrac{1}{\sqrt2}\tan^{-1}\dfrac{x^2-1}{\sqrt2\,x} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x^2-1}{x^4+x^2+1}\,dx$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$t = x + 1/x$, so the denominator is $t^2 - 1$.</div>
+        <div class="ln">$\dfrac12\log\left|\dfrac{x^2 - x + 1}{x^2 + x + 1}\right| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Exercise 19.5">
+    <h2>Step 5 · Exercise 19.5: partial fractions</h2>
+    <p>Write the form of the decomposition before finding the constants.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int \dfrac{1}{(x+1)(x+2)}\,dx$.
+      <div class="walk">
+        <div class="ln">$\log\left|\dfrac{x+1}{x+2}\right| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) Evaluate $\displaystyle\int \dfrac{x^2}{x^2-4}\,dx$.
+      <div class="walk">
+        <div class="hint">Divide first.</div>
+        <div class="ln">$1 + \dfrac{4}{x^2-4}$.</div>
+        <div class="ln">$x + \log\left|\dfrac{x-2}{x+2}\right| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int \dfrac{2x}{(x^2+1)(x^2+3)}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = x^2$: $\int\dfrac{dt}{(t+1)(t+3)}$.</div>
+        <div class="ln">$\tfrac12\log\dfrac{x^2+1}{x^2+3} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int \dfrac{1}{e^x - 1}\,dx$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$t = e^x$: $\int\dfrac{dt}{t(t-1)}$.</div>
+        <div class="ln">$\log(e^x - 1) - x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int \dfrac{\cos x}{(1+\sin x)(2+\sin x)}\,dx$.
+      <div class="walk">
+        <div class="ln">$t = \sin x$.</div>
+        <div class="ln">$\log\dfrac{1+\sin x}{2+\sin x} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Evaluate $\displaystyle\int \dfrac{1}{x^3 - 1}\,dx$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="hint">Factorise the difference of cubes.</div>
+        <div class="ln">$\dfrac{1}{3(x-1)} - \dfrac{x+2}{3(x^2+x+1)}$.</div>
+        <div class="ln">$\dfrac13\log(x-1) - \dfrac16\log(x^2+x+1) - \dfrac{1}{\sqrt3}\tan^{-1}\dfrac{2x+1}{\sqrt3} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Multiple choice">
+    <h2>Step 6 · Multiple choice questions</h2>
+    <p>Differentiating the options is a fair method. Write your working first.</p>
+    <div class="try"><span class="tagline">🟡 Question 1</span>
+      (1) $\int e^x(\tan x + \sec^2 x)\,dx$ equals<br>(A) $e^x\sec^2 x + C$ &nbsp; (B) $e^x\tan x + C$ &nbsp; (C) $e^x\sec x + C$ &nbsp; (D) $\tan x + C$.
+      <div class="walk">
+        <div class="ln">This is $f + f'$ with $f = \tan x$: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) $\int\dfrac{dx}{x^2 + 2x + 2}$ equals<br>(A) $\tan^{-1}(x+1) + C$ &nbsp; (B) $\log(x^2+2x+2) + C$ &nbsp; (C) $x\tan^{-1}(x+1) + C$ &nbsp; (D) $\sin^{-1}(x+1) + C$.
+      <div class="walk">
+        <div class="ln">$(x+1)^2 + 1$: <b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) $\int\dfrac{dx}{1 + \cos x}$ equals<br>(A) $\tan x + C$ &nbsp; (B) $\tan\dfrac x2 + C$ &nbsp; (C) $\cot\dfrac x2 + C$ &nbsp; (D) $2\tan\dfrac x2 + C$.
+      <div class="walk">
+        <div class="ln">$1 + \cos x = 2\cos^2\tfrac x2$: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) $\int x^x(1 + \log x)\,dx$ equals<br>(A) $x^x\log x + C$ &nbsp; (B) $x^x + C$ &nbsp; (C) $x\log x + C$ &nbsp; (D) $\log x^x + C$.
+      <div class="walk">
+        <div class="ln">The integrand is the derivative of $x^x$: <b>(B)</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Chapter summary">
+    <h2>Step 7 · Choosing a method</h2>
+    <table><tr><th>What you see</th><th>Method</th></tr><tr><td>A function beside its derivative</td><td>Substitution</td></tr><tr><td>Quadratic in the denominator or under a root</td><td>Complete the square; six standard forms</td></tr><tr><td>Trigonometric denominator</td><td>$t = \tan x$ or $t = \tan\frac x2$</td></tr><tr><td>Product of different types</td><td>By parts, in ILATE order</td></tr><tr><td>$e^x$ times a sum</td><td>Look for $f + f'$</td></tr><tr><td>Ratio of polynomials</td><td>Divide, then partial fractions</td></tr></table>
+    <div class="idea">Spend a few seconds naming the form before writing anything.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 8 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why must an improper fraction be divided before using partial fractions?
+      <div class="walk">
+        <div class="ln">The partial-fraction terms all tend to zero for large $x$. An improper fraction does not, so a polynomial part is missing.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 19E complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-19e'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

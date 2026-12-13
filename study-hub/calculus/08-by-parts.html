@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19D · Integration by parts · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-19d" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Integration by parts</h1>
+  <p class="meta">Module 11 · Chapter 19, lesson 19D · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Integration by parts">
+    <h2>Step 1 · The product rule backwards</h2>
+    <div class="idea">$\displaystyle\int u\,v\,dx = u\int v\,dx - \int\left(u'\int v\,dx\right)dx$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">$(uV)' = u'V + uv$, where $V = \int v\,dx$.</div>
+        <div class="ln">Integrate both sides: $uV = \int u'V\,dx + \int uv\,dx$.</div>
+        <div class="ln">Rearrange.</div>
+      </div>
+    </div>
+    <p>Choose as u the factor that comes first in: <b>I</b>nverse, <b>L</b>ogarithm, <b>A</b>lgebraic, <b>T</b>rigonometric, <b>E</b>xponential.</p>
+    <div class="remember">ILATE: the earlier type is differentiated, the later type is integrated.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="First examples">
+    <h2>Step 2 · One application</h2>
+    <div class="idea">A good choice makes the new integral simpler than the old one.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int x\sin x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$u = x$, $v = \sin x$.</div>
+        <div class="ln">$x(-\cos x) - \int(-\cos x)\,dx$.</div>
+        <div class="ln">$-x\cos x + \sin x + C$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \log x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">Take $u = \log x$ and $v = 1$.</div>
+        <div class="ln">$x\log x - \int x\cdot\dfrac1x\,dx$.</div>
+        <div class="ln">$x\log x - x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int x e^{3x}\,dx$.
+      <div class="walk">
+        <div class="ln">$x\dfrac{e^{3x}}{3} - \int\dfrac{e^{3x}}{3}\,dx$.</div>
+        <div class="ln">$\dfrac{e^{3x}}{9}(3x - 1) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \tan^{-1}x\,dx$.
+      <div class="walk">
+        <div class="hint">Use 1 as the second factor.</div>
+        <div class="ln">$x\tan^{-1}x - \int\dfrac{x}{1+x^2}\,dx$.</div>
+        <div class="ln">$x\tan^{-1}x - \tfrac12\log(1+x^2) + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Repeating">
+    <h2>Step 3 · Parts twice, and the integral that returns</h2>
+    <div class="idea">If the original integral reappears, move it to the left and solve for it.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int e^x\sin x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$I = e^x\sin x - \int e^x\cos x\,dx$.</div>
+        <div class="ln">$\int e^x\cos x\,dx = e^x\cos x + I$.</div>
+        <div class="ln">$I = e^x\sin x - e^x\cos x - I$.</div>
+        <div class="ln">$I = \dfrac{e^x}{2}(\sin x - \cos x) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int x^2 e^{x}\,dx$.
+      <div class="walk">
+        <div class="ln">$x^2e^x - 2\int xe^x\,dx$.</div>
+        <div class="ln">$e^x(x^2 - 2x + 2) + C$.</div>
+      </div>
+    </div>
+    <p>In general $\int e^{ax}\sin bx\,dx = \dfrac{e^{ax}(a\sin bx - b\cos bx)}{a^2+b^2} + C$.</p>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The e to the x shortcut">
+    <h2>Step 4 · Spot f plus f prime</h2>
+    <div class="idea">$\int e^x\left[f(x) + f'(x)\right]dx = e^x f(x) + C$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int e^x\left(\dfrac1x - \dfrac1{x^2}\right)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">With $f = 1/x$ we have $f' = -1/x^2$.</div>
+        <div class="ln">$\dfrac{e^x}{x} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x e^x}{(x+1)^2}\,dx$.
+      <div class="walk">
+        <div class="hint">Write x as (x + 1) - 1.</div>
+        <div class="ln">$\dfrac{x}{(x+1)^2} = \dfrac{1}{x+1} - \dfrac{1}{(x+1)^2}$.</div>
+        <div class="ln">$\dfrac{e^x}{x+1} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int e^x(f + f')\,dx = e^xf + C$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Roots of quadratics">
+    <h2>Step 5 · Three results from parts</h2>
+    <div class="idea">Integrating a square root by parts brings the same root back.</div>
+    <table><tr><th>Integral</th><th>Value (add $C$)</th></tr><tr><td>$\int\sqrt{a^2-x^2}\,dx$</td><td>$\dfrac x2\sqrt{a^2-x^2} + \dfrac{a^2}{2}\sin^{-1}\dfrac xa$</td></tr><tr><td>$\int\sqrt{x^2+a^2}\,dx$</td><td>$\dfrac x2\sqrt{x^2+a^2} + \dfrac{a^2}{2}\log\left|x+\sqrt{x^2+a^2}\right|$</td></tr><tr><td>$\int\sqrt{x^2-a^2}\,dx$</td><td>$\dfrac x2\sqrt{x^2-a^2} - \dfrac{a^2}{2}\log\left|x+\sqrt{x^2-a^2}\right|$</td></tr></table>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \sqrt{x^2+2x+5}\,dx$.
+      <div class="walk">
+        <div class="ln">Complete the square: $\sqrt{(x+1)^2 + 4}$.</div>
+        <div class="ln">$\dfrac{x+1}{2}\sqrt{x^2+2x+5} + 2\log\left(x+1+\sqrt{x^2+2x+5}\right) + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Exercise 19.4">
+    <h2>Step 6 · Exercise 19.4: integration by parts</h2>
+    <p>State which factor is u before you start.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int x\cos 2x\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac{x\sin 2x}{2} + \dfrac{\cos 2x}{4} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int x^2\log x\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac{x^3}{3}\log x - \dfrac{x^3}{9} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int x\sec^2 x\,dx$.
+      <div class="walk">
+        <div class="ln">$x\tan x + \log|\cos x| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int \sin^{-1}x\,dx$.
+      <div class="walk">
+        <div class="ln">$x\sin^{-1}x + \sqrt{1-x^2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int (\log x)^2\,dx$.
+      <div class="walk">
+        <div class="ln">$x(\log x)^2 - 2x\log x + 2x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Evaluate $\displaystyle\int e^x\,\dfrac{1 + \sin x}{1 + \cos x}\,dx$. Take $|x| \lt \pi$.
+      <div class="walk">
+        <div class="hint">Use half angles, then look for f + f'.</div>
+        <div class="ln">$\dfrac{1+\sin x}{1+\cos x} = \tfrac12\sec^2\tfrac x2 + \tan\tfrac x2$.</div>
+        <div class="ln">$e^x\tan\dfrac x2 + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) Evaluate $\displaystyle\int \sin\sqrt x\,dx$.
+      <div class="walk">
+        <div class="hint">Substitute first.</div>
+        <div class="ln">$t = \sqrt x$: $2\int t\sin t\,dt$.</div>
+        <div class="ln">$-2\sqrt x\cos\sqrt x + 2\sin\sqrt x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Evaluate $\displaystyle\int \sec^3 x\,dx$.
+      <div class="walk">
+        <div class="hint">Write sec cubed as sec times sec squared.</div>
+        <div class="ln">$I = \sec x\tan x - \int\sec x\tan^2 x\,dx$.</div>
+        <div class="ln">$\tan^2 x = \sec^2 x - 1$, so $I = \sec x\tan x - I + \int\sec x\,dx$.</div>
+        <div class="ln">$I = \tfrac12\left[\sec x\tan x + \log|\sec x+\tan x|\right] + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $u = e^x$ a poor choice in $\int x e^x\,dx$?
+      <div class="walk">
+        <div class="ln">Then $x$ is integrated to $x^2/2$, and the new integral $\int e^x x^2/2\,dx$ is harder than the first.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 19D complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-19d'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

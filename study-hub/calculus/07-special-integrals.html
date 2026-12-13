@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19C · Special integrals: quadratics and trigonometric ratios · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-19c" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Special integrals: quadratics and trigonometric ratios</h1>
+  <p class="meta">Module 11 · Chapter 19, lesson 19C · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Three rational forms">
+    <h2>Step 1 · Squares in the denominator</h2>
+    <div class="idea">Three results handle every quadratic denominator.</div>
+    <table><tr><th>Integral</th><th>Value (add $C$)</th></tr><tr><td>$\int\dfrac{dx}{x^2+a^2}$</td><td>$\dfrac1a\tan^{-1}\dfrac xa$</td></tr><tr><td>$\int\dfrac{dx}{x^2-a^2}$</td><td>$\dfrac1{2a}\log\left|\dfrac{x-a}{x+a}\right|$</td></tr><tr><td>$\int\dfrac{dx}{a^2-x^2}$</td><td>$\dfrac1{2a}\log\left|\dfrac{a+x}{a-x}\right|$</td></tr></table>
+    <div class="example"><span class="tagline">Proof of the second</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{1}{x^2-a^2} = \dfrac1{2a}\left(\dfrac{1}{x-a} - \dfrac{1}{x+a}\right)$.</div>
+        <div class="ln">Integrate each term and combine the logarithms.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{9x^2+4}\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac19\int\dfrac{dx}{x^2 + (2/3)^2}$.</div>
+        <div class="ln">$\dfrac16\tan^{-1}\dfrac{3x}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int dx/(x^2+a^2) = (1/a)\tan^{-1}(x/a)$: do not lose the $1/a$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Three root forms">
+    <h2>Step 2 · Square roots in the denominator</h2>
+    <div class="idea">Three more results handle a square root of a quadratic.</div>
+    <table><tr><th>Integral</th><th>Value (add $C$)</th></tr><tr><td>$\int\dfrac{dx}{\sqrt{a^2-x^2}}$</td><td>$\sin^{-1}\dfrac xa$</td></tr><tr><td>$\int\dfrac{dx}{\sqrt{x^2+a^2}}$</td><td>$\log\left|x+\sqrt{x^2+a^2}\right|$</td></tr><tr><td>$\int\dfrac{dx}{\sqrt{x^2-a^2}}$</td><td>$\log\left|x+\sqrt{x^2-a^2}\right|$</td></tr></table>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{\sqrt{9 - 4x^2}}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac12\int\dfrac{dx}{\sqrt{(3/2)^2 - x^2}}$.</div>
+        <div class="ln">$\dfrac12\sin^{-1}\dfrac{2x}{3} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{\sqrt{x^2+16}}\,dx$.
+      <div class="walk">
+        <div class="ln">$\log\left|x + \sqrt{x^2+16}\right| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Completing the square">
+    <h2>Step 3 · Any quadratic</h2>
+    <div class="idea">Complete the square in $ax^2+bx+c$, then use one of the six forms.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{x^2+4x+13}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$x^2+4x+13 = (x+2)^2 + 9$.</div>
+        <div class="ln">$\dfrac13\tan^{-1}\dfrac{x+2}{3} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{\sqrt{5 - 4x - x^2}}\,dx$.
+      <div class="walk">
+        <div class="hint">Take the minus sign out before completing the square.</div>
+        <div class="ln">$5 - 4x - x^2 = 9 - (x+2)^2$.</div>
+        <div class="ln">$\sin^{-1}\dfrac{x+2}{3} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Quadratic alone: complete the square first.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Linear over quadratic">
+    <h2>Step 4 · Split the numerator</h2>
+    <div class="idea">Write the numerator as $A\cdot(\text{derivative of the quadratic}) + B$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{3x+1}{x^2+2x+5}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$3x+1 = \tfrac32(2x+2) - 2$.</div>
+        <div class="ln">First part: $\tfrac32\log(x^2+2x+5)$.</div>
+        <div class="ln">Second part: $-2\int\dfrac{dx}{(x+1)^2+4} = -\tan^{-1}\dfrac{x+1}{2}$.</div>
+        <div class="ln">Add the two, and $C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{x+3}{\sqrt{x^2+1}}\,dx$.
+      <div class="walk">
+        <div class="ln">Split: $\dfrac{x}{\sqrt{x^2+1}} + \dfrac{3}{\sqrt{x^2+1}}$.</div>
+        <div class="ln">$\sqrt{x^2+1} + 3\log\left(x+\sqrt{x^2+1}\right) + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Linear over quadratic: one part becomes a logarithm or a root, the other a standard form.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Trigonometric denominators">
+    <h2>Step 5 · Divide by cos squared, or use half angles</h2>
+    <div class="idea">For $a\sin^2 x + b\cos^2 x + c$ divide by $\cos^2 x$ and put $t = \tan x$. For $a + b\cos x + c\sin x$ put $t = \tan\dfrac x2$.</div>
+    <p>With $t = \tan\frac x2$: $\sin x = \dfrac{2t}{1+t^2}$, $\cos x = \dfrac{1-t^2}{1+t^2}$, $dx = \dfrac{2\,dt}{1+t^2}$.</p>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{1}{4\cos^2 x + 9\sin^2 x}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">Divide by $\cos^2 x$: $\dfrac{\sec^2 x}{4 + 9\tan^2 x}$.</div>
+        <div class="ln">$t = \tan x$.</div>
+        <div class="ln">$\dfrac16\tan^{-1}\dfrac{3\tan x}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{5 + 4\cos x}\,dx$. Take $|x| \lt \pi$.
+      <div class="walk">
+        <div class="hint">Use the half-angle substitution.</div>
+        <div class="ln">The denominator becomes $\dfrac{9 + t^2}{1+t^2}$.</div>
+        <div class="ln">The integral is $\int\dfrac{2\,dt}{9+t^2}$.</div>
+        <div class="ln">$\dfrac23\tan^{-1}\left(\dfrac13\tan\dfrac x2\right) + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Half-angle substitution: $t = \tan(x/2)$, $dx = 2\,dt/(1+t^2)$.</div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Ratios of sines and cosines">
+    <h2>Step 6 · The same splitting idea</h2>
+    <div class="idea">Write the numerator as $A\cdot(\text{denominator}) + B\cdot(\text{derivative of the denominator})$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \dfrac{\cos x}{\sin x + \cos x}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\cos x = A(\sin x + \cos x) + B(\cos x - \sin x)$.</div>
+        <div class="ln">$A - B = 0$ and $A + B = 1$, so $A = B = \tfrac12$.</div>
+        <div class="ln">$\dfrac x2 + \dfrac12\log|\sin x + \cos x| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{2\sin x + 3\cos x}{3\sin x + 4\cos x}\,dx$.
+      <div class="walk">
+        <div class="hint">Compare the coefficients of sine and cosine.</div>
+        <div class="ln">$3A - 4B = 2$ and $4A + 3B = 3$.</div>
+        <div class="ln">$A = \tfrac{18}{25}$, $B = \tfrac{1}{25}$.</div>
+        <div class="ln">$\dfrac{18x}{25} + \dfrac1{25}\log|3\sin x + 4\cos x| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Exercise 19.3">
+    <h2>Step 7 · Exercise 19.3: special integrals</h2>
+    <p>Name the standard form before you start.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int \dfrac{1}{25 - x^2}\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac1{10}\log\left|\dfrac{5+x}{5-x}\right| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int \dfrac{1}{\sqrt{4x^2 - 9}}\,dx$. Take $x \gt \tfrac32$.
+      <div class="walk">
+        <div class="ln">$\tfrac12\log\left(2x + \sqrt{4x^2-9}\right) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int \dfrac{x^2}{x^6 + 1}\,dx$.
+      <div class="walk">
+        <div class="hint">What is the derivative of x cubed?</div>
+        <div class="ln">$t = x^3$.</div>
+        <div class="ln">$\tfrac13\tan^{-1}(x^3) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int \dfrac{e^x}{\sqrt{4 - e^{2x}}}\,dx$. Take $x \lt \log 2$.
+      <div class="walk">
+        <div class="ln">$t = e^x$.</div>
+        <div class="ln">$\sin^{-1}\dfrac{e^x}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int \dfrac{1}{2x^2 + x - 1}\,dx$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="ln">$2x^2 + x - 1 = 2\left[\left(x+\tfrac14\right)^2 - \tfrac9{16}\right]$.</div>
+        <div class="ln">$\dfrac13\log\left|\dfrac{2x-1}{x+1}\right| + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Evaluate $\displaystyle\int \dfrac{1}{1 + 3\sin^2 x}\,dx$.
+      <div class="walk">
+        <div class="ln">Divide by $\cos^2 x$: denominator $1 + 4\tan^2 x$.</div>
+        <div class="ln">$\tfrac12\tan^{-1}(2\tan x) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Evaluate $\displaystyle\int \dfrac{1}{\sin x + \sqrt3\cos x}\,dx$.
+      <div class="walk">
+        <div class="hint">Combine into a single sine.</div>
+        <div class="ln">The denominator is $2\sin\left(x + \tfrac\pi3\right)$.</div>
+        <div class="ln">$\tfrac12\log\left|\tan\left(\dfrac x2 + \dfrac\pi6\right)\right| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 8 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) How do $\int\dfrac{dx}{x^2+a^2}$ and $\int\dfrac{dx}{x^2-a^2}$ differ, and why?
+      <div class="walk">
+        <div class="ln">One gives an inverse tangent and the other a logarithm, because $x^2 - a^2$ factorises into real linear factors and $x^2+a^2$ does not.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 19C complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-19c'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

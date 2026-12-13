@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22B · Variable separable equations · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-22b" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Variable separable equations</h1>
+  <p class="meta">Module 11 · Chapter 22, lesson 22B · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="The simplest cases">
+    <h2>Step 1 · Right-hand side in one variable</h2>
+    <div class="idea">If $y' = f(x)$, integrate directly. If $y' = g(y)$, write $\dfrac{dy}{g(y)} = dx$ and integrate.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{x}{1+x^2}$.</span>
+      <div class="walk">
+        <div class="ln">$y = \tfrac12\log(1+x^2) + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} = 1 + y^2$.
+      <div class="walk">
+        <div class="ln">$\dfrac{dy}{1+y^2} = dx$.</div>
+        <div class="ln">$\tan^{-1}y = x + C$, so $y = \tan(x + C)$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Separating the variables">
+    <h2>Step 2 · All y on one side</h2>
+    <div class="idea">If $y' = f(x)\,g(y)$, then $\displaystyle\int\dfrac{dy}{g(y)} = \int f(x)\,dx + C$. One constant is enough.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = xy$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dy}{y} = x\,dx$.</div>
+        <div class="ln">$\log|y| = \dfrac{x^2}{2} + c$.</div>
+        <div class="ln">$y = Ae^{x^2/2}$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle (1+x^2)\,dy = (1+y^2)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dy}{1+y^2} = \dfrac{dx}{1+x^2}$.</div>
+        <div class="ln">$\tan^{-1}y - \tan^{-1}x = C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} = e^{x-y}$.
+      <div class="walk">
+        <div class="hint">Write the exponential as a product.</div>
+        <div class="ln">$e^y\,dy = e^x\,dx$.</div>
+        <div class="ln">$e^y = e^x + C$.</div>
+      </div>
+    </div>
+    <p>When you divide by g(y), check separately whether g(y) = 0 gives a solution that has been lost.</p>
+    <div class="remember">Separate, integrate both sides, add one constant.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Using a condition">
+    <h2>Step 3 · Finding the constant</h2>
+    <div class="idea">Put the given point into the general solution and solve for the constant.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = -\dfrac{x}{y}$. Given that $y = 3$ when $x = 0$.</span>
+      <div class="walk">
+        <div class="ln">$y\,dy = -x\,dx$.</div>
+        <div class="ln">$x^2 + y^2 = C$.</div>
+        <div class="ln">$C = 9$, so $y = \sqrt{9 - x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} = y\tan x$. Given that $y(0) = 2$, with $|x| \lt \tfrac\pi2$.
+      <div class="walk">
+        <div class="ln">$\log|y| = \log|\sec x| + c$.</div>
+        <div class="ln">$y = A\sec x$, and $A = 2$.</div>
+        <div class="ln">$y = 2\sec x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Reducible to separable">
+    <h2>Step 4 · Substitute the linear combination</h2>
+    <div class="idea">For $y' = f(ax+by+c)$ put $v = ax+by+c$. Then $v' = a + b\,f(v)$, which separates.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = (x+y)^2$.</span>
+      <div class="walk">
+        <div class="ln">$v = x + y$, so $v' = 1 + v^2$.</div>
+        <div class="ln">$\tan^{-1}v = x + C$.</div>
+        <div class="ln">$y = \tan(x+C) - x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \cos(x+y)$.
+      <div class="walk">
+        <div class="hint">Use a half-angle identity for 1 + cos v.</div>
+        <div class="ln">$v' = 1 + \cos v = 2\cos^2\tfrac v2$.</div>
+        <div class="ln">$\tfrac12\sec^2\tfrac v2\,dv = dx$.</div>
+        <div class="ln">$\tan\dfrac{x+y}{2} = x + C$.</div>
+      </div>
+    </div>
+    <div class="remember">A function of ax + by + c: substitute v for the whole expression.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Exercise 22.2">
+    <h2>Step 5 · Exercise 22.2: separable equations</h2>
+    <p>Separate the variables before you integrate.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = 3x^2 + 2x$.
+      <div class="walk">
+        <div class="ln">$y = x^3 + x^2 + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{y}{x}$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$y = Cx$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = -y^2$. Given that $y(0) = 1$.
+      <div class="walk">
+        <div class="ln">$\dfrac1y = x + 1$.</div>
+        <div class="ln">$y = \dfrac{1}{1+x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = 1 + x + y + xy$.
+      <div class="walk">
+        <div class="hint">Factorise the right-hand side.</div>
+        <div class="ln">Factorise: $(1+x)(1+y)$.</div>
+        <div class="ln">$\log|1+y| = x + \dfrac{x^2}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Solve the differential equation $\displaystyle \sec^2x\,\tan y\,dx + \sec^2y\,\tan x\,dy = 0$.
+      <div class="walk">
+        <div class="ln">Divide by $\tan x\tan y$.</div>
+        <div class="ln">$\tan x\,\tan y = C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 6</span>
+      (6) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = 2xy$. Given that $y(0) = 1$.
+      <div class="walk">
+        <div class="ln">$y = e^{x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = (4x+y+1)^2$.
+      <div class="walk">
+        <div class="ln">$v = 4x+y+1$, so $v' = 4 + v^2$.</div>
+        <div class="ln">$\tfrac12\tan^{-1}\tfrac v2 = x + c$.</div>
+        <div class="ln">$4x + y + 1 = 2\tan(2x + C)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Solve the differential equation $\displaystyle (x+y)^2\,\dfrac{dy}{dx} = a^2$. Here $a$ is a positive constant.
+      <div class="walk">
+        <div class="hint">Put v = x + y.</div>
+        <div class="ln">$v = x+y$, so $v' = \dfrac{v^2+a^2}{v^2}$.</div>
+        <div class="ln">$v - a\tan^{-1}\dfrac va = x + C$.</div>
+        <div class="ln">$y - a\tan^{-1}\dfrac{x+y}{a} = C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 6 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is one constant of integration enough, although both sides are integrated?
+      <div class="walk">
+        <div class="ln">The two constants can be moved to one side and combined into a single constant.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 22B complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-22b'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

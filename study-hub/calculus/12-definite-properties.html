@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20C · Properties of definite integrals · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-20c" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Properties of definite integrals</h1>
+  <p class="meta">Module 11 · Chapter 20, lesson 20C · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Basic properties">
+    <h2>Step 1 · Limits can be swapped and split</h2>
+    <div class="idea">$\int_a^b f = -\int_b^a f$, $\int_a^b f = \int_a^c f + \int_c^b f$, and the name of the variable does not matter.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{3} |x - 1|\,dx$.</span>
+      <div class="walk">
+        <div class="ln">The sign changes at $x = 1$.</div>
+        <div class="ln">$\int_0^1(1-x)\,dx + \int_1^3(x-1)\,dx$.</div>
+        <div class="ln">$\tfrac12 + 2 = \tfrac52$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{3} [x]\,dx$. Here $[x]$ is the greatest integer function.
+      <div class="walk">
+        <div class="hint">Split at every integer.</div>
+        <div class="ln">$0 + 1 + 2 = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">Modulus or greatest integer: split where the formula changes.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="The reflection property">
+    <h2>Step 2 · Replacing x by a + b − x</h2>
+    <div class="idea">$\displaystyle\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">Put $x = a + b - t$, so $dx = -dt$.</div>
+        <div class="ln">The limits $a, b$ become $b, a$.</div>
+        <div class="ln">Swapping them removes the minus sign.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{\sqrt{\sin x}}{\sqrt{\sin x}+\sqrt{\cos x}}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">Call it $I$. Replace $x$ by $\tfrac\pi2 - x$.</div>
+        <div class="ln">$I = \int\dfrac{\sqrt{\cos x}}{\sqrt{\cos x}+\sqrt{\sin x}}\,dx$.</div>
+        <div class="ln">Add: $2I = \int_0^{\pi/2}1\,dx$.</div>
+        <div class="ln">$I = \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{2}^{8} \dfrac{\sqrt[3]{x+1}}{\sqrt[3]{x+1} + \sqrt[3]{11 - x}}\,dx$.
+      <div class="walk">
+        <div class="hint">What is a + b?</div>
+        <div class="ln">Here $a+b = 10$, and replacing $x$ by $10 - x$ swaps the two roots.</div>
+        <div class="ln">$2I = 6$, so $I = 3$.</div>
+      </div>
+    </div>
+    <div class="remember">$\int_a^b f(x) = \int_a^b f(a+b-x)$: add the two forms and the integrand often becomes simple.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Removing a factor of x">
+    <h2>Step 3 · When f(a − x) equals f(x)</h2>
+    <div class="idea">If $f(a-x) = f(x)$, then $\displaystyle\int_0^a x f(x)\,dx = \dfrac a2\int_0^a f(x)\,dx$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{0}^{\pi} \dfrac{x\sin x}{1+\cos^2 x}\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$f(x) = \dfrac{\sin x}{1+\cos^2 x}$ satisfies $f(\pi - x) = f(x)$.</div>
+        <div class="ln">$I = \dfrac\pi2\int_0^\pi f$.</div>
+        <div class="ln">With $t = \cos x$: $\int_{-1}^1\dfrac{dt}{1+t^2} = \dfrac\pi2$.</div>
+        <div class="ln">$I = \dfrac{\pi^2}{4}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{\pi} x\sin^2 x\,dx$.
+      <div class="walk">
+        <div class="ln">$\dfrac\pi2\int_0^\pi\sin^2 x\,dx = \dfrac{\pi^2}{4}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Even, odd and doubled intervals">
+    <h2>Step 4 · Symmetry</h2>
+    <div class="idea">$\int_{-a}^{a} f$ is $2\int_0^a f$ for even $f$ and $0$ for odd $f$.</div>
+    <p>Also $\int_0^{2a} f = \int_0^a [f(x) + f(2a-x)]\,dx$. A function of period $T$ gives $\int_0^{nT} f = n\int_0^T f$.</p>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int_{-\pi/2}^{\pi/2} \left(x^3 + x\cos x + \sin^2 x\right)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">The first two terms are odd and give $0$.</div>
+        <div class="ln">$2\int_0^{\pi/2}\sin^2 x\,dx = \dfrac\pi2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{100\pi} |\sin x|\,dx$.
+      <div class="walk">
+        <div class="hint">What is the period of the modulus of sine?</div>
+        <div class="ln">The period is $\pi$, and one period gives $2$.</div>
+        <div class="ln">Value: $200$.</div>
+      </div>
+    </div>
+    <div class="remember">Check for odd or even symmetry before integrating over a symmetric interval.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="The logarithm of sine">
+    <h2>Step 5 · A classic</h2>
+    <div class="idea">$\displaystyle\int_0^{\pi/2}\log\sin x\,dx = -\dfrac\pi2\log 2$.</div>
+    <div class="example"><span class="tagline">Derivation</span>
+      <div class="walk">
+        <div class="ln">Call it $I$. By reflection it also equals $\int\log\cos x$.</div>
+        <div class="ln">$2I = \int_0^{\pi/2}\log\dfrac{\sin 2x}{2}\,dx$.</div>
+        <div class="ln">The integral of $\log\sin 2x$ over this range is again $I$.</div>
+        <div class="ln">$2I = I - \dfrac\pi2\log2$, so $I = -\dfrac\pi2\log2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_{0}^{\pi/4} \log(1+\tan x)\,dx$.
+      <div class="walk">
+        <div class="hint">Use the reflection property.</div>
+        <div class="ln">Replace $x$ by $\tfrac\pi4 - x$.</div>
+        <div class="ln">$1 + \tan(\tfrac\pi4 - x) = \dfrac{2}{1+\tan x}$.</div>
+        <div class="ln">$I = \dfrac\pi4\log2 - I$, so $I = \dfrac\pi8\log2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Exercise 20.3">
+    <h2>Step 6 · Exercise 20.3: properties</h2>
+    <p>Look for symmetry first. Most of these need no primitive.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int_{-1}^{1} \left(x^5 + x^2\right)\,dx$.
+      <div class="walk">
+        <div class="ln">The odd term vanishes: $\tfrac23$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int_{0}^{2} |1 - x|\,dx$.
+      <div class="walk">
+        <div class="ln">Two triangles: $1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{\sin x - \cos x}{1 + \sin x\cos x}\,dx$.
+      <div class="walk">
+        <div class="ln">Reflection changes the sign, so $I = -I$.</div>
+        <div class="ln">$I = 0$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int_{0}^{\pi/2} \dfrac{1}{1+\tan^3 x}\,dx$.
+      <div class="walk">
+        <div class="ln">Reflect and add: $2I = \dfrac\pi2$.</div>
+        <div class="ln">$I = \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 5</span>
+      (5) Evaluate $\displaystyle\int_{-2}^{2} \dfrac{x^2}{1+e^x}\,dx$.
+      <div class="walk">
+        <div class="hint">Add the integrals with x and minus x.</div>
+        <div class="ln">Replace $x$ by $-x$ and add: $2I = \int_{-2}^2 x^2\,dx$.</div>
+        <div class="ln">$I = \tfrac83$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Evaluate $\displaystyle\int_{0}^{1.5} [x^2]\,dx$. Here $[\,\cdot\,]$ is the greatest integer function.
+      <div class="walk">
+        <div class="ln">Split at $1$ and $\sqrt2$.</div>
+        <div class="ln">$0 + (\sqrt2 - 1) + 2(1.5 - \sqrt2) = 2 - \sqrt2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Evaluate $\displaystyle\int_{0}^{\pi} \dfrac{x}{1+\sin x}\,dx$.
+      <div class="walk">
+        <div class="ln">$I = \dfrac\pi2\int_0^\pi\dfrac{dx}{1+\sin x}$.</div>
+        <div class="ln">$\int_0^\pi\dfrac{dx}{1+\sin x} = [\tan x - \sec x]_0^\pi = 2$.</div>
+        <div class="ln">$I = \pi$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 8</span>
+      (8) Evaluate $\displaystyle\int_{0}^{\infty} \dfrac{\log x}{1+x^2}\,dx$.
+      <div class="walk">
+        <div class="hint">Try x = 1/t.</div>
+        <div class="ln">Put $x = 1/t$.</div>
+        <div class="ln">The integral becomes its own negative, so it is $0$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does the reflection property not change the value?
+      <div class="walk">
+        <div class="ln">The map $x \to a+b-x$ only traverses the same interval backwards, and the area under the mirrored graph is the same.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 20C complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-20c'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

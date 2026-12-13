@@ -631,6 +631,12 @@ window.LIBRARY = {
       10: [{ book: "boylestad", where: "§13.2 Comparator operation", pages: [722, 728] }],
       11: [{ book: "boylestad", where: "§10.6–10.9 Op-amp specifications", pages: [628, 642] }],
     },
+    "cal-11b": {
+      4: [{ book: "boas", where: "§4.5 Chain rule: differentiating a function of a function", pages: [199, 201] }],
+    },
+    "cal-11d": {
+      1: [{ book: "boas", where: "§4.6 Implicit differentiation", pages: [202, 203] }],
+    },
     "amo-01": {
       12: [{ book: "banwell", where: "§8.2.3 X-ray fluorescence: recognising elements by their lines", pages: [272, 272] }],
       13: [{ book: "banwell", where: "§8.2.2–8.2.3 Auger emission against X-ray fluorescence", pages: [269, 272] }],

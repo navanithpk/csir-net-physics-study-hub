@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22E · Applications of first-order equations · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-22e" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Applications of first-order equations</h1>
+  <p class="meta">Module 11 · Chapter 22, lesson 22E · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Growth and decay">
+    <h2>Step 1 · Rate proportional to amount</h2>
+    <div class="idea">$\dfrac{dN}{dt} = kN$ gives $N = N_0e^{kt}$. A negative $k$ means decay, with half-life $T_{1/2} = \dfrac{\log 2}{|k|}$.</div>
+    <div class="example"><span class="tagline">Worked example: A bacterial population grows at a rate proportional to its size and doubles in $3$ hours. By what factor does it grow in $9$ hours?</span>
+      <div class="walk">
+        <div class="ln">$9$ hours contain three doubling times.</div>
+        <div class="ln">Factor: $2^3 = 8$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A radioactive sample falls to one quarter of its initial activity in $20$ minutes. Find its half-life.
+      <div class="walk">
+        <div class="ln">One quarter is two halvings.</div>
+        <div class="ln">$T_{1/2} = 10$ minutes.</div>
+      </div>
+    </div>
+    <div class="remember">$dN/dt = -\lambda N$: $N = N_0 e^{-\lambda t}$ and half-life $= \log 2/\lambda$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Newton's law of cooling">
+    <h2>Step 2 · The excess temperature decays</h2>
+    <div class="idea">$\dfrac{d\theta}{dt} = -k(\theta - \theta_s)$, so the excess $\theta - \theta_s$ decays exponentially.</div>
+    <div class="example"><span class="tagline">Worked example: A body cools from $80^\circ$C to $60^\circ$C in $10$ minutes in surroundings at $20^\circ$C. Find its temperature after $20$ minutes.</span>
+      <div class="walk">
+        <div class="ln">The excess falls from $60$ to $40$, a factor $\tfrac23$ in $10$ minutes.</div>
+        <div class="ln">After $20$ minutes the excess is $60\times\tfrac49 = \tfrac{80}{3}$.</div>
+        <div class="ln">Temperature: $20 + \tfrac{80}{3} \approx 46.7^\circ$C.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A body cools from $100^\circ$C to $60^\circ$C in $5$ minutes in surroundings at $20^\circ$C. Find its temperature after $15$ minutes.
+      <div class="walk">
+        <div class="ln">The excess halves every $5$ minutes.</div>
+        <div class="ln">$80\times\tfrac18 = 10$.</div>
+        <div class="ln">Temperature: $30^\circ$C.</div>
+      </div>
+    </div>
+    <div class="remember">Cooling: work with the excess over the surroundings, not with the temperature itself.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Curves from slope conditions">
+    <h2>Step 3 · Geometry</h2>
+    <div class="idea">Translate the sentence about the tangent or normal into an equation for the slope.</div>
+    <div class="example"><span class="tagline">Worked example: The slope of a curve at $(x,y)$ is $2y/x$, and the curve passes through $(1,3)$. Find the curve, taking $x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dy}{y} = \dfrac{2\,dx}{x}$.</div>
+        <div class="ln">$y = Cx^2$.</div>
+        <div class="ln">$C = 3$, so $y = 3x^2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      The normal at every point of a curve passes through the origin, and the curve passes through $(3,4)$. Find the curve.
+      <div class="walk">
+        <div class="hint">The tangent is perpendicular to the normal.</div>
+        <div class="ln">The slope of the normal is $y/x$, so $y' = -x/y$.</div>
+        <div class="ln">$x^2 + y^2 = 25$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Where physics uses this">
+    <h2>Step 4 · The CSIR link</h2>
+    <div class="idea">A first-order linear equation with constant coefficients always relaxes exponentially to a steady value.</div>
+    <table><tr><th>System</th><th>Equation</th><th>Solution from zero</th></tr><tr><td>RC circuit charging</td><td>$R\dot q + q/C = V$</td><td>$q = CV\left(1 - e^{-t/RC}\right)$</td></tr><tr><td>LR circuit</td><td>$L\dot i + Ri = V$</td><td>$i = \dfrac VR\left(1 - e^{-Rt/L}\right)$</td></tr><tr><td>Fall with linear drag</td><td>$m\dot v = mg - bv$</td><td>$v = \dfrac{mg}{b}\left(1 - e^{-bt/m}\right)$</td></tr></table>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      A body of mass $2$ kg falls from rest in a medium whose resistance is $bv$, with $b = 4$ kg/s. Find the terminal speed and the time taken to reach half of it. (Take $g = 10$ m/s².)
+      <div class="walk">
+        <div class="ln">$v_t = mg/b = 5$ m/s.</div>
+        <div class="ln">$\tfrac12 = 1 - e^{-2t}$.</div>
+        <div class="ln">$t = \tfrac12\log 2 \approx 0.35$ s.</div>
+      </div>
+    </div>
+    <div class="remember">$\tau\dot y + y = y_\infty$ gives $y = y_\infty + (y_0 - y_\infty)e^{-t/\tau}$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Exercise 22.5">
+    <h2>Step 5 · Exercise 22.5: applications</h2>
+    <p>Write the differential equation and the condition before solving.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) The population of a town grows at a rate proportional to its size. It increases from $20000$ to $25000$ in $5$ years. Find the population after $10$ years from the start.
+      <div class="walk">
+        <div class="ln">The factor per $5$ years is $\tfrac54$.</div>
+        <div class="ln">$20000\times\tfrac{25}{16} = 31250$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) A radioactive substance loses $10\%$ of its mass in $100$ years. What fraction remains after $200$ years?
+      <div class="walk">
+        <div class="ln">$0.9^2 = 0.81$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) A sum of money grows continuously at $10\%$ per year. In how many years does it double? (Take $\log 2 = 0.693$.)
+      <div class="walk">
+        <div class="ln">$e^{0.1t} = 2$.</div>
+        <div class="ln">$t = 6.93$ years.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) A body cools from $100^\circ$C to $80^\circ$C in $10$ minutes in surroundings at $20^\circ$C. Find its temperature after $20$ minutes.
+      <div class="walk">
+        <div class="ln">The excess factor per $10$ minutes is $\tfrac34$.</div>
+        <div class="ln">$20 + 80\times\tfrac9{16} = 65^\circ$C.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Find the curve through the origin whose slope at every point $(x,y)$ is $x+y$.
+      <div class="walk">
+        <div class="ln">$y' - y = x$, with $\mu = e^{-x}$.</div>
+        <div class="ln">$y = e^x - x - 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) A circuit has $L = 2$ H, $R = 10\,\Omega$ and a battery of $20$ V, and the current is zero at $t = 0$. Find the time at which the current is $1$ A. (Take $\log 2 = 0.693$.)
+      <div class="walk">
+        <div class="ln">$i = 2(1 - e^{-5t})$.</div>
+        <div class="ln">$e^{-5t} = \tfrac12$.</div>
+        <div class="ln">$t = 0.139$ s.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) A particle moves so that $\dfrac{dv}{dt} = -kv^2$. Its speed falls from $10$ m/s to $5$ m/s in $1$ s. Find its speed at $t = 3$ s.
+      <div class="walk">
+        <div class="hint">Separate v and t.</div>
+        <div class="ln">$\dfrac1v = \dfrac1{10} + kt$.</div>
+        <div class="ln">$k = 0.1$.</div>
+        <div class="ln">$v(3) = 2.5$ m/s.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Multiple choice">
+    <h2>Step 6 · Multiple choice questions</h2>
+    <p>Write your working before you open the answer.</p>
+    <div class="try"><span class="tagline">🟡 Question 1</span>
+      (1) The order and degree of $(y'')^3 + (y')^2 + \sin x = 0$ are<br>(A) $2, 3$ &nbsp; (B) $3, 2$ &nbsp; (C) $2, 2$ &nbsp; (D) $1, 3$.
+      <div class="walk">
+        <div class="ln"><b>(A)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) The integrating factor of $xy' - y = 2x^2$, with $x \gt 0$, is<br>(A) $x$ &nbsp; (B) $\dfrac1x$ &nbsp; (C) $e^{-x}$ &nbsp; (D) $\log x$.
+      <div class="walk">
+        <div class="ln">$P = -1/x$: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) The general solution of a third-order equation contains how many arbitrary constants?<br>(A) $1$ &nbsp; (B) $2$ &nbsp; (C) $3$ &nbsp; (D) none.
+      <div class="walk">
+        <div class="ln"><b>(C)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) The solution of $y' = y/x$ through $(1,2)$, with $x \gt 0$, is<br>(A) $y = x + 1$ &nbsp; (B) $y = 2x$ &nbsp; (C) $y = 2x^2$ &nbsp; (D) $y = 2/x$.
+      <div class="walk">
+        <div class="ln">$y = Cx$ with $C = 2$: <b>(B)</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Chapter summary">
+    <h2>Step 7 · Choosing a method</h2>
+    <table><tr><th>Form</th><th>Method</th></tr><tr><td>$y' = f(x)g(y)$</td><td>Separate</td></tr><tr><td>$y' = f(ax+by+c)$</td><td>v = ax + by + c</td></tr><tr><td>$y' = F(y/x)$</td><td>y = vx</td></tr><tr><td>$y' + Py = Q$</td><td>Integrating factor</td></tr><tr><td>Linear in $x$ only</td><td>Solve dx/dy</td></tr></table>
+    <div class="idea">Test in this order: separable, homogeneous, linear in y, linear in x.</div>
+    <p>Second-order equations, which CSIR asks often, are not part of this chapter.</p>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 8 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why do charging capacitors, falling bodies with drag and cooling cups all follow the same curve?
+      <div class="walk">
+        <div class="ln">Each obeys a first-order linear equation in which the rate of change is proportional to the distance from the steady value.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 22E complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-22e'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

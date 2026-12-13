@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22D · Linear first-order equations · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-22d" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Linear first-order equations</h1>
+  <p class="meta">Module 11 · Chapter 22, lesson 22D · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="The integrating factor">
+    <h2>Step 1 · Turn the left side into one derivative</h2>
+    <div class="idea">For $\dfrac{dy}{dx} + P(x)\,y = Q(x)$ multiply by $\mu = e^{\int P\,dx}$. Then $(\mu y)' = \mu Q$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">$\mu' = P\mu$.</div>
+        <div class="ln">$(\mu y)' = \mu y' + \mu' y = \mu(y' + Py)$.</div>
+        <div class="ln">This equals $\mu Q$, so $\mu y = \int\mu Q\,dx + C$.</div>
+      </div>
+    </div>
+    <p>The coefficient of the derivative must be 1 before you read off P.</p>
+    <div class="remember">Linear equation: integrating factor e to the integral of P; then y times IF equals the integral of Q times IF, plus C.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Worked examples">
+    <h2>Step 2 · Standard form first</h2>
+    <div class="idea">Write the standard form, find the factor, integrate, divide.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} + 2y = e^{-x}$.</span>
+      <div class="walk">
+        <div class="ln">$\mu = e^{2x}$.</div>
+        <div class="ln">$y e^{2x} = \int e^{x}\,dx = e^x + C$.</div>
+        <div class="ln">$y = e^{-x} + Ce^{-2x}$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle x\,\dfrac{dy}{dx} + 2y = x^2$. Take $x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">Standard form: $y' + \dfrac2x y = x$.</div>
+        <div class="ln">$\mu = e^{2\log x} = x^2$.</div>
+        <div class="ln">$x^2 y = \dfrac{x^4}{4} + C$.</div>
+        <div class="ln">$y = \dfrac{x^2}{4} + \dfrac{C}{x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} + y\tan x = \sec x$.
+      <div class="walk">
+        <div class="ln">$\mu = \sec x$.</div>
+        <div class="ln">$y\sec x = \tan x + C$.</div>
+        <div class="ln">$y = \sin x + C\cos x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} + y\cot x = 2\cos x$. Given that $y(\pi/2) = 0$.
+      <div class="walk">
+        <div class="ln">$\mu = \sin x$.</div>
+        <div class="ln">$y\sin x = -\tfrac12\cos 2x + C$.</div>
+        <div class="ln">$C = -\tfrac12$, so $y = -\cos x\cot x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Linear in x">
+    <h2>Step 3 · Swap the roles</h2>
+    <div class="idea">If the equation is not linear in $y$, try $\dfrac{dx}{dy} + P(y)\,x = Q(y)$.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle y\,dx - (x + 2y^2)\,dy = 0$. Take $y \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dx}{dy} - \dfrac xy = 2y$.</div>
+        <div class="ln">$\mu = \dfrac1y$.</div>
+        <div class="ln">$\dfrac xy = 2y + C$.</div>
+        <div class="ln">$x = 2y^2 + Cy$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle (1+y^2)\,dx = (\tan^{-1}y - x)\,dy$.
+      <div class="walk">
+        <div class="hint">Divide by dy and by 1 + y squared.</div>
+        <div class="ln">$\dfrac{dx}{dy} + \dfrac{x}{1+y^2} = \dfrac{\tan^{-1}y}{1+y^2}$.</div>
+        <div class="ln">$\mu = e^{t}$ with $t = \tan^{-1}y$.</div>
+        <div class="ln">$x e^t = e^t(t-1) + C$.</div>
+        <div class="ln">$x = \tan^{-1}y - 1 + Ce^{-\tan^{-1}y}$.</div>
+      </div>
+    </div>
+    <div class="remember">If y appears in a complicated way but x only to the first power, solve for x.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Exercise 22.4">
+    <h2>Step 4 · Exercise 22.4: linear equations</h2>
+    <p>Write the integrating factor before you integrate.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Solve the differential equation $\displaystyle \dfrac{dy}{dx} + y = 1$.
+      <div class="walk">
+        <div class="ln">$y = 1 + Ce^{-x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Solve the differential equation $\displaystyle \dfrac{dy}{dx} - \dfrac yx = x^2$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$\mu = 1/x$.</div>
+        <div class="ln">$y = \dfrac{x^3}{2} + Cx$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Solve the differential equation $\displaystyle \dfrac{dy}{dx} + 2xy = x$.
+      <div class="walk">
+        <div class="ln">$\mu = e^{x^2}$.</div>
+        <div class="ln">$y = \tfrac12 + Ce^{-x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Solve the differential equation $\displaystyle (1+x^2)\,\dfrac{dy}{dx} + 2xy = 4x^2$.
+      <div class="walk">
+        <div class="ln">The left side is $\left[(1+x^2)y\right]'$.</div>
+        <div class="ln">$(1+x^2)y = \dfrac{4x^3}{3} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Solve the differential equation $\displaystyle \dfrac{dy}{dx} + y = e^{-x}$. Given that $y(0) = 2$.
+      <div class="walk">
+        <div class="ln">$\mu = e^x$.</div>
+        <div class="ln">$y = (x+2)e^{-x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Solve the differential equation $\displaystyle x\log x\,\dfrac{dy}{dx} + y = 2\log x$. Take $x \gt 1$.
+      <div class="walk">
+        <div class="hint">Divide by x log x first.</div>
+        <div class="ln">$\mu = \log x$.</div>
+        <div class="ln">$y\log x = (\log x)^2 + C$.</div>
+        <div class="ln">$y = \log x + \dfrac{C}{\log x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 7</span>
+      (7) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{y}{2y\log y + y - x}$. Take $y \gt 0$.
+      <div class="walk">
+        <div class="hint">Turn the equation upside down.</div>
+        <div class="ln">$\dfrac{dx}{dy} + \dfrac xy = 2\log y + 1$.</div>
+        <div class="ln">$\mu = y$.</div>
+        <div class="ln">$x = y\log y + \dfrac Cy$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is no constant needed inside the integrating factor?
+      <div class="walk">
+        <div class="ln">A constant there multiplies $\mu$ by a number, which cancels from both sides of $(\mu y)' = \mu Q$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 22D complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-22d'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

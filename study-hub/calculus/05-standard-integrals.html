@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19A · Indefinite integrals: the standard forms · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-19a" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Indefinite integrals: the standard forms</h1>
+  <p class="meta">Module 11 · Chapter 19, lesson 19A · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Why this matters">
+    <h2>Step 1 · Undoing differentiation</h2>
+    <p>A car's speed is known at every instant. How far has it travelled? We need to run differentiation backwards.</p>
+    <div class="idea">If $F'(x) = f(x)$, then $F$ is a <b>primitive</b> (antiderivative) of $f$, and we write $\int f(x)\,dx = F(x) + C$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="What's still there? (diagnostic)">
+    <h2>Step 2 · What do you still remember?</h2>
+    <div class="try"><span class="tagline">✍️ Four short questions</span>
+      Without notes, evaluate: (1) $\int x^4\,dx$; (2) $\int \cos x\,dx$; (3) $\int e^{2x}\,dx$; (4) $\int \dfrac{dx}{x}$.
+      <div class="walk">
+        <div class="ln">(1) $\dfrac{x^5}{5} + C$.</div>
+        <div class="ln">(2) $\sin x + C$.</div>
+        <div class="ln">(3) $\dfrac{e^{2x}}{2} + C$.</div>
+        <div class="ln">(4) $\log|x| + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The constant of integration">
+    <h2>Step 3 · Why there is a plus C</h2>
+    <div class="idea">Two primitives of the same function on an interval differ only by a constant.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">Let $F' = G' = f$ on an interval, and put $H = F - G$.</div>
+        <div class="ln">Then $H' = 0$ everywhere on the interval.</div>
+        <div class="ln">By the mean value theorem, $H(b) - H(a) = H'(c)(b-a) = 0$.</div>
+        <div class="ln">So $H$ is constant.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find the curve whose slope at every point is $2x$ and which passes through $(1, 5)$.
+      <div class="walk">
+        <div class="ln">$y = x^2 + C$.</div>
+        <div class="ln">$5 = 1 + C$, so $C = 4$.</div>
+        <div class="ln">$y = x^2 + 4$.</div>
+      </div>
+    </div>
+    <div class="remember">Every indefinite integral carries $+C$; one given point fixes it.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The basic formulae">
+    <h2>Step 4 · Read the derivative table backwards</h2>
+    <div class="idea">Each line of the derivative table gives one integral.</div>
+    <table><tr><th>Integral</th><th>Value (add $C$)</th></tr><tr><td>$\int x^n dx$, $n \ne -1$</td><td>$\dfrac{x^{n+1}}{n+1}$</td></tr><tr><td>$\int \dfrac{dx}{x}$</td><td>$\log|x|$</td></tr><tr><td>$\int e^x dx$, $\int a^x dx$</td><td>$e^x$, $\dfrac{a^x}{\log a}$</td></tr><tr><td>$\int \sin x\,dx$, $\int \cos x\,dx$</td><td>$-\cos x$, $\sin x$</td></tr><tr><td>$\int \sec^2 x\,dx$, $\int \operatorname{cosec}^2 x\,dx$</td><td>$\tan x$, $-\cot x$</td></tr><tr><td>$\int \sec x\tan x\,dx$, $\int \operatorname{cosec}x\cot x\,dx$</td><td>$\sec x$, $-\operatorname{cosec}x$</td></tr><tr><td>$\int \dfrac{dx}{\sqrt{1-x^2}}$, $\int \dfrac{dx}{1+x^2}$</td><td>$\sin^{-1}x$, $\tan^{-1}x$</td></tr></table>
+    <div class="remember">$\int x^n dx = x^{n+1}/(n+1) + C$ for $n \ne -1$; for $n = -1$ it is $\log|x| + C$.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Term by term">
+    <h2>Step 5 · Sums and constant multiples</h2>
+    <div class="idea">$\int (af + bg)\,dx = a\int f\,dx + b\int g\,dx$. There is <b>no</b> such rule for products.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \left(3x^2 - \dfrac{4}{x} + 2\sqrt x\right)\,dx$.</span>
+      <div class="walk">
+        <div class="ln">Take each term.</div>
+        <div class="ln">$x^3 - 4\log|x| + \tfrac43 x^{3/2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{(x+1)^2}{\sqrt x}\,dx$.
+      <div class="walk">
+        <div class="hint">Divide each term by the square root first.</div>
+        <div class="ln">Expand: $x^{3/2} + 2x^{1/2} + x^{-1/2}$.</div>
+        <div class="ln">$\tfrac25 x^{5/2} + \tfrac43 x^{3/2} + 2x^{1/2} + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Trigonometric simplification">
+    <h2>Step 6 · Use identities before integrating</h2>
+    <div class="idea">Rewrite the integrand as a sum of entries from the table.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \tan^2 x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\tan^2 x = \sec^2 x - 1$.</div>
+        <div class="ln">$\tan x - x + C$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int \sin^2 x\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\sin^2 x = \tfrac12(1 - \cos 2x)$.</div>
+        <div class="ln">$\dfrac x2 - \dfrac{\sin 2x}{4} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \dfrac{1}{1 + \sin x}\,dx$.
+      <div class="walk">
+        <div class="hint">Use the conjugate of the denominator.</div>
+        <div class="ln">Multiply above and below by $1 - \sin x$.</div>
+        <div class="ln">$\dfrac{1-\sin x}{\cos^2 x} = \sec^2 x - \sec x\tan x$.</div>
+        <div class="ln">$\tan x - \sec x + C$.</div>
+      </div>
+    </div>
+    <div class="remember">Squares of sine and cosine are reduced with $\cos 2x$ before integrating.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Linear inside">
+    <h2>Step 7 · Replacing x by ax + b</h2>
+    <div class="idea">If $\int f(x)\,dx = F(x) + C$, then $\int f(ax+b)\,dx = \dfrac1a F(ax+b) + C$.</div>
+    <div class="example"><span class="tagline">Evaluate $\displaystyle\int (3x - 2)^5\,dx$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac13\cdot\dfrac{(3x-2)^6}{6}$.</div>
+        <div class="ln">$\dfrac{(3x-2)^6}{18} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int \left(\sin 4x + e^{1-2x}\right)\,dx$.
+      <div class="walk">
+        <div class="ln">$-\dfrac{\cos 4x}{4} - \dfrac{e^{1-2x}}{2} + C$.</div>
+      </div>
+    </div>
+    <div class="remember">This shortcut works only when the inside is linear.</div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Exercise 19.1">
+    <h2>Step 8 · Exercise 19.1: standard forms</h2>
+    <p>Differentiate your answer to check it before you open the solution.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int \left(x^{2/3} + \dfrac{5}{x^2}\right)\,dx$.
+      <div class="walk">
+        <div class="ln">$\tfrac35 x^{5/3} - \dfrac5x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Evaluate $\displaystyle\int \dfrac{x^2}{1+x^2}\,dx$.
+      <div class="walk">
+        <div class="hint">Add and subtract 1 in the numerator.</div>
+        <div class="ln">Write it as $1 - \dfrac{1}{1+x^2}$.</div>
+        <div class="ln">$x - \tan^{-1}x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Evaluate $\displaystyle\int \dfrac{1}{\sin^2 x\cos^2 x}\,dx$.
+      <div class="walk">
+        <div class="hint">Replace 1 by an identity.</div>
+        <div class="ln">Write $1 = \sin^2 x + \cos^2 x$.</div>
+        <div class="ln">$\sec^2 x + \operatorname{cosec}^2 x$.</div>
+        <div class="ln">$\tan x - \cot x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Evaluate $\displaystyle\int \sqrt{1 + \sin 2x}\,dx$. Take $0 \lt x \lt \tfrac\pi2$.
+      <div class="walk">
+        <div class="ln">$1 + \sin 2x = (\sin x + \cos x)^2$.</div>
+        <div class="ln">$\sin x - \cos x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Evaluate $\displaystyle\int \dfrac{1}{\sqrt{x+1} - \sqrt x}\,dx$.
+      <div class="walk">
+        <div class="hint">Rationalise the denominator.</div>
+        <div class="ln">Rationalise: $\sqrt{x+1} + \sqrt x$.</div>
+        <div class="ln">$\tfrac23(x+1)^{3/2} + \tfrac23 x^{3/2} + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Evaluate $\displaystyle\int \dfrac{x^4}{x^2+1}\,dx$.
+      <div class="walk">
+        <div class="ln">Divide: $x^2 - 1 + \dfrac{1}{x^2+1}$.</div>
+        <div class="ln">$\dfrac{x^3}{3} - x + \tan^{-1}x + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 9 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $\int \dfrac{dx}{x} = \log|x|$ and not $\log x$?<br>(2) How can two different-looking answers both be correct?
+      <div class="walk">
+        <div class="ln">(1) The integrand is defined for negative $x$ too, and $\log(-x)$ has derivative $1/x$ there.</div>
+        <div class="ln">(2) They may differ by a constant, for example $\sin^2 x$ and $-\cos^2 x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 19A complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-19a'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

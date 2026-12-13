@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22C · Homogeneous equations · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-22c" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>Homogeneous equations</h1>
+  <p class="meta">Module 11 · Chapter 22, lesson 22C · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Homogeneous equations">
+    <h2>Step 1 · Only the ratio y/x matters</h2>
+    <div class="idea">$f$ is homogeneous of degree $n$ if $f(tx, ty) = t^n f(x,y)$. The equation $y' = f/g$ is homogeneous when $f$ and $g$ have the same degree.</div>
+    <p>Such an equation can be written as $y' = F(y/x)$.</p>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Decide whether $\dfrac{dy}{dx} = \dfrac{x^2+y^2}{2xy}$ and $\dfrac{dy}{dx} = \dfrac{x^2+y}{x}$ are homogeneous.
+      <div class="walk">
+        <div class="ln">The first is: numerator and denominator are both of degree $2$.</div>
+        <div class="ln">The second is not: $x^2 + y$ mixes degrees $2$ and $1$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="The substitution y = vx">
+    <h2>Step 2 · It always separates</h2>
+    <div class="idea">Put $y = vx$, so $y' = v + x\,v'$. Then $x\,v' = F(v) - v$, which is separable.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{x+y}{x}$. Take $x \gt 0$.</span>
+      <div class="walk">
+        <div class="ln">$v + xv' = 1 + v$.</div>
+        <div class="ln">$v = \log x + C$.</div>
+        <div class="ln">$y = x\log x + Cx$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{x^2+y^2}{2xy}$.</span>
+      <div class="walk">
+        <div class="ln">$xv' = \dfrac{1 - v^2}{2v}$.</div>
+        <div class="ln">$\displaystyle\int\dfrac{2v\,dv}{1-v^2} = \int\dfrac{dx}{x}$.</div>
+        <div class="ln">$x(1 - v^2) = C$.</div>
+        <div class="ln">$x^2 - y^2 = Cx$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac yx + \tan\dfrac yx$.
+      <div class="walk">
+        <div class="ln">$xv' = \tan v$.</div>
+        <div class="ln">$\log|\sin v| = \log|x| + c$.</div>
+        <div class="ln">$\sin\dfrac yx = Cx$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle x\,dy - y\,dx = \sqrt{x^2+y^2}\,dx$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="hint">Put y = vx and take x out of the root.</div>
+        <div class="ln">$xv' = \sqrt{1+v^2}$.</div>
+        <div class="ln">$\log(v + \sqrt{1+v^2}) = \log x + c$.</div>
+        <div class="ln">$y + \sqrt{x^2+y^2} = Cx^2$.</div>
+      </div>
+    </div>
+    <div class="remember">Homogeneous: put y = vx, separate v and x, then put v = y/x back.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The substitution x = vy">
+    <h2>Step 3 · When x/y appears</h2>
+    <div class="idea">If the ratio is $x/y$, treat $x$ as the function: put $x = vy$, so $\dfrac{dx}{dy} = v + y\,\dfrac{dv}{dy}$.</div>
+    <div class="example"><span class="tagline">Solve the differential equation $\displaystyle (1+e^{x/y})\,dx + e^{x/y}\left(1 - \dfrac xy\right)dy = 0$.</span>
+      <div class="walk">
+        <div class="ln">With $x = vy$ the equation becomes $(v + e^v)\,dy + y(1+e^v)\,dv = 0$.</div>
+        <div class="ln">$\log|v + e^v| = -\log|y| + c$.</div>
+        <div class="ln">$x + y\,e^{x/y} = C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Solve the differential equation $\displaystyle y\,e^{x/y}\,dx = \left(x\,e^{x/y} + y\right)dy$. Take $y \gt 0$.
+      <div class="walk">
+        <div class="hint">Solve for dx/dy first.</div>
+        <div class="ln">$\dfrac{dx}{dy} = \dfrac xy + e^{-x/y}$.</div>
+        <div class="ln">$y v' = e^{-v}$.</div>
+        <div class="ln">$e^{x/y} = \log y + C$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Exercise 22.3">
+    <h2>Step 4 · Exercise 22.3: homogeneous equations</h2>
+    <p>Check that the equation is homogeneous before you substitute.</p>
+    <div class="try"><span class="tagline">🟡 Question 1</span>
+      (1) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac{x-y}{x+y}$.
+      <div class="walk">
+        <div class="ln">$xv' = \dfrac{1 - 2v - v^2}{1+v}$.</div>
+        <div class="ln">$x^2 - 2xy - y^2 = C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac yx - \left(\dfrac yx\right)^2$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$xv' = -v^2$.</div>
+        <div class="ln">$y = \dfrac{x}{\log x + C}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Solve the differential equation $\displaystyle x^2\,\dfrac{dy}{dx} = x^2 + xy + y^2$. Take $x \gt 0$.
+      <div class="walk">
+        <div class="ln">$xv' = 1 + v^2$.</div>
+        <div class="ln">$\tan^{-1}\dfrac yx = \log x + C$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) Solve the differential equation $\displaystyle \dfrac{dy}{dx} = \dfrac yx + \sin\dfrac yx$.
+      <div class="walk">
+        <div class="ln">$xv' = \sin v$.</div>
+        <div class="ln">$\tan\dfrac{y}{2x} = Cx$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 5</span>
+      (5) Solve the differential equation $\displaystyle (x^2 - y^2)\,dx + 2xy\,dy = 0$. Given that $y(1) = 1$.
+      <div class="walk">
+        <div class="ln">$xv' = -\dfrac{1+v^2}{2v}$.</div>
+        <div class="ln">$x^2 + y^2 = Cx$.</div>
+        <div class="ln">$C = 2$, so $x^2 + y^2 = 2x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 6</span>
+      (6) Solve the differential equation $\displaystyle x\,\dfrac{dy}{dx} = y\,(\log y - \log x + 1)$. Take $x, y \gt 0$.
+      <div class="walk">
+        <div class="hint">Divide by x and look for y/x.</div>
+        <div class="ln">$xv' = v\log v$.</div>
+        <div class="ln">$\log v = Cx$.</div>
+        <div class="ln">$y = x\,e^{Cx}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 5 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does $y = vx$ always separate a homogeneous equation?
+      <div class="walk">
+        <div class="ln">The right-hand side depends only on $v$, so $xv' = F(v) - v$ has all $v$ on one side and all $x$ on the other.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 22C complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-22c'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

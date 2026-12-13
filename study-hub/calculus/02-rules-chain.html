@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11B · The rules of differentiation and the chain rule · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-11b" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>The rules of differentiation and the chain rule</h1>
+  <p class="meta">Module 11 · Chapter 11, lesson 11B · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="Sums and constants">
+    <h2>Step 1 · Differentiating term by term</h2>
+    <div class="idea">$(cu)' = cu'$ and $(u \pm v)' = u' \pm v'$, because limits respect sums and constant multiples.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $4x^3 - 2\log x + 5\cos x - 7$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">Differentiate one term at a time.</div>
+        <div class="ln">$12x^2 - \dfrac2x - 5\sin x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\left(x + \dfrac1x\right)^2$ with respect to $x$.
+      <div class="walk">
+        <div class="hint">Expand first.</div>
+        <div class="ln">Expand: $x^2 + 2 + x^{-2}$.</div>
+        <div class="ln">Derivative: $2x - 2x^{-3}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="The product rule">
+    <h2>Step 2 · The product rule</h2>
+    <div class="idea">$(uv)' = u'v + uv'$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">$u(x+h)v(x+h) - u(x)v(x)$.</div>
+        <div class="ln">Add and subtract $u(x)v(x+h)$: $[u(x+h) - u(x)]\,v(x+h) + u(x)\,[v(x+h) - v(x)]$.</div>
+        <div class="ln">Divide by $h$ and let $h \to 0$. Since $v$ is differentiable it is continuous, so $v(x+h) \to v(x)$.</div>
+        <div class="ln">The result is $u'v + uv'$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $x^2 e^x\sin x$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">For three factors, $(uvw)' = u'vw + uv'w + uvw'$.</div>
+        <div class="ln">$2xe^x\sin x + x^2e^x\sin x + x^2e^x\cos x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $x^3\log x$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$3x^2\log x + x^3\cdot\dfrac1x = x^2(3\log x + 1)$.</div>
+      </div>
+    </div>
+    <div class="remember">$(uv)' = u'v + uv'$; for three factors, differentiate one at a time and add.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="The quotient rule">
+    <h2>Step 3 · The quotient rule</h2>
+    <div class="idea">$\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$, where $v \ne 0$.</div>
+    <div class="example"><span class="tagline">Proof from the product rule</span>
+      <div class="walk">
+        <div class="ln">Let $q = u/v$, so $u = qv$.</div>
+        <div class="ln">Differentiate: $u' = q'v + qv'$.</div>
+        <div class="ln">$q' = \dfrac{u' - qv'}{v} = \dfrac{u'v - uv'}{v^2}$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\dfrac{1 - \cos x}{\sin x}$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">Numerator of the rule: $\sin x\cdot\sin x - (1 - \cos x)\cos x$.</div>
+        <div class="ln">This equals $1 - \cos x$.</div>
+        <div class="ln">So the derivative is $\dfrac{1-\cos x}{\sin^2 x} = \dfrac{1}{1+\cos x}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\dfrac{x}{x^2+1}$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$\dfrac{(x^2+1) - x\cdot 2x}{(x^2+1)^2} = \dfrac{1 - x^2}{(x^2+1)^2}$.</div>
+      </div>
+    </div>
+    <div class="remember">$(u/v)' = (u'v - uv')/v^2$: the derivative of the top comes first.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="The chain rule">
+    <h2>Step 4 · A function of a function</h2>
+    <div class="idea">If $y = f(u)$ and $u = g(x)$, then $\dfrac{dy}{dx} = \dfrac{dy}{du}\cdot\dfrac{du}{dx}$.</div>
+    <div class="example"><span class="tagline">Proof</span>
+      <div class="walk">
+        <div class="ln">A small change $\delta x$ gives changes $\delta u$ in $u$ and $\delta y$ in $y$.</div>
+        <div class="ln">Since $f$ is differentiable, $\delta y = \left[f'(u) + \varepsilon\right]\delta u$, with $\varepsilon \to 0$ as $\delta u \to 0$.</div>
+        <div class="ln">This form stays true even if $\delta u = 0$.</div>
+        <div class="ln">Divide by $\delta x$ and take the limit: $\dfrac{dy}{dx} = f'(u)\,g'(x)$.</div>
+      </div>
+    </div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\sin(x^2 + 1)$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">Outer function: $\sin u$. Inner function: $u = x^2 + 1$.</div>
+        <div class="ln">$\cos(x^2+1)\cdot 2x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $(3x^2 - x + 4)^7$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$7(3x^2 - x + 4)^6(6x - 1)$.</div>
+      </div>
+    </div>
+    <div class="remember">Chain rule: derivative of the outside, evaluated at the inside, times derivative of the inside.</div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Chains with three links">
+    <h2>Step 5 · Longer chains</h2>
+    <div class="idea">Peel one layer at a time, from the outside, and multiply the results.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\log\left(\cos(e^x)\right)$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">Outer layer, $\log$: $\dfrac{1}{\cos(e^x)}$.</div>
+        <div class="ln">Middle layer, $\cos$: $-\sin(e^x)$.</div>
+        <div class="ln">Inner layer, $e^x$: $e^x$.</div>
+        <div class="ln">Product: $-e^x\tan(e^x)$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\sin^3\left(\sqrt{2x+1}\right)$ with respect to $x$.
+      <div class="walk">
+        <div class="hint">There are four layers: cube, sine, square root, linear.</div>
+        <div class="ln">Power layer: $3\sin^2\sqrt{2x+1}$.</div>
+        <div class="ln">Sine layer: $\cos\sqrt{2x+1}$.</div>
+        <div class="ln">Root layer: $\dfrac{1}{\sqrt{2x+1}}$.</div>
+        <div class="ln">Answer: $\dfrac{3\sin^2\sqrt{2x+1}\,\cos\sqrt{2x+1}}{\sqrt{2x+1}}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Simplify before and after">
+    <h2>Step 6 · Two results worth keeping</h2>
+    <div class="idea">A logarithm of a sum with a square root often differentiates to something very simple.</div>
+    <div class="example"><span class="tagline">Worked example: Differentiate $\log\left(x + \sqrt{x^2 + a^2}\right)$ with respect to $x$.</span>
+      <div class="walk">
+        <div class="ln">Outer derivative: $\dfrac{1}{x + \sqrt{x^2+a^2}}$.</div>
+        <div class="ln">Inner derivative: $1 + \dfrac{x}{\sqrt{x^2+a^2}} = \dfrac{\sqrt{x^2+a^2} + x}{\sqrt{x^2+a^2}}$.</div>
+        <div class="ln">The brackets cancel.</div>
+        <div class="ln">Answer: $\dfrac{1}{\sqrt{x^2+a^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Differentiate $\log(\sec x + \tan x)$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">Inner derivative: $\sec x\tan x + \sec^2 x = \sec x(\tan x + \sec x)$.</div>
+        <div class="ln">Answer: $\sec x$.</div>
+      </div>
+    </div>
+    <div class="remember">$\dfrac{d}{dx}\log\left(x+\sqrt{x^2+a^2}\right) = \dfrac{1}{\sqrt{x^2+a^2}}$ and $\dfrac{d}{dx}\log(\sec x + \tan x) = \sec x$.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Proving a relation">
+    <h2>Step 7 · Prove-that questions</h2>
+    <div class="idea">Differentiate, then rewrite the result in terms of the original function.</div>
+    <div class="example"><span class="tagline">Worked example: If $y = \sqrt{x^2+1}$, prove that $y\,\dfrac{dy}{dx} = x$.</span>
+      <div class="walk">
+        <div class="ln">$\dfrac{dy}{dx} = \dfrac{x}{\sqrt{x^2+1}}$.</div>
+        <div class="ln">The denominator is $y$.</div>
+        <div class="ln">So $y\,y' = x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      If $y = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}$, prove that $\dfrac{dy}{dx} = 1 - y^2$.
+      <div class="walk">
+        <div class="hint">Do not expand the squares.</div>
+        <div class="ln">Quotient rule: numerator $(e^x+e^{-x})^2 - (e^x - e^{-x})^2$.</div>
+        <div class="ln">Divide by $(e^x + e^{-x})^2$.</div>
+        <div class="ln">$y' = 1 - \left(\dfrac{e^x - e^{-x}}{e^x+e^{-x}}\right)^2 = 1 - y^2$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-title="Exercise 11.2">
+    <h2>Step 8 · Exercise 11.2: rules and the chain rule</h2>
+    <p>Ten questions. Name the outer function before you differentiate.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Differentiate $e^{x}\left(\sin x + \cos x\right)$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">$e^x(\sin x + \cos x) + e^x(\cos x - \sin x)$.</div>
+        <div class="ln">Answer: $2e^x\cos x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 2</span>
+      (2) Differentiate $\dfrac{e^x}{1+x}$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">Answer: $\dfrac{xe^x}{(1+x)^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 3</span>
+      (3) Differentiate $\sqrt{a^2 - x^2}$ with respect to $x$, for $|x| \lt a$.
+      <div class="walk">
+        <div class="ln">Answer: $\dfrac{-x}{\sqrt{a^2-x^2}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟢 Question 4</span>
+      (4) Differentiate $e^{\sin x^2}$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">Answer: $2x\cos(x^2)\,e^{\sin x^2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 5</span>
+      (5) Differentiate $\log\sqrt{\dfrac{1+\sin x}{1-\sin x}}$ with respect to $x$, for $|x| \lt \tfrac\pi2$.
+      <div class="walk">
+        <div class="hint">Use the laws of logarithms first.</div>
+        <div class="ln">Write it as $\tfrac12[\log(1+\sin x) - \log(1-\sin x)]$.</div>
+        <div class="ln">$\tfrac12\left[\dfrac{\cos x}{1+\sin x} + \dfrac{\cos x}{1-\sin x}\right]$.</div>
+        <div class="ln">Answer: $\sec x$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 6</span>
+      (6) Differentiate $\dfrac{x}{\sqrt{x^2+1}}$ with respect to $x$.
+      <div class="walk">
+        <div class="ln">Numerator: $\sqrt{x^2+1} - \dfrac{x^2}{\sqrt{x^2+1}} = \dfrac{1}{\sqrt{x^2+1}}$.</div>
+        <div class="ln">Answer: $(x^2+1)^{-3/2}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 7</span>
+      (7) Differentiate $\left(x + \sqrt{x^2 - 1}\right)^5$ with respect to $x$, for $x \gt 1$.
+      <div class="walk">
+        <div class="ln">The inner derivative is $\dfrac{\sqrt{x^2-1}+x}{\sqrt{x^2-1}}$.</div>
+        <div class="ln">Answer: $\dfrac{5\left(x+\sqrt{x^2-1}\right)^5}{\sqrt{x^2-1}}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 8</span>
+      (8) Differentiate $\log\log\log x$ with respect to $x$, for $x \gt e$.
+      <div class="walk">
+        <div class="ln">Answer: $\dfrac{1}{x\,\log x\,\log(\log x)}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 9</span>
+      (9) If $y = \log\left(\sqrt x + \dfrac{1}{\sqrt x}\right)$, prove that $\dfrac{dy}{dx} = \dfrac{x-1}{2x(x+1)}$.
+      <div class="walk">
+        <div class="hint">Combine the two terms inside the logarithm.</div>
+        <div class="ln">$y = \log(x+1) - \tfrac12\log x$.</div>
+        <div class="ln">$y' = \dfrac{1}{x+1} - \dfrac{1}{2x} = \dfrac{x-1}{2x(x+1)}$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 10</span>
+      (10) If $y = \sqrt{x} + \dfrac{1}{\sqrt x}$, prove that $2x\,\dfrac{dy}{dx} + y = 2\sqrt x$.
+      <div class="walk">
+        <div class="ln">$y' = \tfrac12 x^{-1/2} - \tfrac12 x^{-3/2}$.</div>
+        <div class="ln">$2xy' = \sqrt x - \dfrac1{\sqrt x}$.</div>
+        <div class="ln">Adding $y$ gives $2\sqrt x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 9 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why is $(uv)'$ not equal to $u'v'$? Give a one-line test.<br>(2) In the chain rule, at which point is the outer derivative evaluated?
+      <div class="walk">
+        <div class="ln">(1) Take $u = v = x$: $(x^2)' = 2x$, but $u'v' = 1$.</div>
+        <div class="ln">(2) At the value of the inner function, $g(x)$, not at $x$.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 11B complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-11b'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>

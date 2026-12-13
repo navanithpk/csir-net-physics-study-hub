@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20D · The definite integral as a limit of a sum · Physics Study Hub</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/cards.js"></script>
+<script defer src="../assets/library.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/hub.png">
+</head>
+<body data-lesson="cal-20d" data-root="../">
+<div class="layout">
+<nav class="side">
+  <a class="brand" href="../index.html">⚛ Physics Study Hub</a>
+  <a href="../index.html">Home</a>
+  <a href="../review.html">🧠 Review cards <span class="pill" id="due-badge"></span></a>
+  <a href="../gym.html">🏋 Gym</a>
+  <a href="../library.html">📚 Library</a>
+  <a href="../formulas.html">📄 Formula sheets</a>
+  <div id="lessonnav"></div>
+  <h4>Steps in this lesson</h4>
+  <div id="stepnav"></div>
+</nav>
+<main>
+  <h1>The definite integral as a limit of a sum</h1>
+  <p class="meta">Module 11 · Chapter 20, lesson 20D · Keep a pen and paper ready · <span id="steplabel"></span> · The ← → keys also move between steps</p>
+  <div class="stepbar"><div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-title="The integral as a limit of a sum">
+    <h2>Step 1 · Rectangles</h2>
+    <div class="idea">$\displaystyle\int_a^b f(x)\,dx = \lim_{n\to\infty} h\sum_{r=0}^{n-1} f(a+rh)$, where $h = \dfrac{b-a}{n}$.</div>
+    <div class="example"><span class="tagline">Worked example: Evaluate $\displaystyle\int_0^2 x^2\,dx$ as a limit of a sum.</span>
+      <div class="walk">
+        <div class="ln">$h = 2/n$, and $f(rh) = r^2h^2$.</div>
+        <div class="ln">Sum: $h^3\displaystyle\sum_{r=0}^{n-1} r^2 = h^3\,\dfrac{(n-1)n(2n-1)}{6}$.</div>
+        <div class="ln">$= \dfrac{8}{6}\left(1 - \dfrac1n\right)\left(2 - \dfrac1n\right)$.</div>
+        <div class="ln">The limit is $\dfrac83$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Evaluate $\displaystyle\int_1^3 (2x+1)\,dx$ as a limit of a sum.
+      <div class="walk">
+        <div class="ln">$h = 2/n$, $f(1+rh) = 3 + 2rh$.</div>
+        <div class="ln">Sum: $3nh + h^2 n(n-1)$.</div>
+        <div class="ln">$6 + 4\left(1-\dfrac1n\right) \to 10$.</div>
+      </div>
+    </div>
+    <div class="remember">Limit of a sum: width $h = (b-a)/n$, height $f(a+rh)$.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-title="Reading a series as an integral">
+    <h2>Step 2 · The other direction</h2>
+    <div class="idea">$\displaystyle\lim_{n\to\infty}\dfrac1n\sum_{r=1}^{n} f\!\left(\dfrac rn\right) = \int_0^1 f(x)\,dx$.</div>
+    <div class="example"><span class="tagline">Worked example: Find $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n+1} + \dfrac{1}{n+2} + \dots + \dfrac{1}{2n}\right)$.</span>
+      <div class="walk">
+        <div class="ln">Term $r$ is $\dfrac1n\cdot\dfrac{1}{1 + r/n}$.</div>
+        <div class="ln">The limit is $\int_0^1\dfrac{dx}{1+x} = \log 2$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">✍️ Your turn</span>
+      Find $\displaystyle\lim_{n\to\infty}\sum_{r=1}^{n}\dfrac{n}{n^2+r^2}$.
+      <div class="walk">
+        <div class="hint">Take 1/n outside.</div>
+        <div class="ln">Term: $\dfrac1n\cdot\dfrac{1}{1 + (r/n)^2}$.</div>
+        <div class="ln">Limit: $\dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="remember">Take out $1/n$; then $r/n$ becomes $x$.</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-title="Exercise 20.4">
+    <h2>Step 3 · Exercise 20.4: limits of sums</h2>
+    <p>Write h and the general term first.</p>
+    <div class="try"><span class="tagline">🟢 Question 1</span>
+      (1) Evaluate $\displaystyle\int_0^1 x\,dx$ as a limit of a sum.
+      <div class="walk">
+        <div class="ln">$h^2\dfrac{n(n-1)}{2} \to \tfrac12$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) Evaluate $\displaystyle\int_0^1 e^x\,dx$ as a limit of a sum.
+      <div class="walk">
+        <div class="hint">The terms form a geometric progression.</div>
+        <div class="ln">$h\dfrac{e^{nh}-1}{e^h-1} = (e-1)\dfrac{h}{e^h-1}$.</div>
+        <div class="ln">The limit is $e - 1$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) Find $\displaystyle\lim_{n\to\infty}\dfrac{1^4+2^4+\dots+n^4}{n^5}$.
+      <div class="walk">
+        <div class="ln">$\int_0^1 x^4\,dx = \tfrac15$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 4</span>
+      (4) Find $\displaystyle\lim_{n\to\infty}\sum_{r=1}^{n}\dfrac{1}{\sqrt{n^2 - r^2 + n^2}}$.
+      <div class="walk">
+        <div class="ln">Term: $\dfrac1n\cdot\dfrac{1}{\sqrt{2 - (r/n)^2}}$.</div>
+        <div class="ln">$\int_0^1\dfrac{dx}{\sqrt{2-x^2}} = \dfrac\pi4$.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🔴 Question 5</span>
+      (5) Find $\displaystyle\lim_{n\to\infty}\dfrac{(n!)^{1/n}}{n}$.
+      <div class="walk">
+        <div class="hint">Take the logarithm first.</div>
+        <div class="ln">Take logarithms: $\dfrac1n\sum\log\dfrac rn$.</div>
+        <div class="ln">$\int_0^1\log x\,dx = -1$.</div>
+        <div class="ln">The limit is $e^{-1}$.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-title="Multiple choice">
+    <h2>Step 4 · Multiple choice questions</h2>
+    <p>Write your working before you open the answer.</p>
+    <div class="try"><span class="tagline">🟡 Question 1</span>
+      (1) $\displaystyle\int_{-\pi/4}^{\pi/4}\sin^5 x\,dx$ equals<br>(A) $1$ &nbsp; (B) $0$ &nbsp; (C) $\tfrac14$ &nbsp; (D) $2$.
+      <div class="walk">
+        <div class="ln">An odd function on a symmetric interval: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 2</span>
+      (2) $\displaystyle\int_0^{\pi/2}\dfrac{\sin^{10}x}{\sin^{10}x+\cos^{10}x}\,dx$ equals<br>(A) $\dfrac\pi2$ &nbsp; (B) $\dfrac\pi4$ &nbsp; (C) $1$ &nbsp; (D) $0$.
+      <div class="walk">
+        <div class="ln">Reflect and add: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 3</span>
+      (3) $\displaystyle\int_0^{\infty} x^3 e^{-x}\,dx$ equals<br>(A) $3$ &nbsp; (B) $6$ &nbsp; (C) $24$ &nbsp; (D) $1$.
+      <div class="walk">
+        <div class="ln">By parts repeatedly, $\int_0^\infty x^ne^{-x}dx = n!$: <b>(B)</b>.</div>
+      </div>
+    </div>
+    <div class="try"><span class="tagline">🟡 Question 4</span>
+      (4) $\displaystyle\int_0^{2\pi}\sin^2 x\,dx$ equals<br>(A) $0$ &nbsp; (B) $\dfrac\pi2$ &nbsp; (C) $\pi$ &nbsp; (D) $2\pi$.
+      <div class="walk">
+        <div class="ln">The average of $\sin^2$ is $\tfrac12$: <b>(C)</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-title="Where physics uses this">
+    <h2>Step 5 · The CSIR link</h2>
+    <div class="idea">Definite integrals with infinite limits appear all through quantum and statistical mechanics.</div>
+    <table><tr><th>Integral</th><th>Value</th><th>Used for</th></tr><tr><td>$\int_0^\infty x^n e^{-x}\,dx$</td><td>$n!$</td><td>Hydrogen expectation values</td></tr><tr><td>$\int_{-\infty}^{\infty} e^{-ax^2}\,dx$</td><td>$\sqrt{\pi/a}$</td><td>Gaussian wave packets, Maxwell speeds</td></tr></table>
+    <p>Lesson 1.04 (calculus refresh) builds these in detail.</p>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-title="Chapter summary">
+    <h2>Step 6 · Choosing a method</h2>
+    <table><tr><th>What you see</th><th>Method</th></tr><tr><td>Symmetric interval</td><td>Odd or even</td></tr><tr><td>Limits with $f(a+b-x)$ simple</td><td>Reflect and add</td></tr><tr><td>Modulus or greatest integer</td><td>Split the interval</td></tr><tr><td>Factor of $x$ with symmetric remainder</td><td>Replace it by $a/2$</td></tr><tr><td>$\frac1n\sum f(r/n)$</td><td>$\int_0^1 f$</td></tr><tr><td>Anything else</td><td>Primitive, then limits</td></tr></table>
+    <div class="idea">Look at the limits before you look for a primitive.</div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-title="Explain it back">
+    <h2>Step 7 · Explain it back</h2>
+    <div class="try"><span class="tagline">✍️ Compare your answers with these</span>
+      (1) Why does the limit of a sum agree with $F(b) - F(a)$?
+      <div class="walk">
+        <div class="ln">Each rectangle approximates the growth of $F$ across its width, since $F' = f$. Adding them gives the total growth, and the error vanishes as the widths shrink.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finished" style="display:none">
+    <h2>Lesson 20D complete</h2>
+    <p><a href="#" onclick="HUB.S.lessons['cal-20d'].at=0;HUB.save();location.reload();return false;">↺ Restart the lesson from step 1</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
